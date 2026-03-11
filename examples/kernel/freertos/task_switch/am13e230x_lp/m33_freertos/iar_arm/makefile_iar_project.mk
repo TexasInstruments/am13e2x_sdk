@@ -11,9 +11,9 @@ freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm-export: ## export
 	@$(COPY) examples/kernel/freertos/task_switch/am13e230x_lp/m33_freertos/iar_arm/freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm.ipcf $(IAR_WORKSPACE)/freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm
 
 freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm-build: ## build
-	@$(IAR_CLI) $(IAR_WORKSPACE)/freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm/freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm.ewp -build Debug -varfile tools/iar/TI_AM13E230X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
-	@$(IAR_CLI) $(IAR_WORKSPACE)/freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm/freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm.ewp -build Release -varfile tools/iar/TI_AM13E230X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
+	@$(IAR_CLI) $(IAR_WORKSPACE)/freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm/freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm.ewp -build Debug -varfile tools/iar/TI_AM13E2X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
+	@$(IAR_CLI) $(IAR_WORKSPACE)/freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm/freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm.ewp -build Release -varfile tools/iar/TI_AM13E2X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
 
 freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm-clean: ## clean
-	@$(IAR_CLI) $(IAR_WORKSPACE)/freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm/freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm.ewp -clean Debug -varfile tools/iar/TI_AM13E230X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
-	@$(IAR_CLI) $(IAR_WORKSPACE)/freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm/freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm.ewp -clean Release -varfile tools/iar/TI_AM13E230X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
+	@$(IAR_CLI) $(IAR_WORKSPACE)/freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm/freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm.ewp -clean Debug -varfile tools/iar/TI_AM13E2X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
+	@$(IAR_CLI) $(IAR_WORKSPACE)/freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm/freertos_task_switch_am13e230x_lp_m33_freertos_iar_arm.ewp -clean Release -varfile tools/iar/TI_AM13E2X_SDK_IAR_VARS_$(OS_NAME).custom_argvars

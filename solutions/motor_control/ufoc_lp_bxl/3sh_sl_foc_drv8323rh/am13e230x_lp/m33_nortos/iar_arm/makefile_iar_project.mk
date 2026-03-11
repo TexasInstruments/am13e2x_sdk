@@ -12,9 +12,9 @@ clean: 3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm-clean
 	@$(COPY) solutions/motor_control/ufoc_lp_bxl/3sh_sl_foc_drv8323rh/am13e230x_lp/m33_nortos/iar_arm/SysConfig_Generated_Files.ipcf $(IAR_WORKSPACE)/3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm
 
 3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm-build: ## build
-	@$(IAR_CLI) $(IAR_WORKSPACE)/3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm/3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm.ewp -build Debug -varfile tools/iar/TI_AM13E230X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
-	@$(IAR_CLI) $(IAR_WORKSPACE)/3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm/3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm.ewp -build Release -varfile tools/iar/TI_AM13E230X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
+	@$(IAR_CLI) $(IAR_WORKSPACE)/3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm/3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm.ewp -build Debug -varfile tools/iar/TI_AM13E2X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
+	@$(IAR_CLI) $(IAR_WORKSPACE)/3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm/3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm.ewp -build Release -varfile tools/iar/TI_AM13E2X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
 
 3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm-clean: ## clean
-	@$(IAR_CLI) $(IAR_WORKSPACE)/3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm/3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm.ewp -clean Debug -varfile tools/iar/TI_AM13E230X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
-	@$(IAR_CLI) $(IAR_WORKSPACE)/3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm/3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm.ewp -clean Release -varfile tools/iar/TI_AM13E230X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
+	@$(IAR_CLI) $(IAR_WORKSPACE)/3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm/3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm.ewp -clean Debug -varfile tools/iar/TI_AM13E2X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
+	@$(IAR_CLI) $(IAR_WORKSPACE)/3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm/3sh_sl_foc_drv8323rh_am13e230x_lp_m33_nortos_iar_arm.ewp -clean Release -varfile tools/iar/TI_AM13E2X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
