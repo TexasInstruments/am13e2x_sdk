@@ -55,7 +55,7 @@ var searchData=
   ['txbufelemsize_52',['txBufElemSize',['../structDL__MCAN__MsgRAMConfigParams.html#a3c05ece4abca6eb3a86fd516298c9bb8',1,'DL_MCAN_MsgRAMConfigParams']]],
   ['txbuffcancintconf_53',['txBuffCancIntConf',['../structDL__MCAN__backupConfig.html#a80ed724a00abfc61873cc652fbafee20',1,'DL_MCAN_backupConfig']]],
   ['txbuffconf_54',['txBuffConf',['../structDL__MCAN__backupConfig.html#a3182fafc8cee5c196c7ae18959b24e4b',1,'DL_MCAN_backupConfig']]],
-  ['txbufferptr_55',['TxBufferPtr',['../structSpi__Hal__InstanceType.html#aa9586bb6272f2f44f522953bc963f895',1,'Spi_Hal_InstanceType::TxBufferPtr'],['../structUart__Hal__InstanceType.html#ae1900fa6ce73002ad0a9c9ada6dcd8cc',1,'Uart_Hal_InstanceType::TxBufferPtr']]],
+  ['txbufferptr_55',['TxBufferPtr',['../structSpi__Hal__InstanceType.html#aa9586bb6272f2f44f522953bc963f895',1,'Spi_Hal_InstanceType::TxBufferPtr'],['../structUart__Hal__InstanceType.html#a34046796a2c905aee356d0a0b98cacd9',1,'Uart_Hal_InstanceType::TxBufferPtr']]],
   ['txbufftxintconf_56',['txBuffTxIntConf',['../structDL__MCAN__backupConfig.html#a6bc8903738e5665d05355da7a2d3ed00',1,'DL_MCAN_backupConfig']]],
   ['txbufmode_57',['txBufMode',['../structDL__MCAN__MsgRAMConfigParams.html#acd2bafd07dff6499c07eef3538490e8e',1,'DL_MCAN_MsgRAMConfigParams']]],
   ['txbufnum_58',['txBufNum',['../structDL__MCAN__MsgRAMConfigParams.html#ad578949b53f5536f15f24132cde53079',1,'DL_MCAN_MsgRAMConfigParams']]],

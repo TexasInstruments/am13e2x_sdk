@@ -63,7 +63,6 @@ extern "C" {
 #endif
 
 #include "stdint.h"
-#include "stddef.h"
 
 /* ========================================================================== */
 /*                 Public Definitions and Macros                              */
@@ -89,26 +88,26 @@ extern "C" {
 /**
  * \brief Writeback (clean) data cache lines for the specified address range.
  *
- * \param[in] addr      Start address of the memory region. Recommended to be cache line aligned.
+ * \param[in] addrPtr   Start address of the memory region. Recommended to be cache line aligned.
  * \param[in] sizeBytes Size of the memory region in bytes. Recommended to be a multiple of the cache line size.
  */
-void Arch_Cache_Wb(uintptr_t addr, size_t sizeBytes);
+void Arch_Cache_Wb(const void *addrPtr, uint32_t sizeBytes);
 
 /**
  * \brief Invalidate data cache lines for the specified address range.
  *
- * \param[in] addr      Start address of the memory region. Recommended to be cache line aligned.
+ * \param[in] addrPtr   Start address of the memory region. Recommended to be cache line aligned.
  * \param[in] sizeBytes Size of the memory region in bytes. Recommended to be a multiple of the cache line size.
  */
-void Arch_Cache_Inv(uintptr_t addr, size_t sizeBytes);
+void Arch_Cache_Inv(const void *addrPtr, uint32_t sizeBytes);
 
 /**
  * \brief Writeback (clean) and invalidate data cache lines for the specified address range.
  *
- * \param[in] addr      Start address of the memory region. Recommended to be cache line aligned.
+ * \param[in] addrPtr   Start address of the memory region. Recommended to be cache line aligned.
  * \param[in] sizeBytes Size of the memory region in bytes. Recommended to be a multiple of the cache line size.
  */
-void Arch_Cache_WbInv(uintptr_t addr, size_t sizeBytes);
+void Arch_Cache_WbInv(const void *addrPtr, uint32_t sizeBytes);
 
 #ifdef __cplusplus
 }

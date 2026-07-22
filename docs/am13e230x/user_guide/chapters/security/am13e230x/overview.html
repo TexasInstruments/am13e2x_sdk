@@ -154,6 +154,7 @@ provisioned</p></li>
 <h3>Key Provisioning Process<a class="headerlink" href="#key-provisioning-process" title="Link to this heading"></a></h3>
 <p>Use the CyberShield Toolkit to provision keys:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Step 1: Generate BCH-encoded payload from four key files</span>
+<span class="c1"># IMPORTANT: Replace key1.bin, key2.bin, key3.bin, key4.bin with actual paths to your key files</span>
 ti-cst-encode-keys<span class="w"> </span>key1.bin<span class="w"> </span>key2.bin<span class="w"> </span>key3.bin<span class="w"> </span>key4.bin<span class="w"> </span>-o<span class="w"> </span>payload.bin
 
 <span class="c1"># Step 2: Program device with payload (device transitions to HSSE)</span>
@@ -163,6 +164,21 @@ ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span cla
 <span class="w">  </span>--payload<span class="w"> </span>payload.bin
 </pre></div>
 </div>
+<p><strong>Key File Paths (Mandatory):</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">key1.bin</span></code> — Path to the first 128-bit AES-CMAC key file</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key2.bin</span></code> — Path to the second 128-bit AES-CMAC key file</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key3.bin</span></code> — Path to the third 128-bit AES-CMAC key file</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key4.bin</span></code> — Path to the fourth 128-bit AES-CMAC key file</p></li>
+</ul>
+<p>You must provide the full paths to all four key files. These are required inputs to the <code class="docutils literal notranslate"><span class="pre">ti-cst-encode-keys</span></code>
+command.</p>
+<p><strong>Output:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">payload.bin</span></code> — BCH-encoded 72-byte provisioning payload file that will be programmed into device OTP
+memory. This file is generated from the four key files using BCH(288,261,7) error correction encoding
+and contains all four keys in encoded format for secure storage on the device.</p></li>
+</ul>
 <p>For detailed instructions, see <a class="reference internal" href="cybershield_toolkit.html#key-provisioning"><span class="std std-ref">AM13E230x CyberShield Toolkit</span></a>.</p>
 </section>
 <section id="key-structure">

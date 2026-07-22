@@ -67,7 +67,7 @@ int32_t Log_MsgCreateLock(void)
     int32_t retVal = LOG_ERROR_NONE;
 
     Log_MsgLockMutexHandle = xSemaphoreCreateMutexStatic(&Log_MsgLockMutexObj);
-    if (Log_MsgLockMutexHandle == (SemaphoreHandle_t)NULL)
+    if (Log_MsgLockMutexHandle == NULL)
     {
         retVal = LOG_ERROR_INIT_FAILED;
     }

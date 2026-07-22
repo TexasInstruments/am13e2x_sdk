@@ -1,9 +1,9 @@
 var searchData=
 [
   ['acosf_5ftmu_0',['acosf_tmu',['../group__MATHLIB__FASTRTS.html#ga7e174f4591e3dc6427329a06c6ea35b1',1,'fastrts_tmu.h']]],
-  ['arch_5fcache_5finv_1',['Arch_Cache_Inv',['../group__ARCH__CACHE.html#gad1f44512af00887dbf69b11b36c76e90',1,'arch_cache.h']]],
-  ['arch_5fcache_5fwb_2',['Arch_Cache_Wb',['../group__ARCH__CACHE.html#ga8c0981d0fcec630751f12c93e725c444',1,'arch_cache.h']]],
-  ['arch_5fcache_5fwbinv_3',['Arch_Cache_WbInv',['../group__ARCH__CACHE.html#ga6fa8e3b356afea44ec10aafcedfbf9ac',1,'arch_cache.h']]],
+  ['arch_5fcache_5finv_1',['Arch_Cache_Inv',['../group__ARCH__CACHE.html#gae3df99ad8eb76721a9fd3de75c0062d1',1,'arch_cache.h']]],
+  ['arch_5fcache_5fwb_2',['Arch_Cache_Wb',['../group__ARCH__CACHE.html#ga41da32ab3e86711992b6fafcd78f83ba',1,'arch_cache.h']]],
+  ['arch_5fcache_5fwbinv_3',['Arch_Cache_WbInv',['../group__ARCH__CACHE.html#ga584180985fefff415c35988f0e97cbf2',1,'arch_cache.h']]],
   ['arch_5fcounter_5fcalcdiff32_4',['Arch_Counter_CalcDiff32',['../group__ARCH__COUNTER.html#ga66088ace5859daf1a3ca120a0893b407',1,'arch_counter.h']]],
   ['arch_5fcounter_5finit_5',['Arch_Counter_Init',['../group__ARCH__COUNTER.html#ga5aa4958bae42daf53a0c8635a81c42b4',1,'arch_counter.h']]],
   ['arch_5fcounter_5fmsectocycles_6',['Arch_Counter_MsecToCycles',['../group__ARCH__COUNTER.html#gaf04c78a435aece7d799ddf766395f43f',1,'arch_counter.h']]],

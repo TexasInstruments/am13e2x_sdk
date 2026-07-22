@@ -46,7 +46,7 @@ SECTIONS
      * cryptographic boundary. */
 
     .header       : > SIGNATURE_HEADER
-    .intvecs      : > 0x80, RUN_START(__INT_VECS_START)
+    .intvecs      : > 0x80
 
     GROUP : LOAD = FLASH_BANK0 ,palign(8)
             RUN = RAM_C

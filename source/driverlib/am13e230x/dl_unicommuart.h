@@ -2919,7 +2919,7 @@ uint32_t DL_UART_drainRXFIFO(DL_UNICOMM_Inst_Regs *unicomm, uint8_t *buffer, uin
  *
  *  @return     Number of bytes written to the TX FIFO
  */
-uint32_t DL_UART_fillTXFIFO(DL_UNICOMM_Inst_Regs *unicomm, uint8_t *buffer, uint32_t count);
+uint32_t DL_UART_fillTXFIFO(DL_UNICOMM_Inst_Regs *unicomm, const uint8_t *buffer, uint32_t count);
 
 /**
  *  @brief      Enable UART interrupt for triggering the DMA receive event

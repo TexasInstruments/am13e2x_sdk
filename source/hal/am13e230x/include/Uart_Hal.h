@@ -43,11 +43,11 @@ extern "C" {
  * \ingroup HAL_AM13E230X
  *
  * For a given UART instance, the APIs to use depends on the TX or RX operation mode
- * selected during Uart_Hal_Init(). Only APIs valid in a operation mode should be used
+ * selected during Uart_Hal_Init(). Only APIs valid in an operation mode should be used
  * by the application, else behaviour is undefined.
  *
- * \note All transfer APIs are non-blocking unless specified otherwise, i.e they
- *       dont wait for the RX/TX operation to complete.
+ * \note All transfer APIs are non-blocking unless specified otherwise, i.e. they
+ *       do not wait for the RX/TX operation to complete.
  *
  * UART RX/TX APIs can be used in below operation modes
  * - Polling mode
@@ -62,11 +62,11 @@ extern "C" {
  * - Interrupt mode
  *   - APIs to use for data transfer Uart_Hal_TxInterrupt(), Uart_Hal_RxInterrupt()
  *   - APIs to use to cancel or abort a data transfer Uart_Hal_TxAbort(), Uart_Hal_RxAbort()
+ *   - Uart_Hal_InterruptHandler() MUST be registered to CPU interrupt line
+ *   - Uart_Hal_TxContinuePolling(), Uart_Hal_RxContinuePolling() should NOT be used
  *   - APIs to use to check for transfer completion,
  *     - Uart_Hal_TxCompleteCallback() or Uart_Hal_RxCompleteCallback() is called when the transfer
  *       completes
- *   - Uart_Hal_InterruptHandler() MUST be registered to CPU interrupt line
- *   - Uart_Hal_TxContinuePolling(), Uart_Hal_RxContinuePolling() should NOT be used
  *
  * - DMA
  *   - APIs to use for data transfer Uart_Hal_TxDma(), Uart_Hal_RxDma()
@@ -126,7 +126,7 @@ typedef enum
     UART_HAL_FLOWCONTROL_COUNT,   /**< Maximum enum value for bounds checking */
 } Uart_Hal_FlowControlType;
 
-/** \brief Parity type*/
+/** \brief Parity type */
 typedef enum
 {
     UART_HAL_PARITY_NONE,       /**< Selects None Parity */
@@ -137,7 +137,7 @@ typedef enum
     UART_HAL_PARITY_COUNT,      /**< Maximum enum value for bounds checking */
 } Uart_Hal_ParityType;
 
-/** \brief Size of data bits*/
+/** \brief Size of data bits */
 typedef enum
 {
     UART_HAL_DATASIZE_5_BITS, /**< Selects 5 Data Bits*/
@@ -147,7 +147,7 @@ typedef enum
     UART_HAL_DATASIZE_COUNT,  /**< Maximum enum value for bounds checking */
 } Uart_Hal_DataSizeType;
 
-/** \brief Number of stop bits*/
+/** \brief Number of stop bits */
 typedef enum
 {
     UART_HAL_STOPBITS_ONE,   /**< Selects 1 Stop Bits*/
@@ -161,8 +161,50 @@ typedef enum
     UART_HAL_STATE_UNCONFIGURED, /**< UART Module is unconfigured*/
     UART_HAL_STATE_READY,        /**< UART Module is initialized and ready for use*/
     UART_HAL_STATE_TRANSMIT,     /**< UART Module is transmitting out the data*/
-    UART_HAL_STATE_RECEIVE,      /**< UART Module is recieving in the data*/
+    UART_HAL_STATE_RECEIVE,      /**< UART Module is receiving data */
 } Uart_Hal_StateType;
+
+/** \brief TX status */
+typedef struct
+{
+    /** \brief Buffer from which TX is sending data */
+    const uint8 *BufferPtr;
+    /** \brief Size of data that needs to be TX'ed */
+    uint32       SizeInBytes;
+    /** \brief Size of data that is remaining to be TX'ed */
+    uint32       RemainingSizeInBytes;
+    /** \brief Is TX completed or still in progress */
+    boolean      IsTxComplete;
+    /** \brief Error code, this is a bit mask of errors, 0 means no error */
+    uint32       ErrorCodeMask;
+} Uart_Hal_TxStatusType;
+
+/** \brief RX status */
+typedef struct
+{
+    /** \brief Buffer into which RX is receiving data */
+    uint8  *BufferPtr;
+    /** \brief Size of data that needs to be RX'ed */
+    uint32  SizeInBytes;
+    /** \brief Size of data that is remaining to be RX'ed */
+    uint32  RemainingSizeInBytes;
+    /** \brief Is RX completed or still in progress */
+    boolean IsRxComplete;
+    /** \brief Error code, this is a bit mask of errors, 0 means no error
+     *
+     * In interrupt mode, it can have a bit mask of the following:
+     * - DL_UART_INTERRUPT_OVERRUN_ERROR
+     * - DL_UART_INTERRUPT_BREAK_ERROR
+     * - DL_UART_INTERRUPT_PARITY_ERROR
+     * - DL_UART_INTERRUPT_FRAMING_ERROR
+     * - DL_UART_INTERRUPT_RX_TIMEOUT_ERROR
+     * - DL_UART_INTERRUPT_NOISE_ERROR
+     *
+     * In DMA mode, it can additionally have a bit mask of the following:
+     * - DMA_IMASK_ADDRERR_SET
+     */
+    uint32  ErrorCodeMask;
+} Uart_Hal_RxStatusType;
 
 /** \brief UART HW initialization parameters */
 typedef struct
@@ -179,11 +221,11 @@ typedef struct
     Uart_Hal_DataSizeType      WordLength;
     /** \brief Stop bits */
     Uart_Hal_StopBitsType      StopBits;
-    /** \brief Select DMA instance for Rx*/
+    /** \brief Select DMA instance for RX */
     DMA_Regs                  *RxDmaInstance;
     /** \brief Select DMA channel for RX */
     uint32                     RxDmaChannel;
-    /** \brief Select DMA instance for TX*/
+    /** \brief Select DMA instance for TX */
     DMA_Regs                  *TxDmaInstance;
     /** \brief Select DMA channel for TX */
     uint32                     TxDmaChannel;
@@ -211,7 +253,7 @@ typedef struct
     /** \brief Holds the current state of the Uart RX Module */
     Uart_Hal_StateType    RxCurrentState;
     /** \brief Holds pointer to the tx buffer */
-    uint8                *TxBufferPtr;
+    const uint8          *TxBufferPtr;
     /** \brief Size of data that needs to be TX'ed */
     uint32                TxSizeInBytes;
     /** \brief Holds the remaining bytes to be sent of tx Buffer */
@@ -222,57 +264,15 @@ typedef struct
     uint32                RxSizeInBytes;
     /** \brief Holds the remaining bytes to be sent of rx Buffer */
     uint32                RxRemainingSizeInBytes;
-    /** \brief Select DMA instance for Rx */
+    /** \brief Select DMA instance for RX */
     DMA_Regs             *RxDmaInstance;
-    /** \brief Select DMA channel For Rx */
+    /** \brief Select DMA channel for RX */
     uint32                RxDmaChannel;
-    /** \brief Select DMA instance for TX*/
+    /** \brief Select DMA instance for TX */
     DMA_Regs             *TxDmaInstance;
-    /** \brief Select DMA channel For Tx */
+    /** \brief Select DMA channel for TX */
     uint32                TxDmaChannel;
 } Uart_Hal_InstanceType;
-
-/** \brief TX status */
-typedef struct
-{
-    /** \brief buffer from which TX sending data */
-    uint8  *BufferPtr;
-    /** \brief Size of data that needs to be TX'ed */
-    uint32  SizeInBytes;
-    /** \brief Size of data that is remaining to be TX'ed */
-    uint32  RemainingSizeInBytes;
-    /** \brief Is TX completed or still in progress */
-    boolean IsTxComplete;
-    /** \brief Error code, this is a bit mask of errors, 0 means no error */
-    uint32  ErrorCodeMask;
-} Uart_Hal_TxStatusType;
-
-/** \brief RX status */
-typedef struct
-{
-    /** \brief buffer into which RX is receiving data */
-    uint8  *BufferPtr;
-    /** \brief Size of data that needs to be RX'ed */
-    uint32  SizeInBytes;
-    /** \brief Size of data that is remaining to be RX'ed */
-    uint32  RemainingSizeInBytes;
-    /** \brief Is RX completed or still in progress */
-    boolean IsRxComplete;
-    /** \brief Error code, this is a bit mask of errors, 0 means no error
-     *
-     * In interrupt mode, it can have a bit mask of the following:
-     * - DL_UART_INTERRUPT_OVERRUN_ERROR
-     * - DL_UART_INTERRUPT_BREAK_ERROR
-     * - DL_UART_INTERRUPT_PARITY_ERROR
-     * - DL_UART_INTERRUPT_FRAMING_ERROR
-     * - DL_UART_INTERRUPT_RX_TIMEOUT_ERROR
-     * - DL_UART_INTERRUPT_NOISE_ERROR
-     *
-     * In DMA mode, it can additionally have a bit mask of the following:
-     * - DMA_IMASK_ADDRERR_SET
-     */
-    uint32  ErrorCodeMask;
-} Uart_Hal_RxStatusType;
 
 /* ========================================================================== */
 /*                 Public Functions                                           */
@@ -291,7 +291,7 @@ sint32 Uart_Hal_Init(Uart_Hal_InstanceType *instancePtr, const Uart_Hal_InitPara
 /**
  * \brief Tx a buffer of data in polling mode
  */
-sint32 Uart_Hal_TxPolling(Uart_Hal_InstanceType *instancePtr, uint8 *bufferPtr, uint32 sizeInBytes);
+sint32 Uart_Hal_TxPolling(Uart_Hal_InstanceType *instancePtr, const uint8 *bufferPtr, uint32 sizeInBytes);
 
 /**
  * \brief Rx a buffer of data in polling mode
@@ -301,7 +301,7 @@ sint32 Uart_Hal_RxPolling(Uart_Hal_InstanceType *instancePtr, uint8 *bufferPtr, 
 /**
  * \brief Tx a buffer of data in interrupt mode
  */
-sint32 Uart_Hal_TxInterrupt(Uart_Hal_InstanceType *instancePtr, uint8 *bufferPtr, uint32 sizeInBytes);
+sint32 Uart_Hal_TxInterrupt(Uart_Hal_InstanceType *instancePtr, const uint8 *bufferPtr, uint32 sizeInBytes);
 
 /**
  * \brief Rx a buffer of data in interrupt mode
@@ -311,22 +311,12 @@ sint32 Uart_Hal_RxInterrupt(Uart_Hal_InstanceType *instancePtr, uint8 *bufferPtr
 /**
  * \brief Tx a buffer of data in DMA mode
  */
-sint32 Uart_Hal_TxDma(Uart_Hal_InstanceType *instancePtr, uint8 *bufferPtr, uint32 sizeInBytes);
+sint32 Uart_Hal_TxDma(Uart_Hal_InstanceType *instancePtr, const uint8 *bufferPtr, uint32 sizeInBytes);
 
 /**
  * \brief Rx a buffer of data in DMA mode
  */
 sint32 Uart_Hal_RxDma(Uart_Hal_InstanceType *instancePtr, uint8 *bufferPtr, uint32 sizeInBytes);
-
-/**
- * \brief Abort TX operation. Only valid in polling and interrupt mode
- */
-sint32 Uart_Hal_TxAbort(Uart_Hal_InstanceType *instancePtr);
-
-/**
- * \brief Abort RX operation. Only valid in polling and interrupt mode
- */
-sint32 Uart_Hal_RxAbort(Uart_Hal_InstanceType *instancePtr);
 
 /**
  * \brief Abort TX operation. Only valid in DMA mode
@@ -339,11 +329,21 @@ sint32 Uart_Hal_TxAbortDma(Uart_Hal_InstanceType *instancePtr);
 sint32 Uart_Hal_RxAbortDma(Uart_Hal_InstanceType *instancePtr);
 
 /**
+ * \brief Abort TX operation. Only valid in polling and interrupt mode
+ */
+sint32 Uart_Hal_TxAbort(Uart_Hal_InstanceType *instancePtr);
+
+/**
+ * \brief Abort RX operation. Only valid in polling and interrupt mode
+ */
+sint32 Uart_Hal_RxAbort(Uart_Hal_InstanceType *instancePtr);
+
+/**
  * \brief Continue TX polling and get transfer status. Only valid in polling mode.
  *
  * This function transmits remaining bytes to the FIFO and updates the status.
  *
- * If TX state is not UART_HAL_STATE_TRANSMIT, i.e transmit is not in progress then
+ * If TX state is not UART_HAL_STATE_TRANSMIT, i.e. transmit is not in progress then
  * UART_HAL_ERROR_UNSUPPORTED_FEATURE is returned.
  *
  */
@@ -354,24 +354,24 @@ sint32 Uart_Hal_TxContinuePolling(Uart_Hal_InstanceType *instancePtr, Uart_Hal_T
  *
  * This function reads available data from the FIFO into the buffer and updates the status.
  *
- * If RX state is not UART_HAL_STATE_RECEIVE, i.e receive is not in progress then
+ * If RX state is not UART_HAL_STATE_RECEIVE, i.e. receive is not in progress then
  * UART_HAL_ERROR_UNSUPPORTED_FEATURE is returned.
  *
  */
 sint32 Uart_Hal_RxContinuePolling(Uart_Hal_InstanceType *instancePtr, Uart_Hal_RxStatusType *statusPtr);
 
 /**
- * \brief Get the current status of TX
+ * \brief Get the current TX state
  */
 sint32 Uart_Hal_GetTxCurrentState(const Uart_Hal_InstanceType *instancePtr, Uart_Hal_StateType *statePtr);
 
 /**
- * \brief Get the current status of RX
+ * \brief Get the current RX state
  */
 sint32 Uart_Hal_GetRxCurrentState(const Uart_Hal_InstanceType *instancePtr, Uart_Hal_StateType *statePtr);
 
 /**
- * \brief Get current status of the Rx
+ * \brief Get the current RX transfer status
  */
 sint32 Uart_Hal_GetRxStatus(const Uart_Hal_InstanceType *instancePtr, Uart_Hal_RxStatusType *statusPtr);
 
@@ -404,7 +404,7 @@ sint32 Uart_Hal_DeInit(Uart_Hal_InstanceType *instancePtr);
 /**
  * \brief Interrupt handler.
  *
- * After Uart_Hal_Init(), A function should be registerd in NVIC which would then call this
+ * After Uart_Hal_Init(), a function should be registered in NVIC which would then call this
  * function. Do not register this function directly in NVIC. When polling is enabled as part of
  * Uart_Hal_Init(), the interrupt handler should not be registered.
  *

@@ -20,9 +20,9 @@ var searchData=
   ['uart_5fhal_5ftxabortdma_17',['Uart_Hal_TxAbortDma',['../group__UART__HAL__AM13E230X.html#gadd903cb0c3d9bf561d580d0855ab5f0c',1,'Uart_Hal.h']]],
   ['uart_5fhal_5ftxcompletecallback_18',['Uart_Hal_TxCompleteCallback',['../group__UART__HAL__AM13E230X.html#gafc831fa81dd3e1dec0ae122b6c1e5dad',1,'Uart_Hal.h']]],
   ['uart_5fhal_5ftxcontinuepolling_19',['Uart_Hal_TxContinuePolling',['../group__UART__HAL__AM13E230X.html#ga0befd1c89b61d50aa786ed4c1fb66f85',1,'Uart_Hal.h']]],
-  ['uart_5fhal_5ftxdma_20',['Uart_Hal_TxDma',['../group__UART__HAL__AM13E230X.html#ga25f4b3864d61c99a236d4cbb5efe9208',1,'Uart_Hal.h']]],
-  ['uart_5fhal_5ftxinterrupt_21',['Uart_Hal_TxInterrupt',['../group__UART__HAL__AM13E230X.html#ga100a5d3ff2fe23819ef7af1f0e2332e4',1,'Uart_Hal.h']]],
-  ['uart_5fhal_5ftxpolling_22',['Uart_Hal_TxPolling',['../group__UART__HAL__AM13E230X.html#ga3595e44aafa39a72e4b54b1dc5bc4a08',1,'Uart_Hal.h']]],
+  ['uart_5fhal_5ftxdma_20',['Uart_Hal_TxDma',['../group__UART__HAL__AM13E230X.html#ga74aaf49033021e8a9f226cfdb6597d27',1,'Uart_Hal.h']]],
+  ['uart_5fhal_5ftxinterrupt_21',['Uart_Hal_TxInterrupt',['../group__UART__HAL__AM13E230X.html#gaa7bb0914ba62e490ccde2c6b261d6763',1,'Uart_Hal.h']]],
+  ['uart_5fhal_5ftxpolling_22',['Uart_Hal_TxPolling',['../group__UART__HAL__AM13E230X.html#ga1084f5fcdc14ace08c07e78ab8ee08c8',1,'Uart_Hal.h']]],
   ['utils_5fdelay_5fms_23',['Utils_Delay_Ms',['../group__UTILS__DELAY.html#ga527f099ac1194ca6bd2ff0b2ddce3b3b',1,'utils_delay.h']]],
   ['utils_5fdelay_5fus_24',['Utils_Delay_Us',['../group__UTILS__DELAY.html#ga4207e088f15e693dc8ffae16ac05c69a',1,'utils_delay.h']]]
 ];

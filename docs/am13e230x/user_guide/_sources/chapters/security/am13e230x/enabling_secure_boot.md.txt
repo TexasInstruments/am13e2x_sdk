@@ -32,7 +32,7 @@ Once the device is in HSSE state and secure boot is enabled:
 This section describes how to enable secure boot for Code Composer Studio (CCS) projects. You have two
 options:
 
-1. **Modify the project specification file**: For a complete and automated setup, reference the `empty`
+1. **Modify the project specification file**: For a complete and automated setup, refer to the `empty`
    example's `example.projectspec` file. This file contains all the secure boot configuration that you can
    adapt for your own examples.
 
@@ -59,7 +59,32 @@ from the SDK:
 
 This signed linker script includes the necessary sections (`.header` and `.trailer`) for secure boot.
 
-### Step 3: Configure Post-Build Steps in CCS
+### Step 3: Add Signature Header and Trailer Definitions
+
+Add the signature header and trailer definitions to your application source code. These are placeholder
+sections that will be filled with actual signature data during the post-build process.
+
+Add the following code to your application (e.g., in `main.c` or a dedicated `app_cfg.h`):
+
+```c
+static const uint8_t App_SignatureHeader[128U] __attribute__((section(".header"), used)) = {
+    0x00U /* Dummy initialization — will be updated with actual header binary */
+};
+
+static const uint8_t App_SignatureTrailer[44U] __attribute__((section(".trailer"), used)) = {
+    0x00U /* Dummy initialization — will be updated with actual trailer binary */
+};
+```
+
+**Key points:**
+
+- The signature header is **128 bytes**
+- The signature trailer is **44 bytes**
+- These are placed in dedicated sections (`.header` and `.trailer`) via `__attribute__((section(...)))`
+- The `used` attribute ensures the symbols are preserved by the compiler
+- These placeholders will be replaced with actual signature data during the post-build signing process
+
+### Step 4: Configure Post-Build Steps in CCS
 
 Add the following post-build steps to your CCS project to sign the binary:
 
@@ -100,7 +125,7 @@ echo Finished building signed binary: 'my_project.out'
 4. **Update trailer**: Inserts the generated trailer into the `.trailer` section
 5. **Status message**: Prints completion message
 
-### Step 4: Build the Project
+### Step 5: Build the Project
 
 Once you have configured the post-build steps:
 
@@ -118,7 +143,7 @@ The post-build steps will generate the following files:
 - `mcuboot_trailer.bin` - The generated signature trailer
 - `<project_name>.out` - The final signed executable with header and trailer embedded
 
-### Step 5: Program the Signed Image to Device
+### Step 6: Program the Signed Image to Device
 
 After building the project with signing enabled, program the signed binary to the device using CCS
 Flash Plugin:
@@ -210,6 +235,10 @@ endforeach()
 - Replace `<board>` with your board variant (e.g., `lp`, `som`)
 - For SIGNED targets, a different linker script (`LINKER_SCRIPT_DEFAULT_SIGNED`) is used
 - The `ENABLE_SIGNING` compile definition is set for signed builds only
+  - Defined via `target_compile_definitions(${TARGET} PRIVATE ENABLE_SIGNING)`
+  - This creates the `ENABLE_SIGNING` preprocessor macro for use in source code
+  - Allows `#ifdef ENABLE_SIGNING` guards in your source code
+  - Only signed target builds receive this flag; unsigned targets do not
 - `ti_sdk_sign_executable()` handles the signing process
 
 ### Step 2: Add Signature Header and Trailer Definitions

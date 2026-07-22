@@ -70,9 +70,10 @@
 <li class="toctree-l3"><a class="reference internal" href="#ccs-project-configuration">CCS Project Configuration</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#step-1-import-the-project-in-ccs">Step 1: Import the Project in CCS</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#step-2-update-the-linker-command-file">Step 2: Update the Linker Command File</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#step-3-configure-post-build-steps-in-ccs">Step 3: Configure Post-Build Steps in CCS</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#step-4-build-the-project">Step 4: Build the Project</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#step-5-program-the-signed-image-to-device">Step 5: Program the Signed Image to Device</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-3-add-signature-header-and-trailer-definitions">Step 3: Add Signature Header and Trailer Definitions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-4-configure-post-build-steps-in-ccs">Step 4: Configure Post-Build Steps in CCS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-5-build-the-project">Step 5: Build the Project</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#step-6-program-the-signed-image-to-device">Step 6: Program the Signed Image to Device</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#cmake-based-build-configuration">CMake-Based Build Configuration</a><ul>
@@ -155,7 +156,7 @@
 <p>This section describes how to enable secure boot for Code Composer Studio (CCS) projects. You have two
 options:</p>
 <ol class="arabic simple">
-<li><p><strong>Modify the project specification file</strong>: For a complete and automated setup, reference the <code class="docutils literal notranslate"><span class="pre">empty</span></code>
+<li><p><strong>Modify the project specification file</strong>: For a complete and automated setup, refer to the <code class="docutils literal notranslate"><span class="pre">empty</span></code>
 example’s <code class="docutils literal notranslate"><span class="pre">example.projectspec</span></code> file. This file contains all the secure boot configuration that you can
 adapt for your own examples.</p></li>
 <li><p><strong>Manual configuration</strong>: Follow the steps below to manually configure your project without modifying
@@ -180,8 +181,31 @@ from the SDK:</p>
 </div>
 <p>This signed linker script includes the necessary sections (<code class="docutils literal notranslate"><span class="pre">.header</span></code> and <code class="docutils literal notranslate"><span class="pre">.trailer</span></code>) for secure boot.</p>
 </section>
-<section id="step-3-configure-post-build-steps-in-ccs">
-<h3>Step 3: Configure Post-Build Steps in CCS<a class="headerlink" href="#step-3-configure-post-build-steps-in-ccs" title="Link to this heading"></a></h3>
+<section id="step-3-add-signature-header-and-trailer-definitions">
+<h3>Step 3: Add Signature Header and Trailer Definitions<a class="headerlink" href="#step-3-add-signature-header-and-trailer-definitions" title="Link to this heading"></a></h3>
+<p>Add the signature header and trailer definitions to your application source code. These are placeholder
+sections that will be filled with actual signature data during the post-build process.</p>
+<p>Add the following code to your application (e.g., in <code class="docutils literal notranslate"><span class="pre">main.c</span></code> or a dedicated <code class="docutils literal notranslate"><span class="pre">app_cfg.h</span></code>):</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">App_SignatureHeader</span><span class="p">[</span><span class="mi">128U</span><span class="p">]</span><span class="w"> </span><span class="n">__attribute__</span><span class="p">((</span><span class="n">section</span><span class="p">(</span><span class="s">&quot;.header&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">used</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mh">0x00U</span><span class="w"> </span><span class="cm">/* Dummy initialization — will be updated with actual header binary */</span>
+<span class="p">};</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">App_SignatureTrailer</span><span class="p">[</span><span class="mi">44U</span><span class="p">]</span><span class="w"> </span><span class="n">__attribute__</span><span class="p">((</span><span class="n">section</span><span class="p">(</span><span class="s">&quot;.trailer&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">used</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mh">0x00U</span><span class="w"> </span><span class="cm">/* Dummy initialization — will be updated with actual trailer binary */</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p><strong>Key points:</strong></p>
+<ul class="simple">
+<li><p>The signature header is <strong>128 bytes</strong></p></li>
+<li><p>The signature trailer is <strong>44 bytes</strong></p></li>
+<li><p>These are placed in dedicated sections (<code class="docutils literal notranslate"><span class="pre">.header</span></code> and <code class="docutils literal notranslate"><span class="pre">.trailer</span></code>) via <code class="docutils literal notranslate"><span class="pre">__attribute__((section(...)))</span></code></p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">used</span></code> attribute ensures the symbols are preserved by the compiler</p></li>
+<li><p>These placeholders will be replaced with actual signature data during the post-build signing process</p></li>
+</ul>
+</section>
+<section id="step-4-configure-post-build-steps-in-ccs">
+<h3>Step 4: Configure Post-Build Steps in CCS<a class="headerlink" href="#step-4-configure-post-build-steps-in-ccs" title="Link to this heading"></a></h3>
 <p>Add the following post-build steps to your CCS project to sign the binary:</p>
 <ol class="arabic simple">
 <li><p>Right-click on your project in CCS</p></li>
@@ -219,8 +243,8 @@ ti-cst-sign-binary<span class="w"> </span>--binary<span class="w"> </span>my_pro
 <li><p><strong>Status message</strong>: Prints completion message</p></li>
 </ol>
 </section>
-<section id="step-4-build-the-project">
-<h3>Step 4: Build the Project<a class="headerlink" href="#step-4-build-the-project" title="Link to this heading"></a></h3>
+<section id="step-5-build-the-project">
+<h3>Step 5: Build the Project<a class="headerlink" href="#step-5-build-the-project" title="Link to this heading"></a></h3>
 <p>Once you have configured the post-build steps:</p>
 <ol class="arabic simple">
 <li><p>Right-click on your project in CCS</p></li>
@@ -239,8 +263,8 @@ ti-cst-sign-binary<span class="w"> </span>--binary<span class="w"> </span>my_pro
 </ul>
 </section>
 </section>
-<section id="step-5-program-the-signed-image-to-device">
-<h3>Step 5: Program the Signed Image to Device<a class="headerlink" href="#step-5-program-the-signed-image-to-device" title="Link to this heading"></a></h3>
+<section id="step-6-program-the-signed-image-to-device">
+<h3>Step 6: Program the Signed Image to Device<a class="headerlink" href="#step-6-program-the-signed-image-to-device" title="Link to this heading"></a></h3>
 <p>After building the project with signing enabled, program the signed binary to the device using CCS
 Flash Plugin:</p>
 <ol class="arabic simple">
@@ -328,7 +352,14 @@ Flash Plugin:</p>
 <li><p>Replace <code class="docutils literal notranslate"><span class="pre">&lt;example_name&gt;</span></code> with your example name (e.g., <code class="docutils literal notranslate"><span class="pre">gpio_output_toggle</span></code>)</p></li>
 <li><p>Replace <code class="docutils literal notranslate"><span class="pre">&lt;board&gt;</span></code> with your board variant (e.g., <code class="docutils literal notranslate"><span class="pre">lp</span></code>, <code class="docutils literal notranslate"><span class="pre">som</span></code>)</p></li>
 <li><p>For SIGNED targets, a different linker script (<code class="docutils literal notranslate"><span class="pre">LINKER_SCRIPT_DEFAULT_SIGNED</span></code>) is used</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">ENABLE_SIGNING</span></code> compile definition is set for signed builds only</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">ENABLE_SIGNING</span></code> compile definition is set for signed builds only</p>
+<ul>
+<li><p>Defined via <code class="docutils literal notranslate"><span class="pre">target_compile_definitions(${TARGET}</span> <span class="pre">PRIVATE</span> <span class="pre">ENABLE_SIGNING)</span></code></p></li>
+<li><p>This creates the <code class="docutils literal notranslate"><span class="pre">ENABLE_SIGNING</span></code> preprocessor macro for use in source code</p></li>
+<li><p>Allows <code class="docutils literal notranslate"><span class="pre">#ifdef</span> <span class="pre">ENABLE_SIGNING</span></code> guards in your source code</p></li>
+<li><p>Only signed target builds receive this flag; unsigned targets do not</p></li>
+</ul>
+</li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ti_sdk_sign_executable()</span></code> handles the signing process</p></li>
 </ul>
 </section>

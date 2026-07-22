@@ -1,5 +1,19 @@
 var group__UART__HAL__AM13E230X =
 [
+    [ "Uart_Hal_TxStatusType", "structUart__Hal__TxStatusType.html", [
+      [ "BufferPtr", "structUart__Hal__TxStatusType.html#ad127a5cfab07190f9f0ea5e32b40722e", null ],
+      [ "ErrorCodeMask", "structUart__Hal__TxStatusType.html#a481db5f75c74aea773923b1372bf9c30", null ],
+      [ "IsTxComplete", "structUart__Hal__TxStatusType.html#ad446f306756689e0ac4208efcafe5e63", null ],
+      [ "RemainingSizeInBytes", "structUart__Hal__TxStatusType.html#a84bff37e7e46a18d65575ba2aa9752e6", null ],
+      [ "SizeInBytes", "structUart__Hal__TxStatusType.html#ad3132b89b50eee1ab84e0bed0c7dd64d", null ]
+    ] ],
+    [ "Uart_Hal_RxStatusType", "structUart__Hal__RxStatusType.html", [
+      [ "BufferPtr", "structUart__Hal__RxStatusType.html#adfccbbab89f1f941a976c40667b79f96", null ],
+      [ "ErrorCodeMask", "structUart__Hal__RxStatusType.html#a0d3ce3fc49fbafee76c1ca06b90a8fe5", null ],
+      [ "IsRxComplete", "structUart__Hal__RxStatusType.html#a991763f27e6aeffe9f31a07e62ab0c60", null ],
+      [ "RemainingSizeInBytes", "structUart__Hal__RxStatusType.html#aadb3e5a2df3c173909eb1291cec48805", null ],
+      [ "SizeInBytes", "structUart__Hal__RxStatusType.html#a8dc3ccc47e1b753d785a09a90de0186e", null ]
+    ] ],
     [ "Uart_Hal_InitParamsType", "structUart__Hal__InitParamsType.html", [
       [ "BaudRateBps", "structUart__Hal__InitParamsType.html#ae5a89172018132d068ccab04eca9d3b2", null ],
       [ "DivideRatio", "structUart__Hal__InitParamsType.html#ae121b0b624efaada1e54e78d9b9d181f", null ],
@@ -25,27 +39,13 @@ var group__UART__HAL__AM13E230X =
       [ "RxDmaInstance", "structUart__Hal__InstanceType.html#a0db245812bff41cb7dbf2a7baf3c5883", null ],
       [ "RxRemainingSizeInBytes", "structUart__Hal__InstanceType.html#a312f7106834ca8a5cbabe929f22a47fb", null ],
       [ "RxSizeInBytes", "structUart__Hal__InstanceType.html#aca186114c8938f882f7aee4600582525", null ],
-      [ "TxBufferPtr", "structUart__Hal__InstanceType.html#ae1900fa6ce73002ad0a9c9ada6dcd8cc", null ],
+      [ "TxBufferPtr", "structUart__Hal__InstanceType.html#a34046796a2c905aee356d0a0b98cacd9", null ],
       [ "TxCurrentState", "structUart__Hal__InstanceType.html#ad2b70f57d094734956aa5593a6f03c8a", null ],
       [ "TxDmaChannel", "structUart__Hal__InstanceType.html#a351437b155eb4374c9f4b99026a0af63", null ],
       [ "TxDmaInstance", "structUart__Hal__InstanceType.html#a5002b6dbd74eea283d459c50d605b8a7", null ],
       [ "TxRemainingSizeInBytes", "structUart__Hal__InstanceType.html#aeda8cceb74f4d108a5020e01b856e2dd", null ],
       [ "TxSizeInBytes", "structUart__Hal__InstanceType.html#a1daeb0f3d53df056c4e9a638f341e496", null ],
       [ "UserArgsPtr", "structUart__Hal__InstanceType.html#ac58c0cb9e4ab768b1c498d0e80e32bb2", null ]
-    ] ],
-    [ "Uart_Hal_TxStatusType", "structUart__Hal__TxStatusType.html", [
-      [ "BufferPtr", "structUart__Hal__TxStatusType.html#ad932ab8719714540a8e70da89cb6d1c1", null ],
-      [ "ErrorCodeMask", "structUart__Hal__TxStatusType.html#a481db5f75c74aea773923b1372bf9c30", null ],
-      [ "IsTxComplete", "structUart__Hal__TxStatusType.html#ad446f306756689e0ac4208efcafe5e63", null ],
-      [ "RemainingSizeInBytes", "structUart__Hal__TxStatusType.html#a84bff37e7e46a18d65575ba2aa9752e6", null ],
-      [ "SizeInBytes", "structUart__Hal__TxStatusType.html#ad3132b89b50eee1ab84e0bed0c7dd64d", null ]
-    ] ],
-    [ "Uart_Hal_RxStatusType", "structUart__Hal__RxStatusType.html", [
-      [ "BufferPtr", "structUart__Hal__RxStatusType.html#adfccbbab89f1f941a976c40667b79f96", null ],
-      [ "ErrorCodeMask", "structUart__Hal__RxStatusType.html#a0d3ce3fc49fbafee76c1ca06b90a8fe5", null ],
-      [ "IsRxComplete", "structUart__Hal__RxStatusType.html#a991763f27e6aeffe9f31a07e62ab0c60", null ],
-      [ "RemainingSizeInBytes", "structUart__Hal__RxStatusType.html#aadb3e5a2df3c173909eb1291cec48805", null ],
-      [ "SizeInBytes", "structUart__Hal__RxStatusType.html#a8dc3ccc47e1b753d785a09a90de0186e", null ]
     ] ],
     [ "UART_HAL_ERROR_HW_BUSY", "group__UART__HAL__AM13E230X.html#ga10266f2dbc7bfc59589c5b7a9adc7a78", null ],
     [ "UART_HAL_ERROR_INVALID_INSTANCE", "group__UART__HAL__AM13E230X.html#ga37a6d4b405ec80928165acced577bc1f", null ],
@@ -105,7 +105,7 @@ var group__UART__HAL__AM13E230X =
     [ "Uart_Hal_TxAbortDma", "group__UART__HAL__AM13E230X.html#gadd903cb0c3d9bf561d580d0855ab5f0c", null ],
     [ "Uart_Hal_TxCompleteCallback", "group__UART__HAL__AM13E230X.html#gafc831fa81dd3e1dec0ae122b6c1e5dad", null ],
     [ "Uart_Hal_TxContinuePolling", "group__UART__HAL__AM13E230X.html#ga0befd1c89b61d50aa786ed4c1fb66f85", null ],
-    [ "Uart_Hal_TxDma", "group__UART__HAL__AM13E230X.html#ga25f4b3864d61c99a236d4cbb5efe9208", null ],
-    [ "Uart_Hal_TxInterrupt", "group__UART__HAL__AM13E230X.html#ga100a5d3ff2fe23819ef7af1f0e2332e4", null ],
-    [ "Uart_Hal_TxPolling", "group__UART__HAL__AM13E230X.html#ga3595e44aafa39a72e4b54b1dc5bc4a08", null ]
+    [ "Uart_Hal_TxDma", "group__UART__HAL__AM13E230X.html#ga74aaf49033021e8a9f226cfdb6597d27", null ],
+    [ "Uart_Hal_TxInterrupt", "group__UART__HAL__AM13E230X.html#gaa7bb0914ba62e490ccde2c6b261d6763", null ],
+    [ "Uart_Hal_TxPolling", "group__UART__HAL__AM13E230X.html#ga1084f5fcdc14ace08c07e78ab8ee08c8", null ]
 ];

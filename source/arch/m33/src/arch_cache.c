@@ -49,24 +49,24 @@
 /*                 Public Functions                                           */
 /* ========================================================================== */
 
-void Arch_Cache_Wb(uintptr_t addr, size_t sizeBytes)
+void Arch_Cache_Wb(const void *addrPtr, uint32_t sizeBytes)
 {
     /* Not supported */
-    (void)addr;
+    (void)addrPtr;
     (void)sizeBytes;
 }
 
-void Arch_Cache_Inv(uintptr_t addr, size_t sizeBytes)
+void Arch_Cache_Inv(const void *addrPtr, uint32_t sizeBytes)
 {
     /* Not supported */
-    (void)addr;
+    (void)addrPtr;
     (void)sizeBytes;
 }
 
-void Arch_Cache_WbInv(uintptr_t addr, size_t sizeBytes)
+void Arch_Cache_WbInv(const void *addrPtr, uint32_t sizeBytes)
 {
     /* Not supported */
-    (void)addr;
+    (void)addrPtr;
     (void)sizeBytes;
 }
 

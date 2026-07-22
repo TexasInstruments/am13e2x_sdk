@@ -305,7 +305,7 @@ sint32 Uart_Hal_DeInit(Uart_Hal_InstanceType* instancePtr)
     return status;
 }
 
-sint32 Uart_Hal_TxPolling(Uart_Hal_InstanceType* instancePtr, uint8* bufferPtr, uint32 sizeInBytes)
+sint32 Uart_Hal_TxPolling(Uart_Hal_InstanceType* instancePtr, const uint8* bufferPtr, uint32 sizeInBytes)
 {
     sint32 status;
 
@@ -532,7 +532,7 @@ sint32 Uart_Hal_GetRxCurrentState(const Uart_Hal_InstanceType* instancePtr, Uart
     return status;
 }
 
-sint32 Uart_Hal_TxInterrupt(Uart_Hal_InstanceType* instancePtr, uint8* bufferPtr, uint32 sizeInBytes)
+sint32 Uart_Hal_TxInterrupt(Uart_Hal_InstanceType* instancePtr, const uint8* bufferPtr, uint32 sizeInBytes)
 {
     sint32                status;
     uint32                txSentBytes;
@@ -630,7 +630,7 @@ sint32 Uart_Hal_RxInterrupt(Uart_Hal_InstanceType* instancePtr, uint8* bufferPtr
     return status;
 }
 
-sint32 Uart_Hal_TxDma(Uart_Hal_InstanceType* instancePtr, uint8* bufferPtr, uint32 sizeInBytes)
+sint32 Uart_Hal_TxDma(Uart_Hal_InstanceType* instancePtr, const uint8* bufferPtr, uint32 sizeInBytes)
 {
     sint32                status;
     DL_UNICOMM_Inst_Regs* unicomm;
@@ -990,7 +990,7 @@ void Uart_Hal_InterruptHandler(Uart_Hal_InstanceType* instancePtr)
             case DL_UART_IIDX_TX:
                 if (instancePtr->TxRemainingSizeInBytes > 0U)
                 {
-                    uint8* buff =
+                    const uint8* buff =
                         instancePtr->TxBufferPtr + (instancePtr->TxSizeInBytes - instancePtr->TxRemainingSizeInBytes);
                     uint32 sentBytes = DL_UART_fillTXFIFO(unicomm, buff, instancePtr->TxRemainingSizeInBytes);
                     instancePtr->TxRemainingSizeInBytes -= sentBytes;
@@ -1205,7 +1205,7 @@ static void Uart_Hal_ReceiveTillFifoEmptyOrDataOver(Uart_Hal_InstanceType* insta
 static void Uart_Hal_TransmitRemainingBytes(Uart_Hal_InstanceType* instancePtr)
 {
     DL_UNICOMM_Inst_Regs* unicomm = instancePtr->HwRegsPtr;
-    uint8*                buffPtr;
+    const uint8*          buffPtr;
     while (!DL_UART_isTXFIFOFull(unicomm) && (instancePtr->TxRemainingSizeInBytes) > 0U)
     {
         /* Transmit byte wise */

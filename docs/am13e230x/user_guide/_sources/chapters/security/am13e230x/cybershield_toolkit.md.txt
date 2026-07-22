@@ -84,6 +84,22 @@ and transition from HSFS to HSSE state.
 ti-cst-encode-keys key1.bin key2.bin key3.bin key4.bin -o payload.bin
 ```
 
+**Key File Paths (Mandatory):**
+
+- `key1.bin` — Path to the first 128-bit AES-CMAC key file
+- `key2.bin` — Path to the second 128-bit AES-CMAC key file
+- `key3.bin` — Path to the third 128-bit AES-CMAC key file
+- `key4.bin` — Path to the fourth 128-bit AES-CMAC key file
+
+You must provide the full paths to all four key files. These are required inputs to the `ti-cst-encode-keys`
+command.
+
+**Output:**
+
+- `payload.bin` — BCH-encoded 72-byte provisioning payload file that will be programmed into device OTP
+  memory. This file is generated from the four key files using BCH(288,261,7) error correction encoding
+  and contains all four keys in encoded format for secure storage on the device.
+
 **STEP 2: Program device with payload:**
 
 ```bash

@@ -24,6 +24,12 @@ if(EXISTS ${CMAKE_SOURCE_DIR}/cmake/ti_sdk_internal.cmake)
     include(${CMAKE_SOURCE_DIR}/cmake/ti_sdk_internal.cmake)
 endif()
 
+if(${TI_SDK_INCLUDE_TEST_IN_PACKAGE})
+    if(${TI_SDK_CMAKE_BUILD_EXE_TARGETS})
+        add_subdirectory(test)
+    endif()
+endif()
+
 if(${TI_SDK_CMAKE_BUILD_EXE_TARGETS})
     add_subdirectory(examples)
     if(EXISTS ${CMAKE_SOURCE_DIR}/solutions/)

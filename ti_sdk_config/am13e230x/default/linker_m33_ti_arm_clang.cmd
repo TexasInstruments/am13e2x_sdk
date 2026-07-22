@@ -34,7 +34,7 @@ MEMORY
 SECTIONS
 {
 
-    .intvecs      : > 0, RUN_START(__INT_VECS_START)
+    .intvecs      : > 0
     .text         : > FLASH_BANK0 | FLASH_BANK1, palign(8)
     .cinit        : > FLASH_BANK0, palign(8)
     .rodata       : > FLASH_BANK0, palign(8)

@@ -391,7 +391,7 @@ var group__DL__UNICOMMUART__AM13E230X =
     [ "DL_UART_enablePower", "group__DL__UNICOMMUART__AM13E230X.html#ga8b1dcd6b179076e66416da3ef0a2208c", null ],
     [ "DL_UART_enableSendIdlePattern", "group__DL__UNICOMMUART__AM13E230X.html#ga239b5baac54b38ddb7d614fc043e1925", null ],
     [ "DL_UART_enableTransmitPinManualControl", "group__DL__UNICOMMUART__AM13E230X.html#ga12953140a72f59d3ceb37f17314cff8b", null ],
-    [ "DL_UART_fillTXFIFO", "group__DL__UNICOMMUART__AM13E230X.html#ga6e53df9b1e2f4c4ee66e8c5bb6d47b11", null ],
+    [ "DL_UART_fillTXFIFO", "group__DL__UNICOMMUART__AM13E230X.html#ga94da422b2b390734fd5780b49c7f1128", null ],
     [ "DL_UART_getAddress", "group__DL__UNICOMMUART__AM13E230X.html#ga4fd95404030ac30a0d01f38cb5521486", null ],
     [ "DL_UART_getAddressMask", "group__DL__UNICOMMUART__AM13E230X.html#gadb3eae35b03c91ff7d7a0344a8101c5c", null ],
     [ "DL_UART_getClockConfig", "group__DL__UNICOMMUART__AM13E230X.html#gaf55d860bb673dfb4e1d539fb27b396b6", null ],

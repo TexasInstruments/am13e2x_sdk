@@ -171,7 +171,7 @@ uint32_t DL_UART_drainRXFIFO(DL_UNICOMM_Inst_Regs *unicomm, uint8_t *buffer, uin
     return i;
 }
 
-uint32_t DL_UART_fillTXFIFO(DL_UNICOMM_Inst_Regs *unicomm, uint8_t *buffer, uint32_t count)
+uint32_t DL_UART_fillTXFIFO(DL_UNICOMM_Inst_Regs *unicomm, const uint8_t *buffer, uint32_t count)
 {
     uint32_t i;
     for (i = 0; i < count; i++)
