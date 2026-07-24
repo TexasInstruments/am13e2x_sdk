@@ -295,6 +295,7 @@ sint32 Dap_StartSensorStream(Dap_InstanceType *instancePtr, const uint16 *sample
     uint32                    i;
     uint32                    totalPayloadLen;
     Dap_StreamingContextType *ctxPtr;
+    Dap_Link_InstanceType    *linkInstancePtr;
 
     if (instancePtr == NULL_PTR)
     {
@@ -361,7 +362,8 @@ sint32 Dap_StartSensorStream(Dap_InstanceType *instancePtr, const uint16 *sample
             }
         }
 
-        retVal = Dap_Core_SendStreamHeader(&instancePtr->LinkInstance, (uint8)channel, totalPayloadLen);
+        linkInstancePtr = &instancePtr->LinkInstance;
+        retVal          = Dap_Core_SendStreamHeader(linkInstancePtr, (uint8)channel, totalPayloadLen);
 
         if (retVal == DAP_ERROR_NONE)
         {
@@ -380,6 +382,7 @@ sint32 Dap_StreamSensorSample(Dap_InstanceType *instancePtr, uint8 sensorIndex, 
     uint32                    packetIdx;
     uint8                     sensorId;
     Dap_StreamingContextType *ctxPtr;
+    Dap_Link_InstanceType    *linkInstancePtr;
 
     if (instancePtr == NULL_PTR)
     {
@@ -453,7 +456,8 @@ sint32 Dap_StreamSensorSample(Dap_InstanceType *instancePtr, uint8 sensorIndex, 
 
     if (retVal == DAP_ERROR_NONE)
     {
-        retVal = Dap_Core_SendStreamSample(&instancePtr->LinkInstance, samplePacket, packetIdx);
+        linkInstancePtr = &instancePtr->LinkInstance;
+        retVal          = Dap_Core_SendStreamSample(linkInstancePtr, samplePacket, packetIdx);
     }
 
     if (retVal == DAP_ERROR_NONE)
@@ -488,6 +492,7 @@ sint32 Dap_StopSensorStream(Dap_InstanceType *instancePtr)
 {
     sint32                    retVal = DAP_ERROR_NONE;
     Dap_StreamingContextType *ctxPtr;
+    Dap_Link_InstanceType    *linkInstancePtr;
 
     if (instancePtr == NULL_PTR)
     {
@@ -508,7 +513,8 @@ sint32 Dap_StopSensorStream(Dap_InstanceType *instancePtr)
 
         if (ctxPtr->HeaderSent == TRUE)
         {
-            retVal = Dap_Core_SendStreamEnd(&instancePtr->LinkInstance);
+            linkInstancePtr = &instancePtr->LinkInstance;
+            retVal          = Dap_Core_SendStreamEnd(linkInstancePtr);
 
             ctxPtr->HeaderSent         = FALSE;
             ctxPtr->CurrentSampleCount = 0U;

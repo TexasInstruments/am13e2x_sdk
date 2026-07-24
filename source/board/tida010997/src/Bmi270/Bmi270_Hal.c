@@ -618,6 +618,7 @@ sint32 Bmi270_Hal_SetSensorEnable(Bmi270_Hal_SensorType sensorEnable)
 sint32 Bmi270_Hal_GetChipId(uint8 *chipIdPtr)
 {
     sint32 retVal = BMI270_HAL_ERROR_NONE;
+    uint8  chipId;
 
 #if BMI270_HAL_CFG_ERROR_CHECK == STD_ON
     if (chipIdPtr == NULL_PTR)
@@ -632,7 +633,12 @@ sint32 Bmi270_Hal_GetChipId(uint8 *chipIdPtr)
 
     if (retVal == BMI270_HAL_ERROR_NONE)
     {
-        retVal = Bmi270_ReadRegister(BMI270_REG_CHIP_ID, chipIdPtr, 1U);
+        retVal = Bmi270_ReadRegister(BMI270_REG_CHIP_ID, &chipId, 1U);
+    }
+
+    if (retVal == BMI270_HAL_ERROR_NONE)
+    {
+        *chipIdPtr = chipId;
     }
 
     return retVal;
