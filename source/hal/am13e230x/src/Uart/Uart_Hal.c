@@ -62,34 +62,34 @@ static DL_DMA_TRIGGER_SOURCE Uart_Hal_GetDmaRxTriggerSrc(Uart_Hal_InstanceType* 
 /*                 Private Variable Declaration                               */
 /* ========================================================================== */
 
-static const DL_UART_FLOW_CONTROL Uart_Hal_DL_FlowControlMap[UART_HAL_FLOWCONTROL_COUNT] = {
-    DL_UART_FLOW_CONTROL_NONE,   /* UART_HAL_FLOWCONTROL_NONE */
-    DL_UART_FLOW_CONTROL_RTS,    /* UART_HAL_FLOWCONTROL_RTS */
-    DL_UART_FLOW_CONTROL_CTS,    /* UART_HAL_FLOWCONTROL_CTS */
-    DL_UART_FLOW_CONTROL_RTS_CTS /* UART_HAL_FLOWCONTROL_RTS_CTS */
+static const DL_UART_FLOW_CONTROL Uart_Hal_DL_FlowControlMap[UART_HAL_FLOWCONTROL_TYPE_COUNT] = {
+    [UART_HAL_FLOWCONTROL_NONE]    = DL_UART_FLOW_CONTROL_NONE,
+    [UART_HAL_FLOWCONTROL_RTS]     = DL_UART_FLOW_CONTROL_RTS,
+    [UART_HAL_FLOWCONTROL_CTS]     = DL_UART_FLOW_CONTROL_CTS,
+    [UART_HAL_FLOWCONTROL_RTS_CTS] = DL_UART_FLOW_CONTROL_RTS_CTS,
 };
 
 /* Parity mapping array */
-static const DL_UART_PARITY Uart_Hal_DL_ParityMap[UART_HAL_PARITY_COUNT] = {
-    DL_UART_PARITY_NONE,      /* UART_HAL_PARITY_NONE */
-    DL_UART_PARITY_EVEN,      /* UART_HAL_PARITY_EVEN */
-    DL_UART_PARITY_ODD,       /* UART_HAL_PARITY_ODD */
-    DL_UART_PARITY_STICK_ONE, /* UART_HAL_PARITY_STICK_ONE */
-    DL_UART_PARITY_STICK_ZERO /* UART_HAL_PARITY_STICK_ZERO */
+static const DL_UART_PARITY Uart_Hal_DL_ParityMap[UART_HAL_PARITY_TYPE_COUNT] = {
+    [UART_HAL_PARITY_NONE]       = DL_UART_PARITY_NONE,
+    [UART_HAL_PARITY_EVEN]       = DL_UART_PARITY_EVEN,
+    [UART_HAL_PARITY_ODD]        = DL_UART_PARITY_ODD,
+    [UART_HAL_PARITY_STICK_ONE]  = DL_UART_PARITY_STICK_ONE,
+    [UART_HAL_PARITY_STICK_ZERO] = DL_UART_PARITY_STICK_ZERO,
 };
 
 /* Word length mapping array */
-static const DL_UART_WORD_LENGTH Uart_Hal_DL_WordLengthMap[UART_HAL_DATASIZE_COUNT] = {
-    DL_UART_WORD_LENGTH_5_BITS, /* UART_HAL_DATASIZE_5_BITS */
-    DL_UART_WORD_LENGTH_6_BITS, /* UART_HAL_DATASIZE_6_BITS */
-    DL_UART_WORD_LENGTH_7_BITS, /* UART_HAL_DATASIZE_7_BITS */
-    DL_UART_WORD_LENGTH_8_BITS  /* UART_HAL_DATASIZE_8_BITS */
+static const DL_UART_WORD_LENGTH Uart_Hal_DL_WordLengthMap[UART_HAL_DATASIZE_TYPE_COUNT] = {
+    [UART_HAL_DATASIZE_5_BITS] = DL_UART_WORD_LENGTH_5_BITS,
+    [UART_HAL_DATASIZE_6_BITS] = DL_UART_WORD_LENGTH_6_BITS,
+    [UART_HAL_DATASIZE_7_BITS] = DL_UART_WORD_LENGTH_7_BITS,
+    [UART_HAL_DATASIZE_8_BITS] = DL_UART_WORD_LENGTH_8_BITS,
 };
 
 /* Stop bits mapping array */
-static const DL_UART_STOP_BITS Uart_Hal_DL_StopBitsMap[UART_HAL_STOPBITS_COUNT] = {
-    DL_UART_STOP_BITS_ONE, /* UART_HAL_STOPBITS_ONE */
-    DL_UART_STOP_BITS_TWO  /* UART_HAL_STOPBITS_TWO */
+static const DL_UART_STOP_BITS Uart_Hal_DL_StopBitsMap[UART_HAL_STOPBITS_TYPE_COUNT] = {
+    [UART_HAL_STOPBITS_ONE] = DL_UART_STOP_BITS_ONE,
+    [UART_HAL_STOPBITS_TWO] = DL_UART_STOP_BITS_TWO,
 };
 
 /* ========================================================================== */
@@ -151,7 +151,7 @@ sint32 Uart_Hal_Init(Uart_Hal_InstanceType* instancePtr, const Uart_Hal_InitPara
 
     if (UART_HAL_ERROR_NONE == status)
     {
-        if (paramsPtr->FlowControl < UART_HAL_FLOWCONTROL_COUNT)
+        if (paramsPtr->FlowControl < UART_HAL_FLOWCONTROL_TYPE_COUNT)
         {
             flowControl = Uart_Hal_DL_FlowControlMap[paramsPtr->FlowControl];
         }
@@ -160,7 +160,7 @@ sint32 Uart_Hal_Init(Uart_Hal_InstanceType* instancePtr, const Uart_Hal_InitPara
             status = UART_HAL_ERROR_INVALID_PARAMS;
         }
 
-        if ((status == UART_HAL_ERROR_NONE) && (paramsPtr->Parity < UART_HAL_PARITY_COUNT))
+        if ((status == UART_HAL_ERROR_NONE) && (paramsPtr->Parity < UART_HAL_PARITY_TYPE_COUNT))
         {
             parity = Uart_Hal_DL_ParityMap[paramsPtr->Parity];
         }
@@ -169,7 +169,7 @@ sint32 Uart_Hal_Init(Uart_Hal_InstanceType* instancePtr, const Uart_Hal_InitPara
             status = UART_HAL_ERROR_INVALID_PARAMS;
         }
 
-        if ((status == UART_HAL_ERROR_NONE) && (paramsPtr->WordLength < UART_HAL_DATASIZE_COUNT))
+        if ((status == UART_HAL_ERROR_NONE) && (paramsPtr->WordLength < UART_HAL_DATASIZE_TYPE_COUNT))
         {
             wordLength = Uart_Hal_DL_WordLengthMap[paramsPtr->WordLength];
         }
@@ -178,7 +178,7 @@ sint32 Uart_Hal_Init(Uart_Hal_InstanceType* instancePtr, const Uart_Hal_InitPara
             status = UART_HAL_ERROR_INVALID_PARAMS;
         }
 
-        if ((status == UART_HAL_ERROR_NONE) && (paramsPtr->StopBits < UART_HAL_STOPBITS_COUNT))
+        if ((status == UART_HAL_ERROR_NONE) && (paramsPtr->StopBits < UART_HAL_STOPBITS_TYPE_COUNT))
         {
             stopbits = Uart_Hal_DL_StopBitsMap[paramsPtr->StopBits];
         }
@@ -545,6 +545,10 @@ sint32 Uart_Hal_TxInterrupt(Uart_Hal_InstanceType* instancePtr, const uint8* buf
     {
         status = UART_HAL_ERROR_INVALID_PARAMS;
     }
+    if ((UART_HAL_ERROR_NONE == status) && (NULL_PTR == instancePtr->HwRegsPtr))
+    {
+        status = UART_HAL_ERROR_INVALID_INSTANCE;
+    }
 #endif /* UART_HAL_CFG_ERROR_CHECK == STD_ON */
 
     if (UART_HAL_ERROR_NONE == status)
@@ -594,6 +598,10 @@ sint32 Uart_Hal_RxInterrupt(Uart_Hal_InstanceType* instancePtr, uint8* bufferPtr
     if (NULL_PTR == instancePtr || NULL_PTR == bufferPtr)
     {
         status = UART_HAL_ERROR_INVALID_PARAMS;
+    }
+    if ((UART_HAL_ERROR_NONE == status) && (NULL_PTR == instancePtr->HwRegsPtr))
+    {
+        status = UART_HAL_ERROR_INVALID_INSTANCE;
     }
 #endif /* UART_HAL_CFG_ERROR_CHECK == STD_ON */
 

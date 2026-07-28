@@ -17,10 +17,10 @@
 
 |                | Name           |
 | -------------- | -------------- |
-| enum| **[Uart_Hal_FlowControlType](group__UART__HAL__AM13E230X.md#enum-uart-hal-flowcontroltype)** { UART_HAL_FLOWCONTROL_NONE, UART_HAL_FLOWCONTROL_RTS, UART_HAL_FLOWCONTROL_CTS, UART_HAL_FLOWCONTROL_RTS_CTS, UART_HAL_FLOWCONTROL_COUNT}<br>Hardware flow control.  |
-| enum| **[Uart_Hal_ParityType](group__UART__HAL__AM13E230X.md#enum-uart-hal-paritytype)** { UART_HAL_PARITY_NONE, UART_HAL_PARITY_EVEN, UART_HAL_PARITY_ODD, UART_HAL_PARITY_STICK_ONE, UART_HAL_PARITY_STICK_ZERO, UART_HAL_PARITY_COUNT}<br>Parity type.  |
-| enum| **[Uart_Hal_DataSizeType](group__UART__HAL__AM13E230X.md#enum-uart-hal-datasizetype)** { UART_HAL_DATASIZE_5_BITS, UART_HAL_DATASIZE_6_BITS, UART_HAL_DATASIZE_7_BITS, UART_HAL_DATASIZE_8_BITS, UART_HAL_DATASIZE_COUNT}<br>Size of data bits.  |
-| enum| **[Uart_Hal_StopBitsType](group__UART__HAL__AM13E230X.md#enum-uart-hal-stopbitstype)** { UART_HAL_STOPBITS_ONE, UART_HAL_STOPBITS_TWO, UART_HAL_STOPBITS_COUNT}<br>Number of stop bits.  |
+| enum| **[Uart_Hal_FlowControlType](group__UART__HAL__AM13E230X.md#enum-uart-hal-flowcontroltype)** { UART_HAL_FLOWCONTROL_NONE = 0U, UART_HAL_FLOWCONTROL_RTS = 1U, UART_HAL_FLOWCONTROL_CTS = 2U, UART_HAL_FLOWCONTROL_RTS_CTS = 3U}<br>Hardware flow control.  |
+| enum| **[Uart_Hal_ParityType](group__UART__HAL__AM13E230X.md#enum-uart-hal-paritytype)** { UART_HAL_PARITY_NONE = 0U, UART_HAL_PARITY_EVEN = 1U, UART_HAL_PARITY_ODD = 2U, UART_HAL_PARITY_STICK_ONE = 3U, UART_HAL_PARITY_STICK_ZERO = 4U}<br>Parity type.  |
+| enum| **[Uart_Hal_DataSizeType](group__UART__HAL__AM13E230X.md#enum-uart-hal-datasizetype)** { UART_HAL_DATASIZE_5_BITS = 0U, UART_HAL_DATASIZE_6_BITS = 1U, UART_HAL_DATASIZE_7_BITS = 2U, UART_HAL_DATASIZE_8_BITS = 3U}<br>Size of data bits.  |
+| enum| **[Uart_Hal_StopBitsType](group__UART__HAL__AM13E230X.md#enum-uart-hal-stopbitstype)** { UART_HAL_STOPBITS_ONE = 0U, UART_HAL_STOPBITS_TWO = 1U}<br>Number of stop bits.  |
 | enum| **[Uart_Hal_StateType](group__UART__HAL__AM13E230X.md#enum-uart-hal-statetype)** { UART_HAL_STATE_UNCONFIGURED, UART_HAL_STATE_READY, UART_HAL_STATE_TRANSMIT, UART_HAL_STATE_RECEIVE}<br>List of state of the module.  |
 
 ## Functions
@@ -60,6 +60,10 @@
 |  | **[UART_HAL_ERROR_INVALID_PARAMS](group__UART__HAL__AM13E230X.md#define-uart-hal-error-invalid-params)** <br>Invalid parameters.  |
 |  | **[UART_HAL_ERROR_UNSUPPORTED_FEATURE](group__UART__HAL__AM13E230X.md#define-uart-hal-error-unsupported-feature)** <br>Unsupported feature.  |
 |  | **[UART_HAL_ERROR_HW_BUSY](group__UART__HAL__AM13E230X.md#define-uart-hal-error-hw-busy)** <br>Hardware busy.  |
+|  | **[UART_HAL_FLOWCONTROL_TYPE_COUNT](group__UART__HAL__AM13E230X.md#define-uart-hal-flowcontrol-type-count)** <br>Number of flow control enum values; used for array sizing and bounds checking.  |
+|  | **[UART_HAL_PARITY_TYPE_COUNT](group__UART__HAL__AM13E230X.md#define-uart-hal-parity-type-count)** <br>Number of parity enum values; used for array sizing and bounds checking.  |
+|  | **[UART_HAL_DATASIZE_TYPE_COUNT](group__UART__HAL__AM13E230X.md#define-uart-hal-datasize-type-count)** <br>Number of data size enum values; used for array sizing and bounds checking.  |
+|  | **[UART_HAL_STOPBITS_TYPE_COUNT](group__UART__HAL__AM13E230X.md#define-uart-hal-stopbits-type-count)** <br>Number of stop bits enum values; used for array sizing and bounds checking.  |
 
 ## Detailed Description
 
@@ -99,11 +103,10 @@ UART RX/TX APIs can be used in below operation modes
 
 | Enumerator | Value | Description |
 | ---------- | ----- | ----------- |
-| UART_HAL_FLOWCONTROL_NONE | |  Selects no flow control  |
-| UART_HAL_FLOWCONTROL_RTS | |  Selects RTS for flow control  |
-| UART_HAL_FLOWCONTROL_CTS | |  Selects CTS for flow control  |
-| UART_HAL_FLOWCONTROL_RTS_CTS | |  Selects RTS and CTS for flow control  |
-| UART_HAL_FLOWCONTROL_COUNT | |  Maximum enum value for bounds checking  |
+| UART_HAL_FLOWCONTROL_NONE | 0U|  Selects no flow control  |
+| UART_HAL_FLOWCONTROL_RTS | 1U|  Selects RTS for flow control  |
+| UART_HAL_FLOWCONTROL_CTS | 2U|  Selects CTS for flow control  |
+| UART_HAL_FLOWCONTROL_RTS_CTS | 3U|  Selects RTS and CTS for flow control  |
 
 
 
@@ -113,12 +116,11 @@ Hardware flow control.
 
 | Enumerator | Value | Description |
 | ---------- | ----- | ----------- |
-| UART_HAL_PARITY_NONE | |  Selects None Parity  |
-| UART_HAL_PARITY_EVEN | |  Selects Even Parity  |
-| UART_HAL_PARITY_ODD | |  Selects Odd Parity  |
-| UART_HAL_PARITY_STICK_ONE | |  Selects Sticky One Parity  |
-| UART_HAL_PARITY_STICK_ZERO | |  Selects Sticky Zero Parity  |
-| UART_HAL_PARITY_COUNT | |  Maximum enum value for bounds checking  |
+| UART_HAL_PARITY_NONE | 0U|  Selects None Parity  |
+| UART_HAL_PARITY_EVEN | 1U|  Selects Even Parity  |
+| UART_HAL_PARITY_ODD | 2U|  Selects Odd Parity  |
+| UART_HAL_PARITY_STICK_ONE | 3U|  Selects Sticky One Parity  |
+| UART_HAL_PARITY_STICK_ZERO | 4U|  Selects Sticky Zero Parity  |
 
 
 
@@ -128,11 +130,10 @@ Parity type.
 
 | Enumerator | Value | Description |
 | ---------- | ----- | ----------- |
-| UART_HAL_DATASIZE_5_BITS | |  Selects 5 Data Bits  |
-| UART_HAL_DATASIZE_6_BITS | |  Selects 6 Data Bits  |
-| UART_HAL_DATASIZE_7_BITS | |  Selects 7 Data Bits  |
-| UART_HAL_DATASIZE_8_BITS | |  Selects 8 Data Bits  |
-| UART_HAL_DATASIZE_COUNT | |  Maximum enum value for bounds checking  |
+| UART_HAL_DATASIZE_5_BITS | 0U|  Selects 5 Data Bits  |
+| UART_HAL_DATASIZE_6_BITS | 1U|  Selects 6 Data Bits  |
+| UART_HAL_DATASIZE_7_BITS | 2U|  Selects 7 Data Bits  |
+| UART_HAL_DATASIZE_8_BITS | 3U|  Selects 8 Data Bits  |
 
 
 
@@ -142,9 +143,8 @@ Size of data bits.
 
 | Enumerator | Value | Description |
 | ---------- | ----- | ----------- |
-| UART_HAL_STOPBITS_ONE | |  Selects 1 Stop Bits  |
-| UART_HAL_STOPBITS_TWO | |  Selects 2 Stop Bits  |
-| UART_HAL_STOPBITS_COUNT | |  Maximum enum value for bounds checking  |
+| UART_HAL_STOPBITS_ONE | 0U|  Selects 1 Stop Bits  |
+| UART_HAL_STOPBITS_TWO | 1U|  Selects 2 Stop Bits  |
 
 
 
@@ -493,5 +493,37 @@ Unsupported feature.
 ```
 
 Hardware busy. 
+
+### define UART_HAL_FLOWCONTROL_TYPE_COUNT
+
+```
+#define UART_HAL_FLOWCONTROL_TYPE_COUNT ((uint32)UART_HAL_FLOWCONTROL_RTS_CTS + 1U)
+```
+
+Number of flow control enum values; used for array sizing and bounds checking. 
+
+### define UART_HAL_PARITY_TYPE_COUNT
+
+```
+#define UART_HAL_PARITY_TYPE_COUNT ((uint32)UART_HAL_PARITY_STICK_ZERO + 1U)
+```
+
+Number of parity enum values; used for array sizing and bounds checking. 
+
+### define UART_HAL_DATASIZE_TYPE_COUNT
+
+```
+#define UART_HAL_DATASIZE_TYPE_COUNT ((uint32)UART_HAL_DATASIZE_8_BITS + 1U)
+```
+
+Number of data size enum values; used for array sizing and bounds checking. 
+
+### define UART_HAL_STOPBITS_TYPE_COUNT
+
+```
+#define UART_HAL_STOPBITS_TYPE_COUNT ((uint32)UART_HAL_STOPBITS_TWO + 1U)
+```
+
+Number of stop bits enum values; used for array sizing and bounds checking. 
 
 
