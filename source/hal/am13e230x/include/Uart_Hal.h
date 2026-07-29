@@ -124,7 +124,7 @@ typedef enum
     UART_HAL_FLOWCONTROL_CTS     = 2U, /**< Selects CTS for flow control */
     UART_HAL_FLOWCONTROL_RTS_CTS = 3U  /**< Selects RTS and CTS for flow control */
 } Uart_Hal_FlowControlType;
-/** \brief Number of flow control enum values; used for array sizing and bounds checking */
+/** \brief Number of flow control enum values */
 #define UART_HAL_FLOWCONTROL_TYPE_COUNT ((uint32)UART_HAL_FLOWCONTROL_RTS_CTS + 1U)
 
 /** \brief Parity type */
@@ -136,7 +136,7 @@ typedef enum
     UART_HAL_PARITY_STICK_ONE  = 3U, /**< Selects Sticky One Parity */
     UART_HAL_PARITY_STICK_ZERO = 4U  /**< Selects Sticky Zero Parity */
 } Uart_Hal_ParityType;
-/** \brief Number of parity enum values; used for array sizing and bounds checking */
+/** \brief Number of parity enum values */
 #define UART_HAL_PARITY_TYPE_COUNT ((uint32)UART_HAL_PARITY_STICK_ZERO + 1U)
 
 /** \brief Size of data bits */
@@ -147,7 +147,7 @@ typedef enum
     UART_HAL_DATASIZE_7_BITS = 2U, /**< Selects 7 Data Bits*/
     UART_HAL_DATASIZE_8_BITS = 3U  /**< Selects 8 Data Bits*/
 } Uart_Hal_DataSizeType;
-/** \brief Number of data size enum values; used for array sizing and bounds checking */
+/** \brief Number of data size enum values */
 #define UART_HAL_DATASIZE_TYPE_COUNT ((uint32)UART_HAL_DATASIZE_8_BITS + 1U)
 
 /** \brief Number of stop bits */
@@ -156,7 +156,7 @@ typedef enum
     UART_HAL_STOPBITS_ONE = 0U, /**< Selects 1 Stop Bits*/
     UART_HAL_STOPBITS_TWO = 1U  /**< Selects 2 Stop Bits*/
 } Uart_Hal_StopBitsType;
-/** \brief Number of stop bits enum values; used for array sizing and bounds checking */
+/** \brief Number of stop bits enum values */
 #define UART_HAL_STOPBITS_TYPE_COUNT ((uint32)UART_HAL_STOPBITS_TWO + 1U)
 
 /** \brief List of state of the module */
