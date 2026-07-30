@@ -340,3 +340,4 @@ showtargets-m33_keil_arm_clang_release: cmake-genfiles-m33_keil_arm_clang_releas
 
 syscfg-gui:
 	$(SYSCFG_GUI_SCRIPT) --product $(TI_SDK_PATH)/.metadata/product.json --device AM13E230x
+
