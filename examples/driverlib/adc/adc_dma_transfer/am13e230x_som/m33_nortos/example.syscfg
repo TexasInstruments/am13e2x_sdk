@@ -27,12 +27,14 @@ const sysctl = scripting.addModule("/drivers/sysctl");
 adc1.numberOfSOCs            = 2;
 adc1.enableSEQs              = true;
 adc1.interruptPulseMode      = "DL_ADC_PULSE_END_OF_CONV";
+adc1.adcClockPrescaler    = "DL_ADC_CLOCK_DIVIDE_2_5";
 adc1.$name                   = "APP_ADC";
 adc1.numberOfSEQs            = 1;
 adc1.enabledDMAInts          = ["DMAINT1"];
 adc1.SOC0.channel            = "PA16";
 adc1.SOC1.channel            = "PA16";
 adc1.SEQ1.numberOfSOCs       = 2;
+adc1.SEQ1.sampleWindow    = 19;
 adc1.DMAINT1.enableInterrupt = true;
 adc1.DMAINT1.continuousMode  = true;
 adc1.DMAINT1.SOCSource       = "SOC1";
@@ -60,9 +62,9 @@ gpio2.associatedPins[0].pin.$assign  = "PD5";
 
 sysctl.VREFSource = "DL_SYSCTL_VREF_INTERNAL_3_3_V";
 
-sysctl.useHFCLK     = true;
-sysctl.SYSPLLSource = "DL_SYSCTL_SYSPLL_REF_HFCLK";
-sysctl.SYSPLL_Qdiv  = 32;
+sysctl.useHFCLK    = true;
+sysctl.SYSPLL_Pdiv = "DL_SYSCTL_SYSPLL_PDIV_8";
+sysctl.SYSPLL_Qdiv = 125;
 
 /**
  * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future

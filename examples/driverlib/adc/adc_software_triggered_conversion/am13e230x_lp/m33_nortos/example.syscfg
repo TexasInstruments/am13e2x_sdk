@@ -26,6 +26,7 @@ adc1.numberOfSOCs      = 16;
 adc1.enableSEQs        = true;
 adc1.numberOfSEQs      = 4;
 adc1.$name             = "APP_ADC";
+adc1.adcClockPrescaler    = "DL_ADC_CLOCK_DIVIDE_2_5";
 adc1.SOC0.channel      = "PA16";
 adc1.SOC1.channel      = "PA16";
 adc1.SOC2.channel      = "PA16";
@@ -46,6 +47,10 @@ adc1.SEQ1.numberOfSOCs = 4;
 adc1.SEQ2.numberOfSOCs = 4;
 adc1.SEQ3.numberOfSOCs = 4;
 adc1.SEQ4.numberOfSOCs = 4;
+adc1.SEQ1.sampleWindow    = 19;
+adc1.SEQ2.sampleWindow    = 19;
+adc1.SEQ3.sampleWindow    = 19;
+adc1.SEQ4.sampleWindow    = 19;
 
 gpio1.$name                          = "GPIO_GRP_0";
 gpio1.associatedPins[0].$name        = "PASS_LED";
@@ -59,9 +64,9 @@ gpio2.associatedPins[0].pin.$assign  = "PA5";
 
 sysctl.VREFSource = "DL_SYSCTL_VREF_INTERNAL_3_3_V";
 
-sysctl.useHFCLK     = true;
-sysctl.SYSPLLSource = "DL_SYSCTL_SYSPLL_REF_HFCLK";
-sysctl.SYSPLL_Qdiv  = 32;
+sysctl.useHFCLK    = true;
+sysctl.SYSPLL_Pdiv = "DL_SYSCTL_SYSPLL_PDIV_8";
+sysctl.SYSPLL_Qdiv = 125;
 
 /**
  * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future

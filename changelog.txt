@@ -1,1 +1,235 @@
+commit 0e4f275f4f5d09c8c574906fa9e53a8a39390eb2
+Author: Shreyas Shankar <s.shankar@ti.com>
+Date:   Mon Jul 27 15:27:51 2026 +0530
+
+    am13e230: all: Port examples and tests to 250MHz
+    
+    This commit performs the following:
+    
+    - Bulk port AM13E230x examples and tests to 250MHz.
+    
+    - Following examples have been validated on AM13E230x LP:
+      - Driverlib ADC (ADC Interrupt alone failing)
+      - Driverlib GPIO
+      - Driverlib Timer
+      - Driverlib UART
+      - Driverlib WWDT
+      - HAL UART
+    
+    - Changing test-execution order of sysctl UT to ensure PLL configs do not impact other tests.
+    
+    - Update flash wait states for 250MHz in ti_sdk_dl_config.c
+    
+    Signed-off-by: Shreyas Shankar <s.shankar@ti.com>
+
+ .project/templates/am13e230x/example_default.syscfg.xdt  |  6 +++---
+ .../ai/arc_fault/am13e230x_lp/m33_nortos/example.syscfg  |  6 +++---
+ .../ai/arc_fault/am13e230x_som/m33_nortos/example.syscfg |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../motor_fault/am13e230x_lp/m33_nortos/example.syscfg   |  6 +++---
+ .../motor_fault/am13e230x_som/m33_nortos/example.syscfg  |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ examples/benchmarks/aci/.project/example.syscfg.xdt      | 16 ++++++++++------
+ examples/benchmarks/aci/aci_main.c                       |  2 +-
+ .../aci/am13e230x_lp/m33_nortos/example.syscfg           | 16 ++++++++++------
+ .../aci/am13e230x_som/m33_nortos/example.syscfg          | 16 ++++++++++------
+ .../coremark/am13e230x_lp/m33_nortos/example.syscfg      |  6 +++---
+ .../coremark/am13e230x_som/m33_nortos/example.syscfg     |  6 +++---
+ .../cmsis_dsp_fft/am13e230x_lp/m33_nortos/example.syscfg |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../cmsis_dsp_svm/am13e230x_lp/m33_nortos/example.syscfg |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../GPIO_IOToggle/am13e230x_lp/m33_nortos/example.syscfg |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../UART_Printf/am13e230x_lp/m33_nortos/example.syscfg   |  6 +++---
+ .../UART_Printf/am13e230x_som/m33_nortos/example.syscfg  |  6 +++---
+ examples/dcl/DF22/am13e230x_lp/m33_nortos/example.syscfg |  6 +++---
+ .../dcl/DF22/am13e230x_som/m33_nortos/example.syscfg     |  6 +++---
+ examples/dcl/PI/am13e230x_lp/m33_nortos/example.syscfg   |  6 +++---
+ examples/dcl/PI/am13e230x_som/m33_nortos/example.syscfg  |  6 +++---
+ examples/dcl/PID/am13e230x_lp/m33_nortos/example.syscfg  |  6 +++---
+ examples/dcl/PID/am13e230x_som/m33_nortos/example.syscfg |  6 +++---
+ .../adc/adc_dma_transfer/.project/example.syscfg.xdt     |  8 +++++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  8 +++++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  8 +++++---
+ .../adc_external_reference/.project/example.syscfg.xdt   | 11 ++++++++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               | 11 ++++++++---
+ .../am13e230x_som/m33_nortos/example.syscfg              | 11 ++++++++---
+ .../adc/adc_interrupt/.project/example.syscfg.xdt        | 12 ++++++++----
+ .../adc_interrupt/am13e230x_lp/m33_nortos/example.syscfg | 12 ++++++++----
+ .../am13e230x_som/m33_nortos/example.syscfg              | 12 ++++++++----
+ .../adc/adc_mcpwm_trigger/.project/example.syscfg.xdt    |  8 +++++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  8 +++++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  8 +++++---
+ .../.project/example.syscfg.xdt                          |  8 +++++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  8 +++++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  8 +++++---
+ .../adc/adc_ppb_limit/.project/example.syscfg.xdt        |  8 +++++---
+ .../adc_ppb_limit/am13e230x_lp/m33_nortos/example.syscfg |  8 +++++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  8 +++++---
+ .../adc/adc_results_fifo/.project/example.syscfg.xdt     |  9 ++++++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  9 ++++++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  9 ++++++---
+ .../.project/example.syscfg.xdt                          | 11 ++++++++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               | 11 ++++++++---
+ .../am13e230x_som/m33_nortos/example.syscfg              | 11 ++++++++---
+ .../adc/adc_timg_trigger/.project/example.syscfg.xdt     |  8 +++++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  8 +++++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  8 +++++---
+ .../aes/crypto_aes_ccm/.project/example.syscfg.xdt       |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../aes/crypto_aes_cmac/.project/example.syscfg.xdt      |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../crypto_aes_enc_dec_dma/.project/example.syscfg.xdt   |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../.project/example.syscfg.xdt                          |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../aes/crypto_aes_gcm/.project/example.syscfg.xdt       |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../cmpsslite_dac_output/.project/example.syscfg.xdt     |  8 +++++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  8 +++++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  8 +++++---
+ .../crcp/crcp_checksum/.project/example.syscfg.xdt       |  6 +++---
+ .../crcp_checksum/am13e230x_lp/m33_nortos/example.syscfg |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../epi/epi_sdram_read_write/.project/example.syscfg.xdt |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../gpio/gpio_toggle_output/.project/example.syscfg.xdt  |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../.project/example.syscfg.xdt                          |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../.project/example.syscfg.xdt                          |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../.project/example.syscfg.xdt                          |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../keystore_cmac/.project/example.syscfg.xdt            |  6 +++---
+ .../keystore_cmac/am13e230x_lp/m33_nortos/example.syscfg |  6 +++---
+ .../mcan/mcan_loopback/.project/example.syscfg.xdt       |  6 +++---
+ .../mcan_loopback/am13e230x_lp/m33_nortos/example.syscfg |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../mcan_message_tx/.project/example.syscfg.xdt          |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../mcpwm_adcsoc_trigger_gen/.project/example.syscfg.xdt |  3 +++
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  3 +++
+ .../am13e230x_som/m33_nortos/example.syscfg              |  3 +++
+ .../.project/example.syscfg.xdt                          |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../mcpwm/mcpwm_deadband/.project/example.syscfg.xdt     |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../mcpwm_synchronization/.project/example.syscfg.xdt    |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../pga_noninverting_mode/.project/example.syscfg.xdt    |  8 +++++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  8 +++++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  8 +++++---
+ .../.project/example.syscfg.xdt                          |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../sysctl/sysctl_extclkout/.project/example.syscfg.xdt  |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../.project/example.syscfg.xdt                          |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../systick_periodic_timer/.project/example.syscfg.xdt   |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../.project/example.syscfg.xdt                          |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../timer_capture_period/.project/example.syscfg.xdt     |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../.project/example.syscfg.xdt                          |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../.project/example.syscfg.xdt                          |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../.project/example.syscfg.xdt                          |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../timer_compare_edge_count/.project/example.syscfg.xdt |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../timer_oneshot_interrupt/.project/example.syscfg.xdt  |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../timer_periodic_interrupt/.project/example.syscfg.xdt |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../.project/example.syscfg.xdt                          |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../.project/example.syscfg.xdt                          |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../uart_internal_loopback/.project/example.syscfg.xdt   |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../wwdt_interval_timer_mode/.project/example.syscfg.xdt |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../wwdt/wwdt_window_mode/.project/example.syscfg.xdt    |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ examples/empty/am13e230x_lp/m33_nortos/example.syscfg    |  6 +++---
+ examples/empty/am13e230x_som/m33_nortos/example.syscfg   |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../hal_uart_log/am13e230x_lp/m33_nortos/example.syscfg  |  6 +++---
+ .../hal_uart_log/am13e230x_som/m33_nortos/example.syscfg |  6 +++---
+ .../am13e230x_lp/m33_nortos/example.syscfg               |  6 +++---
+ .../am13e230x_som/m33_nortos/example.syscfg              |  6 +++---
+ .../task_switch/am13e230x_lp/m33_freertos/example.syscfg |  6 +++---
+ .../am13e230x_som/m33_freertos/example.syscfg            |  6 +++---
+ .../fastrts/am13e230x_lp/m33_nortos/example.syscfg       |  6 +++---
+ .../fastrts/am13e230x_som/m33_nortos/example.syscfg      |  6 +++---
+ source/.meta/drivers/templates/ti_sdk_dl_config.c.xdt    |  5 ++++-
+ test/common/syscfg/am13e230x/test_default.syscfg         |  6 +++---
+ .../aes/v0/performance_test/am13e230x/test.syscfg        |  6 +++---
+ test/driverlib/keystorectl/v0/am13e230x/test.syscfg      |  6 +++---
+ test/driverlib/sysctl/v0/main.c                          |  2 +-
+ 209 files changed, 741 insertions(+), 624 deletions(-)
 

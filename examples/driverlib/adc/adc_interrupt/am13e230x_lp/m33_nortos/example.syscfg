@@ -28,6 +28,7 @@ adc1.$name                = "APP_ADC0";
 adc1.enabledInts          = ["INT1","INT2","INT3"];
 adc1.registerInterrupts   = ["INT1","INT2","INT3"];
 adc1.interruptPulseMode   = "DL_ADC_PULSE_END_OF_CONV";
+adc1.adcClockPrescaler    = "DL_ADC_CLOCK_DIVIDE_2_5";
 adc1.numberOfSOCs         = 2;
 adc1.numberOfSEQs         = 2;
 adc1.INT1.enableInterrupt = true;
@@ -38,7 +39,8 @@ adc1.INT3.SOCSource       = "SOC1";
 adc1.SOC0.channel         = "PA16";
 adc1.SOC1.channel         = "PA16";
 adc1.SEQ2.startSOC        = "SOC1";
-
+adc1.SEQ1.sampleWindow    = 19;
+adc1.SEQ2.sampleWindow    = 19;
 adc2.adcBase              = "ADC1";
 adc2.$name                = "APP_ADC1";
 adc2.numberOfSOCs         = 1;
@@ -46,9 +48,11 @@ adc2.numberOfSEQs         = 1;
 adc2.enableSEQs           = true;
 adc2.enabledInts          = ["INT1"];
 adc2.registerInterrupts   = ["INT1"];
+adc2.adcClockPrescaler    = "DL_ADC_CLOCK_DIVIDE_2_5";
 adc2.interruptCycleOffset = 2;
 adc2.SOC0.channel         = "PA18";
 adc2.INT1.enableInterrupt = true;
+adc2.SEQ1.sampleWindow    = 19;
 
 gpio1.$name                          = "GPIO_GRP_0";
 gpio1.associatedPins[0].$name        = "PASS_LED";
@@ -62,9 +66,9 @@ gpio2.associatedPins[0].pin.$assign  = "PA5";
 
 sysctl.VREFSource = "DL_SYSCTL_VREF_INTERNAL_3_3_V";
 
-sysctl.useHFCLK     = true;
-sysctl.SYSPLLSource = "DL_SYSCTL_SYSPLL_REF_HFCLK";
-sysctl.SYSPLL_Qdiv  = 32;
+sysctl.useHFCLK    = true;
+sysctl.SYSPLL_Pdiv = "DL_SYSCTL_SYSPLL_PDIV_8";
+sysctl.SYSPLL_Qdiv = 125;
 
 /**
  * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future

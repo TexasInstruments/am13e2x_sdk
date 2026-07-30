@@ -117,8 +117,11 @@ SYSCONFIG_WEAK void SYSCFG_DL_FLASH_init(void)
 %   else if(freq < 150){
     DL_FRI_setReadWaitStates(0x2);
 %   }
-%   else{
+%   else if(freq <= 200){
     DL_FRI_setReadWaitStates(0x3);
+%   }
+%   else{
+    DL_FRI_setReadWaitStates(0x4);
 %   }
 
     // Enable cache to improve performance of code executed from flash.

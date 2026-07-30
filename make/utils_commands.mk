@@ -14,6 +14,7 @@ ifeq ($(OS_NAME),WINDOWS)
     export SED=$(CYGWIN_PATH)/sed
     export SHELL=cmd.exe
     export SCRIPT_EXT=bat
+    export TEE=$(CYGWIN_PATH)/tee
 endif
 ifeq ($(OS_NAME),LINUX)
     export COPY=cp
@@ -26,6 +27,7 @@ ifeq ($(OS_NAME),LINUX)
     export RMDIR=rm -rf
     export SED=sed
     export SCRIPT_EXT=sh
+    export TEE=tee
 endif
 
 # SysConfig related variables

@@ -28,6 +28,7 @@ adc1.numberOfSOCs              = 1;
 adc1.enableSEQs                = true;
 adc1.$name                     = "APP_ADC";
 adc1.registerInterrupts        = ["EVT"];
+adc1.adcClockPrescaler    = "DL_ADC_CLOCK_DIVIDE_2_5";
 adc1.numberOfSEQs              = 1;
 adc1.enabledPPBs               = ["PPB1"];
 adc1.interruptPulseMode        = "DL_ADC_PULSE_END_OF_CONV";
@@ -37,6 +38,7 @@ adc1.PPB1.LowTripLimit         = 0x4D8;
 adc1.PPB1.socList              = ["SOC0"];
 adc1.PPB1.eventEnable          = ["DL_ADC_EVT_NLIMIT","DL_ADC_EVT_TRIPHI","DL_ADC_EVT_TRIPLO"];
 adc1.PPB1.eventInterruptEnable = ["DL_ADC_EVT_NLIMIT","DL_ADC_EVT_TRIPHI","DL_ADC_EVT_TRIPLO"];
+adc1.SEQ1.sampleWindow    = 19;
 
 cmpsslite1.useHighComparator   = false;
 cmpsslite1.useLowComparator    = false;
@@ -58,9 +60,9 @@ gpio2.associatedPins[0].initialValue = "SET";
 gpio2.associatedPins[0].pin.$assign  = "PD5";
 
 sysctl.VREFSource   = "DL_SYSCTL_VREF_INTERNAL_3_3_V";
-sysctl.useHFCLK     = true;
-sysctl.SYSPLLSource = "DL_SYSCTL_SYSPLL_REF_HFCLK";
-sysctl.SYSPLL_Qdiv  = 32;
+sysctl.useHFCLK    = true;
+sysctl.SYSPLL_Pdiv = "DL_SYSCTL_SYSPLL_PDIV_8";
+sysctl.SYSPLL_Qdiv = 125;
 
 /**
  * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future

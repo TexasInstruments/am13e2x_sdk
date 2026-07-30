@@ -342,7 +342,7 @@ int main(void)
 #endif
 #else /* total only */
     LOG("\r\nACI Benchmark - total cycle count"
-        " (200 MHz clock):\r\n",
+        " (250 MHz clock):\r\n",
         (unsigned)ACI_AVG_START, (unsigned)(ACI_AVG_START + ACI_AVG_COUNT - 1U));
     LOG("  ISR  : %" PRIu32 " cycles\r\n", avg_CyclesISR);
 #ifdef ACI_PROFILE_FULL_CHAIN
