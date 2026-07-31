@@ -36,19 +36,22 @@
 /* ========================================================================== */
 /*                 Private Definitions and Macros                             */
 /* ========================================================================== */
+
 #define SPI_HAL_FIFO_SIZE     (16U)
 #define SPI_HAL_TX_DUMMY_DATA (0x00U)
 
 /* ========================================================================== */
 /*                 Private Typedefs                                           */
 /* ========================================================================== */
-
 /* ========================================================================== */
 /*                 Private Function Prototype                                 */
 /* ========================================================================== */
+
 static sint32 Spi_Hal_StartTransfer(Spi_Hal_InstanceType *instancePtr, void *txBufferPtr, void *rxBufferPtr,
                                     uint32 size);
 static void   Spi_Hal_ReadWriteFIFO(Spi_Hal_InstanceType *instancePtr);
+static DL_DMA_TRIGGER_SOURCE Spi_Hal_GetDmaTxTriggerSrc(Spi_Hal_InstanceType *instancePtr);
+static DL_DMA_TRIGGER_SOURCE Spi_Hal_GetDmaRxTriggerSrc(Spi_Hal_InstanceType *instancePtr);
 
 /* ========================================================================== */
 /*                 Private Variable Declaration                               */
@@ -83,6 +86,10 @@ sint32 Spi_Hal_InitParamsSetDefault(Spi_Hal_InitParamsType *paramsPtr)
         paramsPtr->BitRateHz        = 100000U;
         paramsPtr->InputClockFreqHz = 20000000U;
         paramsPtr->ClockDivideRatio = DL_SPI_CLOCK_DIVIDE_RATIO_1;
+        paramsPtr->TxDmaInstance    = NULL_PTR;
+        paramsPtr->TxDmaChannel     = 0U;
+        paramsPtr->RxDmaInstance    = NULL_PTR;
+        paramsPtr->RxDmaChannel     = 0U;
     }
     return status;
 }
@@ -209,8 +216,12 @@ sint32 Spi_Hal_Init(Spi_Hal_InstanceType *instancePtr, const Spi_Hal_InitParamsT
                 DL_SPI_enable(instancePtr->HwRegsPtr);
 
                 /* Update the state */
-                instancePtr->DataWidth = paramsPtr->DataWidth;
-                instancePtr->State     = SPI_HAL_STATE_READY;
+                instancePtr->DataWidth     = paramsPtr->DataWidth;
+                instancePtr->TxDmaInstance = paramsPtr->TxDmaInstance;
+                instancePtr->TxDmaChannel  = paramsPtr->TxDmaChannel;
+                instancePtr->RxDmaInstance = paramsPtr->RxDmaInstance;
+                instancePtr->RxDmaChannel  = paramsPtr->RxDmaChannel;
+                instancePtr->State         = SPI_HAL_STATE_READY;
             }
         }
     }
@@ -219,11 +230,19 @@ sint32 Spi_Hal_Init(Spi_Hal_InstanceType *instancePtr, const Spi_Hal_InitParamsT
 
 sint32 Spi_Hal_DeInit(Spi_Hal_InstanceType *instancePtr)
 {
-    sint32 status      = SPI_HAL_ERROR_NONE;
-    instancePtr->State = SPI_HAL_STATE_UNCONFIGURED;
+    sint32 status              = SPI_HAL_ERROR_NONE;
+    instancePtr->State         = SPI_HAL_STATE_UNCONFIGURED;
+    instancePtr->TxDmaInstance = NULL_PTR;
+    instancePtr->TxDmaChannel  = 0U;
+    instancePtr->RxDmaInstance = NULL_PTR;
+    instancePtr->RxDmaChannel  = 0U;
     DL_SPI_reset(instancePtr->HwRegsPtr);
     return status;
 }
+
+/* ========================================================================== */
+/*                 Public Functions                                           */
+/* ========================================================================== */
 
 sint32 Spi_Hal_TransferPolling(Spi_Hal_InstanceType *instancePtr, void *txBufferPtr, void *rxBufferPtr, uint32 size)
 {
@@ -314,6 +333,277 @@ sint32 Spi_Hal_TransferInterrupt(Spi_Hal_InstanceType *instancePtr, void *txBuff
 
         /* Enable interrupt for Tx. Rx interrupt is not used here */
         DL_SPI_enableInterrupt(instancePtr->HwRegsPtr, (DL_SPI_INTERRUPT_TX | DL_SPI_INTERRUPT_TX_EMPTY));
+    }
+
+    return status;
+}
+
+sint32 Spi_Hal_TransferDma(Spi_Hal_InstanceType *instancePtr, void *txBufferPtr, void *rxBufferPtr, uint32 size)
+{
+    sint32                status = SPI_HAL_ERROR_NONE;
+    DMA_Regs             *txDmaInst;
+    DMA_Regs             *rxDmaInst;
+    uint8                 txCh;
+    uint8                 rxCh;
+    DL_UNICOMM_Inst_Regs *unicomm;
+
+#if SPI_HAL_CFG_ERROR_CHECK == STD_ON
+    /* Check parameters */
+    if ((instancePtr == NULL_PTR) || ((txBufferPtr == NULL_PTR) && (rxBufferPtr == NULL_PTR)) || (size == 0U) ||
+        (size > 0xFFFFU)) /* DMA transfer size is 16-bit */
+    {
+        status = SPI_HAL_ERROR_INVALID_PARAMS;
+    }
+    else
+    {
+        /* Check TX DMA parameters if TX buffer is provided */
+        if (txBufferPtr != NULL_PTR)
+        {
+            if ((instancePtr->TxDmaInstance == NULL_PTR) || (instancePtr->TxDmaChannel >= DL_DMA_CHANNNEL_COUNT))
+            {
+                status = SPI_HAL_ERROR_INVALID_PARAMS;
+            }
+        }
+        /* Check RX DMA parameters if RX buffer is provided */
+        if (rxBufferPtr != NULL_PTR)
+        {
+            if ((instancePtr->RxDmaInstance == NULL_PTR) || (instancePtr->RxDmaChannel >= DL_DMA_CHANNNEL_COUNT))
+            {
+                status = SPI_HAL_ERROR_INVALID_PARAMS;
+            }
+        }
+    }
+#endif /* SPI_HAL_CFG_ERROR_CHECK == STD_ON */
+
+    if (SPI_HAL_ERROR_NONE == status)
+    {
+        /* Check if SPI is ready for transfer */
+        if (instancePtr->State != SPI_HAL_STATE_READY)
+        {
+            status = SPI_HAL_ERROR_HW_BUSY;
+        }
+    }
+
+    if (SPI_HAL_ERROR_NONE == status)
+    {
+        /* Store buffer information */
+        instancePtr->TxBufferPtr     = txBufferPtr;
+        instancePtr->RxBufferPtr     = rxBufferPtr;
+        instancePtr->RemainingTXSize = size;
+        instancePtr->RemainingRXSize = size;
+        instancePtr->State           = SPI_HAL_STATE_TRANSFER;
+
+        unicomm = instancePtr->HwRegsPtr;
+
+        /* Determine DMA width based on data width */
+        DL_DMA_WIDTH dmaWidth = DL_DMA_WIDTH_BYTE;
+        if (instancePtr->DataWidth > SPI_HAL_DATA_WIDTH_8)
+        {
+            dmaWidth = DL_DMA_WIDTH_HALF_WORD;
+        }
+
+        /* Disable SPI TX and RX interrupts explicitly */
+        DL_SPI_disableInterrupt(unicomm, (DL_SPI_INTERRUPT_TX | DL_SPI_INTERRUPT_TX_EMPTY | DL_SPI_INTERRUPT_RX));
+
+        /* Configure TX DMA if TX buffer is provided */
+        if (txBufferPtr != NULL_PTR)
+        {
+            txDmaInst = instancePtr->TxDmaInstance;
+            txCh      = instancePtr->TxDmaChannel;
+
+            /* Disable TX DMA channel */
+            DL_DMA_disableChannel(txDmaInst, txCh);
+            /* Configure TX DMA channel: single transfer, normal mode, byte width, source increment, destination
+             * unchanged */
+            DL_DMA_configTransfer(txDmaInst, txCh, DL_DMA_SINGLE_TRANSFER_MODE, DL_DMA_NORMAL_MODE, dmaWidth, dmaWidth,
+                                  DL_DMA_ADDR_INCREMENT, DL_DMA_ADDR_UNCHANGED);
+            /* Set source address (txBufferPtr) */
+            DL_DMA_setSrcAddr(txDmaInst, txCh, (uint32_t)(txBufferPtr));
+            /* Set destination address (SPI TXDATA register) */
+            DL_DMA_setDestAddr(txDmaInst, txCh, (uint32_t)&(unicomm->spi->TXDATA));
+            /* Set transfer size for TX DMA */
+            DL_DMA_setTransferSize(txDmaInst, txCh, size);
+            /* Set trigger source and type for TX DMA */
+            DL_DMA_setTrigger(txDmaInst, txCh, Spi_Hal_GetDmaTxTriggerSrc(instancePtr), DL_DMA_TRIGGER_TYPE_EXTERNAL);
+
+            /* enable DMA transfer complete interrupt */
+            DL_DMA_disableInterrupt(txDmaInst, DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(txCh));
+            DL_DMA_clearInterruptStatus(txDmaInst, DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(txCh));
+            DL_DMA_enableInterrupt(txDmaInst, DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(txCh));
+        }
+
+        /* Configure RX DMA if RX buffer is provided */
+        if (rxBufferPtr != NULL_PTR)
+        {
+            rxDmaInst = instancePtr->RxDmaInstance;
+            rxCh      = instancePtr->RxDmaChannel;
+
+            /* Disable RX DMA channel */
+            DL_DMA_disableChannel(rxDmaInst, rxCh);
+            /* Configure RX DMA channel: single transfer, normal mode, byte width, source unchanged, destination
+             * increment */
+            DL_DMA_configTransfer(rxDmaInst, rxCh, DL_DMA_SINGLE_TRANSFER_MODE, DL_DMA_NORMAL_MODE, dmaWidth, dmaWidth,
+                                  DL_DMA_ADDR_UNCHANGED, DL_DMA_ADDR_INCREMENT);
+            /* Set source address (SPI RXDATA register) */
+            DL_DMA_setSrcAddr(rxDmaInst, rxCh, (uint32_t)&(unicomm->spi->RXDATA));
+            /* Set destination address (rxBufferPtr) */
+            DL_DMA_setDestAddr(rxDmaInst, rxCh, (uint32_t)(rxBufferPtr));
+            /* Set transfer size for RX DMA */
+            DL_DMA_setTransferSize(rxDmaInst, rxCh, size);
+            /* Set trigger source and type for RX DMA */
+            DL_DMA_setTrigger(rxDmaInst, rxCh, Spi_Hal_GetDmaRxTriggerSrc(instancePtr), DL_DMA_TRIGGER_TYPE_EXTERNAL);
+
+            /* enable DMA transfer complete interrupt */
+            DL_DMA_disableInterrupt(rxDmaInst, DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(rxCh));
+            DL_DMA_clearInterruptStatus(rxDmaInst, DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(rxCh));
+            DL_DMA_enableInterrupt(rxDmaInst, DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(rxCh));
+        }
+
+        /*  Enable DMA channels: this should happen before enabling request so as to
+            not miss any DMA trigger.
+         */
+        if (txBufferPtr != NULL_PTR)
+        {
+            DL_DMA_enableChannel(instancePtr->TxDmaInstance, instancePtr->TxDmaChannel);
+        }
+        if (rxBufferPtr != NULL_PTR)
+        {
+            DL_DMA_enableChannel(instancePtr->RxDmaInstance, instancePtr->RxDmaChannel);
+        }
+
+        /* Enable SPI DMA requests for TX and/or RX as needed */
+        if (rxBufferPtr != NULL_PTR)
+        {
+            DL_SPI_enableDMAReceiveEvent(unicomm, DL_SPI_DMA_INTERRUPT_RX);
+        }
+        if (txBufferPtr != NULL_PTR)
+        {
+            DL_SPI_enableDMATransmitEvent(unicomm);
+        }
+    }
+    else
+    {
+        /* For non-unicommspi devices, DMA is not supported */
+        status = SPI_HAL_ERROR_UNSUPPORTED_FEATURE;
+    }
+
+    return status;
+}
+
+sint32 Spi_Hal_TransferAbortDma(Spi_Hal_InstanceType *instancePtr)
+{
+    sint32                status = SPI_HAL_ERROR_NONE;
+    DL_UNICOMM_Inst_Regs *unicomm;
+
+#if SPI_HAL_CFG_ERROR_CHECK == STD_ON
+    if (NULL_PTR == instancePtr)
+    {
+        status = SPI_HAL_ERROR_INVALID_PARAMS;
+    }
+    else
+    {
+        /* Check TX DMA parameters if TX buffer was used */
+        if (NULL_PTR != instancePtr->TxBufferPtr)
+        {
+            if ((NULL_PTR == instancePtr->TxDmaInstance) || (instancePtr->TxDmaChannel >= DL_DMA_CHANNNEL_COUNT))
+            {
+                status = SPI_HAL_ERROR_INVALID_PARAMS;
+            }
+        }
+        /* Check RX DMA parameters if RX buffer was used */
+        if (NULL_PTR != instancePtr->RxBufferPtr)
+        {
+            if ((NULL_PTR == instancePtr->RxDmaInstance) || (instancePtr->RxDmaChannel >= DL_DMA_CHANNNEL_COUNT))
+            {
+                status = SPI_HAL_ERROR_INVALID_PARAMS;
+            }
+        }
+    }
+#endif /* SPI_HAL_CFG_ERROR_CHECK == STD_ON */
+
+    if (SPI_HAL_ERROR_NONE == status)
+    {
+        if (SPI_HAL_STATE_UNCONFIGURED == instancePtr->State)
+        {
+            status = SPI_HAL_ERROR_UNSUPPORTED_FEATURE;
+        }
+        else if (SPI_HAL_STATE_TRANSFER == instancePtr->State)
+        {
+            unicomm = instancePtr->HwRegsPtr;
+
+            /* Abort TX DMA if TX buffer was provided */
+            if (NULL_PTR != instancePtr->TxBufferPtr)
+            {
+                uint8_t  txCh = (uint8_t)instancePtr->TxDmaChannel;
+                uint32_t txInterruptMask;
+                uint32_t remainingTxBytes;
+
+                remainingTxBytes = DL_DMA_getTransferSize(instancePtr->TxDmaInstance, txCh);
+                txInterruptMask  = DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(txCh) | DL_DMA_INTERRUPT_ADDR_ERROR;
+
+                DL_DMA_disableChannel(instancePtr->TxDmaInstance, txCh);
+                DL_DMA_disableInterrupt(instancePtr->TxDmaInstance, txInterruptMask);
+                DL_DMA_clearInterruptStatus(instancePtr->TxDmaInstance, txInterruptMask);
+                DL_SPI_disableDMATransmitEvent(unicomm);
+
+                instancePtr->RemainingTXSize = remainingTxBytes;
+            }
+
+            /* Abort RX DMA if RX buffer was provided */
+            if (NULL_PTR != instancePtr->RxBufferPtr)
+            {
+                uint8_t  rxCh = (uint8_t)instancePtr->RxDmaChannel;
+                uint32_t rxInterruptMask;
+                uint32_t remainingRxBytes;
+
+                remainingRxBytes = DL_DMA_getTransferSize(instancePtr->RxDmaInstance, rxCh);
+                rxInterruptMask  = DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(rxCh) | DL_DMA_INTERRUPT_ADDR_ERROR;
+
+                DL_DMA_disableChannel(instancePtr->RxDmaInstance, rxCh);
+                DL_DMA_disableInterrupt(instancePtr->RxDmaInstance, rxInterruptMask);
+                DL_DMA_clearInterruptStatus(instancePtr->RxDmaInstance, rxInterruptMask);
+                DL_SPI_disableDMAReceiveEvent(unicomm, DL_SPI_DMA_INTERRUPT_RX);
+
+                instancePtr->RemainingRXSize = remainingRxBytes;
+            }
+
+            /* Update the state */
+            instancePtr->State = SPI_HAL_STATE_READY;
+        }
+        else
+        {
+            /* No action if not in transfer state */
+        }
+    }
+
+    return status;
+}
+
+sint32 Spi_Hal_DiscardRxFifoContents(Spi_Hal_InstanceType *instancePtr, uint32_t timeoutCpuCycles)
+{
+    sint32 status = SPI_HAL_ERROR_NONE;
+
+#if SPI_HAL_CFG_ERROR_CHECK == STD_ON
+    if (NULL_PTR == instancePtr)
+    {
+        status = SPI_HAL_ERROR_INVALID_PARAMS;
+    }
+#endif /* SPI_HAL_CFG_ERROR_CHECK == STD_ON */
+
+    if (SPI_HAL_ERROR_NONE == status)
+    {
+        while (!DL_SPI_isRXFIFOEmpty(instancePtr->HwRegsPtr) && ((timeoutCpuCycles != 0U)))
+        {
+            timeoutCpuCycles -= 1;
+            /* Read & discard data */
+            (void)DL_SPI_receiveData8(instancePtr->HwRegsPtr);
+        }
+
+        if (timeoutCpuCycles == 0)
+        {
+            /* timeout */
+            status = SPI_HAL_ERROR_TIMEOUT;
+        }
     }
 
     return status;
@@ -443,9 +733,84 @@ static void Spi_Hal_ReadWriteFIFO(Spi_Hal_InstanceType *instancePtr)
     instancePtr->ErrorCodeMask |= intStatus;
 }
 
+static DL_DMA_TRIGGER_SOURCE Spi_Hal_GetDmaTxTriggerSrc(Spi_Hal_InstanceType *instancePtr)
+{
+    DL_DMA_TRIGGER_SOURCE trgSrc;
+    DL_UNICOMM_Inst_Regs *unicomm = instancePtr->HwRegsPtr;
+
+    if (UC0_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC0_TX;
+    }
+    else if (UC1_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC1_TX;
+    }
+    else if (UC2_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC2_TX;
+    }
+    else if (UC3_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC3_TX;
+    }
+    else if (UC4_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC4_TX;
+    }
+    else if (UC5_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC5_TX;
+    }
+    else
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_DMA_SOFTWARE_TRIGGER;
+    }
+
+    return trgSrc;
+}
+
+static DL_DMA_TRIGGER_SOURCE Spi_Hal_GetDmaRxTriggerSrc(Spi_Hal_InstanceType *instancePtr)
+{
+    DL_DMA_TRIGGER_SOURCE trgSrc;
+    DL_UNICOMM_Inst_Regs *unicomm = instancePtr->HwRegsPtr;
+
+    if (UC0_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC0_RX;
+    }
+    else if (UC1_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC1_RX;
+    }
+    else if (UC2_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC2_RX;
+    }
+    else if (UC3_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC3_RX;
+    }
+    else if (UC4_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC4_RX;
+    }
+    else if (UC5_INST_PTR == unicomm)
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_UC5_RX;
+    }
+    else
+    {
+        trgSrc = DL_DMA_TRIGGER_SOURCE_DMA_SOFTWARE_TRIGGER;
+    }
+
+    return trgSrc;
+}
+
 /* ========================================================================== */
 /*                 Private Callback Handlers                                  */
 /* ========================================================================== */
+
 void Spi_Hal_InterruptHandler(Spi_Hal_InstanceType *instancePtr)
 {
     /* Continue the transfer */
@@ -482,6 +847,112 @@ void Spi_Hal_InterruptHandler(Spi_Hal_InstanceType *instancePtr)
 
         /* Update the state */
         instancePtr->State = SPI_HAL_STATE_READY;
+    }
+}
+
+void Spi_Hal_DmaInterruptHandler(Spi_Hal_InstanceType *instancePtr)
+{
+    sint32 status;
+    uint32 errorMask = 0U;
+
+    status = SPI_HAL_ERROR_NONE;
+
+#if SPI_HAL_CFG_ERROR_CHECK == STD_ON
+    if (NULL_PTR == instancePtr)
+    {
+        status = SPI_HAL_ERROR_INVALID_PARAMS;
+    }
+#endif /* SPI_HAL_CFG_ERROR_CHECK == STD_ON */
+
+    if (SPI_HAL_ERROR_NONE == status)
+    {
+        /* Check RX DMA channel */
+        if (NULL_PTR != instancePtr->RxBufferPtr)
+        {
+            if ((NULL_PTR != instancePtr->RxDmaInstance) && (instancePtr->RxDmaChannel < DL_DMA_CHANNNEL_COUNT))
+            {
+                uint8_t rxCh = (uint8_t)instancePtr->RxDmaChannel;
+                uint32  rxInterruptMask =
+                    DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(rxCh) | DL_DMA_INTERRUPT_ADDR_ERROR;
+                uint32 rxInterruptStatus =
+                    DL_DMA_getEnabledInterruptStatus(instancePtr->RxDmaInstance, rxInterruptMask);
+
+                if (rxInterruptStatus != 0U)
+                {
+                    /* Check for DMA address error */
+                    if ((rxInterruptStatus & DL_DMA_INTERRUPT_ADDR_ERROR) != 0U)
+                    {
+                        errorMask |= SPI_HAL_DMA_ADDR_ERROR_MASK;
+                    }
+
+                    /* Disable DMA channel and interrupts (both transfer complete and error) */
+                    DL_DMA_disableChannel(instancePtr->RxDmaInstance, rxCh);
+                    DL_DMA_disableInterrupt(instancePtr->RxDmaInstance, rxInterruptMask);
+
+                    /* Clear DMA interrupt status */
+                    DL_DMA_clearInterruptStatus(instancePtr->RxDmaInstance, rxInterruptMask);
+
+                    /* Update the remaining size */
+                    uint32 remainingRxBytes      = DL_DMA_getTransferSize(instancePtr->RxDmaInstance, rxCh);
+                    instancePtr->RemainingRXSize = remainingRxBytes;
+                }
+            }
+        }
+
+        /* Check TX DMA channel */
+        if (NULL_PTR != instancePtr->TxBufferPtr)
+        {
+            if ((NULL_PTR != instancePtr->TxDmaInstance) && (instancePtr->TxDmaChannel < DL_DMA_CHANNNEL_COUNT))
+            {
+                uint8_t txCh = (uint8_t)instancePtr->TxDmaChannel;
+                uint32  txInterruptMask =
+                    DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(txCh) | DL_DMA_INTERRUPT_ADDR_ERROR;
+                uint32 txInterruptStatus =
+                    DL_DMA_getEnabledInterruptStatus(instancePtr->TxDmaInstance, txInterruptMask);
+
+                if (txInterruptStatus != 0U)
+                {
+                    /* TX DMA has no SPI error bits to read; only report DMA address error if it occurred */
+                    if ((txInterruptStatus & DL_DMA_INTERRUPT_ADDR_ERROR) != 0U)
+                    {
+                        errorMask |= SPI_HAL_DMA_ADDR_ERROR_MASK;
+                    }
+
+                    /* Disable DMA channel and interrupts (both transfer complete and error) */
+                    DL_DMA_disableChannel(instancePtr->TxDmaInstance, txCh);
+                    DL_DMA_disableInterrupt(instancePtr->TxDmaInstance, txInterruptMask);
+
+                    /* Clear DMA interrupt status */
+                    DL_DMA_clearInterruptStatus(instancePtr->TxDmaInstance, txInterruptMask);
+
+                    /* Update the remaining size */
+                    uint32 remainingTxBytes      = DL_DMA_getTransferSize(instancePtr->TxDmaInstance, txCh);
+                    instancePtr->RemainingTXSize = remainingTxBytes;
+                }
+            }
+        }
+
+        if (0U != errorMask)
+        {
+            /* Call the error callback */
+            Spi_Hal_ErrorCallback(instancePtr, errorMask, instancePtr->UserArgsPtr);
+            /* Note: State is not changed here; application must handle recovery */
+        }
+        else
+        {
+            /* Check if both active channels have completed */
+            bool rxDone = (NULL_PTR == instancePtr->RxBufferPtr) || (0U == instancePtr->RemainingRXSize);
+            bool txDone = (NULL_PTR == instancePtr->TxBufferPtr) || (0U == instancePtr->RemainingTXSize);
+
+            if (rxDone && txDone)
+            {
+                /* Transfer complete */
+                Spi_Hal_TransferCompleteCallback(instancePtr, instancePtr->UserArgsPtr);
+                /* Update the state */
+                instancePtr->State = SPI_HAL_STATE_READY;
+            }
+            /* Else: one or both channels are still active; wait for next interrupt */
+        }
     }
 }
 

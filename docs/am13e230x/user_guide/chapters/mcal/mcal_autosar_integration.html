@@ -1,0 +1,193 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTOSAR Integration Guide &mdash; AM13E230X SDK User Guide  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/ti-logo.png"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="MCAL API Guide" href="mcal_api_guide.html" />
+    <link rel="prev" title="MCAL Configurator And EB Tresos User Guide" href="mcal_configuration_and_eb_tresos.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            AM13E230X SDK User Guide
+              <img src="../../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="version">
+    26.01.00
+  </div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="mcal.html">AUTOSAR MCAL</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview_of_mcal.html">Overview of MCAL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcal_configuration_and_eb_tresos.html">MCAL Configurator And EB Tresos User Guide</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">AUTOSAR Integration Guide</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#introduction">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#importing-ti-mcal-modules-into-third-party-autosar-toolchains">Importing TI MCAL Modules into Third-Party AUTOSAR Toolchains</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#required-files-for-import">Required Files for Import</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#importing-arxml-files">Importing ARXML Files</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mcal_api_guide.html">MCAL API Guide</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../doxybook2-md-files/index_groups.html">API Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">AM13E230X SDK User Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="mcal.html">AUTOSAR MCAL</a></li>
+      <li class="breadcrumb-item active">AUTOSAR Integration Guide</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="autosar-integration-guide">
+<h1>AUTOSAR Integration Guide<a class="headerlink" href="#autosar-integration-guide" title="Link to this heading"></a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
+<p>TI provides MCAL (Microcontroller Abstraction Layer) and CDD (Complex Device Driver) modules that
+are compatible with AUTOSAR Basic Software (BSW) stacks from various vendors. These drivers abstract
+the underlying MCU hardware, enabling the rest of the BSW to remain hardware-independent.</p>
+<p>This guide explains how to integrate TI MCAL and CDD modules with third-party AUTOSAR BSW stacks,
+ensuring interoperability.</p>
+</section>
+<section id="importing-ti-mcal-modules-into-third-party-autosar-toolchains">
+<h2>Importing TI MCAL Modules into Third-Party AUTOSAR Toolchains<a class="headerlink" href="#importing-ti-mcal-modules-into-third-party-autosar-toolchains" title="Link to this heading"></a></h2>
+<section id="overview">
+<h3>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h3>
+<p>TI MCAL modules are configured using the EB Tresos tool. When using a different AUTOSAR vendor’s
+configuration tool for the BSW stack, you may need to import the TI MCAL modules into that
+toolchain. This allows other BSW modules to reference TI MCAL configurations — for example, enabling
+other modules to derive pin or signal references from the Port or Dio module’s configuration.</p>
+</section>
+<section id="required-files-for-import">
+<h3>Required Files for Import<a class="headerlink" href="#required-files-for-import" title="Link to this heading"></a></h3>
+<p>The following files are required to import TI MCAL modules into third-party toolchains:</p>
+<ol class="arabic simple">
+<li><p><strong>MCAL Export from EB Tresos (ARXML)</strong>: Export the MCAL module configuration from EB Tresos as an
+ARXML file. See <a class="reference internal" href="mcal_configuration_and_eb_tresos.html#run-export"><span class="std std-ref">Run Export</span></a> for instructions.
+This file contains the ECU configuration for the MCAL modules.</p></li>
+<li><p><strong>Vendor-Specific Module Definition (ARXML)</strong>: TI provides a Vendor-Specific Module Definition
+file for each MCAL module, based on the AUTOSAR Standard Module Definition. This file is required
+by tools to interpret the MCAL module parameters. See
+<a class="reference internal" href="mcal_configuration_and_eb_tresos.html#module-plugin-directory-structure"><span class="std std-ref">Module Plugin Directory Structure</span></a>
+for the file location.</p></li>
+<li><p><strong>BSW Module Description File (ARXML)</strong>: The BSWMD file provides a formal description of all
+information related to a BSW module, supplementing the implementation artifact. Each MCAL module
+generates its own BSWMD file. See
+<a class="reference internal" href="mcal_configuration_and_eb_tresos.html#generate-bswmd"><span class="std std-ref">Generate BSWMD</span></a> for details.</p></li>
+</ol>
+</section>
+<section id="importing-arxml-files">
+<h3>Importing ARXML Files<a class="headerlink" href="#importing-arxml-files" title="Link to this heading"></a></h3>
+<p>Refer to your AUTOSAR toolchain’s user guide for specific instructions on how to import these ARXML
+files into your configuration environment.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Importing MCAL modules into a third-party AUTOSAR configurator is typically for reference purposes
+only. The MCAL modules should be configured and generated using EB Tresos, not from within the
+third-party toolchain.</p>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mcal_configuration_and_eb_tresos.html" class="btn btn-neutral float-left" title="MCAL Configurator And EB Tresos User Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mcal_api_guide.html" class="btn btn-neutral float-right" title="MCAL API Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

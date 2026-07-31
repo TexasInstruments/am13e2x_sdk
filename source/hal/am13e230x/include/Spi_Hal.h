@@ -79,6 +79,7 @@ extern "C" {
 
 #include "Std_Types.h"
 #include "dl_unicommspi.h"
+#include "dl_dma.h"
 
 /* ========================================================================== */
 /*                 Public Definitions and Macros                              */
@@ -93,16 +94,21 @@ extern "C" {
  * @{
  */
 /** \brief No error */
-#define SPI_HAL_ERROR_NONE                (0)
+#define SPI_HAL_ERROR_NONE                (0U)
 /** \brief Invalid instance pointer */
-#define SPI_HAL_ERROR_INVALID_INSTANCE    (1)
+#define SPI_HAL_ERROR_INVALID_INSTANCE    (1U)
 /** \brief Invalid parameters */
-#define SPI_HAL_ERROR_INVALID_PARAMS      (2)
+#define SPI_HAL_ERROR_INVALID_PARAMS      (2U)
 /** \brief Unsupported feature */
-#define SPI_HAL_ERROR_UNSUPPORTED_FEATURE (3)
+#define SPI_HAL_ERROR_UNSUPPORTED_FEATURE (3U)
 /** \brief Transfer fail since underlying HW was busy */
-#define SPI_HAL_ERROR_HW_BUSY             (4)
+#define SPI_HAL_ERROR_HW_BUSY             (4U)
+/** \brief Timeout while doing operation */
+#define SPI_HAL_ERROR_TIMEOUT             (5U)
 /** @} */
+
+/** \brief DMA address error mask */
+#define SPI_HAL_DMA_ADDR_ERROR_MASK (1U << 31U)
 
 /* ========================================================================== */
 /*                 Public Typedefs                                            */
@@ -195,6 +201,14 @@ typedef struct
     uint32                    InputClockFreqHz;
     /*! \brief Clock divide ratio */
     DL_SPI_CLOCK_DIVIDE_RATIO ClockDivideRatio;
+    /*! \brief Select DMA instance for TX */
+    DMA_Regs                 *TxDmaInstance;
+    /*! \brief Select DMA channel for TX */
+    uint8                     TxDmaChannel;
+    /*! \brief Select DMA instance for RX */
+    DMA_Regs                 *RxDmaInstance;
+    /*! \brief Select DMA channel for RX */
+    uint8                     RxDmaChannel;
 
 } Spi_Hal_InitParamsType;
 
@@ -233,6 +247,14 @@ typedef struct
     uint32                RemainingRXSize;
     /** \brief Data Width */
     Spi_Hal_DataWidthType DataWidth;
+    /** \brief Select DMA instance for TX */
+    DMA_Regs             *TxDmaInstance;
+    /** \brief Select DMA channel for TX */
+    uint8                 TxDmaChannel;
+    /** \brief Select DMA instance for RX */
+    DMA_Regs             *RxDmaInstance;
+    /** \brief Select DMA channel for RX */
+    uint8                 RxDmaChannel;
     /** \brief Error code, this is a bit mask of errors, 0 means no error */
     uint32                ErrorCodeMask;
 } Spi_Hal_InstanceType;
@@ -285,6 +307,18 @@ sint32 Spi_Hal_Init(Spi_Hal_InstanceType *instancePtr, const Spi_Hal_InitParamsT
  * \brief Reconfigure a SPI HW instance to interface with a peripheral device with different configuration
  */
 sint32 Spi_Hal_Reconfigure(Spi_Hal_InstanceType *instancePtr, const Spi_Hal_ReConfigParamsType *paramsPtr);
+
+/**
+ * \brief De-initialize a SPI HW instance
+ *
+ * Disable the HW and any enabled interrupts at the SPI HW.
+ * Interrupts at CPU should be disabled by the application before calling this API.
+ *
+ * \param[in] instancePtr Pointer to SPI HW instance
+ *
+ * \return \ref SPI_HAL_ERROR_NONE on success, otherwise error code \ref Spi_Hal_ErrorType
+ */
+sint32 Spi_Hal_DeInit(Spi_Hal_InstanceType *instancePtr);
 
 /**
  * \brief Transfers data in Polling mode
@@ -356,6 +390,11 @@ sint32 Spi_Hal_TransferContinuePolling(Spi_Hal_InstanceType *instancePtr, Spi_Ha
 sint32 Spi_Hal_TransferInterrupt(Spi_Hal_InstanceType *instancePtr, void *txBufferPtr, void *rxBufferPtr, uint32 size);
 
 /**
+ * \brief Abort Transfer operation. Only valid in polling and interrupt mode
+ */
+sint32 Spi_Hal_TransferAbort(Spi_Hal_InstanceType *instancePtr);
+
+/**
  * \brief Transfers data in DMA mode
  *
  * Can transfer data in both Controller and Peripheral mode
@@ -378,15 +417,19 @@ sint32 Spi_Hal_TransferInterrupt(Spi_Hal_InstanceType *instancePtr, void *txBuff
  * \return \ref SPI_HAL_ERROR_NONE on success, otherwise error code \ref Spi_Hal_ErrorType
  */
 sint32 Spi_Hal_TransferDma(Spi_Hal_InstanceType *instancePtr, void *txBufferPtr, void *rxBufferPtr, uint32 size);
-/**
- * \brief Abort Transfer operation. Only valid in polling and interrupt mode
- */
-sint32 Spi_Hal_TransferAbort(Spi_Hal_InstanceType *instancePtr);
 
 /**
  * \brief Abort Transfer operation. Only valid in DMA mode
  */
 sint32 Spi_Hal_TransferAbortDma(Spi_Hal_InstanceType *instancePtr);
+
+/**
+ * \brief Discard all RX FIFO contents.
+ *
+ * \param[in] instancePtr Pointer to SPI HW instance
+ * \param[in] timeoutCpuCycles CPU cycles to prevent infinite loop.
+ */
+sint32 Spi_Hal_DiscardRxFifoContents(Spi_Hal_InstanceType *instancePtr, uint32_t timeoutCpuCycles);
 
 /**
  * \brief Callback that is called when Transfer completes. Only valid in interrupt or DMA mode
@@ -431,16 +474,28 @@ void Spi_Hal_ErrorCallback(Spi_Hal_InstanceType *instancePtr, uint32 errorCodeMa
 void Spi_Hal_InterruptHandler(Spi_Hal_InstanceType *instancePtr);
 
 /**
- * \brief De-initialize a SPI HW instance
+ * \brief DMA interrupt handler. Needs to be called from the ISR registered in the device's interrupt controller
  *
- * Disable the HW and any enabled interrupts at the SPI HW.
- * Interrupts at CPU should be disabled by the application before calling this API.
+ * Application MUST register an ISR against the appropriate DMA interrupt number after
+ * \ref Spi_Hal_Init. This function must be called as part of the ISR with the right parameters.
+ *
+ * The DMA interrupt handler will call one of below callbacks, depending on the conditions detected
+ * within the interrupt handler. The DMA interrupt handler will also clear status and interrupt bits
+ * as needed for correct operation.
+ *
+ * In each of the callbacks, user arguments passed during initialization are passed back to the
+ * user.
+ *
+ * The callbacks need to be implemented by the application. This driver provides weak definitions for these.
+ *
+ *
+ * The supported callbacks are,
+ * - \ref Spi_Hal_TransferCompleteCallback
+ * - \ref Spi_Hal_ErrorCallback
  *
  * \param[in] instancePtr Pointer to SPI HW instance
- *
- * \return \ref SPI_HAL_ERROR_NONE on success, otherwise error code \ref Spi_Hal_ErrorType
  */
-sint32 Spi_Hal_DeInit(Spi_Hal_InstanceType *instancePtr);
+void Spi_Hal_DmaInterruptHandler(Spi_Hal_InstanceType *instancePtr);
 
 #ifdef __cplusplus
 }

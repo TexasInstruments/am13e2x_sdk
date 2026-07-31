@@ -10,7 +10,11 @@ var group__SPI__HAL__AM13E230X =
       [ "InputClockFreqHz", "structSpi__Hal__InitParamsType.html#a7bfe6c47245aac69e726fe1673feb0e7", null ],
       [ "Mode", "structSpi__Hal__InitParamsType.html#a07af30e18aa2648430168a671f7cb2dd", null ],
       [ "Parity", "structSpi__Hal__InitParamsType.html#addf5905413ae710f636ff48116573f28", null ],
+      [ "RxDmaChannel", "structSpi__Hal__InitParamsType.html#a5059fcdca75b0517a36c133e2d4be1a3", null ],
+      [ "RxDmaInstance", "structSpi__Hal__InitParamsType.html#a817a6f28dd17298ad6a604a2ddc005b5", null ],
       [ "RxOnly", "structSpi__Hal__InitParamsType.html#ab38a5cbf10b349f38ae31b4ade9ac524", null ],
+      [ "TxDmaChannel", "structSpi__Hal__InitParamsType.html#a72e4a0ec0fc1c8af89974eae48f75276", null ],
+      [ "TxDmaInstance", "structSpi__Hal__InitParamsType.html#a2bb09af60914e29120d3449d835cb0cc", null ],
       [ "UserArgsPtr", "structSpi__Hal__InitParamsType.html#a172c95b1101fbdeef36c664f2a814d4b", null ]
     ] ],
     [ "Spi_Hal_ReConfigParamsType", "structSpi__Hal__ReConfigParamsType.html", [
@@ -27,8 +31,12 @@ var group__SPI__HAL__AM13E230X =
       [ "RemainingRXSize", "structSpi__Hal__InstanceType.html#a1373d165ea67f8b7e75927d6add43433", null ],
       [ "RemainingTXSize", "structSpi__Hal__InstanceType.html#afaec6148b8fe4db47176b44271a328f4", null ],
       [ "RxBufferPtr", "structSpi__Hal__InstanceType.html#add8586be165b134313e1aed6905072ef", null ],
+      [ "RxDmaChannel", "structSpi__Hal__InstanceType.html#a58f05de00fe967537abfb72a06fe9e3c", null ],
+      [ "RxDmaInstance", "structSpi__Hal__InstanceType.html#a16e84e31de708d90e5695912909fdbac", null ],
       [ "State", "structSpi__Hal__InstanceType.html#adf4cd6ab46db09e9d9af21dfbb8b2b4b", null ],
       [ "TxBufferPtr", "structSpi__Hal__InstanceType.html#aa9586bb6272f2f44f522953bc963f895", null ],
+      [ "TxDmaChannel", "structSpi__Hal__InstanceType.html#a95be0150a4dfcd298f743a871ae5443a", null ],
+      [ "TxDmaInstance", "structSpi__Hal__InstanceType.html#a0956ced74833ac16fb32086d13d1851b", null ],
       [ "UserArgsPtr", "structSpi__Hal__InstanceType.html#aeecd6510da5ebeb021e1c815332f61ae", null ]
     ] ],
     [ "Spi_Hal_TransferStatusType", "structSpi__Hal__TransferStatusType.html", [
@@ -37,10 +45,12 @@ var group__SPI__HAL__AM13E230X =
       [ "RemainingRXSize", "structSpi__Hal__TransferStatusType.html#adb744f41dd72337425f9cf944892b267", null ],
       [ "RemainingTXSize", "structSpi__Hal__TransferStatusType.html#ae15265f6c7dae97b511431408e4c7e9b", null ]
     ] ],
+    [ "SPI_HAL_DMA_ADDR_ERROR_MASK", "group__SPI__HAL__AM13E230X.html#ga9ba57b102702a6feacdd656c23e6af86", null ],
     [ "SPI_HAL_ERROR_HW_BUSY", "group__SPI__HAL__AM13E230X.html#gaf6876cd91e347860433946aa3682d7ca", null ],
     [ "SPI_HAL_ERROR_INVALID_INSTANCE", "group__SPI__HAL__AM13E230X.html#ga9be56ce0406ee1742ebaef42020a7d63", null ],
     [ "SPI_HAL_ERROR_INVALID_PARAMS", "group__SPI__HAL__AM13E230X.html#ga49b5941d31a942b7a45102861f012f90", null ],
     [ "SPI_HAL_ERROR_NONE", "group__SPI__HAL__AM13E230X.html#gafed589d5036863308cd0dcb8840cc461", null ],
+    [ "SPI_HAL_ERROR_TIMEOUT", "group__SPI__HAL__AM13E230X.html#ga900055f2e01da8fcdc2fb663b878e66b", null ],
     [ "SPI_HAL_ERROR_UNSUPPORTED_FEATURE", "group__SPI__HAL__AM13E230X.html#ga7ec6e085d63e908527bc8db1f4bf4ee7", null ],
     [ "Spi_Hal_BitOrderType", "group__SPI__HAL__AM13E230X.html#gaa07d1b0b0ecedbc560474b4290aa1a94", null ],
     [ "Spi_Hal_DataWidthType", "group__SPI__HAL__AM13E230X.html#ga8d0f90a605b0298d15f2355d3c465712", null ],
@@ -49,6 +59,8 @@ var group__SPI__HAL__AM13E230X =
     [ "Spi_Hal_ParityType", "group__SPI__HAL__AM13E230X.html#ga1a9a2b947c81590c4547d3e5eb09050e", null ],
     [ "Spi_Hal_StateType", "group__SPI__HAL__AM13E230X.html#ga678ef06c8607ee0f0fe89c16fe494fac", null ],
     [ "Spi_Hal_DeInit", "group__SPI__HAL__AM13E230X.html#gab6d5531916bd1ac4fa8c586dd8664ca7", null ],
+    [ "Spi_Hal_DiscardRxFifoContents", "group__SPI__HAL__AM13E230X.html#ga5ee6b53a69a32bd525c14ce353104712", null ],
+    [ "Spi_Hal_DmaInterruptHandler", "group__SPI__HAL__AM13E230X.html#ga8457320526f18e8481ab3593bdb8a4b8", null ],
     [ "Spi_Hal_ErrorCallback", "group__SPI__HAL__AM13E230X.html#ga8da71654178526c08f74b12e800e657d", null ],
     [ "Spi_Hal_Init", "group__SPI__HAL__AM13E230X.html#ga0340f7f24e321bdbc56b438f9171145e", null ],
     [ "Spi_Hal_InitParamsSetDefault", "group__SPI__HAL__AM13E230X.html#ga8fef08d0293f3455fd3745607e4924aa", null ],

@@ -1,5 +1,9 @@
 var NAVTREEINDEX25 =
 {
+"structDL__MCPWM__Config.html#a8b0d27d09d0a3e41b4ce6983b0163ac8":[2,3,18,13,3],
+"structDL__MCPWM__Config.html#acb92ef4ceb7bfc8aae1de908872ca1bb":[2,3,18,13,0],
+"structDL__MCPWM__Config.html#afcb0b160a562f6979f4876aa6c4ca62d":[2,3,18,13,5],
+"structDL__MCPWM__CounterCompareConfig.html":[2,3,18,1],
 "structDL__MCPWM__CounterCompareConfig.html#a3c7fb815331bf5317ff88fbbd6c122f7":[2,3,18,1,0],
 "structDL__MCPWM__CounterCompareConfig.html#a566d516dc5c6be228950c19a3963c42a":[2,3,18,1,7],
 "structDL__MCPWM__CounterCompareConfig.html#a6d0b79304b53acce7eb86b5379e51faa":[2,3,18,1,4],
@@ -245,9 +249,5 @@ var NAVTREEINDEX25 =
 "structI2c__Hal__ControllerInitParamsType.html#a411f27f4c7b78f0c740d2d19eb1844fe":[2,4,0,0,3],
 "structI2c__Hal__ControllerInitParamsType.html#a4c534b60a993057a4445275b471cc59c":[2,4,0,0,2],
 "structI2c__Hal__ControllerInitParamsType.html#ab2e648a979820f592201ebdbcd6e2c42":[2,4,0,0,4],
-"structI2c__Hal__ControllerInitParamsType.html#acc1f12b749d015554fe906249f33c8b2":[2,4,0,0,1],
-"structI2c__Hal__ControllerInstanceType.html":[2,4,0,1],
-"structI2c__Hal__ControllerInstanceType.html#a26669d5395e6cc46bf461695228c9e27":[2,4,0,1,0],
-"structI2c__Hal__ControllerInstanceType.html#a2dd38251664a185dcf0e7566cc2cfb86":[2,4,0,1,5],
-"structI2c__Hal__ControllerInstanceType.html#a36391a041d20662546bb2903f2dacb6c":[2,4,0,1,1]
+"structI2c__Hal__ControllerInitParamsType.html#acc1f12b749d015554fe906249f33c8b2":[2,4,0,0,1]
 };
