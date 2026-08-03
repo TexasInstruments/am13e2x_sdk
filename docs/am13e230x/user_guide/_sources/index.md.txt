@@ -1,6 +1,27 @@
+---
+myst:
+  substitutions:
+    _SDK_CONTENTS:
+      am13e230x: "examples, libraries and tools"
+      am2cx    : "tests, examples, libraries and tools"
+      am2gx    : "tests, examples, libraries and tools"
+    _SDK_MANIFEST_FILE:
+      am13e230x: "[SDK Manifest](../../../../docs/am13e230x/am13e230x_sdk_manifest.html)"
+      am2cx    : "[SDK Manifest](../../../../docs/am2cx/am2cx_sdk_manifest.html)"
+      am2gx    : "[SDK Manifest](../../../../docs/am2gx/am2gx_sdk_manifest.html)"
+    _SDK_DIR_STRUCTURE_TEST_FOLDER:
+      am13e230x: ""
+      am2cx    : "test/"
+      am2gx    : "test/"
+    _SDK_DIR_STRUCTURE_TEST_DESCRIPTION:
+      am13e230x: ""
+      am2cx    : "SDK unit tests"
+      am2gx    : "SDK unit tests"
+---
+
 # Introduction
 
-Welcome to {{TI_SDK_NAME}} {{TI_SDK_VERSION}}. This SDK contains examples, libraries and tools to
+Welcome to **{{TI_SDK_NAME}} v{{TI_SDK_VERSION}}**. This SDK contains {{_SDK_CONTENTS.get(TI_SDK_DEVICE)}} to
 develop RTOS and non-RTOS based applications for {{TI_SDK_DEVICE_UPPERCASE}} device peripherals and CPU(s).
 
 ## Getting Started
@@ -31,30 +52,26 @@ examples/           | SDK examples
 make/               | Common make targets and makefiles for command line builds
 solutions/          | domain specific solutions, e.g motor control
 source/             | SDK source code for libraries, includes RTOS, drivers
+{{_SDK_DIR_STRUCTURE_TEST_FOLDER.get(TI_SDK_DEVICE)}} | {{_SDK_DIR_STRUCTURE_TEST_DESCRIPTION.get(TI_SDK_DEVICE)}}
 ti_sdk_config/      | .h and .c files to customize SDK features. Customers can modify and own changes in these files
 tools/              | Host side utility tools and IDE config files
-.metadata/          | CCS IDE and SysConfig tool metadata information
+.metadata/          | TIREX, CCS IDE and SysConfig tool metadata information
+CMakeGraphVizOptions.cmake | config options for generating CMake target dependency graphs with Graphviz
 CMakeLists.txt      | CMake entry point for command line builds
 developer_config.mk | Command line build options that a developer would frequently modify
-imports_{{TI_SDK_DEVICE}}.mk      | Command line build options to specify toolchain and IDE paths
-install_dependancies_linux_x64.sh | Utility script to install command line build tools in Linux
-install_dependancies_macos.sh     | Utility script to install command line build tools in MacOS
-install_dependancies_win11.ps1    | Utility script to install command line build tools in Windows
-makefile                          | Command line build (Make+CMake) entry point, do `make help` to get started
-TI_{{TI_SDK_DEVICE_UPPERCASE}}_USER_GUIDE.html | User guide entry point, `double click` this file to get started with the SDK
+gmake.exe           | gmake executable for Windows
+imports_{{TI_SDK_DEVICE}}.mk | Command line build options to specify toolchain and IDE paths
+install_dependencies_{linux_x64.sh/macos.sh/win11.ps1} | Utility script to install command line build tools in Linux/MacOS/Windows
+license             | TI SDK License file
+makefile            | Command line build (Make+CMake) entry point, do `make help` to get started
+TI_{{TI_SDK_DEVICE_UPPERCASE}}_USER_GUIDE.html | User guide entry point, **Double click** this file to get started with the SDK
 
 ## Licenses
 
 The licensing information of this SDK, as well as any third-party components included which are made available under a
 number of other open-source licenses are enumerated as part of the manifest.
 
-```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
-A complete manifest along with export control information is detailed in [SDK Manifest](../../../../docs/am13e230x/am13e230x_sdk_manifest.html).
-```
-
-```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am2cx")
-A complete manifest along with export control information is detailed in [SDK Manifest](../../../../docs/am2cx/am2cx_sdk_manifest.html).
-```
+A complete manifest along with export control information is detailed in {{_SDK_MANIFEST_FILE.get(TI_SDK_DEVICE)}}.
 
 ## Help and Support
 
