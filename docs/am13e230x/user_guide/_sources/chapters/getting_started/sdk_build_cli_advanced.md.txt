@@ -1,16 +1,28 @@
+---
+myst:
+  substitutions:
+    _SDK_BUILD_EXE_TARGETS:
+      am13e230x: "examples"
+      am2cx    : "examples/tests"
+      am2gx    : "examples/tests"
+---
+
 # Advanced command line based build and debug
 
 This section is useful for developers who want to use command line based build and
-project less debug using CCS. If you are using CCS projects or other IDE projects you can skip this
-section.
+project less debug using CCS.
+
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+If you are using CCS projects or other IDE projects you can skip this section.
+```
 
 This page assumes you have read through and setup your environment for command line build
 as mentioned in [](./sdk_build_cli.md)
 
-## Clean all libraries and examples
+## Clean all libraries and {{_SDK_BUILD_EXE_TARGETS.get(TI_SDK_DEVICE)}}
 
 :::{important}
-Make sure to do `make clean` when switching between library only build and library+example builds
+Make sure to do `make clean` when switching between library only build and library+executables builds
 :::
 
 :::{tip}
@@ -23,9 +35,10 @@ Do below to clean all generated files
 make clean
 ```
 
-## Build libraries and examples
+## Build libraries and {{_SDK_BUILD_EXE_TARGETS.get(TI_SDK_DEVICE)}}
 
-Do below to build libraries and examples. If libraries or examples were previously built this does an incremental build
+Do below to build libraries and {{_SDK_BUILD_EXE_TARGETS.get(TI_SDK_DEVICE)}}. If libraries or
+{{_SDK_BUILD_EXE_TARGETS.get(TI_SDK_DEVICE)}} were previously built, this does an incremental build.
 
 ```bash
 make all
@@ -78,10 +91,10 @@ Some build options are described below, feel free to explore options not listed 
 
 - `make all` will build all selected toolchains, and all profiles.
   - `debug` profile has optimization disabled for easier debug.
-  - `release` profile has optimization enabled for performance optimized production use,
+  - `release` profile has optimization enabled for performance optimized production use.
 
 - During development it's convenient to be able to build only what one is working on at that moment rather than
-  building everything. This section has some tips to do granular builds to save your build time
+  building everything. This section has some tips to do granular builds to save your build time.
 
 ### Build for only specific toolchains
 
@@ -95,36 +108,56 @@ For debug profile, do
 make debug
 ```
 
-For release profile do
+For release profile, do
 
 ```bash
 make release
 ```
 
-### Build specific libraries or examples
+### Build specific libraries or {{_SDK_BUILD_EXE_TARGETS.get(TI_SDK_DEVICE)}}
 
-- Do below to list all `cmake` example (and library) targets. These can be used to only build
-  specific examples (or libraries). Note, this will also build any dependent libraries as needed.
+- Do below to list all `cmake` {{_SDK_BUILD_EXE_TARGETS.get(TI_SDK_DEVICE)}} (and library) targets. These can be used to
+  only build specific {{_SDK_BUILD_EXE_TARGETS.get(TI_SDK_DEVICE)}} (or libraries). Note, this will also build any
+  dependent libraries as needed.
 
     ```bash
     make showtargets
     ```
 
-- This lists the examples (and library targets) for all toolchains, and all profiles
+- This lists the  {{_SDK_BUILD_EXE_TARGETS.get(TI_SDK_DEVICE)}} (and library) targets for all toolchains(that are
+  enabled), and all profiles.
 
-- Copy paste the line of interest, from above output, and execute it on the command prompt
+- Copy paste the line of interest, from above output, and execute it on the command line.
 
 ````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
-e.g to build empty example for TI tool chain and `debug` profile do
+e.g to build empty example for TI toolchain and `debug` profile do
 
 ```bash
 cmake --build  build/am13e230x/m33_ti_arm_clang_debug --target ex_empty_lp.elf
 ```
 ````
 
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am2cx")
+e.g to build empty example for R52 with TI ARM Clang toolchain and `debug` profile do
+
+```bash
+cmake --build  build/am2cx/r52_ti_arm_clang_debug --target ex_empty_som.elf
+```
+````
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am2gx")
+e.g to build empty test for R52 with TI ARM Clang toolchain and `debug` profile do
+
+```bash
+cmake --build  build/am2gx/r52_ti_arm_clang_debug --target test_empty.elf
+```
+````
+
 ## Launching SysConfig GUI from command line for an example
 
-For examples that use sysconfig, you may want to open the SysConfig GUI for that example SysConfig file to inspect
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+
+For examples that use SysConfig, you may want to open the SysConfig GUI for that example SysConfig file to inspect
 or modify.
 
 Do below for the same
@@ -132,9 +165,7 @@ Do below for the same
 - Identify the example path of interest. Examples are organized as
   `examples/{example_type}/{example_name}/{board}/{cpu}_{os}`
 
-```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
 e.g `examples/driverlib/gpio/gpio_toggle_output/am13e230x_lp/m33_nortos`
-```
 
 - Open a command prompt at this path. There should be a file named `makefile_syscfg_gui.mk`.
   If this file is not present, it means this example is not based on SysConfig
@@ -149,99 +180,58 @@ e.g `examples/driverlib/gpio/gpio_toggle_output/am13e230x_lp/m33_nortos`
 
 - Build the example as shown earlier
 
-- After build SysConfig files are located at
+- After build, generated SysConfig files are located at
   `examples/{example_type}/{example_name}/{board}/{cpu}_{os}/cmake_syscfg_generated/`
 
-## Load and run the built examples via debugger like CCS
-
-The build example binary files are located at
-
-```bash
-build/{device}/{cpu}_{toolchain}_{profile}/examples/{example_type}/{example_name}/{board}/{cpu}_{os}/ex_{example_name}.elf
 ```
+
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am2cx", "am2gx")
+
+SysConfig is not yet supported for {{TI_SDK_DEVICE}}.
+
+```
+
+## Load and run the built {{_SDK_BUILD_EXE_TARGETS.get(TI_SDK_DEVICE)}} via debugger like CCS
+
+The built {{_SDK_BUILD_EXE_TARGETS.get(TI_SDK_DEVICE)}} binary files (`.elf`) are located under
+`build/{device}/{cpu}_{toolchain}_{profile}/` directory with the same sub-directory structure as that of the
+{{_SDK_BUILD_EXE_TARGETS.get(TI_SDK_DEVICE)}} source file.
 
 ```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
-e.g `build/am13e230x/m33_ti_arm_clang_debug/examples/empty/am13e230x_lp/m33_nortos/ex_empty_lp.elf`
+e.g `build/am13e230x/m33_ti_arm_clang_debug/examples/empty/am13e230x_lp/m33_nortos/ex_empty_lp.elf` for
+    `examples/empty/am13e230x_lp/m33_nortos`
 ```
 
-You can load and run these binaries using CCS projectless debug.
-For other IDEs, refer to your IDE user guide for help with projectless debug.
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am2cx")
+e.g `build/am2cx/r52_ti_arm_clang_debug/examples/empty/am2cx_som/r52_0_0_nortos/ex_empty_som.elf` for
+    `examples/empty/am2cx_som/r52_0_0_nortos`
 
-Brief steps to setup a projectless debug session in CCS IDE are mentioned below
+OR  `build/am2cx/r52_ti_arm_clang_release/test/arch/test_arch.elf` for `test/arch`
+```
 
-### One time CCS setup of target configuration for projectless debug
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am2gx")
+e.g `build/am2gx/r52_ti_arm_clang_release/test/arch/test_arch.elf` for `test/arch`
+```
 
-- Goto `Toolbar > View > Open View ...`. Type `target configurations`
-- Locate the `Target Configuration` view in CCS
-- Click on `+` to do a `New Target Configuration`
+You can load and run these binaries using CCS Project-less debug.
+For other IDEs, refer to your IDE user guide for help with Project-less debug.
 
-    ```{image} ./images/setup_target_ccxml_1.png
-    :alt: Create New Target Configuration (1)
-    :width: 100%
-    :align: center
-    ```
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+Refer [](./ccs_projectless_debug_am13e230x.md) for brief steps to setup a Project-less debug session in CCS IDE.
 
-- Give it a name, e.g {{TI_SDK_DEVICE_UPPERCASE}}
-- Select your device or board and emulator of interest,
-  e.g {{TI_SDK_DEVICE_UPPERCASE}} as device and `XDS110` as emulator.
-- Save the configuration, `Ctrl-S` or `Toolbar > File > Save`
+```{toctree}
+:hidden:
 
-    ```{image} ./images/setup_target_ccxml_2.png
-    :alt: Create New Target Configuration (2)
-    :width: 100%
-    :align: center
-    ```
+ccs_projectless_debug_am13e230x.md
+```
+````
 
-- You will see a file named "{{TI_SDK_DEVICE_UPPERCASE}}.ccxml" in your `Target Configurations` view
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am2cx")
+Refer [](./ccs_projectless_debug_am2cx.md) for brief steps to setup a Project-less debug session in CCS IDE.
 
-### Everytime you want to launch a projectless debug session in CCS
+```{toctree}
+:hidden:
 
-- Open `Target Configurations` view and `right-click` on "{{TI_SDK_DEVICE_UPPERCASE}}.ccxml"
-  and click `Start Projectless debug`
-
-    ```{image} ./images/projectless_debug_1.png
-    :alt: Launch Projectless Debug
-    :width: 100%
-    :align: center
-    ```
-
-- Assuming your debug probe and board are connected to the PC, you should see debug session
-  started with CPUs for the selected device {{TI_SDK_DEVICE_UPPERCASE}} listed in `Threads` view.
-- `Right-click` on the CPU of interest, typically the CPU for which the example is built and click `Connect Target`.
-  - This should change the CPU state as `HALTED`
-
-    ```{image} ./images/projectless_debug_2.png
-    :alt: Connect To Core
-    :width: 100%
-    :align: center
-    ```
-
-- Now you can load the example binaries (`.elf` or `.out`) by doing `Toolbar > Run > Load > Load Program`. Select the `.elf`
-  file for the example of interest, using the path mentioned above
-
-    ```{image} ./images/projectless_debug_3.png
-    :alt: Load Program
-    :width: 100%
-    :align: center
-    ```
-
-- Once the program is loaded successfully, you will see the program execution is halted at `main()`
-
-    ```{image} ./images/projectless_debug_4.png
-    :alt: Run Program
-    :width: 100%
-    :align: center
-    ```
-
-- You can now run or debug using various CCS debug options
-
-### To reload and run again after modifying your example
-
-- Modify and build your example, using steps mentioned above, typically `make all` should do it
-- Do `Toolbar > Run > Reset > System Reset`
-  - Depending on what you are doing, you may need to power-cycle the connected board. In this case
-    - `Right-click` on the CPU of interest and do a `Disconnect Target`
-    - Power-cycle the board
-    - `Right-click` on the CPU of interest and do a `Connect Target`
-- And then `Toolbar > Run > Load > Reload Program`
-- You can now run or debug using various CCS debug options
+ccs_projectless_debug_am2cx.md
+```
+````

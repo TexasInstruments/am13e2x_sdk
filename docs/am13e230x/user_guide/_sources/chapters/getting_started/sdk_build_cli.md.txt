@@ -4,6 +4,8 @@
 These steps need to be done, when a user wants to build SDK libraries (or examples) using command line.
 :::
 
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+
 :::{note}
 Examples are also available as CCS IDE and non-CCS IDE (e.g IAR) projects and can be built from the respective
 IDEs. Tools mentioned in this section are not required when examples are built from an IDE.
@@ -13,6 +15,8 @@ IDEs. Tools mentioned in this section are not required when examples are built f
 Libraries can only be built from command line. SDK packages the pre-built libraries. But it is recommended to
 regenerate those in the user environment.
 :::
+
+```
 
 :::{note}
 When `make` is mentioned below, use `gmake` instead in Windows, if
@@ -43,13 +47,13 @@ sdk_setup_cli.md
 
 ## Enable toolchains to include in build
 
-Edit file "imports_{{TI_SDK_DEVICE}}.mk" and mark the variables named `{CPU}_{TOOLCHAIN}_BUILD_ENABLE` as `y`
-based on your requirements. Keep toolchains not installed or not needed as `n`.
+Edit file **{SDK PATH}/imports_{{TI_SDK_DEVICE}}.mk** and mark the variables named `{CPU}_{TOOLCHAIN}_BUILD_ENABLE` as
+`y` based on your requirements. Keep toolchains not installed or not needed as `n`.
 By default non-TI toolchains are kept as `n` since they typically need additional
 installation and some license setup.
 
 ````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
-e.g for M33 CPU and IAR or GCC toolchain do below
+e.g for M33 CPU and IAR or GCC toolchain, do below
 ```bash
 M33_IAR_ARM_BUILD_ENABLE?=y
 M33_GCC_ARM_BUILD_ENABLE?=y
@@ -57,7 +61,7 @@ M33_GCC_ARM_BUILD_ENABLE?=y
 ````
 
 :::{note}
-If you dont have TI toolchain installed, e.g CCS is not installed, make sure to keep TI toolchain variables as `n`
+If you don't have TI toolchain installed, e.g CCS is not installed, make sure to keep TI toolchain variables as `n`
 :::
 
 ## Build libraries only

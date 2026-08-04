@@ -31,7 +31,7 @@
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Import, Build and Load Examples in CCS" href="ccs_build.html" />
+    <link rel="next" title="CCS Project-less Debug (AM13E230X)" href="ccs_projectless_debug_am13e230x.html" />
     <link rel="prev" title="Regenerate libraries using command line" href="sdk_build_cli.html" /> 
 </head>
 
@@ -124,15 +124,15 @@
   <section class="tex2jax_ignore mathjax_ignore" id="advanced-command-line-based-build-and-debug">
 <h1>Advanced command line based build and debug<a class="headerlink" href="#advanced-command-line-based-build-and-debug" title="Link to this heading"></a></h1>
 <p>This section is useful for developers who want to use command line based build and
-project less debug using CCS. If you are using CCS projects or other IDE projects you can skip this
-section.</p>
+project less debug using CCS.</p>
+<p>If you are using CCS projects or other IDE projects you can skip this section.</p>
 <p>This page assumes you have read through and setup your environment for command line build
 as mentioned in <a class="reference internal" href="sdk_build_cli.html"><span class="std std-doc">Regenerate libraries using command line</span></a></p>
 <section id="clean-all-libraries-and-examples">
 <h2>Clean all libraries and examples<a class="headerlink" href="#clean-all-libraries-and-examples" title="Link to this heading"></a></h2>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p>Make sure to do <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">clean</span></code> when switching between library only build and library+example builds</p>
+<p>Make sure to do <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">clean</span></code> when switching between library only build and library+executables builds</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -145,7 +145,8 @@ as mentioned in <a class="reference internal" href="sdk_build_cli.html"><span cl
 </section>
 <section id="build-libraries-and-examples">
 <h2>Build libraries and examples<a class="headerlink" href="#build-libraries-and-examples" title="Link to this heading"></a></h2>
-<p>Do below to build libraries and examples. If libraries or examples were previously built this does an incremental build</p>
+<p>Do below to build libraries and examples. If libraries or
+examples were previously built, this does an incremental build.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>all
 </pre></div>
 </div>
@@ -186,11 +187,11 @@ Object<span class="w"> </span>file<span class="w"> </span>cannot<span class="w">
 <li><p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">all</span></code> will build all selected toolchains, and all profiles.</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">debug</span></code> profile has optimization disabled for easier debug.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">release</span></code> profile has optimization enabled for performance optimized production use,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">release</span></code> profile has optimization enabled for performance optimized production use.</p></li>
 </ul>
 </li>
 <li><p>During development it’s convenient to be able to build only what one is working on at that moment rather than
-building everything. This section has some tips to do granular builds to save your build time</p></li>
+building everything. This section has some tips to do granular builds to save your build time.</p></li>
 </ul>
 <section id="build-for-only-specific-toolchains">
 <h3>Build for only specific toolchains<a class="headerlink" href="#build-for-only-specific-toolchains" title="Link to this heading"></a></h3>
@@ -202,7 +203,7 @@ building everything. This section has some tips to do granular builds to save yo
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>debug
 </pre></div>
 </div>
-<p>For release profile do</p>
+<p>For release profile, do</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>release
 </pre></div>
 </div>
@@ -210,16 +211,18 @@ building everything. This section has some tips to do granular builds to save yo
 <section id="build-specific-libraries-or-examples">
 <h3>Build specific libraries or examples<a class="headerlink" href="#build-specific-libraries-or-examples" title="Link to this heading"></a></h3>
 <ul>
-<li><p>Do below to list all <code class="docutils literal notranslate"><span class="pre">cmake</span></code> example (and library) targets. These can be used to only build
-specific examples (or libraries). Note, this will also build any dependent libraries as needed.</p>
+<li><p>Do below to list all <code class="docutils literal notranslate"><span class="pre">cmake</span></code> examples (and library) targets. These can be used to
+only build specific examples (or libraries). Note, this will also build any
+dependent libraries as needed.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>showtargets
 </pre></div>
 </div>
 </li>
-<li><p>This lists the examples (and library targets) for all toolchains, and all profiles</p></li>
-<li><p>Copy paste the line of interest, from above output, and execute it on the command prompt</p></li>
+<li><p>This lists the  examples (and library) targets for all toolchains(that are
+enabled), and all profiles.</p></li>
+<li><p>Copy paste the line of interest, from above output, and execute it on the command line.</p></li>
 </ul>
-<p>e.g to build empty example for TI tool chain and <code class="docutils literal notranslate"><span class="pre">debug</span></code> profile do</p>
+<p>e.g to build empty example for TI toolchain and <code class="docutils literal notranslate"><span class="pre">debug</span></code> profile do</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cmake<span class="w"> </span>--build<span class="w">  </span>build/am13e230x/m33_ti_arm_clang_debug<span class="w"> </span>--target<span class="w"> </span>ex_empty_lp.elf
 </pre></div>
 </div>
@@ -227,7 +230,7 @@ specific examples (or libraries). Note, this will also build any dependent libra
 </section>
 <section id="launching-sysconfig-gui-from-command-line-for-an-example">
 <h2>Launching SysConfig GUI from command line for an example<a class="headerlink" href="#launching-sysconfig-gui-from-command-line-for-an-example" title="Link to this heading"></a></h2>
-<p>For examples that use sysconfig, you may want to open the SysConfig GUI for that example SysConfig file to inspect
+<p>For examples that use SysConfig, you may want to open the SysConfig GUI for that example SysConfig file to inspect
 or modify.</p>
 <p>Do below for the same</p>
 <ul class="simple">
@@ -245,88 +248,22 @@ If this file is not present, it means this example is not based on SysConfig</p>
 </li>
 <li><p>Make any modifications and save the SysConfig file in GUI</p></li>
 <li><p>Build the example as shown earlier</p></li>
-<li><p>After build SysConfig files are located at
+<li><p>After build, generated SysConfig files are located at
 <code class="docutils literal notranslate"><span class="pre">examples/{example_type}/{example_name}/{board}/{cpu}_{os}/cmake_syscfg_generated/</span></code></p></li>
 </ul>
 </section>
 <section id="load-and-run-the-built-examples-via-debugger-like-ccs">
 <h2>Load and run the built examples via debugger like CCS<a class="headerlink" href="#load-and-run-the-built-examples-via-debugger-like-ccs" title="Link to this heading"></a></h2>
-<p>The build example binary files are located at</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>build/<span class="o">{</span>device<span class="o">}</span>/<span class="o">{</span>cpu<span class="o">}</span>_<span class="o">{</span>toolchain<span class="o">}</span>_<span class="o">{</span>profile<span class="o">}</span>/examples/<span class="o">{</span>example_type<span class="o">}</span>/<span class="o">{</span>example_name<span class="o">}</span>/<span class="o">{</span>board<span class="o">}</span>/<span class="o">{</span>cpu<span class="o">}</span>_<span class="o">{</span>os<span class="o">}</span>/ex_<span class="o">{</span>example_name<span class="o">}</span>.elf
-</pre></div>
+<p>The built examples binary files (<code class="docutils literal notranslate"><span class="pre">.elf</span></code>) are located under
+<code class="docutils literal notranslate"><span class="pre">build/{device}/{cpu}_{toolchain}_{profile}/</span></code> directory with the same sub-directory structure as that of the
+examples source file.</p>
+<p>e.g <code class="docutils literal notranslate"><span class="pre">build/am13e230x/m33_ti_arm_clang_debug/examples/empty/am13e230x_lp/m33_nortos/ex_empty_lp.elf</span></code> for
+<code class="docutils literal notranslate"><span class="pre">examples/empty/am13e230x_lp/m33_nortos</span></code></p>
+<p>You can load and run these binaries using CCS Project-less debug.
+For other IDEs, refer to your IDE user guide for help with Project-less debug.</p>
+<p>Refer <a class="reference internal" href="ccs_projectless_debug_am13e230x.html"><span class="std std-doc">CCS Project-less Debug (AM13E230X)</span></a> for brief steps to setup a Project-less debug session in CCS IDE.</p>
+<div class="toctree-wrapper compound">
 </div>
-<p>e.g <code class="docutils literal notranslate"><span class="pre">build/am13e230x/m33_ti_arm_clang_debug/examples/empty/am13e230x_lp/m33_nortos/ex_empty_lp.elf</span></code></p>
-<p>You can load and run these binaries using CCS projectless debug.
-For other IDEs, refer to your IDE user guide for help with projectless debug.</p>
-<p>Brief steps to setup a projectless debug session in CCS IDE are mentioned below</p>
-<section id="one-time-ccs-setup-of-target-configuration-for-projectless-debug">
-<h3>One time CCS setup of target configuration for projectless debug<a class="headerlink" href="#one-time-ccs-setup-of-target-configuration-for-projectless-debug" title="Link to this heading"></a></h3>
-<ul>
-<li><p>Goto <code class="docutils literal notranslate"><span class="pre">Toolbar</span> <span class="pre">&gt;</span> <span class="pre">View</span> <span class="pre">&gt;</span> <span class="pre">Open</span> <span class="pre">View</span> <span class="pre">...</span></code>. Type <code class="docutils literal notranslate"><span class="pre">target</span> <span class="pre">configurations</span></code></p></li>
-<li><p>Locate the <code class="docutils literal notranslate"><span class="pre">Target</span> <span class="pre">Configuration</span></code> view in CCS</p></li>
-<li><p>Click on <code class="docutils literal notranslate"><span class="pre">+</span></code> to do a <code class="docutils literal notranslate"><span class="pre">New</span> <span class="pre">Target</span> <span class="pre">Configuration</span></code></p>
-<a class="reference internal image-reference" href="../../_images/setup_target_ccxml_1.png"><img alt="Create New Target Configuration (1)" class="align-center" src="../../_images/setup_target_ccxml_1.png" style="width: 100%;" />
-</a>
-</li>
-<li><p>Give it a name, e.g AM13E230X</p></li>
-<li><p>Select your device or board and emulator of interest,
-e.g AM13E230X as device and <code class="docutils literal notranslate"><span class="pre">XDS110</span></code> as emulator.</p></li>
-<li><p>Save the configuration, <code class="docutils literal notranslate"><span class="pre">Ctrl-S</span></code> or <code class="docutils literal notranslate"><span class="pre">Toolbar</span> <span class="pre">&gt;</span> <span class="pre">File</span> <span class="pre">&gt;</span> <span class="pre">Save</span></code></p>
-<a class="reference internal image-reference" href="../../_images/setup_target_ccxml_2.png"><img alt="Create New Target Configuration (2)" class="align-center" src="../../_images/setup_target_ccxml_2.png" style="width: 100%;" />
-</a>
-</li>
-<li><p>You will see a file named “AM13E230X.ccxml” in your <code class="docutils literal notranslate"><span class="pre">Target</span> <span class="pre">Configurations</span></code> view</p></li>
-</ul>
-</section>
-<section id="everytime-you-want-to-launch-a-projectless-debug-session-in-ccs">
-<h3>Everytime you want to launch a projectless debug session in CCS<a class="headerlink" href="#everytime-you-want-to-launch-a-projectless-debug-session-in-ccs" title="Link to this heading"></a></h3>
-<ul>
-<li><p>Open <code class="docutils literal notranslate"><span class="pre">Target</span> <span class="pre">Configurations</span></code> view and <code class="docutils literal notranslate"><span class="pre">right-click</span></code> on “AM13E230X.ccxml”
-and click <code class="docutils literal notranslate"><span class="pre">Start</span> <span class="pre">Projectless</span> <span class="pre">debug</span></code></p>
-<a class="reference internal image-reference" href="../../_images/projectless_debug_1.png"><img alt="Launch Projectless Debug" class="align-center" src="../../_images/projectless_debug_1.png" style="width: 100%;" />
-</a>
-</li>
-<li><p>Assuming your debug probe and board are connected to the PC, you should see debug session
-started with CPUs for the selected device AM13E230X listed in <code class="docutils literal notranslate"><span class="pre">Threads</span></code> view.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Right-click</span></code> on the CPU of interest, typically the CPU for which the example is built and click <code class="docutils literal notranslate"><span class="pre">Connect</span> <span class="pre">Target</span></code>.</p>
-<ul>
-<li><p>This should change the CPU state as <code class="docutils literal notranslate"><span class="pre">HALTED</span></code></p>
-<a class="reference internal image-reference" href="../../_images/projectless_debug_2.png"><img alt="Connect To Core" class="align-center" src="../../_images/projectless_debug_2.png" style="width: 100%;" />
-</a>
-</li>
-</ul>
-</li>
-<li><p>Now you can load the example binaries (<code class="docutils literal notranslate"><span class="pre">.elf</span></code> or <code class="docutils literal notranslate"><span class="pre">.out</span></code>) by doing <code class="docutils literal notranslate"><span class="pre">Toolbar</span> <span class="pre">&gt;</span> <span class="pre">Run</span> <span class="pre">&gt;</span> <span class="pre">Load</span> <span class="pre">&gt;</span> <span class="pre">Load</span> <span class="pre">Program</span></code>. Select the <code class="docutils literal notranslate"><span class="pre">.elf</span></code>
-file for the example of interest, using the path mentioned above</p>
-<a class="reference internal image-reference" href="../../_images/projectless_debug_3.png"><img alt="Load Program" class="align-center" src="../../_images/projectless_debug_3.png" style="width: 100%;" />
-</a>
-</li>
-<li><p>Once the program is loaded successfully, you will see the program execution is halted at <code class="docutils literal notranslate"><span class="pre">main()</span></code></p>
-<a class="reference internal image-reference" href="../../_images/projectless_debug_4.png"><img alt="Run Program" class="align-center" src="../../_images/projectless_debug_4.png" style="width: 100%;" />
-</a>
-</li>
-<li><p>You can now run or debug using various CCS debug options</p></li>
-</ul>
-</section>
-<section id="to-reload-and-run-again-after-modifying-your-example">
-<h3>To reload and run again after modifying your example<a class="headerlink" href="#to-reload-and-run-again-after-modifying-your-example" title="Link to this heading"></a></h3>
-<ul class="simple">
-<li><p>Modify and build your example, using steps mentioned above, typically <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">all</span></code> should do it</p></li>
-<li><p>Do <code class="docutils literal notranslate"><span class="pre">Toolbar</span> <span class="pre">&gt;</span> <span class="pre">Run</span> <span class="pre">&gt;</span> <span class="pre">Reset</span> <span class="pre">&gt;</span> <span class="pre">System</span> <span class="pre">Reset</span></code></p>
-<ul>
-<li><p>Depending on what you are doing, you may need to power-cycle the connected board. In this case</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">Right-click</span></code> on the CPU of interest and do a <code class="docutils literal notranslate"><span class="pre">Disconnect</span> <span class="pre">Target</span></code></p></li>
-<li><p>Power-cycle the board</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Right-click</span></code> on the CPU of interest and do a <code class="docutils literal notranslate"><span class="pre">Connect</span> <span class="pre">Target</span></code></p></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><p>And then <code class="docutils literal notranslate"><span class="pre">Toolbar</span> <span class="pre">&gt;</span> <span class="pre">Run</span> <span class="pre">&gt;</span> <span class="pre">Load</span> <span class="pre">&gt;</span> <span class="pre">Reload</span> <span class="pre">Program</span></code></p></li>
-<li><p>You can now run or debug using various CCS debug options</p></li>
-</ul>
-</section>
 </section>
 </section>
 
@@ -335,7 +272,7 @@ file for the example of interest, using the path mentioned above</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="sdk_build_cli.html" class="btn btn-neutral float-left" title="Regenerate libraries using command line" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="ccs_build.html" class="btn btn-neutral float-right" title="Import, Build and Load Examples in CCS" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="ccs_projectless_debug_am13e230x.html" class="btn btn-neutral float-right" title="CCS Project-less Debug (AM13E230X)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
