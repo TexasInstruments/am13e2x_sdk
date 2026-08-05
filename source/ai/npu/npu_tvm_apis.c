@@ -30,6 +30,11 @@
  *  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+/* This file provides the implementation of NPU APIs used by TVM generated code.
+ * These functions are intentionally declared without a header file
+ * to avoid accidental usage outside of TVM generated code.
+ */
+
 /* ========================================================================== */
 /*                             Include Files                                  */
 /* ========================================================================== */
@@ -38,6 +43,10 @@
 #include <stdint.h>
 
 #include "npu_config.h"
+
+/* ========================================================================== */
+/*                 Public Functions                                           */
+/* ========================================================================== */
 
 // Set the instruction memory of the NPU at the specified offset.
 void NPU_setInstrMem(uint32_t byteOffset, uint32_t num, const uint32_t *src)
@@ -61,24 +70,4 @@ uint32_t NPU_getAccReg(void)
 uint32_t NPU_getCtlReg(void)
 {
     return DL_TINIELITE_getCtlRegAddress(TINIE);
-}
-
-// Sets the interrupt handler for the NPU.
-void NPU_setInterruptHandler(void (*handler)(void))
-{
-    Arch_Interrupt_Disable(NPU_INTERRUPT_NUMBER);
-    Arch_Interrupt_Clear(NPU_INTERRUPT_NUMBER);
-    Arch_Interrupt_RegisterHandler(NPU_INTERRUPT_NUMBER, handler);
-    Arch_Interrupt_Enable(NPU_INTERRUPT_NUMBER);
-}
-
-// Enables NPU interrupt at SoC level
-void NPU_enableInterrupt(void)
-{
-    Arch_Interrupt_Enable(NPU_INTERRUPT_NUMBER);
-}
-
-// Clears the interrupt ACK for the NPU.
-void NPU_clearInterruptACK(void)
-{
 }

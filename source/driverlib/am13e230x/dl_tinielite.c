@@ -101,9 +101,9 @@ __STATIC_INLINE uint32_t DL_TINIELITE_getInstrMemAddress(const TINIELITE_Regs *t
 
 void DL_TINIELITE_setInstrMem(const TINIELITE_Regs *tinie, uint32_t byteOffset, uint32_t num_words, const uint32_t *src)
 {
-    if (src != NULL && byteOffset % sizeof(uint32_t) == 0 &&
-        (DL_TINIELITE_NUM_INSTMEM_REGS >= (num_words + (byteOffset) / sizeof(uint32_t))) &&
-        (num_words + (byteOffset) / sizeof(uint32_t)) > 0)
+    if ((src != NULL) && (byteOffset % sizeof(uint32_t) == 0) &&
+        (DL_TINIELITE_NUM_INSTMEM_REGS >= (num_words + (byteOffset / sizeof(uint32_t)))) &&
+        (num_words + (byteOffset / sizeof(uint32_t))) > 0)
     {
         volatile uint32_t *dest;
 
@@ -118,9 +118,9 @@ void DL_TINIELITE_setInstrMem(const TINIELITE_Regs *tinie, uint32_t byteOffset, 
 
 void DL_TINIELITE_setParamMem(const TINIELITE_Regs *tinie, uint32_t byteOffset, uint32_t num_words, const uint32_t *src)
 {
-    if (src != NULL && byteOffset % sizeof(uint32_t) == 0 &&
-        (DL_TINIELITE_NUM_PARAMMEM_REGS >= (num_words + (byteOffset) / sizeof(uint32_t))) &&
-        (num_words + (byteOffset) / sizeof(uint32_t)) > 0)
+    if ((src != NULL) && (byteOffset % sizeof(uint32_t) == 0) &&
+        (DL_TINIELITE_NUM_PARAMMEM_REGS >= (num_words + (byteOffset / sizeof(uint32_t)))) &&
+        (num_words + (byteOffset / sizeof(uint32_t))) > 0)
     {
         volatile uint32_t *dest;
 
