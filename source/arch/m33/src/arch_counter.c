@@ -32,7 +32,7 @@
 
 /* SDK includes */
 #include "arch_counter.h"
-#include "arch_cpu_cfg.h"
+#include "arch_cmsis_cfg.h"
 
 /* CMSIS includes */
 #include "core_cm33.h"

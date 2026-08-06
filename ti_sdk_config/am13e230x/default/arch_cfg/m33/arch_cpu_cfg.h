@@ -37,23 +37,20 @@
 extern "C" {
 #endif
 
-#include "stdint.h"
-
 /* Device includes */
+
 /* NOTE:
- *  `soc.h` have many necessary defines for `cmsis_cm33.h` like no. of NVIC priority bits,
- *  presence of MPU/FPU/VTOR/DSP, etc.
- *  Since arch layer is device agnostic, we should not include `hw_m33.h` in arch source files.
- *  Hence including `hw_m33.h` here in device specific `arch_m33_cfg.h` which is then included in
- *  arch source files for m33. */
-#include "soc.h"
+ * DO NOT INCLUDE any other header files here.
+ * This file contains generic macros to be used across .c and assembly(.S) files
+ * If we add any other header files here, we may get build failures in assembly(.S) files on certain toolchains
+ */
 
 /* ========================================================================== */
 /*                 Public Definitions and Macros                              */
 /* ========================================================================== */
 
-/* CPU frequency in Hz (M33 core runs at 200 MHz) */
-#define ARCH_CPU_CFG_FREQ_HZ (200000000U)
+/* CPU frequency in Hz (M33 core runs at 250 MHz) */
+#define ARCH_CPU_CFG_FREQ_HZ (250000000U)
 
 /* ========================================================================== */
 /*                 Public Typedefs                                            */

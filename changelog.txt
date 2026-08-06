@@ -1,1 +1,60 @@
+commit 492ea6e4d89f34ea578c1159e70dbf5756e81acc
+Author: Shreyas Shankar <s.shankar@ti.com>
+Date:   Fri Jul 31 14:54:21 2026 +0530
+
+    am13x: all: Update hardcoded macros to 250MHz
+    
+    This commit performs the following:
+    
+    - Update hardcoded macros to 250MHz.
+      Also modify HAL files to reference the default CPU frequency from arch header file.
+    
+    - Modify freertos tests to use sysconfig for clock inits.
+    
+    - Freertos port validation for am13e230x, reduce heap size from 144KB to 60KB
+      as device does not have enough RAM.
+    
+    - Modify coremark test to derive CPU frequency from arch header file.
+    
+    Signed-off-by: Shreyas Shankar <s.shankar@ti.com>
+
+ .../am13e230x/freertos_cfg/FreeRTOSConfig.h.xdt    | 36 ++---------
+ .../coremark/am13e230x_lp/m33_nortos/app_cfg.h     |  5 +-
+ .../coremark/am13e230x_som/m33_nortos/app_cfg.h    |  5 +-
+ source/arch/m33/src/arch_counter.c                 |  2 +-
+ source/arch/m33/src/arch_m33.c                     |  2 +-
+ source/arch/m33/src/arch_mpu_armv8.c               |  2 +-
+ test/board/tida010997/bmi270/am13e230x/test_cfg.h  |  3 +-
+ test/kernel/freertos/CMakeLists.txt                |  4 ++
+ test/kernel/freertos/am13e230x/m33/test_cfg.c      | 50 ++++++++++++++++
+ test/kernel/freertos/am13e230x/m33/test_cfg.h      |  1 +
+ test/kernel/freertos/am2cx/c29/test_cfg.c          | 46 +++++++++++++++
+ test/kernel/freertos/am2cx/c29/test_cfg.h          |  1 +
+ test/kernel/freertos/am2cx/r52/test_cfg.c          | 46 +++++++++++++++
+ test/kernel/freertos/am2cx/r52/test_cfg.h          |  1 +
+ test/kernel/freertos/am2gx/r52/test_cfg.c          | 46 +++++++++++++++
+ test/kernel/freertos/am2gx/r52/test_cfg.h          |  1 +
+ test/kernel/freertos/main.c                        |  4 +-
+ test/kernel/freertos/test.h                        |  2 +-
+ test/kernel/freertos/test_init.c                   |  2 +-
+ .../kernel/freertos_port_validation/CMakeLists.txt |  8 ++-
+ .../am13e230x/m33/IntQueueTimer.c                  | 19 ++----
+ .../am13e230x/m33/TestRunnerConfig.h               | 32 ----------
+ .../am13e230x/m33/freertos_cfg/FreeRTOSConfig.h    | 22 +------
+ .../am13e230x/m33/test_cfg.c                       | 50 ++++++++++++++++
+ .../am13e230x/m33/test_cfg.h                       | 42 +++++++++++++
+ .../freertos_port_validation/am2cx/c29/test_cfg.c  | 46 +++++++++++++++
+ .../freertos_port_validation/am2cx/c29/test_cfg.h  | 42 +++++++++++++
+ .../freertos_port_validation/am2cx/r52/test_cfg.c  | 46 +++++++++++++++
+ .../freertos_port_validation/am2cx/r52/test_cfg.h  | 42 +++++++++++++
+ test/kernel/freertos_port_validation/main.c        |  3 +-
+ .../default/arch_cfg/arch_interrupt_m33_cfg.h      |  1 +
+ .../default/arch_cfg/m33/arch_cmsis_cfg.h          | 68 +++++++++++++++++++++
+ .../am13e230x/default/arch_cfg/m33/arch_cpu_cfg.h  | 17 +++---
+ .../board_cfg/tida010997/Tida010997_Hal_Cfg.h      |  3 +-
+ .../default/freertos_cfg/m33/FreeRTOSConfig.h      |  4 +-
+ .../default/arch_cfg/arch_interrupt_m33_cfg.h      |  1 +
+ .../am2cx/default/arch_cfg/m33/arch_cmsis_cfg.h    | 69 ++++++++++++++++++++++
+ .../am2cx/default/arch_cfg/m33/arch_cpu_cfg.h      | 15 ++---
+ 38 files changed, 657 insertions(+), 132 deletions(-)
 

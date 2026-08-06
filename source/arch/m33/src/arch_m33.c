@@ -31,7 +31,7 @@
  */
 
 #include "arch_m33.h"
-#include "arch_cpu_cfg.h"
+#include "arch_cmsis_cfg.h"
 #include "core_cm33.h"
 #include "stdbool.h"
 

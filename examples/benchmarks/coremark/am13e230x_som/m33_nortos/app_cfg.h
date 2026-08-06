@@ -39,6 +39,7 @@ extern "C" {
 
 /* SDK includes */
 #include "device.h"
+#include "arch_cpu_cfg.h"
 
 /* Syscfg includes */
 #include "ti_sdk_dl_config.h"
@@ -48,8 +49,8 @@ extern "C" {
 /* ========================================================================== */
 
 /* CLOCKS_PER_SEC : CPU clock frequency used to convert cycle counts to seconds.
-   Set to the AM13E230X default CPU clock of 200 MHz. */
-#define CLOCKS_PER_SEC 200000000U
+   Set to the AM13E230X default CPU clock. */
+#define CLOCKS_PER_SEC (ARCH_CPU_CFG_FREQ_HZ)
 
 #define ITERATIONS 1000
 

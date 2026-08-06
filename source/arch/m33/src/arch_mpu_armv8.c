@@ -32,7 +32,7 @@
 
 /* SDK includes */
 #include "arch_mpu_armv8.h"
-#include "arch_cpu_cfg.h"
+#include "arch_cmsis_cfg.h"
 #include "arch_mpu_armv8_cfg.h"
 
 /* CMSIS includes */

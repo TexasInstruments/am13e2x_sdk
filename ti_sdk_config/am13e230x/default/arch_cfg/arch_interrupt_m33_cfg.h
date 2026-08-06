@@ -38,6 +38,7 @@ extern "C" {
 #endif
 
 #include "arch_cpu_cfg.h"
+#include "arch_cmsis_cfg.h"
 
 /* ========================================================================== */
 /*                 Public Definitions and Macros                              */

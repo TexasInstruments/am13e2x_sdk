@@ -37,6 +37,7 @@
 extern "C" {
 #endif
 
+#include "arch_cpu_cfg.h"
 #include "dl_common.h"
 
 /* ========================================================================== */
@@ -54,7 +55,7 @@ extern "C" {
  * \brief CPU frequency in Hz
  */
 #ifndef TIDA010997_HAL_CFG_CPU_FREQ_HZ
-#define TIDA010997_HAL_CFG_CPU_FREQ_HZ (200000000U)
+#define TIDA010997_HAL_CFG_CPU_FREQ_HZ ((unsigned long)ARCH_CPU_CFG_FREQ_HZ)
 #endif
 
 /**

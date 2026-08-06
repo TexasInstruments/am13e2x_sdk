@@ -42,6 +42,8 @@
 extern "C" {
 #endif
 
+#include "arch_cpu_cfg.h"
+
 /* Set portOPTIMIZE_FOR_LATENCY when most optimized task switching latency is needed.
  * This will disable tracing, stats, assert and other error checks.
  *
@@ -61,7 +63,7 @@ extern "C" {
 /* In most cases, configCPU_CLOCK_HZ must be set to the frequency of the clock
  * that drives the peripheral used to generate the kernels periodic tick
  * interrupt. */
-#define configCPU_CLOCK_HZ ((unsigned long)200000000U)
+#define configCPU_CLOCK_HZ ((unsigned long)ARCH_CPU_CFG_FREQ_HZ)
 
 /******************************************************************************/
 /* Scheduling behaviour related definitions. **********************************/
