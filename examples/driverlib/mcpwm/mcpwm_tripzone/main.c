@@ -110,10 +110,10 @@ void App_Log_ExampleInfo()
     LOG("\r\n   Channels Enabled : 1A, 1B");
     LOG("\r\n");
     LOG("\r\n   Time Base");
-    LOG("\r\n     TB Clk         : 200MHz");
+    LOG("\r\n     TB Clk         : 250MHz");
     LOG("\r\n     Counter Mode   : UpCount");
     LOG("\r\n     PRD            : 20000 cycles");
-    LOG("\r\n     Frequency      : 10 kHz");
+    LOG("\r\n     Frequency      : 12.5 kHz");
     LOG("\r\n");
     LOG("\r\n   PWM");
     LOG("\r\n     CMPA           : 19500 cycles (97.5% duty)");

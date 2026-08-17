@@ -24,10 +24,10 @@ Validation:
 
 - MCPWM <br>
 4 instances to show synchronization feature.
-  - TBCLK          : 200MHz
+  - TBCLK          : 250MHz
   - MODE           : UpCount
   - PRD            : 20000 cycles
-  - FREQUENCY      : 10KHz
+  - FREQUENCY      : 12.5KHz
   - Actions on xA   : High on Counter equals Zero. Low on CMPA hit
   - Actions on xB   : High on Counter equals Zero. Low on CMPB hit
   - DUTY of xA     : 50%

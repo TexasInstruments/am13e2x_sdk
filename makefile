@@ -1,4 +1,4 @@
-export TI_SDK_PATH=$(shell $(PWD))
+export TI_SDK_PATH=$(CURDIR)
 include developer_config.mk
 include make/host_os.mk
 include imports_$(TI_SDK_DEVICE).mk

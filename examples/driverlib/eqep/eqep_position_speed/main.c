@@ -55,21 +55,22 @@
 #define _IQdiv(A, B) ((float)(A) / (float)(B))
 typedef int64_t _iq;
 
-#define APP_EQEP_COUNTER_FREQ_MHZ  (200U) /* EQEP counter clock frequency in MHz */
+#define APP_EQEP_COUNTER_FREQ_MHZ  (250U) /* EQEP counter clock frequency in MHz */
 #define APP_EQEP_RESOLUTION_FACTOR (4U)   /* 2X resolution × 2 quadrature signals = 4 counts per cycle */
 
-#define APP_EQEP_UNIT_TIMER_PERIOD     (200000000U) /* Unit timer period in EQEP counter cycles (1 second at 200 MHz) */
+#define APP_EQEP_UNIT_TIMER_PERIOD     (250000000U) /* Unit timer period in EQEP counter cycles (1 second at 250 MHz) */
 #define APP_EQEP_UNIT_TIMER_PERIOD_SEC ((float)APP_EQEP_UNIT_TIMER_PERIOD / (APP_EQEP_COUNTER_FREQ_MHZ * 1000000UL))
 
 #define APP_EQEP_CAP_PRESCALE         (128U) /* Capture clock prescaler */
 #define APP_EQEP_UPEVNT_PRESCALE      (2U)   /* Unit position event prescaler (2 position increments) */
 #define APP_EQEP_PRESCALED_CAP_CLK_HZ ((APP_EQEP_COUNTER_FREQ_MHZ * 1000000UL) / APP_EQEP_CAP_PRESCALE)
 
-#define APP_EQEP_ENCODER_RESOLUTION (6000U)  /* Encoder counts per revolution */
-#define APP_EQEP_BASE_RPM           (60U)    /* Convert rev/sec to RPM for 1-second measurement period */
-#define APP_EQEP_MECH_SCALER        (11185U) /* 1/6000 in Q26 fixed-point format (0.9999/6000) */
+#define APP_EQEP_ENCODER_RESOLUTION (12000U) /* Encoder counts per revolution */
+#define APP_EQEP_BASE_RPM_FR        (60U)    /* Convert rev/sec to RPM for 1-second FR measurement period (60/1) */
+#define APP_EQEP_BASE_RPM_PR        (60U)    /* Convert rev/sec to RPM for PR method */
+#define APP_EQEP_MECH_SCALER        (5592U)  /* 1/12000 in Q26 fixed-point format (0.9999/12000) */
 
-#define APP_EXPECTED_SPEED_RPM  (50U) /* Expected speed: 5000 counts/1sec × 60/6000 = 50 RPM */
+#define APP_EXPECTED_SPEED_RPM  (40U) /* Expected speed: 8000 counts/1sec × 60/12000 = 40 RPM */
 #define APP_SPEED_TOLERANCE_RPM (5U)  /* Allow ±5 RPM tolerance */
 
 #define APP_WAIT_TIMEOUT_US (5000000U)
@@ -125,7 +126,7 @@ void App_Log_ExampleInfo()
     LOG("\r\n  Instance          : APP_EQEP");
     LOG("\r\n");
     LOG("\r\n    Frequency Register (FR) Method");
-    LOG("\r\n      Unit Timer Period : 200000000 cycles (200 MHz counter)");
+    LOG("\r\n      Unit Timer Period : 250000000 cycles (250 MHz counter)");
     LOG("\r\n      Timer Interrupt   : Unit Timeout Event");
     LOG("\r\n");
     LOG("\r\n    Period Register (PR) Method");
@@ -142,21 +143,21 @@ void App_Log_ExampleInfo()
     LOG("\r\n--------------------------------------------");
     LOG("\r\n  Instance          : APP_MCPWM");
     LOG("\r\n    Channels Enabled: 1A,1B,2A,2B");
-    LOG("\r\n    TB Clk           : 200MHz / 4 = 50MHz");
+    LOG("\r\n    TB Clk           : 250MHz / 4 = 62.5MHz");
     LOG("\r\n    Counter Mode     : Up-Down");
-    LOG("\r\n    Period           : 19999 cycles");
+    LOG("\r\n    Period           : 15623 cycles");
     LOG("\r\n");
     LOG("\r\n    PWM 1A");
-    LOG("\r\n      CMPA           : 10000 cycles");
+    LOG("\r\n      CMPA           : 7812 cycles");
     LOG("\r\n      Action         : High on Zero, Low on Period");
     LOG("\r\n    PWM 1B");
-    LOG("\r\n      CMPB           : 5000 cycles");
+    LOG("\r\n      CMPB           : 3906 cycles");
     LOG("\r\n      Action         : Low on Zero");
     LOG("\r\n    PWM 2A");
-    LOG("\r\n      CMPA           : 10000 cycles");
+    LOG("\r\n      CMPA           : 7812 cycles");
     LOG("\r\n      Action         : Low on Zero, High on CMPA UP, Low on CMPA Down");
     LOG("\r\n    PWM 2B");
-    LOG("\r\n      CMPB           : 5000 cycles");
+    LOG("\r\n      CMPB           : 3906 cycles");
     LOG("\r\n      Action         : Low on Zero");
     LOG("\r\n");
     LOG("\r\n--------------------------------------------");
@@ -302,7 +303,7 @@ int main()
 
             /* Step 3: Convert per-unit speed to RPM
                RPM = speedPerUnit * BASE_RPM */
-            speedRPM_float        = speedPerUnit * (float)APP_EQEP_BASE_RPM;
+            speedRPM_float        = speedPerUnit * (float)APP_EQEP_BASE_RPM_PR;
             App_Status.speedRPMPR = (int16_t)speedRPM_float;
 
             if (App_Status.directionQEP == -1)
@@ -438,7 +439,7 @@ void APP_EQEP_INT_Handler()
         }
 
         /* Convert per-unit speed to RPM using IQmpy and bit shift */
-        _iq speedRPM_iq       = _IQmpy((_iq)APP_EQEP_BASE_RPM, App_Status.speedFR);
+        _iq speedRPM_iq       = _IQmpy((_iq)APP_EQEP_BASE_RPM_FR, App_Status.speedFR);
         App_Status.speedRPMFR = (int16_t)(speedRPM_iq >> GLOBAL_Q);
 
         /* Update old position for next interval */

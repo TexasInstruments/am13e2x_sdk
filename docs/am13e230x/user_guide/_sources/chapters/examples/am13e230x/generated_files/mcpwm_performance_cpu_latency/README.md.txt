@@ -38,9 +38,9 @@ Validation:
         Channels Enabled: 1A,1B,2A,2B,3A,3B
 
         Time Base
-          TB Clk        : 200MHz
+          TB Clk        : 250MHz
           Counter Mode  : UpCount
-          PRD           : 19999. Freq: 10KHz
+          PRD           : 19999. Freq: 12.5KHz
 
 ## External connections
 

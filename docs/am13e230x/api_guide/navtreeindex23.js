@@ -1,5 +1,8 @@
 var NAVTREEINDEX23 =
 {
+"structDCL__DF23__SPS.html":[2,2,10,0],
+"structDCL__DF23__SPS.html#a08a25057db47a249511e9b978457c317":[2,2,10,0,5],
+"structDCL__DF23__SPS.html#a328fab75c62102d0b60d9d3f3ec3f08b":[2,2,10,0,0],
 "structDCL__DF23__SPS.html#a3894b37b62b7a0ccc3fc831bca1e9c2b":[2,2,10,0,1],
 "structDCL__DF23__SPS.html#a71bdb5ce92e7ccc673919e56fe384f82":[2,2,10,0,6],
 "structDCL__DF23__SPS.html#a79b83a8350937a52e64934a090c3f8d8":[2,2,10,0,2],
@@ -246,8 +249,5 @@ var NAVTREEINDEX23 =
 "structDL__EQEP__PositionInitializationConfig.html":[2,3,9,5],
 "structDL__EQEP__PositionInitializationConfig.html#a29b08a673a5bc891124af9b20b69a0dd":[2,3,9,5,2],
 "structDL__EQEP__PositionInitializationConfig.html#a398050b0c8c262c2e5dc376f50ec1699":[2,3,9,5,1],
-"structDL__EQEP__PositionInitializationConfig.html#a84e0e887b4d86cae7a5b2d032ddf36ff":[2,3,9,5,0],
-"structDL__EQEP__PositionLatchConfig.html":[2,3,9,4],
-"structDL__EQEP__PositionLatchConfig.html#a94f28c6f5f423b9567407e04af7cf1c1":[2,3,9,4,1],
-"structDL__EQEP__PositionLatchConfig.html#ab99361e09be7a182b4858b6ceb8fe675":[2,3,9,4,2]
+"structDL__EQEP__PositionInitializationConfig.html#a84e0e887b4d86cae7a5b2d032ddf36ff":[2,3,9,5,0]
 };

@@ -100,13 +100,13 @@ void App_Log_ExampleInfo()
     LOG("\r\n   Channels Enabled : 1A");
     LOG("\r\n");
     LOG("\r\n   Time Base");
-    LOG("\r\n     TB Clk         : 200MHz");
+    LOG("\r\n     TB Clk         : 250MHz");
     LOG("\r\n     Counter Mode   : UpCount");
     LOG("\r\n     PRD            : 4000 cycles");
-    LOG("\r\n     Frequency      : 50 kHz");
+    LOG("\r\n     Frequency      : 62.5 kHz");
     LOG("\r\n");
     LOG("\r\n   PWM");
-    LOG("\r\n     CMPA           : 100 cycles (25% duty)");
+    LOG("\r\n     CMPA           : 1000 cycles (25% duty)");
     LOG("\r\n     Actions 1A     : High on Zero, Low on CMPA hit");
     LOG("\r\n");
     LOG("\r\n   Event Trigger SOCA");

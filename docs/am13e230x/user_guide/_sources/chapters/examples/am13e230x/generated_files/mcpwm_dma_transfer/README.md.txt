@@ -74,9 +74,9 @@ Validation:
          Channels Enabled: 1A,1B,2A,2B,3A,3B
 
          Time Base
-           TB Clk        : 200MHz
+           TB Clk        : 250MHz
            Counter Mode  : UpCount
-           PRD           : 8000. Freq: 25KHz
+           PRD           : 8000. Freq: 31.25KHz
 
          PWM 1
            CMPA (initial): 7200 cycles / 90%%
@@ -104,9 +104,9 @@ Validation:
          Channels Enabled: 1A,1B,2A,2B,3A,3B
 
          Time Base
-           TB Clk        : 200MHz
+           TB Clk        : 250MHz
            Counter Mode  : UpCount
-           PRD           : 8000. Freq: 25KHz
+           PRD           : 8000. Freq: 31.25KHz
 
          PWM 1
            CMPA (initial): 7200 cycles / 90%%

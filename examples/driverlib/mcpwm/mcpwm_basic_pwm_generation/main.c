@@ -49,8 +49,8 @@
 #define APP_DUTY_MIN              (0.05f)
 #define APP_DUTY_MAX              (0.95f)
 #define APP_TOLERANCE_PERCENT     (3.0f)
-#define APP_ECAP_COUNTER_FREQ_MHZ (200U)
-#define APP_PWM_COUNTER_FREQ_MHZ  (200U)
+#define APP_ECAP_COUNTER_FREQ_MHZ (250U)
+#define APP_PWM_COUNTER_FREQ_MHZ  (250U)
 #define APP_WAIT_TIME_US          (2U * 1000000)
 /* ========================================================================== */
 /*                 Private Typedefs                                           */
@@ -100,9 +100,9 @@ void App_Log_ExampleInfo()
     LOG("\r\n    Channels Enabled: 1A,1B,2A,2B,3A,3B");
     LOG("\r\n");
     LOG("\r\n    Time Base");
-    LOG("\r\n      TB Clk        : 200MHz");
+    LOG("\r\n      TB Clk        : 250MHz");
     LOG("\r\n      Counter Mode  : UpCount");
-    LOG("\r\n      PRD (initial) : 19999. Freq: 10KHz");
+    LOG("\r\n      PRD (initial) : 19999. Freq: 12.5KHz");
     LOG("\r\n");
     LOG("\r\n    PWM 1");
     LOG("\r\n      CMPA (initial): 5000 cycles / 25%%");
@@ -133,7 +133,7 @@ void App_Log_ExampleInfo()
     LOG("\r\n  Instance  : APP_ECAP_PWMA_CAPTURE");
     LOG("\r\n    Input       : APP_INPUTXBAR");
     LOG("\r\n    Mode        : Capture");
-    LOG("\r\n    Clk         : 200MHz");
+    LOG("\r\n    Clk         : 250MHz");
     LOG("\r\n    Edges       : R F R");
     LOG("\r\n    Interrupt   : On event3");
     LOG("\r\n");

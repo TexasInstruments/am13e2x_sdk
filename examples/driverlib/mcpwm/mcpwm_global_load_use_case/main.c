@@ -76,10 +76,10 @@ void App_Log_ExampleInfo()
     LOG("\r\n[MCPWM] configurations");
     LOG("\r\n--------------------------------------------");
     LOG("\r\n    Primary MCPWM_0 Config:");
-    LOG("\r\n    TBCLK          : 200MHz");
+    LOG("\r\n    TBCLK          : 250MHz");
     LOG("\r\n    MODE           : UpCount");
     LOG("\r\n    PRD            : 8000 cycles");
-    LOG("\r\n    FREQUENCY      : 25KHz");
+    LOG("\r\n    FREQUENCY      : 31.25KHz");
     LOG("\r\n    SyncIn Source  : MCPWM4");
     LOG("\r\n    Emulation      : Free Run emulation mode");
     LOG("\r\n    CMPA/B on 1A/B : 4000 (50% duty cycle)");
@@ -87,7 +87,7 @@ void App_Log_ExampleInfo()
     LOG("\r\n    Actions on 1B  : High on Counter matches CMPB. Low on Period hit");
     LOG("\r\n");
     LOG("\r\n    Primary MCPWM_1 Config:");
-    LOG("\r\n    TBCLK          : 200MHz");
+    LOG("\r\n    TBCLK          : 250MHz");
     LOG("\r\n    MODE           : UpCount");
     LOG("\r\n    PRD            : 8000 cycles");
     LOG("\r\n    CMPA/B on 1A/B : 7200 (10% duty cycle)");
@@ -96,24 +96,24 @@ void App_Log_ExampleInfo()
     LOG("\r\n    Actions on 1/2/3A   : High on Counter matches CMPA. Low on Period hit");
     LOG("\r\n    Actions on 1/2/3B   : High on Counter matches CMPB. Low on Period hit");
     LOG("\r\n    Deadband       : Deadband Active High");
-    LOG("\r\n    RED            : 40 (200ns)");
-    LOG("\r\n    FED            : 40 (200ns)");
+    LOG("\r\n    RED            : 40 (160ns)");
+    LOG("\r\n    FED            : 40 (160ns)");
     LOG("\r\n--------------------------------------------");
     LOG("\r\n    After Global Load Feature Implementation:");
     LOG("\r\n    MCPWM0 Config Updates:");
     LOG("\r\n    CMPA on 1A      : 6000 (25% duty cycle)");
     LOG("\r\n    Actions on 1A   : High on Counter matches Period. Low on CMPA hit");
     LOG("\r\n    Deadband        : Deadband Active High");
-    LOG("\r\n    RED             : 60 (300ns)");
-    LOG("\r\n    FED             : 60 (300ns)");
+    LOG("\r\n    RED             : 60 (240ns)");
+    LOG("\r\n    FED             : 60 (240ns)");
     LOG("\r\n    MCPWM1 Config Updates:");
     LOG("\r\n    CMPA on 1A      : 1000 (12% duty cycle)");
     LOG("\r\n    CMPA on 2A      : 2000 (25% duty cycle)");
     LOG("\r\n    CMPA on 3A      : 4000 (50% duty cycle)");
     LOG("\r\n    Actions on 1/2/3A   : High on Counter matches Period. Low on CMPA hit");
     LOG("\r\n    Deadband       : Deadband Active High");
-    LOG("\r\n    RED            : 60 (300ns)");
-    LOG("\r\n    FED            : 60 (300ns)");
+    LOG("\r\n    RED            : 60 (240ns)");
+    LOG("\r\n    FED            : 60 (240ns)");
     LOG("\r\n");
 }
 
@@ -170,7 +170,7 @@ int main()
                                                     DL_MCPWM_AQ_OUTPUT_ON_TIMEBASE_PERIOD);
 
             //
-            // Update Deadband shadow parameters (example: increase to 300ns)
+            // Update Deadband shadow parameters (example: increase to 240ns)
             //
             DL_MCPWM_setRisingEdgeDelayCountShadow(MCPWM_0_INST, 60);
             DL_MCPWM_setFallingEdgeDelayCountShadow(MCPWM_0_INST, 60);

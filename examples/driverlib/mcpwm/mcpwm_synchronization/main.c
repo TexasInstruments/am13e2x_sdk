@@ -74,10 +74,10 @@ void App_Log_ExampleInfo()
     LOG("\r\n--------------------------------------------");
     LOG("\r\n[MCPWM] configurations");
     LOG("\r\n--------------------------------------------");
-    LOG("\r\n    TBCLK          : 200MHz");
+    LOG("\r\n    TBCLK          : 250MHz");
     LOG("\r\n    MODE           : UpCount");
     LOG("\r\n    PRD            : 20000 cycles");
-    LOG("\r\n    FREQUENCY      : 10KHz");
+    LOG("\r\n    FREQUENCY      : 12.5KHz");
     LOG("\r\n    Actions on xA   : High on Counter equals Zero. Low on CMPA hit");
     LOG("\r\n    Actions on xB   : High on Counter equals Zero. Low on CMPB hit");
     LOG("\r\n    DUTY of xA     : 50%");

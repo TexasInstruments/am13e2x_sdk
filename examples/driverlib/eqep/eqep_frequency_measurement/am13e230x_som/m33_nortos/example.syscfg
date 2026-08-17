@@ -4,8 +4,8 @@
 /**
  * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
  * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
- * @cliArgs --device "AM13E230x" --part "AM13E230x" --package "LQFP128" --product "AM13E2X SDK@26.01.00"
- * @v2CliArgs --device "AM13E23019" --package "LQFP128" --product "AM13E2X SDK@26.01.00"
+ * @cliArgs --device "AM13E230x" --part "AM13E230x" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ * @v2CliArgs --device "AM13E23019" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
  */
 
 
@@ -44,7 +44,7 @@ eqep1.enableUnitTimer              = true;
 eqep1.intFlags                     = ["DL_EQEP_INT_UNIT_TIME_OUT"];
 eqep1.registerInterrupt            = true;
 eqep1.positionCounterResetMode     = "DL_EQEP_POSITION_RESET_MAX_POS";
-eqep1.unitTimerPeriod              = 200000000;
+eqep1.unitTimerPeriod              = 250000000;
 
 gpio1.$name                          = "GPIO_GRP_0";
 gpio1.associatedPins[0].$name        = "PASS_LED";
@@ -90,16 +90,16 @@ mcpwm1.enablePWM3B                                 = false;
 mcpwm1.enablePWM3A                                 = false;
 mcpwm1.pinList                                     = ["1A","1B","2A","2B"];
 mcpwm1.timeBase.$name                              = "drivers_mcpwm_v0_mcpwm_timeBase0";
-mcpwm1.timeBase.periodValue                        = 19999;
+mcpwm1.timeBase.periodValue                        = 15623;
 mcpwm1.timeBase.emulationMode                      = "DL_MCPWM_EMULATION_FREE_RUN";
 mcpwm1.timeBase.clockDivider                       = "DL_MCPWM_CLOCK_DIVIDER_4";
 mcpwm1.timeBase.counterMode                        = "DL_MCPWM_COUNTER_MODE_UP_DOWN";
 mcpwm1.timeBase.counterDirectionAfterSync          = "DL_MCPWM_COUNT_MODE_UP_AFTER_SYNC";
 mcpwm1.counterCompare.$name                        = "drivers_mcpwm_v0_mcpwm_counterCompare0";
-mcpwm1.counterCompare.PWM1_CMPA                    = 10000;
-mcpwm1.counterCompare.PWM1_CMPB                    = 5000;
-mcpwm1.counterCompare.PWM2_CMPA                    = 10000;
-mcpwm1.counterCompare.PWM2_CMPB                    = 5000;
+mcpwm1.counterCompare.PWM1_CMPA                    = 7812;
+mcpwm1.counterCompare.PWM1_CMPB                    = 3906;
+mcpwm1.counterCompare.PWM2_CMPA                    = 7812;
+mcpwm1.counterCompare.PWM2_CMPB                    = 3906;
 mcpwm1.actionQualifier.$name                       = "drivers_mcpwm_v0_mcpwm_actionQualifier0";
 mcpwm1.actionQualifier.PWM1A.$name                 = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents0";
 mcpwm1.actionQualifier.PWM1A.actionAtZero          = "DL_MCPWM_AQ_OUTPUT_HIGH";
@@ -124,8 +124,8 @@ mcpwm1.peripheral["2B"].$assign                    = "PA9";
 
 sysctl.VREFSource         = "DL_SYSCTL_VREF_INTERNAL_3_3_V";
 sysctl.useHFCLK           = true;
-sysctl.SYSPLLSource       = "DL_SYSCTL_SYSPLL_REF_HFCLK";
-sysctl.SYSPLL_Qdiv        = 32;
+sysctl.SYSPLL_Pdiv        = "DL_SYSCTL_SYSPLL_PDIV_8";
+sysctl.SYSPLL_Qdiv        = 125;
 sysctl.peripheral.$assign = "SYSCTL";
 
 /**

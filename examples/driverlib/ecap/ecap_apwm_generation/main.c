@@ -48,8 +48,8 @@
 
 #define APP_NUM_TEST_CASES        (10)
 #define APP_TOLERANCE_PERCENT     (5.0f)
-#define APP_ECAP_COUNTER_FREQ_MHZ (200U)
-#define APP_PWM_COUNTER_FREQ_MHZ  (200U)
+#define APP_ECAP_COUNTER_FREQ_MHZ (250U)
+#define APP_PWM_COUNTER_FREQ_MHZ  (250U)
 #define APP_WAIT_TIME_US          (2U * 1000000)
 
 /* ========================================================================== */
@@ -100,7 +100,7 @@ void App_Log_ExampleInfo()
     LOG("\r\n--------------------------------------------");
     LOG("\r\n  Instance  : APP_ECAP_APWM");
     LOG("\r\n    Mode        : APWM");
-    LOG("\r\n    Clk         : 200MHz");
+    LOG("\r\n    Clk         : 250MHz");
     LOG("\r\n    Period      : 19999 (10KHz initial)");
     LOG("\r\n    Compare     : 5000 (25%% duty initial)");
     LOG("\r\n");
@@ -110,7 +110,7 @@ void App_Log_ExampleInfo()
     LOG("\r\n  Instance  : APP_ECAP_CAPTURE");
     LOG("\r\n    Input       : APP_INPUTXBAR");
     LOG("\r\n    Mode        : Capture");
-    LOG("\r\n    Clk         : 200MHz");
+    LOG("\r\n    Clk         : 250MHz");
     LOG("\r\n    Edges       : R F R");
     LOG("\r\n    Interrupt   : On event3");
     LOG("\r\n");

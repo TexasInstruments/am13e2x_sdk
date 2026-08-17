@@ -74,10 +74,10 @@ void App_Log_ExampleInfo()
     LOG("\r\n--------------------------------------------");
     LOG("\r\n[MCPWM] configurations");
     LOG("\r\n--------------------------------------------");
-    LOG("\r\n    TBCLK          : 200MHz");
+    LOG("\r\n    TBCLK          : 250MHz");
     LOG("\r\n    MODE           : UpDownCount");
     LOG("\r\n    PRD            : 4000 cycles");
-    LOG("\r\n    FREQUENCY      : 25KHz");
+    LOG("\r\n    FREQUENCY      : 31.25KHz");
     LOG("\r\n    DUTY of 1A     : 75%");
     LOG("\r\n");
     LOG("\r\n    Deadband Config for MCPWM_NO_DB:");
@@ -85,8 +85,8 @@ void App_Log_ExampleInfo()
     LOG("\r\n");
     LOG("\r\n    Deadband Config for MCPWM_AH:");
     LOG("\r\n    Deadband       : Deadband Active High");
-    LOG("\r\n    RED            : 1000 (5μs)");
-    LOG("\r\n    FED            : 1000 (5μs)");
+    LOG("\r\n    RED            : 1000 (4μs)");
+    LOG("\r\n    FED            : 1000 (4μs)");
     LOG("\r\n    RED Polarity   : Not Inverted");
     LOG("\r\n    FED Polarity   : Not Inverted");
     LOG("\r\n    DUTY of 3A after deadband    : 62.5%");
@@ -94,8 +94,8 @@ void App_Log_ExampleInfo()
     LOG("\r\n");
     LOG("\r\n    Deadband Config for MCPWM_AHC:");
     LOG("\r\n    Deadband       : Deadband Active High Complementary");
-    LOG("\r\n    RED            : 1000 (5μs)");
-    LOG("\r\n    FED            : 1000 (5μs)");
+    LOG("\r\n    RED            : 1000 (4μs)");
+    LOG("\r\n    FED            : 1000 (4μs)");
     LOG("\r\n    RED Polarity   : Not Inverted");
     LOG("\r\n    FED Polarity   : Inverted");
     LOG("\r\n    DUTY of 2A after deadband    : 62.5%");
@@ -103,8 +103,8 @@ void App_Log_ExampleInfo()
     LOG("\r\n");
     LOG("\r\n    Deadband Config for MCPWM_AL:");
     LOG("\r\n    Deadband       : Deadband Active Low");
-    LOG("\r\n    RED            : 1000 (5μs)");
-    LOG("\r\n    FED            : 1000 (5μs)");
+    LOG("\r\n    RED            : 1000 (4μs)");
+    LOG("\r\n    FED            : 1000 (4μs)");
     LOG("\r\n    RED Polarity   : Inverted");
     LOG("\r\n    FED Polarity   : Inverted");
     LOG("\r\n    DUTY of 3A after deadband    : 37.5%");
@@ -112,8 +112,8 @@ void App_Log_ExampleInfo()
     LOG("\r\n");
     LOG("\r\n    Deadband Config for MCPWM_ALC:");
     LOG("\r\n    Deadband       : Deadband Active Low Complementary");
-    LOG("\r\n    RED            : 1000 (5μs)");
-    LOG("\r\n    FED            : 1000 (5μs)");
+    LOG("\r\n    RED            : 1000 (4μs)");
+    LOG("\r\n    FED            : 1000 (4μs)");
     LOG("\r\n    RED Polarity   : Inverted");
     LOG("\r\n    FED Polarity   : Not Inverted");
     LOG("\r\n    DUTY of 1A after deadband    : 37.5%");

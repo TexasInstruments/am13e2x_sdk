@@ -31,14 +31,14 @@ Validation: Measured values are compared against expected values with a ±5% tol
     ECAP
       Instance  : APP_ECAP_APWM
          Mode        : APWM
-         Clk         : 200MHz
+         Clk         : 250MHz
          Period      : 19999 (10KHz initial)
          Compare     : 5000 (25% duty initial)
     ECAP
       Instance  : APP_ECAP_CAPTURE
          Input       : APP_OUTPUTXBAR
          Mode        : Capture
-         Clk         : 200MHz
+         Clk         : 250MHz
          Edges       : R F R
          Interrupt   : On event3
     OUTPUTXBAR

@@ -45,7 +45,7 @@ Validation
       Instance          : APP_EQEP
 
         Frequency Register (FR) Method
-          Unit Timer Period : 200000000 cycles (200 MHz counter)
+          Unit Timer Period : 250000000 cycles (250 MHz counter)
           Timer Interrupt   : Unit Timeout Event
 
         Period Register (PR) Method
@@ -60,21 +60,21 @@ Validation
     MCPWM
       Instance          : APP_MCPWM
         Channels Enabled: 1A,1B,2A,2B
-        TB Clk           : 200MHz / 4 = 50MHz
+        TB Clk           : 250MHz / 4 = 62.5MHz
         Counter Mode     : Up-Down
-        Period           : 19999 cycles
+        Period           : 15623 cycles
 
         PWM 1A
-          CMPA           : 10000 cycles
+          CMPA           : 7812 cycles
           Action         : High on Zero, Low on Period
         PWM 1B
-          CMPA           : 5000 cycles
+          CMPA           : 3906 cycles
           Action         : Low on Zero
         PWM 2A
-          CMPA           : 10000 cycles
+          CMPA           : 7812 cycles
           Action         : Low on Zero, High on CMPA UP, Low on CMPA Down
         PWM 2B
-          CMPA           : 5000 cycles
+          CMPA           : 3906 cycles
           Action         : Low on Zero
 
     INTERRUPTS

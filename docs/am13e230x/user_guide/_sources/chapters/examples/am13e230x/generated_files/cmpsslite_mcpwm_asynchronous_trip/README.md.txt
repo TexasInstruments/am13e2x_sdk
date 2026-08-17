@@ -56,10 +56,10 @@ Validation:
         Channels Enabled : 1A, 1B
 
         Time Base
-          TB Clk         : 200MHz
+          TB Clk         : 250MHz
           Counter Mode   : UpCount
           PRD            : 20000 cycles
-          Frequency      : 10 kHz
+          Frequency      : 12.5 kHz
 
         PWM
           CMPA           : 19500 cycles (97.5% duty)

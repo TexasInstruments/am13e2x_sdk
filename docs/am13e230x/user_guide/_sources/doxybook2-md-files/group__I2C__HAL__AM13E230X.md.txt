@@ -41,6 +41,9 @@
 | void | **[I2c_Hal_ControllerInterruptHandler](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerinterrupthandler)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr)<br>I2C Controller interrupt handler.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_ControllerDeInit](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerdeinit)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr)<br>De-initializes an I2C controller instance.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_ControllerTransferAbort](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransferabort)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * targetInstancePtr, [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) timeoutCount, [I2c_Hal_TransactionStatusType](structI2c__Hal__TransactionStatusType.md) * transferStatusPtr)<br>Aborts an ongoing Controller transaction.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_ControllerTransferDma](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransferdma)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr, const [I2c_Hal_ControllerTransactionType](structI2c__Hal__ControllerTransactionType.md) * controllerTransactionPtr)<br>Initiates a transfer operation in controller mode using DMA.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_ControllerTransferAbortDma](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransferabortdma)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr, [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) timeoutCount, [I2c_Hal_TransactionStatusType](structI2c__Hal__TransactionStatusType.md) * transferStatusPtr)<br>Aborts an ongoing Controller DMA transaction.  |
+| void | **[I2c_Hal_ControllerDmaInterruptHandler](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerdmainterrupthandler)**([I2c_Hal_ControllerInstanceType](structI2c__Hal__ControllerInstanceType.md) * controllerInstancePtr)<br>I2C Controller DMA interrupt handler.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_TargetInit](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targetinit)**([I2c_Hal_TargetInstanceType](structI2c__Hal__TargetInstanceType.md) * targetInstancePtr, const [I2c_Hal_TargetInitParamsType](structI2c__Hal__TargetInitParamsType.md) * paramsPtr)<br>Initializes the I2C target hardware.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_GetTargetCurrentState](group__I2C__HAL__AM13E230X.md#function-i2c-hal-gettargetcurrentstate)**(const [I2c_Hal_TargetInstanceType](structI2c__Hal__TargetInstanceType.md) * targetInstancePtr, [I2c_Hal_StateType](group__I2C__HAL__AM13E230X.md#enum-i2c-hal-statetype) * statePtr)<br>Get I2C Target Current State.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[I2c_Hal_TargetTransferPolling](group__I2C__HAL__AM13E230X.md#function-i2c-hal-targettransferpolling)**([I2c_Hal_TargetInstanceType](structI2c__Hal__TargetInstanceType.md) * targetInstancePtr, [I2c_Hal_TargetTransactionType](structI2c__Hal__TargetTransactionType.md) * targetTransactionPtr)<br>Performs a transfer operation in target mode using polling.  |
@@ -451,6 +454,96 @@ sint32 I2c_Hal_ControllerTransferAbort(
 Aborts an ongoing Controller transaction. 
 
 **Return**: I2C_HAL_ERROR_NONE if successful, otherwise an error code 
+
+### function I2c_Hal_ControllerTransferDma
+
+```
+sint32 I2c_Hal_ControllerTransferDma(
+    I2c_Hal_ControllerInstanceType * controllerInstancePtr,
+    const I2c_Hal_ControllerTransactionType * controllerTransactionPtr
+)
+```
+
+Initiates a transfer operation in controller mode using DMA. 
+
+**Parameters**: 
+
+  * **controllerInstancePtr** Pointer to the controller instance 
+  * **controllerTransactionPtr** Pointer to transaction parameters (address, buffer, size, options)
+
+
+**Return**: I2C_HAL_ERROR_NONE if operation initiated successfully, otherwise an appropriate error code 
+
+**Note**: [I2c_Hal_ControllerInit](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerinit) must have been called with valid TxDmaInstance/TxDmaChannel (for write transfers) and/or RxDmaInstance/RxDmaChannel (for read transfers) in [I2c_Hal_ControllerInitParamsType](structI2c__Hal__ControllerInitParamsType.md), otherwise this function returns [I2C_HAL_ERROR_INVALID_PARAMS](group__I2C__HAL__AM13E230X.md#define-i2c-hal-error-invalid-params).
+
+This function initiates an asynchronous transfer operation to an I2C target device in controller mode, where FIFO servicing (filling the TX FIFO / draining the RX FIFO) is performed by the DMA controller instead of the CPU. Depending on the transfer options, it can perform:
+
+* Writing data to the target
+* Reading data from the target
+
+The function configures the controller to:
+
+* Generate START condition
+* Transmit target address
+* Perform data transfer (TX and/or RX), serviced by DMA
+* Generate STOP condition
+
+The function returns immediately. Two interrupt sources are involved in completing the transfer asynchronously:
+
+* [I2c_Hal_ControllerDmaInterruptHandler](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerdmainterrupthandler) tracks DMA FIFO-servicing completion/errors
+* [I2c_Hal_ControllerInterruptHandler](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerinterrupthandler) still detects the bus-level STOP condition and is the only source of [I2c_Hal_ControllerTransferCompleteCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransfercompletecallback) on success
+
+See also [I2c_Hal_ControllerTransferCompleteCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransfercompletecallback), [I2c_Hal_ControllerErrorCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllererrorcallback)
+
+
+### function I2c_Hal_ControllerTransferAbortDma
+
+```
+sint32 I2c_Hal_ControllerTransferAbortDma(
+    I2c_Hal_ControllerInstanceType * controllerInstancePtr,
+    uint32 timeoutCount,
+    I2c_Hal_TransactionStatusType * transferStatusPtr
+)
+```
+
+Aborts an ongoing Controller DMA transaction. 
+
+**Parameters**: 
+
+  * **controllerInstancePtr** Pointer to the controller instance 
+  * **timeoutCount** CPU cycles to wait for the bus to become idle before giving up 
+  * **transferStatusPtr** Pointer to transfer status structure
+
+
+**Return**: I2C_HAL_ERROR_NONE if successful, otherwise an error code 
+
+Stops the active TX and/or RX DMA channel(s), disables the I2CC DMA event route(s), and then performs the same controller/bus recovery sequence as [I2c_Hal_ControllerTransferAbort](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransferabort) (flush FIFOs, reset transfer, wait for bus idle up to timeoutCount, return to [I2C_HAL_STATE_READY](group__I2C__HAL__AM13E230X.md#enumvalue-i2c-hal-state-ready)).
+
+
+### function I2c_Hal_ControllerDmaInterruptHandler
+
+```
+void I2c_Hal_ControllerDmaInterruptHandler(
+    I2c_Hal_ControllerInstanceType * controllerInstancePtr
+)
+```
+
+I2C Controller DMA interrupt handler. 
+
+**Parameters**: 
+
+  * **controllerInstancePtr** Pointer to the controller instance 
+
+
+**Note**: On successful DMA completion (no error), this handler does NOT invoke [I2c_Hal_ControllerTransferCompleteCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransfercompletecallback) and does NOT change the instance state. DMA completion only means the FIFO has been fully serviced; the I2C bus transaction (last byte shift-out and STOP condition) may still be in progress. Final completion is always signaled via [I2c_Hal_ControllerInterruptHandler](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllerinterrupthandler)'s STOP interrupt handling, exactly as in interrupt mode. See Section 4.3 of the DMA design plan for details.
+
+Needs to be called from the ISR registered against the DMA controller's CPU interrupt line (e.g. DMA0_INT_IRQn), NOT the I2C/UNICOMM instance's own interrupt line. Do not register this function directly in NVIC for the I2C peripheral interrupt.
+
+This handler only tracks completion/error of the DMA channel(s) servicing the TX/RX FIFO for an ongoing [I2c_Hal_ControllerTransferDma](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllertransferdma) transfer. It updates internal remaining-size bookkeeping and, on a DMA address error, invokes [I2c_Hal_ControllerErrorCallback](group__I2C__HAL__AM13E230X.md#function-i2c-hal-controllererrorcallback) directly.
+
+
+If multiple I2C/UNICOMM instances share the same DMA controller/interrupt line, the application's shared DMA ISR must call this function once per active I2C controller instance using that DMA controller, mirroring the pattern already used for shared UART DMA interrupts.
+
 
 ### function I2c_Hal_TargetInit
 

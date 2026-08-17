@@ -30,7 +30,7 @@ Validation: Measured values are compared against expected values with a ±5% tol
       Instance  : APP_ECAP
          Input       : APP_INPUTXBAR
          Mode        : Capture
-         Clk         : 200MHz
+         Clk         : 250MHz
          Edges       : R F R
          Interrupt   : On event3
     INPUTXBAR
@@ -41,9 +41,9 @@ Validation: Measured values are compared against expected values with a ±5% tol
       Instance          : APP_MCPWM
          Channels Enabled: 1A
          Time Base
-           TB Clk        : 200MHz
+           TB Clk        : 250MHz
            Counter Mode  : UpCount
-           PRD (initial) : 19999. Freq: 10KHz
+           PRD (initial) : 19999. Freq: 12.5KHz
          PWM 1
            CMPA (initial): 5000 cycles / 25%%
            Actions 1A    : High on Zero. Low on CMPA hit

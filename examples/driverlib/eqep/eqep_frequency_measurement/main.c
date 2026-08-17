@@ -46,10 +46,10 @@
 /*                 Private Definitions and Macros                             */
 /* ========================================================================== */
 
-#define APP_EQEP_COUNTER_FREQ_MHZ  (200U) /* EQEP counter clock frequency in MHz */
+#define APP_EQEP_COUNTER_FREQ_MHZ  (250U) /* EQEP counter clock frequency in MHz */
 #define APP_EQEP_RESOLUTION_FACTOR (4U)   /* 2X resolution × 2 quadrature signals = 4 counts per cycle */
 
-#define APP_EQEP_UNIT_TIMER_PERIOD     (200000000U) /* Unit timer period in EQEP counter cycles (1 second at 200 MHz) */
+#define APP_EQEP_UNIT_TIMER_PERIOD     (250000000U) /* Unit timer period in EQEP counter cycles (1 second at 250 MHz) */
 #define APP_EQEP_UNIT_TIMER_PERIOD_SEC ((float)APP_EQEP_UNIT_TIMER_PERIOD / (APP_EQEP_COUNTER_FREQ_MHZ * 1000000UL))
 
 #define APP_EQEP_CAP_PRESCALE         (128U) /* Capture clock prescaler */
@@ -57,7 +57,7 @@
 #define APP_EQEP_PRESCALED_CAP_CLK_HZ ((APP_EQEP_COUNTER_FREQ_MHZ * 1000000UL) / APP_EQEP_CAP_PRESCALE)
 
 #define APP_WAIT_TIMEOUT_US   (5000000U)
-#define APP_EXPECTED_FREQ_HZ  (1250U)
+#define APP_EXPECTED_FREQ_HZ  (2000U)
 #define APP_TOLERANCE_PERCENT (5.0f)
 
 /* ========================================================================== */
@@ -109,7 +109,7 @@ void App_Log_ExampleInfo()
     LOG("\r\n  Instance          : APP_EQEP");
     LOG("\r\n");
     LOG("\r\n    Frequency Register (FR) Method");
-    LOG("\r\n      Unit Timer Period : 200000000 cycles (200 MHz counter)");
+    LOG("\r\n      Unit Timer Period : 250000000 cycles (250 MHz counter)");
     LOG("\r\n      Timer Interrupt   : Unit Timeout Event");
     LOG("\r\n");
     LOG("\r\n    Period Register (PR) Method");
@@ -126,21 +126,21 @@ void App_Log_ExampleInfo()
     LOG("\r\n--------------------------------------------");
     LOG("\r\n  Instance          : APP_MCPWM");
     LOG("\r\n    Channels Enabled: 1A,1B,2A,2B");
-    LOG("\r\n    TB Clk           : 200MHz / 4 = 50MHz");
+    LOG("\r\n    TB Clk           : 250MHz / 4 = 62.5MHz");
     LOG("\r\n    Counter Mode     : Up-Down");
-    LOG("\r\n    Period           : 19999 cycles");
+    LOG("\r\n    Period           : 15623 cycles");
     LOG("\r\n");
     LOG("\r\n    PWM 1A");
-    LOG("\r\n      CMPA           : 10000 cycles");
+    LOG("\r\n      CMPA           : 7812 cycles");
     LOG("\r\n      Action         : High on Zero, Low on Period");
     LOG("\r\n    PWM 1B");
-    LOG("\r\n      CMPB           : 5000 cycles");
+    LOG("\r\n      CMPB           : 3906 cycles");
     LOG("\r\n      Action         : Low on Zero");
     LOG("\r\n    PWM 2A");
-    LOG("\r\n      CMPA           : 10000 cycles");
+    LOG("\r\n      CMPA           : 7812 cycles");
     LOG("\r\n      Action         : Low on Zero, High on CMPA UP, Low on CMPA Down");
     LOG("\r\n    PWM 2B");
-    LOG("\r\n      CMPB           : 5000 cycles");
+    LOG("\r\n      CMPB           : 3906 cycles");
     LOG("\r\n      Action         : Low on Zero");
     LOG("\r\n");
     LOG("\r\n--------------------------------------------");

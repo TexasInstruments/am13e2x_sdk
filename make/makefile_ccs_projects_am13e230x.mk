@@ -1,5 +1,5 @@
 
-export TI_SDK_PATH=$(shell $(PWD))
+export TI_SDK_PATH=$(CURDIR)
 include make/host_os.mk
 include imports_am13e230x.mk
 include make/utils_commands.mk

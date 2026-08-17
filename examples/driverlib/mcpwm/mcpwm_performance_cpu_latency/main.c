@@ -91,9 +91,9 @@ void App_Log_ExampleInfo()
     LOG("\r\n    Channels Enabled: 1A,1B,2A,2B,3A,3B");
     LOG("\r\n");
     LOG("\r\n    Time Base");
-    LOG("\r\n      TB Clk        : 200MHz");
+    LOG("\r\n      TB Clk        : 250MHz");
     LOG("\r\n      Counter Mode  : UpCount");
-    LOG("\r\n      PRD           : 19999. Freq: 10KHz");
+    LOG("\r\n      PRD           : 19999. Freq: 12.5KHz");
     LOG("\r\n");
 }
 

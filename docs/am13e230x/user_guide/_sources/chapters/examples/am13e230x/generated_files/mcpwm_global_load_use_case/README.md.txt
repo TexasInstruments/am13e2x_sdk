@@ -32,10 +32,10 @@ Validation:
 - MCPWM <br>
 2 instances to show global load feature.
 - Primary MCPWM_0 Config:
-  - TBCLK          : 200MHz
+  - TBCLK          : 250MHz
   - MODE           : UpCount
   - PRD            : 8000 cycles
-  - FREQUENCY      : 25KHz
+  - FREQUENCY      : 31.25KHz
   - SyncIn Source  : MCPWM4
   - Emulation      : Free Run emulation mode
   - CMPA/B on 1A/B : 4000 (50% duty cycle)
@@ -43,33 +43,34 @@ Validation:
   - Actions on 1B   : High on Counter matches CMPB. Low on Period hit
 
 - Primary MCPWM_1 Config:
-  - TBCLK          : 200MHz
+  - TBCLK          : 250MHz
   - MODE           : UpCount
   - PRD            : 8000 cycles
+  - FREQUENCY      : 31.25KHz
   - CMPA/B on 1A/B : 7200 (10% duty cycle)
   - CMPA/B on 2A/B : 6400 (20% duty cycle)
   - CMPA/B on 3A/B : 6000 (25% duty cycle)
   - Actions on 1/2/3A   : High on Counter matches CMPA. Low on Period hit
   - Actions on 1/2/3B   : High on Counter matches CMPB. Low on Period hit
   - Deadband       : Deadband Active High
-  - RED            : 40 (200ns)
-  - FED            : 40 (200ns)
+  - RED            : 40 (160ns)
+  - FED            : 40 (160ns)
 
 - After Global Load Feature Implementation:
   - MCPWM0 Config Updates:
   - CMPA on 1A : 6000 (25% duty cycle)
   - Actions on 1A   : High on Counter matches Period. Low on CMPA hit
   - Deadband       : Deadband Active High
-  - RED            : 60 (300ns)
-  - FED            : 60 (300ns)
+  - RED            : 60 (240ns)
+  - FED            : 60 (240ns)
   - MCPWM1 Config Updates:
   - CMPA on 1A : 1000 (12% duty cycle)
   - CMPA on 2A : 2000 (25% duty cycle)
   - CMPA on 3A : 4000 (50% duty cycle)
   - Actions on 1/2/3A   : High on Counter matches Period. Low on CMPA hit
   - Deadband       : Deadband Active High
-  - RED            : 60 (300ns)
-  - FED            : 60 (300ns)
+  - RED            : 60 (240ns)
+  - FED            : 60 (240ns)
 
 ## External connections
 

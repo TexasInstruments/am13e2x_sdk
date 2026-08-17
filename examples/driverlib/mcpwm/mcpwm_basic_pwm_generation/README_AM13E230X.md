@@ -63,9 +63,9 @@ Validation:
          Channels Enabled: 1A,1B,2A,2B,3A,3B
 
          Time Base
-           TB Clk        : 200MHz
+           TB Clk        : 250MHz
            Counter Mode  : UpCount
-           PRD (initial) : 19999. Freq: 10KHz
+           PRD (initial) : 19999. Freq: 12.5KHz
 
          PWM 1
            CMPA (initial): 5000 cycles / 25%%
@@ -93,7 +93,7 @@ Validation:
       Instance  : APP_ECAP_PWMA_CAPTURE
          Input       : APP_INPUTXBAR
          Mode        : Capture
-         Clk         : 200MHz
+         Clk         : 250MHz
          Edges       : R F R
          Interrupt   : On event3
     INPUTXBAR

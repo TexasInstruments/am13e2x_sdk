@@ -35,13 +35,13 @@ Validation:
         Channels Enabled : 1A
 
         Time Base
-          TB Clk         : 200MHz
+          TB Clk         : 250MHz
           Counter Mode   : UpCount
           PRD            : 4000 cycles
-          Frequency      : 50 kHz
+          Frequency      : 62.5 kHz
 
         PWM
-          CMPA           : 100 cycles (25% duty)
+          CMPA           : 1000 cycles (25% duty)
           Actions 1A     : High on Zero, Low on CMPA hit
 
         Event Trigger SOCA

@@ -143,9 +143,9 @@ void App_Log_ExampleInfo()
     LOG("\r\n    Channels Enabled: 1A,1B,2A,2B,3A,3B");
     LOG("\r\n");
     LOG("\r\n    Time Base");
-    LOG("\r\n      TB Clk        : 200MHz");
+    LOG("\r\n      TB Clk        : 250MHz");
     LOG("\r\n      Counter Mode  : UpCount");
-    LOG("\r\n      PRD           : 8000. Freq: 25KHz");
+    LOG("\r\n      PRD           : 8000. Freq: 31.25KHz");
     LOG("\r\n");
     LOG("\r\n    PWM 1");
     LOG("\r\n      CMPA (initial): 7200 cycles / 90%%");
@@ -173,9 +173,9 @@ void App_Log_ExampleInfo()
     LOG("\r\n    Channels Enabled: 1A,1B,2A,2B,3A,3B");
     LOG("\r\n");
     LOG("\r\n    Time Base");
-    LOG("\r\n      TB Clk        : 200MHz");
+    LOG("\r\n      TB Clk        : 250MHz");
     LOG("\r\n      Counter Mode  : UpCount");
-    LOG("\r\n      PRD           : 8000. Freq: 25KHz");
+    LOG("\r\n      PRD           : 8000. Freq: 31.25KHz");
     LOG("\r\n");
     LOG("\r\n    PWM 1");
     LOG("\r\n      CMPA (initial): 7200 cycles / 90%%");

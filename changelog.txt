@@ -1,1 +1,288 @@
+commit f9e4e29a98c4186e98203b4b951ff6572efda46d
+Author: rohini siriki <r-rohini@ti.com>
+Date:   Wed Aug 5 14:16:31 2026 +0530
+
+    am13e230x:driverlib/flashctl:Add NMI handler
+    
+    NMI handler is added for the flashctl API's test cases.
+    
+    Fixes: MSDK-3257
+    
+    Signed-off-by: rohini siriki <r-rohini@ti.com>
+
+ test/driverlib/flashctl/v0/main.c                  |  33 +-
+ test/driverlib/flashctl/v0/test_flash_program.c    | 496 +++++++++++----------
+ .../flashctl/v0/test_register_write_verify.c       | 139 +++---
+ 3 files changed, 372 insertions(+), 296 deletions(-)
+
+commit dbea8583a010430daabcce4cccc2861b627012df
+Author: Ashwin Raj <ashwin.raj@ti.com>
+Date:   Fri Aug 14 10:26:50 2026 +0530
+
+    all: infra: enable tirex support in SDK
+    
+    - Check-in AM13E230x Devices and Devtools Data
+    - Add make support for tirex build and handoff
+    - Update jenkins script to enabled tirex build and handoff
+    - Add user guide and dev guide for tirex
+    
+    Fixes:<none>
+    
+    Signed-off-by: Ashwin Raj <ashwin.raj@ti.com>
+
+ .../user_guide/chapters/sdk_infra/sdk_infra.md     |   1 +
+ .../user_guide/chapters/sdk_infra/tirex_infra.md   |  77 +++++++++++++
+ .../chapters/getting_started/getting_started.md    |   1 +
+ .../images/tirex_browse_documentation.png          | Bin 0 -> 213962 bytes
+ .../images/tirex_browse_example.png                | Bin 0 -> 207158 bytes
+ .../getting_started/images/tirex_browse_sdk.png    | Bin 0 -> 112894 bytes
+ .../images/tirex_ccs_import_example.png            | Bin 0 -> 242136 bytes
+ .../images/tirex_ccs_install_sdk.png               | Bin 0 -> 408853 bytes
+ .../images/tirex_ccs_install_sdk_menu.png          | Bin 0 -> 327085 bytes
+ .../images/tirex_ccs_landing_page.png              | Bin 0 -> 364910 bytes
+ .../getting_started/images/tirex_cloud_ide.png     | Bin 0 -> 167211 bytes
+ .../getting_started/images/tirex_download_sdk.png  | Bin 0 -> 97371 bytes
+ .../getting_started/images/tirex_landing_page.png  | Bin 0 -> 167217 bytes
+ .../getting_started/images/tirex_search_device.png | Bin 0 -> 103464 bytes
+ .../chapters/getting_started/tirex_build.md        | 125 +++++++++++++++++++++
+ internal/jenkins/common_utils.sh                   |   8 +-
+ internal/jenkins/make_package.sh                   |  43 ++++++-
+ internal/jenkins/mcusdk_build.sh                   |  14 ++-
+ .../.metadata/.tirex/AM13E230x_Description.html    |  17 +++
+ .../.metadata/.tirex/content.tirex.json            |  29 +++++
+ .../.metadata/.tirex/devices.tirex.json            |  35 ++++++
+ .../.metadata/.tirex/img/am13x_device_logo.png     | Bin 0 -> 37923 bytes
+ .../.metadata/.tirex/package.tirex.json            |  12 ++
+ .../.metadata/.tirex/content.tirex.json            |  12 ++
+ .../.metadata/.tirex/devtools.tirex.json           |  12 ++
+ .../.metadata/.tirex/img/AM13E230x_LaunchPad.png   | Bin 0 -> 6614375 bytes
+ .../.metadata/.tirex/package.tirex.json            |  11 ++
+ internal/tirex/handoff.json                        |  10 ++
+ make/ti_internal.mk                                |   1 +
+ make/tirex.mk                                      | 112 ++++++++++++++++++
+ 30 files changed, 510 insertions(+), 10 deletions(-)
+
+commit d40c9e5ef9125cd538d496bbe0d65a14c6211d6b
+Author: Sanmveg Saini <sanmveg@ti.com>
+Date:   Wed Aug 12 14:10:23 2026 +0530
+
+    am13e230x: HAL_UART, Syscfg: Add basic skeleton
+    
+    Add Skeleton code to add HAL Drivers in syscfg
+    
+    Fixes: MSDK-3168
+    
+    Signed-off-by: Sanmveg Saini <sanmveg@ti.com>
+
+ .metadata/product.json                             |  3 +-
+ .project/common.js                                 | 12 +++++++
+ .project/templates/product.json.xdt                |  3 +-
+ cmake/ti_sdk_install.cmake                         |  2 ++
+ cmake/ti_sdk_install_am13e230x.cmake               |  2 ++
+ source/.meta/hal_drivers/hal_drivers.syscfg.js     |  9 +++++
+ .../hal_drivers/templates/ti_sdk_hal_config.h.xdt  | 13 ++++++++
+ source/.meta/hal_drivers/uart.syscfg.js            |  1 +
+ source/.meta/hal_drivers/uart/uart.syscfg.js       | 29 +++++++++++++++++
+ source/.meta/hal_drivers/uart/uart_hal_cfg.h.xdt   | 38 ++++++++++++++++++++++
+ source/.meta/soc/am13e230x/drivers.syscfg.js       |  2 +-
+ source/.meta/soc/am13e230x/hal_drivers.syscfg.js   | 32 ++++++++++++++++++
+ 12 files changed, 143 insertions(+), 3 deletions(-)
+
+commit e3de02b3f67cab481df1e1b45a659fabebe8b49c
+Author: Hanish Reddy <h-reddy1@ti.com>
+Date:   Mon Aug 10 15:12:41 2026 +0530
+
+    am13e230x: eqep: modify eqep examples
+    - update freq to 2kHz and unit timer to 1 sec
+    Signed-off-by: Hanish Reddy <h-reddy1@ti.com>
+
+ .../.project/README.md.xdt                         | 12 ++++++------
+ .../.project/example.syscfg.xdt                    | 12 ++++++------
+ .../am13e230x_lp/m33_nortos/example.syscfg         | 12 ++++++------
+ .../am13e230x_som/m33_nortos/example.syscfg        | 12 ++++++------
+ .../eqep/eqep_frequency_measurement/main.c         | 16 ++++++++--------
+ .../eqep_position_speed/.project/README.md.xdt     | 12 ++++++------
+ .../.project/example.syscfg.xdt                    | 12 ++++++------
+ .../am13e230x_lp/m33_nortos/example.syscfg         | 12 ++++++------
+ .../am13e230x_som/m33_nortos/example.syscfg        | 12 ++++++------
+ examples/driverlib/eqep/eqep_position_speed/main.c | 22 +++++++++++-----------
+ 10 files changed, 67 insertions(+), 67 deletions(-)
+
+commit 730b5e0392e0b01332d4900fadbe31118cb0d8ae
+Author: Arpit Sanghai <a-sanghai@ti.com>
+Date:   Thu Aug 6 12:49:40 2026 +0530
+
+    am13e230x: security: Add MCUBoot DIRECT_XIP build support with custom CMAC
+    
+    Eable MCUBoot DIRECT_XIP (Direct Execute-In-Place) bootloader support for
+    AM13E230X device. Implements custom CMAC-only authentication instead of standard
+    SHA/ECDSA/RSA signature verification.
+    
+    Key changes:
+        - Add MCUBoot build infrastructure (CMakeLists.txt, mcuboot.cmake)
+        - Include 11 core bootutil source files for DIRECT_XIP mode
+        - Add device-specific configuration (flash map backend, MCUBoot config)
+        - Implement custom CMAC authentication framework
+        - Guard SHA-based hashing (replaced by CMAC) in bootutil_img_hash.c,
+          image_validate.c, boot_record.c
+        - Disable all standard signature algorithms (RSA, ECDSA, ED25519)
+        - Disable standard crypto backends (MBED_TLS, TINYCRYPT, PSA_CRYPTO, CC310)
+        - Disable ECDSA and RSA signature verification source files
+        - Disable FIH delay RNG (requires mbedTLS)
+    
+    Configuration summary:
+        - MCUBOOT_DIRECT_XIP: Enabled
+        - MCUBOOT_USE_CUSTOM_CMAC: Enabled
+        - MCUBOOT_VALIDATE_PRIMARY_SLOT: Enabled
+        - MCUBOOT_FIH_PROFILE_OFF: Disabled for now
+        - MCUBOOT_MAX_IMG_SECTORS: 128
+    
+    Build integration:
+        - Multi-compiler support enabled for all tool chains
+        - Device-specific build files in am13e230x/ directory
+    
+    Fixes: MSDK-3000, MSDK-3005, MSDK-3146
+    
+    Signed-off-by: Arpit Sanghai <a-sanghai@ti.com>
+
+ source/CMakeLists.txt                              |    3 +
+ .../device/am13e230x/cmake/am13e230x_ti_sdk.cmake  |    1 +
+ source/security/mcuboot/CMakeLists.txt             |   24 +
+ source/security/mcuboot/README.md                  |   15 +
+ .../flash_map_backend/flash_map_backend.h          |   99 +
+ .../mcuboot/am13e230x/mcuboot_am13e230x.cmake      |    5 +
+ .../am13e230x/mcuboot_config/mcuboot_config.h      |   61 +
+ .../am13e230x/mcuboot_config/mcuboot_logging.h     |   27 +
+ .../security/mcuboot/am13e230x/sysflash/sysflash.h |   42 +
+ .../mcuboot/bootutil/include/bootutil/bench.h      |   68 +
+ .../mcuboot/bootutil/include/bootutil/boot_hooks.h |  287 +++
+ .../bootutil/include/bootutil/boot_public_hooks.h  |   52 +
+ .../bootutil/include/bootutil/boot_record.h        |   89 +
+ .../bootutil/include/bootutil/boot_status.h        |  195 ++
+ .../mcuboot/bootutil/include/bootutil/bootutil.h   |  142 ++
+ .../bootutil/include/bootutil/bootutil_log.h       |   59 +
+ .../bootutil/include/bootutil/bootutil_macros.h    |   19 +
+ .../bootutil/include/bootutil/bootutil_public.h    |  362 +++
+ .../bootutil/include/bootutil/bootutil_test.h      |   35 +
+ .../mcuboot/bootutil/include/bootutil/caps.h       |   68 +
+ .../bootutil/include/bootutil/crypto/aes_ctr.h     |   32 +
+ .../include/bootutil/crypto/aes_ctr_mbedtls.h      |   58 +
+ .../bootutil/include/bootutil/crypto/aes_ctr_psa.h |   41 +
+ .../include/bootutil/crypto/aes_ctr_tinycrypt.h    |   77 +
+ .../bootutil/include/bootutil/crypto/aes_kw.h      |  142 ++
+ .../bootutil/include/bootutil/crypto/common.h      |   29 +
+ .../bootutil/include/bootutil/crypto/ecdh_p256.h   |  156 ++
+ .../bootutil/include/bootutil/crypto/ecdh_x25519.h |   58 +
+ .../bootutil/include/bootutil/crypto/ecdsa.h       |  622 +++++
+ .../bootutil/include/bootutil/crypto/hmac_sha256.h |  134 ++
+ .../mcuboot/bootutil/include/bootutil/crypto/rsa.h |  354 +++
+ .../mcuboot/bootutil/include/bootutil/crypto/sha.h |  274 +++
+ .../mcuboot/bootutil/include/bootutil/enc_key.h    |   82 +
+ .../bootutil/include/bootutil/enc_key_public.h     |  122 +
+ .../include/bootutil/fault_injection_hardening.h   |  371 +++
+ .../bootutil/fault_injection_hardening_delay_rng.h |   30 +
+ .../mcuboot/bootutil/include/bootutil/ignore.h     |   70 +
+ .../mcuboot/bootutil/include/bootutil/image.h      |  257 ++
+ .../bootutil/include/bootutil/mcuboot_status.h     |   30 +
+ .../bootutil/include/bootutil/mcuboot_uuid.h       |   63 +
+ .../mcuboot/bootutil/include/bootutil/ramload.h    |   35 +
+ .../bootutil/include/bootutil/security_cnt.h       |   94 +
+ .../mcuboot/bootutil/include/bootutil/sign_key.h   |   71 +
+ source/security/mcuboot/bootutil/src/boot_record.c |  406 ++++
+ .../security/mcuboot/bootutil/src/bootutil_area.c  |  396 +++
+ .../security/mcuboot/bootutil/src/bootutil_area.h  |  163 ++
+ .../mcuboot/bootutil/src/bootutil_find_key.c       |  144 ++
+ .../mcuboot/bootutil/src/bootutil_img_hash.c       |  240 ++
+ .../bootutil/src/bootutil_img_security_cnt.c       |  102 +
+ .../mcuboot/bootutil/src/bootutil_loader.c         |  401 ++++
+ .../mcuboot/bootutil/src/bootutil_loader.h         |  185 ++
+ .../security/mcuboot/bootutil/src/bootutil_misc.c  |  666 ++++++
+ .../security/mcuboot/bootutil/src/bootutil_misc.h  |   66 +
+ .../security/mcuboot/bootutil/src/bootutil_priv.h  |  553 +++++
+ .../mcuboot/bootutil/src/bootutil_public.c         |  802 +++++++
+ source/security/mcuboot/bootutil/src/caps.c        |   97 +
+ source/security/mcuboot/bootutil/src/ed25519_psa.c |   73 +
+ source/security/mcuboot/bootutil/src/encrypted.c   |  723 ++++++
+ .../security/mcuboot/bootutil/src/encrypted_psa.c  |  538 +++++
+ .../bootutil/src/fault_injection_hardening.c       |   84 +
+ .../fault_injection_hardening_delay_rng_mbedtls.c  |   47 +
+ source/security/mcuboot/bootutil/src/image_ecdsa.c |  102 +
+ .../security/mcuboot/bootutil/src/image_ed25519.c  |  156 ++
+ source/security/mcuboot/bootutil/src/image_rsa.c   |  292 +++
+ .../security/mcuboot/bootutil/src/image_validate.c |  602 +++++
+ source/security/mcuboot/bootutil/src/loader.c      | 2530 ++++++++++++++++++++
+ source/security/mcuboot/bootutil/src/ram_load.c    |  439 ++++
+ source/security/mcuboot/bootutil/src/swap_misc.c   |  254 ++
+ source/security/mcuboot/bootutil/src/swap_move.c   |  583 +++++
+ source/security/mcuboot/bootutil/src/swap_offset.c |  798 ++++++
+ source/security/mcuboot/bootutil/src/swap_priv.h   |  133 +
+ .../security/mcuboot/bootutil/src/swap_scratch.c   | 1144 +++++++++
+ source/security/mcuboot/bootutil/src/tlv.c         |  178 ++
+ 73 files changed, 17752 insertions(+)
+
+commit 2a709911d5ef80437a36252d521f4845424ea318
+Author: Hanish Reddy <h-reddy1@ti.com>
+Date:   Thu Aug 6 12:38:50 2026 +0530
+
+    am13e230x: controlss: Update SYSPLL config for 250MHz
+    - Update SYSPLL config for CMPSS, ECAP, EQEP, MCPWM
+    Signed-off-by: Hanish Reddy <h-reddy1@ti.com>
+
+ .../.project/README.md.xdt                         |  4 ++--
+ .../.project/example.syscfg.xdt                    |  4 ++--
+ .../am13e230x_lp/m33_nortos/example.syscfg         |  4 ++--
+ .../am13e230x_som/m33_nortos/example.syscfg        |  4 ++--
+ .../cmpsslite_mcpwm_asynchronous_trip/main.c       |  4 ++--
+ .../ecap_apwm_generation/.project/README.md.xdt    |  4 ++--
+ .../.project/example.syscfg.xdt                    |  4 ++--
+ .../am13e230x_lp/m33_nortos/example.syscfg         |  4 ++--
+ .../am13e230x_som/m33_nortos/example.syscfg        |  4 ++--
+ .../driverlib/ecap/ecap_apwm_generation/main.c     |  8 +++----
+ .../ecap/ecap_capture_pwm/.project/README.md.xdt   |  6 ++---
+ .../ecap_capture_pwm/.project/example.syscfg.xdt   |  3 +++
+ .../am13e230x_lp/m33_nortos/example.syscfg         |  3 +++
+ .../am13e230x_som/m33_nortos/example.syscfg        |  3 +++
+ examples/driverlib/ecap/ecap_capture_pwm/main.c    | 10 ++++-----
+ .../.project/README.md.xdt                         |  4 ++--
+ .../.project/example.syscfg.xdt                    |  4 ++--
+ .../am13e230x_lp/m33_nortos/example.syscfg         |  4 ++--
+ .../am13e230x_som/m33_nortos/example.syscfg        |  4 ++--
+ .../eqep/eqep_frequency_measurement/main.c         | 10 ++++-----
+ .../eqep_position_speed/.project/README.md.xdt     |  4 ++--
+ .../.project/example.syscfg.xdt                    |  4 ++--
+ .../am13e230x_lp/m33_nortos/example.syscfg         |  4 ++--
+ .../am13e230x_som/m33_nortos/example.syscfg        |  4 ++--
+ examples/driverlib/eqep/eqep_position_speed/main.c | 17 +++++++-------
+ .../.project/README.md.xdt                         |  6 ++---
+ .../.project/example.syscfg.xdt                    |  5 +++--
+ .../am13e230x_lp/m33_nortos/example.syscfg         |  5 +++--
+ .../am13e230x_som/m33_nortos/example.syscfg        |  5 +++--
+ .../mcpwm/mcpwm_adcsoc_trigger_gen/main.c          |  6 ++---
+ .../.project/README.md.xdt                         |  6 ++---
+ .../mcpwm/mcpwm_basic_pwm_generation/main.c        | 10 ++++-----
+ .../mcpwm/mcpwm_deadband/.project/README.md.xdt    | 26 +++++++++++-----------
+ examples/driverlib/mcpwm/mcpwm_deadband/main.c     | 20 ++++++++---------
+ .../mcpwm_dma_transfer/.project/README.md.xdt      |  8 +++----
+ .../mcpwm_dma_transfer/.project/example.syscfg.xdt |  4 ++--
+ .../am13e230x_lp/m33_nortos/example.syscfg         |  4 ++--
+ .../am13e230x_som/m33_nortos/example.syscfg        |  4 ++--
+ examples/driverlib/mcpwm/mcpwm_dma_transfer/main.c |  8 +++----
+ .../.project/README.md.xdt                         | 19 ++++++++--------
+ .../.project/example.syscfg.xdt                    |  5 ++++-
+ .../am13e230x_lp/m33_nortos/example.syscfg         |  5 ++++-
+ .../am13e230x_som/m33_nortos/example.syscfg        |  5 ++++-
+ .../mcpwm/mcpwm_global_load_use_case/main.c        | 20 ++++++++---------
+ .../.project/README.md.xdt                         |  4 ++--
+ .../.project/example.syscfg.xdt                    |  4 ++--
+ .../am13e230x_lp/m33_nortos/example.syscfg         |  4 ++--
+ .../am13e230x_som/m33_nortos/example.syscfg        |  4 ++--
+ .../mcpwm/mcpwm_performance_cpu_latency/main.c     |  4 ++--
+ .../mcpwm_synchronization/.project/README.md.xdt   |  4 ++--
+ .../driverlib/mcpwm/mcpwm_synchronization/main.c   |  4 ++--
+ .../mcpwm/mcpwm_tripzone/.project/README.md.xdt    |  4 ++--
+ .../mcpwm_tripzone/.project/example.syscfg.xdt     |  4 ++--
+ .../am13e230x_lp/m33_nortos/example.syscfg         |  4 ++--
+ .../am13e230x_som/m33_nortos/example.syscfg        |  4 ++--
+ examples/driverlib/mcpwm/mcpwm_tripzone/main.c     |  4 ++--
+ 56 files changed, 185 insertions(+), 162 deletions(-)
 

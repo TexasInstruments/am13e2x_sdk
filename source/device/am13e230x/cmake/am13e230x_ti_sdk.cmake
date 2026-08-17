@@ -21,6 +21,7 @@ if(EXISTS ${CMAKE_SOURCE_DIR}/source/kernel/freertos/portable/${TI_SDK_CGT}/${TI
 endif()
 set(TI_SDK_INCLUDE_HAL ON)
 set(TI_SDK_INCLUDE_MATHLIB_FASTRTS ON)
+set(TI_SDK_INCLUDE_MCUBOOT ON)
 set(TI_SDK_INCLUDE_REALTIMELIB ON)
 set(TI_SDK_INCLUDE_SOLUTION_MOTOR_CONTROL ON)
 # Disable template build for KW builds
