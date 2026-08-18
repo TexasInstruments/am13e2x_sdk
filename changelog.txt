@@ -1,13 +1,76 @@
-commit b728df2fb3974e9a9a5c92134140b2b04368b1f2
+commit d6c63f7157edaba6965d5864de1382deb6be4980
 Author: Don Dominic <don.dominic@ti.com>
-Date:   Mon Aug 17 17:33:26 2026 +0530
+Date:   Tue Aug 18 01:36:41 2026 +0530
 
-    all: docs: exclude pending MCAL pages for am13e230x and am13e232x
+    all: arch: add common arch_cpu.h header per architecture
     
-    Exclude pending MCAL pages for am13e230x and am13e232x
+    Introduce a unified arch_cpu.h exposing CMSIS-style intrinsics
+    (__NOP, __ISB, __DSB, __DMB) per architecture, replacing the
+    compiler-specific arch_r52_asm.h and ad-hoc barrier macros that
+    were duplicated across HAL config files.
+    
+    - Rename arch_r52_asm.h to arch_cpu.h for r52 ghs_arm and
+      ti_arm_clang toolchains
+      - update Doxygen groups accordingly
+    - Add new arch_cpu.h for c29
+      - moves __NOP from arch_c29.h
+      - adds __ISB/__DSB/__DMB stubs
+    - For m0/m33, which wrap the CMSIS core_cm0.h/core_cm33.h headers via
+      arch_cmsis_cfg.h
+    - Add temporary hw_m0.h and arch_cfg/m0/arch_cmsis_cfg.h device
+      support headers required by the new m0 CMSIS core header
+    - Replace custom PKTDMA_DMB()/ETH_DMB() macros in Pktdma_Hal_Cfg.c
+      and Eth_Hal_Cfg.c with the new __DMB() intrinsic from arch_cpu.h
+    - Update all HAL/arch/test includes from arch_r52_asm.h/arch_c29.h
+      to arch_cpu.h
+      - drop stale #include "arch.h" in interrupt sources
+      - also drop stale arch header includes in test files
+    
+    - Fix arch_cmsis_cfg.h doc comment referencing the old file name
+      (arch_cpu_cfg.h) on m33 for am2cx and am13e230x
+    
+    - Minor path/wording fix in qt_test_automation README
+    
+    Fixes: MSDK-3077
     
     Signed-off-by: Don Dominic <don.dominic@ti.com>
 
- internal/docs_source/ti_users_guide/user_guide/conf.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ internal/tools/qt_test_automation/README.md        |  4 +-
+ source/arch/c29/include/arch_c29.h                 | 14 +++-
+ source/arch/c29/include/arch_cpu.h                 | 82 ++++++++++++++++++++
+ source/arch/c29/src/arch_interrupt.c               |  1 -
+ source/arch/m0/include/arch_cpu.h                  | 55 ++++++++++++++
+ source/arch/m33/include/arch_cpu.h                 | 55 ++++++++++++++
+ source/arch/m33/src/arch_interrupt.c               |  1 -
+ .../include/ghs_arm/{arch_r52_asm.h => arch_cpu.h} | 22 +++---
+ .../ti_arm_clang/{arch_r52_asm.h => arch_cpu.h}    | 22 +++---
+ source/arch/r52/src/arch_cache.c                   |  2 +-
+ source/arch/r52/src/arch_gic/arch_gic.c            |  2 +-
+ .../arch/r52/src/arch_r52_cache/arch_r52_cache.c   |  2 +-
+ source/arch/r52/src/arch_r52_priv.h                |  2 +-
+ source/device/am2cx/include/hw/hw_m0.h             | 88 ++++++++++++++++++++++
+ test/arch/am2cx/c29/test_cfg.h                     |  2 -
+ test/arch/am2cx/r52/test_cfg.h                     |  1 -
+ test/arch/am2gx/r52/test_cfg.h                     |  1 -
+ test/arch/test.h                                   |  1 +
+ test/arch/test_r52_tcm.c                           |  1 -
+ test/hal/adc/am2cx/c29/test_cfg.h                  |  1 -
+ test/hal/adc/am2cx/r52/test_cfg.h                  |  1 -
+ test/hal/cmpss/am2cx/r52/test_cfg.h                |  1 -
+ test/hal/controlss/Soc_Hal.h                       |  6 +-
+ test/hal/ecap/am2cx/r52/test_cfg.h                 |  1 -
+ test/hal/epwm/am2cx/c29/test_cfg.h                 |  1 -
+ test/hal/epwm/am2cx/r52/test_cfg.h                 |  1 -
+ test/hal/rti/am2cx/c29/test_cfg.h                  |  1 -
+ test/hal/rti/am2cx/r52/test_cfg.h                  |  1 -
+ test/hal/rti/test_rti_common.h                     |  1 +
+ test/hal/spinlock/am2cx/r52/test_cfg.h             |  2 +-
+ test/hal/wdt/am2cx/c29/test_cfg.h                  |  1 -
+ test/hal/wdt/am2cx/r52/test_cfg.h                  |  1 -
+ .../default/arch_cfg/m33/arch_cmsis_cfg.h          |  2 +-
+ ti_sdk_config/am2cx/default/Hal_Cfg/Eth_Hal_Cfg.c  | 23 +-----
+ .../am2cx/default/Hal_Cfg/Pktdma_Hal_Cfg.c         | 24 +-----
+ .../am2cx/default/arch_cfg/m0/arch_cmsis_cfg.h     | 69 +++++++++++++++++
+ .../am2cx/default/arch_cfg/m33/arch_cmsis_cfg.h    |  2 +-
+ 37 files changed, 400 insertions(+), 97 deletions(-)
 

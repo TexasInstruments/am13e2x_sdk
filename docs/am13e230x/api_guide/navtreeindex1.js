@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"group__DCL__API__COMMON.html#ga6a7de2e65a5c693016cffcd93ee9c755":[2,2,5,0],
 "group__DCL__API__COMMON.html#ga938b1a5850e2560ab8d57889d796c0fe":[2,2,5,4],
 "group__DCL__API__COMMON.html#ga9423e77e1f4d74a5bf8a317ad62eaa6a":[2,2,5,1],
 "group__DCL__API__COMMON.html#ga9b26d5091082442fe9cd4ea2fbaba0b3":[2,2,5,5],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "group__DCL__API__PID.html#ga202c66c1314ce6dd95951098ab1dfbb0":[2,2,20,1],
 "group__DCL__API__PID.html#ga236c6c2ed2e01179dc2e80c9e3ca4a30":[2,2,20,14],
 "group__DCL__API__PID.html#ga29abadb10f80a7dbbcec30e41ca7ed8e":[2,2,20,2],
-"group__DCL__API__PID.html#ga3012ed5810b1f3a1e34b2e9e45b95ae2":[2,2,20,5],
-"group__DCL__API__PID.html#ga3cf109fa4d2b6fa6e602a20f06978243":[2,2,20,18]
+"group__DCL__API__PID.html#ga3012ed5810b1f3a1e34b2e9e45b95ae2":[2,2,20,5]
 };

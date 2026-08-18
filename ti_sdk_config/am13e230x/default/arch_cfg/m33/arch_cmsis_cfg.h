@@ -45,7 +45,7 @@ extern "C" {
  *  `soc.h` have many necessary defines for `cmsis_cm33.h` like no. of NVIC priority bits,
  *  presence of MPU/FPU/VTOR/DSP, etc.
  *  Since arch layer is device agnostic, we should not include `hw_m33.h` in arch source files.
- *  Hence including `hw_m33.h` here in device specific `arch_m33_cfg.h` which is then included in
+ *  Hence including `hw_m33.h` here in device specific `arch_cmsis_cfg.h` which is then included in
  *  arch source files for m33. */
 #include "soc.h"
 

@@ -31,7 +31,6 @@
  */
 
 /* SDK includes */
-#include "arch.h"
 #include "arch_interrupt.h"
 #include "arch_interrupt_m33_cfg.h"
 
