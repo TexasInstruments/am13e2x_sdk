@@ -52,9 +52,6 @@ extern "C" {
 
 #define APP_TASK_SWITCH_INTERRUPT_PRIORITY (2U)
 
-/* Interrupt attributes are not used for M33 */
-#define APP_TASK_SWITCH_INTERRUPT_ATTRIBUTE
-
 /* ========================================================================== */
 /*                 Common Function Prototypes                                 */
 /* ========================================================================== */

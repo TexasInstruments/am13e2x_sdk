@@ -1,5 +1,6 @@
 var NAVTREEINDEX22 =
 {
+"group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#ga1134b580f8da4de94ca6b1de4d37975e":[2,7,0,1,25],
 "group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#ga1a6408291ee3cfd0760a61ac64084154":[2,7,0,1,21],
 "group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#ga1b3483fc5a62a17cae56d71096f1a23f":[2,7,0,1,20],
 "group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#ga232fad1b0d6dcc7c16aabde98b2e2a80":[2,7,0,1,15],
@@ -248,6 +249,5 @@ var NAVTREEINDEX22 =
 "structDCL__DF22__SPS.html":[2,2,9,0],
 "structDCL__DF22__SPS.html#a5132b991db6b7cbd4a3553976f953382":[2,2,9,0,3],
 "structDCL__DF22__SPS.html#a6712be8461bb88bc64d691d6b8a9a45d":[2,2,9,0,2],
-"structDCL__DF22__SPS.html#aad72773423b78e9a7fb182f8d1ddaca3":[2,2,9,0,4],
-"structDCL__DF22__SPS.html#aae207fb180902f5e8d90cd14cb37f6d1":[2,2,9,0,1]
+"structDCL__DF22__SPS.html#aad72773423b78e9a7fb182f8d1ddaca3":[2,2,9,0,4]
 };

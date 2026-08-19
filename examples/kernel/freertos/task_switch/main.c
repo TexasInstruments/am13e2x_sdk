@@ -34,6 +34,7 @@
 #include "device.h"
 #include "log.h"
 #include "arch_interrupt.h"
+#include "arch_cpu.h"
 
 /* FreeRTOS includes */
 #include "FreeRTOS.h"
@@ -74,8 +75,8 @@ static int32_t App_TaskSwitch_RegisterInterrupt(uint32_t intrNum, uint32_t intrP
                                                 Arch_Interrupt_HandlerType handler);
 static void    App_TaskSwitch_UnRegisterInterrupt(uint32_t intrNum);
 
-APP_TASK_SWITCH_INTERRUPT_ATTRIBUTE static void App_TaskSwitch_MainIsr(void);
-APP_TASK_SWITCH_INTERRUPT_ATTRIBUTE static void App_TaskSwitch_PongIsr(void);
+ARCH_CPU_INTERRUPT_ATTRIBUTE static void App_TaskSwitch_MainIsr(void);
+ARCH_CPU_INTERRUPT_ATTRIBUTE static void App_TaskSwitch_PongIsr(void);
 
 /* ========================================================================== */
 /*                 Private Variable Declaration                               */
@@ -252,7 +253,7 @@ static void App_TaskSwitch_UnRegisterInterrupt(uint32_t intrNum)
 /*                 Private Callback Handlers                                  */
 /* ========================================================================== */
 
-APP_TASK_SWITCH_INTERRUPT_ATTRIBUTE static void App_TaskSwitch_MainIsr(void)
+ARCH_CPU_INTERRUPT_ATTRIBUTE static void App_TaskSwitch_MainIsr(void)
 {
     BaseType_t xHigherPriorityTaskWoken = pdFALSE;
 
@@ -261,7 +262,7 @@ APP_TASK_SWITCH_INTERRUPT_ATTRIBUTE static void App_TaskSwitch_MainIsr(void)
     portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
 }
 
-APP_TASK_SWITCH_INTERRUPT_ATTRIBUTE static void App_TaskSwitch_PongIsr(void)
+ARCH_CPU_INTERRUPT_ATTRIBUTE static void App_TaskSwitch_PongIsr(void)
 {
     BaseType_t xHigherPriorityTaskWoken = pdFALSE;
 

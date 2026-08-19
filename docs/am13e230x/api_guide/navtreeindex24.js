@@ -1,5 +1,6 @@
 var NAVTREEINDEX24 =
 {
+"structDL__EQEP__PositionInitializationConfig.html#a398050b0c8c262c2e5dc376f50ec1699":[2,3,9,5,1],
 "structDL__EQEP__PositionInitializationConfig.html#a84e0e887b4d86cae7a5b2d032ddf36ff":[2,3,9,5,0],
 "structDL__EQEP__PositionLatchConfig.html":[2,3,9,4],
 "structDL__EQEP__PositionLatchConfig.html#a94f28c6f5f423b9567407e04af7cf1c1":[2,3,9,4,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX24 =
 "structDL__MCAN__backupConfig.html#a3ab1760d7abc34bef6e48a4201c839b1":[2,3,17,25,35],
 "structDL__MCAN__backupConfig.html#a459f2c6dcb5cf7d9f02382b902bf42e7":[2,3,17,25,31],
 "structDL__MCAN__backupConfig.html#a503a73bb8ca3ad56a3df7d9531775ae9":[2,3,17,25,0],
-"structDL__MCAN__backupConfig.html#a54def6ecc4b3dc8f62e197da304a145f":[2,3,17,25,24],
-"structDL__MCAN__backupConfig.html#a571476154691d50dcd41d0136f15a87d":[2,3,17,25,28]
+"structDL__MCAN__backupConfig.html#a54def6ecc4b3dc8f62e197da304a145f":[2,3,17,25,24]
 };

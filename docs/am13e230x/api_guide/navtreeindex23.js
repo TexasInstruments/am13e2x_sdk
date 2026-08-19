@@ -1,5 +1,6 @@
 var NAVTREEINDEX23 =
 {
+"structDCL__DF22__SPS.html#aae207fb180902f5e8d90cd14cb37f6d1":[2,2,9,0,1],
 "structDCL__DF22__SPS.html#ae8db27402df44ffd2d9e5a649ae5f14a":[2,2,9,0,0],
 "structDCL__DF23__SPS.html":[2,2,10,0],
 "structDCL__DF23__SPS.html#a08a25057db47a249511e9b978457c317":[2,2,10,0,5],
@@ -248,6 +249,5 @@ var NAVTREEINDEX23 =
 "structDL__EQEP__PositionCompareConfig.html#a89f17466d4bce75571c131dbade99763":[2,3,9,6,5],
 "structDL__EQEP__PositionCompareConfig.html#ab700d76b4f2c75103b5b46fd9ca30780":[2,3,9,6,1],
 "structDL__EQEP__PositionInitializationConfig.html":[2,3,9,5],
-"structDL__EQEP__PositionInitializationConfig.html#a29b08a673a5bc891124af9b20b69a0dd":[2,3,9,5,2],
-"structDL__EQEP__PositionInitializationConfig.html#a398050b0c8c262c2e5dc376f50ec1699":[2,3,9,5,1]
+"structDL__EQEP__PositionInitializationConfig.html#a29b08a673a5bc891124af9b20b69a0dd":[2,3,9,5,2]
 };

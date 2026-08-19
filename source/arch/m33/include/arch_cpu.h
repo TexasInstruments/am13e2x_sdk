@@ -50,6 +50,13 @@
 #include "core_cm33.h"
 /** @} */
 
+/** \brief ISR function attribute
+ *
+ * No function attribute required for M33 ISR. So keep this empty.
+ * This is defined to maintain consistency across all CPU architectures.
+ */
+#define ARCH_CPU_INTERRUPT_ATTRIBUTE
+
 #endif /* ARCH_CPU_H */
 
 /** @} */
