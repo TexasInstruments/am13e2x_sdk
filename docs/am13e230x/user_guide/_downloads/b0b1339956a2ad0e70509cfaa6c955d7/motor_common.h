@@ -380,6 +380,9 @@ typedef struct _MOTOR_SetVars_t_
     float32_t alignCurrent_A;          //!< Alignment current limit (A)
     float32_t maxCurrent_A;            //!< Maximum current limit (A)
     uint8_t   hallStartupCycles;  //!< Hall startup: electrical cycles in torque mode before closing loop (3, 6, or 12)
+    // #TAG_VOLTAGE_CTRL_START#
+    float32_t modIndexSlewRate_puPerSec;  //!< OPERATE_MODE_VQCTRL: max slew rate of modIndexRef_pu trajectory (pu/s)
+    // #TAG_VOLTAGE_CTRL_END#
     //! @}
 
     //! \name Fault Detection Thresholds
@@ -437,6 +440,18 @@ typedef struct _MOTOR_InputCtrl_t_
     float32_t speedRef_Hz;  //!< Speed setpoint in Hz
     float32_t direction;    //!< Motor direction: 1.0f = forward, -1.0f = reverse
     //! @}
+
+    // #TAG_VOLTAGE_CTRL_START#
+    //! \name Voltage/Torque-Angle Reference (OPERATE_MODE_VQCTRL)
+    //! \brief User-commanded targets for direct voltage control. The algorithm slews
+    //!        modIndexTarget_pu through traj_modIndex into MOTOR_Vars_t::modIndexRef_pu;
+    //!        leadAngleTarget_rad is applied directly (unslewed), matching the legacy
+    //!        REFERENCE_MODE_VOLTAGE behavior where only the magnitude is ramped.
+    //! @{
+    float32_t modIndexTarget_pu;    //!< Target modulation index magnitude, per-unit (0..1)
+    float32_t leadAngleTarget_rad;  //!< Target lead angle relative to FOC angle, radians
+    //! @}
+    // #TAG_VOLTAGE_CTRL_END#
 
     //! \name Startup Mode Selects
     //! @{
@@ -750,6 +765,13 @@ typedef struct _MOTOR_Vars_t_
     float32_t VsRef_pu;  //!< Voltage reference in per-unit
     float32_t VsRef_V;   //!< Voltage reference in Volts
     // #TAG_FIELD_WEAKENING_END#
+    // #TAG_VOLTAGE_CTRL_START#
+    float32_t modIndexRef_pu;  //!< Modulation index target for OPERATE_MODE_VQCTRL, per-unit (0..1). Slewed via
+                               //!< traj_modIndex from MOTOR_InputCtrl_t::modIndexTarget_pu.
+    float32_t leadAngle_rad;   //!< Lead angle (relative to FOC angle) for direct voltage control, radians.
+                               //!< Vd = modIndexRef_pu * Vdc * sin(leadAngle_rad)
+                               //!< Vq = modIndexRef_pu * Vdc * cos(leadAngle_rad) * direction
+    // #TAG_VOLTAGE_CTRL_END#
     float32_t oneOverDcBus_invV;  //!< DC Bus inverse (1/V)
 
     float32_t IdRated_A;  //!< Rated d-axis current in Amperes
@@ -803,6 +825,9 @@ typedef struct _MOTOR_Vars_t_
     // #TAG_FIELD_WEAKENING_END#
 
     TRAJ_Obj      traj_spd;  //!< Speed reference trajectory object
+    // #TAG_VOLTAGE_CTRL_START#
+    TRAJ_Obj      traj_modIndex;  //!< Modulation index trajectory object — slews modIndexRef_pu for OPERATE_MODE_VQCTRL
+    // #TAG_VOLTAGE_CTRL_END#
     ANGLE_GEN_Obj angleGen;  //!< Angle generator for open loop control
 
     SPDFR_Obj spdfr;  //!< Speed frequency calculator object

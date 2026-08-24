@@ -42,8 +42,7 @@ let soc    = system.getScript(`/soc/${Common.getSocName()}/drivers`);
 let pga_options = system.getScript(`/driverlib/device_driverlib_peripherals/${Common.getSocName()}/dl_pga.js`);
 
 let pgaBases = {
-    "am13e230x" : ["PGA0", "PGA1", "PGA2"],
-    "am13e232x" : ["PGA0", "PGA1", "PGA2"]
+    "am13e230x" : ["PGA0", "PGA1", "PGA2"]
 }
 
 let pMuxCount = 9

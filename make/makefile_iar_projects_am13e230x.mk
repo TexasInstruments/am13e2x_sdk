@@ -84,13 +84,11 @@ include examples/driverlib/flash/am13e230x_som/m33_nortos/iar_arm/makefile_iar_p
 include examples/driverlib/gpio/gpio_toggle_output/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/gpio/gpio_toggle_output/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/gsc/gsc_privilege_nonprivilege/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
-include examples/driverlib/gsc/gsc_privilege_nonprivilege/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/i2c/i2c_external_loopback_interrupt/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/i2c/i2c_external_loopback_interrupt/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/i2c/i2c_external_loopback_polling/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/i2c/i2c_external_loopback_polling/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/keystorectl/keystore_cmac/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
-include examples/driverlib/keystorectl/keystore_cmac/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/mcan/mcan_fifo_loopback/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/mcan/mcan_fifo_loopback/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/mcan/mcan_loopback/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk

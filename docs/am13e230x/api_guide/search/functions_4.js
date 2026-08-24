@@ -1505,7 +1505,7 @@ var searchData=
   ['dl_5fsysctl_5fsetpowerpolicystandby1_1502',['DL_SYSCTL_setPowerPolicySTANDBY1',['../group__DL__SYSCTL__AM13E230X.html#ga597aa8110c977218350edb231bd60255',1,'dl_sysctl.h']]],
   ['dl_5fsysctl_5fsetpowerpolicystop_1503',['DL_SYSCTL_setPowerPolicySTOP',['../group__DL__SYSCTL__AM13E230X.html#ga8d61d7bcb8a3be5d8632211b79eec750',1,'dl_sysctl.h']]],
   ['dl_5fsysctl_5fsetshutdownstoragebyte_1504',['DL_SYSCTL_setShutdownStorageByte',['../group__DL__SYSCTL__AM13E230X.html#ga3862a4ee9f928a49e09ab17f77448242',1,'dl_sysctl.h']]],
-  ['dl_5fsysctl_5fsetsrambusmux_1505',['DL_SYSCTL_setSRAMBusMux',['../group__DL__SYSCTL__AM13E230X.html#ga664a3aee5147a6a79f46eab90ed669fd',1,'dl_sysctl.h']]],
+  ['dl_5fsysctl_5fsetsram3busmux_1505',['DL_SYSCTL_setSRAM3BusMux',['../group__DL__SYSCTL__AM13E230X.html#ga779bc1440de7f3e5e4da1e8fd43c6c9e',1,'dl_sysctl.h']]],
   ['dl_5fsysctl_5fsetvref_1506',['DL_SYSCTL_setVREF',['../group__DL__SYSCTL__AM13E230X.html#ga19198c220946aec12b885506285a64ff',1,'dl_sysctl.h']]],
   ['dl_5fsysctl_5fsetwwdt0errorbehavior_1507',['DL_SYSCTL_setWWDT0ErrorBehavior',['../group__DL__SYSCTL__AM13E230X.html#ga089727156353964f3376b19f408f3c56',1,'dl_sysctl.h']]],
   ['dl_5fsysctl_5fsetxtalstartuptime_1508',['DL_SYSCTL_setXTALStartupTime',['../group__DL__SYSCTL__AM13E230X.html#ga53fa2fae0ecd8a3e025ce8c1e89c7317',1,'dl_sysctl.h']]],

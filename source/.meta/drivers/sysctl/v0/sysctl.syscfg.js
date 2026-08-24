@@ -42,34 +42,18 @@ let soc = system.getScript(`/soc/${Common.getSocName()}/drivers`);
 let sysctl_options = system.getScript(`/driverlib/device_driverlib_peripherals/${Common.getSocName()}/dl_sysctl.js`);
 
 
-// Default clockConfig - device specific
-let defaults = {};
-if (Common.getSocName() === "am13e230x") {
-    defaults = {
-        "MCLKSource"    : "DL_SYSCTL_MCLK_SOURCE_HSCLK",
-        "HSCLK"         : "DL_SYSCTL_HSCLK_SOURCE_SYSPLL",
-        "HFCLK"         : "XTAL",
-        "SYSPLLSource"  : "DL_SYSCTL_SYSPLL_REF_SYSOSC",
-        "PDIV"          : "DL_SYSCTL_SYSPLL_PDIV_2",
-        "QDIV"          : 25,
-        "RDIVCLK0"      : "DL_SYSCTL_SYSPLL_RDIVCLK0_DIV2",
-        "RDIVCLK1"      : "DL_SYSCTL_SYSPLL_RDIVCLK1_DIV2",
-        "EXTDIVMCLK"    : "1",
-        "CANCLK"        : "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV2",
-    };
-} else if (Common.getSocName() === "am13e232x") {
-    defaults = {
-        "MCLKSource"    : "DL_SYSCTL_MCLK_SOURCE_HSCLK",
-        "HSCLK"         : "DL_SYSCTL_HSCLK_SOURCE_SYSPLL",
-        "HFCLK"         : "HFCLK_IN",
-        "SYSPLLSource"  : "DL_SYSCTL_SYSPLL_REF_SYSOSC",
-        "PDIV"          : "DL_SYSCTL_SYSPLL_PDIV_2",
-        "QDIV"          : 25,
-        "RDIVCLK0"      : "DL_SYSCTL_SYSPLL_RDIVCLK0_DIV2",
-        "RDIVCLK1"      : "DL_SYSCTL_SYSPLL_RDIVCLK1_DIV2",
-        "EXTDIVMCLK"    : "1",
-        "CANCLK"        : "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV2",
-    };
+// Default clockConfig
+let defaults = {
+    "MCLKSource"    : "DL_SYSCTL_MCLK_SOURCE_HSCLK",
+    "HSCLK"         : "DL_SYSCTL_HSCLK_SOURCE_SYSPLL",
+    "HFCLK"         : "XTAL",
+    "SYSPLLSource"  : "DL_SYSCTL_SYSPLL_REF_SYSOSC",
+    "PDIV"          : "DL_SYSCTL_SYSPLL_PDIV_2",
+    "QDIV"          : 25,
+    "RDIVCLK0"      : "DL_SYSCTL_SYSPLL_RDIVCLK0_DIV2",
+    "RDIVCLK1"      : "DL_SYSCTL_SYSPLL_RDIVCLK1_DIV2",
+    "EXTDIVMCLK"    : "1",
+    "CANCLK"        : "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV2",
 }
 
 const maxFrequencyCLKOUTDir = {
@@ -372,15 +356,12 @@ function getQtrMCLKConfig()
         ]
 }
 function getHFCLKConfig() {
-    let isHFCLKSupported = (Common.getSocName() === "am13e230x");
     return [
         {
             name        : "useHFCLK",
             displayName : "Enable HFCLK",
             hidden      : false,
             default     : false,
-            readOnly    : !isHFCLKSupported,
-            description : isHFCLKSupported ? "" : "HFCLK not available on this device (no X1/X2 pins)",
         },
         {
             name: "HFCLKSource",

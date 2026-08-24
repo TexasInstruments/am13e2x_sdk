@@ -270,12 +270,9 @@
 <td><p><strong><a class="reference internal" href="#enum-dl-sysctl-internaltestnode"><span class="std std-ref">DL_SYSCTL_InternalTestNode</span></a></strong> { DL_SYSCTL_TEST_NODE_VDDCORE = 1, DL_SYSCTL_TEST_NODE_VDDA = 2, DL_SYSCTL_TEST_NODE_VSSA = 3, DL_SYSCTL_TEST_NODE_VREFLO = 4, DL_SYSCTL_TEST_NODE_CDAC0H = 5, DL_SYSCTL_TEST_NODE_CDAC0L = 6, DL_SYSCTL_TEST_NODE_CDAC1H = 7, DL_SYSCTL_TEST_NODE_CDAC1L = 8, DL_SYSCTL_TEST_NODE_CDAC2H = 9, DL_SYSCTL_TEST_NODE_CDAC2L = 10, DL_SYSCTL_TEST_NODE_CDAC3H = 11, DL_SYSCTL_TEST_NODE_CDAC3L = 12}<br><a class="reference internal" href="#"><span class="xref myst">DL_SYSCTL_InternalTestNode</span></a>.</p></td>
 </tr>
 <tr class="row-odd"><td><p>enum</p></td>
-<td><p><strong><a class="reference internal" href="#enum-dl-sysctl-sram-bus"><span class="std std-ref">DL_SYSCTL_SRAM_BUS</span></a></strong> { DL_SYSCTL_SRAM_CBUS = 0x1, DL_SYSCTL_SRAM_SBUS = 0x0}<br><a class="reference internal" href="#"><span class="xref myst">DL_SYSCTL_SRAM_BUS</span></a>.</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-sysctl-sram-bus"><span class="std std-ref">DL_SYSCTL_SRAM_BUS</span></a></strong> { DL_SYSCTL_SRAM_CBUS = SYSCTL_AM13SPARESOCLOCK2_SRAM3_STATIC_MUX_SEL_CBUS, DL_SYSCTL_SRAM_SBUS = SYSCTL_AM13SPARESOCLOCK2_SRAM3_STATIC_MUX_SEL_SBUS}<br>DL_SYSTCTL_SRAM_BUS.</p></td>
 </tr>
 <tr class="row-even"><td><p>enum</p></td>
-<td><p><strong><a class="reference internal" href="#enum-dl-sysctl-busmux-enabled-sram"><span class="std std-ref">DL_SYSCTL_BUSMUX_ENABLED_SRAM</span></a></strong> { DL_SYSCTL_BUSMUX_ENABLED_SRAM3 = 0x0}<br><a class="reference internal" href="#"><span class="xref myst">DL_SYSCTL_BUSMUX_ENABLED_SRAM</span></a>.</p></td>
-</tr>
-<tr class="row-odd"><td><p>enum</p></td>
 <td><p><strong><a class="reference internal" href="#enum-dl-sysctl-vref-mode"><span class="std std-ref">DL_SYSCTL_VREF_MODE</span></a></strong> { DL_SYSCTL_VREF_EXTERNAL_FULL_SCALE = 0x101, DL_SYSCTL_VREF_EXTERNAL_HALF_SCALE = 0x001, DL_SYSCTL_VREF_INTERNAL_3_3_V = 0x000, DL_SYSCTL_VREF_INTERNAL_2_5_V = 0x100}<br><a class="reference internal" href="#"><span class="xref myst">DL_SYSCTL_VREF_MODE</span></a>.</p></td>
 </tr>
 </tbody>
@@ -549,7 +546,7 @@
 <td><p><strong><a class="reference internal" href="#function-dl-sysctl-disabledacout"><span class="std std-ref">DL_SYSCTL_disableDACOUT</span></a></strong>(void )<br>Disable general purpose DAC functionality for CMPSS DAC.</p></td>
 </tr>
 <tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
-<td><p><strong><a class="reference internal" href="#function-dl-sysctl-setsrambusmux"><span class="std std-ref">DL_SYSCTL_setSRAMBusMux</span></a></strong>(<a class="reference internal" href="#enum-dl-sysctl-busmux-enabled-sram"><span class="std std-ref">DL_SYSCTL_BUSMUX_ENABLED_SRAM</span></a> sram_num, <a class="reference internal" href="#enum-dl-sysctl-sram-bus"><span class="std std-ref">DL_SYSCTL_SRAM_BUS</span></a> bus)<br>Configure the SRAM Bus Mux.</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-sysctl-setsram3busmux"><span class="std std-ref">DL_SYSCTL_setSRAM3BusMux</span></a></strong>(<a class="reference internal" href="#enum-dl-sysctl-sram-bus"><span class="std std-ref">DL_SYSCTL_SRAM_BUS</span></a> bus)<br>Configure the SRAM3 Bus Mux.</p></td>
 </tr>
 <tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-sysctl-setvref"><span class="std std-ref">DL_SYSCTL_setVREF</span></a></strong>(<a class="reference internal" href="#enum-dl-sysctl-vref-mode"><span class="std std-ref">DL_SYSCTL_VREF_MODE</span></a> mode)<br>Set the analog voltage reference selection to external / internal.</p></td>
@@ -2169,34 +2166,16 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p>DL_SYSCTL_SRAM_CBUS</p></td>
-<td><p>0x1</p></td>
+<td><p>SYSCTL_AM13SPARESOCLOCK2_SRAM3_STATIC_MUX_SEL_CBUS</p></td>
 <td><p>SRAM is connected to CBUS (Optimized for code execution)</p></td>
 </tr>
 <tr class="row-odd"><td><p>DL_SYSCTL_SRAM_SBUS</p></td>
-<td><p>0x0</p></td>
+<td><p>SYSCTL_AM13SPARESOCLOCK2_SRAM3_STATIC_MUX_SEL_SBUS</p></td>
 <td><p>SRAM is connected to SBUS (Optimized for data access)</p></td>
 </tr>
 </tbody>
 </table>
-<p><a class="reference internal" href="#"><span class="xref myst">DL_SYSCTL_SRAM_BUS</span></a>.</p>
-</section>
-<section id="enum-dl-sysctl-busmux-enabled-sram">
-<h3>enum DL_SYSCTL_BUSMUX_ENABLED_SRAM<a class="headerlink" href="#enum-dl-sysctl-busmux-enabled-sram" title="Link to this heading"></a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
-<th class="head"><p>Value</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>DL_SYSCTL_BUSMUX_ENABLED_SRAM3</p></td>
-<td><p>0x0</p></td>
-<td><p>SRAM3 has bus-muxing.</p></td>
-</tr>
-</tbody>
-</table>
-<p><a class="reference internal" href="#"><span class="xref myst">DL_SYSCTL_BUSMUX_ENABLED_SRAM</span></a>.</p>
+<p>DL_SYSTCTL_SRAM_BUS.</p>
 </section>
 <section id="enum-dl-sysctl-vref-mode">
 <h3>enum DL_SYSCTL_VREF_MODE<a class="headerlink" href="#enum-dl-sysctl-vref-mode" title="Link to this heading"></a></h3>
@@ -3410,19 +3389,17 @@
 </div>
 <p>Disable general purpose DAC functionality for CMPSS DAC.</p>
 </section>
-<section id="function-dl-sysctl-setsrambusmux">
-<h3>function DL_SYSCTL_setSRAMBusMux<a class="headerlink" href="#function-dl-sysctl-setsrambusmux" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_SYSCTL_setSRAMBusMux</span><span class="p">(</span>
-    <span class="n">DL_SYSCTL_BUSMUX_ENABLED_SRAM</span> <span class="n">sram_num</span><span class="p">,</span>
+<section id="function-dl-sysctl-setsram3busmux">
+<h3>function DL_SYSCTL_setSRAM3BusMux<a class="headerlink" href="#function-dl-sysctl-setsram3busmux" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_SYSCTL_setSRAM3BusMux</span><span class="p">(</span>
     <span class="n">DL_SYSCTL_SRAM_BUS</span> <span class="n">bus</span>
 <span class="p">)</span>
 </pre></div>
 </div>
-<p>Configure the SRAM Bus Mux.</p>
+<p>Configure the SRAM3 Bus Mux.</p>
 <p><strong>Parameters</strong>:</p>
 <ul class="simple">
-<li><p><strong>sram_num</strong> SRAM Number. <a class="reference internal" href="#enum-dl-sysctl-busmux-enabled-sram"><span class="std std-ref">DL_SYSCTL_BUSMUX_ENABLED_SRAM</span></a></p></li>
-<li><p><strong>bus</strong> SRAM Bus Mux state. <a class="reference internal" href="#enum-dl-sysctl-sram-bus"><span class="std std-ref">DL_SYSCTL_SRAM_BUS</span></a></p></li>
+<li><p><strong>bus</strong> SRAM3 Bus Mux. <a class="reference internal" href="#enum-dl-sysctl-sram-bus"><span class="std std-ref">DL_SYSCTL_SRAM_BUS</span></a></p></li>
 </ul>
 </section>
 <section id="function-dl-sysctl-setvref">

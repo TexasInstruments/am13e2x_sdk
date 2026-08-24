@@ -81,6 +81,11 @@ void stopMotorControl(MOTOR_Handle handle)
 
     obj->statusVars.speed_int_Hz = 0.0f;
 
+    // #TAG_VOLTAGE_CTRL_START#
+    TRAJ_setIntValue(&obj->traj_modIndex, 0.0f);
+
+    obj->modIndexRef_pu                   = 0.0f;
+    // #TAG_VOLTAGE_CTRL_END#
     obj->statusVars.flagRunIdentAndOnLine = false;
     if (obj->outVars.motorState == MOTOR_BRAKE_STOP)
     {

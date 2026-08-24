@@ -99,16 +99,16 @@ extern const HAL_Hall_Config_t hallConfig_M1;
 extern HAL_Hall_Data_t         hallData_M1;
 
 // Hall sensor application structures
-static HallCal_Config_t hallSensorConfig;
-static HallCal_Data_t   hallSensorData;
+HallCal_Config_t hallSensorConfig;
+HallCal_Data_t   hallSensorData;
 
 // Generic sensor interface structures
-static HAL_Sensor_Interface_t halSensorInterface = {
+HAL_Sensor_Interface_t halSensorInterface = {
     .sensorConfig = (void *)&hallConfig_M1,
     .sensorData   = (void *)&hallData_M1,
 };
 
-static APP_Sensor_Interface_t appSensorInterface = {
+APP_Sensor_Interface_t appSensorInterface = {
     .appSensorConfig = &hallSensorConfig,
     .appSensorData   = &hallSensorData,
 };
@@ -493,7 +493,8 @@ void initMotor1CtrlParameters(MOTOR_Handle handle, const Motor_ParamsType *motor
     obj->inputCtrl.flagEnableRestart = false;
 
     obj->statusVars.faultMtrMask.all = MTR1_FAULT_MASK_SET;
-    obj->inputCtrl.operateMode       = OPERATE_MODE_SPEED;
+
+    obj->inputCtrl.operateMode = OPERATE_MODE_VQCTRL;
 
     objSets->flyingStartTimeDelay_cnt = (uint32_t)(objUser->ctrlFreq_Hz * motorParams->FlyingStartDelay_sec);
 
@@ -579,6 +580,18 @@ void initMotor1CtrlParameters(MOTOR_Handle handle, const Motor_ParamsType *motor
     TRAJ_setMaxValue(&obj->traj_spd, objUser->maxFrequency_Hz);
     TRAJ_setMaxDelta(&obj->traj_spd, (objUser->maxAccel_Hzps * objUser->ctrlPeriod_sec));
 
+    // #TAG_VOLTAGE_CTRL_START#
+    obj->motorSetsHandle->modIndexSlewRate_puPerSec = USER_M1_MOD_INDEX_SLEWRATE_PER_SEC;
+    obj->inputCtrl.leadAngleTarget_rad              = -0.785;
+
+    // Configure the Mod Index reference trajectory (P.U)
+    TRAJ_setTargetValue(&obj->traj_modIndex, 0.0f);
+    TRAJ_setIntValue(&obj->traj_modIndex, 0.0f);
+    TRAJ_setMinValue(&obj->traj_modIndex, 0.0);
+    TRAJ_setMaxValue(&obj->traj_modIndex, 1.0);
+    TRAJ_setMaxDelta(&obj->traj_modIndex, (obj->motorSetsHandle->modIndexSlewRate_puPerSec * objUser->ctrlPeriod_sec));
+
+    // #TAG_VOLTAGE_CTRL_END#
     // Initialize the space vector generator module (embedded object)
     obj->inputCtrl.svmMode = SVM_COM_C;
 
@@ -750,7 +763,7 @@ void initMotor1CtrlParameters(MOTOR_Handle handle, const Motor_ParamsType *motor
 
     /* Initialize Hall calibration */
     HallCal_init(&hallSensorConfig, &hallSensorData, obj->userParamsHandle->ctrlPeriod_sec * 1000000.0f); /* sec → µs */
-    obj->motorSetsHandle->hallStartupCycles = 2;
+    obj->motorSetsHandle->hallStartupCycles = 0;
     obj->inputCtrl.startupMode              = STARTUP_HALL;
     obj->inputCtrl.flagEnableFlyingStart    = false;
     // #TAG_HALL_CAL_END#

@@ -42,8 +42,7 @@ let device = Common.getSocName()
 let ecap_options = system.getScript(`/driverlib/device_driverlib_peripherals/${Common.getSocName()}/dl_ecap.js`);
 
 let ecapBases = {
-    "am13e230x" : ["ECAP0", "ECAP1"],
-    "am13e232x" : ["ECAP0", "ECAP1", "ECAP2"]
+    "am13e230x" : ["ECAP0", "ECAP1"]
 }
 
 let capIntSrc  = ecap_options.DL_ECAP_ISR_SOURCE.filter((i) => !(i.name.includes("CMP") || i.name.includes("PRD")) || i.name.includes("CTROVF"));

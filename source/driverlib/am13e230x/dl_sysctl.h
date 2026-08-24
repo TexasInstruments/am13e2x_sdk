@@ -832,21 +832,14 @@ typedef enum
 #define DL_SYSCTL_DACOUTEN_CMPSS3_DACL SYSCTL_CMPSSCTL_CMP3LDACOUTEN_MASK
 /** @}*/
 
-/** @brief DL_SYSCTL_SRAM_BUS */
+/** @brief DL_SYSTCTL_SRAM_BUS */
 typedef enum
 {
     /** @brief SRAM is connected to CBUS (Optimized for code execution)*/
-    DL_SYSCTL_SRAM_CBUS = 0x1,
+    DL_SYSCTL_SRAM_CBUS = SYSCTL_AM13SPARESOCLOCK2_SRAM3_STATIC_MUX_SEL_CBUS,
     /** @brief SRAM is connected to SBUS (Optimized for data access)*/
-    DL_SYSCTL_SRAM_SBUS = 0x0
+    DL_SYSCTL_SRAM_SBUS = SYSCTL_AM13SPARESOCLOCK2_SRAM3_STATIC_MUX_SEL_SBUS
 } DL_SYSCTL_SRAM_BUS;
-
-/** @brief DL_SYSCTL_BUSMUX_ENABLED_SRAM */
-typedef enum
-{
-    /** @brief SRAM3 has bus-muxing*/
-    DL_SYSCTL_BUSMUX_ENABLED_SRAM3 = 0x0,
-} DL_SYSCTL_BUSMUX_ENABLED_SRAM;
 
 /** @brief DL_SYSCTL_VREF_MODE */
 typedef enum
@@ -2127,15 +2120,14 @@ __STATIC_INLINE void DL_SYSCTL_disableDACOUT(void)
 }
 
 /**
- *  @brief  Configure the SRAM Bus Mux
+ *  @brief  Configure the SRAM3 Bus Mux
  *
- *  @param[in]  sram_num  SRAM Number. @ref DL_SYSCTL_BUSMUX_ENABLED_SRAM
- *  @param[in]  bus  SRAM Bus Mux state. @ref DL_SYSCTL_SRAM_BUS
+ *  @param[in]  bus  SRAM3 Bus Mux. @ref DL_SYSCTL_SRAM_BUS
  */
-__STATIC_INLINE void DL_SYSCTL_setSRAMBusMux(DL_SYSCTL_BUSMUX_ENABLED_SRAM sram_num, DL_SYSCTL_SRAM_BUS bus)
+__STATIC_INLINE void DL_SYSCTL_setSRAM3BusMux(DL_SYSCTL_SRAM_BUS bus)
 {
     SYSCTL->SOCLOCK.AM13SPARESOCLOCK2 =
-        (SYSCTL->SOCLOCK.AM13SPARESOCLOCK2 & ~(0x1 << (uint32_t)sram_num)) | (uint32_t)bus;
+        (SYSCTL->SOCLOCK.AM13SPARESOCLOCK2 & ~SYSCTL_AM13SPARESOCLOCK2_SRAM3_STATIC_MUX_SEL_MASK) | (uint32_t)bus;
 }
 
 /**

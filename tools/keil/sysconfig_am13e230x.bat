@@ -1,7 +1,7 @@
 @echo off
 
 set SYSCFG_PATH="C:/ti/sysconfig_1.28.0/sysconfig_cli.bat"
-set SDK_ROOT="C:/ti/am13e230x_sdk_26_02_00_00"
+set SDK_ROOT="C:/ti/am13e230x_sdk_26_02_00_04_INT"
 set SYSCFG_DIR="syscfg_generated_files"
 
 if not exist "%SYSCFG_PATH%" (

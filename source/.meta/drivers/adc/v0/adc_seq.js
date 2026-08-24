@@ -54,13 +54,11 @@ for(let i=0; i< 64; i ++)
 sampleWindowOptions =sampleWindowOptions.sort((a,b)=>a-b)
 
 let minSampleWindow_ns = {
-    "am13e230x" : 75,
-    "am13e232x" : 75
+    "am13e230x" : 75
 }
 
 let conversionCycles = {
-    "am13e230x" : 11,
-    "am13e232x" : 11
+    "am13e230x" : 11
 }
 
 function getSOCList(inst)

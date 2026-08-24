@@ -43,8 +43,7 @@ let adc_options = system.getScript(`/driverlib/device_driverlib_peripherals/${Co
 let socNames = adc_options.DL_ADC_SOC_NUMBER.map((i) => i.name.replace("DL_ADC_SOC_NUMBER","SOC"))
 
 let ppbLimits = {
-    "am13e230x" : [0,0xFFFF],
-    "am13e232x" : [0,0xFFFF]
+    "am13e230x" : [0,0xFFFF]
 }
 
 

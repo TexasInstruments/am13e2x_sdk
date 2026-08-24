@@ -425,9 +425,86 @@ const Motor_ParamsType Motor_droneHpParams = {
     .HallCalMaxSteps       = 180U,
 
 };
+/*===========================================================================
+ * Milwaukee M12 Params
+ *===========================================================================*/
+const Motor_ParamsType Motor_MTM12params = {
+    /* Nameplate */
+    .NumPolePairs   = MOTOR_MTM12_POLE_PAIRS,
+    .Rs_Ohm         = MOTOR_MTM12_Rs_Ohm,
+    .Ls_d_H         = MOTOR_MTM12_Ls_d_H,
+    .Ls_q_H         = MOTOR_MTM12_Ls_q_H,
+    .RatedFlux_VpHz = MOTOR_MTM12_RATED_FLUX_VpHz,
+    .RatedCurrent_A = MOTOR_MTM12_RATED_CURRENT_A,
+    .Inertia_Kgm2   = MOTOR_MTM12_INERTIA_Kgm2,
+    .RatedSpeed_Hz  = MOTOR_MTM12_RATED_SPEED_Hz,
+    .RatedVoltage_V = MOTOR_MTM12_RATED_VOLTAGE_V,
+
+    /* Speed Tuning */
+    .SpdBwRatio       = MOTOR_MTM12_SPD_BW_RATIO,
+    .ClAccelRate_Hzps = MOTOR_MTM12_CL_ACCEL_RATE_Hzps,
+
+    /* Fault Limits */
+    .OverCurrentLim_A = MOTOR_MTM12_OVER_CURRENT_LIM_A,
+
+    /* Open-Loop Startup */
+    .OlSpeedThr_Hz       = MOTOR_MTM12_OL_SPEED_THR_Hz,
+    .OlAccelRate_Hzps    = MOTOR_MTM12_OL_ACCEL_RATE_Hzps,
+    .OlThetaRampRate_dps = MOTOR_MTM12_OL_THETA_RAMP_RATE_dps,
+    .OlTorqueCurrent_A   = MOTOR_MTM12_OL_TORQUE_CURRENT_A,
+
+    /* Alignment */
+    .AlignCurrent_A = MOTOR_MTM12_ALIGN_CURRENT_A,
+
+    /* Flying Start */
+    .FlyingStartMinSpeed_Hz = MOTOR_MTM12_FLYING_START_MIN_SPEED_Hz,
+
+    /* IPD */
+    .IpdPulseCurrent_A   = MOTOR_MTM12_IPD_PULSE_CURRENT_A,
+    .IpdTimeoutFault_sec = MOTOR_MTM12_IPD_TIMEOUT_FAULT_sec,
+    .IpdCycleCountMax    = MOTOR_MTM12_IPD_CYCLE_COUNT_MAX,
+
+    /* State Timing */
+    .FlyingStartDelay_sec = MOTOR_MTM12_FLYING_START_DELAY_sec,
+    .AlignDelay_sec       = MOTOR_MTM12_ALIGN_DELAY_sec,
+    .ForceRunDelay_sec    = MOTOR_MTM12_FORCE_RUN_DELAY_sec,
+    .FwcDelay_sec         = MOTOR_MTM12_FWC_DELAY_sec,
+
+    /* ESMO Observer Gains */
+    .EsmoKslideMax     = MOTOR_MTM12_ESMO_KSLIDE_MAX,
+    .EsmoKslideMin     = MOTOR_MTM12_ESMO_KSLIDE_MIN,
+    .EsmoPllKpMax      = MOTOR_MTM12_ESMO_PLL_KP_MAX,
+    .EsmoPllKpMin      = MOTOR_MTM12_ESMO_PLL_KP_MIN,
+    .EsmoPllKpSf       = MOTOR_MTM12_ESMO_PLL_KP_SF,
+    .EsmoPllKi         = MOTOR_MTM12_ESMO_PLL_KI,
+    .EsmoBemfThreshold = MOTOR_MTM12_ESMO_BEMF_THRESHOLD,
+    .EsmoBemfKslfFcSf  = MOTOR_MTM12_ESMO_BEMF_KSLF_FC_SF,
+    .EsmoThetaOffsetSf = MOTOR_MTM12_ESMO_THETA_OFFSET_SF,
+    .EsmoSpeedLpfFc_Hz = MOTOR_MTM12_ESMO_SPEED_LPF_FC_Hz,
+
+    /* Flux Observer gains */
+    .FluxObsInvKeInit       = MOTOR_MTM12_FLUX_OBS_INVKE_INIT,
+    .FluxObsInvKeMaxFactor  = MOTOR_MTM12_FLUX_OBS_INVKE_MAX_FACTOR,
+    .FluxObsInvKeMinFactor  = MOTOR_MTM12_FLUX_OBS_INVKE_MIN_FACTOR,
+    .FluxObsBemfFiltFactor  = MOTOR_MTM12_FLUX_OBS_BEMF_FILT_FACTOR,
+    .FluxObsSpeedFiltFactor = MOTOR_MTM12_FLUX_OBS_SPEED_FILT_FACTOR,
+    .FluxObsSpeedLpfFc_Hz   = MOTOR_MTM12_FLUX_OBS_SPEED_LPF_FC_Hz,
+    .FluxObsTrapIntDisable  = MOTOR_MTM12_FLUX_OBS_TRAP_INT_DISABLE,
+    .FluxObsInductorFiltEn  = MOTOR_MTM12_FLUX_OBS_INDUCTOR_FILT_EN,
+
+    /* Hall sensor calibration parameters */
+    .HallCalAlignCurrent_A = 25.0f,
+    .HallCalSweepCurrent_A = 25.0f,
+    .HallCalStepSize_rad   = (float32_t)(MATH_PI / 180.0f),
+    .HallCalWaitTime_sec   = 0.5f,
+    .HallCalMaxCurrent_A   = 5.0f,
+    .HallCalMinCurrent_A   = 0.5f,
+    .HallCalMaxSteps       = 180U,
+
+};
 
 /*===========================================================================
  * Active motor selection — change this pointer to switch motors.
  * Also update MOTOR_PH_Ls_d_H / MOTOR_PH_Ls_q_H in motor_params.h.
  *===========================================================================*/
-const Motor_ParamsType *const motorParams_M1 = &Motor_teknicParams;
+const Motor_ParamsType *const motorParams_M1 = &Motor_MTM12params;
