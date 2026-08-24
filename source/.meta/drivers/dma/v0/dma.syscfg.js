@@ -43,13 +43,16 @@ let dma_options = system.getScript(`/driverlib/device_driverlib_peripherals/${Co
 let device = Common.getSocName()
 
 let dmaInstances = {
-    "am13e230x" : ["DMA0"]
+    "am13e230x" : ["DMA0"],
+    "am13e232x" : ["DMA0"]
 }
 let channelIDs = {
-    "am13e230x" : [0,1,2,3,4,5,6,7,8,9,10,11]
+    "am13e230x" : [0,1,2,3,4,5,6,7,8,9,10,11],
+    "am13e232x" : [0,1,2,3,4,5,6,7,8,9,10,11]
 }
 let fullChannelCount = {
-    "am13e230x" : 6
+    "am13e230x" : 6,
+    "am13e232x" : 6
 }
 
 let channelInstances = []

@@ -42,7 +42,8 @@ let wwdt_options = system.getScript(`/driverlib/device_driverlib_peripherals/${C
 let device = Common.getSocName()
 
 let wwdtBases = {
-    "am13e230x" : ["WWDT0"]
+    "am13e230x" : ["WWDT0"],
+    "am13e232x" : ["WWDT0"]
 }
 
 const profilesWWDT = [

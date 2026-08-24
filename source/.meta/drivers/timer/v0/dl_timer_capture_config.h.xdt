@@ -26,7 +26,12 @@
 %       let inst = instances[i];
 %       let flavor = inst.peripheral.$solution.peripheralName;
 %       let nameStr = "#define " + inst.$name + "_INST";
-%       let nameStr2 = "(" + flavor.slice(0,-2) +")";
+%       let nameStr2;
+%       if(common.getSocName() == "am13e230x") {
+%       nameStr2 = "(" + flavor.slice(0,-2) +")";
+% }     else {
+%       nameStr2 = "(" + flavor +")";
+% }
 /* Defines for `inst.$name` */
 `nameStr.padEnd(40," ")+nameStr2.padStart(40," ")`
 %           let periodStr = "#define " + inst.$name + "_INST_LOAD_VALUE";

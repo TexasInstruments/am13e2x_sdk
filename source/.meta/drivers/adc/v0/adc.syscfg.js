@@ -51,13 +51,16 @@ let dmaIntNames = adc_options.DL_ADC_DMAINT_NUMBER.map(i=>i.name.replace("DL_ADC
 let channelNumbers = adc_options.DL_ADC_CHANNEL.map(i => i.name.replace("DL_ADC_CHANNEL", ""))
 
 let adcBases ={
-    "am13e230x" : ["ADC0", "ADC1", "ADC2"]
+    "am13e230x" : ["ADC0", "ADC1", "ADC2"],
+    "am13e232x" : ["ADC0", "ADC1", "ADC2"]
 }
 let maxFreq = {
-    "am13e230x" : 100000000
+    "am13e230x" : 100000000,
+    "am13e232x" : 100000000
 }
 let defaultPrescaler = {
-    "am13e230x" : "DL_ADC_CLOCK_DIVIDE_2_0"
+    "am13e230x" : "DL_ADC_CLOCK_DIVIDE_2_0",
+    "am13e232x" : "DL_ADC_CLOCK_DIVIDE_2_0"
 }
 
 let config = [
