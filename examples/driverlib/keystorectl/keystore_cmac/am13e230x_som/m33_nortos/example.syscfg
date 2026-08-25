@@ -1,0 +1,45 @@
+
+
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "AM13E230x" --part "AM13E230x" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ * @v2CliArgs --device "AM13E23019" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ */
+
+/**
+ * Import the modules used in this configuration.
+ */
+const aes     = scripting.addModule("/drivers/aes", {}, false);
+const aes1    = aes.addInstance();
+const config  = scripting.addModule("/drivers/config");
+const sysctl  = scripting.addModule("/drivers/sysctl");
+const dma     = scripting.addModule("/drivers/dma");
+const dma1    = dma.addInstance();
+const nonmain = scripting.addModule("/bootconfig/nonmain");
+
+aes1.$name        = "APP_AES";
+dma1.$name        = "APP_DMA_CH_TX";
+dma1.chanInstName = "DMA0_CH0";
+
+/**
+ * Enable Customer Secure Code (CSC) mode in the Boot Configuration Record.
+ * This allows the keystore write to occur before INITDONE is issued.
+ * Without cscExists = true, the device issues INITDONE automatically and
+ * the keystore write window is closed before main() runs.
+ */
+nonmain.nonmainWarning = true;
+nonmain.cscExists      = true;
+
+sysctl.useHFCLK    = true;
+sysctl.SYSPLL_Pdiv = "DL_SYSCTL_SYSPLL_PDIV_8";
+sysctl.SYSPLL_Qdiv = 125;
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */
+sysctl.peripheral.$suggestSolution       = "SYSCTL";
+sysctl.peripheral.x1Pin.$suggestSolution = "PC16_X1";
+sysctl.peripheral.x2Pin.$suggestSolution = "PC17_X2";

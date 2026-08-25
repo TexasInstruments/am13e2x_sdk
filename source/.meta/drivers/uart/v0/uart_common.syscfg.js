@@ -385,7 +385,7 @@ until the address is matched.
             longDescription: `
 The UART supports oversampling by 16, 8, or by 3 .\n
 
-![UART Oversampling Diagram](.meta/images/am13e230x/uartOvsDiag.png "UART Oversampling Diagram")
+![UART Oversampling Diagram](.meta/drivers/uart/v0/images/uartOvsDiag.png "UART Oversampling Diagram")
 
 * When 16x oversampling is selected, the receiving bits are expected to have the
 length of 16 UART clock UARTclk cycles and is sampled on the 8th UARTclk cycle.\n

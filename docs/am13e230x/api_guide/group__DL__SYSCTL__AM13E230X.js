@@ -56,6 +56,9 @@ var group__DL__SYSCTL__AM13E230X =
     [ "DL_SYSCTL_SYSPLL_CLK0_ENABLE", "group__DL__SYSCTL__AM13E230X.html#ga0bb53c52e0741d5726a2eebe089c6036", null ],
     [ "DL_SYSCTL_SYSPLL_CLK1_DISABLE", "group__DL__SYSCTL__AM13E230X.html#ga7efac7815c7b8c249b1bf0a434022cb5", null ],
     [ "DL_SYSCTL_SYSPLL_CLK1_ENABLE", "group__DL__SYSCTL__AM13E230X.html#ga773f42749f6c723a6c837e32386b6c14", null ],
+    [ "DL_SYSCTL_BUSMUX_ENABLED_SRAM", "group__DL__SYSCTL__AM13E230X.html#ga5c45304dc8d7290067827e96cb2f398d", [
+      [ "DL_SYSCTL_BUSMUX_ENABLED_SRAM3", "group__DL__SYSCTL__AM13E230X.html#gga5c45304dc8d7290067827e96cb2f398daf82e151a0ac211aea6784c5e34c513f1", null ]
+    ] ],
     [ "DL_SYSCTL_CANCLK_SOURCE", "group__DL__SYSCTL__AM13E230X.html#ga3b3b16946c690592752e654c27386b13", null ],
     [ "DL_SYSCTL_CLK_OUT_DIVIDE", "group__DL__SYSCTL__AM13E230X.html#ga981fe3602bfb00a63911e2e14f82f1bf", [
       [ "DL_SYSCTL_CLK_OUT_DIVIDE_DISABLE", "group__DL__SYSCTL__AM13E230X.html#gga981fe3602bfb00a63911e2e14f82f1bfa3086dfe271764336af993ebeb14b836c", null ],
@@ -347,7 +350,7 @@ var group__DL__SYSCTL__AM13E230X =
     [ "DL_SYSCTL_setPowerPolicySTANDBY1", "group__DL__SYSCTL__AM13E230X.html#ga597aa8110c977218350edb231bd60255", null ],
     [ "DL_SYSCTL_setPowerPolicySTOP", "group__DL__SYSCTL__AM13E230X.html#ga8d61d7bcb8a3be5d8632211b79eec750", null ],
     [ "DL_SYSCTL_setShutdownStorageByte", "group__DL__SYSCTL__AM13E230X.html#ga3862a4ee9f928a49e09ab17f77448242", null ],
-    [ "DL_SYSCTL_setSRAM3BusMux", "group__DL__SYSCTL__AM13E230X.html#ga779bc1440de7f3e5e4da1e8fd43c6c9e", null ],
+    [ "DL_SYSCTL_setSRAMBusMux", "group__DL__SYSCTL__AM13E230X.html#ga664a3aee5147a6a79f46eab90ed669fd", null ],
     [ "DL_SYSCTL_setVREF", "group__DL__SYSCTL__AM13E230X.html#ga19198c220946aec12b885506285a64ff", null ],
     [ "DL_SYSCTL_setWWDT0ErrorBehavior", "group__DL__SYSCTL__AM13E230X.html#ga089727156353964f3376b19f408f3c56", null ],
     [ "DL_SYSCTL_setXTALStartupTime", "group__DL__SYSCTL__AM13E230X.html#ga53fa2fae0ecd8a3e025ce8c1e89c7317", null ],

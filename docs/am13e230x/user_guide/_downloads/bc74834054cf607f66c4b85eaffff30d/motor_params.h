@@ -398,79 +398,6 @@ extern "C" {
 #define MOTOR_DRONE_HP_FLUX_OBS_SPEED_LPF_FC_Hz   (200.0f)
 #define MOTOR_DRONE_HP_FLUX_OBS_TRAP_INT_DISABLE  (0U)
 #define MOTOR_DRONE_HP_FLUX_OBS_INDUCTOR_FILT_EN  (0U)
-
-/** @}
- * \anchor MOTOR_MTM12_PARAMS
- * \name Milwaukee M12 motor constants
- * @{
- *
- Rphase: 27.83m𝛺 per phase
-Ld: 49.76µ𝐻
-Lq: 66.74µ𝐻
-Flux Linkage: 0.00358 Wb
-Rated Phase current: 112A peak @5000 rpm
-*/
-/* Nameplate */
-#define MOTOR_MTM12_POLE_PAIRS                (2U)
-#define MOTOR_MTM12_Rs_Ohm                    (0.02783)
-#define MOTOR_MTM12_Ls_d_H                    (0.00004976)
-#define MOTOR_MTM12_Ls_q_H                    (0.00006674)
-#define MOTOR_MTM12_RATED_FLUX_VpHz           (0.0184)
-#define MOTOR_MTM12_RATED_CURRENT_A           (150.0)
-#define MOTOR_MTM12_INERTIA_Kgm2              (0.0000706154f)
-#define MOTOR_MTM12_RATED_SPEED_Hz            (1000)
-#define MOTOR_MTM12_RATED_VOLTAGE_V           (15)
-/* Speed Tuning */
-#define MOTOR_MTM12_SPD_BW_RATIO              (50.0f)
-#define MOTOR_MTM12_CL_ACCEL_RATE_Hzps        (50)
-/* Fault Limits */
-#define MOTOR_MTM12_OVER_CURRENT_LIM_A        (150.0)
-/* Open-Loop Startup */
-#define MOTOR_MTM12_OL_SPEED_THR_Hz           (25)
-#define MOTOR_MTM12_OL_ACCEL_RATE_Hzps        (50)
-#define MOTOR_MTM12_OL_THETA_RAMP_RATE_dps    (360.0f)
-#define MOTOR_MTM12_OL_TORQUE_CURRENT_A       (25.0)
-/* Alignment */
-#define MOTOR_MTM12_ALIGN_CURRENT_A           (25.0)
-/* Flying Start */
-#define MOTOR_MTM12_FLYING_START_MIN_SPEED_Hz (600)
-/* IPD */
-#define MOTOR_MTM12_IPD_PULSE_CURRENT_A       (25.0)
-#define MOTOR_MTM12_IPD_TIMEOUT_FAULT_sec     (5.0f)
-#define MOTOR_MTM12_IPD_CYCLE_COUNT_MAX       (2U)
-/* State Timing */
-#define MOTOR_MTM12_FLYING_START_DELAY_sec    (0.5f)
-#define MOTOR_MTM12_ALIGN_DELAY_sec           (5.0f)
-#define MOTOR_MTM12_FORCE_RUN_DELAY_sec       (1.0f)
-#define MOTOR_MTM12_FWC_DELAY_sec             (2.0f)
-/* ESMO Observer Gains */
-#define MOTOR_MTM12_ESMO_KSLIDE_MAX           (0.5f)
-#define MOTOR_MTM12_ESMO_KSLIDE_MIN           (0.1f)
-#define MOTOR_MTM12_ESMO_PLL_KP_MAX           (10.0f)
-#define MOTOR_MTM12_ESMO_PLL_KP_MIN           (1.50f)
-#define MOTOR_MTM12_ESMO_PLL_KP_SF            (5.0f)
-#define MOTOR_MTM12_ESMO_PLL_KI               (2.8125E-06f)
-#define MOTOR_MTM12_ESMO_BEMF_THRESHOLD       (0.5f)
-#define MOTOR_MTM12_ESMO_BEMF_KSLF_FC_SF      (0.5f)
-#define MOTOR_MTM12_ESMO_THETA_OFFSET_SF      (1.0f)
-#define MOTOR_MTM12_ESMO_SPEED_LPF_FC_Hz      (200.0)
-
-/* Flux Observer gains
- * InvKe_init = 1 / ratedFlux_Wb = 1 / (RATED_FLUX_VpHz / (2π))*/
-#define MOTOR_MTM12_FLUX_OBS_INVKE_INIT        (350.4f)
-#define MOTOR_MTM12_FLUX_OBS_INVKE_MAX_FACTOR  (4.0f)
-#define MOTOR_MTM12_FLUX_OBS_INVKE_MIN_FACTOR  (0.25f)
-/* (1/10th of ωTs) */
-#define MOTOR_MTM12_FLUX_OBS_BEMF_FILT_FACTOR  (0.1f)
-/* speedFiltFactor = 0.1 for first-stage adaptive speed filter (1/10th of ωTs) */
-#define MOTOR_MTM12_FLUX_OBS_SPEED_FILT_FACTOR (0.1f)
-/* Second-stage LPF cutoff: ~1/10th of rated speed (2000 Hz) → 200 Hz.
- * Produces filteredRefSpeed stable enough to drive bemfFiltConst. */
-#define MOTOR_MTM12_FLUX_OBS_SPEED_LPF_FC_Hz   (100.0f)
-#define MOTOR_MTM12_FLUX_OBS_TRAP_INT_DISABLE  (0U)
-#define MOTOR_MTM12_FLUX_OBS_INDUCTOR_FILT_EN  (0U)
-/** @} */
-
 /** @} */
 /**
  * \anchor MOTOR_MTPA_ALIASES
@@ -488,8 +415,8 @@ Rated Phase current: 112A peak @5000 rpm
  *
  * Do NOT modify mtr_config.h — the USER_MOTOR_Ls_d_H bridge there is fixed.
  */
-#define MOTOR_PH_Ls_d_H MOTOR_PANASONIC_BLOWER_Ls_d_H  //!< Active motor d-axis inductance for MTPA LUT
-#define MOTOR_PH_Ls_q_H MOTOR_PANASONIC_BLOWER_Ls_q_H  //!< Active motor q-axis inductance for MTPA LUT
+#define MOTOR_PH_Ls_d_H                           MOTOR_PANASONIC_BLOWER_Ls_d_H  //!< Active motor d-axis inductance for MTPA LUT
+#define MOTOR_PH_Ls_q_H                           MOTOR_PANASONIC_BLOWER_Ls_q_H  //!< Active motor q-axis inductance for MTPA LUT
 /** @} */
 
 /* =========================================================================

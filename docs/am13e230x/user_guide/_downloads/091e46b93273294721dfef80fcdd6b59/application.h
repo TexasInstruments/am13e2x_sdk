@@ -451,26 +451,6 @@ static inline void StateMachine_handleOpenLoopEnd(MOTOR_Vars_t *obj)
 
         PI_setMinMax(&obj->pi_spd, -obj->motorSetsHandle->maxCurrent_A, obj->motorSetsHandle->maxCurrent_A);
         TRAJ_setTargetValue(&obj->traj_spd, obj->inputCtrl.speedRef_Hz);
-
-        // #TAG_VOLTAGE_CTRL_START#
-        if (obj->inputCtrl.operateMode == OPERATE_MODE_VQCTRL)
-        {
-            /* Bumpless entry into direct voltage control: seed modIndexRef_pu /
-             * leadAngle_rad from the Vdq_out_V that current control was already
-             * commanding at the moment of hand-off, so the voltage-mode bypass
-             * branch in FOC_runCurrentControllers() starts from where current
-             * control left off instead of stepping from zero. */
-            float32_t vd_V   = obj->outVars.Vdq_out_V.value[0];
-            float32_t vq_V   = obj->outVars.Vdq_out_V.value[1];
-            float32_t vDcBus = obj->adcData->VdcBus_V;
-
-            obj->modIndexRef_pu = __sqrt((vd_V * vd_V) + (vq_V * vq_V)) / vDcBus;
-            obj->leadAngle_rad  = __atan2(vd_V, obj->inputCtrl.direction * vq_V);
-
-            TRAJ_setIntValue(&obj->traj_modIndex, obj->modIndexRef_pu);
-            TRAJ_setTargetValue(&obj->traj_modIndex, obj->modIndexRef_pu);
-        }
-        // #TAG_VOLTAGE_CTRL_END#
     }
 }
 
@@ -548,14 +528,6 @@ static inline void StateMachine_handleClosedLoopRunning(MOTOR_Vars_t *obj)
 
     obj->outVars.angleFOC_rad = obj->statusVars.angleObs_rad;
 
-    // #TAG_VOLTAGE_CTRL_START#
-    TRAJ_setTargetValue(&obj->traj_modIndex, obj->inputCtrl.modIndexTarget_pu);
-    TRAJ_setMaxDelta(&obj->traj_modIndex,
-                     (obj->motorSetsHandle->modIndexSlewRate_puPerSec * obj->userParamsHandle->ctrlPeriod_sec));
-
-    TRAJ_run(&obj->traj_modIndex);
-    obj->modIndexRef_pu = TRAJ_getIntValue(&obj->traj_modIndex);
-    // #TAG_VOLTAGE_CTRL_END#
     collectRMSData(obj);
 }
 

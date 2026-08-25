@@ -170,7 +170,7 @@ is initialized with a fixed seed value.\n
 Different sequences of input data, in general, result in different signatures
 for a given CRC function.
 
-![CRC Polynomials](../../../images/am13e230x/crcpolynomials.png "CRC Polynomials")
+![CRC Polynomials](.meta/drivers/crcp/v0/images/crcpolynomials.png "CRC Polynomials")
 
 The following online tool can be used to calculate the output of the CRC:
 [CRC online tool](http://www.sunshine2k.de/coding/javascript/crc/crc_js.html)
@@ -291,7 +291,7 @@ The CRC Input byte order can select the following options:
 * Little
 * Big
 
-![CRC Byte Endianness](../../../images/am13e230x/crcendianess.png "CRC Byte Endianness")
+![CRC Byte Endianness](.meta/drivers/crcp/v0/images/crcendianess.png "CRC Byte Endianness")
 
         `,
                 hidden      : false,
@@ -306,9 +306,9 @@ The CRC Input byte order can select the following options:
                 longDescription:`
 The CRC output byteswap can be enabled or disabled.
 
-![CRC Byteswap 16-bit Polynomial](../../../images/am13e230x/crcByteswap16.png "CRC Byteswap 16-bit Polynomial")
+![CRC Byteswap 16-bit Polynomial](.meta/drivers/crcp/v0/images/crcByteswap16.png "CRC Byteswap 16-bit Polynomial")
 
-![CRC Byteswap 32-bit Polynomial](../../../images/am13e230x/crcByteswap32.png "CRC Byteswap 32-bit Polynomial")
+![CRC Byteswap 32-bit Polynomial](.meta/drivers/crcp/v0/images/crcByteswap32.png "CRC Byteswap 32-bit Polynomial")
         `,
                 hidden      : false,
                 default     : false,

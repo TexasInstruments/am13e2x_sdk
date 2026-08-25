@@ -316,6 +316,9 @@ let DL_SYSCTL_SRAM_BUS = [
     {name: "DL_SYSCTL_SRAM_CBUS", displayName: "SRAM is connected to CBUS (Optimized for code execution)"},
     {name: "DL_SYSCTL_SRAM_SBUS", displayName: "SRAM is connected to SBUS (Optimized for data access)"},
 ]
+let DL_SYSCTL_BUSMUX_ENABLED_SRAM = [
+    {name: "DL_SYSCTL_BUSMUX_ENABLED_SRAM3", displayName: "SRAM3 has bus-muxing"},
+]
 let DL_SYSCTL_VREF_MODE = [
     {name: "DL_SYSCTL_VREF_EXTERNAL_FULL_SCALE", displayName: "External VREF, full-scale (2.5V/3.3V range, no ADC scaling)"},
     {name: "DL_SYSCTL_VREF_EXTERNAL_HALF_SCALE", displayName: "External VREF, half-scale (3.3V range, ADC scales 2x)"},
@@ -414,6 +417,7 @@ module.exports = {
     DL_SYSCTL_CMP_LN,
     DL_SYSCTL_InternalTestNode,
     DL_SYSCTL_SRAM_BUS,
+    DL_SYSCTL_BUSMUX_ENABLED_SRAM,
     DL_SYSCTL_VREF_MODE,
     DL_SYSCTL_INTERRUPT,
     DL_SYSCTL_NMI,

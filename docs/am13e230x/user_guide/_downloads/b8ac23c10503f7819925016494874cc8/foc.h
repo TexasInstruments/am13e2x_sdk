@@ -378,34 +378,7 @@ static inline void FOC_runCurrentControllers(MOTOR_Vars_t *obj)
 
     obj->outVars.IdqRef_A.value[1] = obj->outVars.Idq_out_A.value[1];
 
-    // #TAG_VOLTAGE_CTRL_START#
-    if ((obj->inputCtrl.operateMode == OPERATE_MODE_VQCTRL) && (obj->outVars.motorState >= MOTOR_CL_RUNNING))
-    {
-        /* Direct voltage / modulation-index control - bypass Id/Iq PI current loops.
-         * Only reachable once closed-loop hand-off is complete (motorState >= MOTOR_CL_RUNNING);
-         * MOTOR_HALL_STARTUP is ordered before MOTOR_CL_RUNNING in MOTOR_Status_e so Hall
-         * torque-mode startup is correctly excluded from this gate.
-         *
-         * modIndexRef_pu is slewed via traj_modIndex toward the user target (matches the
-         * TRAJ_ mechanism already used for traj_spd); leadAngle_rad is applied directly
-         * (unslewed), matching legacy REFERENCE_MODE_VOLTAGE where only the magnitude ramps.
-         *
-         * Vd = modIndexRef_pu * Vdc * sin(leadAngle_rad)
-         * Vq = modIndexRef_pu * Vdc * cos(leadAngle_rad) * direction */
-
-        obj->leadAngle_rad = obj->inputCtrl.leadAngleTarget_rad;
-
-        obj->outVars.Vdq_out_V.value[0] = obj->modIndexRef_pu * obj->adcData->VdcBus_V * __sin(obj->leadAngle_rad);
-        obj->outVars.Vdq_out_V.value[1] =
-            obj->inputCtrl.direction * obj->modIndexRef_pu * obj->adcData->VdcBus_V * __cos(obj->leadAngle_rad);
-
-        /* Bumpless transfer: pre-load PI integrators so a subsequent mode exit
-         * (back to current control) starts from the present voltage command. */
-        PI_setUi(&obj->pi_Id, obj->outVars.Vdq_out_V.value[0]);
-        PI_setUi(&obj->pi_Iq, obj->outVars.Vdq_out_V.value[1]);
-    }
-    // #TAG_VOLTAGE_CTRL_END#
-    else if (obj->statusVars.enableCurrentCtrl == true)
+    if (obj->statusVars.enableCurrentCtrl == true)
     {
         // Maximum voltage output
         objUser->maxVsMag_V = objUser->maxVsMag_pu * obj->adcData->VdcBus_V;
@@ -442,11 +415,6 @@ static inline void FOC_runCurrentControllers(MOTOR_Vars_t *obj)
         EST_setIq_ref_A(obj->estHandle, obj->outVars.IdqRef_A.value[1]);
         // #TAG_FAST_OBS_END#
     }
-    else
-    {
-        /* Neither voltage-mode bypass nor current control is active - hold present command */
-    }
-
     if (obj->inputCtrl.forceOpenLoopVoltageMode)
     {
         obj->outVars.Vdq_out_V.value[0] = obj->Vdq_OpenLoop.value[0];

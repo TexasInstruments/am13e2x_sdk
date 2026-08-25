@@ -1,5 +1,7 @@
 var NAVTREEINDEX26 =
 {
+"structDL__UNICOMM__Inst__Regs.html#a2e7a137c97ac0c2f240b6350165cdf41":[2,3,26,0,3],
+"structDL__UNICOMM__Inst__Regs.html#a4464bdde79be16e97319f4a79c2467af":[2,3,26,0,1],
 "structDL__UNICOMM__Inst__Regs.html#a5e0467ac45453d0a55d1486fedd21d34":[2,3,26,0,2],
 "structDL__UNICOMM__Inst__Regs.html#a8500b15f2e2b350963c0f8aca26d9e59":[2,3,26,0,5],
 "structDap__InitParamsType.html":[2,0,0,3],

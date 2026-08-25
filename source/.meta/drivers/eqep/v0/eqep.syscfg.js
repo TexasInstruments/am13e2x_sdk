@@ -44,7 +44,8 @@ let xbar_options = system.getScript(`/driverlib/device_driverlib_peripherals/${C
 
 
 let eqepBases = {
-    "am13e230x" : ["EQEP0", "EQEP1", "EQEP2"]
+    "am13e230x" : ["EQEP0", "EQEP1", "EQEP2"],
+    "am13e232x" : ["EQEP0", "EQEP1"]
 }
 
 

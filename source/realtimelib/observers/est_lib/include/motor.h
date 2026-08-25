@@ -221,21 +221,21 @@ typedef enum
     MOTOR_IPD_HFI      = 8,   // 0x08, Alias for backward compatibility
     MOTOR_OL_START     = 9,   // 0x09, Open Loop Start (renumbered)
     MOTOR_OL_END       = 10,  // 0x0A, Open Loop End transition
-    MOTOR_HALL_STARTUP = 11,  // 0x0B, Hall sensor torque-mode startup state
-    MOTOR_CL_RUNNING   = 12,  // 0x0C, Closed Loop Running
-    MOTOR_CTRL_RUN     = 13,  // 0x0D, Control Run
-    MOTOR_FWC_RUN      = 14,  // 0x0E, Field Weakening Control Run
-    MOTOR_BRAKE_RUN    = 15,  // 0x0F, Brake Run
-    MOTOR_ID_START     = 16,  // 0x10, Motor ID Start
-    MOTOR_ID_RUN       = 17,  // 0x11, Motor ID Run
-    MOTOR_ID_DONE      = 18,  // 0x12, Motor ID Done
-    MOTOR_RS_START     = 19,  // 0x13, Rs Calibration Start
-    MOTOR_RS_RUN       = 20,  // 0x14, Rs Calibration Run
-    MOTOR_RS_DONE      = 21,  // 0x15, Rs Calibration Done
-    MOTOR_PRMS_STORE   = 22,  // 0x16, Parameters Store
-    MOTOR_CODE_UPDATE  = 23,  // 0x17, Code Update
-    MOTOR_OFFSET_CALIB = 24,  // 0x18, Current/voltage offset calibration state
-    MOTOR_HALL_CAL     = 25   // 0x19, Hall sensor calibration state
+    MOTOR_CL_RUNNING   = 11,  // 0x0B, Closed Loop Running (renumbered)
+    MOTOR_CTRL_RUN     = 12,  // 0x0C, Control Run (renumbered)
+    MOTOR_FWC_RUN      = 13,  // 0x0D, Field Weakening Control Run (renumbered)
+    MOTOR_BRAKE_RUN    = 14,  // 0x0E, Brake Run (renumbered)
+    MOTOR_ID_START     = 15,  // 0x0F, Motor ID Start (renumbered)
+    MOTOR_ID_RUN       = 16,  // 0x10, Motor ID Run (renumbered)
+    MOTOR_ID_DONE      = 17,  // 0x11, Motor ID Done (renumbered)
+    MOTOR_RS_START     = 18,  // 0x12, Rs Calibration Start (renumbered)
+    MOTOR_RS_RUN       = 19,  // 0x13, Rs Calibration Run (renumbered)
+    MOTOR_RS_DONE      = 20,  // 0x14, Rs Calibration Done (renumbered)
+    MOTOR_PRMS_STORE   = 21,  // 0x15, Parameters Store (renumbered, only do this at motor stop)
+    MOTOR_CODE_UPDATE  = 22,  // 0x16, Code Update (renumbered, only do this at motor stop)
+    MOTOR_OFFSET_CALIB = 23,  // 0x17, Current/voltage offset calibration state
+    MOTOR_HALL_CAL     = 24,  // 0x18, Hall sensor calibration state
+    MOTOR_HALL_STARTUP = 25   // 0x19, Hall sensor torque-mode startup state
 } MOTOR_Status_e;
 
 //! \brief Enumeration for the motor drive control state

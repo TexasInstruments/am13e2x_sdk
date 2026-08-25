@@ -46,6 +46,8 @@ function getTag(tag, year) {
 function getSocName() {
     if(system.deviceData.device == "AM13E230x")
         return "am13e230x";
+    if(system.deviceData.device == "AM13E232x")
+        return "am13e232x";
 };
 
 function getCommonScript() {

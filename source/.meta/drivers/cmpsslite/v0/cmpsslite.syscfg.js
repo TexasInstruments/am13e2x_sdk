@@ -45,7 +45,8 @@ let sysctl_options = system.getScript(`/driverlib/device_driverlib_peripherals/$
 let dacOutsAvailable = sysctl_options.DL_SYSCTL_DACOUTEN.map(x=>x.name.replace("DL_SYSCTL_DACOUTEN_",""))
 
 let cmpssliteBases = {
-    "am13e230x" : ["CMPSS0", "CMPSS1", "CMPSS2", "CMPSS3"]
+    "am13e230x" : ["CMPSS0", "CMPSS1", "CMPSS2", "CMPSS3"],
+    "am13e232x" : ["CMPSS0", "CMPSS1", "CMPSS2", "CMPSS3"]
 }
 
 let config = [{

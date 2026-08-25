@@ -61,26 +61,26 @@ extern "C" {
  * Bit mapping: bit0 = HA, bit1 = HB, bit2 = HC.
  */
 static const float32_t HAL_Hall_AngleTable_rad_fwd[8] = {
-    0.0f,    /* 0b000 = INVALID */
-    -0.5234, /* 0b001 = -30 deg  */
-    1.57,    /* 0b010 = 90 deg */
-    0.5234,  /* 0b011 = 30 deg  */
-    -2.6167, /* 0b100 = -150 deg */
-    -1.57,   /* 0b101 = -90 deg */
-    2.6167,  /* 0b110 = 150 deg */
-    0.0f     /* 0b111 = INVALID */
+    0.0f,  /* 0b000 = INVALID */
+    0.66,  /* 0b001 = 30 deg  */
+    2.72,  /* 0b010 = 150 deg */
+    1.77,  /* 0b011 = 90 deg  */
+    -1.44, /* 0b100 = 270 deg */
+    -0.33, /* 0b101 = 330 deg */
+    -2.42, /* 0b110 = 210 deg */
+    0.0f   /* 0b111 = INVALID */
 };
 /**
  * \brief Hall state to electrical angle lookup table (index = 3-bit Hall state)
  **/
 static const float32_t HAL_Hall_AngleTable_rad_rev[8] = {
     0.0f,    /* 0b000 = INVALID */
-    0.706f,  /* 0b001 = state 1 — entering from fwd state 3 */
-    2.905f,  /* 0b010 = state 2 — entering from fwd state 6 */
-    1.78f,   /* 0b011 = state 3 — entering from fwd state 2 */
-    -1.39f,  /* 0b100 = state 4 — entering from fwd state 5 */
-    -0.314f, /* 0b101 = state 5 — entering from fwd state 1 */
-    -2.426f, /* 0b110 = state 6 — entering from fwd state 4 */
+    1.74f,   /* 0b001 = state 1 — entering from fwd state 3 */
+    -2.46f,  /* 0b010 = state 2 — entering from fwd state 6 */
+    2.69f,   /* 0b011 = state 3 — entering from fwd state 2 */
+    -0.366f, /* 0b100 = state 4 — entering from fwd state 5 */
+    0.610f,  /* 0b101 = state 5 — entering from fwd state 1 */
+    -1.49f,  /* 0b110 = state 6 — entering from fwd state 4 */
     0.0f     /* 0b111 = INVALID */
 };
 /**

@@ -315,8 +315,6 @@ extern "C" {
  * @{
  */
 #define USER_M1_OFFSET_CALIB_TIME_SEC (2.0f)  //!< Offset calibration duration in seconds
-
-#define USER_M1_MOD_INDEX_SLEWRATE_PER_SEC (0.5)
 /** @} */
 
 // the globals

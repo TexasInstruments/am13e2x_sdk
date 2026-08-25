@@ -40,10 +40,23 @@ _Min_Stack_Size = 0x1000; /* required amount of stack */
 MEMORY
 {
 
-    RAM_S  : ORIGIN = 0x20000000 , LENGTH = 0x18000
-    RAM_C  : ORIGIN = 0x00C18000 , LENGTH = 0x8000
-    FLASH_BANK0  : ORIGIN = 0x00000000 , LENGTH = 0x40000
-    FLASH_BANK1 : ORIGIN = 0x00040000 , LENGTH = 0x40000
+    /* AM13E23019 */
+    RAM_S           : ORIGIN = 0x20000000 , LENGTH = 0x18000    /* RAM Optimized for data access */
+    RAM_C           : ORIGIN = 0x00C18000 , LENGTH = 0x8000     /* RAM Optimized for code execution. SRAM3 is mapped to C-BUS by default. */
+    FLASH_BANK0     : ORIGIN = 0x00000000 , LENGTH = 0x40000
+    FLASH_BANK1     : ORIGIN = 0x00040000 , LENGTH = 0x40000
+
+    /* AM13E23018 */
+    /* RAM_S       : ORIGIN = 0x20000000 , LENGTH = 0x18000 */   /* RAM Optimized for data access */
+    /* RAM_C       : ORIGIN = 0x00C18000 , LENGTH = 0x8000 */    /* RAM Optimized for code execution. SRAM3 is mapped to C-BUS by default. */
+    /* FLASH_BANK0 : ORIGIN = 0x00000000 , LENGTH = 0x20000 */
+    /* FLASH_BANK1 : ORIGIN = 0x00040000 , LENGTH = 0x20000 */
+
+
+    /* AM13E23017 */
+    /* RAM_S       : ORIGIN = 0x20000000 , LENGTH = 0x10000 */   /* RAM Optimized for data access */
+    /* FLASH_BANK0 : ORIGIN = 0x00000000 , LENGTH = 0x10000 */
+    /* FLASH_BANK1 : ORIGIN = 0x00040000 , LENGTH = 0x10000 */
 
 }
 
