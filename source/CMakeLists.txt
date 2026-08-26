@@ -19,7 +19,7 @@ endif()
 # We will build HAL modules for every possible SDK config. A given example/application will link against a HAL built for a specific config
 foreach(TI_SDK_CONFIG ${TI_SDK_CONFIG_LIST})
     if(${TI_SDK_INCLUDE_AI})
-        add_subdirectory(ai)
+        add_subdirectory(ai ${CMAKE_CURRENT_BINARY_DIR}/${TI_SDK_CONFIG}/ai)
     endif()
     add_subdirectory(arch ${CMAKE_CURRENT_BINARY_DIR}/${TI_SDK_CONFIG}/arch)
     if(${TI_SDK_INCLUDE_BOARD})
