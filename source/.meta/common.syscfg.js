@@ -48,6 +48,8 @@ function getSocName() {
         return "am13e230x";
     if(system.deviceData.device == "AM13E232x")
         return "am13e232x";
+    if(system.deviceData.device == "AM2C")
+        return "am2cx";
 };
 
 function getCommonScript() {
