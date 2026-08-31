@@ -39,6 +39,7 @@ var group__DL__ECAP__AM13E230X =
       [ "modeSelect", "structDL__ECAP__Config.html#a4b76c357f5802a0450302cb20d1b6a7c", null ],
       [ "syncConfig", "structDL__ECAP__Config.html#a2e1d9b71a61599a2252bd80ce9c57a2a", null ]
     ] ],
+    [ "DL_ECAP_INPUT_COUNT", "group__DL__ECAP__AM13E230X.html#gacc99dd64de6e3296597c2439f6b97f43", null ],
     [ "DL_ECAP_ISR_SOURCE_CEVT1", "group__DL__ECAP__AM13E230X.html#ga6adea20f386dec2688f34587aa1f4137", null ],
     [ "DL_ECAP_ISR_SOURCE_CEVT2", "group__DL__ECAP__AM13E230X.html#ga18d302a3fef0d42fa0ccf6bfd8c37505", null ],
     [ "DL_ECAP_ISR_SOURCE_CEVT3", "group__DL__ECAP__AM13E230X.html#ga5cdc39da0d6249e02422892fd15b85a8", null ],

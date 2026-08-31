@@ -270,6 +270,9 @@ typedef enum
     DL_ECAP_INPUT_INPUTXBARX              = 53U,
 } DL_ECAP_INPUT;
 
+/*! @brief Number of valid DL_ECAP_INPUT enum values */
+#define DL_ECAP_INPUT_COUNT (50U)
+
 /*! @brief ECAP sync-in pulse sources */
 typedef enum
 {
