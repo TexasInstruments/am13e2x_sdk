@@ -23,9 +23,7 @@ extern "C" {
  *
  * @return                0 on success; nonzero on failure.
  */
-int boot_get_image_exec_ram_info(uint32_t image_id,
-                                 uint32_t *exec_ram_start,
-                                 uint32_t *exec_ram_size);
+int boot_get_image_exec_ram_info(uint32_t image_id, uint32_t *exec_ram_start, uint32_t *exec_ram_size);
 #endif
 
 #ifdef __cplusplus

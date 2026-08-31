@@ -23,10 +23,10 @@
 extern "C" {
 #endif
 
-
 /** The 128-bit UUID, used for identifying vendors as well as image classes. */
-struct image_uuid {
-	uint8_t raw[16];
+struct image_uuid
+{
+    uint8_t raw[16];
 };
 
 /**

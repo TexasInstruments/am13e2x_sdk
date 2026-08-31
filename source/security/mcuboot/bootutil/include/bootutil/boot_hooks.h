@@ -37,36 +37,33 @@
 #include "bootutil/bootutil.h"
 #include "bootutil/fault_injection_hardening.h"
 
-#define DO_HOOK_CALL(f, ret_default, ...) \
-    f(__VA_ARGS__)
+#define DO_HOOK_CALL(f, ret_default, ...) f(__VA_ARGS__)
 
 #define DO_HOOK_CALL_FIH(f, fih_ret_default, fih_rc, ...) \
-    do { \
-        FIH_CALL(f, fih_rc, __VA_ARGS__); \
-    } while(0);
+    do                                                    \
+    {                                                     \
+        FIH_CALL(f, fih_rc, __VA_ARGS__);                 \
+    } while (0);
 
 #define HOOK_CALL_NOP(f, ret_default, ...) ret_default
 
 #define HOOK_CALL_FIH_NOP(f, fih_ret_default, fih_rc, ...) \
-    do { \
-        fih_rc = fih_ret_default; \
-    } while(0);
+    do                                                     \
+    {                                                      \
+        fih_rc = fih_ret_default;                          \
+    } while (0);
 
 #ifdef MCUBOOT_IMAGE_ACCESS_HOOKS
 
-#define BOOT_HOOK_CALL(f, ret_default, ...) \
-    DO_HOOK_CALL(f, ret_default, __VA_ARGS__)
+#define BOOT_HOOK_CALL(f, ret_default, ...) DO_HOOK_CALL(f, ret_default, __VA_ARGS__)
 
-#define BOOT_HOOK_CALL_FIH(f, fih_ret_default, fih_rc, ...) \
-    DO_HOOK_CALL_FIH(f, fih_ret_default, fih_rc, __VA_ARGS__)
+#define BOOT_HOOK_CALL_FIH(f, fih_ret_default, fih_rc, ...) DO_HOOK_CALL_FIH(f, fih_ret_default, fih_rc, __VA_ARGS__)
 
 #else
 
-#define BOOT_HOOK_CALL(f, ret_default, ...) \
-    HOOK_CALL_NOP(f, ret_default, __VA_ARGS__)
+#define BOOT_HOOK_CALL(f, ret_default, ...) HOOK_CALL_NOP(f, ret_default, __VA_ARGS__)
 
-#define BOOT_HOOK_CALL_FIH(f, fih_ret_default, fih_rc, ...) \
-    HOOK_CALL_FIH_NOP(f, fih_ret_default, fih_rc, __VA_ARGS__)
+#define BOOT_HOOK_CALL_FIH(f, fih_ret_default, fih_rc, ...) HOOK_CALL_FIH_NOP(f, fih_ret_default, fih_rc, __VA_ARGS__)
 
 #endif /* MCUBOOT_IMAGE_ACCESS_HOOKS */
 
@@ -84,25 +81,21 @@
 
 #ifdef MCUBOOT_FIND_NEXT_SLOT_HOOKS
 
-#define BOOT_HOOK_FIND_SLOT_CALL(f, ret_default, ...) \
-    DO_HOOK_CALL(f, ret_default, __VA_ARGS__)
+#define BOOT_HOOK_FIND_SLOT_CALL(f, ret_default, ...) DO_HOOK_CALL(f, ret_default, __VA_ARGS__)
 
 #else
 
-#define BOOT_HOOK_FIND_SLOT_CALL(f, ret_default, ...) \
-    HOOK_CALL_NOP(f, ret_default, __VA_ARGS__)
+#define BOOT_HOOK_FIND_SLOT_CALL(f, ret_default, ...) HOOK_CALL_NOP(f, ret_default, __VA_ARGS__)
 
 #endif /* MCUBOOT_FIND_NEXT_SLOT_HOOKS */
 
 #ifdef MCUBOOT_FLASH_AREA_HOOKS
 
-#define BOOT_HOOK_FLASH_AREA_CALL(f, ret_default, ...) \
-    DO_HOOK_CALL(f, ret_default, __VA_ARGS__)
+#define BOOT_HOOK_FLASH_AREA_CALL(f, ret_default, ...) DO_HOOK_CALL(f, ret_default, __VA_ARGS__)
 
 #else
 
-#define BOOT_HOOK_FLASH_AREA_CALL(f, ret_default, ...) \
-    HOOK_CALL_NOP(f, ret_default, __VA_ARGS__)
+#define BOOT_HOOK_FLASH_AREA_CALL(f, ret_default, ...) HOOK_CALL_NOP(f, ret_default, __VA_ARGS__)
 
 #endif /* MCUBOOT_FLASH_AREA_ID_HOOKS */
 
@@ -119,8 +112,7 @@
  *         BOOT_HOOK_REGULAR: follow the normal execution path,
  *         otherwise an error-code value.
  */
-int boot_read_image_header_hook(int img_index, int slot,
-                                struct image_header *img_head);
+int boot_read_image_header_hook(int img_index, int slot, struct image_header *img_head);
 
 /** Hook for Validate image hash/signature
  *
@@ -129,7 +121,7 @@ int boot_read_image_header_hook(int img_index, int slot,
  *
  * @param img_index the index of the image pair
  * @param slot slot number
- * 
+ *
  * @retval FIH_SUCCESS: image is valid, skip direct validation
  *         FIH_FAILURE: image is invalid, skip direct validation
  *         FIH_BOOT_HOOK_REGULAR: follow the normal execution path.
@@ -149,8 +141,7 @@ fih_ret boot_image_check_hook(int img_index, int slot);
  *         BOOT_HOOK_REGULAR: follow the normal execution path,
  *         otherwise an error-code value.
  */
-int boot_perform_update_hook(int img_index, struct image_header *img_head,
-                             const struct flash_area *area);
+int boot_perform_update_hook(int img_index, struct image_header *img_head, const struct flash_area *area);
 
 /** Hook for implement image's post copying action
  *
@@ -168,8 +159,7 @@ int boot_perform_update_hook(int img_index, struct image_header *img_head,
  *         boot_copy_image() with error.
  *         Update will be undone so might be resume on the next boot.
  */
-int boot_copy_region_post_hook(int img_index, const struct flash_area *area,
-                               size_t size);
+int boot_copy_region_post_hook(int img_index, const struct flash_area *area, size_t size);
 
 /** Hook for implement image's post recovery upload action
  *
@@ -186,8 +176,7 @@ int boot_copy_region_post_hook(int img_index, const struct flash_area *area,
  *         non-zero: an error, will be transferred as part of comand response
  *            as "rc" entry.
  */
-int boot_serial_uploaded_hook(int img_index, const struct flash_area *area,
-                              size_t size);
+int boot_serial_uploaded_hook(int img_index, const struct flash_area *area, size_t size);
 
 /** Hook for implement the image's slot installation status fetch operation for
  *  the MGMT custom command.
@@ -206,8 +195,7 @@ int boot_serial_uploaded_hook(int img_index, const struct flash_area *area,
  *         otherwise an error-code value. Error-code is ignored, but it is up to
  *         the implementation to reflect this error in img_install_stat.
  */
-int boot_img_install_stat_hook(int image_index, int slot,
-                               int *img_install_stat);
+int boot_img_install_stat_hook(int image_index, int slot, int *img_install_stat);
 
 /** Hook will be invoked when boot_serial requests device reset.
  *  The hook may be used to prevent device reset.
@@ -250,8 +238,7 @@ fih_ret boot_go_hook(struct boot_rsp *rsp);
  *         area ID;
  *         otherwise an error-code value.
  */
-int flash_area_id_from_multi_image_slot_hook(int image_index, int slot,
-                                             int *area_id);
+int flash_area_id_from_multi_image_slot_hook(int image_index, int slot, int *area_id);
 
 /**
  * Hook to implement custom action before retrieving flash area device ID.
@@ -264,13 +251,12 @@ int flash_area_id_from_multi_image_slot_hook(int image_index, int slot,
  *         ID;
  *         otherwise an error-code value.
  */
-int flash_area_get_device_id_hook(const struct flash_area *fa,
-                                  uint8_t *device_id);
+int flash_area_get_device_id_hook(const struct flash_area *fa, uint8_t *device_id);
 
-#define BOOT_RESET_REQUEST_HOOK_BUSY		1
-#define BOOT_RESET_REQUEST_HOOK_TIMEOUT		2
-#define BOOT_RESET_REQUEST_HOOK_CHECK_FAILED	3
-#define BOOT_RESET_REQUEST_HOOK_INTERNAL_ERROR	4
+#define BOOT_RESET_REQUEST_HOOK_BUSY           1
+#define BOOT_RESET_REQUEST_HOOK_TIMEOUT        2
+#define BOOT_RESET_REQUEST_HOOK_CHECK_FAILED   3
+#define BOOT_RESET_REQUEST_HOOK_INTERNAL_ERROR 4
 
 /**
  * Finds the preferred slot containing the image.

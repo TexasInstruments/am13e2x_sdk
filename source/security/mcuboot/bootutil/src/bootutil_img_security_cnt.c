@@ -46,26 +46,23 @@
  *
  * @return              0 on success; nonzero on failure.
  */
-int32_t
-bootutil_get_img_security_cnt(struct boot_loader_state *state, int slot,
-                              const struct flash_area *fap,
-                              uint32_t *img_security_cnt)
+int32_t bootutil_get_img_security_cnt(struct boot_loader_state *state, int slot, const struct flash_area *fap,
+                                      uint32_t *img_security_cnt)
 {
     struct image_tlv_iter it;
-    uint32_t off;
-    uint16_t len;
-    int32_t rc;
+    uint32_t              off;
+    uint16_t              len;
+    int32_t               rc;
 
-    if ((state == NULL) ||
-        (boot_img_hdr(state, slot) == NULL) ||
-        (fap == NULL) ||
-        (img_security_cnt == NULL)) {
+    if ((state == NULL) || (boot_img_hdr(state, slot) == NULL) || (fap == NULL) || (img_security_cnt == NULL))
+    {
         /* Invalid parameter. */
         return BOOT_EBADARGS;
     }
 
     /* The security counter TLV is in the protected part of the TLV area. */
-    if (boot_img_hdr(state, slot)->ih_protect_tlv_size == 0) {
+    if (boot_img_hdr(state, slot)->ih_protect_tlv_size == 0)
+    {
         return BOOT_EBADIMAGE;
     }
 
@@ -74,7 +71,8 @@ bootutil_get_img_security_cnt(struct boot_loader_state *state, int slot,
 #endif
 
     rc = bootutil_tlv_iter_begin(&it, boot_img_hdr(state, slot), fap, IMAGE_TLV_SEC_CNT, true);
-    if (rc) {
+    if (rc)
+    {
         return rc;
     }
 
@@ -83,18 +81,21 @@ bootutil_get_img_security_cnt(struct boot_loader_state *state, int slot,
      */
 
     rc = bootutil_tlv_iter_next(&it, &off, &len, NULL);
-    if (rc != 0) {
+    if (rc != 0)
+    {
         /* Security counter TLV has not been found. */
         return -1;
     }
 
-    if (len != sizeof(*img_security_cnt)) {
+    if (len != sizeof(*img_security_cnt))
+    {
         /* Security counter is not valid. */
         return BOOT_EBADIMAGE;
     }
 
     rc = LOAD_IMAGE_DATA(boot_img_hdr(state, slot), fap, off, img_security_cnt, len);
-    if (rc != 0) {
+    if (rc != 0)
+    {
         return BOOT_EFLASH;
     }
 

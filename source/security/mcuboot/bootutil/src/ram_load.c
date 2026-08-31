@@ -59,8 +59,7 @@ BOOT_LOG_MODULE_DECLARE(mcuboot);
  *
  * @return              0 on success; nonzero on failure.
  */
-static int
-boot_verify_ram_load_address(struct boot_loader_state *state)
+static int boot_verify_ram_load_address(struct boot_loader_state *state)
 {
     uint32_t img_dst;
     uint32_t img_sz;
@@ -71,30 +70,33 @@ boot_verify_ram_load_address(struct boot_loader_state *state)
     (void)state;
 
 #ifdef MULTIPLE_EXECUTABLE_RAM_REGIONS
-    int      rc;
+    int rc;
 
-    rc = boot_get_image_exec_ram_info(BOOT_CURR_IMG(state), &exec_ram_start,
-                                      &exec_ram_size);
-    if (rc != 0) {
+    rc = boot_get_image_exec_ram_info(BOOT_CURR_IMG(state), &exec_ram_start, &exec_ram_size);
+    if (rc != 0)
+    {
         return BOOT_EBADSTATUS;
     }
 #else
     exec_ram_start = IMAGE_EXECUTABLE_RAM_START;
-    exec_ram_size = IMAGE_EXECUTABLE_RAM_SIZE;
+    exec_ram_size  = IMAGE_EXECUTABLE_RAM_SIZE;
 #endif
 
     img_dst = state->slot_usage[BOOT_CURR_IMG(state)].img_dst;
-    img_sz = state->slot_usage[BOOT_CURR_IMG(state)].img_sz;
+    img_sz  = state->slot_usage[BOOT_CURR_IMG(state)].img_sz;
 
-    if (img_dst < exec_ram_start) {
+    if (img_dst < exec_ram_start)
+    {
         return BOOT_EBADIMAGE;
     }
 
-    if (!boot_u32_safe_add(&img_end_addr, img_dst, img_sz)) {
+    if (!boot_u32_safe_add(&img_end_addr, img_dst, img_sz))
+    {
         return BOOT_EBADIMAGE;
     }
 
-    if (img_end_addr > (exec_ram_start + exec_ram_size)) {
+    if (img_end_addr > (exec_ram_start + exec_ram_size))
+    {
         return BOOT_EBADIMAGE;
     }
 
@@ -115,10 +117,8 @@ boot_verify_ram_load_address(struct boot_loader_state *state)
  *
  * @return          0 on success; nonzero on failure.
  */
-static int
-boot_decrypt_and_copy_image_to_sram(struct boot_loader_state *state,
-                                    uint32_t slot, struct image_header *hdr,
-                                    uint32_t src_sz, uint32_t img_dst)
+static int boot_decrypt_and_copy_image_to_sram(struct boot_loader_state *state, uint32_t slot, struct image_header *hdr,
+                                               uint32_t src_sz, uint32_t img_dst)
 {
     /* The flow for the decryption and copy of the image is as follows :
      * 1. The whole image is copied to the RAM (header + payload + TLV).
@@ -128,17 +128,17 @@ boot_decrypt_and_copy_image_to_sram(struct boot_loader_state *state,
      * 4. The image is authenticated in RAM.
      */
     const struct flash_area *fap_src = NULL;
-    struct boot_status bs;
-    uint32_t blk_off;
-    uint32_t tlv_off;
-    uint32_t blk_sz;
-    uint32_t bytes_copied = hdr->ih_hdr_size;
-    uint32_t chunk_sz;
-    uint32_t max_sz = 1024;
-    uint16_t idx;
-    uint8_t * cur_dst;
-    int rc;
-    uint8_t * ram_dst = (void *)(IMAGE_RAM_BASE + img_dst);
+    struct boot_status       bs;
+    uint32_t                 blk_off;
+    uint32_t                 tlv_off;
+    uint32_t                 blk_sz;
+    uint32_t                 bytes_copied = hdr->ih_hdr_size;
+    uint32_t                 chunk_sz;
+    uint32_t                 max_sz = 1024;
+    uint16_t                 idx;
+    uint8_t                 *cur_dst;
+    int                      rc;
+    uint8_t                 *ram_dst = (void *)(IMAGE_RAM_BASE + img_dst);
 
     fap_src = BOOT_IMG_AREA(state, slot);
     assert(fap_src != NULL);
@@ -147,40 +147,47 @@ boot_decrypt_and_copy_image_to_sram(struct boot_loader_state *state,
 
     /* Copying the whole image in RAM */
     rc = flash_area_read(fap_src, 0, ram_dst, src_sz);
-    if (rc != 0) {
+    if (rc != 0)
+    {
         goto done;
     }
 
     rc = boot_enc_load(state, slot, hdr, fap_src, &bs);
-    if (rc < 0) {
+    if (rc < 0)
+    {
         goto done;
     }
 
     /* if rc > 0 then the key has already been loaded */
-    if (rc == 0 && boot_enc_set_key(BOOT_CURR_ENC_SLOT(state, slot), bs.enckey[slot])) {
+    if (rc == 0 && boot_enc_set_key(BOOT_CURR_ENC_SLOT(state, slot), bs.enckey[slot]))
+    {
         goto done;
     }
 
     /* Starting at the end of the header as the header section is not encrypted */
-    while (bytes_copied < tlv_off) { /* TLV section copied previously */
-        if (src_sz - bytes_copied > max_sz) {
+    while (bytes_copied < tlv_off)
+    { /* TLV section copied previously */
+        if (src_sz - bytes_copied > max_sz)
+        {
             chunk_sz = max_sz;
-        } else {
+        }
+        else
+        {
             chunk_sz = src_sz - bytes_copied;
         }
 
         cur_dst = ram_dst + bytes_copied;
-        blk_sz = chunk_sz;
-        idx = 0;
-        blk_off = ((bytes_copied) - hdr->ih_hdr_size) & 0xf;
-        if (bytes_copied + chunk_sz > tlv_off) {
+        blk_sz  = chunk_sz;
+        idx     = 0;
+        blk_off = ((bytes_copied)-hdr->ih_hdr_size) & 0xf;
+        if (bytes_copied + chunk_sz > tlv_off)
+        {
             /* Going over TLV section
              * Part of the chunk is encrypted payload */
             blk_sz = tlv_off - (bytes_copied);
         }
-        boot_enc_decrypt(BOOT_CURR_ENC_SLOT(state, slot),
-                (bytes_copied + idx) - hdr->ih_hdr_size, blk_sz,
-                blk_off, cur_dst);
+        boot_enc_decrypt(BOOT_CURR_ENC_SLOT(state, slot), (bytes_copied + idx) - hdr->ih_hdr_size, blk_sz, blk_off,
+                         cur_dst);
         bytes_copied += chunk_sz;
     }
     rc = 0;
@@ -201,11 +208,9 @@ done:
  *
  * @return          0 on success; nonzero on failure.
  */
-static int
-boot_copy_image_to_sram(struct boot_loader_state *state, int slot,
-                        uint32_t img_dst, uint32_t img_sz)
+static int boot_copy_image_to_sram(struct boot_loader_state *state, int slot, uint32_t img_dst, uint32_t img_sz)
 {
-    int rc;
+    int                      rc;
     const struct flash_area *fap_src = NULL;
 
 #if (BOOT_IMAGE_NUMBER == 1)
@@ -217,9 +222,9 @@ boot_copy_image_to_sram(struct boot_loader_state *state, int slot,
 
     /* Direct copy from flash to its new location in SRAM. */
     rc = flash_area_read(fap_src, 0, (void *)(IMAGE_RAM_BASE + img_dst), img_sz);
-    if (rc != 0) {
-        BOOT_LOG_INF("Error whilst copying image %d from Flash to SRAM: %d",
-                     BOOT_CURR_IMG(state), rc);
+    if (rc != 0)
+    {
+        BOOT_LOG_INF("Error whilst copying image %d from Flash to SRAM: %d", BOOT_CURR_IMG(state), rc);
     }
 
     return rc;
@@ -236,15 +241,18 @@ boot_copy_image_to_sram(struct boot_loader_state *state, int slot,
  *
  * @return          true if there is overlap; false otherwise.
  */
-static bool
-do_regions_overlap(uint32_t start_a, uint32_t end_a,
-                   uint32_t start_b, uint32_t end_b)
+static bool do_regions_overlap(uint32_t start_a, uint32_t end_a, uint32_t start_b, uint32_t end_b)
 {
-    if (start_b > end_a) {
+    if (start_b > end_a)
+    {
         return false;
-    } else if (start_b >= start_a) {
+    }
+    else if (start_b >= start_a)
+    {
         return true;
-    } else if (end_b > start_a) {
+    }
+    else if (end_b > start_a)
+    {
         return true;
     }
 
@@ -259,8 +267,7 @@ do_regions_overlap(uint32_t start_a, uint32_t end_a,
  *
  * @return                    0 if there is no overlap; nonzero otherwise.
  */
-static int
-boot_check_ram_load_overlapping(struct boot_loader_state *state)
+static int boot_check_ram_load_overlapping(struct boot_loader_state *state)
 {
     uint32_t i;
 
@@ -273,20 +280,22 @@ boot_check_ram_load_overlapping(struct boot_loader_state *state)
     start_a = state->slot_usage[image_id_to_check].img_dst;
     /* Safe to add here, values are already verified in
      * boot_verify_ram_load_address() */
-    end_a = start_a + state->slot_usage[image_id_to_check].img_sz;
+    end_a   = start_a + state->slot_usage[image_id_to_check].img_sz;
 
-    for (i = 0; i < BOOT_IMAGE_NUMBER; i++) {
-        if (state->slot_usage[i].active_slot == BOOT_SLOT_NONE
-            || i == image_id_to_check) {
+    for (i = 0; i < BOOT_IMAGE_NUMBER; i++)
+    {
+        if (state->slot_usage[i].active_slot == BOOT_SLOT_NONE || i == image_id_to_check)
+        {
             continue;
         }
 
         start_b = state->slot_usage[i].img_dst;
         /* Safe to add here, values are already verified in
          * boot_verify_ram_load_address() */
-        end_b = start_b + state->slot_usage[i].img_sz;
+        end_b   = start_b + state->slot_usage[i].img_sz;
 
-        if (do_regions_overlap(start_a, end_a, start_b, end_b)) {
+        if (do_regions_overlap(start_a, end_a, start_b, end_b))
+        {
             return -1;
         }
     }
@@ -303,49 +312,56 @@ boot_check_ram_load_overlapping(struct boot_loader_state *state)
  *
  * @return              0 on success; nonzero on failure.
  */
-int
-boot_load_image_to_sram(struct boot_loader_state *state)
+int boot_load_image_to_sram(struct boot_loader_state *state)
 {
-    uint32_t active_slot;
+    uint32_t             active_slot;
     struct image_header *hdr = NULL;
-    uint32_t img_dst;
-    uint32_t img_sz;
-    int rc;
+    uint32_t             img_dst;
+    uint32_t             img_sz;
+    int                  rc;
 
     active_slot = state->slot_usage[BOOT_CURR_IMG(state)].active_slot;
-    hdr = boot_img_hdr(state, active_slot);
+    hdr         = boot_img_hdr(state, active_slot);
 
-    if (hdr->ih_flags & IMAGE_F_RAM_LOAD) {
-
+    if (hdr->ih_flags & IMAGE_F_RAM_LOAD)
+    {
         img_dst = hdr->ih_load_addr;
 
         rc = boot_read_image_size(state, active_slot, &img_sz);
-        if (rc != 0) {
+        if (rc != 0)
+        {
             return rc;
         }
 
         state->slot_usage[BOOT_CURR_IMG(state)].img_dst = img_dst;
-        state->slot_usage[BOOT_CURR_IMG(state)].img_sz = img_sz;
+        state->slot_usage[BOOT_CURR_IMG(state)].img_sz  = img_sz;
 
         rc = boot_verify_ram_load_address(state);
-        if (rc != 0) {
+        if (rc != 0)
+        {
             BOOT_LOG_INF("Image %d RAM load address 0x%x is invalid.", BOOT_CURR_IMG(state), img_dst);
             return rc;
         }
 
 #if (BOOT_IMAGE_NUMBER > 1)
         rc = boot_check_ram_load_overlapping(state);
-        if (rc != 0) {
-            BOOT_LOG_INF("Image %d RAM loading to address 0x%x would overlap with\
-                         another image.", BOOT_CURR_IMG(state), img_dst);
+        if (rc != 0)
+        {
+            BOOT_LOG_INF(
+                "Image %d RAM loading to address 0x%x would overlap with\
+                         another image.",
+                BOOT_CURR_IMG(state), img_dst);
             return rc;
         }
 #endif
 #ifdef MCUBOOT_ENC_IMAGES
         /* decrypt image if encrypted and copy it to RAM */
-        if (IS_ENCRYPTED(hdr)) {
+        if (IS_ENCRYPTED(hdr))
+        {
             rc = boot_decrypt_and_copy_image_to_sram(state, active_slot, hdr, img_sz, img_dst);
-        } else {
+        }
+        else
+        {
             rc = boot_copy_image_to_sram(state, active_slot, img_dst, img_sz);
         }
 #else
@@ -354,21 +370,27 @@ boot_load_image_to_sram(struct boot_loader_state *state)
          */
         rc = boot_copy_image_to_sram(state, active_slot, img_dst, img_sz);
 #endif
-        if (rc != 0) {
+        if (rc != 0)
+        {
             BOOT_LOG_INF("Image %d RAM loading to 0x%x is failed.", BOOT_CURR_IMG(state), img_dst);
-        } else {
+        }
+        else
+        {
             BOOT_LOG_INF("Image %d RAM loading to 0x%x is succeeded.", BOOT_CURR_IMG(state), img_dst);
         }
-    } else {
+    }
+    else
+    {
         /* Only images that support IMAGE_F_RAM_LOAD are allowed if
          * MCUBOOT_RAM_LOAD is set.
          */
         rc = BOOT_EBADIMAGE;
     }
 
-    if (rc != 0) {
+    if (rc != 0)
+    {
         state->slot_usage[BOOT_CURR_IMG(state)].img_dst = 0;
-        state->slot_usage[BOOT_CURR_IMG(state)].img_sz = 0;
+        state->slot_usage[BOOT_CURR_IMG(state)].img_sz  = 0;
     }
 
     return rc;
@@ -381,20 +403,18 @@ boot_load_image_to_sram(struct boot_loader_state *state)
  *
  * @return              0 on success; nonzero on failure.
  */
-int
-boot_remove_image_from_sram(struct boot_loader_state *state)
+int boot_remove_image_from_sram(struct boot_loader_state *state)
 {
     (void)state;
 
-    BOOT_LOG_INF("Removing image %d from SRAM at address 0x%x",
-                 BOOT_CURR_IMG(state),
+    BOOT_LOG_INF("Removing image %d from SRAM at address 0x%x", BOOT_CURR_IMG(state),
                  state->slot_usage[BOOT_CURR_IMG(state)].img_dst);
 
-    memset((void*)(IMAGE_RAM_BASE + state->slot_usage[BOOT_CURR_IMG(state)].img_dst),
-           0, state->slot_usage[BOOT_CURR_IMG(state)].img_sz);
+    memset((void *)(IMAGE_RAM_BASE + state->slot_usage[BOOT_CURR_IMG(state)].img_dst), 0,
+           state->slot_usage[BOOT_CURR_IMG(state)].img_sz);
 
     state->slot_usage[BOOT_CURR_IMG(state)].img_dst = 0;
-    state->slot_usage[BOOT_CURR_IMG(state)].img_sz = 0;
+    state->slot_usage[BOOT_CURR_IMG(state)].img_sz  = 0;
 
     return 0;
 }
@@ -407,21 +427,18 @@ boot_remove_image_from_sram(struct boot_loader_state *state)
  *
  * @return          0 on success; nonzero on failure.
  */
-int
-boot_remove_image_from_flash(struct boot_loader_state *state, uint32_t slot)
+int boot_remove_image_from_flash(struct boot_loader_state *state, uint32_t slot)
 {
     const struct flash_area *fap;
 
-    BOOT_LOG_INF("Removing image %d slot %d from flash", BOOT_CURR_IMG(state),
-                                                         slot);
+    BOOT_LOG_INF("Removing image %d slot %d from flash", BOOT_CURR_IMG(state), slot);
     fap = BOOT_IMG_AREA(state, slot);
     assert(fap != NULL);
 
     return boot_scramble_slot(fap, slot);
 }
 
-int boot_load_image_from_flash_to_sram(struct boot_loader_state *state,
-                                       struct image_header *hdr,
+int boot_load_image_from_flash_to_sram(struct boot_loader_state *state, struct image_header *hdr,
                                        const struct flash_area *fap)
 {
     int active_slot;
@@ -429,8 +446,8 @@ int boot_load_image_from_flash_to_sram(struct boot_loader_state *state,
     /* boot_load_image_to_sram will load the image from state active_slot,
      * so force it before loading the image.
      */
-    active_slot = state->slot_usage[BOOT_CURR_IMG(state)].active_slot;
-    BOOT_IMG(state, active_slot).hdr = *hdr;
+    active_slot                       = state->slot_usage[BOOT_CURR_IMG(state)].active_slot;
+    BOOT_IMG(state, active_slot).hdr  = *hdr;
     BOOT_IMG_AREA(state, active_slot) = fap;
 
     return boot_load_image_to_sram(state);

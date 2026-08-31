@@ -27,8 +27,9 @@ extern "C" {
 #endif
 
 /** Error codes for using the shared memory area. */
-enum shared_memory_status {
-    SHARED_MEMORY_OK           = 0,
+enum shared_memory_status
+{
+    SHARED_MEMORY_OK = 0,
     SHARED_MEMORY_OVERFLOW,
     SHARED_MEMORY_OVERWRITE,
     SHARED_MEMORY_GEN_ERROR,
@@ -47,10 +48,7 @@ enum shared_memory_status {
  *
  * @return                0 on success; nonzero on failure.
  */
-int boot_add_data_to_shared_area(uint8_t        major_type,
-                                 uint16_t       minor_type,
-                                 size_t         size,
-                                 const uint8_t *data);
+int boot_add_data_to_shared_area(uint8_t major_type, uint16_t minor_type, size_t size, const uint8_t *data);
 
 /**
  * Add an image's all boot status information to the shared memory area
@@ -62,9 +60,7 @@ int boot_add_data_to_shared_area(uint8_t        major_type,
  *
  * @return                0 on success; nonzero on failure.
  */
-int boot_save_boot_status(uint8_t sw_module,
-                          const struct image_header *hdr,
-                          const struct flash_area *fap);
+int boot_save_boot_status(uint8_t sw_module, const struct image_header *hdr, const struct flash_area *fap);
 
 /**
  * Add application specific data to the shared memory area between the
@@ -77,9 +73,7 @@ int boot_save_boot_status(uint8_t sw_module,
  *
  * @return                    0 on success; nonzero on failure.
  */
-int boot_save_shared_data(const struct image_header *hdr,
-                          const struct flash_area *fap,
-                          const uint8_t active_slot,
+int boot_save_shared_data(const struct image_header *hdr, const struct flash_area *fap, const uint8_t active_slot,
                           const struct image_max_size *max_app_sizes);
 
 #ifdef __cplusplus

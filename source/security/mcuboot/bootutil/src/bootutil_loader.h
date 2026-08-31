@@ -95,8 +95,7 @@ bool boot_check_header_valid(struct boot_loader_state *state, int slot);
  *
  * @return 0 on success; nonzero on failure.
  */
-int boot_read_image_headers(struct boot_loader_state *state, bool require_all,
-                            struct boot_status *bs);
+int boot_read_image_headers(struct boot_loader_state *state, bool require_all, struct boot_status *bs);
 
 /**
  * Validate image hash/signature and optionally the security counter in a slot.

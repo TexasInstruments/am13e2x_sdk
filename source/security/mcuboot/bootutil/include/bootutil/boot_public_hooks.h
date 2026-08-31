@@ -46,7 +46,6 @@
  *         BOOT_HOOK_REGULAR if hook not implemented for the image-slot,
  *         othervise an error-code value.
  */
-int boot_read_swap_state_primary_slot_hook(int image_index,
-                                           struct boot_swap_state *state);
+int boot_read_swap_state_primary_slot_hook(int image_index, struct boot_swap_state *state);
 
 #endif /*H_BOOTUTIL_PUBLIC_HOOKS*/

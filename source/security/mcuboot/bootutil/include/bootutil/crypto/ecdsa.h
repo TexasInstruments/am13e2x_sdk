@@ -27,34 +27,31 @@
 #define MCUBOOT_USE_PSA_OR_MBED_TLS
 #endif /* MCUBOOT_USE_PSA_CRYPTO || MCUBOOT_USE_MBED_TLS */
 
-#if defined(MCUBOOT_SIGN_EC384) && \
-    !defined(MCUBOOT_USE_PSA_CRYPTO)
-    #error "P384 requires PSA_CRYPTO to be defined"
+#if defined(MCUBOOT_SIGN_EC384) && !defined(MCUBOOT_USE_PSA_CRYPTO)
+#error "P384 requires PSA_CRYPTO to be defined"
 #endif
 
-#if (defined(MCUBOOT_USE_TINYCRYPT) + \
-     defined(MCUBOOT_USE_CC310) + \
-     defined(MCUBOOT_USE_PSA_OR_MBED_TLS)) != 1
-    #error "One crypto backend must be defined: either CC310/TINYCRYPT/MBED_TLS/PSA_CRYPTO"
+#if (defined(MCUBOOT_USE_TINYCRYPT) + defined(MCUBOOT_USE_CC310) + defined(MCUBOOT_USE_PSA_OR_MBED_TLS)) != 1
+#error "One crypto backend must be defined: either CC310/TINYCRYPT/MBED_TLS/PSA_CRYPTO"
 #endif
 
 #if defined(MCUBOOT_USE_TINYCRYPT)
-    #include <tinycrypt/ecc_dsa.h>
-    #include <tinycrypt/constants.h>
+#include <tinycrypt/ecc_dsa.h>
+#include <tinycrypt/constants.h>
 #endif /* MCUBOOT_USE_TINYCRYPT */
 
 #if defined(MCUBOOT_USE_CC310)
-    #include <cc310_glue.h>
+#include <cc310_glue.h>
 #endif /* MCUBOOT_USE_CC310 */
 
 #if defined(MCUBOOT_USE_PSA_CRYPTO)
-    #include <psa/crypto.h>
-    #include <string.h>
+#include <psa/crypto.h>
+#include <string.h>
 #elif defined(MCUBOOT_USE_MBED_TLS)
-    #include <mbedtls/ecdsa.h>
-    /* Indicate to the caller that the verify function needs the raw ASN.1
-     * signature, not a decoded one. */
-    #define MCUBOOT_ECDSA_NEED_ASN1_SIG
+#include <mbedtls/ecdsa.h>
+/* Indicate to the caller that the verify function needs the raw ASN.1
+ * signature, not a decoded one. */
+#define MCUBOOT_ECDSA_NEED_ASN1_SIG
 #endif /* MCUBOOT_USE_MBED_TLS */
 
 /*TODO: remove this after cypress port mbedtls to abstract crypto api */
@@ -76,12 +73,12 @@
 extern "C" {
 #endif
 
-#if (defined(MCUBOOT_USE_TINYCRYPT) || defined(MCUBOOT_USE_MBED_TLS) || \
-     defined(MCUBOOT_USE_CC310)) && !defined(MCUBOOT_USE_PSA_CRYPTO)
+#if (defined(MCUBOOT_USE_TINYCRYPT) || defined(MCUBOOT_USE_MBED_TLS) || defined(MCUBOOT_USE_CC310)) && \
+    !defined(MCUBOOT_USE_PSA_CRYPTO)
 /*
  * Declaring these like this adds NULL termination.
  */
-static const uint8_t ec_pubkey_oid[] = MBEDTLS_OID_EC_ALG_UNRESTRICTED;
+static const uint8_t ec_pubkey_oid[]    = MBEDTLS_OID_EC_ALG_UNRESTRICTED;
 static const uint8_t ec_secp256r1_oid[] = MBEDTLS_OID_EC_GRP_SECP256R1;
 
 /*
@@ -89,39 +86,45 @@ static const uint8_t ec_secp256r1_oid[] = MBEDTLS_OID_EC_GRP_SECP256R1;
  */
 static int bootutil_import_key(uint8_t **cp, uint8_t *end)
 {
-    size_t len;
+    size_t           len;
     mbedtls_asn1_buf alg;
     mbedtls_asn1_buf param;
 
-    if (mbedtls_asn1_get_tag(cp, end, &len,
-        MBEDTLS_ASN1_CONSTRUCTED | MBEDTLS_ASN1_SEQUENCE)) {
+    if (mbedtls_asn1_get_tag(cp, end, &len, MBEDTLS_ASN1_CONSTRUCTED | MBEDTLS_ASN1_SEQUENCE))
+    {
         return -1;
     }
     end = *cp + len;
 
     /* ECParameters (RFC5480) */
-    if (mbedtls_asn1_get_alg(cp, end, &alg, &param)) {
+    if (mbedtls_asn1_get_alg(cp, end, &alg, &param))
+    {
         return -2;
     }
     /* id-ecPublicKey (RFC5480) */
     if (alg.ASN1_CONTEXT_MEMBER(len) != sizeof(ec_pubkey_oid) - 1 ||
-        memcmp(alg.ASN1_CONTEXT_MEMBER(p), ec_pubkey_oid, sizeof(ec_pubkey_oid) - 1)) {
+        memcmp(alg.ASN1_CONTEXT_MEMBER(p), ec_pubkey_oid, sizeof(ec_pubkey_oid) - 1))
+    {
         return -3;
     }
     /* namedCurve (RFC5480) */
     if (param.ASN1_CONTEXT_MEMBER(len) != sizeof(ec_secp256r1_oid) - 1 ||
-        memcmp(param.ASN1_CONTEXT_MEMBER(p), ec_secp256r1_oid, sizeof(ec_secp256r1_oid) - 1)) {
+        memcmp(param.ASN1_CONTEXT_MEMBER(p), ec_secp256r1_oid, sizeof(ec_secp256r1_oid) - 1))
+    {
         return -4;
     }
     /* ECPoint (RFC5480) */
-    if (mbedtls_asn1_get_bitstring_null(cp, end, &len)) {
+    if (mbedtls_asn1_get_bitstring_null(cp, end, &len))
+    {
         return -6;
     }
-    if (*cp + len != end) {
+    if (*cp + len != end)
+    {
         return -7;
     }
 
-    if (len != 2 * NUM_ECC_BYTES + 1) {
+    if (len != 2 * NUM_ECC_BYTES + 1)
+    {
         return -8;
     }
 
@@ -139,13 +142,17 @@ static int bootutil_read_bigint(uint8_t i[NUM_ECC_BYTES], uint8_t **cp, uint8_t 
 {
     size_t len;
 
-    if (mbedtls_asn1_get_tag(cp, end, &len, MBEDTLS_ASN1_INTEGER)) {
+    if (mbedtls_asn1_get_tag(cp, end, &len, MBEDTLS_ASN1_INTEGER))
+    {
         return -3;
     }
 
-    if (len >= NUM_ECC_BYTES) {
+    if (len >= NUM_ECC_BYTES)
+    {
         memcpy(i, *cp + len - NUM_ECC_BYTES, NUM_ECC_BYTES);
-    } else {
+    }
+    else
+    {
         memset(i, 0, NUM_ECC_BYTES - len);
         memcpy(i + NUM_ECC_BYTES - len, *cp, len);
     }
@@ -158,31 +165,34 @@ static int bootutil_read_bigint(uint8_t i[NUM_ECC_BYTES], uint8_t **cp, uint8_t 
  */
 static int bootutil_decode_sig(uint8_t signature[NUM_ECC_BYTES * 2], uint8_t *cp, uint8_t *end)
 {
-    int rc;
+    int    rc;
     size_t len;
 
-    rc = mbedtls_asn1_get_tag(&cp, end, &len,
-                              MBEDTLS_ASN1_CONSTRUCTED | MBEDTLS_ASN1_SEQUENCE);
-    if (rc) {
+    rc = mbedtls_asn1_get_tag(&cp, end, &len, MBEDTLS_ASN1_CONSTRUCTED | MBEDTLS_ASN1_SEQUENCE);
+    if (rc)
+    {
         return -1;
     }
-    if (cp + len > end) {
+    if (cp + len > end)
+    {
         return -2;
     }
 
     rc = bootutil_read_bigint(signature, &cp, end);
-    if (rc) {
+    if (rc)
+    {
         return -3;
     }
     rc = bootutil_read_bigint(signature + NUM_ECC_BYTES, &cp, end);
-    if (rc) {
+    if (rc)
+    {
         return -4;
     }
     return 0;
 }
 #endif /* not MCUBOOT_ECDSA_NEED_ASN1_SIG */
 
-typedef uintptr_t bootutil_ecdsa_context;
+typedef uintptr_t  bootutil_ecdsa_context;
 static inline void bootutil_ecdsa_init(bootutil_ecdsa_context *ctx)
 {
     (void)ctx;
@@ -193,10 +203,8 @@ static inline void bootutil_ecdsa_drop(bootutil_ecdsa_context *ctx)
     (void)ctx;
 }
 
-static inline int bootutil_ecdsa_verify(bootutil_ecdsa_context *ctx,
-                                        uint8_t *pk, size_t pk_len,
-                                        uint8_t *hash, size_t hash_len,
-                                        uint8_t *sig, size_t sig_len)
+static inline int bootutil_ecdsa_verify(bootutil_ecdsa_context *ctx, uint8_t *pk, size_t pk_len, uint8_t *hash,
+                                        size_t hash_len, uint8_t *sig, size_t sig_len)
 {
     int rc;
     (void)ctx;
@@ -206,25 +214,27 @@ static inline int bootutil_ecdsa_verify(bootutil_ecdsa_context *ctx,
 
     uint8_t signature[2 * NUM_ECC_BYTES];
     rc = bootutil_decode_sig(signature, sig, sig + sig_len);
-    if (rc) {
+    if (rc)
+    {
         return -1;
     }
 
     /* Only support uncompressed keys. */
-    if (pk[0] != 0x04) {
+    if (pk[0] != 0x04)
+    {
         return -1;
     }
     pk++;
 
     rc = uECC_verify(pk, hash, BOOTUTIL_CRYPTO_ECDSA_P256_HASH_SIZE, signature, uECC_secp256r1());
-    if (rc != TC_CRYPTO_SUCCESS) {
+    if (rc != TC_CRYPTO_SUCCESS)
+    {
         return -1;
     }
     return 0;
 }
 
-static inline int bootutil_ecdsa_parse_public_key(bootutil_ecdsa_context *ctx,
-                                                  uint8_t **cp,uint8_t *end)
+static inline int bootutil_ecdsa_parse_public_key(bootutil_ecdsa_context *ctx, uint8_t **cp, uint8_t *end)
 {
     (void)ctx;
     return bootutil_import_key(cp, end);
@@ -232,7 +242,7 @@ static inline int bootutil_ecdsa_parse_public_key(bootutil_ecdsa_context *ctx,
 #endif /* MCUBOOT_USE_TINYCRYPT */
 
 #if defined(MCUBOOT_USE_CC310)
-typedef uintptr_t bootutil_ecdsa_context;
+typedef uintptr_t  bootutil_ecdsa_context;
 static inline void bootutil_ecdsa_init(bootutil_ecdsa_context *ctx)
 {
     (void)ctx;
@@ -243,10 +253,8 @@ static inline void bootutil_ecdsa_drop(bootutil_ecdsa_context *ctx)
     (void)ctx;
 }
 
-static inline int bootutil_ecdsa_verify(bootutil_ecdsa_context *ctx,
-                                        uint8_t *pk, size_t pk_len,
-                                        uint8_t *hash, size_t hash_len,
-                                        uint8_t *sig, size_t sig_len)
+static inline int bootutil_ecdsa_verify(bootutil_ecdsa_context *ctx, uint8_t *pk, size_t pk_len, uint8_t *hash,
+                                        size_t hash_len, uint8_t *sig, size_t sig_len)
 {
     (void)ctx;
     (void)pk_len;
@@ -254,7 +262,8 @@ static inline int bootutil_ecdsa_verify(bootutil_ecdsa_context *ctx,
     (void)hash_len;
 
     /* Only support uncompressed keys. */
-    if (pk[0] != 0x04) {
+    if (pk[0] != 0x04)
+    {
         return -1;
     }
     pk++;
@@ -262,8 +271,7 @@ static inline int bootutil_ecdsa_verify(bootutil_ecdsa_context *ctx,
     return cc310_ecdsa_verify_secp256r1(hash, pk, sig, BOOTUTIL_CRYPTO_ECDSA_P256_HASH_SIZE);
 }
 
-static inline int bootutil_ecdsa_parse_public_key(bootutil_ecdsa_context *ctx,
-                                                  uint8_t **cp,uint8_t *end)
+static inline int bootutil_ecdsa_parse_public_key(bootutil_ecdsa_context *ctx, uint8_t **cp, uint8_t *end)
 {
     (void)ctx;
     return bootutil_import_key(cp, end);
@@ -271,9 +279,10 @@ static inline int bootutil_ecdsa_parse_public_key(bootutil_ecdsa_context *ctx,
 #endif /* MCUBOOT_USE_CC310 */
 
 #if defined(MCUBOOT_USE_PSA_CRYPTO)
-typedef struct {
-    psa_key_id_t key_id;
-    size_t curve_byte_count;
+typedef struct
+{
+    psa_key_id_t    key_id;
+    size_t          curve_byte_count;
     psa_algorithm_t required_algorithm;
 } bootutil_ecdsa_context;
 
@@ -305,7 +314,7 @@ typedef struct {
 #define PUB_KEY_VAL_OFF (3)
 
 /* Computes the pointer to the idEcPublicKey OID from the base of the encoding */
-#define PUB_KEY_OID_OFFSET(p) (*p + PUB_KEY_LEN_OFF+1)
+#define PUB_KEY_OID_OFFSET(p) (*p + PUB_KEY_LEN_OFF + 1)
 
 /* Computes the pointer to the namedCurve OID from the base of the encoding */
 #define CURVE_TYPE_OID_OFFSET(p) PUB_KEY_OID_OFFSET(p) + sizeof(IdEcPublicKey)
@@ -323,8 +332,9 @@ typedef struct {
 static inline void get_public_key_from_rfc5280_encoding(uint8_t **p, size_t *size)
 {
     uint8_t *key_start = (*p) + (PUB_KEY_LEN_OFF + 1 + (*p)[PUB_KEY_LEN_OFF] + PUB_KEY_VAL_OFF);
-    *p = key_start;
-    *size = key_start[-2]-1; /* -2 from PUB_KEY_VAL_OFF to get the length, -1 to remove the ASN.1 padding byte count */
+    *p                 = key_start;
+    *size =
+        key_start[-2] - 1; /* -2 from PUB_KEY_VAL_OFF to get the length, -1 to remove the ASN.1 padding byte count */
 }
 
 /* This helper function parses a signature as specified in RFC3279 into a pair
@@ -336,9 +346,7 @@ static inline void get_public_key_from_rfc5280_encoding(uint8_t **p, size_t *siz
  *                               responsibility to ensure the buffer is big enough to
  *                               hold the parsed (r,s) pair.
  */
-static void parse_signature_from_rfc5480_encoding(const uint8_t *sig,
-                                                  size_t num_of_curve_bytes,
-                                                  uint8_t *r_s_pair)
+static void parse_signature_from_rfc5480_encoding(const uint8_t *sig, size_t num_of_curve_bytes, uint8_t *r_s_pair)
 {
     const uint8_t *sig_ptr = NULL;
 
@@ -351,27 +359,34 @@ static void parse_signature_from_rfc5480_encoding(const uint8_t *sig,
 
     /* Move r in place */
     size_t r_len = sig[3];
-    sig_ptr = &sig[4];
-    if (r_len >= num_of_curve_bytes) {
+    sig_ptr      = &sig[4];
+    if (r_len >= num_of_curve_bytes)
+    {
         sig_ptr = sig_ptr + r_len - num_of_curve_bytes;
         memcpy(&r_s_pair[0], sig_ptr, num_of_curve_bytes);
-        if(r_len % 2) {
+        if (r_len % 2)
+        {
             r_len--;
         }
-    } else {
+    }
+    else
+    {
         /* For encodings that reduce the size of r or s in case of zeros */
         memcpy(&r_s_pair[num_of_curve_bytes - r_len], sig_ptr, r_len);
     }
 
     /* Move s in place */
-    size_t s_len = sig_ptr[r_len+1]; /*  + 1 to skip SEQUENCE */
-    sig_ptr  = &sig_ptr[r_len+2];
-    if (s_len >= num_of_curve_bytes) {
+    size_t s_len = sig_ptr[r_len + 1]; /*  + 1 to skip SEQUENCE */
+    sig_ptr      = &sig_ptr[r_len + 2];
+    if (s_len >= num_of_curve_bytes)
+    {
         sig_ptr = sig_ptr + s_len - num_of_curve_bytes;
         memcpy(&r_s_pair[num_of_curve_bytes], sig_ptr, num_of_curve_bytes);
-    } else {
+    }
+    else
+    {
         /* For encodings that reduce the size of r or s in case of zeros */
-        memcpy(&r_s_pair[2*num_of_curve_bytes - s_len], sig_ptr, s_len);
+        memcpy(&r_s_pair[2 * num_of_curve_bytes - s_len], sig_ptr, s_len);
     }
 }
 
@@ -389,8 +404,8 @@ static const uint8_t Secp384r1[] = {0x06, 0x05, 0x2b, 0x81, 0x04, 0x00, 0x22};
 static inline void bootutil_ecdsa_init(bootutil_ecdsa_context *ctx)
 {
 #if !defined(MCUBOOT_BUILTIN_KEY)
-    ctx->key_id = PSA_KEY_ID_NULL;
-    ctx->curve_byte_count = 0;
+    ctx->key_id             = PSA_KEY_ID_NULL;
+    ctx->curve_byte_count   = 0;
     ctx->required_algorithm = 0;
 
 #else /* !MCUBOOT_BUILTIN_KEY */
@@ -400,11 +415,11 @@ static inline void bootutil_ecdsa_init(bootutil_ecdsa_context *ctx)
      */
     ctx->key_id++; /* Make sure it is not equal to 0. */
 #if defined(MCUBOOT_SIGN_EC256)
-    ctx->curve_byte_count = 32;
+    ctx->curve_byte_count   = 32;
     ctx->required_algorithm = PSA_ALG_SHA_256;
 #endif /* MCUBOOT_SIGN_EC256 */
 #if defined(MCUBOOT_SIGN_EC384)
-    ctx->curve_byte_count = 48;
+    ctx->curve_byte_count   = 48;
     ctx->required_algorithm = PSA_ALG_SHA_384;
 #endif /* MCUBOOT_SIGN_EC384 */
 #endif /* !MCUBOOT_BUILTIN_KEY */
@@ -412,7 +427,8 @@ static inline void bootutil_ecdsa_init(bootutil_ecdsa_context *ctx)
 
 static inline void bootutil_ecdsa_drop(bootutil_ecdsa_context *ctx)
 {
-    if (ctx->key_id != PSA_KEY_ID_NULL) {
+    if (ctx->key_id != PSA_KEY_ID_NULL)
+    {
         (void)psa_destroy_key(ctx->key_id);
     }
 }
@@ -426,29 +442,33 @@ static inline void bootutil_ecdsa_drop(bootutil_ecdsa_context *ctx)
  *     secp256r1 (prime256v1): 1.2.840.10045.3.1.7
  *     secp384r1: 1.3.132.0.34
  */
-static int bootutil_ecdsa_parse_public_key(bootutil_ecdsa_context *ctx,
-                                           uint8_t **cp, uint8_t *end)
+static int bootutil_ecdsa_parse_public_key(bootutil_ecdsa_context *ctx, uint8_t **cp, uint8_t *end)
 {
     psa_key_attributes_t key_attributes = psa_key_attributes_init();
-    size_t key_size;
+    size_t               key_size;
     (void)end;
 
     /* public key oid is valid */
-    if (memcmp(PUB_KEY_OID_OFFSET(cp), IdEcPublicKey, sizeof(IdEcPublicKey))) {
+    if (memcmp(PUB_KEY_OID_OFFSET(cp), IdEcPublicKey, sizeof(IdEcPublicKey)))
+    {
         return (int)PSA_ERROR_INVALID_ARGUMENT;
     }
 
 #if defined(MCUBOOT_SIGN_EC256)
-    if (!memcmp(CURVE_TYPE_OID_OFFSET(cp), Secp256r1, sizeof(Secp256r1))) {
-        ctx->curve_byte_count = 32;
+    if (!memcmp(CURVE_TYPE_OID_OFFSET(cp), Secp256r1, sizeof(Secp256r1)))
+    {
+        ctx->curve_byte_count   = 32;
         ctx->required_algorithm = PSA_ALG_SHA_256;
-    } else
+    }
+    else
 #endif /* MCUBOOT_SIGN_EC256 */
 #if defined(MCUBOOT_SIGN_EC384)
-    if (!memcmp(CURVE_TYPE_OID_OFFSET(cp), Secp384r1, sizeof(Secp384r1))) {
-        ctx->curve_byte_count = 48;
+        if (!memcmp(CURVE_TYPE_OID_OFFSET(cp), Secp384r1, sizeof(Secp384r1)))
+    {
+        ctx->curve_byte_count   = 48;
         ctx->required_algorithm = PSA_ALG_SHA_384;
-    } else
+    }
+    else
 #endif /* MCUBOOT_SIGN_EC384 */
     {
         return (int)PSA_ERROR_INVALID_ARGUMENT;
@@ -467,25 +487,23 @@ static int bootutil_ecdsa_parse_public_key(bootutil_ecdsa_context *ctx,
 /* Verify the signature against the provided hash. The signature gets parsed from
  * the encoding first, then PSA Crypto has a dedicated API for ECDSA verification
  */
-static inline int bootutil_ecdsa_verify(bootutil_ecdsa_context *ctx,
-                                        uint8_t *pk, size_t pk_len,
-                                        uint8_t *hash, size_t hlen,
-                                        uint8_t *sig, size_t slen)
+static inline int bootutil_ecdsa_verify(bootutil_ecdsa_context *ctx, uint8_t *pk, size_t pk_len, uint8_t *hash,
+                                        size_t hlen, uint8_t *sig, size_t slen)
 {
     (void)pk;
     (void)pk_len;
     (void)slen;
 
     uint8_t reformatted_signature[96] = {0}; /* Enough for P-384 signature sizes */
-    parse_signature_from_rfc5480_encoding(sig, ctx->curve_byte_count,reformatted_signature);
+    parse_signature_from_rfc5480_encoding(sig, ctx->curve_byte_count, reformatted_signature);
 
-    return (int) psa_verify_hash(ctx->key_id, PSA_ALG_ECDSA(ctx->required_algorithm),
-                                 hash, hlen, reformatted_signature, 2*ctx->curve_byte_count);
+    return (int)psa_verify_hash(ctx->key_id, PSA_ALG_ECDSA(ctx->required_algorithm), hash, hlen, reformatted_signature,
+                                2 * ctx->curve_byte_count);
 }
 #elif defined(MCUBOOT_USE_MBED_TLS)
 
 typedef mbedtls_ecdsa_context bootutil_ecdsa_context;
-static inline void bootutil_ecdsa_init(bootutil_ecdsa_context *ctx)
+static inline void            bootutil_ecdsa_init(bootutil_ecdsa_context *ctx)
 {
     mbedtls_ecdsa_init(ctx);
 }
@@ -501,53 +519,59 @@ static inline void bootutil_ecdsa_drop(bootutil_ecdsa_context *ctx)
  */
 static int bootutil_parse_eckey(bootutil_ecdsa_context *ctx, uint8_t **p, uint8_t *end)
 {
-    size_t len;
+    size_t           len;
     mbedtls_asn1_buf alg;
     mbedtls_asn1_buf param;
 
-    if (mbedtls_asn1_get_tag(p, end, &len,
-        MBEDTLS_ASN1_CONSTRUCTED | MBEDTLS_ASN1_SEQUENCE)) {
+    if (mbedtls_asn1_get_tag(p, end, &len, MBEDTLS_ASN1_CONSTRUCTED | MBEDTLS_ASN1_SEQUENCE))
+    {
         return -1;
     }
     end = *p + len;
 
-    if (mbedtls_asn1_get_alg(p, end, &alg, &param)) {
+    if (mbedtls_asn1_get_alg(p, end, &alg, &param))
+    {
         return -2;
     }
     if (alg.ASN1_CONTEXT_MEMBER(len) != sizeof(ec_pubkey_oid) - 1 ||
-      memcmp(alg.ASN1_CONTEXT_MEMBER(p), ec_pubkey_oid, sizeof(ec_pubkey_oid) - 1)) {
+        memcmp(alg.ASN1_CONTEXT_MEMBER(p), ec_pubkey_oid, sizeof(ec_pubkey_oid) - 1))
+    {
         return -3;
     }
-    if (param.ASN1_CONTEXT_MEMBER(len) != sizeof(ec_secp256r1_oid) - 1||
-      memcmp(param.ASN1_CONTEXT_MEMBER(p), ec_secp256r1_oid, sizeof(ec_secp256r1_oid) - 1)) {
+    if (param.ASN1_CONTEXT_MEMBER(len) != sizeof(ec_secp256r1_oid) - 1 ||
+        memcmp(param.ASN1_CONTEXT_MEMBER(p), ec_secp256r1_oid, sizeof(ec_secp256r1_oid) - 1))
+    {
         return -4;
     }
 
-    if (mbedtls_ecp_group_load(&ctx->grp, MBEDTLS_ECP_DP_SECP256R1)) {
+    if (mbedtls_ecp_group_load(&ctx->grp, MBEDTLS_ECP_DP_SECP256R1))
+    {
         return -5;
     }
 
-    if (mbedtls_asn1_get_bitstring_null(p, end, &len)) {
+    if (mbedtls_asn1_get_bitstring_null(p, end, &len))
+    {
         return -6;
     }
-    if (*p + len != end) {
+    if (*p + len != end)
+    {
         return -7;
     }
 
-    if (mbedtls_ecp_point_read_binary(&ctx->grp, &ctx->Q, *p, end - *p)) {
+    if (mbedtls_ecp_point_read_binary(&ctx->grp, &ctx->Q, *p, end - *p))
+    {
         return -8;
     }
 
-    if (mbedtls_ecp_check_pubkey(&ctx->grp, &ctx->Q)) {
+    if (mbedtls_ecp_check_pubkey(&ctx->grp, &ctx->Q))
+    {
         return -9;
     }
     return 0;
 }
 
-static inline int bootutil_ecdsa_verify(bootutil_ecdsa_context *ctx,
-                                        uint8_t *pk, size_t pk_len,
-                                        uint8_t *hash, size_t hash_len,
-                                        uint8_t *sig, size_t sig_len)
+static inline int bootutil_ecdsa_verify(bootutil_ecdsa_context *ctx, uint8_t *pk, size_t pk_len, uint8_t *hash,
+                                        size_t hash_len, uint8_t *sig, size_t sig_len)
 {
     (void)pk;
     (void)pk_len;
@@ -555,7 +579,8 @@ static inline int bootutil_ecdsa_verify(bootutil_ecdsa_context *ctx,
     /*
      * This is simplified, as the hash length is also 32 bytes.
      */
-    while (sig[sig_len - 1] == '\0') {
+    while (sig[sig_len - 1] == '\0')
+    {
         sig_len--;
     }
     return mbedtls_ecdsa_read_signature(&ctx, hash, hash_len, sig, sig_len);
@@ -563,10 +588,8 @@ static inline int bootutil_ecdsa_verify(bootutil_ecdsa_context *ctx,
 
 #else /* CY_MBEDTLS_HW_ACCELERATION */
 
-static inline int bootutil_ecdsa_verify(bootutil_ecdsa_context *ctx,
-                                        uint8_t *pk, size_t pk_len,
-                                        uint8_t *hash, size_t hash_len,
-                                        uint8_t *sig, size_t sig_len)
+static inline int bootutil_ecdsa_verify(bootutil_ecdsa_context *ctx, uint8_t *pk, size_t pk_len, uint8_t *hash,
+                                        size_t hash_len, uint8_t *sig, size_t sig_len)
 {
     int rc;
 
@@ -575,23 +598,26 @@ static inline int bootutil_ecdsa_verify(bootutil_ecdsa_context *ctx,
     (void)hash_len;
 
     rc = mbedtls_ecp_group_load(&ctx->MBEDTLS_CONTEXT_MEMBER(grp), MBEDTLS_ECP_DP_SECP256R1);
-    if (rc) {
+    if (rc)
+    {
         return -1;
     }
 
     rc = mbedtls_ecp_point_read_binary(&ctx->MBEDTLS_CONTEXT_MEMBER(grp), &ctx->MBEDTLS_CONTEXT_MEMBER(Q), pk, pk_len);
-    if (rc) {
+    if (rc)
+    {
         return -1;
     }
 
     rc = mbedtls_ecp_check_pubkey(&ctx->MBEDTLS_CONTEXT_MEMBER(grp), &ctx->MBEDTLS_CONTEXT_MEMBER(Q));
-    if (rc) {
+    if (rc)
+    {
         return -1;
     }
 
-    rc = mbedtls_ecdsa_read_signature(ctx, hash, BOOTUTIL_CRYPTO_ECDSA_P256_HASH_SIZE,
-                                      sig, sig_len);
-    if (rc) {
+    rc = mbedtls_ecdsa_read_signature(ctx, hash, BOOTUTIL_CRYPTO_ECDSA_P256_HASH_SIZE, sig, sig_len);
+    if (rc)
+    {
         return -1;
     }
 
@@ -600,8 +626,7 @@ static inline int bootutil_ecdsa_verify(bootutil_ecdsa_context *ctx,
 
 #endif /* CY_MBEDTLS_HW_ACCELERATION */
 
-static inline int bootutil_ecdsa_parse_public_key(bootutil_ecdsa_context *ctx,
-                                                  uint8_t **cp,uint8_t *end)
+static inline int bootutil_ecdsa_parse_public_key(bootutil_ecdsa_context *ctx, uint8_t **cp, uint8_t *end)
 {
     int rc;
 #ifdef CY_MBEDTLS_HW_ACCELERATION

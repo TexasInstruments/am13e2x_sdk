@@ -23,14 +23,11 @@
 #include <string.h>
 
 #include "mcuboot_config/mcuboot_config.h"
-
-/* TI Custom: Skip SHA crypto backend when using custom CMAC
- * See: MODIFICATIONS.md for custom CMAC implementation details
- */
-#ifndef MCUBOOT_USE_CUSTOM_CMAC
+#ifdef MCUBOOT_CMAC_128
+#include "bootutil/crypto/cmac.h"
+#else
 #include "bootutil/crypto/sha.h"
 #endif
-
 #ifdef MCUBOOT_HW_ROLLBACK_PROT
 #include "bootutil/security_cnt.h"
 #endif
@@ -56,18 +53,15 @@ static bool saved_bootinfo = false;
 static bool shared_memory_init_done;
 
 /* See in boot_record.h */
-int
-boot_add_data_to_shared_area(uint8_t        major_type,
-                             uint16_t       minor_type,
-                             size_t         size,
-                             const uint8_t *data)
+int boot_add_data_to_shared_area(uint8_t major_type, uint16_t minor_type, size_t size, const uint8_t *data)
 {
     struct shared_data_tlv_entry tlv_entry = {0};
-    struct shared_boot_data *boot_data;
-    uint16_t boot_data_size;
-    uintptr_t tlv_end, offset;
+    struct shared_boot_data     *boot_data;
+    uint16_t                     boot_data_size;
+    uintptr_t                    tlv_end, offset;
 
-    if (data == NULL) {
+    if (data == NULL)
+    {
         return SHARED_MEMORY_GEN_ERROR;
     }
 
@@ -76,11 +70,12 @@ boot_add_data_to_shared_area(uint8_t        major_type,
     /* Check whether first time to call this function. If does then initialise
      * shared data area.
      */
-    if (!shared_memory_init_done) {
+    if (!shared_memory_init_done)
+    {
         memset((void *)MCUBOOT_SHARED_DATA_BASE, 0, MCUBOOT_SHARED_DATA_SIZE);
         boot_data->header.tlv_magic   = SHARED_DATA_TLV_INFO_MAGIC;
         boot_data->header.tlv_tot_len = SHARED_DATA_HEADER_SIZE;
-        shared_memory_init_done = true;
+        shared_memory_init_done       = true;
     }
 
     /* Check whether TLV entry is already added.
@@ -92,11 +87,12 @@ boot_add_data_to_shared_area(uint8_t        major_type,
     /* Iterates over the TLV section looks for the same entry if found then
      * returns with error: SHARED_MEMORY_OVERWRITE
      */
-    while (offset < tlv_end) {
+    while (offset < tlv_end)
+    {
         /* Create local copy to avoid unaligned access */
         memcpy(&tlv_entry, (const void *)offset, SHARED_DATA_ENTRY_HEADER_SIZE);
-        if (GET_MAJOR(tlv_entry.tlv_type) == major_type &&
-            GET_MINOR(tlv_entry.tlv_type) == minor_type) {
+        if (GET_MAJOR(tlv_entry.tlv_type) == major_type && GET_MINOR(tlv_entry.tlv_type) == minor_type)
+        {
             return SHARED_MEMORY_OVERWRITE;
         }
 
@@ -107,13 +103,14 @@ boot_add_data_to_shared_area(uint8_t        major_type,
     tlv_entry.tlv_type = SET_TLV_TYPE(major_type, minor_type);
     tlv_entry.tlv_len  = size;
 
-    if (!boot_u16_safe_add(&boot_data_size, boot_data->header.tlv_tot_len,
-                           SHARED_DATA_ENTRY_SIZE(size))) {
+    if (!boot_u16_safe_add(&boot_data_size, boot_data->header.tlv_tot_len, SHARED_DATA_ENTRY_SIZE(size)))
+    {
         return SHARED_MEMORY_GEN_ERROR;
     }
 
     /* Verify overflow of shared area */
-    if (boot_data_size > MCUBOOT_SHARED_DATA_SIZE) {
+    if (boot_data_size > MCUBOOT_SHARED_DATA_SIZE)
+    {
         return SHARED_MEMORY_OVERFLOW;
     }
 
@@ -132,23 +129,19 @@ boot_add_data_to_shared_area(uint8_t        major_type,
 
 #ifdef MCUBOOT_MEASURED_BOOT
 /* See in boot_record.h */
-int
-boot_save_boot_status(uint8_t sw_module,
-                      const struct image_header *hdr,
-                      const struct flash_area *fap)
+int boot_save_boot_status(uint8_t sw_module, const struct image_header *hdr, const struct flash_area *fap)
 {
-
     struct image_tlv_iter it;
-    uint32_t offset;
-    uint16_t len;
-    uint16_t type;
-    uint16_t ias_minor;
-    size_t record_len = 0;
-    uint8_t image_hash[IMAGE_HASH_SIZE];
-    uint8_t buf[MAX_BOOT_RECORD_SZ];
-    bool boot_record_found = false;
-    bool hash_found = false;
-    int rc;
+    uint32_t              offset;
+    uint16_t              len;
+    uint16_t              type;
+    uint16_t              ias_minor;
+    size_t                record_len = 0;
+    uint8_t               image_hash[IMAGE_HASH_SIZE];
+    uint8_t               buf[MAX_BOOT_RECORD_SZ];
+    bool                  boot_record_found = false;
+    bool                  hash_found        = false;
+    int                   rc;
 
     /* Manifest data is concatenated to the end of the image.
      * It is encoded in TLV format.
@@ -158,40 +151,51 @@ boot_save_boot_status(uint8_t sw_module,
 #endif
 
     rc = bootutil_tlv_iter_begin(&it, hdr, fap, IMAGE_TLV_ANY, false);
-    if (rc) {
+    if (rc)
+    {
         return -1;
     }
 
     /* Traverse through the TLV area to find the boot record
      * and image hash TLVs.
      */
-    while (true) {
+    while (true)
+    {
         rc = bootutil_tlv_iter_next(&it, &offset, &len, &type);
-        if (rc < 0) {
+        if (rc < 0)
+        {
             return -1;
-        } else if (rc > 0) {
+        }
+        else if (rc > 0)
+        {
             break;
         }
 
-        if (type == IMAGE_TLV_BOOT_RECORD) {
-            if (len > sizeof(buf)) {
+        if (type == IMAGE_TLV_BOOT_RECORD)
+        {
+            if (len > sizeof(buf))
+            {
                 return -1;
             }
             rc = flash_area_read(fap, offset, buf, len);
-            if (rc) {
+            if (rc)
+            {
                 return -1;
             }
 
-            record_len = len;
+            record_len        = len;
             boot_record_found = true;
-
-        } else if (type == EXPECTED_HASH_TLV) {
+        }
+        else if (type == EXPECTED_HASH_TLV)
+        {
             /* Get the image's hash value from the manifest section. */
-            if (len > sizeof(image_hash)) {
+            if (len > sizeof(image_hash))
+            {
                 return -1;
             }
             rc = flash_area_read(fap, offset, image_hash, len);
-            if (rc) {
+            if (rc)
+            {
                 return -1;
             }
 
@@ -206,15 +210,17 @@ boot_save_boot_status(uint8_t sw_module,
         }
     }
 
-    if (!boot_record_found || !hash_found) {
+    if (!boot_record_found || !hash_found)
+    {
         return -1;
     }
 
     /* Ensure that we have enough in the record for the hash.  This
      * prevents an underflow in the calculation below.
      */
-    if (record_len < sizeof(image_hash)) {
-	return -1;
+    if (record_len < sizeof(image_hash))
+    {
+        return -1;
     }
 
     /* Update the measurement value (hash of the image) data item in the
@@ -233,11 +239,9 @@ boot_save_boot_status(uint8_t sw_module,
 
     /* Add the CBOR encoded boot record to the shared data area. */
     ias_minor = SET_IAS_MINOR(sw_module, SW_BOOT_RECORD);
-    rc = boot_add_data_to_shared_area(TLV_MAJOR_IAS,
-                                      ias_minor,
-                                      record_len,
-                                      buf);
-    if (rc != SHARED_MEMORY_OK) {
+    rc        = boot_add_data_to_shared_area(TLV_MAJOR_IAS, ias_minor, record_len, buf);
+    if (rc != SHARED_MEMORY_OK)
+    {
         return rc;
     }
 
@@ -246,8 +250,8 @@ boot_save_boot_status(uint8_t sw_module,
 #endif /* MCUBOOT_MEASURED_BOOT */
 
 #ifdef MCUBOOT_DATA_SHARING_BOOTINFO
-int boot_save_shared_data(const struct image_header *hdr, const struct flash_area *fap,
-                          const uint8_t slot, const struct image_max_size *max_app_sizes)
+int boot_save_shared_data(const struct image_header *hdr, const struct flash_area *fap, const uint8_t slot,
+                          const struct image_max_size *max_app_sizes)
 {
     int rc;
 #if !defined(MCUBOOT_SINGLE_APPLICATION_SLOT)
@@ -321,59 +325,56 @@ int boot_save_shared_data(const struct image_header *hdr, const struct flash_are
     };
 #endif
 
-    if (saved_bootinfo) {
+    if (saved_bootinfo)
+    {
         /* Boot info has already been saved, nothing to do */
         return 0;
     }
 
     /* Write out all fields */
-    rc = boot_add_data_to_shared_area(TLV_MAJOR_BLINFO, BLINFO_MODE,
-                                      sizeof(mode), &mode);
+    rc = boot_add_data_to_shared_area(TLV_MAJOR_BLINFO, BLINFO_MODE, sizeof(mode), &mode);
 
-    if (!rc) {
-        rc = boot_add_data_to_shared_area(TLV_MAJOR_BLINFO,
-                                          BLINFO_SIGNATURE_TYPE,
-                                          sizeof(signature_type),
+    if (!rc)
+    {
+        rc = boot_add_data_to_shared_area(TLV_MAJOR_BLINFO, BLINFO_SIGNATURE_TYPE, sizeof(signature_type),
                                           &signature_type);
     }
 
-    if (!rc) {
-        rc = boot_add_data_to_shared_area(TLV_MAJOR_BLINFO,
-                                          BLINFO_RECOVERY,
-                                          sizeof(recovery), &recovery);
+    if (!rc)
+    {
+        rc = boot_add_data_to_shared_area(TLV_MAJOR_BLINFO, BLINFO_RECOVERY, sizeof(recovery), &recovery);
     }
 
 #if !defined(MCUBOOT_SINGLE_APPLICATION_SLOT)
-    if (!rc) {
-        rc = boot_add_data_to_shared_area(TLV_MAJOR_BLINFO,
-                                          BLINFO_RUNNING_SLOT,
-                                          sizeof(slot), (void *)&slot);
+    if (!rc)
+    {
+        rc = boot_add_data_to_shared_area(TLV_MAJOR_BLINFO, BLINFO_RUNNING_SLOT, sizeof(slot), (void *)&slot);
     }
 #endif
 
 #if defined(MCUBOOT_VERSION_AVAILABLE)
-    if (!rc) {
-        rc = boot_add_data_to_shared_area(TLV_MAJOR_BLINFO,
-                                          BLINFO_BOOTLOADER_VERSION,
-                                          sizeof(mcuboot_version),
+    if (!rc)
+    {
+        rc = boot_add_data_to_shared_area(TLV_MAJOR_BLINFO, BLINFO_BOOTLOADER_VERSION, sizeof(mcuboot_version),
                                           (void *)&mcuboot_version);
     }
 #endif
 
 #if !defined(MCUBOOT_SINGLE_APPLICATION_SLOT) && defined(MCUBOOT_HW_ROLLBACK_PROT)
     image = 0;
-    while (image < BOOT_IMAGE_NUMBER && !rc) {
+    while (image < BOOT_IMAGE_NUMBER && !rc)
+    {
         FIH_CALL(boot_nv_security_counter_get, fih_rc, image, &security_cnt);
-        if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS)) {
+        if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS))
+        {
             /* Some platforms support only a single security counter. */
             continue;
         }
 
-        rc = boot_add_data_to_shared_area(TLV_MAJOR_BLINFO,
-                                          BLINFO_SECURITY_COUNTER_IMAGE_0 + image,
-                                          sizeof(security_cnt),
-                                          (void *)&security_cnt);
-        if (!rc) {
+        rc = boot_add_data_to_shared_area(TLV_MAJOR_BLINFO, BLINFO_SECURITY_COUNTER_IMAGE_0 + image,
+                                          sizeof(security_cnt), (void *)&security_cnt);
+        if (!rc)
+        {
             break;
         }
         ++image;
@@ -382,13 +383,15 @@ int boot_save_shared_data(const struct image_header *hdr, const struct flash_are
 
 #if !defined(MCUBOOT_SINGLE_APPLICATION_SLOT)
     image = 0;
-    while (image < BOOT_IMAGE_NUMBER && !rc) {
-        if (max_app_sizes[image].calculated == true) {
-            rc = boot_add_data_to_shared_area(TLV_MAJOR_BLINFO,
-                                              (BLINFO_MAX_APPLICATION_SIZE + image),
+    while (image < BOOT_IMAGE_NUMBER && !rc)
+    {
+        if (max_app_sizes[image].calculated == true)
+        {
+            rc = boot_add_data_to_shared_area(TLV_MAJOR_BLINFO, (BLINFO_MAX_APPLICATION_SIZE + image),
                                               sizeof(max_app_sizes[image].max_size),
                                               (void *)&max_app_sizes[image].max_size);
-            if (!rc) {
+            if (!rc)
+            {
                 break;
             }
         }
@@ -397,7 +400,8 @@ int boot_save_shared_data(const struct image_header *hdr, const struct flash_are
     }
 #endif
 
-    if (!rc) {
+    if (!rc)
+    {
         saved_bootinfo = true;
     }
 

@@ -39,11 +39,9 @@ BOOT_LOG_MODULE_DECLARE(mcuboot);
 #include "bootutil/crypto/ecdsa.h"
 
 #if !defined(MCUBOOT_BUILTIN_KEY)
-fih_ret
-bootutil_verify_sig(uint8_t *hash, uint32_t hlen, uint8_t *sig, size_t slen,
-                    uint8_t key_id)
+fih_ret bootutil_verify_sig(uint8_t *hash, uint32_t hlen, uint8_t *sig, size_t slen, uint8_t key_id)
 {
-    int rc;
+    int                    rc;
     bootutil_ecdsa_context ctx;
     FIH_DECLARE(fih_rc, FIH_FAILURE);
     uint8_t *pubkey;
@@ -52,17 +50,19 @@ bootutil_verify_sig(uint8_t *hash, uint32_t hlen, uint8_t *sig, size_t slen,
     BOOT_LOG_DBG("bootutil_verify_sig: ECDSA builtin key %d", key_id);
 
     pubkey = (uint8_t *)bootutil_keys[key_id].key;
-    end = pubkey + *bootutil_keys[key_id].len;
+    end    = pubkey + *bootutil_keys[key_id].len;
     bootutil_ecdsa_init(&ctx);
 
     rc = bootutil_ecdsa_parse_public_key(&ctx, &pubkey, end);
-    if (rc) {
+    if (rc)
+    {
         goto out;
     }
 
-    rc = bootutil_ecdsa_verify(&ctx, pubkey, end-pubkey, hash, hlen, sig, slen);
+    rc     = bootutil_ecdsa_verify(&ctx, pubkey, end - pubkey, hash, hlen, sig, slen);
     fih_rc = fih_ret_encode_zero_equality(rc);
-    if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS)) {
+    if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS))
+    {
         FIH_SET(fih_rc, FIH_FAILURE);
     }
 
@@ -71,12 +71,10 @@ out:
 
     FIH_RET(fih_rc);
 }
-#else /* !MCUBOOT_BUILTIN_KEY */
-fih_ret
-bootutil_verify_sig(uint8_t *hash, uint32_t hlen, uint8_t *sig, size_t slen,
-                    uint8_t key_id)
+#else  /* !MCUBOOT_BUILTIN_KEY */
+fih_ret bootutil_verify_sig(uint8_t *hash, uint32_t hlen, uint8_t *sig, size_t slen, uint8_t key_id)
 {
-    int rc;
+    int                    rc;
     bootutil_ecdsa_context ctx;
     FIH_DECLARE(fih_rc, FIH_FAILURE);
 
@@ -87,9 +85,10 @@ bootutil_verify_sig(uint8_t *hash, uint32_t hlen, uint8_t *sig, size_t slen,
     bootutil_ecdsa_init(&ctx);
 
     /* The public key pointer and key size can be omitted. */
-    rc = bootutil_ecdsa_verify(&ctx, NULL, 0, hash, hlen, sig, slen);
+    rc     = bootutil_ecdsa_verify(&ctx, NULL, 0, hash, hlen, sig, slen);
     fih_rc = fih_ret_encode_zero_equality(rc);
-    if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS)) {
+    if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS))
+    {
         FIH_SET(fih_rc, FIH_FAILURE);
     }
 

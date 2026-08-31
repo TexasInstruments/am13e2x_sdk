@@ -58,7 +58,7 @@
 
 #if defined(MCUBOOT_FIH_PROFILE_HIGH)
 
-#define FIH_ENABLE_DELAY         /* Requires an entropy source */
+#define FIH_ENABLE_DELAY /* Requires an entropy source */
 #define FIH_ENABLE_DOUBLE_VARS
 #define FIH_ENABLE_GLOBAL_FAIL
 #define FIH_ENABLE_CFI
@@ -82,7 +82,6 @@
 #include "fault_injection_hardening_delay_rng.h"
 #endif /* FIH_ENABLE_DELAY */
 
-
 #ifdef __cplusplus
 extern "C" {
 #endif /* __cplusplus */
@@ -93,13 +92,13 @@ extern "C" {
 #ifndef MCUBOOT_FIH_PROFILE_OFF
 #define FIH_POSITIVE_VALUE 0x1AAAAAAA
 #define FIH_NEGATIVE_VALUE 0x15555555
-#define FIH_CONST1 0x1FCDEA88
-#define FIH_CONST2 0x19C1F6E1
+#define FIH_CONST1         0x1FCDEA88
+#define FIH_CONST2         0x19C1F6E1
 #else
 #define FIH_POSITIVE_VALUE 0
 #define FIH_NEGATIVE_VALUE -1
-#define FIH_CONST1 1
-#define FIH_CONST2 1
+#define FIH_CONST1         1
+#define FIH_CONST2         1
 #endif
 
 /* A volatile mask is used to prevent compiler optimization - the mask is xored
@@ -115,7 +114,8 @@ extern "C" {
  * XORed with the mask.
  */
 extern volatile int _fih_mask;
-typedef volatile struct {
+typedef volatile struct
+{
     volatile int val;
     volatile int msk;
 } fih_int;
@@ -137,12 +137,14 @@ extern fih_ret FIH_BOOT_HOOK_REGULAR;
 /* Global failure handler - more resistant to unlooping. noinline and used are
  * used to prevent optimization
  */
-__attribute__((noinline)) __attribute__((used)) __attribute__((noreturn))
-void fih_panic_loop(void);
+__attribute__((noinline)) __attribute__((used)) __attribute__((noreturn)) void fih_panic_loop(void);
 #define FIH_PANIC fih_panic_loop()
 #else
-#define FIH_PANIC while (1) {}
-#endif  /* FIH_ENABLE_GLOBAL_FAIL */
+#define FIH_PANIC \
+    while (1)     \
+    {             \
+    }
+#endif /* FIH_ENABLE_GLOBAL_FAIL */
 
 /* NOTE: For functions to be inlined outside their compilation unit they have to
  * have the body in the header file. This is required as function calls are easy
@@ -151,16 +153,16 @@ void fih_panic_loop(void);
 #ifdef FIH_ENABLE_DELAY
 
 /* Delaying logic, with randomness from a CSPRNG */
-__attribute__((always_inline)) inline
-int fih_delay(void)
+__attribute__((always_inline)) inline int fih_delay(void)
 {
     unsigned char delay;
-    int foo = 0;
-    volatile int rc;
+    int           foo = 0;
+    volatile int  rc;
 
     delay = fih_delay_random_uchar();
 
-    for (volatile int i = 0; i < delay; i++) {
+    for (volatile int i = 0; i < delay; i++)
+    {
         foo++;
     }
 
@@ -174,14 +176,12 @@ int fih_delay(void)
 
 #else
 
-__attribute__((always_inline)) inline
-int fih_delay_init(void)
+__attribute__((always_inline)) inline int fih_delay_init(void)
 {
     return 1;
 }
 
-__attribute__((always_inline)) inline
-int fih_delay(void)
+__attribute__((always_inline)) inline int fih_delay(void)
 {
     return 1;
 }
@@ -189,78 +189,77 @@ int fih_delay(void)
 
 #ifdef FIH_ENABLE_DOUBLE_VARS
 
-__attribute__((always_inline)) inline
-void fih_int_validate(fih_int x)
+__attribute__((always_inline)) inline void fih_int_validate(fih_int x)
 {
-    if (x.val != (x.msk ^ _fih_mask)) {
+    if (x.val != (x.msk ^ _fih_mask))
+    {
         FIH_PANIC;
     }
 }
 
 /* Convert a fih_int to an int. Validate for tampering. */
-__attribute__((always_inline)) inline
-int fih_int_decode(fih_int x)
+__attribute__((always_inline)) inline int fih_int_decode(fih_int x)
 {
     fih_int_validate(x);
     return x.val;
 }
 
 /* Convert an int to a fih_int, can be used to encode specific error codes. */
-__attribute__((always_inline)) inline
-fih_int fih_int_encode(int x)
+__attribute__((always_inline)) inline fih_int fih_int_encode(int x)
 {
     fih_int ret = {x, x ^ _fih_mask};
     return ret;
 }
 
 /* Standard equality. If A == B then 1, else 0 */
-#define FIH_EQ(x, y) ((x == y) && fih_delay() && !(y != x))
+#define FIH_EQ(x, y)     ((x == y) && fih_delay() && !(y != x))
 #define FIH_NOT_EQ(x, y) ((x != y) || !fih_delay() || !(y == x))
-#define FIH_SET(x, y) x = y; if(fih_delay() && (x != y)) FIH_PANIC
+#define FIH_SET(x, y)            \
+    x = y;                       \
+    if (fih_delay() && (x != y)) \
+    FIH_PANIC
 
 #else
 
 /* NOOP */
-__attribute__((always_inline)) inline
-void fih_int_validate(fih_int x)
+__attribute__((always_inline)) inline void fih_int_validate(fih_int x)
 {
-    (void) x;
+    (void)x;
     return;
 }
 
 /* NOOP */
-__attribute__((always_inline)) inline
-int fih_int_decode(fih_int x)
+__attribute__((always_inline)) inline int fih_int_decode(fih_int x)
 {
     return x;
 }
 
 /* NOOP */
-__attribute__((always_inline)) inline
-fih_int fih_int_encode(int x)
+__attribute__((always_inline)) inline fih_int fih_int_encode(int x)
 {
     return x;
 }
 
-#define FIH_EQ(x, y) (x == y)
+#define FIH_EQ(x, y)     (x == y)
 #define FIH_NOT_EQ(x, y) (x != y)
-#define FIH_SET(x, y) x = y
+#define FIH_SET(x, y)    x = y
 
 #endif /* FIH_ENABLE_DOUBLE_VARS */
 
-#define FIH_DECLARE(var, val) \
-    fih_ret FIH_SET(var, val)
+#define FIH_DECLARE(var, val) fih_ret FIH_SET(var, val)
 
 /* C has a common return pattern where 0 is a correct value and all others are
  * errors. This function converts 0 to FIH_SUCCESS and any other number to a
  * value that is not FIH_SUCCESS
  */
-__attribute__((always_inline)) inline
-fih_ret fih_ret_encode_zero_equality(int x)
+__attribute__((always_inline)) inline fih_ret fih_ret_encode_zero_equality(int x)
 {
-    if (x) {
+    if (x)
+    {
         return FIH_FAILURE;
-    } else {
+    }
+    else
+    {
         return FIH_SUCCESS;
     }
 }
@@ -270,18 +269,21 @@ extern fih_int _fih_cfi_ctr;
 #endif /* FIH_ENABLE_CFI */
 
 fih_int fih_cfi_get_and_increment(void);
-void fih_cfi_validate(fih_int saved);
-void fih_cfi_decrement(void);
+void    fih_cfi_validate(fih_int saved);
+void    fih_cfi_decrement(void);
 
 /* Label for interacting with FIH testing tool. Can be parsed from the elf file
  * after compilation. Does not require debug symbols.
  */
 #if defined(__ICCARM__)
-#define FIH_LABEL(str, lin, cnt) __asm volatile ("FIH_LABEL_" str "_" #lin "_" #cnt ":" ::);
+#define FIH_LABEL(str, lin, cnt) __asm volatile("FIH_LABEL_" str "_" #lin "_" #cnt ":" ::);
 #elif defined(__APPLE__)
-#define FIH_LABEL(str) do {} while (0)
+#define FIH_LABEL(str) \
+    do                 \
+    {                  \
+    } while (0)
 #else
-#define FIH_LABEL(str) __asm volatile ("FIH_LABEL_" str "_%=:" ::);
+#define FIH_LABEL(str) __asm volatile("FIH_LABEL_" str "_%=:" ::);
 #endif
 
 /* Main FIH calling macro. return variable is second argument. Does some setup
@@ -302,30 +304,34 @@ void fih_cfi_decrement(void);
 #if defined(__ICCARM__)
 #define FIH_CALL(f, ret, ...) FIH_CALL2(f, ret, __LINE__, __COUNTER__, __VA_ARGS__)
 
-#define FIH_CALL2(f, ret, l, c, ...) \
-    do { \
-        FIH_LABEL("FIH_CALL_START", l, c);        \
-        FIH_CFI_PRECALL_BLOCK; \
-        ret = FIH_FAILURE; \
-        if (fih_delay()) { \
-            ret = f(__VA_ARGS__); \
-        } \
-        FIH_CFI_POSTCALL_BLOCK; \
-        FIH_LABEL("FIH_CALL_END", l, c);          \
+#define FIH_CALL2(f, ret, l, c, ...)       \
+    do                                     \
+    {                                      \
+        FIH_LABEL("FIH_CALL_START", l, c); \
+        FIH_CFI_PRECALL_BLOCK;             \
+        ret = FIH_FAILURE;                 \
+        if (fih_delay())                   \
+        {                                  \
+            ret = f(__VA_ARGS__);          \
+        }                                  \
+        FIH_CFI_POSTCALL_BLOCK;            \
+        FIH_LABEL("FIH_CALL_END", l, c);   \
     } while (0)
 
 #else
 
-#define FIH_CALL(f, ret, ...) \
-    do { \
+#define FIH_CALL(f, ret, ...)        \
+    do                               \
+    {                                \
         FIH_LABEL("FIH_CALL_START"); \
-        FIH_CFI_PRECALL_BLOCK; \
-        ret = FIH_FAILURE; \
-        if (fih_delay()) { \
-            ret = f(__VA_ARGS__); \
-        } \
-        FIH_CFI_POSTCALL_BLOCK; \
-        FIH_LABEL("FIH_CALL_END"); \
+        FIH_CFI_PRECALL_BLOCK;       \
+        ret = FIH_FAILURE;           \
+        if (fih_delay())             \
+        {                            \
+            ret = f(__VA_ARGS__);    \
+        }                            \
+        FIH_CFI_POSTCALL_BLOCK;      \
+        FIH_LABEL("FIH_CALL_END");   \
     } while (0)
 #endif
 
@@ -333,12 +339,12 @@ void fih_cfi_decrement(void);
  * FIH_CALL then you need to do a FIH_RET else the state machine will detect
  * tampering and panic.
  */
-#define FIH_RET(ret) \
-    do { \
+#define FIH_RET(ret)    \
+    do                  \
+    {                   \
         FIH_CFI_PRERET; \
-        return ret; \
+        return ret;     \
     } while (0)
-
 
 #ifdef FIH_ENABLE_CFI
 /* Macro wrappers for functions - Even when the functions have zero body this
@@ -350,19 +356,16 @@ void fih_cfi_decrement(void);
  * function in order to decrement the counter, so the function must have been
  * called.
  */
-#define FIH_CFI_PRECALL_BLOCK \
-    fih_int _fih_cfi_saved_value = fih_cfi_get_and_increment()
+#define FIH_CFI_PRECALL_BLOCK fih_int _fih_cfi_saved_value = fih_cfi_get_and_increment()
 
-#define FIH_CFI_POSTCALL_BLOCK \
-        fih_cfi_validate(_fih_cfi_saved_value)
+#define FIH_CFI_POSTCALL_BLOCK fih_cfi_validate(_fih_cfi_saved_value)
 
-#define FIH_CFI_PRERET \
-        fih_cfi_decrement()
+#define FIH_CFI_PRERET fih_cfi_decrement()
 #else
 #define FIH_CFI_PRECALL_BLOCK
 #define FIH_CFI_POSTCALL_BLOCK
 #define FIH_CFI_PRERET
-#endif  /* FIH_ENABLE_CFI */
+#endif /* FIH_ENABLE_CFI */
 
 #ifdef __cplusplus
 }

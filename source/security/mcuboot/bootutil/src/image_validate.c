@@ -37,14 +37,12 @@
 #include <flash_map_backend/flash_map_backend.h>
 
 #include "bootutil/image.h"
-#include "bootutil/sign_key.h"
-
-/* TI Custom: Skip SHA crypto backend when using custom CMAC
- * See: MODIFICATIONS.md for custom CMAC implementation details
- */
-#ifndef MCUBOOT_USE_CUSTOM_CMAC
+#ifdef MCUBOOT_CMAC_128
+#include "bootutil/crypto/cmac.h"
+#else
 #include "bootutil/crypto/sha.h"
 #endif
+#include "bootutil/sign_key.h"
 #include "bootutil/security_cnt.h"
 #include "bootutil/fault_injection_hardening.h"
 
@@ -67,40 +65,47 @@ BOOT_LOG_MODULE_DECLARE(mcuboot);
  * call.  List the type of TLV we are expecting.  If we aren't
  * configured for any signature, don't define this macro.
  */
-#if (defined(MCUBOOT_SIGN_RSA)      + \
-     defined(MCUBOOT_SIGN_EC256)    + \
-     defined(MCUBOOT_SIGN_EC384)    + \
+#if (defined(MCUBOOT_SIGN_RSA) + defined(MCUBOOT_SIGN_EC256) + defined(MCUBOOT_SIGN_EC384) + \
      defined(MCUBOOT_SIGN_ED25519)) > 1
 #error "Only a single signature type is supported!"
 #endif
 
 #if defined(MCUBOOT_SIGN_RSA)
-#    if MCUBOOT_SIGN_RSA_LEN == 2048
-#        define EXPECTED_SIG_TLV IMAGE_TLV_RSA2048_PSS
-#    elif MCUBOOT_SIGN_RSA_LEN == 3072
-#        define EXPECTED_SIG_TLV IMAGE_TLV_RSA3072_PSS
-#    else
-#        error "Unsupported RSA signature length"
-#    endif
-#    define SIG_BUF_SIZE (MCUBOOT_SIGN_RSA_LEN / 8)
-#    define EXPECTED_SIG_LEN(x) ((x) == SIG_BUF_SIZE) /* 2048 bits */
-#elif defined(MCUBOOT_SIGN_EC256) || \
-      defined(MCUBOOT_SIGN_EC384) || \
-      defined(MCUBOOT_SIGN_EC)
-#    define EXPECTED_SIG_TLV IMAGE_TLV_ECDSA_SIG
-#    define SIG_BUF_SIZE 128
-#    define EXPECTED_SIG_LEN(x) (1) /* always true, ASN.1 will validate */
-#elif defined(MCUBOOT_SIGN_ED25519)
-#    define EXPECTED_SIG_TLV IMAGE_TLV_ED25519
-#    define SIG_BUF_SIZE 64
-#    define EXPECTED_SIG_LEN(x) ((x) == SIG_BUF_SIZE)
+#if MCUBOOT_SIGN_RSA_LEN == 2048
+#define EXPECTED_SIG_TLV IMAGE_TLV_RSA2048_PSS
+#elif MCUBOOT_SIGN_RSA_LEN == 3072
+#define EXPECTED_SIG_TLV IMAGE_TLV_RSA3072_PSS
 #else
-#    define SIG_BUF_SIZE 32 /* no signing, sha256 digest only */
+#error "Unsupported RSA signature length"
+#endif
+#define SIG_BUF_SIZE        (MCUBOOT_SIGN_RSA_LEN / 8)
+#define EXPECTED_SIG_LEN(x) ((x) == SIG_BUF_SIZE) /* 2048 bits */
+#elif defined(MCUBOOT_SIGN_EC256) || defined(MCUBOOT_SIGN_EC384) || defined(MCUBOOT_SIGN_EC)
+#define EXPECTED_SIG_TLV    IMAGE_TLV_ECDSA_SIG
+#define SIG_BUF_SIZE        128
+#define EXPECTED_SIG_LEN(x) (1) /* always true, ASN.1 will validate */
+#elif defined(MCUBOOT_SIGN_ED25519)
+#define EXPECTED_SIG_TLV    IMAGE_TLV_ED25519
+#define SIG_BUF_SIZE        64
+#define EXPECTED_SIG_LEN(x) ((x) == SIG_BUF_SIZE)
+#else
+#define SIG_BUF_SIZE 32 /* no signing, sha256 digest only */
 #endif
 
-#if (defined(MCUBOOT_HW_KEY)       + \
-     defined(MCUBOOT_BUILTIN_KEY)) > 1
+#if (defined(MCUBOOT_HW_KEY) + defined(MCUBOOT_BUILTIN_KEY)) > 1
 #error "Please use either MCUBOOT_HW_KEY or the MCUBOOT_BUILTIN_KEY feature."
+#endif
+
+#if defined(MCUBOOT_CMAC_128) && defined(EXPECTED_SIG_TLV) && !defined(MCUBOOT_SIGN_PURE)
+#error "When MCUBOOT_CMAC_128 is defined with EXPECTED_SIG_TLV, MCUBOOT_SIGN_PURE must be defined"
+#endif
+
+#if defined(EXPECTED_HASH_TLV) && defined(EXPECTED_SIG_TLV) && defined(MCUBOOT_SIGN_PURE)
+#error "When EXPECTED_HASH_TLV is defined with EXPECTED_SIG_TLV, MCUBOOT_SIGN_PURE cannot be defined"
+#endif
+
+#if defined(MCUBOOT_SIGN_PURE) && !defined(EXPECTED_SIG_TLV)
+#error "MCUBOOT_SIGN_PURE requires EXPECTED_SIG_TLV to be defined"
 #endif
 
 #ifdef EXPECTED_SIG_TLV
@@ -108,15 +113,15 @@ BOOT_LOG_MODULE_DECLARE(mcuboot);
 #if !defined(MCUBOOT_BUILTIN_KEY)
 #if !defined(MCUBOOT_HW_KEY)
 /* The key TLV contains the hash of the public key. */
-#   define EXPECTED_KEY_TLV     IMAGE_TLV_KEYHASH
-#   define KEY_BUF_SIZE         IMAGE_HASH_SIZE
+#define EXPECTED_KEY_TLV IMAGE_TLV_KEYHASH
+#define KEY_BUF_SIZE     IMAGE_HASH_SIZE
 #else
 /* The key TLV contains the whole public key.
  * Add a few extra bytes to the key buffer size for encoding and
  * for public exponent.
  */
-#   define EXPECTED_KEY_TLV     IMAGE_TLV_PUBKEY
-#   define KEY_BUF_SIZE         (SIG_BUF_SIZE + 24)
+#define EXPECTED_KEY_TLV IMAGE_TLV_PUBKEY
+#define KEY_BUF_SIZE     (SIG_BUF_SIZE + 24)
 #endif /* !MCUBOOT_HW_KEY */
 #endif /* !MCUBOOT_BUILTIN_KEY */
 #endif /* EXPECTED_SIG_TLV */
@@ -130,35 +135,39 @@ BOOT_LOG_MODULE_DECLARE(mcuboot);
  * Value of TLV does not matter, presence decides.
  */
 #if defined(MCUBOOT_SWAP_USING_OFFSET)
-static int bootutil_check_for_pure(const struct image_header *hdr, const struct flash_area *fap,
-                                   uint32_t start_off)
+static int bootutil_check_for_pure(const struct image_header *hdr, const struct flash_area *fap, uint32_t start_off)
 #else
 static int bootutil_check_for_pure(const struct image_header *hdr, const struct flash_area *fap)
 #endif
 {
     struct image_tlv_iter it;
-    uint32_t off;
-    uint16_t len;
-    int32_t rc;
+    uint32_t              off;
+    uint16_t              len;
+    int32_t               rc;
 
 #if defined(MCUBOOT_SWAP_USING_OFFSET)
     it.start_off = start_off;
 #endif
 
     rc = bootutil_tlv_iter_begin(&it, hdr, fap, IMAGE_TLV_SIG_PURE, false);
-    if (rc) {
+    if (rc)
+    {
         return -1;
     }
 
     /* Search for the TLV */
     rc = bootutil_tlv_iter_next(&it, &off, &len, NULL);
-    if (rc == 0 && len == 1) {
+    if (rc == 0 && len == 1)
+    {
         uint8_t val;
 
         rc = LOAD_IMAGE_DATA(hdr, fap, off, &val, sizeof(val));
-        if (rc == 0) {
+        if (rc == 0)
+        {
             return (val == 1) ? 0 : 1;
-        } else {
+        }
+        else
+        {
             return -1;
         }
     }
@@ -173,29 +182,32 @@ static int bootutil_check_for_pure(const struct image_header *hdr, const struct 
  * TLV section.  All other TLV entries must be in the protected section.
  */
 static const uint16_t allowed_unprot_tlvs[] = {
-     IMAGE_TLV_KEYHASH,
-     IMAGE_TLV_PUBKEY,
-     IMAGE_TLV_SHA256,
-     IMAGE_TLV_SHA384,
-     IMAGE_TLV_SHA512,
-     IMAGE_TLV_RSA2048_PSS,
-     IMAGE_TLV_ECDSA224,
-     IMAGE_TLV_ECDSA_SIG,
-     IMAGE_TLV_RSA3072_PSS,
-     IMAGE_TLV_ED25519,
+    IMAGE_TLV_KEYHASH,
+    IMAGE_TLV_PUBKEY,
+    IMAGE_TLV_SHA256,
+    IMAGE_TLV_SHA384,
+    IMAGE_TLV_SHA512,
+#ifdef MCUBOOT_CMAC_128
+    IMAGE_TLV_CMAC_128,
+#endif
+    IMAGE_TLV_RSA2048_PSS,
+    IMAGE_TLV_ECDSA224,
+    IMAGE_TLV_ECDSA_SIG,
+    IMAGE_TLV_RSA3072_PSS,
+    IMAGE_TLV_ED25519,
 #if defined(MCUBOOT_SIGN_PURE)
-     IMAGE_TLV_SIG_PURE,
+    IMAGE_TLV_SIG_PURE,
 #endif
-     IMAGE_TLV_ENC_RSA2048,
-     IMAGE_TLV_ENC_KW,
-     IMAGE_TLV_ENC_EC256,
+    IMAGE_TLV_ENC_RSA2048,
+    IMAGE_TLV_ENC_KW,
+    IMAGE_TLV_ENC_EC256,
 #if !defined(MCUBOOT_HMAC_SHA512)
-     IMAGE_TLV_ENC_X25519,
+    IMAGE_TLV_ENC_X25519,
 #else
-     IMAGE_TLV_ENC_X25519_SHA512,
+    IMAGE_TLV_ENC_X25519_SHA512,
 #endif
-     /* Mark end with ANY. */
-     IMAGE_TLV_ANY,
+    /* Mark end with ANY. */
+    IMAGE_TLV_ANY,
 };
 #endif
 
@@ -203,16 +215,11 @@ static const uint16_t allowed_unprot_tlvs[] = {
  * Verify the integrity of the image.
  * Return non-zero if image could not be validated/does not validate.
  */
-fih_ret
-bootutil_img_validate(struct boot_loader_state *state,
-                      struct image_header *hdr, const struct flash_area *fap,
-                      uint8_t *tmp_buf, uint32_t tmp_buf_sz, uint8_t *seed,
-                      int seed_len, uint8_t *out_hash
-                     )
+fih_ret bootutil_img_validate(struct boot_loader_state *state, struct image_header *hdr, const struct flash_area *fap,
+                              uint8_t *tmp_buf, uint32_t tmp_buf_sz, uint8_t *seed, int seed_len, uint8_t *output)
 {
-#if (defined(EXPECTED_KEY_TLV) && defined(MCUBOOT_HW_KEY)) || \
-    (defined(EXPECTED_SIG_TLV) && defined(MCUBOOT_BUILTIN_KEY)) || \
-    defined(MCUBOOT_HW_ROLLBACK_PROT) || \
+#if (defined(EXPECTED_KEY_TLV) && defined(MCUBOOT_HW_KEY)) ||                                           \
+    (defined(EXPECTED_SIG_TLV) && defined(MCUBOOT_BUILTIN_KEY)) || defined(MCUBOOT_HW_ROLLBACK_PROT) || \
     defined(MCUBOOT_UUID_VID) || defined(MCUBOOT_UUID_CID)
     int image_index = (state == NULL ? 0 : BOOT_CURR_IMG(state));
 #endif
@@ -235,14 +242,12 @@ bootutil_img_validate(struct boot_loader_state *state,
 #endif
 #endif /* EXPECTED_SIG_TLV */
     struct image_tlv_iter it;
-    /* TI Custom: buf only used for signature verification, disabled for custom CMAC
-     * See: MODIFICATIONS.md for custom CMAC implementation details
-     */
-#ifndef MCUBOOT_USE_CUSTOM_CMAC
-    uint8_t buf[SIG_BUF_SIZE];
-#endif
-#if defined(EXPECTED_HASH_TLV) && !defined(MCUBOOT_SIGN_PURE)
-    int image_hash_valid = 0;
+    uint8_t               buf[SIG_BUF_SIZE];
+#ifdef MCUBOOT_CMAC_128
+    uint8_t cmac[CMAC_SIZE];
+    int     image_mac_valid = 0;
+#elif defined(EXPECTED_HASH_TLV) && !defined(MCUBOOT_SIGN_PURE)
+    int     image_hash_valid = 0;
     uint8_t hash[IMAGE_HASH_SIZE];
 #endif
     int rc = 0;
@@ -251,7 +256,7 @@ bootutil_img_validate(struct boot_loader_state *state,
     uintptr_t base = 0;
 #endif
 #ifdef MCUBOOT_HW_ROLLBACK_PROT
-    fih_int security_cnt = fih_int_encode(INT_MAX);
+    fih_int  security_cnt     = fih_int_encode(INT_MAX);
     uint32_t img_security_cnt = 0;
     FIH_DECLARE(security_counter_valid, FIH_FAILURE);
 #endif
@@ -266,14 +271,29 @@ bootutil_img_validate(struct boot_loader_state *state,
 
     BOOT_LOG_DBG("bootutil_img_validate: flash area %p", fap);
 
-#if defined(EXPECTED_HASH_TLV) && !defined(MCUBOOT_SIGN_PURE)
-    rc = bootutil_img_hash(state, hdr, fap, tmp_buf, tmp_buf_sz, hash, seed, seed_len);
-    if (rc) {
+#ifdef MCUBOOT_CMAC_128
+    /* Compute CMAC instead of hash */
+    rc = bootutil_img_cmac(state, hdr, fap, tmp_buf, tmp_buf_sz, cmac);
+    if (rc)
+    {
         goto out;
     }
 
-    if (out_hash) {
-        memcpy(out_hash, hash, IMAGE_HASH_SIZE);
+    if (output)
+    {
+        memcpy(output, cmac, CMAC_SIZE);
+    }
+#elif defined(EXPECTED_HASH_TLV) && !defined(MCUBOOT_SIGN_PURE)
+    /* Compute SHA hash */
+    rc = bootutil_img_hash(state, hdr, fap, tmp_buf, tmp_buf_sz, hash, seed, seed_len);
+    if (rc)
+    {
+        goto out;
+    }
+
+    if (output)
+    {
+        memcpy(output, hash, IMAGE_HASH_SIZE);
     }
 #endif
 
@@ -288,14 +308,16 @@ bootutil_img_validate(struct boot_loader_state *state,
 #else
     rc = bootutil_check_for_pure(hdr, fap);
 #endif
-    if (rc != 0) {
+    if (rc != 0)
+    {
         BOOT_LOG_DBG("bootutil_img_validate: pure expected");
         goto out;
     }
 #endif
 
     rc = bootutil_tlv_iter_begin(&it, hdr, fap, IMAGE_TLV_ANY, false);
-    if (rc) {
+    if (rc)
+    {
         BOOT_LOG_DBG("bootutil_img_validate: TLV iteration failed %d", rc);
         goto out;
     }
@@ -305,10 +327,10 @@ bootutil_img_validate(struct boot_loader_state *state,
 #else
     img_sz = it.tlv_end;
 #endif
-    BOOT_LOG_DBG("bootutil_img_validate: TLV off %" PRIu32 ", end %" PRIu32,
-                 it.tlv_off, it.tlv_end);
+    BOOT_LOG_DBG("bootutil_img_validate: TLV off %" PRIu32 ", end %" PRIu32, it.tlv_off, it.tlv_end);
 
-    if (img_sz > bootutil_max_image_size(state, fap)) {
+    if (img_sz > bootutil_max_image_size(state, fap))
+    {
         rc = -1;
         BOOT_LOG_DBG("bootutil_img_validate: TLV beyond image size");
         goto out;
@@ -318,11 +340,15 @@ bootutil_img_validate(struct boot_loader_state *state,
      * Traverse through all of the TLVs, performing any checks we know
      * and are able to do.
      */
-    while (true) {
+    while (true)
+    {
         rc = bootutil_tlv_iter_next(&it, &off, &len, &type);
-        if (rc < 0) {
+        if (rc < 0)
+        {
             goto out;
-        } else if (rc > 0) {
+        }
+        else if (rc > 0)
+        {
             break;
         }
 
@@ -332,241 +358,298 @@ bootutil_img_validate(struct boot_loader_state *state,
          * the signature.  We also allow encryption related keys to be in the
          * unprotected area.
          */
-        if (!bootutil_tlv_iter_is_prot(&it, off)) {
-             bool found = false;
-             for (const uint16_t *p = allowed_unprot_tlvs; *p != IMAGE_TLV_ANY; p++) {
-                  if (type == *p) {
-                       found = true;
-                       break;
-                  }
-             }
-             if (!found) {
-                  BOOT_LOG_DBG("bootutil_img_validate: TLV %d not permitted", type);
-                  FIH_SET(fih_rc, FIH_FAILURE);
-                  goto out;
-             }
-        }
-#endif
-        switch(type) {
-#if defined(EXPECTED_HASH_TLV) && !defined(MCUBOOT_SIGN_PURE)
-        case EXPECTED_HASH_TLV:
+        if (!bootutil_tlv_iter_is_prot(&it, off))
         {
-            BOOT_LOG_DBG("bootutil_img_validate: EXPECTED_HASH_TLV == %d", EXPECTED_HASH_TLV);
-            /* Verify the image hash. This must always be present. */
-            if (len != sizeof(hash)) {
-                rc = -1;
-                goto out;
-            }
-            rc = LOAD_IMAGE_DATA(hdr, fap, off, buf, sizeof(hash));
-            if (rc) {
-                goto out;
-            }
-
-            FIH_CALL(boot_fih_memequal, fih_rc, hash, buf, sizeof(hash));
-            if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS)) {
-                FIH_SET(fih_rc, FIH_FAILURE);
-                goto out;
-            }
-
-            image_hash_valid = 1;
-            break;
-        }
-#endif /* defined(EXPECTED_HASH_TLV) && !defined(MCUBOOT_SIGN_PURE) */
-#ifdef EXPECTED_KEY_TLV
-        case EXPECTED_KEY_TLV:
-        {
-            BOOT_LOG_DBG("bootutil_img_validate: EXPECTED_KEY_TLV == %d", EXPECTED_KEY_TLV);
-            /*
-             * Determine which key we should be checking.
-             */
-            if (len > KEY_BUF_SIZE) {
-                rc = -1;
-                goto out;
-            }
-#ifndef MCUBOOT_HW_KEY
-            rc = LOAD_IMAGE_DATA(hdr, fap, off, buf, len);
-            if (rc) {
-                goto out;
-            }
-            key_id = bootutil_find_key(buf, len);
-#else
-            rc = LOAD_IMAGE_DATA(hdr, fap, off, key_buf, len);
-            if (rc) {
-                goto out;
-            }
-            key_id = bootutil_find_key(image_index, key_buf, len);
-#endif /* !MCUBOOT_HW_KEY */
-            /*
-             * The key may not be found, which is acceptable.  There
-             * can be multiple signatures, each preceded by a key.
-             */
-            break;
-        }
-#endif /* EXPECTED_KEY_TLV */
-#ifdef EXPECTED_SIG_TLV
-        case EXPECTED_SIG_TLV:
-        {
-            BOOT_LOG_DBG("bootutil_img_validate: EXPECTED_SIG_TLV == %d", EXPECTED_SIG_TLV);
-            /* Ignore this signature if it is out of bounds. */
-            if (key_id < 0 || key_id >= bootutil_key_cnt) {
-                key_id = -1;
-                continue;
-            }
-            if (!EXPECTED_SIG_LEN(len) || len > sizeof(buf)) {
-                rc = -1;
-                goto out;
-            }
-            rc = LOAD_IMAGE_DATA(hdr, fap, off, buf, len);
-            if (rc) {
-                goto out;
-            }
-#ifndef MCUBOOT_SIGN_PURE
-            FIH_CALL(bootutil_verify_sig, valid_signature, hash, sizeof(hash),
-                                                           buf, len, key_id);
-#else
-            rc = flash_device_base(flash_area_get_device_id(fap), &base);
-            if (rc != 0) {
-                goto out;
-            }
-
-#if defined(MCUBOOT_SWAP_USING_OFFSET)
-            base += boot_get_state_secondary_offset(state, fap);
-#endif
-
-            /* Directly check signature on the image, by using the mapping of
-             * a device to memory. The pointer is beginning of image in flash,
-             * so offset of area, the range is header + image + protected tlvs.
-             */
-            FIH_CALL(bootutil_verify_sig, valid_signature, (void *)(base + flash_area_get_off(fap)),
-                     hdr->ih_hdr_size + hdr->ih_img_size + hdr->ih_protect_tlv_size,
-                     buf, len, key_id);
-#endif
-            key_id = -1;
-            break;
-        }
-#endif /* EXPECTED_SIG_TLV */
-#ifdef MCUBOOT_HW_ROLLBACK_PROT
-        case IMAGE_TLV_SEC_CNT:
-        {
-            /*
-             * Verify the image's security counter.
-             * This must always be present.
-             */
-            if (len != sizeof(img_security_cnt)) {
-                /* Security counter is not valid. */
-                rc = -1;
-                goto out;
-            }
-
-            rc = LOAD_IMAGE_DATA(hdr, fap, off, &img_security_cnt, len);
-            if (rc) {
-                goto out;
-            }
-
-            FIH_CALL(boot_nv_security_counter_get, fih_rc, image_index,
-                                                           &security_cnt);
-            if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS)) {
-                FIH_SET(fih_rc, FIH_FAILURE);
-                goto out;
-            }
-
-            /* Compare the new image's security counter value against the
-             * stored security counter value.
-             */
-            fih_rc = fih_ret_encode_zero_equality(img_security_cnt <
-                                   (uint32_t)fih_int_decode(security_cnt));
-            if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS)) {
-                BOOT_LOG_ERR("Image security counter value %u lower than monotonic value %u",
-                             img_security_cnt, (uint32_t)fih_int_decode(security_cnt));
-                FIH_SET(fih_rc, FIH_FAILURE);
-                goto out;
-            }
-
-#ifdef MCUBOOT_HW_ROLLBACK_PROT_COUNTER_LIMITED
-            if (img_security_cnt > (uint32_t)fih_int_decode(security_cnt)) {
-                FIH_CALL(boot_nv_security_counter_is_update_possible, fih_rc, image_index,
-                         img_security_cnt);
-                if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS)) {
-                    FIH_SET(fih_rc, FIH_FAILURE);
-                    BOOT_LOG_ERR("Security counter update is not possible, possibly the maximum "
-                                 "number of security updates has been reached.");
-                    goto out;
+            bool found = false;
+            for (const uint16_t *p = allowed_unprot_tlvs; *p != IMAGE_TLV_ANY; p++)
+            {
+                if (type == *p)
+                {
+                    found = true;
+                    break;
                 }
             }
+            if (!found)
+            {
+                BOOT_LOG_DBG("bootutil_img_validate: TLV %d not permitted", type);
+                FIH_SET(fih_rc, FIH_FAILURE);
+                goto out;
+            }
+        }
+#endif
+        switch (type)
+        {
+#ifdef MCUBOOT_CMAC_128
+            case IMAGE_TLV_CMAC_128:
+            {
+                BOOT_LOG_DBG("bootutil_img_validate: IMAGE_TLV_CMAC_128");
+                /* Verify the image MAC. This must always be present. */
+                if (len != CMAC_SIZE)
+                {
+                    rc = -1;
+                    goto out;
+                }
+                rc = LOAD_IMAGE_DATA(hdr, fap, off, buf, CMAC_SIZE);
+                if (rc)
+                {
+                    goto out;
+                }
+
+                FIH_CALL(boot_fih_memequal, fih_rc, cmac, buf, CMAC_SIZE);
+                if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS))
+                {
+                    FIH_SET(fih_rc, FIH_FAILURE);
+                    goto out;
+                }
+
+                image_mac_valid = 1;
+                break;
+            }
+#elif defined(EXPECTED_HASH_TLV) && !defined(MCUBOOT_SIGN_PURE)
+            case EXPECTED_HASH_TLV:
+            {
+                BOOT_LOG_DBG("bootutil_img_validate: EXPECTED_HASH_TLV == %d", EXPECTED_HASH_TLV);
+                /* Verify the image hash. This must always be present. */
+                if (len != sizeof(hash))
+                {
+                    rc = -1;
+                    goto out;
+                }
+                rc = LOAD_IMAGE_DATA(hdr, fap, off, buf, sizeof(hash));
+                if (rc)
+                {
+                    goto out;
+                }
+
+                FIH_CALL(boot_fih_memequal, fih_rc, hash, buf, sizeof(hash));
+                if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS))
+                {
+                    FIH_SET(fih_rc, FIH_FAILURE);
+                    goto out;
+                }
+
+                image_hash_valid = 1;
+                break;
+            }
+#endif /* defined(EXPECTED_HASH_TLV) && !defined(MCUBOOT_SIGN_PURE) */
+#ifdef EXPECTED_KEY_TLV
+            case EXPECTED_KEY_TLV:
+            {
+                BOOT_LOG_DBG("bootutil_img_validate: EXPECTED_KEY_TLV == %d", EXPECTED_KEY_TLV);
+                /*
+                 * Determine which key we should be checking.
+                 */
+                if (len > KEY_BUF_SIZE)
+                {
+                    rc = -1;
+                    goto out;
+                }
+#ifndef MCUBOOT_HW_KEY
+                rc = LOAD_IMAGE_DATA(hdr, fap, off, buf, len);
+                if (rc)
+                {
+                    goto out;
+                }
+                key_id = bootutil_find_key(buf, len);
+#else
+                rc = LOAD_IMAGE_DATA(hdr, fap, off, key_buf, len);
+                if (rc)
+                {
+                    goto out;
+                }
+                key_id = bootutil_find_key(image_index, key_buf, len);
+#endif /* !MCUBOOT_HW_KEY */
+                /*
+                 * The key may not be found, which is acceptable.  There
+                 * can be multiple signatures, each preceded by a key.
+                 */
+                break;
+            }
+#endif /* EXPECTED_KEY_TLV */
+#ifdef EXPECTED_SIG_TLV
+            case EXPECTED_SIG_TLV:
+            {
+                BOOT_LOG_DBG("bootutil_img_validate: EXPECTED_SIG_TLV == %d", EXPECTED_SIG_TLV);
+                /* Ignore this signature if it is out of bounds. */
+                if (key_id < 0 || key_id >= bootutil_key_cnt)
+                {
+                    key_id = -1;
+                    continue;
+                }
+                if (!EXPECTED_SIG_LEN(len) || len > sizeof(buf))
+                {
+                    rc = -1;
+                    goto out;
+                }
+                rc = LOAD_IMAGE_DATA(hdr, fap, off, buf, len);
+                if (rc)
+                {
+                    goto out;
+                }
+#ifndef MCUBOOT_SIGN_PURE
+                FIH_CALL(bootutil_verify_sig, valid_signature, hash, sizeof(hash), buf, len, key_id);
+#else
+                rc = flash_device_base(flash_area_get_device_id(fap), &base);
+                if (rc != 0)
+                {
+                    goto out;
+                }
+
+#if defined(MCUBOOT_SWAP_USING_OFFSET)
+                base += boot_get_state_secondary_offset(state, fap);
 #endif
 
-            /* The image's security counter has been successfully verified. */
-            security_counter_valid = fih_rc;
-            break;
-        }
+                /* Directly check signature on the image, by using the mapping of
+                 * a device to memory. The pointer is beginning of image in flash,
+                 * so offset of area, the range is header + image + protected tlvs.
+                 */
+                FIH_CALL(bootutil_verify_sig, valid_signature, (void *)(base + flash_area_get_off(fap)),
+                         hdr->ih_hdr_size + hdr->ih_img_size + hdr->ih_protect_tlv_size, buf, len, key_id);
+#endif
+                key_id = -1;
+                break;
+            }
+#endif /* EXPECTED_SIG_TLV */
+#ifdef MCUBOOT_HW_ROLLBACK_PROT
+            case IMAGE_TLV_SEC_CNT:
+            {
+                /*
+                 * Verify the image's security counter.
+                 * This must always be present.
+                 */
+                if (len != sizeof(img_security_cnt))
+                {
+                    /* Security counter is not valid. */
+                    rc = -1;
+                    goto out;
+                }
+
+                rc = LOAD_IMAGE_DATA(hdr, fap, off, &img_security_cnt, len);
+                if (rc)
+                {
+                    goto out;
+                }
+
+                FIH_CALL(boot_nv_security_counter_get, fih_rc, image_index, &security_cnt);
+                if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS))
+                {
+                    FIH_SET(fih_rc, FIH_FAILURE);
+                    goto out;
+                }
+
+                /* Compare the new image's security counter value against the
+                 * stored security counter value.
+                 */
+                fih_rc = fih_ret_encode_zero_equality(img_security_cnt < (uint32_t)fih_int_decode(security_cnt));
+                if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS))
+                {
+                    BOOT_LOG_ERR("Image security counter value %u lower than monotonic value %u", img_security_cnt,
+                                 (uint32_t)fih_int_decode(security_cnt));
+                    FIH_SET(fih_rc, FIH_FAILURE);
+                    goto out;
+                }
+
+#ifdef MCUBOOT_HW_ROLLBACK_PROT_COUNTER_LIMITED
+                if (img_security_cnt > (uint32_t)fih_int_decode(security_cnt))
+                {
+                    FIH_CALL(boot_nv_security_counter_is_update_possible, fih_rc, image_index, img_security_cnt);
+                    if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS))
+                    {
+                        FIH_SET(fih_rc, FIH_FAILURE);
+                        BOOT_LOG_ERR(
+                            "Security counter update is not possible, possibly the maximum "
+                            "number of security updates has been reached.");
+                        goto out;
+                    }
+                }
+#endif
+
+                /* The image's security counter has been successfully verified. */
+                security_counter_valid = fih_rc;
+                break;
+            }
 #endif /* MCUBOOT_HW_ROLLBACK_PROT */
 #ifdef MCUBOOT_UUID_VID
-        case IMAGE_TLV_UUID_VID:
-        {
-            /*
-             * Verify the image's vendor ID length.
-             * This must always be present.
-             */
-            if (len != sizeof(img_uuid_vid)) {
-                /* Vendor UUID is not valid. */
-                rc = -1;
-                goto out;
-            }
+            case IMAGE_TLV_UUID_VID:
+            {
+                /*
+                 * Verify the image's vendor ID length.
+                 * This must always be present.
+                 */
+                if (len != sizeof(img_uuid_vid))
+                {
+                    /* Vendor UUID is not valid. */
+                    rc = -1;
+                    goto out;
+                }
 
-            rc = LOAD_IMAGE_DATA(hdr, fap, off, img_uuid_vid.raw, len);
-            if (rc) {
-                goto out;
-            }
+                rc = LOAD_IMAGE_DATA(hdr, fap, off, img_uuid_vid.raw, len);
+                if (rc)
+                {
+                    goto out;
+                }
 
-            FIH_CALL(boot_uuid_vid_match, fih_rc, image_index, &img_uuid_vid);
-            if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS)) {
-                FIH_SET(uuid_vid_valid, FIH_FAILURE);
-                goto out;
-            }
+                FIH_CALL(boot_uuid_vid_match, fih_rc, image_index, &img_uuid_vid);
+                if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS))
+                {
+                    FIH_SET(uuid_vid_valid, FIH_FAILURE);
+                    goto out;
+                }
 
-            /* The image's vendor identifier has been successfully verified. */
-            uuid_vid_valid = fih_rc;
-            break;
-        }
+                /* The image's vendor identifier has been successfully verified. */
+                uuid_vid_valid = fih_rc;
+                break;
+            }
 #endif
 #ifdef MCUBOOT_UUID_CID
-        case IMAGE_TLV_UUID_CID:
-        {
-            /*
-             * Verify the image's class ID length.
-             * This must always be present.
-             */
-            if (len != sizeof(img_uuid_cid)) {
-                /* Image class UUID is not valid. */
-                rc = -1;
-                goto out;
-            }
+            case IMAGE_TLV_UUID_CID:
+            {
+                /*
+                 * Verify the image's class ID length.
+                 * This must always be present.
+                 */
+                if (len != sizeof(img_uuid_cid))
+                {
+                    /* Image class UUID is not valid. */
+                    rc = -1;
+                    goto out;
+                }
 
-            rc = LOAD_IMAGE_DATA(hdr, fap, off, img_uuid_cid.raw, len);
-            if (rc) {
-                goto out;
-            }
+                rc = LOAD_IMAGE_DATA(hdr, fap, off, img_uuid_cid.raw, len);
+                if (rc)
+                {
+                    goto out;
+                }
 
-            FIH_CALL(boot_uuid_cid_match, fih_rc, image_index, &img_uuid_cid);
-            if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS)) {
-                FIH_SET(uuid_cid_valid, FIH_FAILURE);
-                goto out;
-            }
+                FIH_CALL(boot_uuid_cid_match, fih_rc, image_index, &img_uuid_cid);
+                if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS))
+                {
+                    FIH_SET(uuid_cid_valid, FIH_FAILURE);
+                    goto out;
+                }
 
-            /* The image's class identifier has been successfully verified. */
-            uuid_cid_valid = fih_rc;
-            break;
-        }
+                /* The image's class identifier has been successfully verified. */
+                uuid_cid_valid = fih_rc;
+                break;
+            }
 #endif
         }
     }
 
-#if defined(EXPECTED_HASH_TLV) && !defined(MCUBOOT_SIGN_PURE)
-    rc = !image_hash_valid;
-    if (rc) {
+#ifdef MCUBOOT_CMAC_128
+    rc = !image_mac_valid;
+    if (rc)
+    {
         goto out;
     }
-#elif defined(MCUBOOT_SIGN_PURE)
+#elif defined(EXPECTED_HASH_TLV) && !defined(MCUBOOT_SIGN_PURE)
+    rc = !image_hash_valid;
+    if (rc)
+    {
+        goto out;
+    }
+#endif
+#ifdef MCUBOOT_SIGN_PURE
     /* This returns true on EQ, rc is err on non-0 */
     rc = FIH_NOT_EQ(valid_signature, FIH_SUCCESS);
 #endif
@@ -574,27 +657,31 @@ bootutil_img_validate(struct boot_loader_state *state,
     FIH_SET(fih_rc, valid_signature);
 #endif
 #ifdef MCUBOOT_HW_ROLLBACK_PROT
-    if (FIH_NOT_EQ(security_counter_valid, FIH_SUCCESS)) {
+    if (FIH_NOT_EQ(security_counter_valid, FIH_SUCCESS))
+    {
         rc = -1;
         goto out;
     }
 #endif
 
 #ifdef MCUBOOT_UUID_VID
-    if (FIH_NOT_EQ(uuid_vid_valid, FIH_SUCCESS)) {
+    if (FIH_NOT_EQ(uuid_vid_valid, FIH_SUCCESS))
+    {
         rc = -1;
         goto out;
     }
 #endif
 #ifdef MCUBOOT_UUID_CID
-    if (FIH_NOT_EQ(uuid_cid_valid, FIH_SUCCESS)) {
+    if (FIH_NOT_EQ(uuid_cid_valid, FIH_SUCCESS))
+    {
         rc = -1;
         goto out;
     }
 #endif
 
 out:
-    if (rc) {
+    if (rc)
+    {
         FIH_SET(fih_rc, FIH_FAILURE);
     }
 

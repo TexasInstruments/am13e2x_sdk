@@ -1,23 +1,16 @@
 /*
- * Copyright (c) 2024, Texas Instruments Incorporated
+ * Copyright (c) 2026, Texas Instruments Incorporated
  * All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 /*
- * TODO: Flash Map Backend Implementation
+ * \file flash_map_backend.h
+ * \brief Flash map backend interface for AM13E230X
  *
- * DEVELOPMENT IN PROGRESS - This file contains stub implementations for the
- * MCUBoot flash map backend for AM13E230X device. The following items are
- * placeholders and require production implementation:
- *
- * - Flash area definitions (primary/secondary slots)
- * - Flash sector layout and sizing
- * - Device-specific flash parameters
- * - Flash area abstraction layer functions
- *
- * See: boot/bootutil/src/bootutil_area.c for usage
+ * Defines MCUBoot flash area structures and function prototypes
+ * for AM13E230X device flash memory management.
  */
 
 #ifndef __FLASH_MAP_BACKEND_H__
@@ -25,75 +18,59 @@
 
 #include <stdint.h>
 #include <stddef.h>
-#include <stdlib.h>
 
-typedef struct flash_sector {
-    uint32_t fs_off;
-    uint32_t fs_size;
-} flash_sector_t;
+#ifdef __cplusplus
+extern "C" {
+#endif
 
-typedef struct flash_area {
-    uint8_t fa_id;
-    uint8_t fa_device_id;
+#ifndef NULL_PTR
+#define NULL_PTR ((void *)0)
+#endif
+
+#define FLASH_DEVICE_ID   0U
+#define FLASH_ERASE_VALUE (0xFFFFFFFFU)
+#define FLASH_SECTOR_SIZE                                                                 \
+    (0x800U) /* This value should be same as the value of DL_FLASH_SECTOR_SIZE defined in \
+                source/driverlib/am13e230x/dl_flash.h*/
+#define FLASH_AREA_COUNT 3
+
+struct flash_area
+{
+    uint8_t  fa_id;
+    uint8_t  fa_device_id;
     uint16_t pad16;
     uint32_t fa_off;
     uint32_t fa_size;
-    struct flash_area *next;
-} flash_area_t;
+};
 
-#define FLASH_AREA_NOINIT
+struct flash_sector
+{
+    uint8_t  fa_id;
+    uint8_t  fa_device_id;
+    uint16_t pad16;
+    uint32_t fa_off;
+    uint32_t fa_size;
+};
 
-#define flash_area_open(id, fap) ((void)(id), (void)(fap), 0)
-#define flash_area_close(fap) ((void)(fap))
-#define flash_area_read(fap, off, dst, len) ((void)(fap), (void)(off), (void)(dst), (void)(len), 0)
-#define flash_area_write(fap, off, src, len) ((void)(fap), (void)(off), (void)(src), (void)(len), 0)
-#define flash_area_erase(fap, off, len) ((void)(fap), (void)(off), (void)(len), 0)
-#define flash_area_get_off(fap) ((fap)->fa_off)
-#define flash_area_get_size(fap) ((fap)->fa_size)
-#define flash_area_get_id(fap) ((fap)->fa_id)
-#define flash_area_get_device_id(fap) (0)
-#define flash_area_align(fap) 1
+int      flash_area_open(uint8_t id, const struct flash_area **fa);
+void     flash_area_close(const struct flash_area *fa);
+uint32_t flash_area_erased_val(const struct flash_area *fap);
+int      flash_area_read(const struct flash_area *fa, uint32_t off, void *dst, uint32_t len);
+int      flash_area_write(const struct flash_area *fa, uint32_t off, const void *src, uint32_t len);
+int      flash_area_erase(const struct flash_area *fa, uint32_t off, uint32_t len);
+uint32_t flash_area_get_size(const struct flash_area *fap);
+uint32_t flash_area_get_device_id(const struct flash_area *fap);
+uint32_t flash_area_get_off(const struct flash_area *fap);
+uint32_t flash_area_get_id(const struct flash_area *fap);
+int      flash_area_id_from_multi_image_slot(int image_index, int slot);
+uint8_t  flash_area_align(const struct flash_area *fa);
+int      flash_area_get_sectors(const struct flash_area *fa, uint32_t *num_sectors, struct flash_area *sectors);
+int      flash_area_get_sector(const struct flash_area *fa, uint32_t off, struct flash_sector *sector);
+uint32_t flash_sector_get_off(const struct flash_sector *fs);
+uint32_t flash_sector_get_size(const struct flash_sector *fs);
 
-static inline uint32_t flash_area_get_align(const flash_area_t *fap) {
-    return 1;
+#ifdef __cplusplus
 }
-
-static inline int flash_area_id_from_multi_image_slot(int image_index, int slot) {
-    return 0;
-}
-
-static inline int flash_area_to_sectors(int area_id, uint32_t *sectors,
-                                        uint32_t *sector_count) {
-    /* Stub implementation - returns 0 for now */
-    if (sector_count) {
-        *sector_count = 0;
-    }
-    return 0;
-}
-
-static inline int flash_area_get_sector(const flash_area_t *fap, uint32_t sector_num,
-                                       flash_sector_t *out) {
-    if (out != NULL) {
-        out->fs_off = 0;
-        out->fs_size = 0;
-    }
-    (void)fap;
-    (void)sector_num;
-    return 0;
-}
-
-static inline uint32_t flash_sector_get_off(const flash_sector_t *fs) {
-    return fs ? fs->fs_off : 0;
-}
-
-static inline uint32_t flash_sector_get_size(const flash_sector_t *fs) {
-    return fs ? fs->fs_size : 0;
-}
-
-static inline uint8_t flash_area_erased_val(const flash_area_t *fap) {
-    return 0xFF;
-}
-
-#define MCUBOOT_WATCHDOG_FEED() do {} while(0)
+#endif
 
 #endif /* __FLASH_MAP_BACKEND_H__ */

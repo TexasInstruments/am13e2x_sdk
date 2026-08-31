@@ -38,14 +38,11 @@
 
 BOOT_LOG_MODULE_DECLARE(mcuboot);
 
-#if defined(MCUBOOT_SIGN_RSA)       || \
-    defined(MCUBOOT_SIGN_EC256)     || \
-    defined(MCUBOOT_SIGN_EC384)     || \
-    defined(MCUBOOT_SIGN_EC)        || \
-    defined(MCUBOOT_SIGN_ED25519)
+#if defined(MCUBOOT_SIGN_RSA) || defined(MCUBOOT_SIGN_EC256) || defined(MCUBOOT_SIGN_EC384) || \
+    defined(MCUBOOT_SIGN_EC) || defined(MCUBOOT_SIGN_ED25519)
 #define EXPECTED_SIG_TLV
 #else
-    /* no signing, sha256 digest only */
+/* no signing, sha256 digest only */
 #endif
 
 #ifdef EXPECTED_SIG_TLV
@@ -55,38 +52,41 @@ BOOT_LOG_MODULE_DECLARE(mcuboot);
 #if !defined(MCUBOOT_HW_KEY)
 int bootutil_find_key(uint8_t *keyhash, uint8_t keyhash_len)
 {
-    bootutil_sha_context sha_ctx;
-    int i;
+    bootutil_sha_context       sha_ctx;
+    int                        i;
     const struct bootutil_key *key;
-    uint8_t hash[IMAGE_HASH_SIZE];
+    uint8_t                    hash[IMAGE_HASH_SIZE];
 
     BOOT_LOG_DBG("bootutil_find_key");
 
-    if (keyhash_len > IMAGE_HASH_SIZE) {
+    if (keyhash_len > IMAGE_HASH_SIZE)
+    {
         return -1;
     }
 
-    for (i = 0; i < bootutil_key_cnt; i++) {
+    for (i = 0; i < bootutil_key_cnt; i++)
+    {
         key = &bootutil_keys[i];
         bootutil_sha_init(&sha_ctx);
         bootutil_sha_update(&sha_ctx, key->key, *key->len);
         bootutil_sha_finish(&sha_ctx, hash);
         bootutil_sha_drop(&sha_ctx);
-        if (!memcmp(hash, keyhash, keyhash_len)) {
+        if (!memcmp(hash, keyhash, keyhash_len))
+        {
             return i;
         }
     }
     return -1;
 }
-#else /* !MCUBOOT_HW_KEY */
+#else  /* !MCUBOOT_HW_KEY */
 extern unsigned int pub_key_len;
-int bootutil_find_key(uint8_t image_index, uint8_t *key, uint16_t key_len)
+int                 bootutil_find_key(uint8_t image_index, uint8_t *key, uint16_t key_len)
 {
     bootutil_sha_context sha_ctx;
-    uint8_t hash[IMAGE_HASH_SIZE];
-    uint8_t key_hash[IMAGE_HASH_SIZE];
-    size_t key_hash_size = sizeof(key_hash);
-    int rc;
+    uint8_t              hash[IMAGE_HASH_SIZE];
+    uint8_t              key_hash[IMAGE_HASH_SIZE];
+    size_t               key_hash_size = sizeof(key_hash);
+    int                  rc;
     FIH_DECLARE(fih_rc, FIH_FAILURE);
 
     BOOT_LOG_DBG("bootutil_find_key: image_index %d", image_index);
@@ -97,7 +97,8 @@ int bootutil_find_key(uint8_t image_index, uint8_t *key, uint16_t key_len)
     bootutil_sha_drop(&sha_ctx);
 
     rc = boot_retrieve_public_key_hash(image_index, key_hash, &key_hash_size);
-    if (rc) {
+    if (rc)
+    {
         return -1;
     }
 
@@ -108,9 +109,10 @@ int bootutil_find_key(uint8_t image_index, uint8_t *key, uint16_t key_len)
      *   HW) a fault is injected to accept the public key as valid one.
      */
     FIH_CALL(boot_fih_memequal, fih_rc, hash, key_hash, key_hash_size);
-    if (FIH_EQ(fih_rc, FIH_SUCCESS)) {
+    if (FIH_EQ(fih_rc, FIH_SUCCESS))
+    {
         bootutil_keys[0].key = key;
-        pub_key_len = key_len;
+        pub_key_len          = key_len;
         return 0;
     }
 

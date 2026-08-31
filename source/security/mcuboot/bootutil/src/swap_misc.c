@@ -32,17 +32,16 @@
 BOOT_LOG_MODULE_DECLARE(mcuboot);
 
 #if defined(MCUBOOT_SWAP_USING_SCRATCH) || defined(MCUBOOT_SWAP_USING_MOVE) || defined(MCUBOOT_SWAP_USING_OFFSET)
-int
-swap_erase_trailer_sectors(const struct boot_loader_state *state,
-                           const struct flash_area *fap)
+int swap_erase_trailer_sectors(const struct boot_loader_state *state, const struct flash_area *fap)
 {
     int rc = 0;
 
     /* Intention is to prepare slot for write, if device does not require/support
      * erase, there is nothing to do here.
      */
-    if (device_requires_erase(fap)) {
-        uint8_t slot = BOOT_SLOT_PRIMARY;
+    if (device_requires_erase(fap))
+    {
+        uint8_t  slot = BOOT_SLOT_PRIMARY;
         uint32_t sector;
         uint32_t trailer_sz;
         uint32_t total_sz;
@@ -50,16 +49,18 @@ swap_erase_trailer_sectors(const struct boot_loader_state *state,
         BOOT_LOG_DBG("Erasing trailer; fa_id=%d", flash_area_get_id(fap));
 
         /* By default it is assumed that slot is primary */
-        if (fap == BOOT_IMG_AREA(state, BOOT_SLOT_SECONDARY)) {
+        if (fap == BOOT_IMG_AREA(state, BOOT_SLOT_SECONDARY))
+        {
             slot = BOOT_SLOT_SECONDARY;
         }
 
         /* Delete starting from last sector and moving to beginning */
-        sector = boot_img_num_sectors(state, slot) - 1;
+        sector     = boot_img_num_sectors(state, slot) - 1;
         trailer_sz = boot_trailer_sz(BOOT_WRITE_SZ(state));
-        total_sz = 0;
-        do {
-            uint32_t sz = boot_img_sector_size(state, slot, sector);
+        total_sz   = 0;
+        do
+        {
+            uint32_t sz  = boot_img_sector_size(state, slot, sector);
             uint32_t off = boot_img_sector_off(state, slot, sector);
 
             rc = boot_erase_region(fap, off, sz, false);
@@ -68,28 +69,30 @@ swap_erase_trailer_sectors(const struct boot_loader_state *state,
             sector--;
             total_sz += sz;
         } while (total_sz < trailer_sz);
-    } else {
+    }
+    else
+    {
         BOOT_LOG_DBG("Erasing trailer not required; fa_id=%d", flash_area_get_id(fap));
     }
     return rc;
 }
 
-int
-swap_scramble_trailer_sectors(const struct boot_loader_state *state,
-                              const struct flash_area *fap)
+int swap_scramble_trailer_sectors(const struct boot_loader_state *state, const struct flash_area *fap)
 {
     size_t off;
-    int rc;
+    int    rc;
 
     BOOT_LOG_DBG("swap_scramble_trailer_sectors: fa_id=%d", flash_area_get_id(fap));
 
     /* Delete starting from last sector and moving to beginning */
     rc = boot_trailer_scramble_offset(fap, BOOT_WRITE_SZ(state), &off);
-    if (rc < 0) {
+    if (rc < 0)
+    {
         return BOOT_EFLASH;
     }
     rc = boot_scramble_region(fap, off, (flash_area_get_size(fap) - off), true);
-    if (rc < 0) {
+    if (rc < 0)
+    {
         return BOOT_EFLASH;
     }
 
@@ -103,14 +106,11 @@ swap_scramble_trailer_sectors(const struct boot_loader_state *state,
  * in a single call; the current approach writes certain parts of status
  * twice on these devices.
  */
-int
-swap_status_init(const struct boot_loader_state *state,
-                 const struct flash_area *fap,
-                 const struct boot_status *bs)
+int swap_status_init(const struct boot_loader_state *state, const struct flash_area *fap, const struct boot_status *bs)
 {
     struct boot_swap_state swap_state;
-    uint8_t image_index;
-    int rc;
+    uint8_t                image_index;
+    int                    rc;
 
 #if (BOOT_IMAGE_NUMBER == 1)
     (void)state;
@@ -120,16 +120,17 @@ swap_status_init(const struct boot_loader_state *state,
 
     BOOT_LOG_DBG("initializing status; fa_id=%d", flash_area_get_id(fap));
 
-    rc = boot_read_swap_state(state->imgs[image_index][BOOT_SLOT_SECONDARY].area,
-                              &swap_state);
+    rc = boot_read_swap_state(state->imgs[image_index][BOOT_SLOT_SECONDARY].area, &swap_state);
     assert(rc == 0);
 
-    if (bs->swap_type != BOOT_SWAP_TYPE_NONE) {
+    if (bs->swap_type != BOOT_SWAP_TYPE_NONE)
+    {
         rc = boot_write_swap_info(fap, bs->swap_type, image_index);
         assert(rc == 0);
     }
 
-    if (swap_state.image_ok == BOOT_FLAG_SET) {
+    if (swap_state.image_ok == BOOT_FLAG_SET)
+    {
         rc = boot_write_image_ok(fap);
         assert(rc == 0);
     }
@@ -138,9 +139,8 @@ swap_status_init(const struct boot_loader_state *state,
     assert(rc == 0);
 
 #ifdef MCUBOOT_SWAP_USING_OFFSET
-    rc = boot_write_unprotected_tlv_sizes(fap,
-                                   BOOT_IMG_UNPROTECTED_TLV_SIZE(state, BOOT_SLOT_PRIMARY),
-                                   BOOT_IMG_UNPROTECTED_TLV_SIZE(state, BOOT_SLOT_SECONDARY));
+    rc = boot_write_unprotected_tlv_sizes(fap, BOOT_IMG_UNPROTECTED_TLV_SIZE(state, BOOT_SLOT_PRIMARY),
+                                          BOOT_IMG_UNPROTECTED_TLV_SIZE(state, BOOT_SLOT_SECONDARY));
     assert(rc == 0);
 #endif
 
@@ -154,46 +154,49 @@ swap_status_init(const struct boot_loader_state *state,
     return 0;
 }
 
-int
-swap_read_status(struct boot_loader_state *state, struct boot_status *bs)
+int swap_read_status(struct boot_loader_state *state, struct boot_status *bs)
 {
     const struct flash_area *fap;
-    uint32_t off;
-    uint8_t swap_info;
-    int rc;
+    uint32_t                 off;
+    uint8_t                  swap_info;
+    int                      rc;
 
     bs->source = swap_status_source(state);
-    switch (bs->source) {
-    case BOOT_STATUS_SOURCE_NONE:
-        return 0;
+    switch (bs->source)
+    {
+        case BOOT_STATUS_SOURCE_NONE:
+            return 0;
 
 #if MCUBOOT_SWAP_USING_SCRATCH
-    case BOOT_STATUS_SOURCE_SCRATCH:
-        fap = state->scratch.area;
-        break;
+        case BOOT_STATUS_SOURCE_SCRATCH:
+            fap = state->scratch.area;
+            break;
 #endif
 
-    case BOOT_STATUS_SOURCE_PRIMARY_SLOT:
-        fap = BOOT_IMG_AREA(state, BOOT_SLOT_PRIMARY);
-        break;
+        case BOOT_STATUS_SOURCE_PRIMARY_SLOT:
+            fap = BOOT_IMG_AREA(state, BOOT_SLOT_PRIMARY);
+            break;
 
-    default:
-        assert(0);
-        return BOOT_EBADARGS;
+        default:
+            assert(0);
+            return BOOT_EBADARGS;
     }
 
     assert(fap != NULL);
 
     rc = swap_read_status_bytes(fap, state, bs);
-    if (rc == 0) {
+    if (rc == 0)
+    {
         off = boot_swap_info_off(fap);
-        rc = flash_area_read(fap, off, &swap_info, sizeof swap_info);
-        if (rc != 0) {
+        rc  = flash_area_read(fap, off, &swap_info, sizeof swap_info);
+        if (rc != 0)
+        {
             rc = BOOT_EFLASH;
             goto done;
         }
 
-        if (bootutil_buffer_is_erased(fap, &swap_info, sizeof swap_info)) {
+        if (bootutil_buffer_is_erased(fap, &swap_info, sizeof swap_info))
+        {
             BOOT_SET_SWAP_INFO(swap_info, 0, BOOT_SWAP_TYPE_NONE);
             rc = 0;
         }
@@ -206,15 +209,14 @@ done:
     return rc;
 }
 
-int
-swap_set_copy_done(uint8_t image_index)
+int swap_set_copy_done(uint8_t image_index)
 {
     const struct flash_area *fap;
-    int rc;
+    int                      rc;
 
-    rc = flash_area_open(FLASH_AREA_IMAGE_PRIMARY(image_index),
-            &fap);
-    if (rc != 0) {
+    rc = flash_area_open(FLASH_AREA_IMAGE_PRIMARY(image_index), &fap);
+    if (rc != 0)
+    {
         return BOOT_EFLASH;
     }
 
@@ -223,26 +225,27 @@ swap_set_copy_done(uint8_t image_index)
     return rc;
 }
 
-int
-swap_set_image_ok(uint8_t image_index)
+int swap_set_image_ok(uint8_t image_index)
 {
     const struct flash_area *fap;
-    struct boot_swap_state state;
-    int rc;
+    struct boot_swap_state   state;
+    int                      rc;
 
-    rc = flash_area_open(FLASH_AREA_IMAGE_PRIMARY(image_index),
-            &fap);
-    if (rc != 0) {
+    rc = flash_area_open(FLASH_AREA_IMAGE_PRIMARY(image_index), &fap);
+    if (rc != 0)
+    {
         return BOOT_EFLASH;
     }
 
     rc = boot_read_swap_state(fap, &state);
-    if (rc != 0) {
+    if (rc != 0)
+    {
         rc = BOOT_EFLASH;
         goto out;
     }
 
-    if (state.image_ok == BOOT_FLAG_UNSET) {
+    if (state.image_ok == BOOT_FLAG_UNSET)
+    {
         rc = boot_write_image_ok(fap);
     }
 
@@ -251,4 +254,5 @@ out:
     return rc;
 }
 
-#endif /* defined(MCUBOOT_SWAP_USING_SCRATCH) || defined(MCUBOOT_SWAP_USING_MOVE) || defined(MCUBOOT_SWAP_USING_OFFSET) */
+#endif /* defined(MCUBOOT_SWAP_USING_SCRATCH) || defined(MCUBOOT_SWAP_USING_MOVE) || \
+          defined(MCUBOOT_SWAP_USING_OFFSET) */

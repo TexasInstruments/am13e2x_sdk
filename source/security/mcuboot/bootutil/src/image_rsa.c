@@ -71,10 +71,10 @@ BOOT_LOG_MODULE_DECLARE(mcuboot);
 
 /* For the mask itself, how many bytes should be all zeros. */
 #define PSS_MASK_ZERO_COUNT (PSS_MASK_LEN - PSS_SLEN - 1)
-#define PSS_MASK_ONE_POS   PSS_MASK_ZERO_COUNT
+#define PSS_MASK_ONE_POS    PSS_MASK_ZERO_COUNT
 
 /* Where the salt starts. */
-#define PSS_MASK_SALT_POS   (PSS_MASK_ONE_POS + 1)
+#define PSS_MASK_SALT_POS (PSS_MASK_ONE_POS + 1)
 
 static const uint8_t pss_zeros[8] = {0};
 
@@ -86,16 +86,16 @@ static const uint8_t pss_zeros[8] = {0};
  *
  * This is described in PKCS#1, B.2.1.
  */
-static void
-pss_mgf1(uint8_t *mask, const uint8_t *hash)
+static void pss_mgf1(uint8_t *mask, const uint8_t *hash)
 {
     bootutil_sha_context ctx;
-    uint8_t counter[4] = { 0, 0, 0, 0 };
-    uint8_t htmp[PSS_HLEN];
-    int count = PSS_MASK_LEN;
-    int bytes;
+    uint8_t              counter[4] = {0, 0, 0, 0};
+    uint8_t              htmp[PSS_HLEN];
+    int                  count = PSS_MASK_LEN;
+    int                  bytes;
 
-    while (count > 0) {
+    while (count > 0)
+    {
         bootutil_sha_init(&ctx);
         bootutil_sha_update(&ctx, hash, PSS_HLEN);
         bootutil_sha_update(&ctx, counter, 4);
@@ -106,10 +106,12 @@ pss_mgf1(uint8_t *mask, const uint8_t *hash)
 
         bytes = PSS_HLEN;
         if (bytes > count)
+        {
             bytes = count;
+        }
 
         memcpy(mask, htmp, bytes);
-        mask += bytes;
+        mask  += bytes;
         count -= bytes;
     }
 }
@@ -119,29 +121,29 @@ pss_mgf1(uint8_t *mask, const uint8_t *hash)
  * v2.2, section 9.1.2, with many parameters required to have fixed
  * values. RSASSA-PSS-VERIFY RFC8017 section 8.1.2
  */
-static fih_ret
-bootutil_cmp_rsasig(bootutil_rsa_context *ctx, uint8_t *hash, uint32_t hlen,
-  uint8_t *sig, size_t slen)
+static fih_ret bootutil_cmp_rsasig(bootutil_rsa_context *ctx, uint8_t *hash, uint32_t hlen, uint8_t *sig, size_t slen)
 {
     bootutil_sha_context shactx;
-    uint8_t em[MBEDTLS_MPI_MAX_SIZE];
-    uint8_t db_mask[PSS_MASK_LEN];
-    uint8_t h2[PSS_HLEN];
-    int i;
+    uint8_t              em[MBEDTLS_MPI_MAX_SIZE];
+    uint8_t              db_mask[PSS_MASK_LEN];
+    uint8_t              h2[PSS_HLEN];
+    int                  i;
     FIH_DECLARE(fih_rc, FIH_FAILURE);
 
     /* The caller has already verified that slen == bootutil_rsa_get_len(ctx) */
-    if (slen != PSS_EMLEN ||
-        PSS_EMLEN > MBEDTLS_MPI_MAX_SIZE) {
+    if (slen != PSS_EMLEN || PSS_EMLEN > MBEDTLS_MPI_MAX_SIZE)
+    {
         goto out;
     }
 
-    if (hlen != PSS_HLEN) {
+    if (hlen != PSS_HLEN)
+    {
         goto out;
     }
 
     /* Apply RSAVP1 to produce em = sig^E mod N using the public key */
-    if (bootutil_rsa_public(ctx, sig, em)) {
+    if (bootutil_rsa_public(ctx, sig, em))
+    {
         goto out;
     }
 
@@ -169,7 +171,8 @@ bootutil_cmp_rsasig(bootutil_rsa_context *ctx, uint8_t *hash, uint32_t hlen,
     /* Step 4.  If the rightmost octet of EM does have the value
      * 0xbc, output inconsistent and stop.
      */
-    if (em[PSS_EMLEN - 1] != 0xbc) {
+    if (em[PSS_EMLEN - 1] != 0xbc)
+    {
         goto out;
     }
 
@@ -194,7 +197,8 @@ bootutil_cmp_rsasig(bootutil_rsa_context *ctx, uint8_t *hash, uint32_t hlen,
      * To avoid needing an additional buffer, store the 'db' in the
      * same buffer as db_mask.  From now, to the end of this function,
      * db_mask refers to the unmasked 'db'. */
-    for (i = 0; i < PSS_MASK_LEN; i++) {
+    for (i = 0; i < PSS_MASK_LEN; i++)
+    {
         db_mask[i] ^= em[i];
     }
 
@@ -208,13 +212,16 @@ bootutil_cmp_rsasig(bootutil_rsa_context *ctx, uint8_t *hash, uint32_t hlen,
      * are not zero or if the octet at position emLen - hLen - sLen -
      * 1 (the leftmost position is "position 1") does not have
      * hexadecimal value 0x01, output "inconsistent" and stop. */
-    for (i = 0; i < PSS_MASK_ZERO_COUNT; i++) {
-        if (db_mask[i] != 0) {
+    for (i = 0; i < PSS_MASK_ZERO_COUNT; i++)
+    {
+        if (db_mask[i] != 0)
+        {
             goto out;
         }
     }
 
-    if (db_mask[PSS_MASK_ONE_POS] != 1) {
+    if (db_mask[PSS_MASK_ONE_POS] != 1)
+    {
         goto out;
     }
 
@@ -240,9 +247,7 @@ out:
 
 #else /* MCUBOOT_USE_PSA_CRYPTO */
 
-static fih_ret
-bootutil_cmp_rsasig(bootutil_rsa_context *ctx, uint8_t *hash, uint32_t hlen,
-  uint8_t *sig, size_t slen)
+static fih_ret bootutil_cmp_rsasig(bootutil_rsa_context *ctx, uint8_t *hash, uint32_t hlen, uint8_t *sig, size_t slen)
 {
     int rc = -1;
     FIH_DECLARE(fih_rc, FIH_FAILURE);
@@ -251,7 +256,8 @@ bootutil_cmp_rsasig(bootutil_rsa_context *ctx, uint8_t *hash, uint32_t hlen,
     rc = bootutil_rsassa_pss_verify(ctx, hash, hlen, sig, slen);
 
     fih_rc = fih_ret_encode_zero_equality(rc);
-    if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS)) {
+    if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS))
+    {
         FIH_SET(fih_rc, FIH_FAILURE);
     }
 
@@ -260,12 +266,10 @@ bootutil_cmp_rsasig(bootutil_rsa_context *ctx, uint8_t *hash, uint32_t hlen,
 
 #endif /* MCUBOOT_USE_PSA_CRYPTO */
 
-fih_ret
-bootutil_verify_sig(uint8_t *hash, uint32_t hlen, uint8_t *sig, size_t slen,
-  uint8_t key_id)
+fih_ret bootutil_verify_sig(uint8_t *hash, uint32_t hlen, uint8_t *sig, size_t slen, uint8_t key_id)
 {
     bootutil_rsa_context ctx;
-    int rc;
+    int                  rc;
     FIH_DECLARE(fih_rc, FIH_FAILURE);
     uint8_t *cp;
     uint8_t *end;
@@ -274,12 +278,13 @@ bootutil_verify_sig(uint8_t *hash, uint32_t hlen, uint8_t *sig, size_t slen,
 
     bootutil_rsa_init(&ctx);
 
-    cp = (uint8_t *)bootutil_keys[key_id].key;
+    cp  = (uint8_t *)bootutil_keys[key_id].key;
     end = cp + *bootutil_keys[key_id].len;
 
     /* The key used for signature verification is a public RSA key */
     rc = bootutil_rsa_parse_public_key(&ctx, &cp, end);
-    if (rc || slen != bootutil_rsa_get_len(&ctx)) {
+    if (rc || slen != bootutil_rsa_get_len(&ctx))
+    {
         goto out;
     }
     FIH_CALL(bootutil_cmp_rsasig, fih_rc, &ctx, hash, hlen, sig, slen);

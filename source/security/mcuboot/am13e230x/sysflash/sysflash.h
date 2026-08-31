@@ -6,25 +6,9 @@
  */
 
 /*
- * TODO: System Flash Layout (AM13E230X)
+ * System Flash Layout (AM13E230X)
  *
- * DEVELOPMENT IN PROGRESS - This file defines the flash area IDs and layout
- * for MCUBoot on AM13E230X. The following items require production
- * implementation:
- *
- * - Define actual flash area IDs based on device memory map
- * - Configure primary/secondary slot addresses
- * - Specify scratch area (if using swap-based update modes)
- * - Add boot trailer definitions
- * - Include device-specific sector alignment requirements
- *
- * Current definitions are placeholders:
- * - PRIMARY(x) = x (needs actual flash address)
- * - SECONDARY(x) = x + 1 (needs actual offset calculation)
- * - SCRATCH(x) = x + 2 (not used in DIRECT_XIP mode)
- *
- * For DIRECT_XIP mode, scratch area is not needed. For swap modes,
- * proper flash layout with sector-aligned addresses is required.
+ * This file defines the flash area IDs and layout for MCUBoot on AM13E230X.
  *
  * References:
  * - AM13E230X Hardware Manual: Flash Memory Organization
@@ -34,9 +18,26 @@
 #ifndef __SYSFLASH_H__
 #define __SYSFLASH_H__
 
-/* Flash Area ID Definitions for AM13E230X */
-#define FLASH_AREA_IMAGE_PRIMARY(x) (x)
-#define FLASH_AREA_IMAGE_SECONDARY(x) ((x) + 1)
-#define FLASH_AREA_IMAGE_SCRATCH 2
+#include "mcuboot_config/mcuboot_config.h"
+
+#define FLASH_AREA_BOOTLOADER    0
+#define FLASH_AREA_IMAGE_0       1
+#define FLASH_AREA_IMAGE_1       2
+#define FLASH_AREA_IMAGE_SCRATCH 3
+#define FLASH_AREA_IMAGE_2       5
+#define FLASH_AREA_IMAGE_3       6
+
+#if (MCUBOOT_IMAGE_NUMBER == 1)
+#define FLASH_AREA_IMAGE_PRIMARY(x)   (((x) == 0) ? FLASH_AREA_IMAGE_0 : FLASH_AREA_IMAGE_0)
+#define FLASH_AREA_IMAGE_SECONDARY(x) (((x) == 0) ? FLASH_AREA_IMAGE_1 : FLASH_AREA_IMAGE_1)
+
+#elif (MCUBOOT_IMAGE_NUMBER == 2)
+
+#define FLASH_AREA_IMAGE_PRIMARY(x)   (((x) == 0) ? FLASH_AREA_IMAGE_0 : ((x) == 1) ? FLASH_AREA_IMAGE_2 : 255)
+#define FLASH_AREA_IMAGE_SECONDARY(x) (((x) == 0) ? FLASH_AREA_IMAGE_1 : ((x) == 1) ? FLASH_AREA_IMAGE_3 : 255)
+
+#else
+#warning "Image slot and flash area mapping is not defined"
+#endif
 
 #endif /* __SYSFLASH_H__ */

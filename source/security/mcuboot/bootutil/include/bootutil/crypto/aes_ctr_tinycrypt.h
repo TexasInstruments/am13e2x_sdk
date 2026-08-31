@@ -20,7 +20,7 @@
 #include <tinycrypt/constants.h>
 
 #if defined(MCUBOOT_AES_256) || (BOOT_ENC_KEY_SIZE != TC_AES_KEY_SIZE)
-    #error "Cannot use AES-256 for encryption with Tinycrypt library."
+#error "Cannot use AES-256 for encryption with Tinycrypt library."
 #endif
 
 #define BOOT_ENC_BLOCK_SIZE TC_AES_BLOCK_SIZE
@@ -30,7 +30,7 @@ extern "C" {
 #endif
 
 typedef struct tc_aes_key_sched_struct bootutil_aes_ctr_context;
-static inline void bootutil_aes_ctr_init(bootutil_aes_ctr_context *ctx)
+static inline void                     bootutil_aes_ctr_init(bootutil_aes_ctr_context *ctx)
 {
     (void)ctx;
 }
@@ -44,28 +44,33 @@ static inline int bootutil_aes_ctr_set_key(bootutil_aes_ctr_context *ctx, const 
 {
     int rc;
     rc = tc_aes128_set_encrypt_key(ctx, k);
-    if (rc != TC_CRYPTO_SUCCESS) {
+    if (rc != TC_CRYPTO_SUCCESS)
+    {
         return -1;
     }
     return 0;
 }
 
-static int common_bootutil_aes_ctr_crypt(bootutil_aes_ctr_context *ctx, uint8_t *counter, const uint8_t *in, uint32_t inlen, uint32_t blk_off, uint8_t *out)
+static int common_bootutil_aes_ctr_crypt(bootutil_aes_ctr_context *ctx, uint8_t *counter, const uint8_t *in,
+                                         uint32_t inlen, uint32_t blk_off, uint8_t *out)
 {
     int rc;
     rc = tc_ctr_mode(out, inlen, in, inlen, counter, &blk_off, ctx);
-    if (rc != TC_CRYPTO_SUCCESS) {
+    if (rc != TC_CRYPTO_SUCCESS)
+    {
         return -1;
     }
     return 0;
 }
 
-static inline int bootutil_aes_ctr_encrypt(bootutil_aes_ctr_context *ctx, uint8_t *counter, const uint8_t *m, uint32_t mlen, uint32_t blk_off, uint8_t *c)
+static inline int bootutil_aes_ctr_encrypt(bootutil_aes_ctr_context *ctx, uint8_t *counter, const uint8_t *m,
+                                           uint32_t mlen, uint32_t blk_off, uint8_t *c)
 {
     return common_bootutil_aes_ctr_crypt(ctx, counter, m, mlen, blk_off, c);
 }
 
-static inline int bootutil_aes_ctr_decrypt(bootutil_aes_ctr_context *ctx, uint8_t *counter, const uint8_t *c, uint32_t clen, uint32_t blk_off, uint8_t *m)
+static inline int bootutil_aes_ctr_decrypt(bootutil_aes_ctr_context *ctx, uint8_t *counter, const uint8_t *c,
+                                           uint32_t clen, uint32_t blk_off, uint8_t *m)
 {
     return common_bootutil_aes_ctr_crypt(ctx, counter, c, clen, blk_off, m);
 }

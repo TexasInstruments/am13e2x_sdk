@@ -30,8 +30,7 @@
  * for write. To just remove swap status, the swap_scramble_trailer_sectors
  * should be called.
  */
-int swap_erase_trailer_sectors(const struct boot_loader_state *state,
-                               const struct flash_area *fap);
+int swap_erase_trailer_sectors(const struct boot_loader_state *state, const struct flash_area *fap);
 
 /**
  * Calculate the amount of space required to store the trailer and remove
@@ -39,15 +38,12 @@ int swap_erase_trailer_sectors(const struct boot_loader_state *state,
  * is intended to remove swap status not to prepare device with explicit
  * erase requirements before write.
  */
-int swap_scramble_trailer_sectors(const struct boot_loader_state *state,
-                                  const struct flash_area *fap);
+int swap_scramble_trailer_sectors(const struct boot_loader_state *state, const struct flash_area *fap);
 /**
  * Initialize the given flash_area with the metadata required to start a new
  * swap upgrade.
  */
-int swap_status_init(const struct boot_loader_state *state,
-                     const struct flash_area *fap,
-                     const struct boot_status *bs);
+int swap_status_init(const struct boot_loader_state *state, const struct flash_area *fap, const struct boot_status *bs);
 
 /**
  * Tries to locate an interrupted swap status (metadata). If not metadata
@@ -73,9 +69,7 @@ int swap_read_status(struct boot_loader_state *state, struct boot_status *bs);
  * the given boot_status with the calculated index where a swap upgrade was
  * interrupted.
  */
-int swap_read_status_bytes(const struct flash_area *fap,
-                           struct boot_loader_state *state,
-                           struct boot_status *bs);
+int swap_read_status_bytes(const struct flash_area *fap, struct boot_loader_state *state, struct boot_status *bs);
 
 /**
  * Marks the image in the primary slot as fully copied.
@@ -97,9 +91,7 @@ int swap_set_image_ok(uint8_t image_index);
  * Start a new or resume an interrupted swap according to the parameters
  * found in the given boot_status.
  */
-void swap_run(struct boot_loader_state *state,
-              struct boot_status *bs,
-              uint32_t copy_size);
+void swap_run(struct boot_loader_state *state, struct boot_status *bs, uint32_t copy_size);
 
 #if MCUBOOT_SWAP_USING_SCRATCH
 #define BOOT_SCRATCH_AREA(state) ((state)->scratch.area)
@@ -110,7 +102,8 @@ static inline size_t boot_scratch_area_size(const struct boot_loader_state *stat
 }
 #endif
 
-#endif /* defined(MCUBOOT_SWAP_USING_SCRATCH) || defined(MCUBOOT_SWAP_USING_MOVE) || defined(MCUBOOT_SWAP_USING_OFFSET) */
+#endif /* defined(MCUBOOT_SWAP_USING_SCRATCH) || defined(MCUBOOT_SWAP_USING_MOVE) || \
+          defined(MCUBOOT_SWAP_USING_OFFSET) */
 
 #if defined(MCUBOOT_SWAP_USING_MOVE) || defined(MCUBOOT_SWAP_USING_OFFSET)
 /**

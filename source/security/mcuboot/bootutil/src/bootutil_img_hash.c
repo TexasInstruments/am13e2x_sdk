@@ -30,54 +30,38 @@
 #include <inttypes.h>
 #include <flash_map_backend/flash_map_backend.h>
 
+#include "bootutil/crypto/sha.h"
 #include "bootutil/image.h"
 #include "bootutil_priv.h"
 #include "mcuboot_config/mcuboot_config.h"
 #include "bootutil/bootutil_log.h"
 
-/* TI Custom: Skip SHA crypto backend when using custom CMAC
- * See: MODIFICATIONS.md for custom CMAC implementation details
- */
-#ifndef MCUBOOT_USE_CUSTOM_CMAC
-#include "bootutil/crypto/sha.h"
-#endif
-
 BOOT_LOG_MODULE_DECLARE(mcuboot);
 
-#ifndef MCUBOOT_SIGN_PURE
-
-/* TI Custom: bootutil_img_hash implementation guarded for custom CMAC
- * TODO: Implement custom CMAC-based hash function for MCUBOOT_USE_CUSTOM_CMAC
- * The original SHA-based implementation is skipped in custom CMAC mode.
- * See: MODIFICATIONS.md for implementation details
- */
-#ifndef MCUBOOT_USE_CUSTOM_CMAC
-
+#if !defined(MCUBOOT_SIGN_PURE) && !defined(MCUBOOT_CMAC_128)
 /*
  * Compute SHA hash over the image.
  * (SHA384 if ECDSA-P384 is being used,
  *  SHA256 otherwise).
+ * NOTE: This function is not compiled when MCUBOOT_CMAC_128 is enabled.
+ * In that case, bootutil_img_cmac() from image_cmac.c is used instead.
  */
-int
-bootutil_img_hash(struct boot_loader_state *state,
-                  struct image_header *hdr, const struct flash_area *fap,
-                  uint8_t *tmp_buf, uint32_t tmp_buf_sz, uint8_t *hash_result,
-                  uint8_t *seed, int seed_len
-                 )
+int bootutil_img_hash(struct boot_loader_state *state, struct image_header *hdr, const struct flash_area *fap,
+                      uint8_t *tmp_buf, uint32_t tmp_buf_sz, uint8_t *hash_result, uint8_t *seed, int seed_len)
 {
     bootutil_sha_context sha_ctx;
-    uint32_t size;
-    uint16_t hdr_size;
-    uint32_t blk_off;
-    uint32_t tlv_off;
+    uint32_t             size;
+    uint16_t             hdr_size;
+    uint32_t             blk_off;
+    uint32_t             tlv_off;
 #if !defined(MCUBOOT_HASH_STORAGE_DIRECTLY)
-    int rc;
+    int      rc;
     uint32_t off;
     uint32_t blk_sz;
 #endif
 #ifdef MCUBOOT_HASH_STORAGE_DIRECTLY
     uintptr_t base = 0;
-    int fa_ret;
+    int       fa_ret;
 #endif
 #if defined(MCUBOOT_ENC_IMAGES)
     int image_index;
@@ -86,8 +70,7 @@ bootutil_img_hash(struct boot_loader_state *state,
     uint32_t sector_off = 0;
 #endif
 
-#if (BOOT_IMAGE_NUMBER == 1) || !defined(MCUBOOT_ENC_IMAGES) || \
-    defined(MCUBOOT_RAM_LOAD)
+#if (BOOT_IMAGE_NUMBER == 1) || !defined(MCUBOOT_ENC_IMAGES) || defined(MCUBOOT_RAM_LOAD)
     (void)state;
     (void)hdr_size;
     (void)blk_off;
@@ -104,15 +87,18 @@ bootutil_img_hash(struct boot_loader_state *state,
     BOOT_LOG_DBG("bootutil_img_hash");
 
 #ifdef MCUBOOT_ENC_IMAGES
-    if (state == NULL) {
+    if (state == NULL)
+    {
         image_index = 0;
-    } else {
+    }
+    else
+    {
         image_index = BOOT_CURR_IMG(state);
     }
 
     /* Encrypted images only exist in the secondary slot */
-    if (MUST_DECRYPT(fap, image_index, hdr) &&
-            !boot_enc_valid(BOOT_CURR_ENC_SLOT(state, BOOT_SLOT_SECONDARY))) {
+    if (MUST_DECRYPT(fap, image_index, hdr) && !boot_enc_valid(BOOT_CURR_ENC_SLOT(state, BOOT_SLOT_SECONDARY)))
+    {
         BOOT_LOG_DBG("bootutil_img_hash: error encrypted image found in primary slot");
         return -1;
     }
@@ -129,14 +115,15 @@ bootutil_img_hash(struct boot_loader_state *state,
 
     /* in some cases (split image) the hash is seeded with data from
      * the loader image */
-    if (seed && (seed_len > 0)) {
+    if (seed && (seed_len > 0))
+    {
         bootutil_sha_update(&sha_ctx, seed, seed_len);
     }
 
     /* Hash is computed over image header and image itself. */
-    size = hdr_size = hdr->ih_hdr_size;
-    size += hdr->ih_img_size;
-    tlv_off = size;
+    size = hdr_size  = hdr->ih_hdr_size;
+    size            += hdr->ih_img_size;
+    tlv_off          = size;
 
     /* If protected TLVs are present they are also hashed. */
     size += hdr->ih_protect_tlv_size;
@@ -146,31 +133,34 @@ bootutil_img_hash(struct boot_loader_state *state,
      * be directly given to hashing function.
      */
     fa_ret = flash_device_base(flash_area_get_device_id(fap), &base);
-    if (fa_ret != 0) {
+    if (fa_ret != 0)
+    {
         base = 0;
     }
 
     bootutil_sha_update(&sha_ctx, (void *)(base + flash_area_get_off(fap)), size);
 #else /* MCUBOOT_HASH_STORAGE_DIRECTLY */
 #ifdef MCUBOOT_RAM_LOAD
-    bootutil_sha_update(&sha_ctx,
-                        (void*)(IMAGE_RAM_BASE + hdr->ih_load_addr),
-                        size);
+    bootutil_sha_update(&sha_ctx, (void *)(IMAGE_RAM_BASE + hdr->ih_load_addr), size);
 #else
-    for (off = 0; off < size; off += blk_sz) {
+    for (off = 0; off < size; off += blk_sz)
+    {
         blk_sz = size - off;
-        if (blk_sz > tmp_buf_sz) {
+        if (blk_sz > tmp_buf_sz)
+        {
             blk_sz = tmp_buf_sz;
         }
 #ifdef MCUBOOT_ENC_IMAGES
         /* The only data that is encrypted in an image is the payload;
          * both header and TLVs (when protected) are not.
          */
-        if ((off < hdr_size) && ((off + blk_sz) > hdr_size)) {
+        if ((off < hdr_size) && ((off + blk_sz) > hdr_size))
+        {
             /* read only the header */
             blk_sz = hdr_size - off;
         }
-        if ((off < tlv_off) && ((off + blk_sz) > tlv_off)) {
+        if ((off < tlv_off) && ((off + blk_sz) > tlv_off))
+        {
             /* read only up to the end of the image payload */
             blk_sz = tlv_off - off;
         }
@@ -180,23 +170,25 @@ bootutil_img_hash(struct boot_loader_state *state,
 #else
         rc = flash_area_read(fap, off, tmp_buf, blk_sz);
 #endif
-        if (rc) {
+        if (rc)
+        {
             bootutil_sha_drop(&sha_ctx);
-            BOOT_LOG_DBG("bootutil_img_validate Error %d reading data chunk "
-                         "%p %" PRIu32 " %" PRIu32,
-                         rc, fap, off, blk_sz);
+            BOOT_LOG_DBG(
+                "bootutil_img_validate Error %d reading data chunk "
+                "%p %" PRIu32 " %" PRIu32,
+                rc, fap, off, blk_sz);
             return rc;
         }
 #ifdef MCUBOOT_ENC_IMAGES
-        if (MUST_DECRYPT(fap, image_index, hdr)) {
+        if (MUST_DECRYPT(fap, image_index, hdr))
+        {
             /* Only payload is encrypted (area between header and TLVs) */
-            int slot = flash_area_id_to_multi_image_slot(image_index,
-                            flash_area_get_id(fap));
+            int slot = flash_area_id_to_multi_image_slot(image_index, flash_area_get_id(fap));
 
-            if (off >= hdr_size && off < tlv_off) {
+            if (off >= hdr_size && off < tlv_off)
+            {
                 blk_off = (off - hdr_size) & 0xf;
-                boot_enc_decrypt(BOOT_CURR_ENC_SLOT(state, slot), off - hdr_size,
-                                 blk_sz, blk_off, tmp_buf);
+                boot_enc_decrypt(BOOT_CURR_ENC_SLOT(state, slot), off - hdr_size, blk_sz, blk_off, tmp_buf);
             }
         }
 #endif
@@ -209,32 +201,4 @@ bootutil_img_hash(struct boot_loader_state *state,
 
     return 0;
 }
-
-#else /* MCUBOOT_USE_CUSTOM_CMAC */
-
-/* TI Custom: Stub implementation for custom CMAC mode
- * TODO: Implement custom CMAC-based hash verification
- */
-int
-bootutil_img_hash(struct boot_loader_state *state,
-                  struct image_header *hdr, const struct flash_area *fap,
-                  uint8_t *tmp_buf, uint32_t tmp_buf_sz, uint8_t *hash_result,
-                  uint8_t *seed, int seed_len)
-{
-    (void)state;
-    (void)hdr;
-    (void)fap;
-    (void)tmp_buf;
-    (void)tmp_buf_sz;
-    (void)hash_result;
-    (void)seed;
-    (void)seed_len;
-
-    BOOT_LOG_DBG("bootutil_img_hash: Using custom CMAC (stub implementation)");
-    /* TODO: Implement CMAC-based hash verification */
-    return 0;
-}
-
-#endif /* MCUBOOT_USE_CUSTOM_CMAC */
-
 #endif /* !MCUBOOT_SIGN_PURE */

@@ -28,21 +28,19 @@
 #define MCUBOOT_USE_PSA_OR_MBED_TLS
 #endif /* MCUBOOT_USE_PSA_CRYPTO || MCUBOOT_USE_MBED_TLS */
 
-#if (defined(MCUBOOT_USE_PSA_OR_MBED_TLS) + \
-     defined(MCUBOOT_USE_TINYCRYPT) + \
-     defined(MCUBOOT_USE_CC310)) != 1
-    #error "One crypto backend must be defined: either CC310/MBED_TLS/TINYCRYPT/PSA_CRYPTO"
+#if (defined(MCUBOOT_USE_PSA_OR_MBED_TLS) + defined(MCUBOOT_USE_TINYCRYPT) + defined(MCUBOOT_USE_CC310)) != 1
+#error "One crypto backend must be defined: either CC310/MBED_TLS/TINYCRYPT/PSA_CRYPTO"
 #endif
 
 #if defined(MCUBOOT_SHA512)
-    #define IMAGE_HASH_SIZE (64)
-    #define EXPECTED_HASH_TLV IMAGE_TLV_SHA512
+#define IMAGE_HASH_SIZE   (64)
+#define EXPECTED_HASH_TLV IMAGE_TLV_SHA512
 #elif defined(MCUBOOT_SIGN_EC384)
-    #define IMAGE_HASH_SIZE (48)
-    #define EXPECTED_HASH_TLV IMAGE_TLV_SHA384
+#define IMAGE_HASH_SIZE   (48)
+#define EXPECTED_HASH_TLV IMAGE_TLV_SHA384
 #else
-    #define IMAGE_HASH_SIZE (32)
-    #define EXPECTED_HASH_TLV IMAGE_TLV_SHA256
+#define IMAGE_HASH_SIZE   (32)
+#define EXPECTED_HASH_TLV IMAGE_TLV_SHA256
 #endif /* MCUBOOT_SIGN */
 
 /* Universal defines for SHA-256 */
@@ -67,15 +65,15 @@
 
 #if defined(MCUBOOT_USE_TINYCRYPT)
 #if defined(MCUBOOT_SHA512)
-    #include <tinycrypt/sha512.h>
+#include <tinycrypt/sha512.h>
 #else
-    #include <tinycrypt/sha256.h>
+#include <tinycrypt/sha256.h>
 #endif
-    #include <tinycrypt/constants.h>
+#include <tinycrypt/constants.h>
 #endif /* MCUBOOT_USE_TINYCRYPT */
 
 #if defined(MCUBOOT_USE_CC310)
-    #include <cc310_glue.h>
+#include <cc310_glue.h>
 #endif /* MCUBOOT_USE_CC310 */
 
 #include <stdint.h>
@@ -106,15 +104,12 @@ static inline int bootutil_sha_drop(bootutil_sha_context *ctx)
     return (int)psa_hash_abort(ctx);
 }
 
-static inline int bootutil_sha_update(bootutil_sha_context *ctx,
-                                      const void *data,
-                                      uint32_t data_len)
+static inline int bootutil_sha_update(bootutil_sha_context *ctx, const void *data, uint32_t data_len)
 {
     return (int)psa_hash_update(ctx, data, data_len);
 }
 
-static inline int bootutil_sha_finish(bootutil_sha_context *ctx,
-                                      uint8_t *output)
+static inline int bootutil_sha_finish(bootutil_sha_context *ctx, uint8_t *output)
 {
     size_t hash_length = 0;
     /* Assumes the output buffer is at least the expected size of the hash */
@@ -161,9 +156,7 @@ static inline int bootutil_sha_drop(bootutil_sha_context *ctx)
     return 0;
 }
 
-static inline int bootutil_sha_update(bootutil_sha_context *ctx,
-                                      const void *data,
-                                      uint32_t data_len)
+static inline int bootutil_sha_update(bootutil_sha_context *ctx, const void *data, uint32_t data_len)
 {
     int ret;
 
@@ -176,8 +169,7 @@ static inline int bootutil_sha_update(bootutil_sha_context *ctx,
     return ret;
 }
 
-static inline int bootutil_sha_finish(bootutil_sha_context *ctx,
-                                      uint8_t *output)
+static inline int bootutil_sha_finish(bootutil_sha_context *ctx, uint8_t *output)
 {
     int ret;
 
@@ -215,9 +207,7 @@ static inline int bootutil_sha_drop(bootutil_sha_context *ctx)
     return 0;
 }
 
-static inline int bootutil_sha_update(bootutil_sha_context *ctx,
-                                      const void *data,
-                                      uint32_t data_len)
+static inline int bootutil_sha_update(bootutil_sha_context *ctx, const void *data, uint32_t data_len)
 {
 #if defined(MCUBOOT_SHA512)
     return tc_sha512_update(ctx, data, data_len);
@@ -226,8 +216,7 @@ static inline int bootutil_sha_update(bootutil_sha_context *ctx,
 #endif
 }
 
-static inline int bootutil_sha_finish(bootutil_sha_context *ctx,
-                                      uint8_t *output)
+static inline int bootutil_sha_finish(bootutil_sha_context *ctx, uint8_t *output)
 {
 #if defined(MCUBOOT_SHA512)
     return tc_sha512_final(output, ctx);
@@ -251,16 +240,13 @@ static inline int bootutil_sha_drop(bootutil_sha_context *ctx)
     return 0;
 }
 
-static inline int bootutil_sha_update(bootutil_sha_context *ctx,
-                                      const void *data,
-                                      uint32_t data_len)
+static inline int bootutil_sha_update(bootutil_sha_context *ctx, const void *data, uint32_t data_len)
 {
     cc310_sha256_update(ctx, data, data_len);
     return 0;
 }
 
-static inline int bootutil_sha_finish(bootutil_sha_context *ctx,
-                                      uint8_t *output)
+static inline int bootutil_sha_finish(bootutil_sha_context *ctx, uint8_t *output)
 {
     cc310_sha256_finalize(ctx, output);
     return 0;

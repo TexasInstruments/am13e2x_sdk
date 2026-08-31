@@ -33,7 +33,7 @@
 #endif /* MCUBOOT_USE_PSA_CRYPTO || MCUBOOT_USE_MBED_TLS */
 
 #if (defined(MCUBOOT_USE_PSA_OR_MBED_TLS)) != 1
-    #error "One crypto backend must be defined: either MBED_TLS/PSA_CRYPTO"
+#error "One crypto backend must be defined: either MBED_TLS/PSA_CRYPTO"
 #endif
 
 #if defined(MCUBOOT_USE_PSA_CRYPTO)
@@ -65,7 +65,8 @@ extern "C" {
 
 #if defined(MCUBOOT_USE_PSA_CRYPTO)
 
-typedef struct {
+typedef struct
+{
     psa_key_id_t key_id;
 } bootutil_rsa_context;
 typedef bootutil_rsa_context bootutil_key_exchange_ctx;
@@ -77,36 +78,34 @@ static inline void bootutil_rsa_init(bootutil_rsa_context *ctx)
 
 static inline void bootutil_rsa_drop(bootutil_rsa_context *ctx)
 {
-    if (ctx->key_id != PSA_KEY_ID_NULL) {
+    if (ctx->key_id != PSA_KEY_ID_NULL)
+    {
         (void)psa_destroy_key(ctx->key_id);
     }
 }
 
 #if defined(BOOTUTIL_CRYPTO_RSA_CRYPT_ENABLED)
-static int bootutil_rsa_oaep_decrypt(
-    bootutil_rsa_context *ctx,
-    size_t *olen,
-    const uint8_t *input,
-    uint8_t *output,
-    size_t output_max_len)
+static int bootutil_rsa_oaep_decrypt(bootutil_rsa_context *ctx, size_t *olen, const uint8_t *input, uint8_t *output,
+                                     size_t output_max_len)
 {
     psa_status_t status = PSA_ERROR_INVALID_ARGUMENT;
 
     /* Perform an additional defensive check to compare the modulus of the RSA
      * key to the expected input of the decryption function, i.e. TLV_ENC_RSA_SZ
      */
-    psa_key_attributes_t key_attr =  psa_key_attributes_init();
-    status = psa_get_key_attributes(ctx->key_id, &key_attr);
-    if (status != PSA_SUCCESS) {
+    psa_key_attributes_t key_attr = psa_key_attributes_init();
+    status                        = psa_get_key_attributes(ctx->key_id, &key_attr);
+    if (status != PSA_SUCCESS)
+    {
         return -1;
     }
     size_t input_size = PSA_BITS_TO_BYTES(psa_get_key_bits(&key_attr));
-    if (input_size != BOOT_ENC_TLV_SIZE) {
+    if (input_size != BOOT_ENC_TLV_SIZE)
+    {
         return -1;
     }
 
-    status = psa_asymmetric_decrypt(ctx->key_id, PSA_ALG_RSA_OAEP(PSA_ALG_SHA_256),
-                                    input, BOOT_ENC_TLV_SIZE, NULL, 0,
+    status = psa_asymmetric_decrypt(ctx->key_id, PSA_ALG_RSA_OAEP(PSA_ALG_SHA_256), input, BOOT_ENC_TLV_SIZE, NULL, 0,
                                     output, output_max_len, olen);
     return (int)status;
 }
@@ -116,10 +115,9 @@ static int bootutil_rsa_oaep_decrypt(
  *
  * The key is meant to be used for OAEP decrypt hence algorithm and usage are hardcoded
  */
-static int
-bootutil_rsa_parse_private_key(bootutil_rsa_context *ctx, uint8_t **p, uint8_t *end)
+static int bootutil_rsa_parse_private_key(bootutil_rsa_context *ctx, uint8_t **p, uint8_t *end)
 {
-    psa_status_t status = PSA_ERROR_INVALID_ARGUMENT;
+    psa_status_t         status         = PSA_ERROR_INVALID_ARGUMENT;
     psa_key_attributes_t key_attributes = psa_key_attributes_init();
 
     /* Set attributes and import key */
@@ -139,10 +137,9 @@ bootutil_rsa_parse_private_key(bootutil_rsa_context *ctx, uint8_t **p, uint8_t *
  *
  * The key is meant to be used for PSS signature verification hence algorithm and usage are hardcoded
  */
-static int
-bootutil_rsa_parse_public_key(bootutil_rsa_context *ctx, uint8_t **p, uint8_t *end)
+static int bootutil_rsa_parse_public_key(bootutil_rsa_context *ctx, uint8_t **p, uint8_t *end)
 {
-    psa_status_t status = PSA_ERROR_INVALID_ARGUMENT;
+    psa_status_t         status         = PSA_ERROR_INVALID_ARGUMENT;
     psa_key_attributes_t key_attributes = psa_key_attributes_init();
 
     /* Set attributes and import key */
@@ -158,25 +155,25 @@ bootutil_rsa_parse_public_key(bootutil_rsa_context *ctx, uint8_t **p, uint8_t *e
 static size_t bootutil_rsa_get_len(const bootutil_rsa_context *ctx)
 {
     psa_key_attributes_t key_attributes = psa_key_attributes_init();
-    psa_status_t status = psa_get_key_attributes(ctx->key_id, &key_attributes);
-    if (status != PSA_SUCCESS) {
+    psa_status_t         status         = psa_get_key_attributes(ctx->key_id, &key_attributes);
+    if (status != PSA_SUCCESS)
+    {
         return 0;
     }
     return PSA_BITS_TO_BYTES(psa_get_key_bits(&key_attributes));
 }
 
 /* PSA Crypto has a dedicated API for RSASSA-PSS verification */
-static inline int bootutil_rsassa_pss_verify(const bootutil_rsa_context *ctx,
-    uint8_t *hash, size_t hlen, uint8_t *sig, size_t slen)
+static inline int bootutil_rsassa_pss_verify(const bootutil_rsa_context *ctx, uint8_t *hash, size_t hlen, uint8_t *sig,
+                                             size_t slen)
 {
-    return (int) psa_verify_hash(ctx->key_id, PSA_ALG_RSA_PSS(PSA_ALG_SHA_256),
-                                 hash, hlen, sig, slen);
+    return (int)psa_verify_hash(ctx->key_id, PSA_ALG_RSA_PSS(PSA_ALG_SHA_256), hash, hlen, sig, slen);
 }
 #endif /* BOOTUTIL_CRYPTO_RSA_SIGN_ENABLED */
 
 #elif defined(MCUBOOT_USE_MBED_TLS)
 
-typedef mbedtls_rsa_context bootutil_rsa_context;
+typedef mbedtls_rsa_context  bootutil_rsa_context;
 typedef bootutil_rsa_context bootutil_key_exchange_ctx;
 
 static inline void bootutil_rsa_init(bootutil_rsa_context *ctx)
@@ -199,20 +196,15 @@ static int fake_rng(void *p_rng, unsigned char *output, size_t len);
 #endif /* BOOTUTIL_CRYPTO_RSA_CRYPT_ENABLED && MBEDTLS_VERSION_NUMBER >= 3.0 */
 
 #if defined(BOOTUTIL_CRYPTO_RSA_CRYPT_ENABLED)
-static inline int bootutil_rsa_oaep_decrypt(
-    bootutil_rsa_context *ctx,
-    size_t *olen,
-    const uint8_t *input,
-    uint8_t *output,
-    size_t output_max_len)
+static inline int bootutil_rsa_oaep_decrypt(bootutil_rsa_context *ctx, size_t *olen, const uint8_t *input,
+                                            uint8_t *output, size_t output_max_len)
 {
     int rc = -1;
 #if MBEDTLS_VERSION_NUMBER >= 0x03000000
-    rc = mbedtls_rsa_rsaes_oaep_decrypt(ctx, fake_rng, NULL,
-            NULL, 0, olen, input, output, output_max_len);
+    rc = mbedtls_rsa_rsaes_oaep_decrypt(ctx, fake_rng, NULL, NULL, 0, olen, input, output, output_max_len);
 #else
-    rc = mbedtls_rsa_rsaes_oaep_decrypt(ctx, NULL, NULL, MBEDTLS_RSA_PRIVATE,
-            NULL, 0, olen, input, output, output_max_len);
+    rc = mbedtls_rsa_rsaes_oaep_decrypt(ctx, NULL, NULL, MBEDTLS_RSA_PRIVATE, NULL, 0, olen, input, output,
+                                        output_max_len);
 #endif
     return rc;
 }
@@ -220,38 +212,39 @@ static inline int bootutil_rsa_oaep_decrypt(
 /*
  * Parse a RSA private key with format specified in RFC3447 A.1.2
  */
-static int
-bootutil_rsa_parse_private_key(bootutil_rsa_context *ctx, uint8_t **p, uint8_t *end)
+static int bootutil_rsa_parse_private_key(bootutil_rsa_context *ctx, uint8_t **p, uint8_t *end)
 {
     size_t len;
 
-    if (mbedtls_asn1_get_tag(p, end, &len,
-                MBEDTLS_ASN1_CONSTRUCTED | MBEDTLS_ASN1_SEQUENCE) != 0) {
+    if (mbedtls_asn1_get_tag(p, end, &len, MBEDTLS_ASN1_CONSTRUCTED | MBEDTLS_ASN1_SEQUENCE) != 0)
+    {
         return -1;
     }
 
-    if (*p + len != end) {
+    if (*p + len != end)
+    {
         return -2;
     }
 
 #if !defined(TF_PSA_CRYPTO_VERSION_NUMBER)
     /* version - "ver" field was removed from RSA structure starting from TF-PSA-Crypto. */
-    if (mbedtls_asn1_get_int(p, end, &ctx->MBEDTLS_CONTEXT_MEMBER(ver)) != 0) {
+    if (mbedtls_asn1_get_int(p, end, &ctx->MBEDTLS_CONTEXT_MEMBER(ver)) != 0)
+    {
         return -3;
     }
 #endif /* !TF_PSA_CRYPTO_VERSION_NUMBER */
 
     /* Non-optional fields. */
-    if ( /* public modulus */
+    if (/* public modulus */
         mbedtls_asn1_get_mpi(p, end, &ctx->MBEDTLS_CONTEXT_MEMBER(N)) != 0 ||
-         /* public exponent */
+        /* public exponent */
         mbedtls_asn1_get_mpi(p, end, &ctx->MBEDTLS_CONTEXT_MEMBER(E)) != 0 ||
-         /* private exponent */
+        /* private exponent */
         mbedtls_asn1_get_mpi(p, end, &ctx->MBEDTLS_CONTEXT_MEMBER(D)) != 0 ||
-         /* primes */
+        /* primes */
         mbedtls_asn1_get_mpi(p, end, &ctx->MBEDTLS_CONTEXT_MEMBER(P)) != 0 ||
-        mbedtls_asn1_get_mpi(p, end, &ctx->MBEDTLS_CONTEXT_MEMBER(Q)) != 0) {
-
+        mbedtls_asn1_get_mpi(p, end, &ctx->MBEDTLS_CONTEXT_MEMBER(Q)) != 0)
+    {
         return -3;
     }
 
@@ -261,22 +254,23 @@ bootutil_rsa_parse_private_key(bootutil_rsa_context *ctx, uint8_t **p, uint8_t *
      * Chinese Remainder Theorem enabled (default). In case it is disabled
      * we parse, or if not available, we calculate those values.
      */
-    if (*p < end) {
-        if ( /* d mod (p-1) and d mod (q-1) */
+    if (*p < end)
+    {
+        if (/* d mod (p-1) and d mod (q-1) */
             mbedtls_asn1_get_mpi(p, end, &ctx->MBEDTLS_CONTEXT_MEMBER(DP)) != 0 ||
             mbedtls_asn1_get_mpi(p, end, &ctx->MBEDTLS_CONTEXT_MEMBER(DQ)) != 0 ||
-             /* q ^ (-1) mod p */
-            mbedtls_asn1_get_mpi(p, end, &ctx->MBEDTLS_CONTEXT_MEMBER(QP)) != 0) {
-
+            /* q ^ (-1) mod p */
+            mbedtls_asn1_get_mpi(p, end, &ctx->MBEDTLS_CONTEXT_MEMBER(QP)) != 0)
+        {
             return -4;
         }
-    } else {
-        if (mbedtls_rsa_deduce_crt(&ctx->MBEDTLS_CONTEXT_MEMBER(P),
-                                   &ctx->MBEDTLS_CONTEXT_MEMBER(Q),
-                                   &ctx->MBEDTLS_CONTEXT_MEMBER(D),
-                                   &ctx->MBEDTLS_CONTEXT_MEMBER(DP),
-                                   &ctx->MBEDTLS_CONTEXT_MEMBER(DQ),
-                                   &ctx->MBEDTLS_CONTEXT_MEMBER(QP)) != 0) {
+    }
+    else
+    {
+        if (mbedtls_rsa_deduce_crt(&ctx->MBEDTLS_CONTEXT_MEMBER(P), &ctx->MBEDTLS_CONTEXT_MEMBER(Q),
+                                   &ctx->MBEDTLS_CONTEXT_MEMBER(D), &ctx->MBEDTLS_CONTEXT_MEMBER(DP),
+                                   &ctx->MBEDTLS_CONTEXT_MEMBER(DQ), &ctx->MBEDTLS_CONTEXT_MEMBER(QP)) != 0)
+        {
             return -5;
         }
     }
@@ -284,7 +278,8 @@ bootutil_rsa_parse_private_key(bootutil_rsa_context *ctx, uint8_t **p, uint8_t *
 
     ctx->MBEDTLS_CONTEXT_MEMBER(len) = mbedtls_mpi_size(&ctx->MBEDTLS_CONTEXT_MEMBER(N));
 
-    if (mbedtls_rsa_check_privkey(ctx) != 0) {
+    if (mbedtls_rsa_check_privkey(ctx) != 0)
+    {
         return -6;
     }
 
@@ -296,34 +291,37 @@ bootutil_rsa_parse_private_key(bootutil_rsa_context *ctx, uint8_t **p, uint8_t *
 /*
  * Parse a RSA public key with format specified in RFC3447 A.1.1
  */
-static int
-bootutil_rsa_parse_public_key(bootutil_rsa_context *ctx, uint8_t **p, uint8_t *end)
+static int bootutil_rsa_parse_public_key(bootutil_rsa_context *ctx, uint8_t **p, uint8_t *end)
 {
-    int rc;
+    int    rc;
     size_t len;
 
-    if ((rc = mbedtls_asn1_get_tag(p, end, &len,
-          MBEDTLS_ASN1_CONSTRUCTED | MBEDTLS_ASN1_SEQUENCE)) != 0) {
+    if ((rc = mbedtls_asn1_get_tag(p, end, &len, MBEDTLS_ASN1_CONSTRUCTED | MBEDTLS_ASN1_SEQUENCE)) != 0)
+    {
         return -1;
     }
 
-    if (*p + len != end) {
+    if (*p + len != end)
+    {
         return -2;
     }
 
     if ((rc = mbedtls_asn1_get_mpi(p, end, &ctx->MBEDTLS_CONTEXT_MEMBER(N))) != 0 ||
-        (rc = mbedtls_asn1_get_mpi(p, end, &ctx->MBEDTLS_CONTEXT_MEMBER(E))) != 0) {
+        (rc = mbedtls_asn1_get_mpi(p, end, &ctx->MBEDTLS_CONTEXT_MEMBER(E))) != 0)
+    {
         return -3;
     }
 
     ctx->MBEDTLS_CONTEXT_MEMBER(len) = mbedtls_mpi_size(&ctx->MBEDTLS_CONTEXT_MEMBER(N));
 
-    if (*p != end) {
+    if (*p != end)
+    {
         return -4;
     }
 
     rc = mbedtls_rsa_check_pubkey(ctx);
-    if (rc != 0) {
+    if (rc != 0)
+    {
         return -6;
     }
 

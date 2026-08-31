@@ -40,16 +40,16 @@ BOOT_LOG_MODULE_DECLARE(mcuboot);
  * @returns 0 if the TLV iterator was successfully started
  *          -1 on errors
  */
-int
-bootutil_tlv_iter_begin(struct image_tlv_iter *it, const struct image_header *hdr,
-                        const struct flash_area *fap, uint16_t type, bool prot)
+int bootutil_tlv_iter_begin(struct image_tlv_iter *it, const struct image_header *hdr, const struct flash_area *fap,
+                            uint16_t type, bool prot)
 {
-    uint32_t off_;
+    uint32_t              off_;
     struct image_tlv_info info;
 
     BOOT_LOG_DBG("bootutil_tlv_iter_begin: type %d, prot == %d", type, (int)prot);
 
-    if (it == NULL || hdr == NULL || fap == NULL) {
+    if (it == NULL || hdr == NULL || fap == NULL)
+    {
         return -1;
     }
 
@@ -59,35 +59,41 @@ bootutil_tlv_iter_begin(struct image_tlv_iter *it, const struct image_header *hd
     off_ = BOOT_TLV_OFF(hdr);
 #endif
 
-    if (LOAD_IMAGE_DATA(hdr, fap, off_, &info, sizeof(info))) {
+    if (LOAD_IMAGE_DATA(hdr, fap, off_, &info, sizeof(info)))
+    {
         return -1;
     }
 
-    if (info.it_magic == IMAGE_TLV_PROT_INFO_MAGIC) {
-        if (hdr->ih_protect_tlv_size != info.it_tlv_tot) {
+    if (info.it_magic == IMAGE_TLV_PROT_INFO_MAGIC)
+    {
+        if (hdr->ih_protect_tlv_size != info.it_tlv_tot)
+        {
             return -1;
         }
 
-        if (LOAD_IMAGE_DATA(hdr, fap, off_ + info.it_tlv_tot,
-                            &info, sizeof(info))) {
+        if (LOAD_IMAGE_DATA(hdr, fap, off_ + info.it_tlv_tot, &info, sizeof(info)))
+        {
             return -1;
         }
-    } else if (hdr->ih_protect_tlv_size != 0) {
+    }
+    else if (hdr->ih_protect_tlv_size != 0)
+    {
         return -1;
     }
 
-    if (info.it_magic != IMAGE_TLV_INFO_MAGIC) {
+    if (info.it_magic != IMAGE_TLV_INFO_MAGIC)
+    {
         return -1;
     }
 
-    it->hdr = hdr;
-    it->fap = fap;
-    it->type = type;
-    it->prot = prot;
+    it->hdr      = hdr;
+    it->fap      = fap;
+    it->type     = type;
+    it->prot     = prot;
     it->prot_end = off_ + it->hdr->ih_protect_tlv_size;
-    it->tlv_end = off_ + it->hdr->ih_protect_tlv_size + info.it_tlv_tot;
+    it->tlv_end  = off_ + it->hdr->ih_protect_tlv_size + info.it_tlv_tot;
     // position on first TLV
-    it->tlv_off = off_ + sizeof(info);
+    it->tlv_off  = off_ + sizeof(info);
     return 0;
 }
 
@@ -103,50 +109,55 @@ bootutil_tlv_iter_begin(struct image_tlv_iter *it, const struct image_header *hd
  *          1 if no more TLVs with matching type are available
  *          -1 on errors
  */
-int
-bootutil_tlv_iter_next(struct image_tlv_iter *it, uint32_t *off, uint16_t *len,
-                       uint16_t *type)
+int bootutil_tlv_iter_next(struct image_tlv_iter *it, uint32_t *off, uint16_t *len, uint16_t *type)
 {
     struct image_tlv tlv;
-    int rc;
+    int              rc;
 
-    if (it == NULL || it->hdr == NULL || it->fap == NULL) {
+    if (it == NULL || it->hdr == NULL || it->fap == NULL)
+    {
         return -1;
     }
 
-    BOOT_LOG_DBG("bootutil_tlv_iter_next: searching for %d (%d is any) "
-                 "starting at %" PRIu32 " ending at %" PRIu32,
-                 it->type, IMAGE_TLV_ANY, it->tlv_off, it->tlv_end);
+    BOOT_LOG_DBG(
+        "bootutil_tlv_iter_next: searching for %d (%d is any) "
+        "starting at %" PRIu32 " ending at %" PRIu32,
+        it->type, IMAGE_TLV_ANY, it->tlv_off, it->tlv_end);
 
-    while (it->tlv_off < it->tlv_end) {
-        if (it->hdr->ih_protect_tlv_size > 0 && it->tlv_off == it->prot_end) {
+    while (it->tlv_off < it->tlv_end)
+    {
+        if (it->hdr->ih_protect_tlv_size > 0 && it->tlv_off == it->prot_end)
+        {
             it->tlv_off += sizeof(struct image_tlv_info);
         }
 
         rc = LOAD_IMAGE_DATA(it->hdr, it->fap, it->tlv_off, &tlv, sizeof tlv);
-        if (rc) {
-            BOOT_LOG_DBG("bootutil_tlv_iter_next: load failed with %d for %p "
-                         "%" PRIu32,
-                         rc, it->fap, it->tlv_off);
+        if (rc)
+        {
+            BOOT_LOG_DBG(
+                "bootutil_tlv_iter_next: load failed with %d for %p "
+                "%" PRIu32,
+                rc, it->fap, it->tlv_off);
             return -1;
         }
 
         /* No more TLVs in the protected area */
-        if (it->prot && it->tlv_off >= it->prot_end) {
+        if (it->prot && it->tlv_off >= it->prot_end)
+        {
             BOOT_LOG_DBG("bootutil_tlv_iter_next: protected TLV %d not found", it->type);
             return 1;
         }
 
-        if (it->type == IMAGE_TLV_ANY || tlv.it_type == it->type) {
-            if (type != NULL) {
+        if (it->type == IMAGE_TLV_ANY || tlv.it_type == it->type)
+        {
+            if (type != NULL)
+            {
                 *type = tlv.it_type;
             }
-            *off = it->tlv_off + sizeof(tlv);
-            *len = tlv.it_len;
+            *off         = it->tlv_off + sizeof(tlv);
+            *len         = tlv.it_len;
             it->tlv_off += sizeof(tlv) + tlv.it_len;
-            BOOT_LOG_DBG("bootutil_tlv_iter_next: TLV %d found at %" PRIu32
-                         " (size %d)",
-                         tlv.it_type, *off, *len);
+            BOOT_LOG_DBG("bootutil_tlv_iter_next: TLV %d found at %" PRIu32 " (size %d)", tlv.it_type, *off, *len);
             return 0;
         }
 
@@ -167,10 +178,10 @@ bootutil_tlv_iter_next(struct image_tlv_iter *it, uint32_t *off, uint16_t *len,
  *         1 if this TLV iterator entry is in the protected region
  *         -1 if the iterator is invalid.
  */
-int
-bootutil_tlv_iter_is_prot(struct image_tlv_iter *it, uint32_t off)
+int bootutil_tlv_iter_is_prot(struct image_tlv_iter *it, uint32_t off)
 {
-    if (it == NULL || it->hdr == NULL || it->fap == NULL) {
+    if (it == NULL || it->hdr == NULL || it->fap == NULL)
+    {
         return -1;
     }
 

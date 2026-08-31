@@ -60,8 +60,7 @@ fih_ret boot_nv_security_counter_get(uint32_t image_id, fih_int *security_cnt);
  *
  * @return                  0 on success; nonzero on failure.
  */
-int32_t boot_nv_security_counter_update(uint32_t image_id,
-                                        uint32_t img_security_cnt);
+int32_t boot_nv_security_counter_update(uint32_t image_id, uint32_t img_security_cnt);
 
 /**
  * This function verifies whether the security counter update to a given value is possible.
@@ -73,8 +72,7 @@ int32_t boot_nv_security_counter_update(uint32_t image_id,
  *
  * @return                  FIH_SUCCESS if update is possible; FIH_FAILURE otherwise
  */
-fih_ret boot_nv_security_counter_is_update_possible(uint32_t image_id,
-                                                    uint32_t img_security_cnt);
+fih_ret boot_nv_security_counter_is_update_possible(uint32_t image_id, uint32_t img_security_cnt);
 
 #ifdef MCUBOOT_HW_ROLLBACK_PROT_LOCK
 /**

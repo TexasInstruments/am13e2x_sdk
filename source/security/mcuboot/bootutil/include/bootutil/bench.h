@@ -40,13 +40,17 @@
  * to the platform and the implementation.  A pointer to the
  * platform-specific state should be passed in.
  */
-#define boot_bench_start(_state) do { \
-    plat_bench_start(_state); \
-} while (0)
+#define boot_bench_start(_state)  \
+    do                            \
+    {                             \
+        plat_bench_start(_state); \
+    } while (0)
 
-#define boot_bench_stop(_state) do { \
-    plat_bench_stop(_state); \
-} while (0)
+#define boot_bench_stop(_state)  \
+    do                           \
+    {                            \
+        plat_bench_stop(_state); \
+    } while (0)
 
 #else /* not MCUBOOT_USE_BENCH */
 
@@ -55,13 +59,17 @@
 typedef int bench_state_t;
 
 /* Without benchmarking enabled, these are just empty. */
-#define boot_bench_start(_state) do { \
-    IGNORE(_state); \
-} while(0)
+#define boot_bench_start(_state) \
+    do                           \
+    {                            \
+        IGNORE(_state);          \
+    } while (0)
 
-#define boot_bench_stop(_state) do { \
-    IGNORE(_state); \
-} while(0)
+#define boot_bench_stop(_state) \
+    do                          \
+    {                           \
+        IGNORE(_state);         \
+    } while (0)
 
 #endif /* not MCUBOOT_USE_BENCH */
 

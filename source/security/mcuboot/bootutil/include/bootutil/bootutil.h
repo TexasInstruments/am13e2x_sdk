@@ -37,9 +37,9 @@ extern "C" {
 #endif
 
 #ifdef MCUBOOT_IMAGE_NUMBER
-#define BOOT_IMAGE_NUMBER          MCUBOOT_IMAGE_NUMBER
+#define BOOT_IMAGE_NUMBER MCUBOOT_IMAGE_NUMBER
 #else
-#define BOOT_IMAGE_NUMBER          1
+#define BOOT_IMAGE_NUMBER 1
 #endif
 
 _Static_assert(BOOT_IMAGE_NUMBER > 0, "Invalid value for BOOT_IMAGE_NUMBER");
@@ -49,7 +49,8 @@ struct image_header;
  * A response object provided by the boot loader code; indicates where to jump
  * to execute the main image.
  */
-struct boot_rsp {
+struct boot_rsp
+{
     /** A pointer to the header of the image to be executed. */
     const struct image_header *br_hdr;
 
@@ -57,14 +58,15 @@ struct boot_rsp {
      * The flash offset of the image to execute.  Indicates the position of
      * the image header within its flash device.
      */
-    uint8_t br_flash_dev_id;
+    uint8_t  br_flash_dev_id;
     uint32_t br_image_off;
 };
 
 /* This is not actually used by mcuboot's code but can be used by apps
  * when attempting to read/write a trailer.
  */
-struct image_trailer {
+struct image_trailer
+{
     uint8_t swap_type;
     uint8_t pad1[BOOT_MAX_ALIGN - 1];
     uint8_t copy_done;
@@ -77,16 +79,17 @@ struct image_trailer {
     uint8_t magic[BOOT_MAGIC_SZ];
 };
 
-struct image_max_size {
-	bool calculated;
-	uint32_t max_size;
+struct image_max_size
+{
+    bool     calculated;
+    uint32_t max_size;
 };
 
 /* you must have pre-allocated all the entries within this structure */
 fih_ret boot_go(struct boot_rsp *rsp);
 fih_ret boot_go_for_image_id(struct boot_rsp *rsp, uint32_t image_id);
 
-void boot_state_clear(struct boot_loader_state *state);
+void    boot_state_clear(struct boot_loader_state *state);
 fih_ret context_boot_go(struct boot_loader_state *state, struct boot_rsp *rsp);
 
 /**
@@ -125,13 +128,12 @@ struct image_max_size *boot_get_image_max_sizes(void);
 const struct image_max_size *boot_get_max_app_size(void);
 #endif /* MCUBOOT_SERIAL_IMG_GRP_SLOT_INFO || MCUBOOT_DATA_SHARING */
 
-void boot_fetch_slot_state_sizes(void);
-uint32_t boot_get_state_secondary_offset(struct boot_loader_state *state,
-                                         const struct flash_area *fap);
+void     boot_fetch_slot_state_sizes(void);
+uint32_t boot_get_state_secondary_offset(struct boot_loader_state *state, const struct flash_area *fap);
 
-#define SPLIT_GO_OK                 (0)
-#define SPLIT_GO_NON_MATCHING       (-1)
-#define SPLIT_GO_ERR                (-2)
+#define SPLIT_GO_OK           (0)
+#define SPLIT_GO_NON_MATCHING (-1)
+#define SPLIT_GO_ERR          (-2)
 
 fih_ret split_go(int loader_slot, int split_slot, void **entry);
 

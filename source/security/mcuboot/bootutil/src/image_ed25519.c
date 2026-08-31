@@ -28,10 +28,9 @@
 BOOT_LOG_MODULE_DECLARE(mcuboot);
 
 #define EDDSA_SIGNATURE_LENGTH 64
-#define NUM_ED25519_BYTES 32
+#define NUM_ED25519_BYTES      32
 
-extern int ED25519_verify(const uint8_t *message, size_t message_len,
-                          const uint8_t signature[EDDSA_SIGNATURE_LENGTH],
+extern int ED25519_verify(const uint8_t *message, size_t message_len, const uint8_t signature[EDDSA_SIGNATURE_LENGTH],
                           const uint8_t public_key[NUM_ED25519_BYTES]);
 
 #if !defined(MCUBOOT_BUILTIN_KEY) && !defined(MCUBOOT_KEY_IMPORT_BYPASS_ASN)
@@ -40,36 +39,40 @@ extern int ED25519_verify(const uint8_t *message, size_t message_len,
  */
 static const uint8_t ed25519_pubkey_oid[] = MBEDTLS_OID_ISO_IDENTIFIED_ORG "\x65\x70";
 
-static int
-bootutil_import_key(uint8_t **cp, uint8_t *end)
+static int bootutil_import_key(uint8_t **cp, uint8_t *end)
 {
-    size_t len;
+    size_t           len;
     mbedtls_asn1_buf alg;
     mbedtls_asn1_buf param;
 
-    if (mbedtls_asn1_get_tag(cp, end, &len,
-        MBEDTLS_ASN1_CONSTRUCTED | MBEDTLS_ASN1_SEQUENCE)) {
+    if (mbedtls_asn1_get_tag(cp, end, &len, MBEDTLS_ASN1_CONSTRUCTED | MBEDTLS_ASN1_SEQUENCE))
+    {
         return -1;
     }
     end = *cp + len;
 
-    if (mbedtls_asn1_get_alg(cp, end, &alg, &param)) {
+    if (mbedtls_asn1_get_alg(cp, end, &alg, &param))
+    {
         return -2;
     }
 
     if (alg.ASN1_CONTEXT_MEMBER(len) != sizeof(ed25519_pubkey_oid) - 1 ||
-        memcmp(alg.ASN1_CONTEXT_MEMBER(p), ed25519_pubkey_oid, sizeof(ed25519_pubkey_oid) - 1)) {
+        memcmp(alg.ASN1_CONTEXT_MEMBER(p), ed25519_pubkey_oid, sizeof(ed25519_pubkey_oid) - 1))
+    {
         return -3;
     }
 
-    if (mbedtls_asn1_get_bitstring_null(cp, end, &len)) {
+    if (mbedtls_asn1_get_bitstring_null(cp, end, &len))
+    {
         return -4;
     }
-    if (*cp + len != end) {
+    if (*cp + len != end)
+    {
         return -5;
     }
 
-    if (len != NUM_ED25519_BYTES) {
+    if (len != NUM_ED25519_BYTES)
+    {
         return -6;
     }
 
@@ -83,9 +86,7 @@ bootutil_import_key(uint8_t **cp, uint8_t *end)
  * The function does key import and checks whether signature is
  * of expected length.
  */
-fih_ret
-bootutil_verify_sig(uint8_t *msg, uint32_t mlen, uint8_t *sig, size_t slen,
-                    uint8_t key_id)
+fih_ret bootutil_verify_sig(uint8_t *msg, uint32_t mlen, uint8_t *sig, size_t slen, uint8_t key_id)
 {
     int rc;
     FIH_DECLARE(fih_rc, FIH_FAILURE);
@@ -98,27 +99,28 @@ bootutil_verify_sig(uint8_t *msg, uint32_t mlen, uint8_t *sig, size_t slen,
     BOOT_LOG_DBG("bootutil_verify_sig: ED25519 key_id %d", (int)key_id);
 
 #if !defined(MCUBOOT_SIGN_PURE)
-    if (mlen != IMAGE_HASH_SIZE) {
-        BOOT_LOG_DBG("bootutil_verify_sig: expected hash len %d, got %d",
-                     IMAGE_HASH_SIZE, mlen);
+    if (mlen != IMAGE_HASH_SIZE)
+    {
+        BOOT_LOG_DBG("bootutil_verify_sig: expected hash len %d, got %d", IMAGE_HASH_SIZE, mlen);
         goto out;
     }
 #endif
 
-    if (slen != EDDSA_SIGNATURE_LENGTH) {
-        BOOT_LOG_DBG("bootutil_verify_sig: expected slen %d, got %u",
-                     EDDSA_SIGNATURE_LENGTH, (unsigned int)slen);
+    if (slen != EDDSA_SIGNATURE_LENGTH)
+    {
+        BOOT_LOG_DBG("bootutil_verify_sig: expected slen %d, got %u", EDDSA_SIGNATURE_LENGTH, (unsigned int)slen);
         FIH_SET(fih_rc, FIH_FAILURE);
         goto out;
     }
 
 #if !defined(MCUBOOT_BUILTIN_KEY)
     pubkey = (uint8_t *)bootutil_keys[key_id].key;
-    end = pubkey + *bootutil_keys[key_id].len;
+    end    = pubkey + *bootutil_keys[key_id].len;
 
 #if !defined(MCUBOOT_KEY_IMPORT_BYPASS_ASN)
     rc = bootutil_import_key(&pubkey, end);
-    if (rc) {
+    if (rc)
+    {
         BOOT_LOG_DBG("bootutil_verify_sig: import key failed %d", rc);
         FIH_SET(fih_rc, FIH_FAILURE);
         goto out;
@@ -130,7 +132,8 @@ bootutil_verify_sig(uint8_t *msg, uint32_t mlen, uint8_t *sig, size_t slen,
      * here, by the algorithm selected.
      */
     BOOT_LOG_DBG("bootutil_verify_sig: bypass ASN1");
-    if (*bootutil_keys[key_id].len < NUM_ED25519_BYTES) {
+    if (*bootutil_keys[key_id].len < NUM_ED25519_BYTES)
+    {
         FIH_SET(fih_rc, FIH_FAILURE);
         goto out;
     }
@@ -141,7 +144,8 @@ bootutil_verify_sig(uint8_t *msg, uint32_t mlen, uint8_t *sig, size_t slen,
 
     rc = ED25519_verify(msg, mlen, sig, pubkey);
 
-    if (rc == 0) {
+    if (rc == 0)
+    {
         /* if verify returns 0, there was an error. */
         FIH_SET(fih_rc, FIH_FAILURE);
         goto out;
