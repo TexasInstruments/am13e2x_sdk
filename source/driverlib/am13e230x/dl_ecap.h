@@ -276,26 +276,26 @@ typedef enum
 /*! @brief ECAP sync-in pulse sources */
 typedef enum
 {
-    /*! Disable Sync-in */
-    DL_ECAP_SYNC_IN_PULSE_SRC_DISABLE       = 0x0,
-    /*! Sync-in source is Input Xbar 5 sync-out signal */
-    DL_ECAP_SYNC_IN_PULSE_SRC_INPUTXBAR5    = 0x1,
-    /*! Sync-in source is Input Xbar 6 sync-out signal */
-    DL_ECAP_SYNC_IN_PULSE_SRC_INPUTXBAR6    = 0x2,
-    /*! Sync-in source is ECAP0 sync-out signal */
-    DL_ECAP_SYNC_IN_PULSE_SRC_ECAP0_SYNCOUT = 0x3,
-    /*! Sync-in source is ECAP1 sync-out signal */
-    DL_ECAP_SYNC_IN_PULSE_SRC_ECAP1_SYNCOUT = 0x4,
-    /*! Sync-in source is PWM0 sync-out signal */
-    DL_ECAP_SYNC_IN_PULSE_SRC_PWM0_SYNCOUT  = 0x5,
-    /*! Sync-in source is PWM1 sync-out signal */
-    DL_ECAP_SYNC_IN_PULSE_SRC_PWM1_SYNCOUT  = 0x6,
-    /*! Sync-in source is PWM2 sync-out signal */
-    DL_ECAP_SYNC_IN_PULSE_SRC_PWM2_SYNCOUT  = 0x7,
-    /*! Sync-in source is PWM3 sync-out signal */
-    DL_ECAP_SYNC_IN_PULSE_SRC_PWM3_SYNCOUT  = 0x8,
-    /*! Sync-in source is PWM4 sync-out signal */
-    DL_ECAP_SYNC_IN_PULSE_SRC_PWM4_SYNCOUT  = 0x9
+    /*! Sync-in source is DISABLE */
+    DL_ECAP_SYNC_IN_PULSE_SRC_DISABLE       = 0U,
+    /*! Sync-in source is INPUTXBAR5 */
+    DL_ECAP_SYNC_IN_PULSE_SRC_INPUTXBAR5    = 1U,
+    /*! Sync-in source is INPUTXBAR6 */
+    DL_ECAP_SYNC_IN_PULSE_SRC_INPUTXBAR6    = 2U,
+    /*! Sync-in source is ECAP0_SYNCOUT */
+    DL_ECAP_SYNC_IN_PULSE_SRC_ECAP0_SYNCOUT = 3U,
+    /*! Sync-in source is ECAP1_SYNCOUT */
+    DL_ECAP_SYNC_IN_PULSE_SRC_ECAP1_SYNCOUT = 4U,
+    /*! Sync-in source is PWM0_SYNCOUT */
+    DL_ECAP_SYNC_IN_PULSE_SRC_PWM0_SYNCOUT  = 5U,
+    /*! Sync-in source is PWM1_SYNCOUT */
+    DL_ECAP_SYNC_IN_PULSE_SRC_PWM1_SYNCOUT  = 6U,
+    /*! Sync-in source is PWM2_SYNCOUT */
+    DL_ECAP_SYNC_IN_PULSE_SRC_PWM2_SYNCOUT  = 7U,
+    /*! Sync-in source is PWM3_SYNCOUT */
+    DL_ECAP_SYNC_IN_PULSE_SRC_PWM3_SYNCOUT  = 8U,
+    /*! Sync-in source is PWM4_SYNCOUT */
+    DL_ECAP_SYNC_IN_PULSE_SRC_PWM4_SYNCOUT  = 9U,
 } DL_ECAP_SYNC_IN_PULSE_SRC;
 
 /*! @brief ECAP operating modes */

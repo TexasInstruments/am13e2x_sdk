@@ -195,6 +195,8 @@ include examples/hal/uart/hal_uart_log/am13e230x_lp/m33_nortos/ti_arm_clang/make
 include examples/hal/uart/hal_uart_log/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/hal/uart/hal_uart_loopback/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/hal/uart/hal_uart_loopback/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
+include examples/hal/uart/hal_uart_modbus_rtu/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
+include examples/hal/uart/hal_uart_modbus_rtu/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/kernel/freertos/task_switch/am13e230x_lp/m33_freertos/ti_arm_clang/makefile_ccs_project.mk
 include examples/kernel/freertos/task_switch/am13e230x_som/m33_freertos/ti_arm_clang/makefile_ccs_project.mk
 include examples/mathlib/fastrts/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk

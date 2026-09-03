@@ -89,7 +89,7 @@ let ccIndexOptionsZero = [
 ]
 
 let config = [
-    common.addNameConfig("/drivers/timer", "TIMER_"),
+    common.addNameConfig("TIMER", "dl"),
     /* Show selected peripheral below instance name */
     {
         name: "selectedInstance",

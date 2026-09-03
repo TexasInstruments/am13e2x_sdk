@@ -9,16 +9,21 @@ Interrupts is configured to be generated on edge capture and zero event.
 This example uses GPIO Output pins to generate a rising edge after some delay.
 Connections to Timer Capture/Compare pins to GPIO Output pins documented in External Connections.
 
-## External Connections
+## External connections
 
-AM13x SOM connections:
+::::{tabs}
+:::{group-tab} AM13E230X LAUNCHPAD
+
+| Timer Capture Pin | GPIO Output Pin |
+|-------------------|-----------------|
+| PA3               | PA27            |
+
+:::
+:::{group-tab} AM13E230X SOM
 
 | Timer Capture Pin | GPIO Output Pin   |
 |-------------------|-------------------|
 | HSECDOCK-31 (PA28) | HSECDOCK-25 (PA27)|
 
-AM13x LP Connections:
-
-| Timer Capture Pin | GPIO Output Pin |
-|-------------------|-----------------|
-| PA3               | PA27            |
+:::
+::::

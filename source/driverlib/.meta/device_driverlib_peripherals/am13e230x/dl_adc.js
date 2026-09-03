@@ -119,7 +119,7 @@ let DL_ADC_PPB_COMPSOURCE = [
     {name: "DL_ADC_PPB_COMPSOURCE_SUM", displayName: "PPB compare source is PPBSUM"},
 ]
 let DL_ADC_PPB_SYNC_INPUT = [
-    {name: "DL_ADC_SYNCIN_DISABLE", displayName: "ADC Syncin is disabled"},
+    {name: "DL_ADC_SYNCIN_DISABLE", displayName: "ADC Syncin is DISABLE"},
     {name: "DL_ADC_SYNCIN_INPUTXBAR5", displayName: "ADC Syncin is INPUTXBAR5"},
     {name: "DL_ADC_SYNCIN_INPUTXBAR6", displayName: "ADC Syncin is INPUTXBAR6"},
     {name: "DL_ADC_SYNCIN_ECAP0_SYNCOUT", displayName: "ADC Syncin is ECAP0_SYNCOUT"},

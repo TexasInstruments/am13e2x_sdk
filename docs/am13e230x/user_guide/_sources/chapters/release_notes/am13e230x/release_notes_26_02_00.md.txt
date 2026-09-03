@@ -4,7 +4,7 @@
 
 Feature                                                             | Module
 --------------------------------------------------------------------|-----------------------
---                                                                  | --
+Default SysConfig CPU clock frequency updated from 200 MHz to 250 MHz | SysCtl
 
 ## Device Support
 
@@ -214,7 +214,15 @@ These features which are not supported currently are planned to be supported in 
 *   - Module
     - Affected API
     - Change
-*   - -
-    - -
-    - -
+*   - SysCtl
+    - SysConfig SYSCTL default clock configuration
+    - The default SysConfig SYSPLL settings have changed to target **250 MHz** (previously 200 MHz).
+      Projects using the default clock configuration will run at 250 MHz after regenerating with
+      the new SDK. To revert to 200 MHz, see
+      [](../../developer_guides/am13e230x/scale_down_to_200mhz.md).
+*   - ADC
+    - ADC default Sample Window
+    - The default ADC Sample Window has changed to **10** (previously 15).
+      This change, coupled with default clock update to 250MHz, ensures that the default sample window
+      aligns with 40ns as specified in Device Datasheet.
 ```

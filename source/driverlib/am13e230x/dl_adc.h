@@ -320,7 +320,7 @@ typedef enum
 /*! @brief PPB sync input */
 typedef enum
 {
-    /*! ADC Syncin is disabled */
+    /*! ADC Syncin is DISABLE */
     DL_ADC_SYNCIN_DISABLE       = 0U,
     /*! ADC Syncin is INPUTXBAR5 */
     DL_ADC_SYNCIN_INPUTXBAR5    = 1U,
@@ -339,7 +339,7 @@ typedef enum
     /*! ADC Syncin is PWM3_SYNCPER */
     DL_ADC_SYNCIN_PWM3_SYNCPER  = 8U,
     /*! ADC Syncin is PWM4_SYNCPER */
-    DL_ADC_SYNCIN_PWM4_SYNCPER  = 9U
+    DL_ADC_SYNCIN_PWM4_SYNCPER  = 9U,
 } DL_ADC_PPB_SYNC_INPUT;
 
 /*! @brief ADC SOC Seqeunce preemt */

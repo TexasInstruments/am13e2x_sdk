@@ -140,13 +140,13 @@ let base = {
     description: "Generic SOC Configuration",
     longDescription: `This is a generic config file which contains general functions
         regarding the entire system, as well as the initialization order. The
-        initialization order can be specified by changed the priorities below. The
+        initialization order can be specified by changing the priorities below. The
         default list is initially displayed, but modules can be swapped by selecting
         the desired module at that priority. The displaced module will then take
         the previous priority of the desired module, such that there are no duplicates.
         Only active modules will actually be included, so non-active modules are skipped.\n If
-        PWM and SysConfig are the only active module, PWM priority 5 and SysConfig priority 8
-        has the same function as PWM priority 0 and SysConfig 1`,
+        PWM and DMA are the only active module, PWM priority 5 and DMA priority 8
+        has the same function as PWM priority 0 and DMA 1`,
 
     moduleStatic: {
         config: config,

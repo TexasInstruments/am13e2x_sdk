@@ -74,7 +74,7 @@ const DMAOptions = [
 ];
 
 let i2cConfig = [
-    common.addNameConfig("/drivers/i2c", "I2C_"),
+    common.addNameConfig("I2C", "dl"),
     /* Show selected peripheral below instance name */
     {
         name: "selectedInstance",

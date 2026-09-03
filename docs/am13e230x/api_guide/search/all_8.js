@@ -976,7 +976,7 @@ var searchData=
   ['dl_5fdma_5fburst_5fsize_5f32_973',['DL_DMA_BURST_SIZE_32',['../group__DL__DMA__AM13E230X.html#gga7e3e053c6a9c5586e2bfd6a0015e870da0f143a66cc13feb54fc313f05db00558',1,'dl_dma.h']]],
   ['dl_5fdma_5fburst_5fsize_5f8_974',['DL_DMA_BURST_SIZE_8',['../group__DL__DMA__AM13E230X.html#gga7e3e053c6a9c5586e2bfd6a0015e870da77a7b90bae4d1244dd0c12c9acad99e7',1,'dl_dma.h']]],
   ['dl_5fdma_5fburst_5fsize_5finfinity_975',['DL_DMA_BURST_SIZE_INFINITY',['../group__DL__DMA__AM13E230X.html#gga7e3e053c6a9c5586e2bfd6a0015e870dafdcc85b7b7324d3db269401f0b378096',1,'dl_dma.h']]],
-  ['dl_5fdma_5fchannnel_5fcount_976',['DL_DMA_CHANNNEL_COUNT',['../group__DL__DMA__AM13E230X.html#gadec59ec311c46c907e95400dd94c0163',1,'dl_dma.h']]],
+  ['dl_5fdma_5fchannel_5fcount_976',['DL_DMA_CHANNEL_COUNT',['../group__DL__DMA__AM13E230X.html#ga905a955e2dddfd8020de5ac5e3db7df5',1,'dl_dma.h']]],
   ['dl_5fdma_5fclearinterruptstatus_977',['DL_DMA_clearInterruptStatus',['../group__DL__DMA__AM13E230X.html#gaba40ff3839e6875dd516e44320d81b48',1,'dl_dma.h']]],
   ['dl_5fdma_5fconfig_978',['DL_DMA_Config',['../structDL__DMA__Config.html',1,'']]],
   ['dl_5fdma_5fconfigmode_979',['DL_DMA_configMode',['../group__DL__DMA__AM13E230X.html#gabc211d16ecb783ec28778e397ebf001b',1,'dl_dma.h']]],

@@ -142,7 +142,7 @@ let dmaEvt2Options = [
 ]
 
 let config = [
-    common.addNameConfig("/drivers/spi", "SPI_"),
+    common.addNameConfig("SPI", "dl"),
     /* Show selected peripheral below instance name */
     {
         name: "selectedInstance",

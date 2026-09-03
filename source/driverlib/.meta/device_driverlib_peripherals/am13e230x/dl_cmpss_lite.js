@@ -1,11 +1,11 @@
 // This file is AUTO GENERATED, DO NOT EDIT manually
 /* beautify ignore:start */
 let DL_CMPSSLITE_SYNCSOURCE = [
-    {name: "DL_CMPSSLITE_SYNCSOURCE_MCPWM0_SYNCPER", displayName: "Sync source is MCPWM0SYNCPER"},
-    {name: "DL_CMPSSLITE_SYNCSOURCE_MCPWM1_SYNCPER", displayName: "Sync source is MCPWM1SYNCPER"},
-    {name: "DL_CMPSSLITE_SYNCSOURCE_MCPWM2_SYNCPER", displayName: "Sync source is MCPWM2SYNCPER"},
-    {name: "DL_CMPSSLITE_SYNCSOURCE_MCPWM3_SYNCPER", displayName: "Sync source is MCPWM3SYNCPER"},
-    {name: "DL_CMPSSLITE_SYNCSOURCE_MCPWM4_SYNCPER", displayName: "Sync source is MCPWM4SYNCPER"},
+    {name: "DL_CMPSSLITE_SYNCSOURCE_MCPWM0_SYNCPER", displayName: "Sync source is MCPWM0_SYNCPER"},
+    {name: "DL_CMPSSLITE_SYNCSOURCE_MCPWM1_SYNCPER", displayName: "Sync source is MCPWM1_SYNCPER"},
+    {name: "DL_CMPSSLITE_SYNCSOURCE_MCPWM2_SYNCPER", displayName: "Sync source is MCPWM2_SYNCPER"},
+    {name: "DL_CMPSSLITE_SYNCSOURCE_MCPWM3_SYNCPER", displayName: "Sync source is MCPWM3_SYNCPER"},
+    {name: "DL_CMPSSLITE_SYNCSOURCE_MCPWM4_SYNCPER", displayName: "Sync source is MCPWM4_SYNCPER"},
 ]
 let DL_CMPSSLITE_FILTER_INPUT = [
     {name: "DL_CMPSSLITE_FILTIN_COMPOUT", displayName: "Filter input driven by comparator output"},

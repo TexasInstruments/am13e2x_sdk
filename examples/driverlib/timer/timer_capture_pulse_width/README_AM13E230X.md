@@ -10,14 +10,19 @@ Connections to Timer Capture/Compare pins to GPIO Output pins documented in Exte
 
 ## External Connections
 
-AM13x SOM connections:
+::::{tabs}
+:::{group-tab} AM13E230X LAUNCHPAD
+
+| Timer Capture Pin | GPIO Output Pin |
+|-------------------|-----------------|
+| PA3               | PA27            |
+
+:::
+:::{group-tab} AM13E230X SOM
 
 | Timer Capture Pin | GPIO Output Pin   |
 |-------------------|-------------------|
 | HSECDOCK-31 (PA28) | HSECDOCK-25 (PA27)|
 
-AM13x LP Connections:
-
-| Timer Capture Pin | GPIO Output Pin |
-|-------------------|-----------------|
-| PA3               | PA27            |
+:::
+::::

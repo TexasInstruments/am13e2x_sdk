@@ -48,6 +48,15 @@ Validation: Measured values are compared against expected values with a ±5% tol
 
 ## External connections
 
-### AM13E230X LAUNCHPAD
+::::{tabs}
+:::{group-tab} AM13E230X LAUNCHPAD
 
 No external connections required
+
+:::
+:::{group-tab} AM13E230X SOM
+
+No external connections required
+
+:::
+::::

@@ -141,6 +141,9 @@ let DL_DMA_TRIGGER_SOURCE = [
     {name: "DL_DMA_TRIGGER_SOURCE_UC5_TX", displayName: "DMA trigger source = UC5_TX"},
     {name: "DL_DMA_TRIGGER_SOURCE_UC5_RX", displayName: "DMA trigger source = UC5_RX"},
 ]
+let DL_DMA_CHANNEL_COUNT = [
+    {name: "DL_DMA_CHANNEL_COUNT", displayName: "Total number of DMA channels"},
+]
 let DL_DMA_INTERRUPT = [
     {name: "DL_DMA_INTERRUPT_CHANNEL0", displayName: "DMA channel 0 interrupt"},
     {name: "DL_DMA_INTERRUPT_CHANNEL1", displayName: "DMA channel 1 interrupt"},
@@ -174,6 +177,7 @@ module.exports = {
     DL_DMA_INTERRUPT_IIDX,
     DL_DMA_AUTOEN,
     DL_DMA_TRIGGER_SOURCE,
+    DL_DMA_CHANNEL_COUNT,
     DL_DMA_INTERRUPT,
 }
 /* beautify ignore:end */

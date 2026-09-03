@@ -43,10 +43,10 @@ function(ti_sdk_get_sys_config_generated_files
 
     # returns the variables SYSCONFIG_OUTPUT_C_FILES, SYSCONFIG_OUTPUT_H_FILES set with the values to the caller
     set(SYSCONFIG_OUTPUT_C_FILES
-        ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_dl_config.c
+        ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_dl_config.c ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_hal_config.c
         PARENT_SCOPE)
     set(SYSCONFIG_OUTPUT_H_FILES
-        ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_dl_config.h
+        ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_dl_config.h ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_hal_config.h
         PARENT_SCOPE)
 
 endfunction()

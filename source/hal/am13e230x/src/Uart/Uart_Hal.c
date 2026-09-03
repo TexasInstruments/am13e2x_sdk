@@ -142,10 +142,14 @@ sint32 Uart_Hal_Init(Uart_Hal_InstanceType* instancePtr, const Uart_Hal_InitPara
 
     status = UART_HAL_ERROR_NONE;
 
-#if UART_HAL_CFG_ERROR_CHECK == STD_ON
-    if (NULL_PTR == paramsPtr || NULL_PTR == instancePtr)
+#if (UART_HAL_CFG_ERROR_CHECK == STD_ON)
+    if ((NULL_PTR == instancePtr) || (NULL_PTR == paramsPtr))
     {
         status = UART_HAL_ERROR_INVALID_PARAMS;
+    }
+    if ((UART_HAL_ERROR_NONE == status) && (NULL_PTR == paramsPtr->HwRegsPtr))
+    {
+        status = UART_HAL_ERROR_INVALID_INSTANCE;
     }
 #endif /* UART_HAL_CFG_ERROR_CHECK == STD_ON */
 
@@ -652,7 +656,7 @@ sint32 Uart_Hal_TxDma(Uart_Hal_InstanceType* instancePtr, const uint8* bufferPtr
     }
     else
     {
-        if ((NULL_PTR == instancePtr->TxDmaInstance) || (instancePtr->TxDmaChannel >= DL_DMA_CHANNNEL_COUNT))
+        if ((NULL_PTR == instancePtr->TxDmaInstance) || (instancePtr->TxDmaChannel >= DL_DMA_CHANNEL_COUNT))
         {
             status = UART_HAL_ERROR_INVALID_PARAMS;
         }
@@ -716,7 +720,7 @@ sint32 Uart_Hal_RxDma(Uart_Hal_InstanceType* instancePtr, uint8* bufferPtr, uint
     }
     else
     {
-        if ((NULL_PTR == instancePtr->RxDmaInstance) || (instancePtr->RxDmaChannel >= DL_DMA_CHANNNEL_COUNT))
+        if ((NULL_PTR == instancePtr->RxDmaInstance) || (instancePtr->RxDmaChannel >= DL_DMA_CHANNEL_COUNT))
         {
             status = UART_HAL_ERROR_INVALID_PARAMS;
         }
@@ -850,7 +854,7 @@ sint32 Uart_Hal_TxAbortDma(Uart_Hal_InstanceType* instancePtr)
     }
     else
     {
-        if ((NULL_PTR == instancePtr->TxDmaInstance) || (instancePtr->TxDmaChannel >= DL_DMA_CHANNNEL_COUNT))
+        if ((NULL_PTR == instancePtr->TxDmaInstance) || (instancePtr->TxDmaChannel >= DL_DMA_CHANNEL_COUNT))
         {
             status = UART_HAL_ERROR_INVALID_PARAMS;
         }
@@ -902,7 +906,7 @@ sint32 Uart_Hal_RxAbortDma(Uart_Hal_InstanceType* instancePtr)
     }
     else
     {
-        if ((NULL_PTR == instancePtr->RxDmaInstance) || (instancePtr->RxDmaChannel >= DL_DMA_CHANNNEL_COUNT))
+        if ((NULL_PTR == instancePtr->RxDmaInstance) || (instancePtr->RxDmaChannel >= DL_DMA_CHANNEL_COUNT))
         {
             status = UART_HAL_ERROR_INVALID_PARAMS;
         }
@@ -1087,7 +1091,7 @@ void Uart_Hal_DmaInterruptHandler(Uart_Hal_InstanceType* instancePtr)
          * reported.  To avoid this ambiguity, configure TX and RX DMA on separate
          * DMA instances when address-error reporting is required.
          */
-        if ((NULL_PTR != instancePtr->RxDmaInstance) && (instancePtr->RxDmaChannel < DL_DMA_CHANNNEL_COUNT) &&
+        if ((NULL_PTR != instancePtr->RxDmaInstance) && (instancePtr->RxDmaChannel < DL_DMA_CHANNEL_COUNT) &&
             (UART_HAL_STATE_RECEIVE == instancePtr->RxCurrentState))
         {
             uint8_t rxCh = (uint8_t)instancePtr->RxDmaChannel;
@@ -1137,7 +1141,7 @@ void Uart_Hal_DmaInterruptHandler(Uart_Hal_InstanceType* instancePtr)
             /* nothing */
         }
 
-        if ((NULL_PTR != instancePtr->TxDmaInstance) && (instancePtr->TxDmaChannel < DL_DMA_CHANNNEL_COUNT) &&
+        if ((NULL_PTR != instancePtr->TxDmaInstance) && (instancePtr->TxDmaChannel < DL_DMA_CHANNEL_COUNT) &&
             (UART_HAL_STATE_TRANSMIT == instancePtr->TxCurrentState))
         {
             uint8_t txCh = (uint8_t)instancePtr->TxDmaChannel;

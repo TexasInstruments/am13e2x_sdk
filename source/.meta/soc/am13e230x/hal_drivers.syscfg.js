@@ -8,6 +8,11 @@ const templates = [
         "outputPath": "ti_sdk_hal_config.h",
         "alwaysRun": true
     },
+    {
+        "name": "/hal_drivers/templates/ti_sdk_hal_config.c.xdt",
+        "outputPath": "ti_sdk_hal_config.c",
+        "alwaysRun": true
+    },
 ];
 
 function getSysCfgModulesList() {
@@ -19,10 +24,10 @@ function getSysCfgModulesFolderList() {
 }
 
 module.exports = {
-    topModules : [
+    topModules: [
         {
-            displayName : "HAL DRIVERS",
-            modules     : modulesList
+            displayName: "HAL DRIVERS",
+            modules: modulesList
         }
     ],
 

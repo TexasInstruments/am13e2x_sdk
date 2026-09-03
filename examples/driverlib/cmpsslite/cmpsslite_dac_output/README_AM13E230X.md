@@ -45,12 +45,17 @@ Validation:
 
 ## External connections
 
-### AM13E230X LAUNCHPAD
+::::{tabs}
+:::{group-tab} AM13E230X LAUNCHPAD
 
 DAC Out pin to ADC input pin loopback
 
 - Connect: BoosterPack header J3 pin 30 to BoosterPack header J3 pin 23
 
-### AM13E230X SOM
+:::
+:::{group-tab} AM13E230X SOM
 
 - Connect: HSEC PIN 9 (PA4) to HSEC PIN 21 (PA16)
+
+:::
+::::

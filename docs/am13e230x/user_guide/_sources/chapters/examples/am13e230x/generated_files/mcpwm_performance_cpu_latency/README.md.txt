@@ -44,6 +44,4 @@ Validation:
 
 ## External connections
 
-### AM13E230X LAUNCHPAD
-
 No external connections required.

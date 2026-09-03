@@ -60,23 +60,15 @@ function getCommonScript() {
  *  ======== addNameConfig ========
  *  Add $name config for context-sensitive and reference documentation
  */
-function addNameConfig(modName, prefix) {
-    let baseName = modName.split('/').pop();                 // GPIO
+function addNameConfig(modName, swLayer) {
 
     let nameCfg = {
         name: "$name",
         description: "The C/C++ identifier used in applications as the index"
-            + " parameter passed to " + baseName + " runtime APIs",
+            + " parameter passed to " + modName + " runtime APIs",
 
-        /* The name should be declared as an extern const in ti_drivers_config.h
-         * and defined in ti_drivers_config.c. Using an extern const
-         * allows libraries to define symbolic names for GPIO
-         * signals they require for their use _without_ requiring
-         * editing or rebuilding of the library source files.
-         */
-        longDescription: "This name is declared in the generated ti_drivers_config.h"
-            + " file so applications can reference this instance"
-            + " symbolically. "
+        longDescription: "This name is declared in the generated ti_sdk_" + swLayer + "_config.h"
+            + " file so applications can reference this instance symbolically. "
     };
 
     return (nameCfg);

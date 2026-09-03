@@ -55,8 +55,8 @@ let adcBases ={
     "am13e232x" : ["ADC0", "ADC1", "ADC2"]
 }
 let maxFreq = {
-    "am13e230x" : 100000000,
-    "am13e232x" : 100000000
+    "am13e230x" : 125000000,
+    "am13e232x" : 125000000
 }
 let defaultPrescaler = {
     "am13e230x" : "DL_ADC_CLOCK_DIVIDE_2_0",

@@ -81,16 +81,16 @@ let DL_ECAP_INPUT = [
     {name: "DL_ECAP_INPUT_INPUTXBARX", displayName: "Input signal from INPUTXBARX"},
 ]
 let DL_ECAP_SYNC_IN_PULSE_SRC = [
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_DISABLE", displayName: "Disable Sync-in"},
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_INPUTXBAR5", displayName: "Sync-in source is Input Xbar 5 sync-out signal"},
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_INPUTXBAR6", displayName: "Sync-in source is Input Xbar 6 sync-out signal"},
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_ECAP0_SYNCOUT", displayName: "Sync-in source is ECAP0 sync-out signal"},
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_ECAP1_SYNCOUT", displayName: "Sync-in source is ECAP1 sync-out signal"},
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_PWM0_SYNCOUT", displayName: "Sync-in source is PWM0 sync-out signal"},
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_PWM1_SYNCOUT", displayName: "Sync-in source is PWM1 sync-out signal"},
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_PWM2_SYNCOUT", displayName: "Sync-in source is PWM2 sync-out signal"},
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_PWM3_SYNCOUT", displayName: "Sync-in source is PWM3 sync-out signal"},
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_PWM4_SYNCOUT", displayName: "Sync-in source is PWM4 sync-out signal"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_DISABLE", displayName: "Sync-in source is DISABLE"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_INPUTXBAR5", displayName: "Sync-in source is INPUTXBAR5"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_INPUTXBAR6", displayName: "Sync-in source is INPUTXBAR6"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_ECAP0_SYNCOUT", displayName: "Sync-in source is ECAP0_SYNCOUT"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_ECAP1_SYNCOUT", displayName: "Sync-in source is ECAP1_SYNCOUT"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_PWM0_SYNCOUT", displayName: "Sync-in source is PWM0_SYNCOUT"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_PWM1_SYNCOUT", displayName: "Sync-in source is PWM1_SYNCOUT"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_PWM2_SYNCOUT", displayName: "Sync-in source is PWM2_SYNCOUT"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_PWM3_SYNCOUT", displayName: "Sync-in source is PWM3_SYNCOUT"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_PWM4_SYNCOUT", displayName: "Sync-in source is PWM4_SYNCOUT"},
 ]
 let DL_ECAP_OPERATING_MODE = [
     {name: "DL_ECAP_OPERATING_MODE_CAPTURE", displayName: "Capture mode"},

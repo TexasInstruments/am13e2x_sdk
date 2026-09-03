@@ -46,7 +46,8 @@ Validation:
 
 ## External connections
 
-### AM13E230X LAUNCHPAD
+::::{tabs}
+:::{group-tab} AM13E230X LAUNCHPAD
 
 DAC Out pin to ADC input pin loopback
 
@@ -55,9 +56,12 @@ DAC Out pin to ADC input pin loopback
 LED Details:
 PASS LED (LED5), FAIL LED (LED4)
 
-### AM13E230X SOM
+:::
+:::{group-tab} AM13E230X SOM
 
 - Connect: HSEC PIN 9 (PA4) to HSEC PIN 21 (PA16)
 
 LED Details:
 PASS LED (D4), FAIL LED (D3)
+:::
+::::

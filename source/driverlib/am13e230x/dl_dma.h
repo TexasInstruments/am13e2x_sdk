@@ -57,10 +57,15 @@
 extern "C" {
 #endif
 
-/*!
- * @brief Total number of channels (full + half)
+/** @name DL_DMA_CHANNEL_COUNT
+ * @anchor  DL_DMA_CHANNEL_COUNT
+ *  @{
  */
-#define DL_DMA_CHANNNEL_COUNT (12U)
+/*!
+ * @brief Total number of DMA channels
+ */
+#define DL_DMA_CHANNEL_COUNT (12U)
+/** @} */
 
 /*!
  * @brief Device has support for DMA FULL channels

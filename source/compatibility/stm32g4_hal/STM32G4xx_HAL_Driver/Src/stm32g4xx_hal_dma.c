@@ -741,7 +741,7 @@ void TI_HAL_DMAx_IRQHandler()
         }
     }
 
-    for (int32_t fullClptIntrIndex = (DL_DMA_CHANNNEL_COUNT - 1); fullClptIntrIndex >= 0; fullClptIntrIndex--)
+    for (int32_t fullClptIntrIndex = (DL_DMA_CHANNEL_COUNT - 1); fullClptIntrIndex >= 0; fullClptIntrIndex--)
     {
         uint32_t mask = DL_DMA_FULL_TRANSFER_COMPLETE_INTERRUPT_MASK(fullClptIntrIndex);
         if (0 != (enabledInterruptStatus & mask))

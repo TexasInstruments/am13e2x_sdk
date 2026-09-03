@@ -1,13 +1,105 @@
 % let common = system.getScript("/common")
+% let soc = system.getScript(`/soc/${common.getSocName()}/hal_drivers`);
+% let keys = soc.getSysCfgModulesList();
+%
+ /* `common.getTag("AUTO_GENERATED_FILE_HEADER")` */
+%
+`common.getTag("LICENSE_TAG", "2026")`
 
-/* `common.getTag("AUTO_GENERATED_FILE_HEADER")` */
+#ifndef TI_SDK_HAL_CONFIG_H
+#define TI_SDK_HAL_CONFIG_H
 
-`common.getTag("LICENSE_TAG", "2024")`
+#ifdef __cplusplus
+extern "C" {
+#endif
 
-#ifndef ti_sdk_hal_config_h
-#define ti_sdk_hal_config_h
+/* STD includes */
+% for (let i = 0; i < keys.length; i++) {
+%   let mod = system.modules[keys[i]];
+%   if (mod && mod.templates && mod.templates.confighalh) {
+        % /* load its template and expand it */
+        %    let gen = system.getTemplate(mod.templates.confighalh);
+`gen(mod,"HalStdInclude")`
+    % }
+% }
 
-/* Skeleton system-wide HAL Drivers summary file */
-/* This is a placeholder template for HAL Drivers section-wide output */
+/* SDK includes */
+#include "Std_Types.h"
+#include "ti_sdk_dl_config.h"
+% for (let i = 0; i < keys.length; i++) {
+%   let mod = system.modules[keys[i]];
+%   if (mod && mod.templates && mod.templates.confighalh) {
+        % /* load its template and expand it */
+        %    let gen = system.getTemplate(mod.templates.confighalh);
+`gen(mod,"HalHSdkInclude")`
+    % }
+% }
 
-#endif /* ti_sdk_hal_config_h */
+/* ========================================================================== */
+/*                 Public Definitions and Macros                              */
+/* ========================================================================== */
+
+% /* loop over all remaining modules in the current configuration for HAL-specific config */
+% for (let i = 0; i < keys.length; i++) {
+%   let mod = system.modules[keys[i]];
+%   if (mod && mod.templates && mod.templates.confighalh) {
+        % /* load its template and expand it */
+        %    let gen = system.getTemplate(mod.templates.confighalh);
+`gen(mod,"HalHDefine")`
+    % }
+% }
+
+/* ========================================================================== */
+/*                 Public Typedefs                                            */
+/* ========================================================================== */
+
+% /* loop over all remaining modules in the current configuration for HAL-specific config */
+% for (let i = 0; i < keys.length; i++) {
+%   let mod = system.modules[keys[i]];
+%   if (mod && mod.templates && mod.templates.confighalh) {
+        % /* load its template and expand it */
+        %    let gen = system.getTemplate(mod.templates.confighalh);
+`gen(mod,"HalHTypedef")`
+    % }
+% }
+
+/* ========================================================================== */
+/*                 Extern'ed Variables                                        */
+/* ========================================================================== */
+
+% /* loop over all remaining modules in the current configuration for HAL-specific config */
+% for (let i = 0; i < keys.length; i++) {
+%   let mod = system.modules[keys[i]];
+%   if (mod && mod.templates && mod.templates.confighalh) {
+        % /* load its template and expand it */
+        %    let gen = system.getTemplate(mod.templates.confighalh);
+`_.trimEnd(gen(mod,"HalHVarDecl"))`
+    % }
+% }
+
+/* ========================================================================== */
+/*                 Public Functions                                           */
+/* ========================================================================== */
+
+/**
+ * Init all HAL drivers
+ *
+ * Returns 0 if no error, non-zero if some error
+ */
+SYSCONFIG_WEAK sint32 SYSCFG_HAL_Init();
+
+% /* loop over all remaining modules in the current configuration for HAL-specific config */
+% for (let i = 0; i < keys.length; i++) {
+%   let mod = system.modules[keys[i]];
+%   if (mod && mod.templates && mod.templates.confighalh) {
+        % /* load its template and expand it */
+        %    let gen = system.getTemplate(mod.templates.confighalh);
+`_.trimEnd(gen(mod,"HalHPubFxnDecl"))`
+    % }
+% }
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif // TI_SDK_HAL_CONFIG_H

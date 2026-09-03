@@ -113,7 +113,7 @@ configProfile3,
 ];
 
 let config = [
-    common.addNameConfig("/drivers/uart", "UART_"),
+    common.addNameConfig("UART", "dl"),
     /* Show selected peripheral below instance name */
     {
         name: "selectedInstance",

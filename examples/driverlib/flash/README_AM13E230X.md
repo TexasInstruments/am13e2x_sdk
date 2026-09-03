@@ -11,7 +11,3 @@ Bank 1. Since the application code resides in Bank 0, all flash operations safel
 affecting the running code.
 
 ## External connections
-
-### AM13E230X LAUNCHPAD
-
-None

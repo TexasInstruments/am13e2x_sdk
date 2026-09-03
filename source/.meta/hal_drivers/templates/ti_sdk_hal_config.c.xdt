@@ -1,0 +1,125 @@
+% let common = system.getScript("/common")
+% let soc = system.getScript(`/soc/${common.getSocName()}/hal_drivers`);
+% let keys = soc.getSysCfgModulesList();
+%
+/* `common.getTag("AUTO_GENERATED_FILE_HEADER")` */
+%
+`common.getTag("LICENSE_TAG", "2026")`
+
+#include "ti_sdk_hal_config.h"
+
+/* ========================================================================== */
+/*                 Private Definitions and Macros                             */
+/* ========================================================================== */
+
+% for (let i = 0; keys && i < keys.length; i++) {
+%   let mod = system.modules[keys[i]];
+%        /* HAL-specific template */
+%       if (mod && mod.templates && mod.templates.confighalc) {
+%       /* load its template and expand it with args */
+%       let gen = system.getTemplate(mod.templates.confighalc);
+`gen(mod,"HalCPrvMacro")`
+%       }
+% }
+
+/* ========================================================================== */
+/*                 Private Typedefs                                           */
+/* ========================================================================== */
+
+% for (let i = 0; keys && i < keys.length; i++) {
+%   let mod = system.modules[keys[i]];
+%        /* HAL-specific template */
+%       if (mod && mod.templates && mod.templates.confighalc) {
+%       /* load its template and expand it with args */
+%       let gen = system.getTemplate(mod.templates.confighalc);
+`gen(mod,"HalCPrvTypedef")`
+%       }
+% }
+
+/* ========================================================================== */
+/*                 Private Function Prototype                                 */
+/* ========================================================================== */
+
+% for (let i = 0; keys && i < keys.length; i++) {
+%   let mod = system.modules[keys[i]];
+%        /* HAL-specific template */
+%       if (mod && mod.templates && mod.templates.confighalc) {
+%       /* load its template and expand it with args */
+%       let gen = system.getTemplate(mod.templates.confighalc);
+`gen(mod,"HalCPrvFnxProto")`
+%       }
+% }
+
+/* ========================================================================== */
+/*                 Public Variables                                           */
+/* ========================================================================== */
+
+% for (let i = 0; keys && i < keys.length; i++) {
+%   let mod = system.modules[keys[i]];
+%        /* HAL-specific template */
+%       if (mod && mod.templates && mod.templates.confighalc) {
+%       /* load its template and expand it with args */
+%       let gen = system.getTemplate(mod.templates.confighalc);
+`gen(mod,"HalCVarDecl")`
+%       }
+% }
+
+/* ========================================================================== */
+/*                 Public Functions                                           */
+/* ========================================================================== */
+
+SYSCONFIG_WEAK sint32 SYSCFG_HAL_Init(void)
+{
+    /** Initialize all HAL modules */
+    sint32 retVal = 0;
+
+% /* loop over all modules in the current configuration */
+% for (let i = 0; i < keys.length; i++) {
+%       let mod = system.modules[keys[i]];
+%           if (mod && mod.templates && mod.templates.confighalc) {
+%           /* load its template and expand it with args */
+%           let gen = system.getTemplate(mod.templates.confighalc);
+`_.trimEnd(gen(mod,"HalCInitFxnCall", "retVal"))`
+%       }
+% }
+
+    return retVal;
+}
+
+% for (let i = 0; keys && i < keys.length; i++) {
+%   let mod = system.modules[keys[i]];
+%        /* HAL-specific template */
+%       if (mod && mod.templates && mod.templates.confighalc) {
+%       /* load its template and expand it with args */
+%       let gen = system.getTemplate(mod.templates.confighalc);
+`gen(mod,"HalCPubFxnDef")`
+%       }
+% }
+
+/* ========================================================================== */
+/*                 Private Functions                                          */
+/* ========================================================================== */
+
+% for (let i = 0; keys && i < keys.length; i++) {
+%   let mod = system.modules[keys[i]];
+%        /* HAL-specific template */
+%       if (mod && mod.templates && mod.templates.confighalc) {
+%       /* load its template and expand it with args */
+%       let gen = system.getTemplate(mod.templates.confighalc);
+`gen(mod,"HalCPrivFxnDef")`
+%       }
+% }
+
+/* ========================================================================== */
+/*                 Private Callback Handlers                                  */
+/* ========================================================================== */
+
+% for (let i = 0; keys && i < keys.length; i++) {
+%   let mod = system.modules[keys[i]];
+%        /* HAL-specific template */
+%       if (mod && mod.templates && mod.templates.confighalc) {
+%       /* load its template and expand it with args */
+%       let gen = system.getTemplate(mod.templates.confighalc);
+`gen(mod,"HalCPrivCallback")`
+%       }
+% }

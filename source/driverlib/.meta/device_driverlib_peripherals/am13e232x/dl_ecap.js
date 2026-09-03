@@ -109,20 +109,32 @@ let DL_ECAP_INPUT = [
     {name: "DL_ECAP_INPUT_GPIO23", displayName: "Input signal from GPIO23"},
 ]
 let DL_ECAP_SYNC_IN_PULSE_SRC = [
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_DISABLE", displayName: "Disable Sync-in"},
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_INPUTXBAR5", displayName: "Sync-in source is Input Xbar 5 sync-out signal"},
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_INPUTXBAR6", displayName: "Sync-in source is Input Xbar 6 sync-out signal"},
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_ECAP0_SYNCOUT", displayName: "Sync-in source is ECAP0 sync-out signal"},
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_ECAP1_SYNCOUT", displayName: "Sync-in source is ECAP1 sync-out signal"},
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_PWM0_SYNCOUT", displayName: "Sync-in source is PWM0 sync-out signal"},
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_PWM1_SYNCOUT", displayName: "Sync-in source is PWM1 sync-out signal"},
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_PWM2_SYNCOUT", displayName: "Sync-in source is PWM2 sync-out signal"},
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_PWM3_SYNCOUT", displayName: "Sync-in source is PWM3 sync-out signal"},
-    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_PWM4_SYNCOUT", displayName: "Sync-in source is PWM4 sync-out signal"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_DISABLE", displayName: "Sync-in source is DISABLE"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_ECAP0_SYNCOUT", displayName: "Sync-in source is ECAP0_SYNCOUT"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_ECAP1_SYNCOUT", displayName: "Sync-in source is ECAP1_SYNCOUT"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_MCPWM0_SYNCOUT", displayName: "Sync-in source is MCPWM0_SYNCOUT"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_MCPWM1_SYNCOUT", displayName: "Sync-in source is MCPWM1_SYNCOUT"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_MCPWM2_SYNCOUT", displayName: "Sync-in source is MCPWM2_SYNCOUT"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_ECAP2_SYNCOUT", displayName: "Sync-in source is ECAP2_SYNCOUT"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_EPWM0_SYNCOUT", displayName: "Sync-in source is EPWM0_SYNCOUT"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_EPWM1_SYNCOUT", displayName: "Sync-in source is EPWM1_SYNCOUT"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_EPWM2_SYNCOUT", displayName: "Sync-in source is EPWM2_SYNCOUT"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_EPWM3_SYNCOUT", displayName: "Sync-in source is EPWM3_SYNCOUT"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_EPWM4_SYNCOUT", displayName: "Sync-in source is EPWM4_SYNCOUT"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_EPWM5_SYNCOUT", displayName: "Sync-in source is EPWM5_SYNCOUT"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_ECAT_SYNC0", displayName: "Sync-in source is ECAT_SYNC0"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_ECAT_SYNC1", displayName: "Sync-in source is ECAT_SYNC1"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_FSIRXA_TRIG1", displayName: "Sync-in source is FSIRXA_TRIG1"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_INPUTXBAR5", displayName: "Sync-in source is INPUTXBAR5"},
+    {name: "DL_ECAP_SYNC_IN_PULSE_SRC_INPUTXBAR6", displayName: "Sync-in source is INPUTXBAR6"},
 ]
 let DL_ECAP_OPERATING_MODE = [
     {name: "DL_ECAP_OPERATING_MODE_CAPTURE", displayName: "Capture mode"},
     {name: "DL_ECAP_OPERATING_MODE_APWM", displayName: "APWM mode"},
+]
+let DL_ECAP_HRCAP_CALIBRATION_CLOCK = [
+    {name: "DL_ECAP_HRCAP_CALIBRATION_CLOCK_SYSCLK", displayName: "Use SYSCLK for calibration period match"},
+    {name: "DL_ECAP_HRCAP_CALIBRATION_CLOCK_HRCLK", displayName: "Use HRCLK for calibration period match"},
 ]
 let DL_ECAP_MAX_PRESCALER_VALUE = [
     {name: "DL_ECAP_MAX_PRESCALER_VALUE", displayName: "eCAP minimum and maximum values"},
@@ -136,6 +148,18 @@ let DL_ECAP_ISR_SOURCE = [
     {name: "DL_ECAP_ISR_SOURCE_CTR_PRD", displayName: "Counter Equal Period ISR source"},
     {name: "DL_ECAP_ISR_SOURCE_CTR_CMP", displayName: "Counter Equal Compare ISR source"},
 ]
+let DL_ECAP_HRCAP_ISR_SOURCE = [
+    {name: "DL_ECAP_HRCAP_ISR_SOURCE_GLOBAL_CALIBRATION", displayName: "Global calibration interrupt flag"},
+    {name: "DL_ECAP_HRCAP_ISR_SOURCE_CALIBDONE", displayName: "Calibration done interrupt flag"},
+    {name: "DL_ECAP_HRCAP_ISR_SOURCE_CALPRDCHKSTS", displayName: "Calibration period overflow interrupt flag"},
+]
+let DL_ECAP_HRCAP_CALIBRATION_PERIOD_US = [
+    {name: "DL_ECAP_HRCAP_CALIBRATION_PERIOD_US", displayName: "HRCAP calibration period, in microseconds"},
+    {name: "DL_ECAP_US_PER_SEC", displayName: "Number of microseconds per second"},
+    {name: "DL_ECAP_MS_PER_SEC", displayName: "Number of milliseconds per second"},
+    {name: "DL_ECAP_HRCAP_SYSCLK_PERIOD_NS", displayName: "SYSCLK period, in nanoseconds, at the 250 MHz SYSCLK frequency"},
+    {name: "DL_ECAP_HRCAP_MEP_STEPS_PER_SYSCLK", displayName: "Number of MEP (Micro Edge Positioner) steps per SYSCLK period"},
+]
 module.exports = {
     DL_ECAP_EMULATION_MODE,
     DL_ECAP_CAPTURE_MODE,
@@ -146,7 +170,10 @@ module.exports = {
     DL_ECAP_INPUT,
     DL_ECAP_SYNC_IN_PULSE_SRC,
     DL_ECAP_OPERATING_MODE,
+    DL_ECAP_HRCAP_CALIBRATION_CLOCK,
     DL_ECAP_MAX_PRESCALER_VALUE,
     DL_ECAP_ISR_SOURCE,
+    DL_ECAP_HRCAP_ISR_SOURCE,
+    DL_ECAP_HRCAP_CALIBRATION_PERIOD_US,
 }
 /* beautify ignore:end */

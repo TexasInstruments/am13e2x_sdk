@@ -24,9 +24,20 @@ This example demonstrates:
 - Polling-based SPI transfers
 - External loopback validation of SPI communication
 
-## External Connections
+## External connections
 
-AM13x SOM connections:
+::::{tabs}
+:::{group-tab} AM13E230X LAUNCHPAD
+
+| Controller (UC3) | Peripheral (UC1) |
+|------------------|------------------|
+| SCLK (PB5)       | SCLK (PB4)       |
+| MOSI (PB10)      | MOSI (PA30)      |
+| MISO (PA20)      | MISO (PA28)      |
+| CS0 (PA21)       | CS0 (PA31)       |
+
+:::
+:::{group-tab} AM13E230X SOM
 
 | Controller (UC3) | Peripheral (UC1) |
 |------------------|------------------|
@@ -35,11 +46,5 @@ AM13x SOM connections:
 | MISO (PA24) (HSECDOCK-67)   | MISO (PB21) (HSECDOCK-68)   |
 | CS0 (PA21)  (HSECDOCK-73)   | CS0 (PB19)  (HSECDOCK-74)   |
 
-AM13x LP Connections:
-
-| Controller (UC3) | Peripheral (UC1) |
-|------------------|------------------|
-| SCLK (PB5)       | SCLK (PB4)       |
-| MOSI (PB10)      | MOSI (PA30)      |
-| MISO (PA20)      | MISO (PA28)      |
-| CS0 (PA21)       | CS0 (PA31)       |
+:::
+::::

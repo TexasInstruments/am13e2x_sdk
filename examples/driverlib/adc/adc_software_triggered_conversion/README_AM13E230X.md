@@ -48,12 +48,16 @@ Validation:
 
 ## External connections
 
-### AM13E230X LAUNCHPAD
+::::{tabs}
+:::{group-tab} AM13E230X LAUNCHPAD
 
 Analog signal input to ADC pin
 
 - Connect: BoosterPack header J3 pin 23 to Analog signal from an external source
 
-### AM13E230X SOM
+:::
+:::{group-tab} AM13E230X SOM
 
 - Connect: HSEC PIN 21 (PA16) to Analog signal from an external source
+:::
+::::

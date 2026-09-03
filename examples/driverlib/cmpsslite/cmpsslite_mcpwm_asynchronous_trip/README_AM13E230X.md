@@ -108,7 +108,8 @@ Validation:
 
 ## External connections
 
-### AM13E230X LAUNCHPAD
+::::{tabs}
+:::{group-tab} AM13E230X LAUNCHPAD
 
 Required analog loopback connection for CMPSS functionality:
 
@@ -119,8 +120,11 @@ Monitor 2 channels of MCPWM4 on scope/logic analyzer
 - Connect: BoosterPack header J4 pin 40 (MCPWM4_1A) to Scope/Logic analyzer
 - Connect: BoosterPack header J4 pin 39 (MCPWM4_1B) to Scope/Logic analyzer
 
-### AM13E230X SOM
+:::
+:::{group-tab} AM13E230X SOM
 
 - Connect: HSEC PIN 9 (PA4) to HSEC PIN 21 (PA16)
 - Connect: HSEC PIN 58 (PB3) (MCPWM4_1A) to Scope/Logic analyzer
 - Connect: HSEC PIN 12 (PA7) (MCPWM4_1B) to Scope/Logic analyzer
+:::
+::::

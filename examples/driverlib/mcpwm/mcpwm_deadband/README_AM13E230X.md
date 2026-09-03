@@ -69,7 +69,8 @@ Validation:
   - DUTY of 1A after deadband    : 37.5%
   - DUTY of 1B after deadband    : 87.5%
 
-## AM13E230X LAUNCHPAD
+::::{tabs}
+:::{group-tab} AM13E230X LAUNCHPAD
 
 Probe the following pins on boosterpack,
 
@@ -84,7 +85,8 @@ Probe the following pins on boosterpack,
 - MCPWM4_1A - pin 40 PB3
 - MCPWM4_1B - pin 39 PA7
 
-### AM13E230X SOM
+:::
+:::{group-tab} AM13E230X SOM
 
 - Connect: HSEC PIN 80 (PA11) (MCPWM0_1A) to Scope/Logic analyzer
 - Connect: HSEC PIN 82 (PA12) (MCPWM0_1B) to Scope/Logic analyzer
@@ -96,3 +98,5 @@ Probe the following pins on boosterpack,
 - Connect: HSEC PIN 27 (PA3)  (MCPWM3_3B) to Scope/Logic analyzer
 - Connect: HSEC PIN 58 (PB3)  (MCPWM4_1A) to Scope/Logic analyzer
 - Connect: HSEC PIN 12 (PA7)  (MCPWM4_1B) to Scope/Logic analyzer
+:::
+::::

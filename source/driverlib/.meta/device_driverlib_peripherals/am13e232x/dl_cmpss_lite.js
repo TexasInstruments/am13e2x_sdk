@@ -1,11 +1,15 @@
 // This file is AUTO GENERATED, DO NOT EDIT manually
 /* beautify ignore:start */
 let DL_CMPSSLITE_SYNCSOURCE = [
-    {name: "DL_CMPSSLITE_SYNCSOURCE_MCPWM0_SYNCPER", displayName: "Sync source is MCPWM0SYNCPER"},
-    {name: "DL_CMPSSLITE_SYNCSOURCE_MCPWM1_SYNCPER", displayName: "Sync source is MCPWM1SYNCPER"},
-    {name: "DL_CMPSSLITE_SYNCSOURCE_MCPWM2_SYNCPER", displayName: "Sync source is MCPWM2SYNCPER"},
-    {name: "DL_CMPSSLITE_SYNCSOURCE_MCPWM3_SYNCPER", displayName: "Sync source is MCPWM3SYNCPER"},
-    {name: "DL_CMPSSLITE_SYNCSOURCE_MCPWM4_SYNCPER", displayName: "Sync source is MCPWM4SYNCPER"},
+    {name: "DL_CMPSSLITE_SYNCSOURCE_MCPWM0_SYNCPER", displayName: "Sync source is MCPWM0_SYNCPER"},
+    {name: "DL_CMPSSLITE_SYNCSOURCE_MCPWM1_SYNCPER", displayName: "Sync source is MCPWM1_SYNCPER"},
+    {name: "DL_CMPSSLITE_SYNCSOURCE_MCPWM2_SYNCPER", displayName: "Sync source is MCPWM2_SYNCPER"},
+    {name: "DL_CMPSSLITE_SYNCSOURCE_EPWM0_SYNCPER", displayName: "Sync source is EPWM0_SYNCPER"},
+    {name: "DL_CMPSSLITE_SYNCSOURCE_EPWM1_SYNCPER", displayName: "Sync source is EPWM1_SYNCPER"},
+    {name: "DL_CMPSSLITE_SYNCSOURCE_EPWM2_SYNCPER", displayName: "Sync source is EPWM2_SYNCPER"},
+    {name: "DL_CMPSSLITE_SYNCSOURCE_EPWM3_SYNCPER", displayName: "Sync source is EPWM3_SYNCPER"},
+    {name: "DL_CMPSSLITE_SYNCSOURCE_EPWM4_SYNCPER", displayName: "Sync source is EPWM4_SYNCPER"},
+    {name: "DL_CMPSSLITE_SYNCSOURCE_EPWM5_SYNCPER", displayName: "Sync source is EPWM5_SYNCPER"},
 ]
 let DL_CMPSSLITE_FILTER_INPUT = [
     {name: "DL_CMPSSLITE_FILTIN_COMPOUT", displayName: "Filter input driven by comparator output"},

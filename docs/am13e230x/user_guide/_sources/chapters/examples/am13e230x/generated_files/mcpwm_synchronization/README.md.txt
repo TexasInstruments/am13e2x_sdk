@@ -51,7 +51,8 @@ Validation:
 
 ## External connections
 
-### AM13E230X LAUNCHPAD
+::::{tabs}
+:::{group-tab} AM13E230X LAUNCHPAD
 
 Probe the following pins on boosterpack,
 
@@ -64,7 +65,8 @@ Probe the following pins on boosterpack,
 - MCPWM3_3A - pin 33 PB6
 - MCPWM3_3B - pin 34 PB7
 
-### AM13E230X SOM
+:::
+:::{group-tab} AM13E230X SOM
 
 - Connect: HSEC PIN 80 (PA11) (MCPWM0_1A) to Scope/Logic analyzer
 - Connect: HSEC PIN 82 (PA12) (MCPWM0_1B) to Scope/Logic analyzer
@@ -74,3 +76,5 @@ Probe the following pins on boosterpack,
 - Connect: HSEC PIN 87 (PA23) (MCPWM2_2B) to Scope/Logic analyzer
 - Connect: HSEC PIN 34 (PA9)  (MCPWM3_3A) to Scope/Logic analyzer
 - Connect: HSEC PIN 27 (PA3)  (MCPWM3_3B) to Scope/Logic analyzer
+:::
+::::

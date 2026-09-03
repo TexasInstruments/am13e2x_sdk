@@ -585,7 +585,10 @@ const InterruptPriorityOptions = [
     { name: "15",      displayName: "Level 15 - Lowest"},
 ];
 
-
+function getDmaInstancesList()
+{
+    return [{name: "DMA0", channelCount: 12}];
+}
 
 let deviceFamilyCommon = {
     getModuleKeys,
@@ -609,6 +612,7 @@ let deviceFamilyCommon = {
     linInstanceFilter,
     spiInstanceFilter,
     InterruptPriorityOptions,
+    getDmaInstancesList,
 };
 
 function extend(common)

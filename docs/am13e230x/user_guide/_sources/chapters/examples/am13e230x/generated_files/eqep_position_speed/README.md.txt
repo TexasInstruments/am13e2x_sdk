@@ -85,7 +85,8 @@ Validation
 
 ## External connections
 
-### AM13E230X LAUNCHPAD
+::::{tabs}
+:::{group-tab} AM13E230X LAUNCHPAD
 
 PWM pin to GPIO pin loopback
 
@@ -93,8 +94,12 @@ PWM pin to GPIO pin loopback
 - Connect: BoosterPack header J4 pin 38 to BoosterPack header J2 pin 12
 - Connect: BoosterPack header J4 pin 37 to BoosterPack header J2 pin 13
 
-### AM13E230X SOM
+:::
+:::{group-tab} AM13E230X SOM
 
 - Connect: HSEC PIN 58 (PB3) to HSEC PIN 27 (PA3)
 - Connect: HSEC PIN 30 (PA8) to HSEC PIN 80 (PA11)
 - Connect: HSEC PIN 34 (PA9) to HSEC PIN 82 (PA12)
+
+:::
+::::

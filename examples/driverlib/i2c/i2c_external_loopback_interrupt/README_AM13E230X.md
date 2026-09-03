@@ -26,18 +26,23 @@ Key features demonstrated:
 - FIFO trigger management (1/2 empty for TX, 1/2 full for RX)
 - External loopback validation of I2C communication
 
-## External Connections
+## External connections
 
-AM13x SOM connections:
+::::{tabs}
+:::{group-tab} AM13E230X LAUNCHPAD
+
+| Controller (UC2) | Target (UC4) |
+|------------------|--------------|
+| SDA (PA22)       | SDA (PA9)    |
+| SCL (PA23)       | SCL (PA10)   |
+
+:::
+:::{group-tab} AM13E230X SOM
 
 | Controller (UC2)               | Target (UC1)              |
 |--------------------------------|---------------------------|
 | SDA (PA22) (HSECDOCK-85)       | SDA (PC19) (HSECDOCK-99)  |
 | SCL (PA23) (HSECDOCK-88)       | SCL (PC20) (HSECDOCK-107) |
 
-AM13x LP Connections:
-
-| Controller (UC2) | Target (UC4) |
-|------------------|--------------|
-| SDA (PA22)       | SDA (PA9)    |
-| SCL (PA23)       | SCL (PA10)   |
+:::
+::::

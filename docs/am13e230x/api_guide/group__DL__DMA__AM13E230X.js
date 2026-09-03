@@ -13,7 +13,7 @@ var group__DL__DMA__AM13E230X =
     [ "DEVICE_HAS_AUTO_AND_GATHER", "group__DL__DMA__AM13E230X.html#ga02f10baf58ebf1666b4b0da1029752ee", null ],
     [ "DEVICE_HAS_DMA_FULL_CHANNEL", "group__DL__DMA__AM13E230X.html#ga8f24fd5e050b3b5bffa83baa62eae24e", null ],
     [ "DEVICE_HAS_LLONG_ACCESS", "group__DL__DMA__AM13E230X.html#ga6463feb5322575ca075eed211ab12fd3", null ],
-    [ "DL_DMA_CHANNNEL_COUNT", "group__DL__DMA__AM13E230X.html#gadec59ec311c46c907e95400dd94c0163", null ],
+    [ "DL_DMA_CHANNEL_COUNT", "group__DL__DMA__AM13E230X.html#ga905a955e2dddfd8020de5ac5e3db7df5", null ],
     [ "DL_DMA_FULL_CH_INTERRUPT_EARLY_CHANNEL0", "group__DL__DMA__AM13E230X.html#gadf2079e77d478e76fd7e061fdbc905f8", null ],
     [ "DL_DMA_FULL_CH_INTERRUPT_EARLY_CHANNEL1", "group__DL__DMA__AM13E230X.html#ga7b4cbfb00c7f2c295f99b83a93a23970", null ],
     [ "DL_DMA_FULL_CH_INTERRUPT_EARLY_CHANNEL2", "group__DL__DMA__AM13E230X.html#gad6e6e24b795f25b859d95e593b753ad8", null ],

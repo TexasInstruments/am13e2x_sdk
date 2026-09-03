@@ -116,7 +116,8 @@ Validation:
 
 ## External connections
 
-### AM13E230X LAUNCHPAD
+::::{tabs}
+:::{group-tab} AM13E230X LAUNCHPAD
 
 Monitor 6 channels of MCPWM4 on scope/logic analyzer
 
@@ -127,7 +128,8 @@ Monitor 6 channels of MCPWM4 on scope/logic analyzer
 - Connect: BoosterPack header J4 pin 36 (MCPWM4_3A) to Scope/Logic analyzer
 - Connect: BoosterPack header J4 pin 35 (MCPWM4_3B) to Scope/Logic analyzer
 
-### AM13E230X SOM
+:::
+:::{group-tab} AM13E230X SOM
 
 - Connect: HSEC PIN 58 (PB3)  (MCPWM4_1A) to Scope/Logic analyzer
 - Connect: HSEC PIN 12 (PA7)  (MCPWM4_1B) to Scope/Logic analyzer
@@ -135,3 +137,6 @@ Monitor 6 channels of MCPWM4 on scope/logic analyzer
 - Connect: HSEC PIN 34 (PA9)  (MCPWM4_2B) to Scope/Logic analyzer
 - Connect: HSEC PIN 53 (PB2)  (MCPWM4_3A) to Scope/Logic analyzer
 - Connect: HSEC PIN 71 (PA25) (MCPWM4_3B) to Scope/Logic analyzer
+
+:::
+::::

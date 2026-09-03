@@ -359,7 +359,7 @@ sint32 Spi_Hal_TransferDma(Spi_Hal_InstanceType *instancePtr, void *txBufferPtr,
         /* Check TX DMA parameters if TX buffer is provided */
         if (txBufferPtr != NULL_PTR)
         {
-            if ((instancePtr->TxDmaInstance == NULL_PTR) || (instancePtr->TxDmaChannel >= DL_DMA_CHANNNEL_COUNT))
+            if ((instancePtr->TxDmaInstance == NULL_PTR) || (instancePtr->TxDmaChannel >= DL_DMA_CHANNEL_COUNT))
             {
                 status = SPI_HAL_ERROR_INVALID_PARAMS;
             }
@@ -367,7 +367,7 @@ sint32 Spi_Hal_TransferDma(Spi_Hal_InstanceType *instancePtr, void *txBufferPtr,
         /* Check RX DMA parameters if RX buffer is provided */
         if (rxBufferPtr != NULL_PTR)
         {
-            if ((instancePtr->RxDmaInstance == NULL_PTR) || (instancePtr->RxDmaChannel >= DL_DMA_CHANNNEL_COUNT))
+            if ((instancePtr->RxDmaInstance == NULL_PTR) || (instancePtr->RxDmaChannel >= DL_DMA_CHANNEL_COUNT))
             {
                 status = SPI_HAL_ERROR_INVALID_PARAMS;
             }
@@ -505,7 +505,7 @@ sint32 Spi_Hal_TransferAbortDma(Spi_Hal_InstanceType *instancePtr)
         /* Check TX DMA parameters if TX buffer was used */
         if (NULL_PTR != instancePtr->TxBufferPtr)
         {
-            if ((NULL_PTR == instancePtr->TxDmaInstance) || (instancePtr->TxDmaChannel >= DL_DMA_CHANNNEL_COUNT))
+            if ((NULL_PTR == instancePtr->TxDmaInstance) || (instancePtr->TxDmaChannel >= DL_DMA_CHANNEL_COUNT))
             {
                 status = SPI_HAL_ERROR_INVALID_PARAMS;
             }
@@ -513,7 +513,7 @@ sint32 Spi_Hal_TransferAbortDma(Spi_Hal_InstanceType *instancePtr)
         /* Check RX DMA parameters if RX buffer was used */
         if (NULL_PTR != instancePtr->RxBufferPtr)
         {
-            if ((NULL_PTR == instancePtr->RxDmaInstance) || (instancePtr->RxDmaChannel >= DL_DMA_CHANNNEL_COUNT))
+            if ((NULL_PTR == instancePtr->RxDmaInstance) || (instancePtr->RxDmaChannel >= DL_DMA_CHANNEL_COUNT))
             {
                 status = SPI_HAL_ERROR_INVALID_PARAMS;
             }
@@ -869,7 +869,7 @@ void Spi_Hal_DmaInterruptHandler(Spi_Hal_InstanceType *instancePtr)
         /* Check RX DMA channel */
         if (NULL_PTR != instancePtr->RxBufferPtr)
         {
-            if ((NULL_PTR != instancePtr->RxDmaInstance) && (instancePtr->RxDmaChannel < DL_DMA_CHANNNEL_COUNT))
+            if ((NULL_PTR != instancePtr->RxDmaInstance) && (instancePtr->RxDmaChannel < DL_DMA_CHANNEL_COUNT))
             {
                 uint8_t rxCh = (uint8_t)instancePtr->RxDmaChannel;
                 uint32  rxInterruptMask =
@@ -902,7 +902,7 @@ void Spi_Hal_DmaInterruptHandler(Spi_Hal_InstanceType *instancePtr)
         /* Check TX DMA channel */
         if (NULL_PTR != instancePtr->TxBufferPtr)
         {
-            if ((NULL_PTR != instancePtr->TxDmaInstance) && (instancePtr->TxDmaChannel < DL_DMA_CHANNNEL_COUNT))
+            if ((NULL_PTR != instancePtr->TxDmaInstance) && (instancePtr->TxDmaChannel < DL_DMA_CHANNEL_COUNT))
             {
                 uint8_t txCh = (uint8_t)instancePtr->TxDmaChannel;
                 uint32  txInterruptMask =
