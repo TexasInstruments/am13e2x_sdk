@@ -40,35 +40,31 @@
 let Common = system.getScript("/common");
 let soc = system.getScript(`/soc/${Common.getSocName()}/drivers`);
 let dma_options = system.getScript(`/driverlib/device_driverlib_peripherals/${Common.getSocName()}/dl_dma.js`);
-let device = Common.getSocName()
 
-let dmaInstances = {
-    "am13e230x" : ["DMA0"],
-    "am13e232x" : ["DMA0"]
-}
-let channelIDs = {
-    "am13e230x" : [0,1,2,3,4,5,6,7,8,9,10,11],
-    "am13e232x" : [0,1,2,3,4,5,6,7,8,9,10,11]
-}
-let fullChannelCount = {
-    "am13e230x" : 6,
-    "am13e232x" : 6
+let dmaInfo = Common.getDmaInstancesList() || [];
+let dmaInstances = dmaInfo.map(x => x.name);
+
+let channelOptions = Common.getDmaChannelOptions();
+
+/* Returns the channel count for the specified DMA instance name. */
+function getChannelCount(dmaInstanceName) {
+    let inst = dmaInfo.find(x => x.name === dmaInstanceName);
+    return inst ? inst.channelCount : 0;
 }
 
-let channelInstances = []
-for (let i of dmaInstances[device]) {
-    for (let j of channelIDs[device]) {
-        channelInstances.push(`${i}_CH${j}`)
-    }
+/* Returns the fullChannelCount for the specified DMA instance name */
+function getFullChannelCount(dmaInstanceName) {
+    let inst = dmaInfo.find(x => x.name === dmaInstanceName);
+    return inst ? inst.fullChannelCount : 0;
 }
 
 let globalConfig = []
 globalConfig.push({
     name    : "dmaInstances",               // Used in templates
-    default : dmaInstances[device].join(","),
+    default : dmaInstances.join(","),
     hidden  : true,
 })
-for(let dma of dmaInstances[device]) {
+for(let dma of dmaInstances) {
     globalConfig.push({
         name        : "GROUP_" + dma,
         displayName : dma + " Configuration",
@@ -127,7 +123,7 @@ first. Once it's complete the next highest priority channel will transfer.`,
 function globalModuleInstances(inst)
 {
     let components = []
-    for(let dma of dmaInstances[device]) {
+    for(let dma of dmaInstances) {
         if(inst["registerInt" + dma]) {
             components.push(
                 {
@@ -260,8 +256,8 @@ let channelConfig = [
         name            : "chanInstName",
         displayName     : "DMA Channel",
         default         : "",
-        default         : channelInstances[0],
-        options         : channelInstances.map(x=>({name:x}))
+        default         : channelOptions[0].name,
+        options         : channelOptions
     },
     {
         name            : "dmaInstance",
@@ -269,7 +265,7 @@ let channelConfig = [
         default         : "",
         hidden          : true,
         getValue        : (inst) => {
-            return inst.chanInstName.split("_")[0]
+            return Common.getDmaInstanceName(inst.chanInstName);
         }
     },
     {
@@ -280,7 +276,7 @@ let channelConfig = [
         hidden          : true,
         default         : "",
         getValue        : (inst) => {
-            return inst.chanInstName.split("_")[1].replace("CH","");
+            return Common.getDmaChannelNum(inst.chanInstName);
         }
     },
     {
@@ -307,7 +303,7 @@ let channelConfig = [
         description     : "Device-Specific Triggers that can be selected",
         default         : 0,
         hidden          : true,
-        options         : channelIDs[device].map(x=>({name:x}))
+        options         : (inst) => Array.from({length: getChannelCount(inst.dmaInstance)}, (_, ch) => ({name: ch}))
     },
     {
         name            : "addressMode",
@@ -581,7 +577,7 @@ function onValidate(inst, validation)
     }
 
     // Check for full channel features
-    if(inst.channelID >= fullChannelCount[device]) {
+    if(inst.channelID >= getFullChannelCount(inst.dmaInstance)) {
         if(["FULL_CH_REPEAT_BLOCK","FULL_CH_REPEAT_SINGLE"].includes(inst.transferMode)){
             validation.logError("Repeat Mode only available on Full DMA Channels.", inst, ["transferMode", "chanInstName"]);
         }
@@ -606,7 +602,7 @@ var dmaModule = {
     defaultInstanceName : "APP_DMACH_",
     longDescription     : longDescription,
 
-    maxInstances : channelInstances.length,
+    maxInstances : channelOptions.length,
     config       : channelConfig,
     validate     : onValidate,
     moduleStatic : {

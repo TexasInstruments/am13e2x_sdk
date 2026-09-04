@@ -587,7 +587,7 @@ const InterruptPriorityOptions = [
 
 function getDmaInstancesList()
 {
-    return [{name: "DMA0", channelCount: 12}];
+    return [{name: "DMA0", channelCount: 12, fullChannelCount: 6}];
 }
 
 let deviceFamilyCommon = {

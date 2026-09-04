@@ -196,6 +196,29 @@ function getGPIOs()
     return system.deviceData.interfaces.GPIO.peripherals.map(x=> ({name: first(x.peripheralPins).name}))
 }
 
+function getDmaChannelOptions(includeNone = false) {
+    let channels = includeNone ? [{name: "None"}] : [];
+    let dmaInfo = exports.getDmaInstancesList();
+
+    if (!!dmaInfo) {
+        for (let inst = 0; inst < dmaInfo.length; inst++) {
+            for (let ch = 0; ch < dmaInfo[inst].channelCount; ch++) {
+                channels.push({name: `${dmaInfo[inst].name}_CH${ch}`});
+            }
+        }
+    }
+
+    return channels;
+}
+
+function getDmaInstanceName(dmaChannelInstName) {
+    return dmaChannelInstName.split("_CH")[0];
+}
+
+function getDmaChannelNum(dmaChannelInstName) {
+    return dmaChannelInstName.split("_CH")[1];
+}
+
 function findDuplicates(arrayToCheck)
 {
     const count = arrayToCheck =>
@@ -398,7 +421,10 @@ let common = {
     logInfo,
     validateDynamicEnum,
     getInstanceList,
-    isCName
+    isCName,
+    getDmaChannelOptions,
+    getDmaInstanceName,
+    getDmaChannelNum
 };
 
 

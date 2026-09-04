@@ -7,28 +7,8 @@
 let common = system.getScript("/common");
 let halMetaFile = system.getScript("../../../source/hal/.meta/device_hal_peripherals/"+ common.getSocName() +"/uart_hal.js");
 let driverlibMetaFile = system.getScript("/driverlib/device_driverlib_peripherals/" + common.getSocName() + "/dl_unicommuart.js");
-let cpuInterrupts = system.getScript(`/driverlib/device_driverlib_peripherals/${common.getSocName()}/interrupt_map.js`);
-let socCommon = system.getScript(`/soc/${common.getSocName()}/common`);
 
-function getDmaChannelOptions() {
-    let channels = [{name:"None"}];
-    let dmaInfo = common.getDmaInstancesList();
-
-    if(!!dmaInfo)
-    {
-        for(let inst = 0; inst < dmaInfo.length; inst++)
-        {
-            for(let ch = 0; ch < dmaInfo[inst].channelCount; ch++)
-            {
-                channels.push({name:`${dmaInfo[inst].name}_CH${ch}`});
-            }
-        }
-    }
-
-    return channels;
-}
-
-const DMA_CHANNELS_LIST = getDmaChannelOptions();
+const dmaChannelOptions = common.getDmaChannelOptions(true);
 
 let config = [
     common.addNameConfig("UART", "hal"),
@@ -156,16 +136,16 @@ be copy pasted as it is.
                 name: "halRxDmaChannelSel",
                 displayName: "Rx DMA Channel",
                 description: "DMA channel to use for RX; select None to disable DMA for RX",
-                default: DMA_CHANNELS_LIST[0].name,
-                options: DMA_CHANNELS_LIST,
+                default: dmaChannelOptions[0].name,
+                options: dmaChannelOptions,
             },
 
             {
                 name: "halTxDmaChannelSel",
                 displayName: "Tx DMA Channel",
                 description: "DMA channel to use for TX; select None to disable DMA for TX",
-                default: DMA_CHANNELS_LIST[0].name,
-                options: DMA_CHANNELS_LIST,
+                default: dmaChannelOptions[0].name,
+                options: dmaChannelOptions,
             },
             {
                 name: "halLoopbackEnable",

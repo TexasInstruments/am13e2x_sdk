@@ -19,18 +19,6 @@ function getHwRegsPtr(inst)
     return hwRegsPtr;
 }
 
-function getDmaInstanceName(dmaChannelSel)
-{
-    /* "None" -> NULL_PTR, else "DMA0_CH3" -> "DMA0" */
-    return (dmaChannelSel === "None") ? "NULL_PTR" : dmaChannelSel.split("_CH")[0];
-}
-
-function getDmaChannelNum(dmaChannelSel)
-{
-    /* "None" -> UART_HAL_INVALID_CHANNEL_NUM, else "DMA0_CH3" -> "3" */
-    return (dmaChannelSel === "None") ? "0" : dmaChannelSel.split("_CH")[1];
-}
-
 function getHalHDefine(inst)
 {
     let defines = `
@@ -50,18 +38,18 @@ function getHalHDefine(inst)
     {
         defines += `
 /* RX DMA instance identifier */
-#define SYSCFG_HAL_${inst.$name}_RXDMAINST  ${getDmaInstanceName(inst.halRxDmaChannelSel)}
+#define SYSCFG_HAL_${inst.$name}_RXDMAINST  ${common.getDmaInstanceName(inst.halRxDmaChannelSel)}
 /* RX DMA channel number */
-#define SYSCFG_HAL_${inst.$name}_RXDMACHN   ${getDmaChannelNum(inst.halRxDmaChannelSel)}U`;
+#define SYSCFG_HAL_${inst.$name}_RXDMACHN   ${common.getDmaChannelNum(inst.halRxDmaChannelSel)}U`;
     }
 
     if (inst.halTxDmaChannelSel !== "None")
     {
         defines += `
 /* TX DMA instance identifier */
-#define SYSCFG_HAL_${inst.$name}_TXDMAINST  ${getDmaInstanceName(inst.halTxDmaChannelSel)}
+#define SYSCFG_HAL_${inst.$name}_TXDMAINST  ${common.getDmaInstanceName(inst.halTxDmaChannelSel)}
 /* TX DMA channel number */
-#define SYSCFG_HAL_${inst.$name}_TXDMACHN   ${getDmaChannelNum(inst.halTxDmaChannelSel)}U`;
+#define SYSCFG_HAL_${inst.$name}_TXDMACHN   ${common.getDmaChannelNum(inst.halTxDmaChannelSel)}U`;
     }
 
     defines += `
