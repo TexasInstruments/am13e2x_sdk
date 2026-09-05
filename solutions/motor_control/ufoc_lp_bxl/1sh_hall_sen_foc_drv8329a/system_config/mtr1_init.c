@@ -99,8 +99,8 @@ extern const HAL_Hall_Config_t hallConfig_M1;
 extern HAL_Hall_Data_t         hallData_M1;
 
 // Hall sensor application structures
-static HallCal_Config_t hallSensorConfig;
-static HallCal_Data_t   hallSensorData;
+HallCal_Config_t hallSensorConfig;
+HallCal_Data_t   hallSensorData;
 
 // Generic sensor interface structures
 static HAL_Sensor_Interface_t halSensorInterface = {

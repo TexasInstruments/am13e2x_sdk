@@ -67,7 +67,7 @@ extern "C" {
  * \name System Configuration
  * @{
  */
-#define USER_SYSTEM_FREQ_MHz (float32_t)(200.0f)  //!< System clock frequency in MHz
+#define USER_SYSTEM_FREQ_MHz (float32_t)(CPUCLK_FREQ_HZ / 1000000)  //!< System clock frequency in MHz
 /** @} */
 
 /**

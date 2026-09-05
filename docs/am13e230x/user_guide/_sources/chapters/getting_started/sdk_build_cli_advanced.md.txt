@@ -3,8 +3,12 @@ myst:
   substitutions:
     _SDK_BUILD_EXE_TARGETS:
       am13e230x: "examples"
+      am13e232x: "examples"
       am2cx    : "examples/tests"
       am2gx    : "examples/tests"
+    _LAUNCH_SYSCONFIG_GUI_BOARDS:
+      am13e230x: "am13e230x_lp"
+      am13e232x: "am13e232x_lp"
 ---
 
 # Advanced command line based build and debug
@@ -12,7 +16,7 @@ myst:
 This section is useful for developers who want to use command line based build and
 project less debug using CCS.
 
-```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x", "am13e232x")
 If you are using CCS projects or other IDE projects you can skip this section.
 ```
 
@@ -137,6 +141,14 @@ cmake --build  build/am13e230x/m33_ti_arm_clang_debug --target ex_empty_lp.elf
 ```
 ````
 
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e232x")
+e.g to build empty example for TI toolchain and `debug` profile do
+
+```bash
+cmake --build  build/am13e232x/m33_ti_arm_clang_debug --target ex_empty_lp.elf
+```
+````
+
 ````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am2cx")
 e.g to build empty example for R52 with TI ARM Clang toolchain and `debug` profile do
 
@@ -155,7 +167,7 @@ cmake --build  build/am2gx/r52_ti_arm_clang_debug --target test_empty.elf
 
 ## Launching SysConfig GUI from command line for an example
 
-```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x", "am13e232x")
 
 For examples that use SysConfig, you may want to open the SysConfig GUI for that example SysConfig file to inspect
 or modify.
@@ -165,7 +177,12 @@ Do below for the same
 - Identify the example path of interest. Examples are organized as
   `examples/{example_type}/{example_name}/{board}/{cpu}_{os}`
 
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
 e.g `examples/driverlib/gpio/gpio_toggle_output/am13e230x_lp/m33_nortos`
+```
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e232x")
+e.g `examples/driverlib/gpio/gpio_toggle_output/am13e232x_lp/m33_nortos`
+```
 
 - Open a command prompt at this path. There should be a file named `makefile_syscfg_gui.mk`.
   If this file is not present, it means this example is not based on SysConfig
@@ -183,7 +200,7 @@ e.g `examples/driverlib/gpio/gpio_toggle_output/am13e230x_lp/m33_nortos`
 - After build, generated SysConfig files are located at
   `examples/{example_type}/{example_name}/{board}/{cpu}_{os}/cmake_syscfg_generated/`
 
-```
+````
 
 ```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am2cx", "am2gx")
 
@@ -202,6 +219,11 @@ e.g `build/am13e230x/m33_ti_arm_clang_debug/examples/empty/am13e230x_lp/m33_nort
     `examples/empty/am13e230x_lp/m33_nortos`
 ```
 
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e232x")
+e.g `build/am13e232x/m33_ti_arm_clang_debug/examples/empty/am13e232x_lp/m33_nortos/ex_empty_lp.elf` for
+    `examples/empty/am13e232x_lp/m33_nortos`
+```
+
 ```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am2cx")
 e.g `build/am2cx/r52_ti_arm_clang_debug/examples/empty/am2cx_som/r52_0_0_nortos/ex_empty_som.elf` for
     `examples/empty/am2cx_som/r52_0_0_nortos`
@@ -216,13 +238,13 @@ e.g `build/am2gx/r52_ti_arm_clang_release/test/arch/test_arch.elf` for `test/arc
 You can load and run these binaries using CCS Project-less debug.
 For other IDEs, refer to your IDE user guide for help with Project-less debug.
 
-````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
-Refer [](./ccs_projectless_debug_am13e230x.md) for brief steps to setup a Project-less debug session in CCS IDE.
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x", "am13e232x")
+Refer [](./ccs_projectless_debug_am13e2x.md) for brief steps to setup a Project-less debug session in CCS IDE.
 
 ```{toctree}
 :hidden:
 
-ccs_projectless_debug_am13e230x.md
+ccs_projectless_debug_am13e2x.md
 ```
 ````
 

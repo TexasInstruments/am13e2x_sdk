@@ -104,12 +104,12 @@ int bootutil_cmac_finish(bootutil_cmac_context *ctx, uint8_t *tag, unsigned int 
 int bootutil_img_cmac(struct boot_loader_state *state, struct image_header *hdr, const struct flash_area *fap,
                       uint8_t *tmp_buf, uint32_t tmp_buf_sz, uint8_t *mac_result)
 {
-    bootutil_cmac_context cmac_ctx;
-    uint32_t              size;
-    uint32_t              off;
-    uint32_t              blk_sz;
-    int                   rc;
-    const uint8_t         cmac_key[MCUBOOT_CMAC_KEY_SIZE] = MCUBOOT_CMAC_KEY;
+    static bootutil_cmac_context cmac_ctx;
+    uint32_t                     size;
+    uint32_t                     off;
+    uint32_t                     blk_sz;
+    int                          rc;
+    const uint8_t                cmac_key[MCUBOOT_CMAC_KEY_SIZE] = MCUBOOT_CMAC_KEY;
 
     (void)state;
 
@@ -122,6 +122,11 @@ int bootutil_img_cmac(struct boot_loader_state *state, struct image_header *hdr,
 
     /* Calculate total size: header + image + protected TLVs */
     size = hdr->ih_hdr_size + hdr->ih_img_size + hdr->ih_protect_tlv_size;
+    rc   = bootutil_cmac_update(&cmac_ctx, tmp_buf, size);
+    if (rc != 0)
+    {
+        return -1;
+    }
 
     /* Read image data in chunks and update CMAC */
     for (off = 0; off < size; off += blk_sz)
@@ -166,11 +171,11 @@ int bootutil_img_cmac(struct boot_loader_state *state, struct image_header *hdr,
 #if !defined(MCUBOOT_USE_PSA_OR_MBED_TLS) && !defined(MCUBOOT_USE_TINYCRYPT) && !defined(MCUBOOT_USE_CC310)
 
 /* Rb constant for CMAC subkey generation (NIST SP 800-38B) */
-static const uint8_t cmac_rb[CMAC_BLOCK_SIZE_BYTES] __attribute__((aligned(4))) = {
+static const uint8_t cmac_rb[CMAC_BLOCK_SIZE_BYTES] __attribute__((aligned(16))) = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x87};
 
 /* All-zero buffer for L generation in subkey derivation */
-static const uint8_t cmac_zero_block[CMAC_BLOCK_SIZE_BYTES] __attribute__((aligned(4))) = {
+static const uint8_t cmac_zero_block[CMAC_BLOCK_SIZE_BYTES] __attribute__((aligned(16))) = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 
 static void cmac_left_shift_128(const uint8_t *input, uint8_t *output)
@@ -200,7 +205,7 @@ int driverlib_cmac_init(bootutil_cmac_context *ctx, uint8_t *key, unsigned int k
 {
     DL_AES_Config   config;
     DL_AES_STATUS   status;
-    uint8_t         l_value[CMAC_BLOCK_SIZE_BYTES] __attribute__((aligned(4))) = {0};
+    static uint8_t  l_value[CMAC_BLOCK_SIZE_BYTES] __attribute__((aligned(16)));
     DL_AES_KEY_SIZE aes_key_size;
 
     if (ctx == NULL || key == NULL)
@@ -293,7 +298,7 @@ int driverlib_cmac_init(bootutil_cmac_context *ctx, uint8_t *key, unsigned int k
     else
     {
         cmac_left_shift_128(ctx->k1, ctx->k2);
-        cmac_xor_128(ctx->k1, cmac_rb);
+        cmac_xor_128(ctx->k2, cmac_rb);
     }
 
     ctx->initialized = 1;
@@ -388,9 +393,9 @@ int driverlib_cmac_update(bootutil_cmac_context *ctx, const void *data, unsigned
 
 int driverlib_cmac_finish(bootutil_cmac_context *ctx, uint8_t *tag, unsigned int taglen)
 {
-    uint8_t       final_block[CMAC_BLOCK_SIZE_BYTES] __attribute__((aligned(4)));
-    DL_AES_STATUS status;
-    uint32_t      timeout;
+    static uint8_t final_block[CMAC_BLOCK_SIZE_BYTES] __attribute__((aligned(16)));
+    DL_AES_STATUS  status;
+    uint32_t       timeout;
 
     if (ctx == NULL || tag == NULL || taglen != CMAC_SIZE)
     {

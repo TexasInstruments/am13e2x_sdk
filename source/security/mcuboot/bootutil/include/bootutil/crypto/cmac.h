@@ -36,10 +36,10 @@
 /* Internal context for driverlib CMAC */
 typedef struct
 {
-    uint8_t      key[CMAC128_KEY_SIZE_BYTES] __attribute__((aligned(4)));
-    uint8_t      k1[CMAC_BLOCK_SIZE_BYTES] __attribute__((aligned(4)));
-    uint8_t      k2[CMAC_BLOCK_SIZE_BYTES] __attribute__((aligned(4)));
-    uint8_t      partial[CMAC_BLOCK_SIZE_BYTES] __attribute__((aligned(4)));
+    uint8_t      key[CMAC128_KEY_SIZE_BYTES] __attribute__((aligned(16)));
+    uint8_t      k1[CMAC_BLOCK_SIZE_BYTES] __attribute__((aligned(16)));
+    uint8_t      k2[CMAC_BLOCK_SIZE_BYTES] __attribute__((aligned(16)));
+    uint8_t      partial[CMAC_BLOCK_SIZE_BYTES] __attribute__((aligned(16)));
     uint32_t     partial_len;
     unsigned int key_size;
     int          initialized;

@@ -1,7 +1,8 @@
 var searchData=
 [
-  ['uart_5fhal_5finitparamstype_0',['Uart_Hal_InitParamsType',['../structUart__Hal__InitParamsType.html',1,'']]],
-  ['uart_5fhal_5finstancetype_1',['Uart_Hal_InstanceType',['../structUart__Hal__InstanceType.html',1,'']]],
-  ['uart_5fhal_5frxstatustype_2',['Uart_Hal_RxStatusType',['../structUart__Hal__RxStatusType.html',1,'']]],
-  ['uart_5fhal_5ftxstatustype_3',['Uart_Hal_TxStatusType',['../structUart__Hal__TxStatusType.html',1,'']]]
+  ['spi_5fhal_5finitparamstype_0',['Spi_Hal_InitParamsType',['../structSpi__Hal__InitParamsType.html',1,'']]],
+  ['spi_5fhal_5finstancetype_1',['Spi_Hal_InstanceType',['../structSpi__Hal__InstanceType.html',1,'']]],
+  ['spi_5fhal_5freconfigparamstype_2',['Spi_Hal_ReConfigParamsType',['../structSpi__Hal__ReConfigParamsType.html',1,'']]],
+  ['spi_5fhal_5ftransferstatustype_3',['Spi_Hal_TransferStatusType',['../structSpi__Hal__TransferStatusType.html',1,'']]],
+  ['std_5fversioninfotype_4',['Std_VersionInfoType',['../structStd__VersionInfoType.html',1,'']]]
 ];

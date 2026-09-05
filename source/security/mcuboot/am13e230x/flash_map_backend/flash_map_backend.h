@@ -27,12 +27,18 @@ extern "C" {
 #define NULL_PTR ((void *)0)
 #endif
 
-#define FLASH_DEVICE_ID   0U
-#define FLASH_ERASE_VALUE (0xFFFFFFFFU)
+#define FLASH_AREA_BOOTLOADER_ADDRESS     0x00000000U
+#define FLASH_AREA_BOOTLOADER_SIZE        0x4000U
+#define FLASH_AREA_COUNT                  3
+#define FLASH_AREA_PRIMARY_SLOT_ADDRESS   0x00004000U
+#define FLASH_AREA_PRIMARY_SLOT_SIZE      0x3C000U
+#define FLASH_AREA_SECONDARY_SLOT_ADDRESS 0x00044000U
+#define FLASH_AREA_SECONDARY_SLOT_SIZE    0x3C000U
+#define FLASH_DEVICE_ID                   0U
+#define FLASH_ERASE_VALUE                 (0xFFFFFFFFU)
 #define FLASH_SECTOR_SIZE                                                                 \
     (0x800U) /* This value should be same as the value of DL_FLASH_SECTOR_SIZE defined in \
-                source/driverlib/am13e230x/dl_flash.h*/
-#define FLASH_AREA_COUNT 3
+                source/driverlib/am13e230x/dl_flash.h */
 
 struct flash_area
 {

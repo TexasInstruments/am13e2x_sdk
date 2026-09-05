@@ -67,7 +67,7 @@ extern "C" {
  * \name System Configuration
  * @{
  */
-#define USER_SYSTEM_FREQ_MHz (float32_t)(200.0f)  //!< System clock frequency in MHz
+#define USER_SYSTEM_FREQ_MHz (float32_t)(CPUCLK_FREQ_HZ / 1000000)  //!< System clock frequency in MHz
 /** @} */
 
 /**
@@ -85,7 +85,7 @@ extern "C" {
  * \name PWM Configuration
  * @{
  */
-#define USER_M1_PWM_FREQ_kHz (50)  //!< Motor 1 PWM frequency in kHz
+#define USER_M1_PWM_FREQ_kHz (20)  //!< Motor 1 PWM frequency in kHz
 #define USER_M1_PWM_TBPRD_NUM \
     (uint16_t)(USER_SYSTEM_FREQ_MHz * 1000.0 / USER_M1_PWM_FREQ_kHz / 2.0)  //!< PWM time base period
 #define USER_M1_PWM_PERIOD_usec (1000.0f / USER_M1_PWM_FREQ_kHz)            //!< PWM period in microseconds

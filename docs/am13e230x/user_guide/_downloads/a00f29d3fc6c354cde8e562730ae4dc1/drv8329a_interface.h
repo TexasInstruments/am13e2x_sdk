@@ -138,14 +138,14 @@ extern "C" {
 
 //! \brief Defines the minimum duration, Clock Cycle - Dead Time + Propagation Delay + Amplifier Settling Time + ADC
 //! Sampling Time + Rise Time
-#define DRV8329_DCLINKSS_MIN_DURATION 525  // (300U)
+#define DRV8329_DCLINKSS_MIN_DURATION 2.625f  // 525@200M - 2.625uS
 
 // T_SampleDelay   = Tdt+Tpd+Tr+Ts
 //                 = 55+140+136+800     = 1131(ns) => 136 SYSCLK cycles
 
 //! \brief Defines the sample delay, Clock Cycle : DRV8329_DCLINKSS_SAMPLE_DELAY - ADC Sampling Time.
 
-#define DRV8329_DCLINKSS_SAMPLE_DELAY 490  //(280)      //
+#define DRV8329_DCLINKSS_SAMPLE_DELAY 2.45f  // 490@200M  //(280)      //
 
 //! \brief Defines the Propagation Delay of Gate Driver in uS
 //!

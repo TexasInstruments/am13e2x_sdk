@@ -29,14 +29,16 @@
 static const struct flash_area flash_areas[FLASH_AREA_COUNT] = {
     [FLASH_AREA_IMAGE_0]    = {.fa_id        = FLASH_AREA_IMAGE_PRIMARY(0),
                                .fa_device_id = FLASH_DEVICE_ID,
-                               .fa_off       = 0x00004000U,
-                               .fa_size      = 0x3C000U},
+                               .fa_off       = FLASH_AREA_PRIMARY_SLOT_ADDRESS,
+                               .fa_size      = FLASH_AREA_PRIMARY_SLOT_SIZE},
     [FLASH_AREA_IMAGE_1]    = {.fa_id        = FLASH_AREA_IMAGE_SECONDARY(0),
                                .fa_device_id = FLASH_DEVICE_ID,
-                               .fa_off       = 0x00044000U,
-                               .fa_size      = 0x3C000U},
-    [FLASH_AREA_BOOTLOADER] = {
-        .fa_id = FLASH_AREA_BOOTLOADER, .fa_device_id = FLASH_DEVICE_ID, .fa_off = 0x00000000U, .fa_size = 0x4000U}};
+                               .fa_off       = FLASH_AREA_SECONDARY_SLOT_ADDRESS,
+                               .fa_size      = FLASH_AREA_SECONDARY_SLOT_SIZE},
+    [FLASH_AREA_BOOTLOADER] = {.fa_id        = FLASH_AREA_BOOTLOADER,
+                               .fa_device_id = FLASH_DEVICE_ID,
+                               .fa_off       = FLASH_AREA_BOOTLOADER_ADDRESS,
+                               .fa_size      = FLASH_AREA_BOOTLOADER_SIZE}};
 
 int flash_area_open(uint8_t id, const struct flash_area **fa)
 {

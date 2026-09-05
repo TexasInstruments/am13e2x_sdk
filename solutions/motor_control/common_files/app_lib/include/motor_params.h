@@ -110,7 +110,7 @@ extern "C" {
 /* Flying start */
 #define MOTOR_TEKNIC_FLYING_START_MIN_SPEED_Hz  (10.0f)
 /* IPD */
-#define MOTOR_TEKNIC_IPD_PULSE_CURRENT_A        (2.0f)
+#define MOTOR_TEKNIC_IPD_PULSE_CURRENT_A        (4.0f)
 #define MOTOR_TEKNIC_IPD_TIMEOUT_FAULT_sec      (5.0f)
 #define MOTOR_TEKNIC_IPD_CYCLE_COUNT_MAX        (2U)
 /* Control state timing */

@@ -127,8 +127,10 @@ void HAL_1S_FOC_DClinkInit(const HAL_FOC_Config_t *configHandle, HAL_FOC_Data_Ob
     //    DCLINK_SS_setFlag_enableSequenceControl(halMtrHandle->halFOCHandle->dclinkHandle, false);  // default
     DCLINK_SS_setFlag_enableSequenceControl(configHandle->dclinkHandle, true);  // test, not recommend in most cases
 
-    DCLINK_SS_setMinAVDuration(configHandle->dclinkHandle, (int16_t)dataHandle->gdDataHandle->gdCurrSensDelay);
-    DCLINK_SS_setSampleDelay(configHandle->dclinkHandle, (int16_t)dataHandle->gdDataHandle->gdCurrSampDelay);
+    DCLINK_SS_setMinAVDuration(configHandle->dclinkHandle,
+                               (int16_t)(dataHandle->gdDataHandle->gdCurrSensDelay * (CPUCLK_FREQ_HZ / 1000000)));
+    DCLINK_SS_setSampleDelay(configHandle->dclinkHandle,
+                             (int16_t)(dataHandle->gdDataHandle->gdCurrSampDelay * (CPUCLK_FREQ_HZ / 1000000)));
 }
 
 void HAL_1S_FOC_SetCompOCLimits(const HAL_FOC_Config_t *configHandle, HAL_FOC_Data_Obj *dataHandle)

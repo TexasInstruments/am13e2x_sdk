@@ -92,7 +92,7 @@ const HAL_FOC_Config_t halFOCConfig_M1 = {
     .pwmCfg.adcTrigPWMSource          = (DL_MCPWM_SOC_TYPE)DL_MCPWM_SOC_A,            /**< ADC trigger PWM source */
 
     /* Gate Driver propagation delay*/
-    .pwmCfg.gateDriverDelay = DRV8323_GD_PROP_DELAY * USER_SYSTEM_FREQ_MHz,
+    .pwmCfg.gateDriverDelay = (uint16_t)(DRV8323_GD_PROP_DELAY * USER_SYSTEM_FREQ_MHz),
 
     /* Comparator Configuration for Overcurrent Protection */
     .cmpCfg.cmpssHandle[0] = (uint32_t)MTR1_CMPSS_U_BASE_BASE, /**< Phase U comparator base */

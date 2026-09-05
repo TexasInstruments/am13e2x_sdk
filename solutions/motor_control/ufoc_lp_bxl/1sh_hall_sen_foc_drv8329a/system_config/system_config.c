@@ -102,7 +102,7 @@ const HAL_FOC_Config_t hal1SFOCConfig_M1 = {
     .pwmCfg.pwmDownCountTriggerSourceB = &((MCPWM_Regs *)MTR1_SINGLE_SH_TRIG_BASE)->CMPDS, /**< Down count trigger B */
 
     /* Gate Driver propagation delay*/
-    .pwmCfg.gateDriverDelay = DRV8329_GD_PROP_DELAY * USER_SYSTEM_FREQ_MHz,
+    .pwmCfg.gateDriverDelay = (uint16_t)(DRV8329_GD_PROP_DELAY * USER_SYSTEM_FREQ_MHz),
 
     /* Comparator Configuration for Overcurrent Protection */
     .cmpCfg.cmpssHandle[0] = (uint32_t)MTR1_CMPSS_IDC_BASE, /**< DC link comparator base */

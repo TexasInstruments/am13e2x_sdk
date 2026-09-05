@@ -55,11 +55,12 @@ var NAVTREEINDEX =
 "group__DL__UNICOMMUART__AM13E230X.html#ga0d855261ac7a48c9c5f34d12501b9d42",
 "group__DL__UNICOMMUART__AM13E230X.html#gac6283978b6c7b0b67c78128d4eee0fde",
 "group__DL__XBAR__AM13E230X.html#ga3123cf15d12f509acc6ae3a2ad6b18c3",
-"group__M33__TI__ARM__CLANG__COMPILER__TYPES.html#gae078f11951ff4d1c59489d3e777bf4dd",
-"structDCL__DF22__SPS.html#a5132b991db6b7cbd4a3553976f953382",
-"structDL__EQEP__PositionCompareConfig.html#ab700d76b4f2c75103b5b46fd9ca30780",
-"structDL__MCAN__backupConfig.html#a459f2c6dcb5cf7d9f02382b902bf42e7",
-"structDL__UNICOMM__Inst__Regs.html#a283f8c7c283db6046a7bc5287d5d9641"
+"group__M33__IAR__ARM__PLATFORM__TYPES.html#gae4ae59efb7868de90d2a3239b6106431",
+"structBmi270__Hal__InitParamsType.html#ae6f87538655ead3de16d2d62f7273503",
+"structDL__EPI__GPConfig.html#aef578d29d09fc45813c788e55529c48e",
+"structDL__MCAN__TxBufElement.html#a3c3a04f173cd3f664829969950c7a121",
+"structDL__Timer__PWMConfig.html#a6ae0abc6d9f987c59bc2ecb517c102b1",
+"structUart__Hal__RxStatusType.html#adfccbbab89f1f941a976c40667b79f96"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';
