@@ -1,6 +1,5 @@
 %%{
 let common    = system.getScript("/common");
-let soc       = system.getScript(`/soc/${common.getSocName()}/drivers`);
 let instances = args[0].$instances;
 let content   = args[1];
 
@@ -22,7 +21,9 @@ function getHwRegsPtr(inst)
 function getHalHDefine(inst)
 {
     let defines = `
-/** Defines for ${inst.$name} */
+/**
+ * Defines for ${inst.$name}
+ */
 /* Hardware register pointer for UART instance */
 #define SYSCFG_HAL_${inst.$name}_HWREGPTR   ${getHwRegsPtr(inst)}
 /* Flow control setting */
@@ -74,7 +75,7 @@ switch(content) {
     case "HalStdInclude":
         break;
     case "HalHSdkInclude":
-        print("#include \"Uart_Hal.h\"");
+        print("Uart_Hal.h\n");
         break;
     case "HalHDefine":
         for (const inst of instances) {
