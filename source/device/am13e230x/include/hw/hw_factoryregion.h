@@ -113,8 +113,6 @@ typedef struct {
   __I  uint32_t SRAMFLASH;                         /* !< (@ 0x60111074) Number of banks , sram size and flash size */
   __I  uint32_t RESERVED07;                        /* !< (@ 0x60111078) */
   __I  uint32_t RESERVED08;                        /* !< (@ 0x6011107C) */
-  __I  uint32_t RESERVED13;                        /* !< (@ 0x6011107C) */
-  __I  uint32_t RESERVED14;                        /* !< (@ 0x60111080) */
 } FACTORYREGION_Regs;
 
 /*@}*/ /* end of group FACTORYREGION */

@@ -1,5 +1,6 @@
 var NAVTREEINDEX21 =
 {
+"group__DL__XBAR__AM13E230X.html#ga2df0e1792bc9a86d96fdd35858b021b9":[2,3,32,15],
 "group__DL__XBAR__AM13E230X.html#ga3123cf15d12f509acc6ae3a2ad6b18c3":[2,3,32,13],
 "group__DL__XBAR__AM13E230X.html#ga3deac8cf6e0cf206b16fc29d217c4ee3":[2,3,32,9],
 "group__DL__XBAR__AM13E230X.html#ga3fcf647f11836a329243ca875f9d9569":[2,3,32,27],
@@ -248,6 +249,5 @@ var NAVTREEINDEX21 =
 "group__M33__IAR__ARM__PLATFORM__TYPES.html#gad01a2745dc0a4d28d20f07fd0e4a6a9e":[2,7,1,1,24],
 "group__M33__IAR__ARM__PLATFORM__TYPES.html#gad1bb2e94a094ef2c978934733e875c1c":[2,7,1,1,22],
 "group__M33__IAR__ARM__PLATFORM__TYPES.html#gad2f1093563dc14c2923f33412a982e83":[2,7,1,1,11],
-"group__M33__IAR__ARM__PLATFORM__TYPES.html#gad3addcd6d7673b009f614717a4714a6d":[2,7,1,1,6],
-"group__M33__IAR__ARM__PLATFORM__TYPES.html#gadde6aaee8457bee49c2a92621fe22b79":[2,7,1,1,28]
+"group__M33__IAR__ARM__PLATFORM__TYPES.html#gad3addcd6d7673b009f614717a4714a6d":[2,7,1,1,6]
 };

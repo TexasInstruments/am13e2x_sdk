@@ -320,6 +320,16 @@ let DL_SYSCTL_CMP_LN = [
     {name: "DL_SYSCTL_CMP_LN0", displayName: "SYSCTL CMP LN0"},
     {name: "DL_SYSCTL_CMP_LN1", displayName: "SYSCTL CMP LN1"},
 ]
+let DL_SYSCTL_ETHERCAT_CLK_DIV = [
+    {name: "DL_SYSCTL_ETHERCAT_CLK_DIV_1", displayName: "Divide by 1 (no division)"},
+    {name: "DL_SYSCTL_ETHERCAT_CLK_DIV_2", displayName: "Divide by 2"},
+    {name: "DL_SYSCTL_ETHERCAT_CLK_DIV_3", displayName: "Divide by 3"},
+    {name: "DL_SYSCTL_ETHERCAT_CLK_DIV_4", displayName: "Divide by 4"},
+    {name: "DL_SYSCTL_ETHERCAT_CLK_DIV_5", displayName: "Divide by 5"},
+    {name: "DL_SYSCTL_ETHERCAT_CLK_DIV_6", displayName: "Divide by 6"},
+    {name: "DL_SYSCTL_ETHERCAT_CLK_DIV_7", displayName: "Divide by 7"},
+    {name: "DL_SYSCTL_ETHERCAT_CLK_DIV_8", displayName: "Divide by 8"},
+]
 let DL_SYSCTL_InternalTestNode = [
     {name: "DL_SYSCTL_TEST_NODE_VDDCORE", displayName: "SYSCTL TEST NODE VDDCORE"},
     {name: "DL_SYSCTL_TEST_NODE_VDDA", displayName: "SYSCTL TEST NODE VDDA"},
@@ -443,6 +453,7 @@ module.exports = {
     DL_SYSCTL_CMP_HN,
     DL_SYSCTL_CMP_LP,
     DL_SYSCTL_CMP_LN,
+    DL_SYSCTL_ETHERCAT_CLK_DIV,
     DL_SYSCTL_InternalTestNode,
     DL_SYSCTL_SRAM_BUS,
     DL_SYSCTL_BUSMUX_ENABLED_SRAM,

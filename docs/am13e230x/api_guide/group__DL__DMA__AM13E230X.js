@@ -37,6 +37,7 @@ var group__DL__DMA__AM13E230X =
     [ "DL_DMA_INTERRUPT_CHANNEL8", "group__DL__DMA__AM13E230X.html#ga89a2c3cfcc79eafd6959f6de274d9c03", null ],
     [ "DL_DMA_INTERRUPT_CHANNEL9", "group__DL__DMA__AM13E230X.html#gad48619c6e8fd1da92028fd48da5130e3", null ],
     [ "DL_DMA_INTERRUPT_DATA_ERROR", "group__DL__DMA__AM13E230X.html#gae1fde9dc3ec9b9dc35bb8a344ff8767f", null ],
+    [ "DL_DMA_TRIGGER_SOURCE_LENGTH", "group__DL__DMA__AM13E230X.html#gae8025c8db759421064645cb7a96e33fe", null ],
     [ "DL_DMA_AUTOEN", "group__DL__DMA__AM13E230X.html#gac3cfd8d2a08be11fe872cd08196e7eb1", [
       [ "DL_DMA_AUTOEN_DISABLE", "group__DL__DMA__AM13E230X.html#ggac3cfd8d2a08be11fe872cd08196e7eb1a7e8c78fd7a18b4f5f353c2b145147dd2", null ],
       [ "DL_DMA_AUTOEN_DMASA", "group__DL__DMA__AM13E230X.html#ggac3cfd8d2a08be11fe872cd08196e7eb1ab5984312d489626c72184fb1fae63ebe", null ],

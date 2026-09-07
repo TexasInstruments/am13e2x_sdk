@@ -522,6 +522,9 @@ typedef enum
     DL_DMA_TRIGGER_SOURCE_UC5_RX               = 64,
 } DL_DMA_TRIGGER_SOURCE;
 
+/*! @brief Number of valid DL_DMA_TRIGGER_SOURCE enum values */
+#define DL_DMA_TRIGGER_SOURCE_LENGTH (65U)
+
 /*!
  *  @brief Configuration struct to configure DMA
  */

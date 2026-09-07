@@ -108,21 +108,8 @@ SYSCONFIG_WEAK void SYSCFG_DL_FLASH_init(void)
 
     // Set the flash wait states
 %   let freq = common.getMCLKFreq() / 1000000;
-%   if(freq <= 50){
-    DL_FRI_setReadWaitStates(0x0);
-%   }
-%   else if(freq <= 100){
-    DL_FRI_setReadWaitStates(0x1);
-%   }
-%   else if(freq <= 150){
-    DL_FRI_setReadWaitStates(0x2);
-%   }
-%   else if(freq <= 200){
-    DL_FRI_setReadWaitStates(0x3);
-%   }
-%   else{
-    DL_FRI_setReadWaitStates(0x4);
-%   }
+%   let waitStates = Math.ceil(freq / 50) - 1;
+    DL_FRI_setReadWaitStates(`waitStates`);
 
     // Enable cache to improve performance of code executed from flash.
     DL_FRI_enableDLB();

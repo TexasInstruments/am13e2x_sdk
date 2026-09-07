@@ -1,5 +1,6 @@
 var NAVTREEINDEX24 =
 {
+"structDL__EPI__GPConfig.html#ae45f53d1c9bc19d680d67c0c391ee19c":[2,3,8,1,7],
 "structDL__EPI__GPConfig.html#aef578d29d09fc45813c788e55529c48e":[2,3,8,1,9],
 "structDL__EPI__SDRAM__Config.html":[2,3,8,2],
 "structDL__EPI__SDRAM__Config.html#a509d9af0bf025efba22700efe8fadd59":[2,3,8,2,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX24 =
 "structDL__MCAN__TxBufElement.html":[2,3,17,20],
 "structDL__MCAN__TxBufElement.html#a2a3aea69744a11798066d7644d27ee92":[2,3,17,20,0],
 "structDL__MCAN__TxBufElement.html#a2e436f3688ff09b3ec987915f0f19502":[2,3,17,20,6],
-"structDL__MCAN__TxBufElement.html#a2eff781569bfa79a2fcbeac82af19aeb":[2,3,17,20,5],
-"structDL__MCAN__TxBufElement.html#a38f5b8c634ec4bc491df74fc2331cd7d":[2,3,17,20,7]
+"structDL__MCAN__TxBufElement.html#a2eff781569bfa79a2fcbeac82af19aeb":[2,3,17,20,5]
 };
