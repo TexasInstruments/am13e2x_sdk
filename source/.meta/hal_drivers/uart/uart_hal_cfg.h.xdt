@@ -26,16 +26,29 @@ function getHalHDefine(inst)
  */
 /* Hardware register pointer for UART instance */
 #define SYSCFG_HAL_${inst.$name}_HWREGPTR   ${getHwRegsPtr(inst)}
-/* Flow control setting */
-#define SYSCFG_HAL_${inst.$name}_FLOWCTRL   ${inst.halFlowControl}
 /* Parity setting */
 #define SYSCFG_HAL_${inst.$name}_PARITY     ${inst.halParity}
 /* Word length setting */
 #define SYSCFG_HAL_${inst.$name}_WORDLEN    ${inst.halWordLength}
 /* Stop bits setting */
-#define SYSCFG_HAL_${inst.$name}_STOPBIT    ${inst.halStopBits}`;
-
-    if (inst.halRxDmaChannelSel !== "None")
+#define SYSCFG_HAL_${inst.$name}_STOPBIT    ${inst.halStopBits}
+/* Baud rate in bits per second */
+#define SYSCFG_HAL_${inst.$name}_BAUD_BPS   ${inst.halBaudRateBps}U
+/* Input clock frequency in Hz */
+#define SYSCFG_HAL_${inst.$name}_ICLK_HZ    ${inst.halInputClockHz}U`;
+    if (inst.halFlowControl !== undefined)
+    {
+        defines += `
+/* Flow control setting */
+#define SYSCFG_HAL_${inst.$name}_FLOWCTRL   ${inst.halFlowControl}`;
+    }
+    if (inst.halDivideRatio !== undefined)
+    {
+        defines += `
+/* Baud rate divider ratio */
+#define SYSCFG_HAL_${inst.$name}_DIVRATIO   ${inst.halDivideRatio}`;
+    }
+    if (inst.halRxDmaChannelSel !== undefined && inst.halRxDmaChannelSel !== "None")
     {
         defines += `
 /* RX DMA instance identifier */
@@ -43,8 +56,7 @@ function getHalHDefine(inst)
 /* RX DMA channel number */
 #define SYSCFG_HAL_${inst.$name}_RXDMACHN   ${common.getDmaChannelNum(inst.halRxDmaChannelSel)}U`;
     }
-
-    if (inst.halTxDmaChannelSel !== "None")
+    if (inst.halTxDmaChannelSel !== undefined && inst.halTxDmaChannelSel !== "None")
     {
         defines += `
 /* TX DMA instance identifier */
@@ -52,19 +64,18 @@ function getHalHDefine(inst)
 /* TX DMA channel number */
 #define SYSCFG_HAL_${inst.$name}_TXDMACHN   ${common.getDmaChannelNum(inst.halTxDmaChannelSel)}U`;
     }
-
-    defines += `
-/* Baud rate divider ratio */
-#define SYSCFG_HAL_${inst.$name}_DIVRATIO   ${inst.halDivideRatio}
+    if (inst.halRxInterruptTimeoutTicks !== undefined)
+    {
+        defines += `
 /* RX interrupt timeout ticks */
-#define SYSCFG_HAL_${inst.$name}_RTO_TICKS  ${inst.halRxInterruptTimeoutTicks}U
+#define SYSCFG_HAL_${inst.$name}_RTO_TICKS  ${inst.halRxInterruptTimeoutTicks}U`;
+    }
+    if (inst.halLoopbackEnable !== undefined)
+    {
+        defines += `
 /* Loopback enable flag */
-#define SYSCFG_HAL_${inst.$name}_LBK_EN     ${inst.halLoopbackEnable ? "TRUE" : "FALSE"}
-/* Baud rate in bits per second */
-#define SYSCFG_HAL_${inst.$name}_BAUD_BPS   ${inst.halBaudRateBps}U
-/* Input clock frequency in Hz */
-#define SYSCFG_HAL_${inst.$name}_ICLK_HZ    ${inst.halInputClockHz}U
-`;
+#define SYSCFG_HAL_${inst.$name}_LBK_EN     ${inst.halLoopbackEnable ? "TRUE" : "FALSE"}`;
+    }
 
     return defines;
 }

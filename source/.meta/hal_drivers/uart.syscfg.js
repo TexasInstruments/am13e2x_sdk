@@ -1,1 +1,1 @@
-exports = system.getScript("/hal_drivers/uart/uart");
+exports = system.getScript("/hal_drivers/uart/uart").getModule();

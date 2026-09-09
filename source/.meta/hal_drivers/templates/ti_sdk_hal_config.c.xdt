@@ -3,6 +3,7 @@
 % let keys = soc.getSysCfgModulesList();
 % let genUtils = system.getScript("/hal_drivers/templates/hal_config_gen_utils");
 % let genSection = (contentType, ...extraArgs) => genUtils.genSection(keys, "confighalc", contentType, ...extraArgs);
+% let genInitSection = (contentType, retValName) => genUtils.genInitSection(keys, "confighalc", contentType, retValName);
 %
 /* `common.getTag("AUTO_GENERATED_FILE_HEADER")` */
 %
@@ -43,7 +44,7 @@ SYSCONFIG_WEAK sint32 SYSCFG_HAL_Init(void)
     /** Initialize all HAL modules */
     sint32 retVal = 0;
 
-`genSection("HalCInitFxnCall", "retVal")`
+`genInitSection("HalCInitFxnCall", "retVal")`
 
     return retVal;
 }

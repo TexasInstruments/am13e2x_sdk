@@ -22,6 +22,20 @@ function genSection(keys, templateKey, contentType, ...extraArgs) {
     return _.trimEnd(parts.join("\n"));
 }
 
+function genInitSection(keys, templateKey, contentType, retValName) {
+    let calls = genSection(keys, templateKey, contentType).split(/\r?\n/);
+    let lines = [];
+
+    for (const call of calls) {
+        let trimmedCall = call.trim();
+        if (trimmedCall.length > 0) {
+            lines.push(`\tif (${retValName} == 0)\n\t{\n\t\t${retValName} = ${trimmedCall}\n\t}`);
+        }
+    }
+
+    return lines.join("\n");
+}
+
 /* collect unique header names for contentType across all modules, formatted as #include "hdr" */
 function genHeaderSection(keys, templateKey, contentType) {
     let headers = new Set();
@@ -41,4 +55,4 @@ function genHeaderSection(keys, templateKey, contentType) {
     return lines.join("\n");
 }
 
-exports = { forEachModule, genSection, genHeaderSection };
+exports = { forEachModule, genSection, genInitSection, genHeaderSection };

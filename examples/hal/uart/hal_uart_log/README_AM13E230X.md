@@ -10,8 +10,7 @@ All LOG macro calls are transmitted via UART at 115200 baud.
 
 ## Hardware Setup
 
-On the AM13E230X LaunchPad, the UART is routed through the on-board XDS110 debug probe.
-Connect the LaunchPad to your PC using the same USB cable used for JTAG debugging.
+Connect your board to your PC using the same USB cable used for JTAG debugging.
 The XDS110 provides a virtual COM port for UART communication - no additional hardware required.
 
 ## Expected Output

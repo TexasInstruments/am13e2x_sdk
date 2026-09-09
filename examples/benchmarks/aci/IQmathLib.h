@@ -2,7 +2,7 @@
 //
 //  FILE:   IQmathLib.h
 //
-//  TITLE:  IQ Math Library - Float-mode wrapper for AM13E230X ACI benchmark.
+//  TITLE:  IQ Math Library - Float-mode wrapper for AM13E2X ACI benchmark.
 //
 //          In FLOAT_MATH mode all _iq operations map directly to single-
 //          precision float arithmetic so that the same algorithm source can

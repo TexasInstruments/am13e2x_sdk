@@ -82,7 +82,7 @@ typedef enum
 /**
  * \name DL_GSC_MAIN_FLASH_SECTOR_A
  * \anchor DL_GSC_MAIN_FLASH_SECTOR_A
- * AM13E230x has 128 sectors per bank (256 KB per bank), each sector is 2 KB.
+ * AM13E2x has 128 sectors per bank (256 KB per bank), each sector is 2 KB.
  * These macros cover sectors 0-31 .
  * Bit N = sector N. Multiple macros can be ORed together without MISRA warnings.
  * @{
@@ -241,7 +241,7 @@ void DL_GSC_getNONMAINWriteProtectStatus(GSC_Regs* gsc, DL_GSC_MainFlashBank ban
 /**
  * @brief Configure privilege access for Non-Main Flash (Bank 0)
  *
- * AM13E230x NONMAIN flash has 2 sectors per bank (4 KB total per bank).
+ * AM13E2x NONMAIN flash has 2 sectors per bank (4 KB total per bank).
  * Uses (Bank 0 only). Only bits 1-0 are active.
  * Reset value = 0x3 (both sectors privileged by default).
  *
@@ -325,7 +325,7 @@ void DL_GSC_getMainFlashPrivilegeStatus(GSC_Regs* gsc, DL_GSC_MainFlashBank bank
  *
  * Configures hide protection for a region of flash sectors.
  *
- * Each sector is 2KB. AM13E230x has 128 sectors per bank (sectors 0-127).
+ * Each sector is 2KB. AM13E2x has 128 sectors per bank (sectors 0-127).
  * HDP registers are write-once (WOnce); a BOOTRST is required to reconfigure.
  *
  * @param[in] gsc       Pointer to the GSC peripheral

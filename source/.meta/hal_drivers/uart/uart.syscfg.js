@@ -5,18 +5,58 @@
 "use strict";
 
 let common = system.getScript("/common");
-let halMetaFile = system.getScript("../../../source/hal/.meta/device_hal_peripherals/"+ common.getSocName() +"/uart_hal.js");
-let driverlibMetaFile = system.getScript("/driverlib/device_driverlib_peripherals/" + common.getSocName() + "/dl_unicommuart.js");
 
-const dmaChannelOptions = common.getDmaChannelOptions(true);
+const DEVICE_NAME = common.getSocName();
 
-let config = [
-    common.addNameConfig("UART", "hal"),
-    {
+let halMetaFile = system.getScript("../../../source/hal/.meta/device_hal_peripherals/"+ DEVICE_NAME +"/uart_hal.js");
+
+/* SOC - UART IP name mapping */
+const IP_NAME_MAP = {
+    "am13e230x": "unicomm",
+    "am13e232x": "unicomm",
+    "am2cx": "dwc",
+};
+
+let uartIp = system.getScript("./uart_" + IP_NAME_MAP[DEVICE_NAME]);
+
+const PINMUX_INFO_MAP = {
+    "am13e230x": {
+        txPin: ["TX_SDA", "TX_SDA_PICO"],
+        rxPin: ["RX_SCL", "RX_SCL_SCLK"],
+        interfaceName: "UCx"
+    },
+    "am13e232x": {
+        txPin: ["TX_SDA", "TX_SDA_PICO"],
+        rxPin: ["RX_SCL", "RX_SCL_SCLK"],
+        interfaceName: "UCx"
+    },
+    "am2cx": {
+        txPin: ["UART#TX"],
+        rxPin: ["UART#RX"],
+        interfaceName: "UART",
+        wakeupSS: {
+            txPin: ["LPD_B_UART#TX"],
+            rxPin: ["LPD_B_UART#RX"],
+            interfaceName: "LPD_B_UART"
+        }
+    }
+};
+
+const PINMUX_INFO = PINMUX_INFO_MAP[DEVICE_NAME];
+
+/** SOC - Clock Tree Support
+ * TODO: Remove conditional logic based on this once clockTree support is added */
+const HAS_CLOCK_TREE_SUPPORT = common.isClockTreeSupported();
+
+let ipConfig = uartIp.getConfig(common, DEVICE_NAME, halMetaFile);
+
+let config = [common.addNameConfig("UART", "hal")];
+
+    config.push({
         name: "halSelectedInstance",
         displayName: "Selected Peripheral",
         default: "",
-        longDescription: `Refer to the PinMux section for peripheral selection. Chosen instance name is not indicative of active peripheral.`,
+        longDescription: `Refer to the PinMux section for peripheral selection.`,
         getValue: (inst) => {
             let solution = "";
             try {
@@ -27,12 +67,14 @@ let config = [
             }
             return solution;
         }
-    },
-    {
+    });
+
+if (HAS_CLOCK_TREE_SUPPORT) {
+    config.push({
         name: "halClkSrc",
         displayName: "Clock Source",
         description: "Selects which clock feeds halInputClockHz",
-        /* append more { name, displayName } options here directly when the device supports them -- no driverlib changes needed */
+        /* append more { name, displayName } options here directly when the device supports them */
         default: "BUSCLK",
         options: [
             { name: "BUSCLK", displayName: "BUSCLK" },
@@ -42,7 +84,7 @@ let config = [
         name: "halInputClockHz",
         displayName: "Input Clock (Hz)",
         description: "Read-only, halClkSrc-derived undivided UART peripheral input clock frequency, in Hz",
-        longDescription: `Auto-derived from halClkSrc via the SoC clock tree; feeds halDivideRatio -- see halCalculatedClockSource for the resulting functional clock.`,
+        longDescription: `Auto-derived from halClkSrc via the SoC clock tree; feeds the IP-specific baud-rate logic.`,
         default: 0,
         getValue: (inst) => {
             let freq = 0;
@@ -58,27 +100,20 @@ let config = [
             }
             return freq;
         }
-    },
-    {
-        name: "halDivideRatio",
-        displayName: "Clock Divide Ratio",
-        description: "Hardware pre-divider applied to halInputClockHz before baud rate generation",
-        longDescription: `Hardware CLKDIV pre-divider on halInputClockHz; unrelated to baud-rate oversampling.`,
-        default: driverlibMetaFile.DL_UART_CLOCK_DIVIDE_RATIO[0].name,
-        options: driverlibMetaFile.DL_UART_CLOCK_DIVIDE_RATIO
-    },
-    {
-        name: "halCalculatedClockSource",
-        displayName: "Calculated Clock Source",
-        description: "halClkSrc-selected input clock after halDivideRatio is applied -- the actual "
-            + "functional clock used for baud rate calculations",
-        longDescription: `Read-only preview of halInputClockHz / halDivideRatio, in Hz.`,
-        default: "0 Hz",
-        getValue: (inst) => {
-            let freq = getHalUARTClockSourceFreq(inst);
-            return (common.getUnitPrefix(freq)).str + "Hz";
-        }
-    },
+    });
+}
+else {
+    config.push({
+        name: "halInputClockHz",
+        displayName: "Input Clock (Hz)",
+        description: "Enter the UART peripheral input clock frequency, in Hz",
+        default: 10000000
+    });
+}
+
+config.push(...ipConfig.config.configClk);
+
+config.push(
     {
         name: "halBaudRateBps",
         displayName: "Baud Rate (Bps)",
@@ -88,18 +123,12 @@ let config = [
         name: "halCalculatedBaudRate",
         displayName: "Calculated Baud Rate",
         description: "Read-only preview of the actual baud rate the hardware will generate for halBaudRateBps",
-        longDescription: `Mirrors DL_UART_configBaudRate's IBRD/FBRD divisor rounding, with oversampling auto-selected the same way.`,
+        longDescription: `Based on actual baud rate computation logic of IBRD/FBRD divisor rounding, with oversampling.`,
         default: "0 bps",
         getValue: (inst) => {
-            let baud = getHalUARTActualBaudRate(inst);
+            let baud = uartIp.getActualBaudRate(inst);
             return Math.round(baud) + " bps";
         }
-    },
-    {
-        name: "halFlowControl",
-        displayName: "Flow Control",
-        default: halMetaFile.Uart_Hal_FlowControlType[0].name,
-        options: halMetaFile.Uart_Hal_FlowControlType
     },
     {
         name: "halParity",
@@ -119,187 +148,99 @@ let config = [
         default: halMetaFile.Uart_Hal_StopBitsType[0].name,
         options: halMetaFile.Uart_Hal_StopBitsType
     },
-    {
-        name: "AdvanceConfig",
-        displayName: "Advance Config",
-        config: [
-            {
-                name: "halUserArgsPtr",
-                displayName: "User Arguments",
-                longDescription: `
-Enter the name of the structure. This field is treated as a string and will
-be copy pasted as it is.
-        `,
-                default: ""
-            },
-            {
-                name: "halRxDmaChannelSel",
-                displayName: "Rx DMA Channel",
-                description: "DMA channel to use for RX; select None to disable DMA for RX",
-                default: dmaChannelOptions[0].name,
-                options: dmaChannelOptions,
-            },
+);
 
-            {
-                name: "halTxDmaChannelSel",
-                displayName: "Tx DMA Channel",
-                description: "DMA channel to use for TX; select None to disable DMA for TX",
-                default: dmaChannelOptions[0].name,
-                options: dmaChannelOptions,
-            },
-            {
-                name: "halLoopbackEnable",
-                displayName: "Internal Loopback enable",
-                default: false
-            },
-            {
-                name: "halRxInterruptTimeoutTicks",
-                displayName: "Rx Interrupt Timeout Ticks",
-                default: 16
-            },
-        ]
-    }
-];
+config.push(...ipConfig.config.configFlowCtrl);
 
-/*  ======== getHalUARTClockSourceFreq ========
- *  Returns halClkSrc's frequency / halDivideRatio (Hz), the post-divide
- *  clock actually used for baud rate generation (divide ratio is a CLKDIV
- *  pre-divider, unrelated to baud-rate oversampling).
- */
-function getHalUARTClockSourceFreq(inst)
-{
-    let uartClockFreq = 0;
+let advanceConfig = [];
 
-    switch (inst.halClkSrc) {
-        case "BUSCLK":
-            uartClockFreq = parseFloat(inst.halInputClockHz);
-            break;
-    }
+advanceConfig.push(...ipConfig.advanceConfig);
 
-    return uartClockFreq / inst.halDivideRatio.slice(-1);
-}
+config.push({
+    name: "AdvanceConfig",
+    displayName: "Advance Config",
+    config: advanceConfig
+});
 
-/*  ======== getHalUARTActualBaudRate ========
- *  Mirrors DL_UART_configBaudRate: picks oversampling (3x/8x/16x) based on
- *  clockFreq vs. halBaudRateBps, computes the rounded IBRD.FBRD divisor,
- *  then re-derives the actual achievable baud rate from that divisor.
- */
-function getHalUARTActualBaudRate(inst)
-{
-    let clockFreq = getHalUARTClockSourceFreq(inst);
-    let baudRate = inst.halBaudRateBps;
-    let ovsRate;
-    let divisor;
-
-    if ((baudRate * 8) > clockFreq) {
-        ovsRate = 3;
-        /* C's uint32 (1/2) truncates to 0, so only the truncated division remains */
-        divisor = Math.floor((clockFreq * 64) / (baudRate * 3));
-    }
-    else if ((baudRate * 16) > clockFreq) {
-        ovsRate = 8;
-        baudRate = Math.floor(baudRate / 2); /* uint32 division truncates */
-        divisor = (((clockFreq * 8) / baudRate) + 1) / 2;
-    }
-    else {
-        ovsRate = 16;
-        divisor = (((clockFreq * 8) / baudRate) + 1) / 2;
-    }
-
-    let ibrd = Math.floor(divisor) >> 6;
-    let fbrd = Math.floor(divisor) & 0x3F;
-
-    return clockFreq / ovsRate / (ibrd + (fbrd / 64));
-}
 
 function validate(inst, validation) {
-    if (inst.halRxDmaChannelSel !== "None" && inst.halRxDmaChannelSel === inst.halTxDmaChannelSel) {
-        validation.logError("Rx DMA Channel and Tx DMA Channel cannot be the same", inst, "halTxDmaChannelSel");
-        validation.logError("Rx DMA Channel and Tx DMA Channel cannot be the same", inst, "halRxDmaChannelSel");
+    if (uartIp.validate !== undefined) {
+        uartIp.validate(inst, validation);
     }
 }
 
 /*  ======== pinmuxRequirements ========
- *  Returns peripheral pin requirements of the specified instance.
- *  This resolves RX/TX (and CTS/RTS, when flow control is enabled) pins
- *  directly on this HAL module instance, without depending on the
- *  lower-level driverlib UART module.
+ *  Returns the peripheral pin requirements for the specified instance.
+ *  This resolves RX/TX pins directly on this HAL module instance and
+ *  delegates any IP-specific pin requirements to the selected IP module.
  *
- *  param inst    - a fully configured module instance
+ *  param inst       - a fully configured module instance
+ *  param isWakeupSS - when true, resolves pins against the Wakeup Domain interface
+ *                     instead of the standard (main domain) UART interface
  *
  *  returns req[] - an array of pin requirements needed by inst
  */
-function pinmuxRequirements(inst)
+function pinmuxRequirements(inst, isWakeupSS)
 {
+    let pinmuxInfo = isWakeupSS ? PINMUX_INFO.wakeupSS : PINMUX_INFO;
+
     let tx = {
         name              : "txPin",  /* config script name */
         displayName       : "TX Pin", /* GUI name */
-        interfaceNames    : ["TX_SDA", "TX_SDA_PICO"]   /* pinmux tool name */
+        interfaceNames    : pinmuxInfo.txPin
     };
-
     let rx = {
         name              : "rxPin",
         displayName       : "RX Pin",
-        interfaceNames    : ["RX_SCL", "RX_SCL_SCLK"]
+        interfaceNames    : pinmuxInfo.rxPin
     };
 
-    let cts = {
-        name              : "ctsPin",
-        displayName       : "CTS Pin",
-        interfaceNames    : ["CTS", "CTS_CS0"]
-    };
-
-    let rts = {
-        name              : "rtsPin",
-        displayName       : "RTS Pin",
-        interfaceNames    : ["RTS", "RTS_POCI"]
-    };
-
-    /* HAL UART is always bidirectional, so RX and TX are always required */
     let resources = [rx, tx];
 
-    switch (inst.halFlowControl)
-    {
-        case 'UART_HAL_FLOWCONTROL_RTS':
-            resources.push(rts);
-        break;
-        case 'UART_HAL_FLOWCONTROL_CTS':
-            resources.push(cts);
-        break;
-        case 'UART_HAL_FLOWCONTROL_RTS_CTS':
-            resources.push(rts);
-            resources.push(cts);
-        break;
+    let signalTypes = {
+        txPin     : pinmuxInfo.txPin,
+        rxPin     : pinmuxInfo.rxPin
+    };
+
+    if (uartIp.pinmuxRequirements !== undefined) {
+        uartIp.pinmuxRequirements(inst, DEVICE_NAME, resources, signalTypes);
     }
 
     let uart = {
         name          : "peripheral",
         displayName   : "UART Peripheral",
-        interfaceName : "UCx",
+        interfaceName : pinmuxInfo.interfaceName,
         resources     : resources,
-        signalTypes   : {
-            txPin     : ['TX_SDA', 'TX_SDA_PICO'],
-            rxPin     : ['RX_SCL', 'RX_SCL_SCLK'],
-            ctsPin    : ['CTS', 'CTS_CS0'],
-            rtsPin    : ['RTS', 'RTS_POCI']
-        }
+        signalTypes   : signalTypes
     };
+
     return [uart];
 }
 
-let uart_module = {
-    displayName: "UART",
-    description: "UART HAL Driver",
-    defaultInstanceName: "APP_UART_HAL_",
-    longDescription: ``,
-    validate: validate,
-    config: config,
-    pinmuxRequirements: pinmuxRequirements,
-    /* override device-specific templates */
-    templates: {
-        confighalh: "/hal_drivers/uart/uart_hal_cfg.h.xdt",
-        confighalc: "/hal_drivers/uart/uart_hal_cfg.c.xdt",
-    },
-};
+/*  ======== getModule ========
+ *  Builds the UART HAL module descriptor.
+ *
+ *  param isWakeupSS - when true resolves pins against the Wakeup Domain interface
+ *                     instead of the standard (main domain) UART interface
+ *
+ *  returns module - the sysconfig module descriptor
+ */
+function getModule(isWakeupSS = false)
+{
+    return {
+        displayName: isWakeupSS ? "UART (Wakeup Domain)" : "UART",
+        description: "UART HAL Driver",
+        defaultInstanceName: isWakeupSS ? "APP_UART_WKUP_HAL_" : "APP_UART_HAL_",
+        longDescription: ``,
+        validate: validate,
+        config: config,
+        pinmuxRequirements: (inst) => pinmuxRequirements(inst, isWakeupSS),
+        /* override device-specific templates */
+        templates: {
+            confighalh: "/hal_drivers/uart/uart_hal_cfg.h.xdt",
+            confighalc: "/hal_drivers/uart/uart_hal_cfg.c.xdt",
+        },
+    };
+}
 
-exports = uart_module;
+exports = { getModule };

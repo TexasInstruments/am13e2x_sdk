@@ -31,7 +31,7 @@
  */
 
 /*
- * ACI Signal-Chain Benchmark for AM13E230X
+ * ACI Signal-Chain Benchmark for AM13E2X
  * =========================================
  * Hardware signal chain exercised each control cycle:
  *

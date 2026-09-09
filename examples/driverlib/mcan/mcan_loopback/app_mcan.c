@@ -32,7 +32,7 @@
 
 /**
  * @file app_mcan.c
- * @brief AM13E230X device-specific MCAN interrupt handler implementation
+ * @brief AM13E2X device-specific MCAN interrupt handler implementation
  *
  * This file contains the device-specific MCAN interrupt handler that
  * links to the startup vector table. The generic application logic

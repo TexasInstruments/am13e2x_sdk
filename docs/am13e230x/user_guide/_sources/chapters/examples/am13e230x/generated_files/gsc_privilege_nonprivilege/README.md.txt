@@ -1,8 +1,7 @@
 # GSC Privilege and Non-Privilege Access Demo
 
-This example demonstrates how to use the Global Security Controller (GSC) on the
-AM13E230x device to configure and enforce privilege-based access control for
-peripherals, Flash memory, and SRAM.
+This example demonstrates how to use the Global Security Controller (GSC) to configure and
+enforce privilege-based access control for peripherals, Flash memory, and SRAM.
 
 The GSC provides three protection controllers:
 

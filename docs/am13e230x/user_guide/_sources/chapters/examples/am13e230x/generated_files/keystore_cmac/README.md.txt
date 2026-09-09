@@ -46,9 +46,9 @@ Open the SysConfig file for the project and set **nonmain.cscExists = true**
 
 ---
 
-## Background: The AM13E230X Multi Stage Boot Flow
+## Background: The AM13E2X Multi Stage Boot Flow
 
-The AM13E230X uses a **two-stage boot sequence** controlled by the Boot Configuration Record
+The AM13E2X uses a **two-stage boot sequence** controlled by the Boot Configuration Record
 (BCR) stored in non-main flash.
 
 ### Phase 1 — ROM Boot Phase
@@ -85,7 +85,7 @@ runs, closing the keystore write window.
 The complete boot flow — including the one-time non-main flash programming step, the CSC
 phase (first boot), and the main application phase (second boot) — is shown below:
 
-<img src="./images/boot_flow.svg" alt="AM13E230X Keystore Boot Flow" width="100%">
+<img src="./images/boot_flow.svg" alt="AM13E2X Keystore Boot Flow" width="100%">
 
 ---
 

@@ -24,28 +24,44 @@ function getInitFunction(inst)
 
     /* Configure UART parameters from board-specific config */
     initParams.HwRegsPtr                = SYSCFG_HAL_${inst.$name}_HWREGPTR;
-    initParams.FlowControl              = SYSCFG_HAL_${inst.$name}_FLOWCTRL;
     initParams.Parity                   = SYSCFG_HAL_${inst.$name}_PARITY;
     initParams.WordLength               = SYSCFG_HAL_${inst.$name}_WORDLEN;
-    initParams.StopBits                 = SYSCFG_HAL_${inst.$name}_STOPBIT;`
-    if(inst.halRxDmaChannelSel !== "None" )
+    initParams.StopBits                 = SYSCFG_HAL_${inst.$name}_STOPBIT;
+    initParams.BaudRateBps              = SYSCFG_HAL_${inst.$name}_BAUD_BPS;
+    initParams.InputClockHz             = SYSCFG_HAL_${inst.$name}_ICLK_HZ;`
+    if (inst.halFlowControl !== undefined)
+    {
+        fnx +=`
+    initParams.FlowControl              = SYSCFG_HAL_${inst.$name}_FLOWCTRL;`
+    }
+    if (inst.halDivideRatio !== undefined)
+    {
+        fnx += `
+    initParams.DivideRatio              = SYSCFG_HAL_${inst.$name}_DIVRATIO;`
+    }
+    if(inst.halRxDmaChannelSel !== undefined && inst.halRxDmaChannelSel !== "None" )
     {
         fnx +=`
     initParams.RxDmaInstance            = SYSCFG_HAL_${inst.$name}_RXDMAINST;
     initParams.RxDmaChannel             = SYSCFG_HAL_${inst.$name}_RXDMACHN;`
     }
-    if(inst.halTxDmaChannelSel !== "None")
+    if(inst.halTxDmaChannelSel !== undefined && inst.halTxDmaChannelSel !== "None")
     {
         fnx +=`
     initParams.TxDmaInstance            = SYSCFG_HAL_${inst.$name}_TXDMAINST;
     initParams.TxDmaChannel             = SYSCFG_HAL_${inst.$name}_TXDMACHN;`
     }
+    if (inst.halRxInterruptTimeoutTicks !== undefined)
+    {
+        fnx += `
+    initParams.RxInterruptTimeoutTicks  = SYSCFG_HAL_${inst.$name}_RTO_TICKS;`
+    }
+    if (inst.halLoopbackEnable !== undefined)
+    {
+        fnx += `
+    initParams.LoopbackEnable           = SYSCFG_HAL_${inst.$name}_LBK_EN;`
+    }
     fnx += `
-    initParams.DivideRatio              = SYSCFG_HAL_${inst.$name}_DIVRATIO;
-    initParams.RxInterruptTimeoutTicks  = SYSCFG_HAL_${inst.$name}_RTO_TICKS;
-    initParams.LoopbackEnable           = SYSCFG_HAL_${inst.$name}_LBK_EN;
-    initParams.BaudRateBps              = SYSCFG_HAL_${inst.$name}_BAUD_BPS;
-    initParams.InputClockHz             = SYSCFG_HAL_${inst.$name}_ICLK_HZ;
 
     /* Initialize UART HAL instance */
     retVal = Uart_Hal_Init(&SYSCFG_HAL_${inst.$name}_Inst, &initParams);
@@ -78,7 +94,7 @@ case "HalCInitFxnCall":
     for (let i in instances)
     {
         let inst = instances[i];
-        print(`\t${args[2]} += SYSCFG_HAL_${inst.$name}_Init();\n`);
+        print(`SYSCFG_HAL_${inst.$name}_Init();\n`);
     }
     break;
 case "HalCPubFxnDef":

@@ -69,6 +69,7 @@ function addNameConfig(modName, swLayer) {
 
         longDescription: "This name is declared in the generated ti_sdk_" + swLayer + "_config.h"
             + " file so applications can reference this instance symbolically. "
+            + "Note: Chosen instance name is not indicative of active peripheral."
     };
 
     return (nameCfg);

@@ -10,7 +10,10 @@ This example shows how to perform only TX over CAN in CAN-FD mode.
 
 ## Example Usage
 
-### Board Setup for AM13E230x LP
+### Board Setup
+
+::::{tabs}
+:::{group-tab} AM13E230X LAUNCHPAD
 
 - On AM13E230x LP board, set S6 and S4 switches towards the dot.
 This will route the CAN RX and TX lines towards CAN Transceiver IC (TCAN3414D).
@@ -18,7 +21,8 @@ This will route the CAN RX and TX lines towards CAN Transceiver IC (TCAN3414D).
 - TCAN3414D also has an STB pins which needs to be set low. This STB pin is connected to pin PA24 of the MCU.
 Configure PA24 in the syscfg and in code, clear the pin so that IC is enabled.
 
-### Board Setup for AM13E230x SOM
+:::
+:::{group-tab} AM13E230X SOM
 
 On AM13E230x SOM, there are multiple different boards that are required to make this example:
 
@@ -45,6 +49,9 @@ Pin Label | Location   | expected voltage
 EN        | JMP2 Pin 8 | ~VIO
 nSTB      | JMP2 Pin 1 | ~VIO
 INH       | JMP2 Pin 1 | >= VIO
+
+:::
+::::
 
 ### Host Computer Setup
 

@@ -590,6 +590,11 @@ function getDmaInstancesList()
     return [{name: "DMA0", channelCount: 12, fullChannelCount: 6}];
 }
 
+function isClockTreeSupported()
+{
+    return true;
+}
+
 let deviceFamilyCommon = {
     getModuleKeys,
     getGpioList,
@@ -613,6 +618,7 @@ let deviceFamilyCommon = {
     spiInstanceFilter,
     InterruptPriorityOptions,
     getDmaInstancesList,
+    isClockTreeSupported,
 };
 
 function extend(common)
