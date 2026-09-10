@@ -175,6 +175,8 @@ include examples/mathlib/fastrts/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_pr
 include examples/mathlib/fastrts/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/security/mcuboot_boot_manager/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/security/mcuboot_boot_manager/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/security/security_empty/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/security/security_empty/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include solutions/motor_control/ufoc_lp_bxl/1sh_hall_sen_foc_drv8329a/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include solutions/motor_control/ufoc_lp_bxl/1sh_sen_less_foc_drv8329a/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include solutions/motor_control/ufoc_lp_bxl/3sh_hall_sen_foc_drv8323rh/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk

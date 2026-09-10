@@ -70,30 +70,8 @@
         linkerBuildOptions="
         "
     />
-    <configuration name="ReleaseSigned"
-        compilerBuildOptions="
-            -O3
-            -ffast-math
-            -finline-functions
-        "
-        linkerBuildOptions="
-            -i${COM_TI_AM13E230X_SDK_INSTALL_DIR}/build/am13e230x/lib/Release
-            -i${COM_TI_AM13E230X_SDK_INSTALL_DIR}
-            -llibti_sdk_cfg_default_m33_ti_arm_clang.a
-            -llibarch_ti_sdk_cfg_default_m33_ti_arm_clang.a
-            -llibdriverlib_ti_sdk_cfg_default_m33_ti_arm_clang.a
-            -llibutils_nortos_ti_sdk_cfg_default_m33_ti_arm_clang.a
-            -llibam13e230x_m33_ti_arm_clang.a
-        "
-        postBuildStep="${CG_TOOL_OBJCOPY} --remove-section=.header --remove-section=.trailer --gap-fill=0xFF -O binary ${ProjName}.out ${ProjName}.bin;
-            ti-cst-sign-binary --binary ${ProjName}.bin --key ${COM_TI_AM13E230X_SDK_INSTALL_DIR}/tools/am13e230x/signing_key.bin;
-            ${CG_TOOL_OBJCOPY} --update-section=.header=mcuboot_header.bin ${ProjName}.out;
-            ${CG_TOOL_OBJCOPY} --update-section=.trailer=mcuboot_trailer.bin ${ProjName}.out;
-            echo Finished building signed binary: '${ProjName}_signed.out';"
-    />
 
-    <file applicableConfigurations="Debug,Release" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/linker_m33_ti_arm_clang.cmd"/>
-    <file applicableConfigurations="ReleaseSigned" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/linker_m33_ti_arm_clang_signed.cmd"/>
+    <file path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/linker_m33_ti_arm_clang.cmd"/>
 
     <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/empty/main.c" targetDirectory="."/>
     <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/empty/am13e230x_som/app_cfg.h" targetDirectory="am13e230x_som"/>

@@ -1,1 +1,116 @@
+commit 32af2b49a21971520c917f341fee70d73e39a443
+Author: Shreyas Shankar <s.shankar@ti.com>
+Date:   Thu Sep 10 13:46:36 2026 +0530
+
+    am13e232x: interrupts: Update ADC interrupt numbering to match am13e230
+    
+    This commit updates ADC INT numbering to start from 1 instead of 0.
+    This aligns with numbering followed for AM13E230x.
+    
+    Signed-off-by: Shreyas Shankar <s.shankar@ti.com>
+
+ .../device/am13e232x/.project/adc_soc_triggers.js  |  6 +--
+ source/device/am13e232x/.project/nvic_irq_map.js   | 24 +++++------
+ source/device/am13e232x/include/hw/hw_ints.h       | 48 +++++++++++-----------
+ source/device/am13e232x/src/startup_gcc_arm.c      | 12 +++---
+ source/device/am13e232x/src/startup_iar_arm.c      | 18 ++++----
+ .../device/am13e232x/src/startup_keil_arm_clang.S  | 18 ++++----
+ source/device/am13e232x/src/startup_ti_arm_clang.c | 12 +++---
+ .../am13e232x/dl_adc.js                            |  6 +--
+ .../am13e232x/interrupt_map.js                     |  6 +--
+ source/driverlib/am13e232x/dl_adc.h                |  6 +--
+ 10 files changed, 78 insertions(+), 78 deletions(-)
+
+commit 3e5c7dadc691ebe59d446f7128b5b0d9ff7e3933
+Author: Sajjan Yadav <s-yadav3@ti.com>
+Date:   Fri Sep 4 14:38:27 2026 +0530
+
+    am13e230x: empty_example: adding empty example in security folder
+    
+    Added empty example with signing support to the example/security folder
+    Removed the signing support from the empty example at example/empty
+    The example is meant to demonstrate the signing support with the new
+    ReleaseSigned CCS configuration
+    The signing is currently enabled for CCS project and tiarmclang build only
+    until other toolchains are supported
+    
+    Fixes: MSDK-3505, MSDK-3511
+    
+    Signed-off-by: Sajjan Yadav <s-yadav3@ti.com>
+
+ .metadata/.tirex/am13e230x.content.tirex.json      |   64 +
+ .metadata/.tirex/am13e232x.content.tirex.json      |   32 +
+ .project/templates/ccs/example.projectspec.xdt     |    1 +
+ cmake/ti_sdk_install_am13e230x.cmake               |   10 +
+ cmake/ti_sdk_install_am13e232x.cmake               |    5 +
+ examples/am13e230x_m33.cmake                       |    2 +
+ examples/am13e232x_m33.cmake                       |    1 +
+ examples/empty/.project/project_am13e230x.js       |    1 -
+ examples/empty/.project/project_am13e232x.js       |    1 -
+ examples/empty/am13e230x_lp/app_cfg.h              |   10 -
+ .../empty/am13e230x_lp/m33_nortos/CMakeLists.txt   |   56 +-
+ .../m33_nortos/ti_arm_clang/example.projectspec    |   24 +-
+ examples/empty/am13e230x_som/app_cfg.h             |   10 -
+ .../empty/am13e230x_som/m33_nortos/CMakeLists.txt  |   56 +-
+ .../m33_nortos/ti_arm_clang/example.projectspec    |   24 +-
+ examples/empty/am13e232x_lp/app_cfg.h              |   10 -
+ .../empty/am13e232x_lp/m33_nortos/CMakeLists.txt   |   56 +-
+ .../m33_nortos/ti_arm_clang/example.projectspec    |   24 +-
+ .../m33_nortos/ti_arm_clang/example.projectspec    |    1 +
+ .../m33_nortos/ti_arm_clang/example.projectspec    |    1 +
+ .../security/security_empty/.project/README.md.xdt |   17 +
+ .../security/security_empty/.project/project.js    |    8 +
+ .../security_empty/.project/project_am13e230x.js   |   48 +
+ .../security_empty/.project/project_am13e232x.js   |   48 +
+ .../security/security_empty/am13e230x_lp/app_cfg.h |   74 +
+ .../am13e230x_lp/m33_nortos/CMakeLists.txt         |   51 +
+ .../am13e230x_lp/m33_nortos/example.syscfg         |   31 +
+ .../iar_arm/SysConfig_Generated_Files.ipcf         |   13 +
+ .../m33_nortos/iar_arm/makefile_iar_project.mk     |   21 +
+ ...urity_empty_am13e230x_lp_m33_nortos_iar_arm.ewd |   52 +
+ ...urity_empty_am13e230x_lp_m33_nortos_iar_arm.ewp | 1933 ++++++++++++++++++++
+ ...rity_empty_am13e230x_lp_m33_nortos_iar_arm.ipcf |  105 ++
+ ...ty_am13e230x_lp_m33_nortos_iar_arm.template.eww |    8 +
+ .../am13e230x_lp/m33_nortos/makefile_syscfg_gui.mk |   12 +
+ .../m33_nortos/ti_arm_clang/example.projectspec    |  109 ++
+ .../ti_arm_clang/makefile_ccs_project.mk           |   23 +
+ .../security_empty/am13e230x_som/app_cfg.h         |   74 +
+ .../am13e230x_som/m33_nortos/CMakeLists.txt        |   51 +
+ .../am13e230x_som/m33_nortos/example.syscfg        |   31 +
+ .../iar_arm/SysConfig_Generated_Files.ipcf         |   13 +
+ .../m33_nortos/iar_arm/makefile_iar_project.mk     |   21 +
+ ...rity_empty_am13e230x_som_m33_nortos_iar_arm.ewd |   52 +
+ ...rity_empty_am13e230x_som_m33_nortos_iar_arm.ewp | 1933 ++++++++++++++++++++
+ ...ity_empty_am13e230x_som_m33_nortos_iar_arm.ipcf |  105 ++
+ ...y_am13e230x_som_m33_nortos_iar_arm.template.eww |    8 +
+ .../m33_nortos/makefile_syscfg_gui.mk              |   12 +
+ .../m33_nortos/ti_arm_clang/example.projectspec    |  109 ++
+ .../ti_arm_clang/makefile_ccs_project.mk           |   23 +
+ .../security/security_empty/am13e232x_lp/app_cfg.h |   74 +
+ .../am13e232x_lp/m33_nortos/CMakeLists.txt         |   51 +
+ .../am13e232x_lp/m33_nortos/example.syscfg         |   21 +
+ .../iar_arm/SysConfig_Generated_Files.ipcf         |   13 +
+ .../m33_nortos/iar_arm/makefile_iar_project.mk     |   21 +
+ ...urity_empty_am13e232x_lp_m33_nortos_iar_arm.ewd |   52 +
+ ...urity_empty_am13e232x_lp_m33_nortos_iar_arm.ewp | 1933 ++++++++++++++++++++
+ ...rity_empty_am13e232x_lp_m33_nortos_iar_arm.ipcf |  105 ++
+ ...ty_am13e232x_lp_m33_nortos_iar_arm.template.eww |    8 +
+ .../am13e232x_lp/m33_nortos/makefile_syscfg_gui.mk |   12 +
+ .../m33_nortos/ti_arm_clang/example.projectspec    |  109 ++
+ .../ti_arm_clang/makefile_ccs_project.mk           |   23 +
+ examples/security/security_empty/main.c            |   77 +
+ .../examples/am13e230x/examples_security.md        |    1 +
+ .../examples/am13e232x/examples_security.md        |    8 +
+ .../user_guide/chapters/examples/examples.md       |    1 +
+ .../am13e230x_lp/test_infra_am13e230x_lp.resource  |   16 +
+ .../am13e230x_lp/test_infra_am13e230x_lp.robot     |   18 +
+ .../test_infra_am13e230x_som.resource              |   16 +
+ .../am13e230x_som/test_infra_am13e230x_som.robot   |   18 +
+ .../am13e232x_lp/test_infra_am13e232x_lp.resource  |   16 +
+ .../am13e232x_lp/test_infra_am13e232x_lp.robot     |   18 +
+ make/makefile_ccs_projects_am13e230x.mk            |    2 +
+ make/makefile_ccs_projects_am13e232x.mk            |    1 +
+ make/makefile_iar_projects_am13e230x.mk            |    2 +
+ make/makefile_iar_projects_am13e232x.mk            |    1 +
+ 74 files changed, 7767 insertions(+), 224 deletions(-)
 
