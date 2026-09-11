@@ -222,7 +222,7 @@ function getSysCfgModulesList() {
         ...commModulesList,
         ...timerModulesList,
         ...securityModulesList,
-        ...memoryModulesList
+        ...memoryModulesList,
     ]
 }
 
@@ -235,7 +235,7 @@ function getSysCfgModulesFolderList() {
         ...commModulesList,
         ...timerModulesList,
         ...securityModulesList,
-        ...memoryModulesList
+        ...memoryModulesList,
     ]
     /* Below modules don't have a separate folder since they are part of a parent module folder */
     let excludeModulesList = ["timerCapture", "timerPwm", "timerCompare"];
