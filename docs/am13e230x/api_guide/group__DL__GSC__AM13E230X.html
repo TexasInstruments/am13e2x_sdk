@@ -1627,9 +1627,9 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <p>Example — mark all chunks of page 1 as privileged in PRIVATTRIB0: </p><div class="fragment"><div class="line"><a class="code hl_function" href="#ga05890c1324dac16a6f43aaf06660f8fd">DL_GSC_setSRAMPrivilegeAttrib0</a>(GSC, <a class="code hl_define" href="#ga450e90e8ed7d2316b713eb79b558defa">DL_GSC_SPC_PAGE_MASK</a>(1, <a class="code hl_define" href="#ga45358262a6b2b2152bb99df920358225">DL_GSC_SPC_PAGE_ALL_CHUNKS</a>));</div>
-<div class="ttc" id="agroup__DL__GSC__AM13E230X_html_ga05890c1324dac16a6f43aaf06660f8fd"><div class="ttname"><a href="#ga05890c1324dac16a6f43aaf06660f8fd">DL_GSC_setSRAMPrivilegeAttrib0</a></div><div class="ttdeci">__STATIC_INLINE void DL_GSC_setSRAMPrivilegeAttrib0(GSC_Regs *gsc, uint32_t val)</div><div class="ttdoc">Set SRAM privilege attributes for pages 0-3 (SPC_PRIVATTRIB0)</div><div class="ttdef"><b>Definition</b> dl_gsc.h:696</div></div>
-<div class="ttc" id="agroup__DL__GSC__AM13E230X_html_ga450e90e8ed7d2316b713eb79b558defa"><div class="ttname"><a href="#ga450e90e8ed7d2316b713eb79b558defa">DL_GSC_SPC_PAGE_MASK</a></div><div class="ttdeci">#define DL_GSC_SPC_PAGE_MASK(pageNum, chunkMask)</div><div class="ttdoc">Build a PRIVATTRIB register value for a specific page.</div><div class="ttdef"><b>Definition</b> dl_gsc.h:684</div></div>
-<div class="ttc" id="agroup__DL__GSC__AM13E230X_html_ga45358262a6b2b2152bb99df920358225"><div class="ttname"><a href="#ga45358262a6b2b2152bb99df920358225">DL_GSC_SPC_PAGE_ALL_CHUNKS</a></div><div class="ttdeci">#define DL_GSC_SPC_PAGE_ALL_CHUNKS</div><div class="ttdef"><b>Definition</b> dl_gsc.h:671</div></div>
+<div class="ttc" id="agroup__DL__GSC__AM13E230X_html_ga05890c1324dac16a6f43aaf06660f8fd"><div class="ttname"><a href="#ga05890c1324dac16a6f43aaf06660f8fd">DL_GSC_setSRAMPrivilegeAttrib0</a></div><div class="ttdeci">__STATIC_INLINE void DL_GSC_setSRAMPrivilegeAttrib0(GSC_Regs *gsc, uint32_t val)</div><div class="ttdoc">Set SRAM privilege attributes for pages 0-3 (SPC_PRIVATTRIB0)</div><div class="ttdef"><b>Definition</b> dl_gsc.h:698</div></div>
+<div class="ttc" id="agroup__DL__GSC__AM13E230X_html_ga450e90e8ed7d2316b713eb79b558defa"><div class="ttname"><a href="#ga450e90e8ed7d2316b713eb79b558defa">DL_GSC_SPC_PAGE_MASK</a></div><div class="ttdeci">#define DL_GSC_SPC_PAGE_MASK(pageNum, chunkMask)</div><div class="ttdoc">Build a PRIVATTRIB register value for a specific page.</div><div class="ttdef"><b>Definition</b> dl_gsc.h:686</div></div>
+<div class="ttc" id="agroup__DL__GSC__AM13E230X_html_ga45358262a6b2b2152bb99df920358225"><div class="ttname"><a href="#ga45358262a6b2b2152bb99df920358225">DL_GSC_SPC_PAGE_ALL_CHUNKS</a></div><div class="ttdeci">#define DL_GSC_SPC_PAGE_ALL_CHUNKS</div><div class="ttdef"><b>Definition</b> dl_gsc.h:673</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -2061,7 +2061,7 @@ Functions</h2></td></tr>
 <dd>
 Committed bits can only be cleared by BOOTRST</dd></dl>
 <p>Example usage: </p><div class="fragment"><div class="line"><a class="code hl_function" href="#ga3ed35826ebfd2da3ef83c633fc273120">DL_GSC_commitRegisters</a>(gsc, <a class="code hl_define" href="#ga58274c6fc50813421022e6ae8bd18b38">DL_GSC_COMMIT_VTOR</a> | <a class="code hl_define" href="#ga2a489b122e8f5c75079319e069118082">DL_GSC_COMMIT_PPC_ATTRIB</a>);</div>
-<div class="ttc" id="agroup__DL__GSC__AM13E230X_html_ga3ed35826ebfd2da3ef83c633fc273120"><div class="ttname"><a href="#ga3ed35826ebfd2da3ef83c633fc273120">DL_GSC_commitRegisters</a></div><div class="ttdeci">__STATIC_INLINE void DL_GSC_commitRegisters(GSC_Regs *gsc, uint32_t commitMask)</div><div class="ttdoc">Commit GSC registers permanently by writing the GSC_COMMIT register.</div><div class="ttdef"><b>Definition</b> dl_gsc.h:813</div></div>
+<div class="ttc" id="agroup__DL__GSC__AM13E230X_html_ga3ed35826ebfd2da3ef83c633fc273120"><div class="ttname"><a href="#ga3ed35826ebfd2da3ef83c633fc273120">DL_GSC_commitRegisters</a></div><div class="ttdeci">__STATIC_INLINE void DL_GSC_commitRegisters(GSC_Regs *gsc, uint32_t commitMask)</div><div class="ttdoc">Commit GSC registers permanently by writing the GSC_COMMIT register.</div><div class="ttdef"><b>Definition</b> dl_gsc.h:815</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -2443,7 +2443,7 @@ HDP registers are write-once. A BOOTRST is required to reconfigure.</dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>uint32_t Current commit bitmask (use DL_GSC_COMMIT_xxx macros to check)</dd></dl>
 <p>Example usage: </p><div class="fragment"><div class="line">uint32_t commitMask = <a class="code hl_function" href="#ga09db5ade56301d71339e7cb3841d689c">DL_GSC_getCommitConfiguration</a>(gsc);</div>
 <div class="line"><span class="keywordflow">if</span> (commitMask &amp; <a class="code hl_define" href="#ga58274c6fc50813421022e6ae8bd18b38">DL_GSC_COMMIT_VTOR</a>) { }</div>
-<div class="ttc" id="agroup__DL__GSC__AM13E230X_html_ga09db5ade56301d71339e7cb3841d689c"><div class="ttname"><a href="#ga09db5ade56301d71339e7cb3841d689c">DL_GSC_getCommitConfiguration</a></div><div class="ttdeci">__STATIC_INLINE uint32_t DL_GSC_getCommitConfiguration(GSC_Regs *gsc)</div><div class="ttdoc">Get current commit configuration as a bitmask.</div><div class="ttdef"><b>Definition</b> dl_gsc.h:831</div></div>
+<div class="ttc" id="agroup__DL__GSC__AM13E230X_html_ga09db5ade56301d71339e7cb3841d689c"><div class="ttname"><a href="#ga09db5ade56301d71339e7cb3841d689c">DL_GSC_getCommitConfiguration</a></div><div class="ttdeci">__STATIC_INLINE uint32_t DL_GSC_getCommitConfiguration(GSC_Regs *gsc)</div><div class="ttdoc">Get current commit configuration as a bitmask.</div><div class="ttdef"><b>Definition</b> dl_gsc.h:833</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -2473,7 +2473,7 @@ HDP registers are write-once. A BOOTRST is required to reconfigure.</dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>uint32_t Current lock bitmask (use DL_GSC_LOCK_xxx macros to check)</dd></dl>
 <p>Example usage: </p><div class="fragment"><div class="line">uint32_t lockMask = <a class="code hl_function" href="#gaaba1bd35ad74156ae61ba62efa9959a3">DL_GSC_getLockConfiguration</a>(gsc);</div>
 <div class="line"><span class="keywordflow">if</span> (lockMask &amp; <a class="code hl_define" href="#ga24939f2d2de6faa672f5613ae2c1542d">DL_GSC_LOCK_VTOR</a>) { }</div>
-<div class="ttc" id="agroup__DL__GSC__AM13E230X_html_gaaba1bd35ad74156ae61ba62efa9959a3"><div class="ttname"><a href="#gaaba1bd35ad74156ae61ba62efa9959a3">DL_GSC_getLockConfiguration</a></div><div class="ttdeci">__STATIC_INLINE uint32_t DL_GSC_getLockConfiguration(GSC_Regs *gsc)</div><div class="ttdoc">Get current lock configuration as a bitmask.</div><div class="ttdef"><b>Definition</b> dl_gsc.h:790</div></div>
+<div class="ttc" id="agroup__DL__GSC__AM13E230X_html_gaaba1bd35ad74156ae61ba62efa9959a3"><div class="ttname"><a href="#gaaba1bd35ad74156ae61ba62efa9959a3">DL_GSC_getLockConfiguration</a></div><div class="ttdeci">__STATIC_INLINE uint32_t DL_GSC_getLockConfiguration(GSC_Regs *gsc)</div><div class="ttdoc">Get current lock configuration as a bitmask.</div><div class="ttdef"><b>Definition</b> dl_gsc.h:792</div></div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -2641,7 +2641,7 @@ HDP registers are write-once. A BOOTRST is required to reconfigure.</dd></dl>
 </dl>
 <dl class="section note"><dt>Note</dt><dd>Writing lock requires valid key (0xA551)</dd></dl>
 <p>Example usage: </p><div class="fragment"><div class="line"><a class="code hl_function" href="#ga332e2dfda7cc3c551acca10040a8b264">DL_GSC_lockRegisters</a>(gsc, <a class="code hl_define" href="#ga24939f2d2de6faa672f5613ae2c1542d">DL_GSC_LOCK_VTOR</a> | <a class="code hl_define" href="#ga6fb9d234b401a0b36ea018d85f4d02fd">DL_GSC_LOCK_PPC_ATTRIB</a>);</div>
-<div class="ttc" id="agroup__DL__GSC__AM13E230X_html_ga332e2dfda7cc3c551acca10040a8b264"><div class="ttname"><a href="#ga332e2dfda7cc3c551acca10040a8b264">DL_GSC_lockRegisters</a></div><div class="ttdeci">__STATIC_INLINE void DL_GSC_lockRegisters(GSC_Regs *gsc, uint32_t lockMask)</div><div class="ttdoc">Lock GSC registers by writing the GSC_LOCK register.</div><div class="ttdef"><b>Definition</b> dl_gsc.h:769</div></div>
+<div class="ttc" id="agroup__DL__GSC__AM13E230X_html_ga332e2dfda7cc3c551acca10040a8b264"><div class="ttname"><a href="#ga332e2dfda7cc3c551acca10040a8b264">DL_GSC_lockRegisters</a></div><div class="ttdeci">__STATIC_INLINE void DL_GSC_lockRegisters(GSC_Regs *gsc, uint32_t lockMask)</div><div class="ttdoc">Lock GSC registers by writing the GSC_LOCK register.</div><div class="ttdef"><b>Definition</b> dl_gsc.h:771</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

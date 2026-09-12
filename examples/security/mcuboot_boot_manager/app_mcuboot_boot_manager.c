@@ -31,6 +31,11 @@
  */
 
 #include "app_mcuboot_boot_manager.h"
+#include "log.h"
+
+/* ========================================================================== */
+/*                 Global variables                                           */
+/* ========================================================================== */
 
 #ifdef ENABLE_SIGNING
 /* Signature header placeholder (replaced during signing) */
@@ -38,35 +43,6 @@ const uint8_t App_McubootSignatureHeader[128] __attribute__((section(".header"),
 /* Signature trailer placeholder (replaced during signing) */
 const uint8_t App_McubootSignatureTrailer[44] __attribute__((section(".trailer"), used)) = {0x00U};
 #endif
-
-/* ========================================================================== */
-/*                 Private Function Prototypes                                */
-/* ========================================================================== */
-
-static void App_McubootBootManager_PerformFlashBankSwap(void);
-static void App_McubootBootManager_JumpToApplication(void);
-
-/* ========================================================================== */
-/*                 Private Functions                                          */
-/* ========================================================================== */
-
-/*
- * Swap flash memory banks to activate firmware update from secondary slot.
- */
-static void App_McubootBootManager_PerformFlashBankSwap(void)
-{
-    /* Write key value and set upper bank to enable swap */
-    SYSCTL->SECCFG.FLBANKSWP = SYSCTL_FLBANKSWP_KEY_VALUE | SYSCTL_FLBANKSWP_USEUPPER_ENABLE;
-}
-
-/*
- * Configure vector table base address for application execution.
- */
-static void App_McubootBootManager_JumpToApplication(void)
-{
-    /* Set non-secure vector table offset to application entry point */
-    GSC->VTOR_NS = APP_MCUBOOT_APPLICATION_ENTRY_ADDR;
-}
 
 /* ========================================================================== */
 /*                         Public Functions                                    */
@@ -78,23 +54,30 @@ static void App_McubootBootManager_JumpToApplication(void)
 void App_McubootBootManager_Execute(void)
 {
     struct boot_rsp bootResponse;
-    int             validationStatus;
+    fih_ret         validationStatus;
 
-    /* Validate and locate active firmware image */
-    validationStatus = boot_go(&bootResponse);
-
-    if (validationStatus == APP_MCUBOOT_VALIDATION_SUCCESS)
+    if (!DL_SYSCTL_isINITDONEIssued())
     {
+        /* Validate and locate active firmware image */
+        validationStatus = boot_go(&bootResponse);
+
+        LOG_ASSERT((validationStatus == FIH_SUCCESS), "Firmware validation failed");
+
         /* Check if firmware update from secondary slot needs to be activated */
         if (bootResponse.br_image_off == FLASH_AREA_SECONDARY_SLOT_ADDRESS)
         {
-            App_McubootBootManager_PerformFlashBankSwap();
+            DL_SYSCTL_swapFlashBank();
         }
 
         /* Jump to application entry point */
-        App_McubootBootManager_JumpToApplication();
-    }
+        DL_GSC_setVTOR_NS(GSC, APP_MCUBOOT_APPLICATION_ENTRY_ADDR);
 
-    /* Notify System Controller that boot process is complete */
-    DL_SYSCTL_issueINITDONE();
+        /* Notify System Controller that boot process is complete */
+        DL_SYSCTL_issueINITDONE();
+    }
+    else
+    {
+        /* INITDONE already issued - unexpected re-entry */
+        LOG_ASSERT(0, "Boot process already completed");
+    }
 }

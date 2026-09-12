@@ -1,5 +1,6 @@
 
 
+
 /**
  * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
  * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
@@ -7,15 +8,19 @@
  * @v2CliArgs --device "AM13E23019" --package "LQFP64_G" --product "AM13E2X SDK@26.02.00"
  */
 
-
 /**
  * Import the modules used in this configuration.
  */
-const sysctl = scripting.addModule("/drivers/sysctl");
+const nonmain = scripting.addModule("/bootconfig/nonmain");
+const sysctl  = scripting.addModule("/drivers/sysctl");
 
 /**
  * Write custom configuration values to the imported modules.
  */
+nonmain.nonmainWarning = true;
+nonmain.cscExists      = true;
+nonmain.flashBankSwap  = true;
+
 sysctl.useHFCLK    = true;
 sysctl.SYSPLL_Pdiv = "DL_SYSCTL_SYSPLL_PDIV_8";
 sysctl.SYSPLL_Qdiv = 125;

@@ -79,12 +79,14 @@ place at end of RAM_S_region { block CSTACK };
 /* Place privileged kernel data first in RAM, followed by application data and heap */
 place in RAM_region { block PRIVILEGED_DATA, readwrite, block HEAP };
 
-/* Export MPU region boundary symbols required by FreeRTOS ARMv8-M port */
-define exported symbol __privileged_functions_start__ = start of block PRIVILEGED_FUNCTIONS;
-define exported symbol __privileged_functions_end__   = end of block PRIVILEGED_FUNCTIONS - 1;
-define exported symbol __syscalls_flash_start__       = start of block FREERTOS_SYSTEM_CALLS;
-define exported symbol __syscalls_flash_end__         = end of block FREERTOS_SYSTEM_CALLS - 1;
-define exported symbol __unprivileged_flash_start__   = start of block UNPRIVILEGED_FLASH_CODE;
-define exported symbol __unprivileged_flash_end__     = end of block UNPRIVILEGED_FLASH_CODE - 1;
-define exported symbol __privileged_sram_start__      = start of block PRIVILEGED_DATA;
-define exported symbol __privileged_sram_end__        = end of block PRIVILEGED_DATA - 1;
+/*
+* MPU region boundary symbols for the FreeRTOS ARMv8-M port.
+*/
+define image symbol __privileged_functions_start__ = ADDR(PRIVILEGED_FUNCTIONS);
+define image symbol __privileged_functions_end__   = END(PRIVILEGED_FUNCTIONS) - 1;
+define image symbol __syscalls_flash_start__       = ADDR(FREERTOS_SYSTEM_CALLS);
+define image symbol __syscalls_flash_end__         = END(FREERTOS_SYSTEM_CALLS) - 1;
+define image symbol __unprivileged_flash_start__   = ADDR(UNPRIVILEGED_FLASH_CODE);
+define image symbol __unprivileged_flash_end__     = END(UNPRIVILEGED_FLASH_CODE) - 1;
+define image symbol __privileged_sram_start__      = ADDR(PRIVILEGED_DATA);
+define image symbol __privileged_sram_end__        = END(PRIVILEGED_DATA) - 1;

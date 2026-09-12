@@ -1059,6 +1059,24 @@ __STATIC_INLINE void DL_SYSCTL_issueINITDONE(void)
 }
 
 /**
+ *  @brief  Swap the primary and secondary flash banks
+ *
+ *  This function swaps the primary and secondary flash banks, allowing
+ *  boot from the upper flash bank. This is commonly used for in-place
+ *  firmware updates.
+ *
+ *  @note   This operation requires the security unlock key.
+ *  @post   Memory barriers (__DMB, __ISB) are issued to ensure the swap
+ *          is complete before proceeding.
+ */
+__STATIC_INLINE void DL_SYSCTL_swapFlashBank(void)
+{
+    SYSCTL->SECCFG.FLBANKSWP = SYSCTL_FLBANKSWP_KEY_VALUE | SYSCTL_FLBANKSWP_USEUPPER_ENABLE;
+    __DMB();
+    __ISB();
+}
+
+/**
  *  @brief     Set the STANDBY mode power policy to STANDBY1
  *
  * In STANDBY1, only GPIO peripheral receive ULPCLK/LFCLK.

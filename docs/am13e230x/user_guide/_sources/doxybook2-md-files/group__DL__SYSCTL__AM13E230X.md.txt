@@ -66,6 +66,7 @@
 | __STATIC_INLINE void | **[DL_SYSCTL_setPowerPolicySTANDBY0](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-setpowerpolicystandby0)**(void )<br>Set the STANDBY mode power policy to STANDBY0.  |
 | __STATIC_INLINE bool | **[DL_SYSCTL_isINITDONEIssued](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-isinitdoneissued)**(void )<br>Checks if INITDONE has been issued by the CSC.  |
 | __STATIC_INLINE void | **[DL_SYSCTL_issueINITDONE](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-issueinitdone)**(void )<br>Indicate that INIT is done.  |
+| __STATIC_INLINE void | **[DL_SYSCTL_swapFlashBank](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-swapflashbank)**(void )<br>Swap the primary and secondary flash banks.  |
 | __STATIC_INLINE void | **[DL_SYSCTL_setPowerPolicySTANDBY1](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-setpowerpolicystandby1)**(void )<br>Set the STANDBY mode power policy to STANDBY1.  |
 | [DL_SYSCTL_POWER_POLICY_STANDBY](group__DL__SYSCTL__AM13E230X.md#enum-dl-sysctl-power-policy-standby) | **[DL_SYSCTL_getPowerPolicySTANDBY](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-getpowerpolicystandby)**(void )<br>Get the STANDBY mode power policy.  |
 | __STATIC_INLINE void | **[DL_SYSCTL_setPowerPolicySHUTDOWN](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-setpowerpolicyshutdown)**(void )<br>Set power policy to SHUTDOWN mode.  |
@@ -968,6 +969,23 @@ Indicate that INIT is done.
 After INITDONE is issued, the security configuration is locked and enforced. A SYSRST will occur, restarting startup code execution, and the main application is launched.
 
 There is no hardware support to enforce a timeout if INITDONE is not issued in a reasonable period of time. It is recommended that the CSC use a watchdog to ensure that INITDONE is issued in a timely manner. 
+
+
+### function DL_SYSCTL_swapFlashBank
+
+```
+__STATIC_INLINE void DL_SYSCTL_swapFlashBank(
+    void 
+)
+```
+
+Swap the primary and secondary flash banks. 
+
+**Note**: This operation requires the security unlock key. 
+
+**Postcondition**: Memory barriers (__DMB, __ISB) are issued to ensure the swap is complete before proceeding. 
+
+This function swaps the primary and secondary flash banks, allowing boot from the upper flash bank. This is commonly used for in-place firmware updates.
 
 
 ### function DL_SYSCTL_setPowerPolicySTANDBY1

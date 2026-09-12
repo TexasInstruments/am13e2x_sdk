@@ -65,27 +65,30 @@ SECTIONS
     } > FLASH_BANK0
 
     /*
-    * FreeRTOS MPU region: regular unprivileged executable/read-only flash.
-    * Keep boundaries aligned to MPU granularity.
-    */
-    . = align(32);
-    __unprivileged_flash_start__ = .;
-
-    /*
     * Keep unprivileged flash payload in a single explicit GROUP so the
     * MPU start/end markers bound a deterministic set of sections/ This ensures contiguous memory.
     */
 
-    GROUP :
+     GROUP :
     {
-        .binit        : > FLASH_BANK0, palign(8)
-        .text         : > FLASH_BANK0 | FLASH_BANK1, palign(8)
-        .cinit        : > FLASH_BANK0, palign(8)
-        .rodata       : > FLASH_BANK0, palign(8)
-    }
+        .unprivileged_flash_start_marker : palign(32)
+        {
+            . = align(32);
+            __unprivileged_flash_start__ = .;
+        }
 
-    . = align(32);
-    __unprivileged_flash_end__ = . -1;
+        .binit        : palign(8)
+        .text         : palign(8)
+        .cinit        : palign(8)
+        .rodata       : palign(8)
+
+        .unprivileged_flash_end_marker : palign(32)
+        {
+            . = align(32);
+            /* End address must be the last address in the region. */
+            __unprivileged_flash_end__ = . - 1;
+        }
+    } > FLASH_BANK0 | FLASH_BANK1 
 
     /*
      * FreeRTOS MPU region: privileged kernel data.

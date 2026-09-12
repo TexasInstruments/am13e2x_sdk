@@ -533,6 +533,10 @@ uint64_t ullPortRunTimeCounterValueToUsec(uint64_t counterValue);
  * configENABLE_TRUSTZONE to 0, also set configRUN_FREERTOS_SECURE_ONLY to 1. */
 #define configRUN_FREERTOS_SECURE_ONLY 1
 
+/* Set configENABLE_FPU to 1 to enable the Floating Point Unit (FPU), or 0
+ * to leave the Floating Point Unit disabled. */
+#define configENABLE_FPU 1
+
 /* Set configENABLE_MPU to 1 to enable the Memory Protection Unit (MPU), or 0
  * to leave the Memory Protection Unit disabled. */
 #define configENABLE_MPU 0
@@ -546,8 +550,12 @@ uint64_t ullPortRunTimeCounterValueToUsec(uint64_t counterValue);
  * ARM Cortex-M33 on AM13x supports 8 MPU regions. */
 #define configTOTAL_MPU_REGIONS 8
 
-/* configSYSTEM_CALL_STACK_SIZE sets the size of the system call stack in words.
- * Required when using MPU wrappers v2 (configUSE_MPU_WRAPPERS_V1 == 0). */
+/* When using the v2 MPU wrapper, set configSYSTEM_CALL_STACK_SIZE to the size
+ * of the system call stack in words. Each task has a statically allocated
+ * memory buffer of this size which is used as the stack to execute system
+ * calls. For example, if configSYSTEM_CALL_STACK_SIZE is defined as 128 and
+ * there are 10 tasks in the application, the total amount of memory used for
+ * system call stacks is 128 * 10 = 1280 words. */
 #define configSYSTEM_CALL_STACK_SIZE 128
 
 /* If configINCLUDE_APPLICATION_DEFINED_PRIVILEGED_FUNCTIONS is set to 1 then
@@ -579,10 +587,6 @@ uint64_t ullPortRunTimeCounterValueToUsec(uint64_t counterValue);
  * configPROTECTED_KERNEL_OBJECT_POOL_SIZE kernel objects at any point of
  * time. */
 #define configPROTECTED_KERNEL_OBJECT_POOL_SIZE 10
-
-/* Set configENABLE_FPU to 1 to enable the Floating Point Unit (FPU), or 0
- * to leave the Floating Point Unit disabled. */
-#define configENABLE_FPU 1
 
 /******************************************************************************/
 /* ARMv7-M and ARMv8-M port Specific Configuration definitions. ***************/

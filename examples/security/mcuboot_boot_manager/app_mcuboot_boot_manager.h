@@ -38,6 +38,7 @@
 #include "driverlib.h"
 #include "bootutil/bootutil.h"
 #include "flash_map_backend.h"
+#include "bootutil/fault_injection_hardening.h"
 #include <stdint.h>
 
 /* ========================================================================== */

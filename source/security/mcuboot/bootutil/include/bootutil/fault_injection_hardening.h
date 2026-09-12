@@ -128,6 +128,14 @@ typedef int fih_ret;
 
 #endif /* FIH_ENABLE_DOUBLE_VARS */
 
+/* IAR Pa082 suppression: Multiple volatile accesses in FIH macros have undefined order,
+ * but this is safe by design. The volatile accesses are intentional for fault injection
+ * hardening and their order does not affect correctness.
+ */
+#if defined(__ICCARM__)
+#pragma diag_suppress = Pa082
+#endif
+
 extern fih_ret FIH_SUCCESS;
 extern fih_ret FIH_FAILURE;
 extern fih_ret FIH_NO_BOOTABLE_IMAGE;

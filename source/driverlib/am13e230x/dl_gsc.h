@@ -414,6 +414,8 @@ __STATIC_INLINE void DL_GSC_disableNONMAINBank1HideProtectionAccess(GSC_Regs* gs
 __STATIC_INLINE void DL_GSC_setVTOR_NS(GSC_Regs* gsc, uint32_t addr_ns)
 {
     (gsc->VTOR_NS = addr_ns);
+    __DMB();
+    __ISB();
 }
 
 /**

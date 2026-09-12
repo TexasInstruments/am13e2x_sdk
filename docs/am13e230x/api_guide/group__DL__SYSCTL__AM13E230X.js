@@ -355,6 +355,7 @@ var group__DL__SYSCTL__AM13E230X =
     [ "DL_SYSCTL_setWWDT0ErrorBehavior", "group__DL__SYSCTL__AM13E230X.html#ga089727156353964f3376b19f408f3c56", null ],
     [ "DL_SYSCTL_setXTALStartupTime", "group__DL__SYSCTL__AM13E230X.html#ga53fa2fae0ecd8a3e025ce8c1e89c7317", null ],
     [ "DL_SYSCTL_startFCC", "group__DL__SYSCTL__AM13E230X.html#gac7df43169548c7515fc5352790ec226e", null ],
+    [ "DL_SYSCTL_swapFlashBank", "group__DL__SYSCTL__AM13E230X.html#ga52e9cab7bb076a604e36c1e32fe648ef", null ],
     [ "DL_SYSCTL_switchMCLKfromHSCLKtoSYSOSC", "group__DL__SYSCTL__AM13E230X.html#ga3cf7ee635c6302eaf96e1fb9e86acc1f", null ],
     [ "DL_SYSCTL_switchMCLKfromSYSOSCtoHSCLK", "group__DL__SYSCTL__AM13E230X.html#ga5f3c956c0b9432ffa85e6e6bcfce25fa", null ]
 ];

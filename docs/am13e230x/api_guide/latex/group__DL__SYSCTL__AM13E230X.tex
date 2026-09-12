@@ -434,6 +434,8 @@ void \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga3cf7ee635c6302eaf96e1fb9e86
 \begin{DoxyCompactList}\small\item\em Checks if INITDONE has been issued by the CSC. \end{DoxyCompactList}\item 
 \+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gac4146b44f3a171973a9e4e601756dc4f}{DL\+\_\+\+SYSCTL\+\_\+issue\+INITDONE}} (void)
 \begin{DoxyCompactList}\small\item\em Indicate that INIT is done. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga52e9cab7bb076a604e36c1e32fe648ef}{DL\+\_\+\+SYSCTL\+\_\+swap\+Flash\+Bank}} (void)
+\begin{DoxyCompactList}\small\item\em Swap the primary and secondary flash banks. \end{DoxyCompactList}\item 
 \+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga597aa8110c977218350edb231bd60255}{DL\+\_\+\+SYSCTL\+\_\+set\+Power\+Policy\+STANDBY1}} (void)
 \begin{DoxyCompactList}\small\item\em Set the STANDBY mode power policy to STANDBY1. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gaf84ef067c088e88595332daf7d0611b4}{DL\+\_\+\+SYSCTL\+\_\+\+POWER\+\_\+\+POLICY\+\_\+\+STANDBY}} \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga164be7dcbe5dd57187d8c6d86aebe902}{DL\+\_\+\+SYSCTL\+\_\+get\+Power\+Policy\+STANDBY}} (void)
@@ -3094,7 +3096,25 @@ Specify the XTAL startup time in 64us resolution. If the HFCLK startup monitor i
 
 Start Frequency Clock Counter (FCC) 
 
-If FCC\+\_\+\+IN is already logic high, counting starts immediately. When using level trigger, FCC\+\_\+\+IN should be low when GO is set, and trigger pulse should be sent to FCC\+\_\+\+IN after starting FCC. \Hypertarget{group__DL__SYSCTL__AM13E230X_ga3cf7ee635c6302eaf96e1fb9e86acc1f}\index{Driverlib SYSCTL API@{Driverlib SYSCTL API}!DL\_SYSCTL\_switchMCLKfromHSCLKtoSYSOSC@{DL\_SYSCTL\_switchMCLKfromHSCLKtoSYSOSC}}
+If FCC\+\_\+\+IN is already logic high, counting starts immediately. When using level trigger, FCC\+\_\+\+IN should be low when GO is set, and trigger pulse should be sent to FCC\+\_\+\+IN after starting FCC. \Hypertarget{group__DL__SYSCTL__AM13E230X_ga52e9cab7bb076a604e36c1e32fe648ef}\index{Driverlib SYSCTL API@{Driverlib SYSCTL API}!DL\_SYSCTL\_swapFlashBank@{DL\_SYSCTL\_swapFlashBank}}
+\index{DL\_SYSCTL\_swapFlashBank@{DL\_SYSCTL\_swapFlashBank}!Driverlib SYSCTL API@{Driverlib SYSCTL API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_SYSCTL\_swapFlashBank()}{DL\_SYSCTL\_swapFlashBank()}}
+{\footnotesize\ttfamily \label{group__DL__SYSCTL__AM13E230X_ga52e9cab7bb076a604e36c1e32fe648ef} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+SYSCTL\+\_\+swap\+Flash\+Bank (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Swap the primary and secondary flash banks. 
+
+This function swaps the primary and secondary flash banks, allowing boot from the upper flash bank. This is commonly used for in-\/place firmware updates.
+
+\begin{DoxyNote}{Note}
+This operation requires the security unlock key. 
+\end{DoxyNote}
+\begin{DoxyPostcond}{Postcondition}
+Memory barriers (\+\_\+\+\_\+\+DMB, \+\_\+\+\_\+\+ISB) are issued to ensure the swap is complete before proceeding. 
+\end{DoxyPostcond}
+\Hypertarget{group__DL__SYSCTL__AM13E230X_ga3cf7ee635c6302eaf96e1fb9e86acc1f}\index{Driverlib SYSCTL API@{Driverlib SYSCTL API}!DL\_SYSCTL\_switchMCLKfromHSCLKtoSYSOSC@{DL\_SYSCTL\_switchMCLKfromHSCLKtoSYSOSC}}
 \index{DL\_SYSCTL\_switchMCLKfromHSCLKtoSYSOSC@{DL\_SYSCTL\_switchMCLKfromHSCLKtoSYSOSC}!Driverlib SYSCTL API@{Driverlib SYSCTL API}}
 \doxysubsubsubsection{\texorpdfstring{DL\_SYSCTL\_switchMCLKfromHSCLKtoSYSOSC()}{DL\_SYSCTL\_switchMCLKfromHSCLKtoSYSOSC()}}
 {\footnotesize\ttfamily \label{group__DL__SYSCTL__AM13E230X_ga3cf7ee635c6302eaf96e1fb9e86acc1f} 

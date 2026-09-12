@@ -22,6 +22,7 @@
 #define CMAC_SIZE              16  /* AES-CMAC always produces 128-bit (16-byte) tag */
 #define CMAC_BLOCK_SIZE_BYTES  16U /* AES-CMAC block size is always 128-bit (16-byte) */
 #define CMAC128_KEY_SIZE_BYTES 16U
+#define CMAC_TEM_BUFFER_SIZE   256U
 
 #if defined(MCUBOOT_USE_PSA_CRYPTO) || defined(MCUBOOT_USE_MBED_TLS)
 #define MCUBOOT_USE_PSA_OR_MBED_TLS
@@ -36,10 +37,10 @@
 /* Internal context for driverlib CMAC */
 typedef struct
 {
-    uint8_t      key[CMAC128_KEY_SIZE_BYTES] __attribute__((aligned(16)));
-    uint8_t      k1[CMAC_BLOCK_SIZE_BYTES] __attribute__((aligned(16)));
-    uint8_t      k2[CMAC_BLOCK_SIZE_BYTES] __attribute__((aligned(16)));
-    uint8_t      partial[CMAC_BLOCK_SIZE_BYTES] __attribute__((aligned(16)));
+    uint32_t     key[CMAC128_KEY_SIZE_BYTES / sizeof(uint32_t)];
+    uint32_t     k1[CMAC_BLOCK_SIZE_BYTES / sizeof(uint32_t)];
+    uint32_t     k2[CMAC_BLOCK_SIZE_BYTES / sizeof(uint32_t)];
+    uint32_t     partial[CMAC_BLOCK_SIZE_BYTES / sizeof(uint32_t)];
     uint32_t     partial_len;
     unsigned int key_size;
     int          initialized;

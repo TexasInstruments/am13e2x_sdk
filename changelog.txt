@@ -1,23 +1,104 @@
-commit 763fa07c91469f0523d6345c8d3ebf51cb7b5194
-Author: val didar singh <v-singh3@ti.com>
-Date:   Mon Sep 7 16:44:59 2026 +0530
+commit 705015c41631bb9d7bf19ed3a391208e764281f6
+Author: Arpit Sanghai <a-sanghai@ti.com>
+Date:   Thu Sep 10 22:07:48 2026 +0530
 
-    am13e230x: syscfg: generating all params json
+    am13e230x: examples: Update mcuboot_boot_manager example
     
-    - created a tempelate to generate a json of information from system.modules to be used in AM13X HSP in MATLAB for am13e230x device
-    - added error handeling
-    - captured runtime only data: $ownedBy.$name , $solution
-    - added EXPORT module, and only generate the syscfg_all_params.json when this module is added
-    - fixed jenkins error in PR
+    - Fix 16 byte buffer alignment issue
+    - Add driverlib API usage to the example
+    - Add example specific sysconfig
+    - Update mcuboot cmac calculation to avoid
+    - using local static variables
+    - Add flash bank swap API driverlib.
     
-    Fixes: MSDK-3534
-    Signed-off-by: val didar singh <v-singh3@ti.com>
+    Fixes: MSDK-3001
+    
+    Signed-off-by: Arpit Sanghai <a-sanghai@ti.com>
 
- .metadata/product.json                             |   3 +-
- .project/templates/product.json.xdt                |   3 +-
- .../drivers/templates/syscfg_all_params.json.xdt   | 270 +++++++++++++++++++++
- source/.meta/export/export.syscfg.js               |  18 ++
- source/.meta/export/v0/export.syscfg.js            |  24 ++
- source/.meta/soc/am13e230x/drivers.syscfg.js       |   4 +-
- 6 files changed, 318 insertions(+), 4 deletions(-)
+ .../.project/example.syscfg.xdt                    | 40 ++++++++++++
+ .../am13e230x_lp/m33_nortos/example.syscfg         | 13 ++--
+ .../am13e230x_som/m33_nortos/example.syscfg        | 13 ++--
+ .../app_mcuboot_boot_manager.c                     | 61 +++++++-----------
+ .../app_mcuboot_boot_manager.h                     |  1 +
+ source/driverlib/.project/gsc/v0/dl_gsc.h.xdt      |  2 +
+ .../driverlib/.project/sysctl/v0/dl_sysctl.h.xdt   | 18 ++++++
+ source/driverlib/am13e230x/dl_gsc.h                |  2 +
+ source/driverlib/am13e230x/dl_sysctl.h             | 18 ++++++
+ source/driverlib/am13e232x/dl_gsc.h                |  2 +
+ source/driverlib/am13e232x/dl_sysctl.h             | 18 ++++++
+ source/security/mcuboot/README.md                  |  9 +++
+ .../bootutil/include/bootutil/crypto/cmac.h        |  9 +--
+ .../mcuboot/bootutil/src/bootutil_img_cmac.c       | 75 ++++++++++------------
+ 14 files changed, 188 insertions(+), 93 deletions(-)
+
+commit cab21d7d644a1b4d055f4ba657cf1ed290ba1045
+Author: Arpit Sanghai <a-sanghai@ti.com>
+Date:   Wed Sep 9 11:34:21 2026 +0530
+
+    am13e230x: mcuboot: Add fault injection hardening
+    
+    Implement fault injection hardening mechanisms for MCUBoot bootloader to
+    protect against glitch and fault attacks.
+    
+    Key changes:
+    - Enable MCUBOOT_FIH_PROFILE_MEDIUM for am13e230x MCUBoot configuration
+    - Double Variables: Each critical variable stored as (value, value ^ mask) tuple;
+      integrity verified by XORing both values together to detect bit-flip attacks.
+    - Global Fail: All failure loops redirect to a single hardened fih_panic_loop()
+      function (marked noinline/noreturn) to prevent glitch-based loop escapes.
+    - CFI Counter: Global counter incremented before each function call and decremented after;
+       return value verified to detect instruction-skip attacks that bypass critical functions.
+    
+    Fixes: MSDK-3527, MSDK-3528, MSDK-3529
+    
+    Signed-off-by: Arpit Sanghai <a-sanghai@ti.com>
+
+ source/security/mcuboot/am13e230x/mcuboot_config/mcuboot_config.h | 2 +-
+ .../mcuboot/bootutil/include/bootutil/fault_injection_hardening.h | 8 ++++++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+commit 97ee1eae715908bbbcb8a258af4c10abf37db730
+Author: Masood <m-raza@ti.com>
+Date:   Thu Sep 10 01:35:13 2026 +0530
+
+    am13e230x: kernel/freertos: Add MPU test and fix linker symbol exports
+    
+    - Add FreeRTOS MPU test (test_freertos_mpu) with dedicated SDK config,
+      linker scripts, and FreeRTOS config for am13e230x M33. The MPU test
+      reuses the existing FreeRTOS tests with MPU enabled.
+    - Fix linker symbol exports for MPU region boundaries.
+    - Refactor test build: split CMakeLists.txt into test_freertos.cmake
+      and test_freertos_mpu.cmake for modularity.
+    - Fix MPU task privilege: apply portPRIVILEGE_BIT inline at task
+      creation instead of hiding it in a macro.
+    - Rename TEST_MAIN_TASK_PRI_VALUE and TEST_PONG_TASK_PRI_VALUE to
+      TEST_MAIN_TASK_PRI and TEST_PONG_TASK_PRI for clarity.
+    - Fix install-test-quickcheck failure on am2cx and am2gx by explicitly
+      installing test_freertos.cmake and test_freertos_mpu.cmake.
+    - Place test_freertos_mpu ELF in the same output directory as
+      test_freertos by using ti_sdk_set_linker_script_and_map_file().
+    - Expand configSYSTEM_CALL_STACK_SIZE comment across all FreeRTOS
+      config headers to clarify memory impact.
+    
+    Fixes: MSDK-3543
+    
+    Signed-off-by: Masood <m-raza@ti.com>
+
+ .../am13e230x/freertos_cfg/FreeRTOSConfig.h.xdt    | 17 ++++---
+ cmake/am2cx/ti_sdk_install_test_am2cx.cmake        |  2 +
+ cmake/am2gx/ti_sdk_install_test_am2gx.cmake        |  2 +
+ source/kernel/freertos/freertos_m33_iar_arm.cmake  |  1 +
+ .../freertos/freertos_m33_ti_arm_clang.cmake       |  1 +
+ test/kernel/freertos/CMakeLists.txt                | 52 ++++++----------------
+ test/kernel/freertos/test_freertos.cmake           | 35 +++++++++++++++
+ test/kernel/freertos/test_freertos_mpu.cmake       | 24 ++++++++++
+ test/kernel/freertos/test_init.c                   | 11 +++--
+ test/kernel/freertos/test_task.c                   |  2 +-
+ .../am13e230x/m33/freertos_cfg/FreeRTOSConfig.h    | 16 ++++---
+ .../default/freertos_cfg/m33/FreeRTOSConfig.h      | 16 ++++---
+ .../am13e230x/freertos_mpu/CMakeLists.txt          |  1 -
+ .../freertos_mpu/freertos_cfg/m33/FreeRTOSConfig.h | 16 ++++---
+ .../am13e230x/freertos_mpu/linker_m33_iar_arm.icf  | 20 +++++----
+ .../freertos_mpu/linker_m33_ti_arm_clang.cmd       | 35 ++++++++-------
+ 16 files changed, 157 insertions(+), 94 deletions(-)
 

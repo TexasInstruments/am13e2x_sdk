@@ -20,6 +20,5 @@ target_link_libraries(${TARGET} PRIVATE driverlib_${TARGET})
 target_link_libraries(${TARGET} PRIVATE utils_api_${TARGET})
 
 set_target_properties(${TARGET} PROPERTIES LINKER_SCRIPT_DEFAULT ${LINKER_SCRIPT_DEFAULT})
-set_target_properties(${TARGET} PROPERTIES LINKER_SCRIPT_DEFAULT_SIGNED ${LINKER_SCRIPT_DEFAULT_SIGNED})
 
 ti_sdk_copy_library_to_libs_folder(${TARGET})

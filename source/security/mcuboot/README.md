@@ -19,3 +19,12 @@ Changes made to add AES-CMAC-128 image authentication support to MCUboot bootuti
 | src/boot_record.c | 26-32 | Add conditional SHA/CMAC header inclusion based on MCUBOOT_CMAC_128 flag |
 | src/bootutil_img_hash.c | 41, 46-48 | Update guard condition to exclude function when CMAC enabled; add note about CMAC fallback |
 | src/image_validate.c | 40-44, 104-115 | Add conditional CMAC/SHA headers; add compile-time validation for CMAC/SIGN_PURE configurations |
+
+## Fault Injection Hardening - Pa082 Pragma
+
+**Location:** `include/bootutil/fault_injection_hardening.h` (lines 135-137)
+
+FIH macros use paired volatile accesses (`x.val && x.msk`) where read order doesn't
+affect correctness. The `#pragma diag_suppress = Pa082` silences IAR's false positive
+warning. No `diag_pop` is used because FIH macros expand at call sites in other files,
+requiring the suppression to remain globally active.
