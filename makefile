@@ -24,7 +24,7 @@ ifeq ($(OS_NAME),WINDOWS)
 	@$(ECHO) "unmap-sdk-drive   UnMap $(TI_SDK_PATH) from T:\"
 endif
 
--include make/makefile_$(TI_SDK_DEVICE).mk
+-include make/$(TI_SDK_DEVICE)/makefile_$(TI_SDK_DEVICE).mk
 
 showcfg:
 	@$(ECHO) ========================================================================================
