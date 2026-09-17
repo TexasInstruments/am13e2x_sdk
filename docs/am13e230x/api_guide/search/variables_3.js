@@ -28,5 +28,6 @@ var searchData=
   ['dlc_25',['dlc',['../structDL__MCAN__TxBufElement.html#a8c90bafe3bfe485bd0339f068d2e4041',1,'DL_MCAN_TxBufElement::dlc'],['../structDL__MCAN__RxBufElement.html#a688f1ddccecb9c445fde3d41c0de5d1a',1,'DL_MCAN_RxBufElement::dlc'],['../structDL__MCAN__TxEventFIFOElement.html#a3dc5b3b564b8cedbf07e3bbbbea6e79b',1,'DL_MCAN_TxEventFIFOElement::dlc']]],
   ['dlec_26',['dlec',['../structDL__MCAN__ProtocolStatus.html#a8d783014fd6dc36e39483a4423234192',1,'DL_MCAN_ProtocolStatus']]],
   ['dmaeventselect_27',['dmaEventSelect',['../structDL__ECAP__InterruptsConfig.html#a36bedec802c141aaf3a32494534414f6',1,'DL_ECAP_InterruptsConfig']]],
-  ['dmaintnconfig_28',['dmaIntNConfig',['../structDL__ADC__IntConfig.html#a2127a1d5e62eaa9b3eb797905e9fab94',1,'DL_ADC_IntConfig']]]
+  ['dmaintnconfig_28',['dmaIntNConfig',['../structDL__ADC__IntConfig.html#a2127a1d5e62eaa9b3eb797905e9fab94',1,'DL_ADC_IntConfig']]],
+  ['doverify_29',['doVerify',['../structDL__FLASH__EraseProgramParams.html#a5b1af684611c72729ea116923b431ec3',1,'DL_FLASH_EraseProgramParams']]]
 ];

@@ -3,27 +3,73 @@
   <compounddef id="group__DL__FLASH__AM13E230X" kind="group">
     <compoundname>DL_FLASH_AM13E230X</compoundname>
     <title>Driverlib FLASH API</title>
+    <innerclass refid="structDL__FLASH__EraseProgramParams" prot="public">DL_FLASH_EraseProgramParams</innerclass>
     <sectiondef kind="func">
-      <memberdef kind="function" id="group__DL__FLASH__AM13E230X_1ga471aaa547e8f009bc92fd01a8a84cf34" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group__DL__FLASH__AM13E230X_1ga7ce7732da019ac27b19302ac4eb9c34d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t DL_Flash_EraseProgramParamsSetDefault</definition>
+        <argsstring>(DL_FLASH_EraseProgramParams *paramsPtr)</argsstring>
+        <name>DL_Flash_EraseProgramParamsSetDefault</name>
+        <param>
+          <type><ref refid="structDL__FLASH__EraseProgramParams" kindref="compound">DL_FLASH_EraseProgramParams</ref> *</type>
+          <declname>paramsPtr</declname>
+        </param>
+        <briefdescription>
+<para>Initialises the <ref refid="structDL__FLASH__EraseProgramParams" kindref="compound">DL_FLASH_EraseProgramParams</ref> structure to default values. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="inout">paramsPtr</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the flash initialisation parameters structure</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>uint32_t indicating the operation status:<itemizedlist>
+<listitem><para>DL_FLASH_SUCCESS: Parameters initialised successfully</para>
+</listitem><listitem><para>DL_FLASH_INVALID_PARAMS: paramsPtr is NULL </para>
+</listitem></itemizedlist>
+</para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" line="169" column="10" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.c" bodystart="42" bodyend="57" declfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" declline="169" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="group__DL__FLASH__AM13E230X_1ga8cba7ab1b1adda86534cdbb8b79381e3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>uint32_t</type>
         <definition>uint32_t DL_Flash_eraseBank</definition>
-        <argsstring>(uint32_t flashAddr)</argsstring>
+        <argsstring>(uint32_t flashAddr, const DL_FLASH_EraseProgramParams *paramsPtr)</argsstring>
         <name>DL_Flash_eraseBank</name>
         <param>
           <type>uint32_t</type>
           <declname>flashAddr</declname>
         </param>
+        <param>
+          <type>const <ref refid="structDL__FLASH__EraseProgramParams" kindref="compound">DL_FLASH_EraseProgramParams</ref> *</type>
+          <declname>paramsPtr</declname>
+        </param>
         <briefdescription>
 <para>Performs bank erase of the given bank address. </para>
         </briefdescription>
         <detaileddescription>
-<para>This function erases an entire flash bank at the specified address. The function validates the address to ensure it is bank-aligned and not in the active bank . It acquires the flash semaphore, unprotects the memory, performs the erase operation, and releases the semaphore before returning.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">flashAddr</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The flash bank memory address (must be bank-aligned)</para>
+<para>The flash bank memory address (must be bank-aligned) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">paramsPtr</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to initialisation parameters</para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -32,40 +78,49 @@
 </listitem><listitem><para>DL_FLASH_ADDR_INVALID: Address is not in Flash</para>
 </listitem><listitem><para>DL_FLASH_ADDR_INVALID_BANK: Address is not bank-aligned</para>
 </listitem><listitem><para>DL_FLASH_COMMAND_FAIL_ERASE: Erase command failed</para>
-</listitem><listitem><para>DL_FLASH_COMMAND_FAIL_BLANK_VERIFY: Blank verify failed after erase</para>
+</listitem><listitem><para>DL_FLASH_COMMAND_FAIL_BLANK_VERIFY: Blank verify failed after erase (only when doVerify != 0)</para>
 </listitem></itemizedlist>
 </para>
 </simplesect>
-<simplesect kind="note"><para>This API should not be called for active flash banks (Bank 0 is protected) </para>
-</simplesect>
-<simplesect kind="note"><para>This API sets all main memory of the given bank to unprotected from erase/program </para>
+<simplesect kind="note"><para>The FRI cache is automatically flushed after operation </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" line="166" column="10" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.c" bodystart="41" bodyend="116" declfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" declline="166" declcolumn="10"/>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" line="186" column="10" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.c" bodystart="59" bodyend="148" declfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" declline="186" declcolumn="10"/>
       </memberdef>
-      <memberdef kind="function" id="group__DL__FLASH__AM13E230X_1ga05442ea83d5c78486b87abd6524cd88b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group__DL__FLASH__AM13E230X_1ga93a4a38374fdaf4eccd81ba798a245ab" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>uint32_t</type>
         <definition>uint32_t DL_Flash_eraseSector</definition>
-        <argsstring>(uint32_t flashAddr)</argsstring>
+        <argsstring>(uint32_t flashAddr, const DL_FLASH_EraseProgramParams *paramsPtr)</argsstring>
         <name>DL_Flash_eraseSector</name>
         <param>
           <type>uint32_t</type>
           <declname>flashAddr</declname>
         </param>
+        <param>
+          <type>const <ref refid="structDL__FLASH__EraseProgramParams" kindref="compound">DL_FLASH_EraseProgramParams</ref> *</type>
+          <declname>paramsPtr</declname>
+        </param>
         <briefdescription>
 <para>Performs sector erase of the given sector address. </para>
         </briefdescription>
         <detaileddescription>
-<para>This function erases a single flash sector at the specified address. The function validates the address to ensure it is sector-aligned and not in the active bank . It acquires the flash semaphore, unprotects the sector, performs the erase operation, and releases the semaphore before returning.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">flashAddr</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The flash sector memory address (must be sector-aligned)</para>
+<para>The flash sector memory address (must be sector-aligned) </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">paramsPtr</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to initialisation parameters</para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -74,24 +129,22 @@
 </listitem><listitem><para>DL_FLASH_ADDR_INVALID: Address is not in Flash</para>
 </listitem><listitem><para>DL_FLASH_ADDR_INVALID_SECTOR: Address is not sector-aligned</para>
 </listitem><listitem><para>DL_FLASH_COMMAND_FAIL_ERASE: Erase command failed</para>
-</listitem><listitem><para>DL_FLASH_COMMAND_FAIL_BLANK_VERIFY: Blank verify failed after erase</para>
+</listitem><listitem><para>DL_FLASH_COMMAND_FAIL_BLANK_VERIFY: Blank verify failed after erase (only when doVerify != 0)</para>
 </listitem></itemizedlist>
 </para>
 </simplesect>
-<simplesect kind="note"><para>This API should not be called for active flash banks (Bank 0 is protected) </para>
-</simplesect>
-<simplesect kind="note"><para>This API unprotects the specified sector for erase operation </para>
+<simplesect kind="note"><para>The FRI cache is automatically flushed after operation </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" line="188" column="10" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.c" bodystart="118" bodyend="192" declfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" declline="188" declcolumn="10"/>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" line="203" column="10" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.c" bodystart="150" bodyend="238" declfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" declline="203" declcolumn="10"/>
       </memberdef>
-      <memberdef kind="function" id="group__DL__FLASH__AM13E230X_1ga9f146b2a7d62bbce04eeca74183ca7ef" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="group__DL__FLASH__AM13E230X_1ga1e6ea5ffed4507fa2cea19f3959a97c9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>uint32_t</type>
         <definition>uint32_t DL_Flash_program</definition>
-        <argsstring>(uint32_t flashAddr, uint8_t *buffer, uint32_t sizeInBytes)</argsstring>
+        <argsstring>(uint32_t flashAddr, uint8_t *buffer, uint32_t sizeInBytes, const DL_FLASH_EraseProgramParams *paramsPtr)</argsstring>
         <name>DL_Flash_program</name>
         <param>
           <type>uint32_t</type>
@@ -105,11 +158,14 @@
           <type>uint32_t</type>
           <declname>sizeInBytes</declname>
         </param>
+        <param>
+          <type>const <ref refid="structDL__FLASH__EraseProgramParams" kindref="compound">DL_FLASH_EraseProgramParams</ref> *</type>
+          <declname>paramsPtr</declname>
+        </param>
         <briefdescription>
 <para>Programs the given buffer at the supplied address with automatic ECC generation. </para>
         </briefdescription>
         <detaileddescription>
-<para>This function programs flash memory starting from the specified address with the provided data. It automatically handles 128-bit (16-byte), 64-bit (8-byte), and smaller writes with padding. ECC codes are automatically generated for all writes. The function validates all input parameters, acquires the flash semaphore, performs the programming and verification operations, and releases the semaphore before returning.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername direction="in">flashAddr</parametername>
@@ -131,7 +187,15 @@
 <parametername direction="in">sizeInBytes</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The number of bytes to be programmed</para>
+<para>The number of bytes to be programmed </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">paramsPtr</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to initialisation parameters</para>
 </parameterdescription>
 </parameteritem>
 </parameterlist>
@@ -142,23 +206,21 @@
 </listitem><listitem><para>DL_FLASH_INVALID_BUFFER: Buffer pointer is NULL</para>
 </listitem><listitem><para>DL_FLASH_INVALID_NUMBYTES: Invalid byte count (zero or exceeds bank boundary)</para>
 </listitem><listitem><para>DL_FLASH_COMMAND_FAIL_PROGRAM: Program command failed</para>
-</listitem><listitem><para>DL_FLASH_COMMAND_FAIL_READ_VERIFY: Read verify command failed</para>
+</listitem><listitem><para>DL_FLASH_COMMAND_FAIL_READ_VERIFY: Read verify command failed (only when doVerify != 0)</para>
 </listitem></itemizedlist>
 </para>
-</simplesect>
-<simplesect kind="note"><para>This API should not be called for active flash banks </para>
 </simplesect>
 <simplesect kind="note"><para>The address must be 8-byte aligned for ECC generation </para>
 </simplesect>
 <simplesect kind="note"><para>Data less than 8 bytes will be padded with 0xFF to complete the 8-byte write </para>
 </simplesect>
-<simplesect kind="note"><para>The function uses 128-bit writes when possible, then 64-bit writes for remaining data </para>
+<simplesect kind="note"><para>The FRI cache is automatically disabled before programming and re-enabled afterwards </para>
 </simplesect>
 </para>
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" line="217" column="10" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.c" bodystart="194" bodyend="385" declfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" declline="217" declcolumn="10"/>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" line="226" column="10" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.c" bodystart="240" bodyend="481" declfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" declline="226" declcolumn="10"/>
       </memberdef>
     </sectiondef>
     <sectiondef kind="define">
@@ -318,6 +380,18 @@
         </inbodydescription>
         <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" line="127" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" bodystart="127" bodyend="-1"/>
       </memberdef>
+      <memberdef kind="define" id="group__DL__FLASH__AM13E230X_1ga976c6a26eddead0ed1ca5a340458dba0" prot="public" static="no">
+        <name>DL_FLASH_INVALID_PARAMS</name>
+        <initializer>(0xEU)</initializer>
+        <briefdescription>
+<para>The params pointer is a NULL pointer. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" line="132" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" bodystart="132" bodyend="-1"/>
+      </memberdef>
       <memberdef kind="define" id="group__DL__FLASH__AM13E230X_1ga7ff95551ae5ee29476e51e4f4f867a41" prot="public" static="no">
         <name>DL_FLASH_ADDR_INVALID</name>
         <initializer>(0xAU)</initializer>
@@ -328,7 +402,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" line="132" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" bodystart="132" bodyend="-1"/>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" line="137" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" bodystart="137" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group__DL__FLASH__AM13E230X_1ga594ee4b92e599cab48d80e1a8ba826b6" prot="public" static="no">
         <name>DL_FLASH_ADDR_NONMAIN</name>
@@ -340,7 +414,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" line="136" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" bodystart="136" bodyend="-1"/>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" line="141" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" bodystart="141" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group__DL__FLASH__AM13E230X_1gaf964fa20ad7d4c88ff530493365ef55c" prot="public" static="no">
         <name>DL_FLASH_SEM_ACQ_FAIL</name>
@@ -352,7 +426,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" line="140" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" bodystart="140" bodyend="-1"/>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" line="145" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" bodystart="145" bodyend="-1"/>
       </memberdef>
       <memberdef kind="define" id="group__DL__FLASH__AM13E230X_1ga0c386eb3c2f3340c698a59abbc6e7c5f" prot="public" static="no">
         <name>DL_FLASH_SEM_REL_FAIL</name>
@@ -364,7 +438,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" line="144" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" bodystart="144" bodyend="-1"/>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" line="149" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/driverlib/am13e230x/dl_flash.h" bodystart="149" bodyend="-1"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

@@ -1,6 +1,6 @@
 
 /*
- * Copyright (c) 2024, Texas Instruments Incorporated
+ * Copyright (c) 2026, Texas Instruments Incorporated
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -34,10 +34,28 @@
 #include <stddef.h>
 #include "dl_flashctl.h"
 #include "dl_flash.h"
+#include "dl_fri.h"
 
 static uint32_t DL_Flash_getRegion(uint32_t addr);
 
-uint32_t DL_Flash_eraseBank(uint32_t flashAddr)
+uint32_t DL_Flash_EraseProgramParamsSetDefault(DL_FLASH_EraseProgramParams *paramsPtr)
+{
+    uint32_t failStatus = DL_FLASH_SUCCESS;
+
+    if (paramsPtr == NULL)
+    {
+        failStatus = DL_FLASH_INVALID_PARAMS;
+    }
+
+    if (failStatus == DL_FLASH_SUCCESS)
+    {
+        paramsPtr->doVerify = 0U;
+    }
+
+    return failStatus;
+}
+
+uint32_t DL_Flash_eraseBank(uint32_t flashAddr, const DL_FLASH_EraseProgramParams *paramsPtr)
 {
     DL_FLASHCTL_COMMAND_STATUS cmdStatus  = DL_FLASHCTL_COMMAND_STATUS_FAILED;
     uint32_t                   failStatus = DL_FLASH_SUCCESS;
@@ -63,6 +81,15 @@ uint32_t DL_Flash_eraseBank(uint32_t flashAddr)
         }
     }
 
+    /* Validate params pointer */
+    if (failStatus == DL_FLASH_SUCCESS)
+    {
+        if (paramsPtr == NULL)
+        {
+            failStatus = DL_FLASH_INVALID_PARAMS;
+        }
+    }
+
     /* Acquire flash semaphore before performing erase */
     if (failStatus == DL_FLASH_SUCCESS)
     {
@@ -85,7 +112,8 @@ uint32_t DL_Flash_eraseBank(uint32_t flashAddr)
         {
             failStatus = DL_FLASH_COMMAND_FAIL_ERASE;
         }
-        else
+
+        if ((failStatus == DL_FLASH_SUCCESS) && (paramsPtr->doVerify != 0U))
         {
             /* Perform blank verify on the entire bank in 128-bit (16-byte) chunks */
             uint32_t currentAddr = flashAddr;
@@ -104,6 +132,10 @@ uint32_t DL_Flash_eraseBank(uint32_t flashAddr)
             }
         }
 
+        /* Disable then re-enable FRI cache to flush stale entries after erase */
+        DL_FRI_disableCache();
+        DL_FRI_enableCache();
+
         relStatus = DL_FlashCTL_releaseFlashSemaphore();
         if ((failStatus == DL_FLASH_SUCCESS) && (relStatus != DL_FLASH_SUCCESS))
         {
@@ -114,7 +146,7 @@ uint32_t DL_Flash_eraseBank(uint32_t flashAddr)
     return failStatus;
 }
 
-uint32_t DL_Flash_eraseSector(uint32_t flashAddr)
+uint32_t DL_Flash_eraseSector(uint32_t flashAddr, const DL_FLASH_EraseProgramParams *paramsPtr)
 {
     DL_FLASHCTL_COMMAND_STATUS cmdStatus  = DL_FLASHCTL_COMMAND_STATUS_FAILED;
     uint32_t                   failStatus = DL_FLASH_SUCCESS;
@@ -140,6 +172,15 @@ uint32_t DL_Flash_eraseSector(uint32_t flashAddr)
         }
     }
 
+    /* Validate params pointer */
+    if (failStatus == DL_FLASH_SUCCESS)
+    {
+        if (paramsPtr == NULL)
+        {
+            failStatus = DL_FLASH_INVALID_PARAMS;
+        }
+    }
+
     /* Acquire flash semaphore before performing erase */
     if (failStatus == DL_FLASH_SUCCESS)
     {
@@ -161,7 +202,8 @@ uint32_t DL_Flash_eraseSector(uint32_t flashAddr)
         {
             failStatus = DL_FLASH_COMMAND_FAIL_ERASE;
         }
-        else
+
+        if ((failStatus == DL_FLASH_SUCCESS) && (paramsPtr->doVerify != 0U))
         {
             /* Perform blank verify on the entire sector in 128-bit (16-byte) chunks */
             uint32_t currentAddr = flashAddr;
@@ -180,6 +222,10 @@ uint32_t DL_Flash_eraseSector(uint32_t flashAddr)
             }
         }
 
+        /* Disable then re-enable FRI cache to flush stale entries after erase */
+        DL_FRI_disableCache();
+        DL_FRI_enableCache();
+
         relStatus = DL_FlashCTL_releaseFlashSemaphore();
         if ((failStatus == DL_FLASH_SUCCESS) && (relStatus != DL_FLASH_SUCCESS))
         {
@@ -190,7 +236,8 @@ uint32_t DL_Flash_eraseSector(uint32_t flashAddr)
     return failStatus;
 }
 
-uint32_t DL_Flash_program(uint32_t flashAddr, uint8_t *buffer, uint32_t sizeInBytes)
+uint32_t DL_Flash_program(uint32_t flashAddr, uint8_t *buffer, uint32_t sizeInBytes,
+                          const DL_FLASH_EraseProgramParams *paramsPtr)
 {
     uint32_t bytesRemaining = sizeInBytes;
     uint32_t byteOffset     = 0U;
@@ -201,10 +248,10 @@ uint32_t DL_Flash_program(uint32_t flashAddr, uint8_t *buffer, uint32_t sizeInBy
     uint32_t                   relStatus  = DL_FLASH_SUCCESS;
     uint32_t                   region;
 
-    /* Validate flash address (128-bit alignment for ECC generation) */
+    /* Validate flash address (8-byte / 64-bit alignment required for ECC generation) */
     if (failStatus == DL_FLASH_SUCCESS)
     {
-        if ((flashAddr % 16U) != 0U)
+        if ((flashAddr % 8U) != 0U)
         {
             failStatus = DL_FLASH_ADDR_INVALID_ALIGN;
         }
@@ -216,6 +263,15 @@ uint32_t DL_Flash_program(uint32_t flashAddr, uint8_t *buffer, uint32_t sizeInBy
         if (buffer == NULL)
         {
             failStatus = DL_FLASH_INVALID_BUFFER;
+        }
+    }
+
+    /* Validate params pointer */
+    if (failStatus == DL_FLASH_SUCCESS)
+    {
+        if (paramsPtr == NULL)
+        {
+            failStatus = DL_FLASH_INVALID_PARAMS;
         }
     }
 
@@ -248,130 +304,170 @@ uint32_t DL_Flash_program(uint32_t flashAddr, uint8_t *buffer, uint32_t sizeInBy
 
     if (failStatus == DL_FLASH_SUCCESS)
     {
-        /* Program 128-bit chunks (16 bytes at a time) while possible */
-        while (bytesRemaining >= 16U)
+        uint32_t paddedBuffer128[4]; /* 16 bytes for 128-bit padded write */
+        uint32_t j;
+
+        while ((bytesRemaining > 0U) && (failStatus == DL_FLASH_SUCCESS))
         {
-            /* Clear status */
-            DL_FlashCTL_executeClearStatus(NVMNW);
-
-            /* Disable protection masks */
-            DL_FlashCTL_unprotectSector(NVMNW, flashAddr, (DL_FLASHCTL_REGION_SELECT)region);
-
-            /* Program 16 bytes using 128-bit API */
-            cmdStatus =
-                DL_FlashCTL_programMemory128WithECCGenerated(NVMNW, flashAddr, (const uint32_t *)&buffer[byteOffset]);
-
-            if (cmdStatus != DL_FLASHCTL_COMMAND_STATUS_PASSED)
+            if ((bytesRemaining >= 8U) && ((flashAddr % 16U) == 0U))
             {
-                failStatus = DL_FLASH_COMMAND_FAIL_PROGRAM;
-            }
-            if (failStatus == DL_FLASH_SUCCESS)
-            {
-                /* Verify the programmed values */
-                cmdStatus =
-                    DL_FlashCTL_readVerify128WithECCGenerated(NVMNW, flashAddr, (const uint32_t *)&buffer[byteOffset]);
-
-                if (cmdStatus != DL_FLASHCTL_COMMAND_STATUS_PASSED)
+                /* 128-bit path: address is 16-byte aligned and at least 8 bytes remain */
+                if (bytesRemaining >= 16U)
                 {
-                    failStatus = DL_FLASH_COMMAND_FAIL_READ_VERIFY;
-                    break;
-                }
-            }
+                    /* Full 128-bit write — use source buffer directly */
+                    DL_FlashCTL_executeClearStatus(NVMNW);
+                    DL_FlashCTL_unprotectSector(NVMNW, flashAddr, (DL_FLASHCTL_REGION_SELECT)region);
 
-            flashAddr      += 16U;
-            byteOffset     += 16U;
-            bytesRemaining -= 16U;
-
-            if (failStatus != DL_FLASH_SUCCESS)
-            {
-                break;
-            }
-        }
-
-        /* Handle remaining bytes (< 16 bytes) using 64-bit API */
-        if (failStatus == DL_FLASH_SUCCESS)
-        {
-            if (bytesRemaining >= 8U)
-            {
-                /* Clear status */
-                DL_FlashCTL_executeClearStatus(NVMNW);
-
-                /* Disable protection masks */
-                DL_FlashCTL_unprotectSector(NVMNW, flashAddr, (DL_FLASHCTL_REGION_SELECT)region);
-
-                /* Program 8 bytes using 64-bit API */
-                cmdStatus = DL_FlashCTL_programMemory64WithECCGenerated(NVMNW, flashAddr,
-                                                                        (const uint32_t *)&buffer[byteOffset]);
-
-                if (cmdStatus != DL_FLASHCTL_COMMAND_STATUS_PASSED)
-                {
-                    failStatus = DL_FLASH_COMMAND_FAIL_PROGRAM;
-                }
-
-                if (failStatus == DL_FLASH_SUCCESS)
-                {
-                    /* Verify the programmed values */
-                    cmdStatus = DL_FlashCTL_readVerify64WithECCGenerated(NVMNW, flashAddr,
-                                                                         (const uint32_t *)&buffer[byteOffset]);
+                    cmdStatus = DL_FlashCTL_programMemory128WithECCGenerated(NVMNW, flashAddr,
+                                                                             (const uint32_t *)&buffer[byteOffset]);
 
                     if (cmdStatus != DL_FLASHCTL_COMMAND_STATUS_PASSED)
                     {
-                        failStatus = DL_FLASH_COMMAND_FAIL_READ_VERIFY;
+                        failStatus = DL_FLASH_COMMAND_FAIL_PROGRAM;
+                    }
+
+                    if ((failStatus == DL_FLASH_SUCCESS) && (paramsPtr->doVerify != 0U))
+                    {
+                        cmdStatus = DL_FlashCTL_readVerify128WithECCGenerated(NVMNW, flashAddr,
+                                                                              (const uint32_t *)&buffer[byteOffset]);
+
+                        if (cmdStatus != DL_FLASHCTL_COMMAND_STATUS_PASSED)
+                        {
+                            failStatus = DL_FLASH_COMMAND_FAIL_READ_VERIFY;
+                        }
+                    }
+
+                    if (failStatus == DL_FLASH_SUCCESS)
+                    {
+                        flashAddr      += 16U;
+                        byteOffset     += 16U;
+                        bytesRemaining -= 16U;
                     }
                 }
-
-                flashAddr      += 8U;
-                byteOffset     += 8U;
-                bytesRemaining -= 8U;
-            }
-        }
-
-        /* Handle remaining bytes (< 8 bytes) with padding */
-        if (failStatus == DL_FLASH_SUCCESS)
-        {
-            if (bytesRemaining > 0U)
-            {
-                uint32_t j;
-                uint8_t *dstBytes = (uint8_t *)paddedBuffer;
-
-                /* Initialize padded buffer with 0xFF at byte level */
-                for (j = 0U; j < 8U; j++)
+                else
                 {
-                    dstBytes[j] = 0xFFU;
-                }
+                    /* Partial 128-bit write (8..15 bytes): pad to 16 bytes with 0xFF */
+                    uint8_t *dstBytes128 = (uint8_t *)paddedBuffer128;
 
-                /* Copy remaining bytes from source buffer */
-                for (j = 0U; j < bytesRemaining; j++)
-                {
-                    dstBytes[j] = buffer[byteOffset + j];
-                }
+                    for (j = 0U; j < 16U; j++)
+                    {
+                        dstBytes128[j] = 0xFFU;
+                    }
+                    for (j = 0U; j < bytesRemaining; j++)
+                    {
+                        dstBytes128[j] = buffer[byteOffset + j];
+                    }
 
-                /* Clear status */
-                DL_FlashCTL_executeClearStatus(NVMNW);
+                    DL_FlashCTL_executeClearStatus(NVMNW);
+                    DL_FlashCTL_unprotectSector(NVMNW, flashAddr, (DL_FLASHCTL_REGION_SELECT)region);
 
-                /* Disable protection masks */
-                DL_FlashCTL_unprotectSector(NVMNW, flashAddr, (DL_FLASHCTL_REGION_SELECT)region);
-
-                /* Program padded data using 64-bit API */
-                cmdStatus = DL_FlashCTL_programMemory64WithECCGenerated(NVMNW, flashAddr, paddedBuffer);
-
-                if (cmdStatus != DL_FLASHCTL_COMMAND_STATUS_PASSED)
-                {
-                    failStatus = DL_FLASH_COMMAND_FAIL_PROGRAM;
-                }
-
-                if (failStatus == DL_FLASH_SUCCESS)
-                {
-                    /* Verify the programmed values */
-                    cmdStatus = DL_FlashCTL_readVerify64WithECCGenerated(NVMNW, flashAddr, paddedBuffer);
+                    cmdStatus = DL_FlashCTL_programMemory128WithECCGenerated(NVMNW, flashAddr, paddedBuffer128);
 
                     if (cmdStatus != DL_FLASHCTL_COMMAND_STATUS_PASSED)
                     {
-                        failStatus = DL_FLASH_COMMAND_FAIL_READ_VERIFY;
+                        failStatus = DL_FLASH_COMMAND_FAIL_PROGRAM;
+                    }
+
+                    if ((failStatus == DL_FLASH_SUCCESS) && (paramsPtr->doVerify != 0U))
+                    {
+                        cmdStatus = DL_FlashCTL_readVerify128WithECCGenerated(NVMNW, flashAddr, paddedBuffer128);
+
+                        if (cmdStatus != DL_FLASHCTL_COMMAND_STATUS_PASSED)
+                        {
+                            failStatus = DL_FLASH_COMMAND_FAIL_READ_VERIFY;
+                        }
+                    }
+
+                    if (failStatus == DL_FLASH_SUCCESS)
+                    {
+                        flashAddr      += bytesRemaining;
+                        byteOffset     += bytesRemaining;
+                        bytesRemaining  = 0U;
+                    }
+                }
+            }
+            else
+            {
+                /* 64-bit path: address is not 16-byte aligned, or fewer than 8 bytes remain */
+                if (bytesRemaining >= 8U)
+                {
+                    /* Full 64-bit write — use source buffer directly */
+                    DL_FlashCTL_executeClearStatus(NVMNW);
+                    DL_FlashCTL_unprotectSector(NVMNW, flashAddr, (DL_FLASHCTL_REGION_SELECT)region);
+
+                    cmdStatus = DL_FlashCTL_programMemory64WithECCGenerated(NVMNW, flashAddr,
+                                                                            (const uint32_t *)&buffer[byteOffset]);
+
+                    if (cmdStatus != DL_FLASHCTL_COMMAND_STATUS_PASSED)
+                    {
+                        failStatus = DL_FLASH_COMMAND_FAIL_PROGRAM;
+                    }
+
+                    if ((failStatus == DL_FLASH_SUCCESS) && (paramsPtr->doVerify != 0U))
+                    {
+                        cmdStatus = DL_FlashCTL_readVerify64WithECCGenerated(NVMNW, flashAddr,
+                                                                             (const uint32_t *)&buffer[byteOffset]);
+
+                        if (cmdStatus != DL_FLASHCTL_COMMAND_STATUS_PASSED)
+                        {
+                            failStatus = DL_FLASH_COMMAND_FAIL_READ_VERIFY;
+                        }
+                    }
+
+                    if (failStatus == DL_FLASH_SUCCESS)
+                    {
+                        flashAddr      += 8U;
+                        byteOffset     += 8U;
+                        bytesRemaining -= 8U;
+                    }
+                }
+                else
+                {
+                    /* Partial 64-bit write (< 8 bytes): pad to 8 bytes with 0xFF */
+                    uint8_t *dstBytes = (uint8_t *)paddedBuffer;
+
+                    for (j = 0U; j < 8U; j++)
+                    {
+                        dstBytes[j] = 0xFFU;
+                    }
+                    for (j = 0U; j < bytesRemaining; j++)
+                    {
+                        dstBytes[j] = buffer[byteOffset + j];
+                    }
+
+                    DL_FlashCTL_executeClearStatus(NVMNW);
+                    DL_FlashCTL_unprotectSector(NVMNW, flashAddr, (DL_FLASHCTL_REGION_SELECT)region);
+
+                    cmdStatus = DL_FlashCTL_programMemory64WithECCGenerated(NVMNW, flashAddr, paddedBuffer);
+
+                    if (cmdStatus != DL_FLASHCTL_COMMAND_STATUS_PASSED)
+                    {
+                        failStatus = DL_FLASH_COMMAND_FAIL_PROGRAM;
+                    }
+
+                    if ((failStatus == DL_FLASH_SUCCESS) && (paramsPtr->doVerify != 0U))
+                    {
+                        cmdStatus = DL_FlashCTL_readVerify64WithECCGenerated(NVMNW, flashAddr, paddedBuffer);
+
+                        if (cmdStatus != DL_FLASHCTL_COMMAND_STATUS_PASSED)
+                        {
+                            failStatus = DL_FLASH_COMMAND_FAIL_READ_VERIFY;
+                        }
+                    }
+
+                    if (failStatus == DL_FLASH_SUCCESS)
+                    {
+                        flashAddr      += bytesRemaining;
+                        byteOffset     += bytesRemaining;
+                        bytesRemaining  = 0U;
                     }
                 }
             }
         }
+
+        /* Disable then re-enable FRI cache to flush stale entries after programming */
+        DL_FRI_disableCache();
+        DL_FRI_enableCache();
 
         relStatus = DL_FlashCTL_releaseFlashSemaphore();
         if ((failStatus == DL_FLASH_SUCCESS) && (relStatus != DL_FLASH_SUCCESS))

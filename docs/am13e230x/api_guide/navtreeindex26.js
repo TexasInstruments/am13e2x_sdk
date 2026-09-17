@@ -1,5 +1,9 @@
 var NAVTREEINDEX26 =
 {
+"structDL__Timer__CompareConfig.html#ab60eefd336427d464e21087918520a4d":[2,3,23,4,1],
+"structDL__Timer__CompareConfig.html#addc91e62a4bf22be31bff8ae8ea0d635":[2,3,23,4,2],
+"structDL__Timer__CompareConfig.html#af76397483a526ed6c8ee121fe9f66028":[2,3,23,4,4],
+"structDL__Timer__PWMConfig.html":[2,3,23,5],
 "structDL__Timer__PWMConfig.html#a08d1a64d0b67f19a602ef97da13c5a4c":[2,3,23,5,0],
 "structDL__Timer__PWMConfig.html#a45994360c3017a7e6cafdeded646cacd":[2,3,23,5,2],
 "structDL__Timer__PWMConfig.html#a6ae0abc6d9f987c59bc2ecb517c102b1":[2,3,23,5,1],
@@ -245,9 +249,5 @@ var NAVTREEINDEX26 =
 "structUart__Hal__InstanceType.html#ac58c0cb9e4ab768b1c498d0e80e32bb2":[2,4,3,3,13],
 "structUart__Hal__InstanceType.html#aca186114c8938f882f7aee4600582525":[2,4,3,3,6],
 "structUart__Hal__InstanceType.html#ad2b70f57d094734956aa5593a6f03c8a":[2,4,3,3,8],
-"structUart__Hal__InstanceType.html#aeda8cceb74f4d108a5020e01b856e2dd":[2,4,3,3,11],
-"structUart__Hal__InstanceType.html#aeecc32e2283eb2691e7c8c39b5caba91":[2,4,3,3,1],
-"structUart__Hal__RxStatusType.html":[2,4,3,1],
-"structUart__Hal__RxStatusType.html#a0d3ce3fc49fbafee76c1ca06b90a8fe5":[2,4,3,1,1],
-"structUart__Hal__RxStatusType.html#a8dc3ccc47e1b753d785a09a90de0186e":[2,4,3,1,4]
+"structUart__Hal__InstanceType.html#aeda8cceb74f4d108a5020e01b856e2dd":[2,4,3,3,11]
 };

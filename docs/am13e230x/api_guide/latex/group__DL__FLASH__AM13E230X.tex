@@ -1,5 +1,10 @@
 \doxysubsection{Driverlib FLASH API}
 \hypertarget{group__DL__FLASH__AM13E230X}{}\label{group__DL__FLASH__AM13E230X}\index{Driverlib FLASH API@{Driverlib FLASH API}}
+\doxysubsubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structDL__FLASH__EraseProgramParams}{DL\+\_\+\+FLASH\+\_\+\+Erase\+Program\+Params}}
+\begin{DoxyCompactList}\small\item\em Flash driverlib initialisation parameters. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsubsection*{Macros}
 \begin{DoxyCompactItemize}
 \item 
@@ -42,6 +47,9 @@
 \Hypertarget{group__DL__FLASH__AM13E230X_ga0af063ab49a045a5b0b0b99160b4964a}\label{group__DL__FLASH__AM13E230X_ga0af063ab49a045a5b0b0b99160b4964a} 
 \#define {\bfseries DL\+\_\+\+FLASH\+\_\+\+INVALID\+\_\+\+NUMBYTES}~(0x9U)
 \begin{DoxyCompactList}\small\item\em The number of bytes to be programmed is either zero or exceeds bank boundaries. \end{DoxyCompactList}\item 
+\Hypertarget{group__DL__FLASH__AM13E230X_ga976c6a26eddead0ed1ca5a340458dba0}\label{group__DL__FLASH__AM13E230X_ga976c6a26eddead0ed1ca5a340458dba0} 
+\#define {\bfseries DL\+\_\+\+FLASH\+\_\+\+INVALID\+\_\+\+PARAMS}~(0x\+EU)
+\begin{DoxyCompactList}\small\item\em The params pointer is a NULL pointer. \end{DoxyCompactList}\item 
 \Hypertarget{group__DL__FLASH__AM13E230X_ga7ff95551ae5ee29476e51e4f4f867a41}\label{group__DL__FLASH__AM13E230X_ga7ff95551ae5ee29476e51e4f4f867a41} 
 \#define {\bfseries DL\+\_\+\+FLASH\+\_\+\+ADDR\+\_\+\+INVALID}~(0x\+AU)
 \begin{DoxyCompactList}\small\item\em The Flash address is not in Flash memory region. \end{DoxyCompactList}\item 
@@ -57,11 +65,13 @@
 \doxysubsubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-uint32\+\_\+t \mbox{\hyperlink{group__DL__FLASH__AM13E230X_ga471aaa547e8f009bc92fd01a8a84cf34}{DL\+\_\+\+Flash\+\_\+erase\+Bank}} (uint32\+\_\+t flash\+Addr)
+uint32\+\_\+t \mbox{\hyperlink{group__DL__FLASH__AM13E230X_ga7ce7732da019ac27b19302ac4eb9c34d}{DL\+\_\+\+Flash\+\_\+\+Erase\+Program\+Params\+Set\+Default}} (\mbox{\hyperlink{structDL__FLASH__EraseProgramParams}{DL\+\_\+\+FLASH\+\_\+\+Erase\+Program\+Params}} \texorpdfstring{$\ast$}{*}params\+Ptr)
+\begin{DoxyCompactList}\small\item\em Initialises the \doxylink{structDL__FLASH__EraseProgramParams}{DL\+\_\+\+FLASH\+\_\+\+Erase\+Program\+Params} structure to default values. \end{DoxyCompactList}\item 
+uint32\+\_\+t \mbox{\hyperlink{group__DL__FLASH__AM13E230X_ga8cba7ab1b1adda86534cdbb8b79381e3}{DL\+\_\+\+Flash\+\_\+erase\+Bank}} (uint32\+\_\+t flash\+Addr, const \mbox{\hyperlink{structDL__FLASH__EraseProgramParams}{DL\+\_\+\+FLASH\+\_\+\+Erase\+Program\+Params}} \texorpdfstring{$\ast$}{*}params\+Ptr)
 \begin{DoxyCompactList}\small\item\em Performs bank erase of the given bank address. \end{DoxyCompactList}\item 
-uint32\+\_\+t \mbox{\hyperlink{group__DL__FLASH__AM13E230X_ga05442ea83d5c78486b87abd6524cd88b}{DL\+\_\+\+Flash\+\_\+erase\+Sector}} (uint32\+\_\+t flash\+Addr)
+uint32\+\_\+t \mbox{\hyperlink{group__DL__FLASH__AM13E230X_ga93a4a38374fdaf4eccd81ba798a245ab}{DL\+\_\+\+Flash\+\_\+erase\+Sector}} (uint32\+\_\+t flash\+Addr, const \mbox{\hyperlink{structDL__FLASH__EraseProgramParams}{DL\+\_\+\+FLASH\+\_\+\+Erase\+Program\+Params}} \texorpdfstring{$\ast$}{*}params\+Ptr)
 \begin{DoxyCompactList}\small\item\em Performs sector erase of the given sector address. \end{DoxyCompactList}\item 
-uint32\+\_\+t \mbox{\hyperlink{group__DL__FLASH__AM13E230X_ga9f146b2a7d62bbce04eeca74183ca7ef}{DL\+\_\+\+Flash\+\_\+program}} (uint32\+\_\+t flash\+Addr, uint8\+\_\+t \texorpdfstring{$\ast$}{*}buffer, uint32\+\_\+t size\+In\+Bytes)
+uint32\+\_\+t \mbox{\hyperlink{group__DL__FLASH__AM13E230X_ga1e6ea5ffed4507fa2cea19f3959a97c9}{DL\+\_\+\+Flash\+\_\+program}} (uint32\+\_\+t flash\+Addr, uint8\+\_\+t \texorpdfstring{$\ast$}{*}buffer, uint32\+\_\+t size\+In\+Bytes, const \mbox{\hyperlink{structDL__FLASH__EraseProgramParams}{DL\+\_\+\+FLASH\+\_\+\+Erase\+Program\+Params}} \texorpdfstring{$\ast$}{*}params\+Ptr)
 \begin{DoxyCompactList}\small\item\em Programs the given buffer at the supplied address with automatic ECC generation. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
@@ -71,21 +81,21 @@ The module gives APIs to erase and program flash banks and sectors in the AM13\+
 Recommend users to use this API vs \doxylink{group__DL__FLASHCTL__AM13E230X}{Driverlib FLASHCTL API} 
 
 \doxysubsubsection{Function Documentation}
-\Hypertarget{group__DL__FLASH__AM13E230X_ga471aaa547e8f009bc92fd01a8a84cf34}\index{Driverlib FLASH API@{Driverlib FLASH API}!DL\_Flash\_eraseBank@{DL\_Flash\_eraseBank}}
+\Hypertarget{group__DL__FLASH__AM13E230X_ga8cba7ab1b1adda86534cdbb8b79381e3}\index{Driverlib FLASH API@{Driverlib FLASH API}!DL\_Flash\_eraseBank@{DL\_Flash\_eraseBank}}
 \index{DL\_Flash\_eraseBank@{DL\_Flash\_eraseBank}!Driverlib FLASH API@{Driverlib FLASH API}}
 \doxysubsubsubsection{\texorpdfstring{DL\_Flash\_eraseBank()}{DL\_Flash\_eraseBank()}}
-{\footnotesize\ttfamily \label{group__DL__FLASH__AM13E230X_ga471aaa547e8f009bc92fd01a8a84cf34} 
-uint32\+\_\+t DL\+\_\+\+Flash\+\_\+erase\+Bank (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{flash\+Addr}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{group__DL__FLASH__AM13E230X_ga8cba7ab1b1adda86534cdbb8b79381e3} 
+uint32\+\_\+t DL\+\_\+\+Flash\+\_\+erase\+Bank (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{flash\+Addr}{, }\item[{const \mbox{\hyperlink{structDL__FLASH__EraseProgramParams}{DL\+\_\+\+FLASH\+\_\+\+Erase\+Program\+Params}} \texorpdfstring{$\ast$}{*}}]{params\+Ptr}{}\end{DoxyParamCaption})}
 
 
 
 Performs bank erase of the given bank address. 
 
-This function erases an entire flash bank at the specified address. The function validates the address to ensure it is bank-\/aligned and not in the active bank . It acquires the flash semaphore, unprotects the memory, performs the erase operation, and releases the semaphore before returning.
-
 
 \begin{DoxyParams}[1]{Parameters}
-\mbox{\texttt{ in}}  & {\em flash\+Addr} & The flash bank memory address (must be bank-\/aligned)\\
+\mbox{\texttt{ in}}  & {\em flash\+Addr} & The flash bank memory address (must be bank-\/aligned) \\
+\hline
+\mbox{\texttt{ in}}  & {\em params\+Ptr} & Pointer to initialisation parameters\\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
@@ -95,29 +105,49 @@ uint32\+\_\+t indicating the operation status\+:
 \item DL\+\_\+\+FLASH\+\_\+\+ADDR\+\_\+\+INVALID\+: Address is not in Flash
 \item DL\+\_\+\+FLASH\+\_\+\+ADDR\+\_\+\+INVALID\+\_\+\+BANK\+: Address is not bank-\/aligned
 \item DL\+\_\+\+FLASH\+\_\+\+COMMAND\+\_\+\+FAIL\+\_\+\+ERASE\+: Erase command failed
-\item DL\+\_\+\+FLASH\+\_\+\+COMMAND\+\_\+\+FAIL\+\_\+\+BLANK\+\_\+\+VERIFY\+: Blank verify failed after erase
+\item DL\+\_\+\+FLASH\+\_\+\+COMMAND\+\_\+\+FAIL\+\_\+\+BLANK\+\_\+\+VERIFY\+: Blank verify failed after erase (only when do\+Verify != 0)
 \end{DoxyItemize}
 \end{DoxyReturn}
 \begin{DoxyNote}{Note}
-This API should not be called for active flash banks (Bank 0 is protected) 
-
-This API sets all main memory of the given bank to unprotected from erase/program 
+The FRI cache is automatically flushed after operation 
 \end{DoxyNote}
-\Hypertarget{group__DL__FLASH__AM13E230X_ga05442ea83d5c78486b87abd6524cd88b}\index{Driverlib FLASH API@{Driverlib FLASH API}!DL\_Flash\_eraseSector@{DL\_Flash\_eraseSector}}
+\Hypertarget{group__DL__FLASH__AM13E230X_ga7ce7732da019ac27b19302ac4eb9c34d}\index{Driverlib FLASH API@{Driverlib FLASH API}!DL\_Flash\_EraseProgramParamsSetDefault@{DL\_Flash\_EraseProgramParamsSetDefault}}
+\index{DL\_Flash\_EraseProgramParamsSetDefault@{DL\_Flash\_EraseProgramParamsSetDefault}!Driverlib FLASH API@{Driverlib FLASH API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_Flash\_EraseProgramParamsSetDefault()}{DL\_Flash\_EraseProgramParamsSetDefault()}}
+{\footnotesize\ttfamily \label{group__DL__FLASH__AM13E230X_ga7ce7732da019ac27b19302ac4eb9c34d} 
+uint32\+\_\+t DL\+\_\+\+Flash\+\_\+\+Erase\+Program\+Params\+Set\+Default (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structDL__FLASH__EraseProgramParams}{DL\+\_\+\+FLASH\+\_\+\+Erase\+Program\+Params}} \texorpdfstring{$\ast$}{*}}]{params\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Initialises the \doxylink{structDL__FLASH__EraseProgramParams}{DL\+\_\+\+FLASH\+\_\+\+Erase\+Program\+Params} structure to default values. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em params\+Ptr} & Pointer to the flash initialisation parameters structure\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+uint32\+\_\+t indicating the operation status\+:
+\begin{DoxyItemize}
+\item DL\+\_\+\+FLASH\+\_\+\+SUCCESS\+: Parameters initialised successfully
+\item DL\+\_\+\+FLASH\+\_\+\+INVALID\+\_\+\+PARAMS\+: params\+Ptr is NULL 
+\end{DoxyItemize}
+\end{DoxyReturn}
+\Hypertarget{group__DL__FLASH__AM13E230X_ga93a4a38374fdaf4eccd81ba798a245ab}\index{Driverlib FLASH API@{Driverlib FLASH API}!DL\_Flash\_eraseSector@{DL\_Flash\_eraseSector}}
 \index{DL\_Flash\_eraseSector@{DL\_Flash\_eraseSector}!Driverlib FLASH API@{Driverlib FLASH API}}
 \doxysubsubsubsection{\texorpdfstring{DL\_Flash\_eraseSector()}{DL\_Flash\_eraseSector()}}
-{\footnotesize\ttfamily \label{group__DL__FLASH__AM13E230X_ga05442ea83d5c78486b87abd6524cd88b} 
-uint32\+\_\+t DL\+\_\+\+Flash\+\_\+erase\+Sector (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{flash\+Addr}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{group__DL__FLASH__AM13E230X_ga93a4a38374fdaf4eccd81ba798a245ab} 
+uint32\+\_\+t DL\+\_\+\+Flash\+\_\+erase\+Sector (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{flash\+Addr}{, }\item[{const \mbox{\hyperlink{structDL__FLASH__EraseProgramParams}{DL\+\_\+\+FLASH\+\_\+\+Erase\+Program\+Params}} \texorpdfstring{$\ast$}{*}}]{params\+Ptr}{}\end{DoxyParamCaption})}
 
 
 
 Performs sector erase of the given sector address. 
 
-This function erases a single flash sector at the specified address. The function validates the address to ensure it is sector-\/aligned and not in the active bank . It acquires the flash semaphore, unprotects the sector, performs the erase operation, and releases the semaphore before returning.
-
 
 \begin{DoxyParams}[1]{Parameters}
-\mbox{\texttt{ in}}  & {\em flash\+Addr} & The flash sector memory address (must be sector-\/aligned)\\
+\mbox{\texttt{ in}}  & {\em flash\+Addr} & The flash sector memory address (must be sector-\/aligned) \\
+\hline
+\mbox{\texttt{ in}}  & {\em params\+Ptr} & Pointer to initialisation parameters\\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
@@ -127,25 +157,21 @@ uint32\+\_\+t indicating the operation status\+:
 \item DL\+\_\+\+FLASH\+\_\+\+ADDR\+\_\+\+INVALID\+: Address is not in Flash
 \item DL\+\_\+\+FLASH\+\_\+\+ADDR\+\_\+\+INVALID\+\_\+\+SECTOR\+: Address is not sector-\/aligned
 \item DL\+\_\+\+FLASH\+\_\+\+COMMAND\+\_\+\+FAIL\+\_\+\+ERASE\+: Erase command failed
-\item DL\+\_\+\+FLASH\+\_\+\+COMMAND\+\_\+\+FAIL\+\_\+\+BLANK\+\_\+\+VERIFY\+: Blank verify failed after erase
+\item DL\+\_\+\+FLASH\+\_\+\+COMMAND\+\_\+\+FAIL\+\_\+\+BLANK\+\_\+\+VERIFY\+: Blank verify failed after erase (only when do\+Verify != 0)
 \end{DoxyItemize}
 \end{DoxyReturn}
 \begin{DoxyNote}{Note}
-This API should not be called for active flash banks (Bank 0 is protected) 
-
-This API unprotects the specified sector for erase operation 
+The FRI cache is automatically flushed after operation 
 \end{DoxyNote}
-\Hypertarget{group__DL__FLASH__AM13E230X_ga9f146b2a7d62bbce04eeca74183ca7ef}\index{Driverlib FLASH API@{Driverlib FLASH API}!DL\_Flash\_program@{DL\_Flash\_program}}
+\Hypertarget{group__DL__FLASH__AM13E230X_ga1e6ea5ffed4507fa2cea19f3959a97c9}\index{Driverlib FLASH API@{Driverlib FLASH API}!DL\_Flash\_program@{DL\_Flash\_program}}
 \index{DL\_Flash\_program@{DL\_Flash\_program}!Driverlib FLASH API@{Driverlib FLASH API}}
 \doxysubsubsubsection{\texorpdfstring{DL\_Flash\_program()}{DL\_Flash\_program()}}
-{\footnotesize\ttfamily \label{group__DL__FLASH__AM13E230X_ga9f146b2a7d62bbce04eeca74183ca7ef} 
-uint32\+\_\+t DL\+\_\+\+Flash\+\_\+program (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{flash\+Addr}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buffer}{, }\item[{uint32\+\_\+t}]{size\+In\+Bytes}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{group__DL__FLASH__AM13E230X_ga1e6ea5ffed4507fa2cea19f3959a97c9} 
+uint32\+\_\+t DL\+\_\+\+Flash\+\_\+program (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{flash\+Addr}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buffer}{, }\item[{uint32\+\_\+t}]{size\+In\+Bytes}{, }\item[{const \mbox{\hyperlink{structDL__FLASH__EraseProgramParams}{DL\+\_\+\+FLASH\+\_\+\+Erase\+Program\+Params}} \texorpdfstring{$\ast$}{*}}]{params\+Ptr}{}\end{DoxyParamCaption})}
 
 
 
 Programs the given buffer at the supplied address with automatic ECC generation. 
-
-This function programs flash memory starting from the specified address with the provided data. It automatically handles 128-\/bit (16-\/byte), 64-\/bit (8-\/byte), and smaller writes with padding. ECC codes are automatically generated for all writes. The function validates all input parameters, acquires the flash semaphore, performs the programming and verification operations, and releases the semaphore before returning.
 
 
 \begin{DoxyParams}[1]{Parameters}
@@ -153,7 +179,9 @@ This function programs flash memory starting from the specified address with the
 \hline
 \mbox{\texttt{ in}}  & {\em buffer} & Pointer to the data buffer to be programmed \\
 \hline
-\mbox{\texttt{ in}}  & {\em size\+In\+Bytes} & The number of bytes to be programmed\\
+\mbox{\texttt{ in}}  & {\em size\+In\+Bytes} & The number of bytes to be programmed \\
+\hline
+\mbox{\texttt{ in}}  & {\em params\+Ptr} & Pointer to initialisation parameters\\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
@@ -165,15 +193,13 @@ uint32\+\_\+t indicating the operation status\+:
 \item DL\+\_\+\+FLASH\+\_\+\+INVALID\+\_\+\+BUFFER\+: Buffer pointer is NULL
 \item DL\+\_\+\+FLASH\+\_\+\+INVALID\+\_\+\+NUMBYTES\+: Invalid byte count (zero or exceeds bank boundary)
 \item DL\+\_\+\+FLASH\+\_\+\+COMMAND\+\_\+\+FAIL\+\_\+\+PROGRAM\+: Program command failed
-\item DL\+\_\+\+FLASH\+\_\+\+COMMAND\+\_\+\+FAIL\+\_\+\+READ\+\_\+\+VERIFY\+: Read verify command failed
+\item DL\+\_\+\+FLASH\+\_\+\+COMMAND\+\_\+\+FAIL\+\_\+\+READ\+\_\+\+VERIFY\+: Read verify command failed (only when do\+Verify != 0)
 \end{DoxyItemize}
 \end{DoxyReturn}
 \begin{DoxyNote}{Note}
-This API should not be called for active flash banks 
-
 The address must be 8-\/byte aligned for ECC generation 
 
 Data less than 8 bytes will be padded with 0x\+FF to complete the 8-\/byte write 
 
-The function uses 128-\/bit writes when possible, then 64-\/bit writes for remaining data 
+The FRI cache is automatically disabled before programming and re-\/enabled afterwards 
 \end{DoxyNote}

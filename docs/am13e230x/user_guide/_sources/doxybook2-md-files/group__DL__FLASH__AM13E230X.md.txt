@@ -4,13 +4,20 @@
 
  [More...](#detailed-description)
 
+## Structures
+
+|                | Name           |
+| -------------- | -------------- |
+| struct | **[DL_FLASH_EraseProgramParams](structDL__FLASH__EraseProgramParams.md)** <br>Flash driverlib initialisation parameters.  |
+
 ## Functions
 
 |                | Name           |
 | -------------- | -------------- |
-| uint32_t | **[DL_Flash_eraseBank](group__DL__FLASH__AM13E230X.md#function-dl-flash-erasebank)**(uint32_t flashAddr)<br>Performs bank erase of the given bank address.  |
-| uint32_t | **[DL_Flash_eraseSector](group__DL__FLASH__AM13E230X.md#function-dl-flash-erasesector)**(uint32_t flashAddr)<br>Performs sector erase of the given sector address.  |
-| uint32_t | **[DL_Flash_program](group__DL__FLASH__AM13E230X.md#function-dl-flash-program)**(uint32_t flashAddr, uint8_t * buffer, uint32_t sizeInBytes)<br>Programs the given buffer at the supplied address with automatic ECC generation.  |
+| uint32_t | **[DL_Flash_EraseProgramParamsSetDefault](group__DL__FLASH__AM13E230X.md#function-dl-flash-eraseprogramparamssetdefault)**([DL_FLASH_EraseProgramParams](structDL__FLASH__EraseProgramParams.md) * paramsPtr)<br>Initialises the [DL_FLASH_EraseProgramParams](structDL__FLASH__EraseProgramParams.md) structure to default values.  |
+| uint32_t | **[DL_Flash_eraseBank](group__DL__FLASH__AM13E230X.md#function-dl-flash-erasebank)**(uint32_t flashAddr, const [DL_FLASH_EraseProgramParams](structDL__FLASH__EraseProgramParams.md) * paramsPtr)<br>Performs bank erase of the given bank address.  |
+| uint32_t | **[DL_Flash_eraseSector](group__DL__FLASH__AM13E230X.md#function-dl-flash-erasesector)**(uint32_t flashAddr, const [DL_FLASH_EraseProgramParams](structDL__FLASH__EraseProgramParams.md) * paramsPtr)<br>Performs sector erase of the given sector address.  |
+| uint32_t | **[DL_Flash_program](group__DL__FLASH__AM13E230X.md#function-dl-flash-program)**(uint32_t flashAddr, uint8_t * buffer, uint32_t sizeInBytes, const [DL_FLASH_EraseProgramParams](structDL__FLASH__EraseProgramParams.md) * paramsPtr)<br>Programs the given buffer at the supplied address with automatic ECC generation.  |
 
 ## Defines
 
@@ -29,6 +36,7 @@
 |  | **[DL_FLASH_COMMAND_FAIL_BLANK_VERIFY](group__DL__FLASH__AM13E230X.md#define-dl-flash-command-fail-blank-verify)** <br>Failure in execution of Blank Verify command.  |
 |  | **[DL_FLASH_INVALID_BUFFER](group__DL__FLASH__AM13E230X.md#define-dl-flash-invalid-buffer)** <br>The programming buffer is a NULL pointer.  |
 |  | **[DL_FLASH_INVALID_NUMBYTES](group__DL__FLASH__AM13E230X.md#define-dl-flash-invalid-numbytes)** <br>The number of bytes to be programmed is either zero or exceeds bank boundaries.  |
+|  | **[DL_FLASH_INVALID_PARAMS](group__DL__FLASH__AM13E230X.md#define-dl-flash-invalid-params)** <br>The params pointer is a NULL pointer.  |
 |  | **[DL_FLASH_ADDR_INVALID](group__DL__FLASH__AM13E230X.md#define-dl-flash-addr-invalid)** <br>The Flash address is not in Flash memory region.  |
 |  | **[DL_FLASH_ADDR_NONMAIN](group__DL__FLASH__AM13E230X.md#define-dl-flash-addr-nonmain)** <br>The Flash address is in non main Flash memory region.  |
 |  | **[DL_FLASH_SEM_ACQ_FAIL](group__DL__FLASH__AM13E230X.md#define-dl-flash-sem-acq-fail)** <br>The acquire flash semaphore failed.  |
@@ -44,11 +52,32 @@ Recommend users to use this API vs [Driverlib FLASHCTL API](group__DL__FLASHCTL_
 
 ## Functions Documentation
 
+### function DL_Flash_EraseProgramParamsSetDefault
+
+```
+uint32_t DL_Flash_EraseProgramParamsSetDefault(
+    DL_FLASH_EraseProgramParams * paramsPtr
+)
+```
+
+Initialises the [DL_FLASH_EraseProgramParams](structDL__FLASH__EraseProgramParams.md) structure to default values. 
+
+**Parameters**: 
+
+  * **paramsPtr** Pointer to the flash initialisation parameters structure
+
+
+**Return**: uint32_t indicating the operation status:
+
+* DL_FLASH_SUCCESS: Parameters initialised successfully
+* DL_FLASH_INVALID_PARAMS: paramsPtr is NULL 
+
 ### function DL_Flash_eraseBank
 
 ```
 uint32_t DL_Flash_eraseBank(
-    uint32_t flashAddr
+    uint32_t flashAddr,
+    const DL_FLASH_EraseProgramParams * paramsPtr
 )
 ```
 
@@ -56,7 +85,8 @@ Performs bank erase of the given bank address.
 
 **Parameters**: 
 
-  * **flashAddr** The flash bank memory address (must be bank-aligned)
+  * **flashAddr** The flash bank memory address (must be bank-aligned) 
+  * **paramsPtr** Pointer to initialisation parameters
 
 
 **Return**: uint32_t indicating the operation status:
@@ -65,22 +95,16 @@ Performs bank erase of the given bank address.
 * DL_FLASH_ADDR_INVALID: Address is not in Flash
 * DL_FLASH_ADDR_INVALID_BANK: Address is not bank-aligned
 * DL_FLASH_COMMAND_FAIL_ERASE: Erase command failed
-* DL_FLASH_COMMAND_FAIL_BLANK_VERIFY: Blank verify failed after erase
+* DL_FLASH_COMMAND_FAIL_BLANK_VERIFY: Blank verify failed after erase (only when doVerify != 0)
 
-**Note**: 
-
-  * This API should not be called for active flash banks (Bank 0 is protected) 
-  * This API sets all main memory of the given bank to unprotected from erase/program 
-
-
-This function erases an entire flash bank at the specified address. The function validates the address to ensure it is bank-aligned and not in the active bank . It acquires the flash semaphore, unprotects the memory, performs the erase operation, and releases the semaphore before returning.
-
+**Note**: The FRI cache is automatically flushed after operation 
 
 ### function DL_Flash_eraseSector
 
 ```
 uint32_t DL_Flash_eraseSector(
-    uint32_t flashAddr
+    uint32_t flashAddr,
+    const DL_FLASH_EraseProgramParams * paramsPtr
 )
 ```
 
@@ -88,7 +112,8 @@ Performs sector erase of the given sector address.
 
 **Parameters**: 
 
-  * **flashAddr** The flash sector memory address (must be sector-aligned)
+  * **flashAddr** The flash sector memory address (must be sector-aligned) 
+  * **paramsPtr** Pointer to initialisation parameters
 
 
 **Return**: uint32_t indicating the operation status:
@@ -97,16 +122,9 @@ Performs sector erase of the given sector address.
 * DL_FLASH_ADDR_INVALID: Address is not in Flash
 * DL_FLASH_ADDR_INVALID_SECTOR: Address is not sector-aligned
 * DL_FLASH_COMMAND_FAIL_ERASE: Erase command failed
-* DL_FLASH_COMMAND_FAIL_BLANK_VERIFY: Blank verify failed after erase
+* DL_FLASH_COMMAND_FAIL_BLANK_VERIFY: Blank verify failed after erase (only when doVerify != 0)
 
-**Note**: 
-
-  * This API should not be called for active flash banks (Bank 0 is protected) 
-  * This API unprotects the specified sector for erase operation 
-
-
-This function erases a single flash sector at the specified address. The function validates the address to ensure it is sector-aligned and not in the active bank . It acquires the flash semaphore, unprotects the sector, performs the erase operation, and releases the semaphore before returning.
-
+**Note**: The FRI cache is automatically flushed after operation 
 
 ### function DL_Flash_program
 
@@ -114,7 +132,8 @@ This function erases a single flash sector at the specified address. The functio
 uint32_t DL_Flash_program(
     uint32_t flashAddr,
     uint8_t * buffer,
-    uint32_t sizeInBytes
+    uint32_t sizeInBytes,
+    const DL_FLASH_EraseProgramParams * paramsPtr
 )
 ```
 
@@ -124,7 +143,8 @@ Programs the given buffer at the supplied address with automatic ECC generation.
 
   * **flashAddr** The starting flash address for the program operation (must be 8-byte aligned) 
   * **buffer** Pointer to the data buffer to be programmed 
-  * **sizeInBytes** The number of bytes to be programmed
+  * **sizeInBytes** The number of bytes to be programmed 
+  * **paramsPtr** Pointer to initialisation parameters
 
 
 **Return**: uint32_t indicating the operation status:
@@ -135,17 +155,13 @@ Programs the given buffer at the supplied address with automatic ECC generation.
 * DL_FLASH_INVALID_BUFFER: Buffer pointer is NULL
 * DL_FLASH_INVALID_NUMBYTES: Invalid byte count (zero or exceeds bank boundary)
 * DL_FLASH_COMMAND_FAIL_PROGRAM: Program command failed
-* DL_FLASH_COMMAND_FAIL_READ_VERIFY: Read verify command failed
+* DL_FLASH_COMMAND_FAIL_READ_VERIFY: Read verify command failed (only when doVerify != 0)
 
 **Note**: 
 
-  * This API should not be called for active flash banks 
   * The address must be 8-byte aligned for ECC generation 
   * Data less than 8 bytes will be padded with 0xFF to complete the 8-byte write 
-  * The function uses 128-bit writes when possible, then 64-bit writes for remaining data 
-
-
-This function programs flash memory starting from the specified address with the provided data. It automatically handles 128-bit (16-byte), 64-bit (8-byte), and smaller writes with padding. ECC codes are automatically generated for all writes. The function validates all input parameters, acquires the flash semaphore, performs the programming and verification operations, and releases the semaphore before returning.
+  * The FRI cache is automatically disabled before programming and re-enabled afterwards 
 
 
 
@@ -255,6 +271,14 @@ The programming buffer is a NULL pointer.
 ```
 
 The number of bytes to be programmed is either zero or exceeds bank boundaries. 
+
+### define DL_FLASH_INVALID_PARAMS
+
+```
+#define DL_FLASH_INVALID_PARAMS (0xEU)
+```
+
+The params pointer is a NULL pointer. 
 
 ### define DL_FLASH_ADDR_INVALID
 
