@@ -126,7 +126,6 @@ static void MX_UART5_UART_Init(void)
     huart4.Init.StopBits       = UART_STOPBITS_1;
     huart4.Init.Parity         = UART_PARITY_NONE;
     huart4.Init.Mode           = UART_MODE_TX_RX;
-    huart4.Init.HwFlowCtl      = UART_HWCONTROL_NONE;
     huart4.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
 
     if (HAL_UART_Init(&huart4) != HAL_OK)

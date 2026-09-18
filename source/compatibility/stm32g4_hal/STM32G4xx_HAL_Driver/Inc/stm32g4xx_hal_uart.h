@@ -141,17 +141,6 @@ extern "C" {
  * @}
  */
 
-/** @defgroup UART_Hardware_Flow_Control UART Hardware Flow Control
- * @{
- */
-#define UART_HWCONTROL_NONE    0x00000000U /*!< No hardware control       */
-#define UART_HWCONTROL_RTS     0x00000001U /*!< Request To Send           */
-#define UART_HWCONTROL_CTS     0x00000002U /*!< Clear To Send             */
-#define UART_HWCONTROL_RTS_CTS 0x00000003U /*!< Request and Clear To Send */
-/**
- * @}
- */
-
 /** @defgroup UART_Over_Sampling UART Over Sampling
  * @{
  */
@@ -239,15 +228,6 @@ extern "C" {
     (((__PARITY__) == UART_PARITY_NONE) || ((__PARITY__) == UART_PARITY_EVEN) || ((__PARITY__) == UART_PARITY_ODD))
 
 /**
- * @brief Ensure that UART hardware flow control is valid.
- * @param __CONTROL__ UART hardware flow control.
- * @retval SET (__CONTROL__ is valid) or RESET (__CONTROL__ is invalid)
- */
-#define IS_UART_HARDWARE_FLOW_CONTROL(__CONTROL__)                                      \
-    (((__CONTROL__) == UART_HWCONTROL_NONE) || ((__CONTROL__) == UART_HWCONTROL_RTS) || \
-     ((__CONTROL__) == UART_HWCONTROL_CTS) || ((__CONTROL__) == UART_HWCONTROL_RTS_CTS))
-
-/**
  * @brief Ensure that UART communication mode is valid.
  * @param __MODE__ UART communication mode.
  * @retval SET (__MODE__ is valid) or RESET (__MODE__ is invalid)
@@ -326,10 +306,6 @@ typedef struct
 
     uint32_t Mode; /*!< Specifies whether the Receive or Transmit mode is enabled or disabled.
                         This parameter can be a value of @ref UART_Mode. */
-
-    uint32_t HwFlowCtl; /*!< Specifies whether the hardware flow control mode is enabled
-                             or disabled.
-                             This parameter can be a value of @ref UART_Hardware_Flow_Control. */
 
     uint32_t OverSampling; /*!< Specifies whether the Over sampling 8 is enabled or disabled,
                                 to achieve higher speed (up to f_PCLK/8).

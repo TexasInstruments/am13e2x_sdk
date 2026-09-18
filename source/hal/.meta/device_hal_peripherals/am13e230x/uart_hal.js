@@ -1,11 +1,5 @@
 // This file is AUTO GENERATED, DO NOT EDIT manually
 /* beautify ignore:start */
-let Uart_Hal_FlowControlType = [
-    {name: "UART_HAL_FLOWCONTROL_NONE", displayName: "No flow control"},
-    {name: "UART_HAL_FLOWCONTROL_RTS", displayName: "RTS for flow control"},
-    {name: "UART_HAL_FLOWCONTROL_CTS", displayName: "CTS for flow control"},
-    {name: "UART_HAL_FLOWCONTROL_RTS_CTS", displayName: "RTS and CTS for flow control"},
-]
 let Uart_Hal_ParityType = [
     {name: "UART_HAL_PARITY_NONE", displayName: "None Parity"},
     {name: "UART_HAL_PARITY_EVEN", displayName: "Even Parity"},
@@ -37,7 +31,6 @@ let Uart_Hal_ErrorType = [
     {name: "UART_HAL_ERROR_HW_BUSY", displayName: "Hardware busy"},
 ]
 module.exports = {
-    Uart_Hal_FlowControlType,
     Uart_Hal_ParityType,
     Uart_Hal_DataSizeType,
     Uart_Hal_StopBitsType,

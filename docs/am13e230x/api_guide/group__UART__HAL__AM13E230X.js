@@ -17,7 +17,6 @@ var group__UART__HAL__AM13E230X =
     [ "Uart_Hal_InitParamsType", "structUart__Hal__InitParamsType.html", [
       [ "BaudRateBps", "structUart__Hal__InitParamsType.html#ae5a89172018132d068ccab04eca9d3b2", null ],
       [ "DivideRatio", "structUart__Hal__InitParamsType.html#ae121b0b624efaada1e54e78d9b9d181f", null ],
-      [ "FlowControl", "structUart__Hal__InitParamsType.html#a63dbbbe9bea24dafa8b018b7022e81f3", null ],
       [ "HwRegsPtr", "structUart__Hal__InitParamsType.html#aa0c3e7b29d9d253c9dc7519a51b5e87f", null ],
       [ "InputClockHz", "structUart__Hal__InitParamsType.html#a92064cb994e7819d2f11779b2739b128", null ],
       [ "LoopbackEnable", "structUart__Hal__InitParamsType.html#a3154581664d5c74a391512970490949b", null ],
@@ -53,7 +52,6 @@ var group__UART__HAL__AM13E230X =
     [ "UART_HAL_ERROR_INVALID_PARAMS", "group__UART__HAL__AM13E230X.html#ga70b856e4e2274e48fdebc2060135889d", null ],
     [ "UART_HAL_ERROR_NONE", "group__UART__HAL__AM13E230X.html#ga58dc2e03134a7764fdbfa86cebb87a32", null ],
     [ "UART_HAL_ERROR_UNSUPPORTED_FEATURE", "group__UART__HAL__AM13E230X.html#gacf0c3be0040d7c654f43c434dce84a32", null ],
-    [ "UART_HAL_FLOWCONTROL_TYPE_COUNT", "group__UART__HAL__AM13E230X.html#gad8310fc22ef05302eed129d3bb1482ba", null ],
     [ "UART_HAL_PARITY_TYPE_COUNT", "group__UART__HAL__AM13E230X.html#ga37fd1d6bc80f00e2f6156587c2e90486", null ],
     [ "UART_HAL_STOPBITS_TYPE_COUNT", "group__UART__HAL__AM13E230X.html#gaa5db9e68cf570134c75a7a945d26702b", null ],
     [ "Uart_Hal_DataSizeType", "group__UART__HAL__AM13E230X.html#ga308da7deb7deea60c32d117285cd5f44", [
@@ -61,12 +59,6 @@ var group__UART__HAL__AM13E230X =
       [ "UART_HAL_DATASIZE_6_BITS", "group__UART__HAL__AM13E230X.html#gga308da7deb7deea60c32d117285cd5f44a8510d3fa50cc6446ad8513f9b92523a5", null ],
       [ "UART_HAL_DATASIZE_7_BITS", "group__UART__HAL__AM13E230X.html#gga308da7deb7deea60c32d117285cd5f44a2e44cdb7bf1a57307f14752996925f14", null ],
       [ "UART_HAL_DATASIZE_8_BITS", "group__UART__HAL__AM13E230X.html#gga308da7deb7deea60c32d117285cd5f44a299c48e2640bca53f4d58dacd7007609", null ]
-    ] ],
-    [ "Uart_Hal_FlowControlType", "group__UART__HAL__AM13E230X.html#ga82d614f81d1946359f3e22257f8dee79", [
-      [ "UART_HAL_FLOWCONTROL_NONE", "group__UART__HAL__AM13E230X.html#gga82d614f81d1946359f3e22257f8dee79a7970d2cabcd14d97564f053daeaa7d0d", null ],
-      [ "UART_HAL_FLOWCONTROL_RTS", "group__UART__HAL__AM13E230X.html#gga82d614f81d1946359f3e22257f8dee79a01e8b5f69b5fb45cd008fb3d9bd9991a", null ],
-      [ "UART_HAL_FLOWCONTROL_CTS", "group__UART__HAL__AM13E230X.html#gga82d614f81d1946359f3e22257f8dee79a8d4755de055fe54f587fa67e21b1c468", null ],
-      [ "UART_HAL_FLOWCONTROL_RTS_CTS", "group__UART__HAL__AM13E230X.html#gga82d614f81d1946359f3e22257f8dee79af1d60bd68f8197a442abf9244c636e99", null ]
     ] ],
     [ "Uart_Hal_ParityType", "group__UART__HAL__AM13E230X.html#ga06baf6d1dca20ba954004541977f3ab7", [
       [ "UART_HAL_PARITY_NONE", "group__UART__HAL__AM13E230X.html#gga06baf6d1dca20ba954004541977f3ab7ac16a04d60a403575660d2702ed4f34e7", null ],

@@ -1,25 +1,26 @@
-commit 7a7fd2c891c3aaab0c7a0e7de3c5e25f60331775
-Author: Adwait <a-dhamane@ti.com>
-Date:   Thu Sep 10 18:41:56 2026 +0530
+commit 2ea7e87665addd5ad3280dfdd2db5acd5f950cf0
+Author: a1249151 <a1249151@ti.com>
+Date:   Fri Aug 14 13:59:13 2026 +0530
 
-    am13e230x: Flash: Updated dl_flash drivers
+    am13e230x: driverlib/lin: Add break-related unit tests
     
-    - Relaxed the address alignment to 8-byte from 16-byte.
-    - Added additional paramsPtr input field for doVerify flags and future function additions.
-    - Made cache flush part of the api's
-    - Updated flash tests
-    - Updated flash examples
+    - Implement comprehensive break condition test cases
+    - Add interrupt-based break detection tests
     
-    Fixes: MSDK-3542
-    Signed-off-by: Adwait Dhamane <a-dhamane@ti.com>
+    Fixes: [MSDK-3339]
+    Signed-off-by: Venkatanath <v-venkatanath@ti.com>
 
- examples/driverlib/flash/main.c                   |  33 +-
- source/driverlib/.project/flash/v0/dl_flash.c.xdt | 409 ++++++++++++++--------
- source/driverlib/.project/flash/v0/dl_flash.h.xdt | 108 +++---
- source/driverlib/am13e230x/dl_flash.c             | 292 +++++++++------
- source/driverlib/am13e230x/dl_flash.h             |  68 ++--
- source/driverlib/am13e232x/dl_flash.c             | 292 +++++++++------
- source/driverlib/am13e232x/dl_flash.h             |  68 ++--
- test/driverlib/flash/v0/test_flash.c              | 202 +++++++----
- 8 files changed, 949 insertions(+), 523 deletions(-)
+ .../am13e230x_lp/test_infra_am13e230x_lp.resource  |  24 ++
+ .../am13e230x_lp/test_infra_am13e230x_lp.robot     |  36 +++
+ .../test_infra_am13e230x_som.resource              |  24 ++
+ .../am13e230x_som/test_infra_am13e230x_som.robot   |  36 +++
+ test/driverlib/CMakeLists.txt                      |   1 +
+ test/driverlib/lin/v0/CMakeLists.txt               |  21 ++
+ test/driverlib/lin/v0/am13e230x/test_cfg.c         |  49 +++
+ test/driverlib/lin/v0/am13e230x/test_cfg.h         |  42 +++
+ test/driverlib/lin/v0/main.c                       |  64 ++++
+ test/driverlib/lin/v0/test_lin.c                   | 222 ++++++++++++++
+ test/driverlib/lin/v0/test_lin.h                   |  82 +++++
+ test/driverlib/lin/v0/test_lin_break.c             | 337 +++++++++++++++++++++
+ 12 files changed, 938 insertions(+)
 

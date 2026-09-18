@@ -56,11 +56,11 @@ var NAVTREEINDEX =
 "group__DL__UNICOMMUART__AM13E230X.html#gabfb7806b76538ed691f9bec517539900",
 "group__DL__XBAR__AM13E230X.html#ga0a6dcf5b3052fea246ba162e549799a9",
 "group__M33__IAR__ARM__PLATFORM__TYPES.html#gad1bb2e94a094ef2c978934733e875c1c",
-"structBmi270__Hal__InitParamsType.html#a99605b85bd02d3f8867110b62ba83b98",
-"structDL__EPI__GPConfig.html#a8cf78b47ca032c4b94ea206be5d11192",
-"structDL__MCAN__TDCConfig.html#adb7b6dfcace3af1f498ce85c297ef1a9",
-"structDL__Timer__CompareConfig.html#ab60eefd336427d464e21087918520a4d",
-"structUart__Hal__InstanceType.html#aeecc32e2283eb2691e7c8c39b5caba91"
+"structBmi270__Hal__InitParamsType.html#af707119320758b3eed74c2b0754edd0f",
+"structDL__EPI__SDRAM__Config.html#a509d9af0bf025efba22700efe8fadd59",
+"structDL__MCAN__TxBufElement.html#a3c3a04f173cd3f664829969950c7a121",
+"structDL__Timer__PWMConfig.html#a6ae0abc6d9f987c59bc2ecb517c102b1",
+"structUart__Hal__TxStatusType.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

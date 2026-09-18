@@ -47,11 +47,10 @@
 /*                 Private Function Prototype                                 */
 /* ========================================================================== */
 
-static inline DL_UNICOMM_Inst_Regs    *TI_HAL_StmInstanceToTIInstanceMap(USART_TypeDef Instance);
-static inline Uart_Hal_FlowControlType TI_HAL_MapFlowControl(uint32_t stmFlowControl);
-static inline Uart_Hal_DataSizeType    TI_HAL_MapWordLength(uint32_t stmWordLength);
-static inline Uart_Hal_ParityType      TI_HAL_MapParity(uint32_t stmParityType);
-static inline Uart_Hal_StopBitsType    TI_HAL_MapStopBits(uint32_t stmStopBits);
+static inline DL_UNICOMM_Inst_Regs *TI_HAL_StmInstanceToTIInstanceMap(USART_TypeDef Instance);
+static inline Uart_Hal_DataSizeType TI_HAL_MapWordLength(uint32_t stmWordLength);
+static inline Uart_Hal_ParityType   TI_HAL_MapParity(uint32_t stmParityType);
+static inline Uart_Hal_StopBitsType TI_HAL_MapStopBits(uint32_t stmStopBits);
 #if (USE_HAL_UART_REGISTER_CALLBACKS == 1)
 static void UART_InitCallbacksToDefault(UART_HandleTypeDef *huart);
 #endif /* USE_HAL_UART_REGISTER_CALLBACKS */
@@ -106,7 +105,6 @@ HAL_StatusTypeDef HAL_UART_Init(UART_HandleTypeDef *huart)
         ASSERT(IS_UART_STOPBITS(huart->Init.StopBits));
         ASSERT(IS_UART_PARITY(huart->Init.Parity));
         ASSERT(IS_UART_MODE(huart->Init.Mode));
-        ASSERT(IS_UART_HARDWARE_FLOW_CONTROL(huart->Init.HwFlowCtl));
         ASSERT(IS_UART_OVERSAMPLING(huart->Init.OverSampling));
         ASSERT(IS_UART_ONE_BIT_SAMPLE(huart->Init.OneBitSampling));
 
@@ -123,7 +121,6 @@ HAL_StatusTypeDef HAL_UART_Init(UART_HandleTypeDef *huart)
         initParam.WordLength  = TI_HAL_MapWordLength(huart->Init.WordLength);
         initParam.StopBits    = TI_HAL_MapStopBits(huart->Init.StopBits);
         initParam.Parity      = TI_HAL_MapParity(huart->Init.Parity);
-        initParam.FlowControl = TI_HAL_MapFlowControl(huart->Init.HwFlowCtl);
 
         /*TODO: configure oversampling and ONE_BIT_SAMPLE*/
 
@@ -660,25 +657,6 @@ static inline DL_UNICOMM_Inst_Regs *TI_HAL_StmInstanceToTIInstanceMap(USART_Type
 
         default:
             return UC0_INST_PTR;
-    }
-}
-
-static inline Uart_Hal_FlowControlType TI_HAL_MapFlowControl(uint32_t stmFlowControl)
-{
-    switch (stmFlowControl)
-    {
-        case UART_HWCONTROL_RTS:
-            return UART_HAL_FLOWCONTROL_RTS;
-
-        case UART_HWCONTROL_CTS:
-            return UART_HAL_FLOWCONTROL_CTS;
-
-        case UART_HWCONTROL_RTS_CTS:
-            return UART_HAL_FLOWCONTROL_RTS_CTS;
-
-        case UART_HWCONTROL_NONE:
-        default:
-            return UART_HAL_FLOWCONTROL_NONE;
     }
 }
 

@@ -43,15 +43,6 @@ function getConfig(common, deviceName, halMetaFile)
         }
     ];
 
-    let configFlowCtrl = [
-        {
-        name: "halFlowControl",
-        displayName: "Flow Control",
-        default: halMetaFile.Uart_Hal_FlowControlType[0].name,
-        options: halMetaFile.Uart_Hal_FlowControlType
-        }
-    ];
-
     let advanceConfig = [
         {
             name: "halRxDmaChannelSel",
@@ -81,44 +72,10 @@ function getConfig(common, deviceName, halMetaFile)
 
     return {
         config: {
-            configClk,
-            configFlowCtrl
+            configClk
         },
         advanceConfig
     };
-}
-
-function pinmuxRequirements(inst, deviceName, resources, signalTypes)
-{
-    let pinmuxInfo = PINMUX_INFO_FLOW_CONTROL_MAP[deviceName];
-
-    let cts = {
-        name: "ctsPin",
-        displayName: "CTS Pin",
-        interfaceNames: pinmuxInfo.ctsPin
-    };
-    let rts = {
-        name: "rtsPin",
-        displayName: "RTS Pin",
-        interfaceNames: pinmuxInfo.rtsPin
-    };
-
-    switch (inst.halFlowControl)
-    {
-        case 'UART_HAL_FLOWCONTROL_RTS':
-            resources.push(rts);
-        break;
-        case 'UART_HAL_FLOWCONTROL_CTS':
-            resources.push(cts);
-        break;
-        case 'UART_HAL_FLOWCONTROL_RTS_CTS':
-            resources.push(rts);
-            resources.push(cts);
-        break;
-    }
-
-    signalTypes.ctsPin = pinmuxInfo.ctsPin;
-    signalTypes.rtsPin = pinmuxInfo.rtsPin;
 }
 
 function getClockSourceFreq(inst)
@@ -175,5 +132,4 @@ exports = {
     getActualBaudRate: getActualBaudRate,
     getClockSourceFreq: getClockSourceFreq,
     validate: validate,
-    pinmuxRequirements: pinmuxRequirements
 };

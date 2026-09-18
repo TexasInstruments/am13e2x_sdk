@@ -9,7 +9,6 @@ function getConfig()
     return {
         config: {
             configClk: [],
-            configFlowCtrl: []
         },
         advanceConfig: []
     };

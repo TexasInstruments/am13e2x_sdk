@@ -62,13 +62,6 @@ static DL_DMA_TRIGGER_SOURCE Uart_Hal_GetDmaRxTriggerSrc(Uart_Hal_InstanceType* 
 /*                 Private Variable Declaration                               */
 /* ========================================================================== */
 
-static const DL_UART_FLOW_CONTROL Uart_Hal_DL_FlowControlMap[UART_HAL_FLOWCONTROL_TYPE_COUNT] = {
-    [UART_HAL_FLOWCONTROL_NONE]    = DL_UART_FLOW_CONTROL_NONE,
-    [UART_HAL_FLOWCONTROL_RTS]     = DL_UART_FLOW_CONTROL_RTS,
-    [UART_HAL_FLOWCONTROL_CTS]     = DL_UART_FLOW_CONTROL_CTS,
-    [UART_HAL_FLOWCONTROL_RTS_CTS] = DL_UART_FLOW_CONTROL_RTS_CTS,
-};
-
 /* Parity mapping array */
 static const DL_UART_PARITY Uart_Hal_DL_ParityMap[UART_HAL_PARITY_TYPE_COUNT] = {
     [UART_HAL_PARITY_NONE]       = DL_UART_PARITY_NONE,
@@ -112,7 +105,6 @@ sint32 Uart_Hal_InitParamsSetDefault(Uart_Hal_InitParamsType* paramsPtr)
     {
         paramsPtr->HwRegsPtr               = NULL_PTR;
         paramsPtr->UserArgsPtr             = NULL_PTR;
-        paramsPtr->FlowControl             = UART_HAL_FLOWCONTROL_NONE;
         paramsPtr->Parity                  = UART_HAL_PARITY_NONE;
         paramsPtr->WordLength              = UART_HAL_DATASIZE_8_BITS;
         paramsPtr->StopBits                = UART_HAL_STOPBITS_ONE;
@@ -132,13 +124,12 @@ sint32 Uart_Hal_InitParamsSetDefault(Uart_Hal_InitParamsType* paramsPtr)
 
 sint32 Uart_Hal_Init(Uart_Hal_InstanceType* instancePtr, const Uart_Hal_InitParamsType* paramsPtr)
 {
-    sint32               status;
-    DL_UART_Config       config;
-    DL_UART_ClockConfig  clockConfig;
-    DL_UART_FLOW_CONTROL flowControl;
-    DL_UART_PARITY       parity;
-    DL_UART_WORD_LENGTH  wordLength;
-    DL_UART_STOP_BITS    stopbits;
+    sint32              status;
+    DL_UART_Config      config;
+    DL_UART_ClockConfig clockConfig;
+    DL_UART_PARITY      parity;
+    DL_UART_WORD_LENGTH wordLength;
+    DL_UART_STOP_BITS   stopbits;
 
     status = UART_HAL_ERROR_NONE;
 
@@ -155,15 +146,6 @@ sint32 Uart_Hal_Init(Uart_Hal_InstanceType* instancePtr, const Uart_Hal_InitPara
 
     if (UART_HAL_ERROR_NONE == status)
     {
-        if (paramsPtr->FlowControl < UART_HAL_FLOWCONTROL_TYPE_COUNT)
-        {
-            flowControl = Uart_Hal_DL_FlowControlMap[paramsPtr->FlowControl];
-        }
-        else
-        {
-            status = UART_HAL_ERROR_INVALID_PARAMS;
-        }
-
         if ((status == UART_HAL_ERROR_NONE) && (paramsPtr->Parity < UART_HAL_PARITY_TYPE_COUNT))
         {
             parity = Uart_Hal_DL_ParityMap[paramsPtr->Parity];
@@ -209,9 +191,9 @@ sint32 Uart_Hal_Init(Uart_Hal_InstanceType* instancePtr, const Uart_Hal_InitPara
 
         config.mode        = DL_UART_MODE_NORMAL;
         config.direction   = DL_UART_DIRECTION_TX_RX;
-        config.flowControl = flowControl;
         config.parity      = parity;
         config.wordLength  = wordLength;
+        config.flowControl = DL_UART_FLOW_CONTROL_NONE;
         config.stopBits    = stopbits;
 
         DL_UART_reset(instancePtr->HwRegsPtr);

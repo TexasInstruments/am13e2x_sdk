@@ -464,11 +464,11 @@ sint32 Spi_Hal_TransferDma(Spi_Hal_InstanceType *instancePtr, void *txBufferPtr,
          */
         if (txBufferPtr != NULL_PTR)
         {
-            DL_DMA_enableChannel(instancePtr->TxDmaInstance, instancePtr->TxDmaChannel);
+            DL_DMA_enableChannel(txDmaInst, txCh);
         }
         if (rxBufferPtr != NULL_PTR)
         {
-            DL_DMA_enableChannel(instancePtr->RxDmaInstance, instancePtr->RxDmaChannel);
+            DL_DMA_enableChannel(rxDmaInst, rxCh);
         }
 
         /* Enable SPI DMA requests for TX and/or RX as needed */

@@ -116,17 +116,6 @@ extern "C" {
 /*                 Public Typedefs                                            */
 /* ========================================================================== */
 
-/** \brief Hardware flow control */
-typedef enum
-{
-    UART_HAL_FLOWCONTROL_NONE    = 0U, /**< No flow control */
-    UART_HAL_FLOWCONTROL_RTS     = 1U, /**< RTS for flow control */
-    UART_HAL_FLOWCONTROL_CTS     = 2U, /**< CTS for flow control */
-    UART_HAL_FLOWCONTROL_RTS_CTS = 3U  /**< RTS and CTS for flow control */
-} Uart_Hal_FlowControlType;
-/** \brief Number of flow control enum values */
-#define UART_HAL_FLOWCONTROL_TYPE_COUNT ((uint32)UART_HAL_FLOWCONTROL_RTS_CTS + 1U)
-
 /** \brief Parity type */
 typedef enum
 {
@@ -217,8 +206,6 @@ typedef struct
     DL_UNICOMM_Inst_Regs      *HwRegsPtr;
     /** \brief Pointer to user arguments, returned back to user when any UART callback is called */
     void                      *UserArgsPtr;
-    /** \brief The flow control configuration */
-    Uart_Hal_FlowControlType   FlowControl;
     /** \brief The parity configuration */
     Uart_Hal_ParityType        Parity;
     /** \brief The size of the data transfer */

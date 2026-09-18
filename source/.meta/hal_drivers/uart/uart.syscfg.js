@@ -150,8 +150,6 @@ config.push(
     },
 );
 
-config.push(...ipConfig.config.configFlowCtrl);
-
 let advanceConfig = [];
 
 advanceConfig.push(...ipConfig.advanceConfig);

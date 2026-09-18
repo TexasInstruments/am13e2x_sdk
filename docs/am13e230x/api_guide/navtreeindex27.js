@@ -1,12 +1,5 @@
 var NAVTREEINDEX27 =
 {
-"structUart__Hal__InstanceType.html#aeecc32e2283eb2691e7c8c39b5caba91":[2,4,3,3,1],
-"structUart__Hal__RxStatusType.html":[2,4,3,1],
-"structUart__Hal__RxStatusType.html#a0d3ce3fc49fbafee76c1ca06b90a8fe5":[2,4,3,1,1],
-"structUart__Hal__RxStatusType.html#a8dc3ccc47e1b753d785a09a90de0186e":[2,4,3,1,4],
-"structUart__Hal__RxStatusType.html#a991763f27e6aeffe9f31a07e62ab0c60":[2,4,3,1,2],
-"structUart__Hal__RxStatusType.html#aadb3e5a2df3c173909eb1291cec48805":[2,4,3,1,3],
-"structUart__Hal__RxStatusType.html#adfccbbab89f1f941a976c40667b79f96":[2,4,3,1,0],
 "structUart__Hal__TxStatusType.html":[2,4,3,0],
 "structUart__Hal__TxStatusType.html#a481db5f75c74aea773923b1372bf9c30":[2,4,3,0,1],
 "structUart__Hal__TxStatusType.html#a84bff37e7e46a18d65575ba2aa9752e6":[2,4,3,0,3],
