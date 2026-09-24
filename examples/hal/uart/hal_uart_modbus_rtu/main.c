@@ -173,7 +173,7 @@ static void App_ModbusRtu_MainTask(void *params)
 
         do
         {
-            uartApiStatus = Uart_Hal_RxInterrupt(&SYSCFG_HAL_ModbusRtuUart_Inst,
+            uartApiStatus = Uart_Hal_RxInterrupt(&SYSCFG_HAL_ModbusRtuUart_Instance,
                                                  &App_ModbusRtu_CmdBuffer[App_ModbusRtu_CmdBufferEndIndex++], 1U);
 
             if (UART_HAL_ERROR_NONE == uartApiStatus)
@@ -195,7 +195,7 @@ static void App_ModbusRtu_MainTask(void *params)
         else if (UART_HAL_ERROR_NONE != uartApiStatus)
         {
             /* some error with the rx function, abort the current transaction */
-            uartApiStatus = Uart_Hal_RxAbort(&SYSCFG_HAL_ModbusRtuUart_Inst);
+            uartApiStatus = Uart_Hal_RxAbort(&SYSCFG_HAL_ModbusRtuUart_Instance);
 
             configASSERT(UART_HAL_ERROR_NONE == uartApiStatus);
         }
@@ -346,14 +346,14 @@ static void App_ModbusRtu_Transmit(const uint8_t *bufPtr, size_t len)
     if ((bufPtr != NULL_PTR) && (len > 0U))
     {
         /* Start polling TX for buffer */
-        apiStatus = Uart_Hal_TxPolling(&SYSCFG_HAL_ModbusRtuUart_Inst, (uint8 *)bufPtr, len);
+        apiStatus = Uart_Hal_TxPolling(&SYSCFG_HAL_ModbusRtuUart_Instance, (uint8 *)bufPtr, len);
 
         if (apiStatus == UART_HAL_ERROR_NONE)
         {
             /* Wait for TX to complete */
             do
             {
-                apiStatus = Uart_Hal_TxContinuePolling(&SYSCFG_HAL_ModbusRtuUart_Inst, &txStatus);
+                apiStatus = Uart_Hal_TxContinuePolling(&SYSCFG_HAL_ModbusRtuUart_Instance, &txStatus);
             } while ((apiStatus == UART_HAL_ERROR_NONE) && (txStatus.IsTxComplete == FALSE) &&
                      (txStatus.ErrorCodeMask == 0U));
         }
@@ -366,7 +366,7 @@ static void App_ModbusRtu_Transmit(const uint8_t *bufPtr, size_t len)
 
 void MODBUS_RTU_UART_INT_Handler(void)
 {
-    Uart_Hal_InterruptHandler(&SYSCFG_HAL_ModbusRtuUart_Inst);
+    Uart_Hal_InterruptHandler(&SYSCFG_HAL_ModbusRtuUart_Instance);
 }
 
 void Uart_Hal_RxCompleteCallback(Uart_Hal_InstanceType *instancePtr, Uart_Hal_RxStatusType *statusPtr,
@@ -374,7 +374,7 @@ void Uart_Hal_RxCompleteCallback(Uart_Hal_InstanceType *instancePtr, Uart_Hal_Rx
 {
     BaseType_t xHigherPriorityTaskWoken = pdFALSE;
 
-    if (&SYSCFG_HAL_ModbusRtuUart_Inst == instancePtr)
+    if (&SYSCFG_HAL_ModbusRtuUart_Instance == instancePtr)
     {
         (void)instancePtr;
         (void)userArgsPtr;

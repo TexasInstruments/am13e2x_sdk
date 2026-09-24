@@ -15,12 +15,30 @@ const templates = [
     },
 ];
 
+/* IP variant name per HAL module, keyed by HAL module name (e.g. "uart") */
+const ip_name = {
+    uart: "unicomm",
+};
+
 function getSysCfgModulesList() {
     return modulesList
 }
 
 function getSysCfgModulesFolderList() {
-    return modulesList;
+    return [
+        ...modulesList,
+        /* Shared pinmux helpers are imported by other modules (but not a top-level module).
+           Hence add here to include in packaging.  */
+        "/hal_drivers/pinmux",
+    ];
+}
+
+function getHalPinmuxBackend() {
+    return "DL_GPIO";
+}
+
+function getHalIpName(moduleKey) {
+    return ip_name[moduleKey];
 }
 
 module.exports = {
@@ -34,4 +52,6 @@ module.exports = {
     templates,
     getSysCfgModulesList,
     getSysCfgModulesFolderList,
+    getHalPinmuxBackend,
+    getHalIpName,
 };

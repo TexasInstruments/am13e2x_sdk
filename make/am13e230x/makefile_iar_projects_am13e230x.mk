@@ -159,6 +159,8 @@ include examples/hal/i2c/i2c_loopback_interrupt/am13e230x_lp/m33_nortos/iar_arm/
 include examples/hal/i2c/i2c_loopback_interrupt/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/hal/i2c/i2c_loopback_polling/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/hal/i2c/i2c_loopback_polling/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/hal/spi/hal_spi_dma_loopback/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/hal/spi/hal_spi_dma_loopback/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/hal/spi/hal_spi_loopback/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/hal/spi/hal_spi_loopback/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/hal/uart/hal_uart_dma_loopback/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk

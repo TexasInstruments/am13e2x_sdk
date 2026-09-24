@@ -408,6 +408,47 @@ function getGPIOConfigCode(inst) {
     return returnString;
 }
 
+function getHalPinmuxCode(inst, pins)
+{
+    let lines = [];
+    let configuredPinmux = getGPIOConfigCode(inst).trimStart();
+
+    lines.push(`\t/* ${inst.$name} PinMux Configuration */\n`);
+
+    /* Generate custom pin settings first; the generator emits only enabled configurations. */
+    if (configuredPinmux.length > 0) {
+        lines.push("\t" + configuredPinmux + "\n");
+    }
+
+    /* Generate the default pinmux operation for every pin without custom settings. */
+    for (const pin of pins) {
+        if ((pin.config === undefined) || !pin.config.enableConfig) {
+            let pinDefine = `GPIO_${pin.instanceName}_IOMUX_${pin.pinName}`;
+            let fnName = (pin.direction === "OUTPUT") ? "initPeripheralOutputFunction" : "initPeripheralInputFunction";
+            lines.push(`    DL_GPIO_${fnName}(${pinDefine}, ${pinDefine}_FUNC);\n`);
+        }
+    }
+
+    return lines.join("");
+}
+
+function getHalPinmuxDefines(pins)
+{
+    let lines = [];
+
+    for (const pin of pins) {
+        let pinCM = pin.solution.devicePinName;
+        let periphPin = pin.solution.peripheralPinName;
+        let pinDefine = `GPIO_${pin.instanceName}_IOMUX_${pin.pinName}`;
+        lines.push(`#define ${pinDefine}        (IOMUX_PINCM_${pinCM})`);
+        lines.push(`#define ${pinDefine}_FUNC   (IOMUX_${pinCM}_${periphPin})`);
+        lines.push(`#define ${pinDefine}_PORT   (${getGPIOPort(pinCM)})`);
+        lines.push(`#define ${pinDefine}_PIN    (DL_GPIO_PIN_${getGPIONumber(pinCM)})`);
+    }
+
+    return lines.join("\n");
+}
+
 function getAnalogPinName(pin) {
     let aioList = {
         "AIN0" : "A0_10/HFCLKIN/X1",
@@ -590,9 +631,9 @@ function getDmaInstancesList()
     return [{name: "DMA0", channelCount: 12, fullChannelCount: 6}];
 }
 
-function isClockTreeSupported()
+function getHwRegsPtr(inst)
 {
-    return true;
+    return inst.peripheral.$solution.peripheralName + "_INST_PTR";
 }
 
 let deviceFamilyCommon = {
@@ -614,11 +655,13 @@ let deviceFamilyCommon = {
     pushGPIOConfigInstHideOutInv,
     pushGPIOConfigInstOnlyIntRes,
     getGPIOConfigCode,
+    getHalPinmuxCode,
+    getHalPinmuxDefines,
     linInstanceFilter,
     spiInstanceFilter,
     InterruptPriorityOptions,
     getDmaInstancesList,
-    isClockTreeSupported,
+    getHwRegsPtr,
 };
 
 function extend(common)

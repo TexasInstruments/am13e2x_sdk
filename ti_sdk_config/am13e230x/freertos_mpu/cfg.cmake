@@ -6,6 +6,7 @@ target_include_directories(${TARGET} PUBLIC ${CMAKE_CURRENT_LIST_DIR}/device_sup
 target_include_directories(${TARGET} PUBLIC ${CMAKE_CURRENT_LIST_DIR}/driverlib_cfg)
 target_include_directories(${TARGET} PUBLIC ${CMAKE_CURRENT_LIST_DIR}/Hal_Cfg)
 target_include_directories(${TARGET} PUBLIC ${CMAKE_CURRENT_LIST_DIR}/utils_cfg)
+target_include_directories(${TARGET} PUBLIC ${CMAKE_CURRENT_LIST_DIR}/libraries_cfg)
 
 include(${CMAKE_CURRENT_LIST_DIR}/board_cfg/board_cfg.cmake)
 

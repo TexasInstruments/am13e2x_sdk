@@ -56,6 +56,26 @@ function getCommonScript() {
     return system.getScript(`soc/${getSocName()}/common`);
 }
 
+/* Load a device-specific HAL metadata script by module name */
+function getHalMetaFile(moduleName) {
+    return system.getScript(`/hal/device_hal_peripherals/${getSocName()}/${moduleName}_hal.js`);
+}
+
+/* Pinmux info per HAL module for the current SoC, keyed by HAL module name (e.g. "uart") */
+function getPinmuxInfo(moduleKey) {
+    return system.getScript(`/soc/${getSocName()}/pinmux_info`).getPinmuxInfo(moduleKey);
+}
+
+/* HAL IP variant name for the current SoC, keyed by HAL module name (e.g. "uart") */
+function getHalIpName(moduleKey) {
+    return system.getScript(`/soc/${getSocName()}/hal_drivers`).getHalIpName(moduleKey);
+}
+
+/* Convert a JavaScript boolean to the HAL C boolean */
+function getBoolean(value) {
+    return value ? "TRUE" : "FALSE";
+}
+
 /*
  *  ======== addNameConfig ========
  *  Add $name config for context-sensitive and reference documentation
@@ -409,6 +429,10 @@ function isCName(id)
 
 let common = {
     getSocName,
+    getHalMetaFile,
+    getPinmuxInfo,
+    getHalIpName,
+    getBoolean,
     getTag,
     addNameConfig,
     getUnitPrefix,

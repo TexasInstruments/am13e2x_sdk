@@ -102,6 +102,9 @@ uint32_t DL_Flash_eraseBank(uint32_t flashAddr, const DL_FLASH_EraseProgramParam
         DL_FlashCTL_executeClearStatus(NVMNW);
 
         /* Unprotect the memory for erase operation */
+        /* The entire memory is protected before unprotecting to ensure that even in the
+         * worst case scenario(Power loss in between last flash operation) no erase pulse
+         * reaches the non-main region */
         DL_FlashCTL_protectAllMemory(NVMNW);
         DL_FlashCTL_unprotectMainMemory(NVMNW);
 
@@ -112,6 +115,10 @@ uint32_t DL_Flash_eraseBank(uint32_t flashAddr, const DL_FLASH_EraseProgramParam
         {
             failStatus = DL_FLASH_COMMAND_FAIL_ERASE;
         }
+
+        /* Disable then re-enable FRI cache to flush stale entries after erase */
+        DL_FRI_disableCache();
+        DL_FRI_enableCache();
 
         if ((failStatus == DL_FLASH_SUCCESS) && (paramsPtr->doVerify != 0U))
         {
@@ -131,10 +138,6 @@ uint32_t DL_Flash_eraseBank(uint32_t flashAddr, const DL_FLASH_EraseProgramParam
                 currentAddr += 0x10U;
             }
         }
-
-        /* Disable then re-enable FRI cache to flush stale entries after erase */
-        DL_FRI_disableCache();
-        DL_FRI_enableCache();
 
         relStatus = DL_FlashCTL_releaseFlashSemaphore();
         if ((failStatus == DL_FLASH_SUCCESS) && (relStatus != DL_FLASH_SUCCESS))
@@ -193,6 +196,10 @@ uint32_t DL_Flash_eraseSector(uint32_t flashAddr, const DL_FLASH_EraseProgramPar
         DL_FlashCTL_executeClearStatus(NVMNW);
 
         /* Disable protection masks */
+        /* The entire memory is protected before unprotecting to ensure that even in the
+         * worst case scenario(Power loss in between last flash operation) no erase pulse
+         * reaches the non-main region */
+        DL_FlashCTL_protectAllMemory(NVMNW);
         DL_FlashCTL_unprotectSector(NVMNW, flashAddr, (DL_FLASHCTL_REGION_SELECT)region);
 
         /* Issue sector erase command */
@@ -202,6 +209,10 @@ uint32_t DL_Flash_eraseSector(uint32_t flashAddr, const DL_FLASH_EraseProgramPar
         {
             failStatus = DL_FLASH_COMMAND_FAIL_ERASE;
         }
+
+        /* Disable then re-enable FRI cache to flush stale entries after erase */
+        DL_FRI_disableCache();
+        DL_FRI_enableCache();
 
         if ((failStatus == DL_FLASH_SUCCESS) && (paramsPtr->doVerify != 0U))
         {
@@ -221,10 +232,6 @@ uint32_t DL_Flash_eraseSector(uint32_t flashAddr, const DL_FLASH_EraseProgramPar
                 currentAddr += 0x10U;
             }
         }
-
-        /* Disable then re-enable FRI cache to flush stale entries after erase */
-        DL_FRI_disableCache();
-        DL_FRI_enableCache();
 
         relStatus = DL_FlashCTL_releaseFlashSemaphore();
         if ((failStatus == DL_FLASH_SUCCESS) && (relStatus != DL_FLASH_SUCCESS))

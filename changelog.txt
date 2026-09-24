@@ -1,26 +1,191 @@
-commit 2ea7e87665addd5ad3280dfdd2db5acd5f950cf0
-Author: a1249151 <a1249151@ti.com>
-Date:   Fri Aug 14 13:59:13 2026 +0530
+commit d58a27a7e0b7886172bf2fedff08226c19fe3318
+Author: Don Dominic <don.dominic@ti.com>
+Date:   Thu Sep 24 21:41:14 2026 +0530
 
-    am13e230x: driverlib/lin: Add break-related unit tests
+    all: syscfg/hal_drivers: centralize pinmux info and IP name lookups
     
-    - Implement comprehensive break condition test cases
-    - Add interrupt-based break detection tests
+    - Add per-SoC pinmux_info.syscfg.js files (am13e230x, am13e232x, am2cx)
+      holding pinmux interface data keyed by HAL module name (e.g. "uart").
+    - Add common.getPinmuxInfo(moduleKey) to the top-level common.syscfg.js,
+      resolving the current SoC's pinmux_info script.
+    - Add a getHalIpName(moduleKey) function to each SoC's hal_drivers.syscfg.js,
+      backed by an IP_NAME_MAP keyed by HAL module name for future modules
+      (e.g. i2c, spi).
+    - Add common.getHalIpName(moduleKey) to the top-level common.syscfg.js,
+      resolving the current SoC's hal_drivers script.
+    - Update uart_pinmux.syscfg.js to use common.getPinmuxInfo("uart")
+      instead of an inline per-device pinmux info map.
+    - Update uart.syscfg.js to resolve the UART IP variant via
+      common.getHalIpName("uart") instead of a local IP_NAME_MAP.
+    - Show the baud-rate error percentage next to the calculated baud rate
+      in the UART SysConfig UI.
+    - Fix product.json component paths to be relative, dropping the leading
+      slash on clocktree/drivers entries.
     
-    Fixes: [MSDK-3339]
-    Signed-off-by: Venkatanath <v-venkatanath@ti.com>
+    Fixes: MSDK-3512
+    
+    Signed-off-by: Don Dominic <don.dominic@ti.com>
 
- .../am13e230x_lp/test_infra_am13e230x_lp.resource  |  24 ++
- .../am13e230x_lp/test_infra_am13e230x_lp.robot     |  36 +++
- .../test_infra_am13e230x_som.resource              |  24 ++
- .../am13e230x_som/test_infra_am13e230x_som.robot   |  36 +++
- test/driverlib/CMakeLists.txt                      |   1 +
- test/driverlib/lin/v0/CMakeLists.txt               |  21 ++
- test/driverlib/lin/v0/am13e230x/test_cfg.c         |  49 +++
- test/driverlib/lin/v0/am13e230x/test_cfg.h         |  42 +++
- test/driverlib/lin/v0/main.c                       |  64 ++++
- test/driverlib/lin/v0/test_lin.c                   | 222 ++++++++++++++
- test/driverlib/lin/v0/test_lin.h                   |  82 +++++
- test/driverlib/lin/v0/test_lin_break.c             | 337 +++++++++++++++++++++
- 12 files changed, 938 insertions(+)
+ .metadata/product.json                             |  4 +-
+ .project/templates/product.json.xdt                |  4 +-
+ source/.meta/common.syscfg.js                      | 12 ++++++
+ source/.meta/hal_drivers/uart/uart.syscfg.js       | 12 ++----
+ .../.meta/hal_drivers/uart/uart_pinmux.syscfg.js   | 43 ++--------------------
+ source/.meta/soc/am13e230x/hal_drivers.syscfg.js   | 10 +++++
+ source/.meta/soc/am13e230x/pinmux_info.syscfg.js   | 22 +++++++++++
+ source/.meta/soc/am13e232x/hal_drivers.syscfg.js   | 10 +++++
+ source/.meta/soc/am13e232x/pinmux_info.syscfg.js   | 22 +++++++++++
+ source/.meta/soc/am2cx/hal_drivers.syscfg.js       | 10 +++++
+ source/.meta/soc/am2cx/pinmux_info.syscfg.js       | 27 ++++++++++++++
+ 11 files changed, 123 insertions(+), 53 deletions(-)
+
+commit 4573d6f135f03a50ac185f7c0e68eba2db5415e6
+Author: Sathwik K P <s-kp@ti.com>
+Date:   Tue Sep 22 17:12:33 2026 +0530
+
+    am13e230x: Flash: Add eeprom_emulation library support
+    
+    Added
+    -STM compatible algo header and source files(no changes)
+    -device specific ,Flash interface headers
+    -CMakeList.txt
+    -libraries_cfg Folder to ti_sdk_config folder
+    -libraries.js file
+    -changes in source CMakeList.txt
+    
+    Fixes: MSDK-1188
+    
+    Signed-off-by: Sathwik K P <s-kp@ti.com>
+
+ .project/library/eeprom_emulation.js               |   16 +
+ cmake/ti_sdk.cmake                                 |    1 +
+ cmake/ti_sdk_install.cmake                         |    7 +
+ make/lint_format.mk                                |    1 +
+ source/CMakeLists.txt                              |    3 +
+ .../device/am13e230x/cmake/am13e230x_ti_sdk.cmake  |    1 +
+ source/libraries/eeprom_emulation/CMakeLists.txt   |   19 +
+ source/libraries/eeprom_emulation/LICENSE.txt      |   35 +
+ source/libraries/eeprom_emulation/README.md        |   20 +
+ .../eeprom_emulation/core/algo/eeprom_algo_flitf.c | 1960 ++++++++++++++++++++
+ .../eeprom_emulation/core/algo/eeprom_algo_flitf.h |   87 +
+ .../eeprom_emulation/core/eeprom_emul_core.c       |  420 +++++
+ .../eeprom_emulation/core/eeprom_emul_core.h       |  153 ++
+ .../interface_crc/eeprom_itf_crc.h                 |   93 +
+ .../interface_crc/eeprom_itf_crc_dl_crcp.c         |  108 ++
+ .../interface_flash/eeprom_itf_flash.h             |  115 ++
+ .../interface_flash/eeprom_itf_flash_dl_flash.c    |  137 ++
+ ti_sdk_config/am13e230x/default/cfg.cmake          |    1 +
+ .../default/libraries_cfg/eeprom_emul_conf.h       |   85 +
+ ti_sdk_config/am13e230x/freertos_mpu/cfg.cmake     |    1 +
+ .../freertos_mpu/libraries_cfg/eeprom_emul_conf.h  |   85 +
+ 21 files changed, 3348 insertions(+)
+
+commit 2d217f90ebc203c2c18dd52129220e4807c9ae94
+Author: val didar singh <v-singh3@ti.com>
+Date:   Wed Sep 23 12:17:38 2026 +0530
+
+    am13e230x: fix: syscfg reserved keyword error
+    
+    Observation:
+    - when export module added, everything works
+    - when model saved with the export module and then reopened, SyntaxError
+    - export is a reserved keyword, hence can not be used as a var name
+    - syscfg doesn't check runtime reserved variables, hence not catching this earlier
+    Solution:
+    - rename export to exportParams to avoid reserved keyword syntax error
+    
+    Fixes: MSDK-3633
+    Signed-off-by: val didar singh <v-singh3@ti.com>
+
+ source/.meta/export/export.syscfg.js                                | 2 +-
+ source/.meta/export/v0/{export.syscfg.js => exportParams.syscfg.js} | 0
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+commit 161299602fd6671fc91b18b32fd9fb8189fdf5a2
+Author: Don Dominic <don.dominic@ti.com>
+Date:   Mon Sep 21 11:43:16 2026 +0530
+
+    all: syscfg/hal: add GPIO HAL pinmux backend & related infra updates
+    
+    Introduce a reusable "pinmuxGpioHal" SysConfig submodule that
+    generates Gpio_Hal_PinConfigType-based pinmux code/defines for any
+    HAL peripheral
+    - common gpio config added in `gpio_config.syscfg.js` so that the same
+      can be re-used for the GPIO HAL SysConfig module as well
+    - `gpio_pin_config.syscfg.js` parent layer to define the config for
+      "pinmuxGpioHal" SysConfig submodule
+    - `pinumx_gpio_hal.syscfg.js` with helper functions for GPIO HAL PinMux
+      submodule and utilize the GPIO HAL Pin Config defined above
+    - `gpio_hal_config.c/.h.xdt` templates to emit GPIO HAL PinSetConfig
+      init code and related Pin Defines
+    
+    Add a PinMux wrapper layer `pinmux_wrapper.syscfg.js` that dispatches
+    per-pin submodule creation to either the new GPIO HAL backend or an
+    SoC's existing legacy DL_GPIO backend, selected via SoC specific
+    `getHalPinmuxBackend()` hal_driver helper function.
+    
+    Add a PinMux codegen layer `pinmux_codegen.syscfg.js` to centralize
+    common processing for peripheral pin specifications
+    - resolve selected pin solutions
+    - convert pin specifications into normalized pin descriptors
+    - create the required GPIO configuration submodules
+    - filter conditionally active pins
+    - construct pinmux requirements and signal mappings
+    This helps to keep peripheral-specific pin names, directions,
+    interface mappings, and conditions in dedicated module files,
+    while using the same metadata for SysConfig pin requirements,
+    GPIO configuration instances, and generated pinmux code.
+    
+    Add common.syscfg.js helpers:
+    - getHalMetaFile() to load device HAL metadata
+    - getBoolean() for HAL C boolean literals
+    
+    Add a device-specific getHwRegsPtr() to each SoC's common.syscfg.js,
+    returning the peripheral register base symbol
+    
+    Add per-SoC getHalPinmuxCode()/getHalPinmuxDefines()
+    - am13e230x/am13e232x keep the legacy DL_GPIO codegen
+    - am2cx selects the new GPIO HAL backend
+    
+    Update ti_sdk_hal_config.c/h.xdt templates to emit the
+    Gpio_Hal instance/init code only when GPIO HAL back-end is selected
+    
+    Fixes: MSDK-3512
+    
+    Signed-off-by: Don Dominic <don.dominic@ti.com>
+
+ source/.meta/common.syscfg.js                      | 12 +++
+ .../.meta/hal_drivers/gpio/gpio_config.syscfg.js   | 88 ++++++++++++++++++++++
+ source/.meta/hal_drivers/gpio/gpio_hal_cfg.c.xdt   | 53 +++++++++++++
+ source/.meta/hal_drivers/gpio/gpio_hal_cfg.h.xdt   | 24 ++++++
+ .../hal_drivers/gpio/gpio_pin_config.syscfg.js     | 60 +++++++++++++++
+ .../hal_drivers/pinmux/pinmux_codegen.syscfg.js    | 86 +++++++++++++++++++++
+ .../hal_drivers/pinmux/pinmux_gpio_hal.syscfg.js   | 79 +++++++++++++++++++
+ .../hal_drivers/pinmux/pinmux_wrapper.syscfg.js    | 63 ++++++++++++++++
+ .../hal_drivers/templates/ti_sdk_hal_config.c.xdt  | 18 +++++
+ .../hal_drivers/templates/ti_sdk_hal_config.h.xdt  | 17 ++++-
+ source/.meta/soc/am13e230x/common.syscfg.js        | 49 ++++++++++++
+ source/.meta/soc/am13e230x/hal_drivers.syscfg.js   |  5 ++
+ source/.meta/soc/am13e232x/common.syscfg.js        | 49 ++++++++++++
+ source/.meta/soc/am13e232x/hal_drivers.syscfg.js   |  5 ++
+ source/.meta/soc/am2cx/common.syscfg.js            | 53 ++++++++++++-
+ source/.meta/soc/am2cx/hal_drivers.syscfg.js       |  5 ++
+ 16 files changed, 663 insertions(+), 3 deletions(-)
+
+commit 54e775fd726ec656d9ad779734a6c4bde81c2d7d
+Author: Adwait <a-dhamane@ti.com>
+Date:   Thu Sep 17 07:17:46 2026 +0530
+
+    am13e230x: Flash: Updated dl_flash test cases
+    
+    - Updated .robot files to add new testcases.
+    - Added changes to resolve continuous sector erase bugs
+    
+    Fixes: MSDK-3589
+    Signed-off-by: Adwait Dhamane <a-dhamane@ti.com>
+
+ source/driverlib/.project/flash/v0/dl_flash.c.xdt | 23 +++++++++++++++--------
+ source/driverlib/am13e230x/dl_flash.c             | 23 +++++++++++++++--------
+ source/driverlib/am13e232x/dl_flash.c             | 23 +++++++++++++++--------
+ 3 files changed, 45 insertions(+), 24 deletions(-)
 

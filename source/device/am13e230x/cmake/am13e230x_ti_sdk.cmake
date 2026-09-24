@@ -17,6 +17,7 @@ set(TI_SDK_INCLUDE_COMPATIBILITY ON)
 set(TI_SDK_INCLUDE_COMPATIBILITY_STM32G4_HAL ON)
 set(TI_SDK_INCLUDE_DCL ON)
 set(TI_SDK_INCLUDE_DRIVERLIB ON)
+set(TI_SDK_INCLUDE_EEPROM_EMULATION ON)
 if(EXISTS ${CMAKE_SOURCE_DIR}/source/kernel/freertos/portable/${TI_SDK_CGT}/${TI_SDK_CPU})
     set(TI_SDK_INCLUDE_FREERTOS ON)
 endif()
@@ -43,10 +44,10 @@ function(ti_sdk_get_sys_config_generated_files
 
     # returns the variables SYSCONFIG_OUTPUT_C_FILES, SYSCONFIG_OUTPUT_H_FILES set with the values to the caller
     set(SYSCONFIG_OUTPUT_C_FILES
-        ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_dl_config.c ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_hal_config.c
+        ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_dl_config.c ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_hal_config.c ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_sysconfig.c
         PARENT_SCOPE)
     set(SYSCONFIG_OUTPUT_H_FILES
-        ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_dl_config.h ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_hal_config.h
+        ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_dl_config.h ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_hal_config.h ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_sysconfig.h
         PARENT_SCOPE)
 
 endfunction()

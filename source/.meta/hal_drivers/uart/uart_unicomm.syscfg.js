@@ -4,17 +4,6 @@
 
 "use strict";
 
-const PINMUX_INFO_FLOW_CONTROL_MAP = {
-    "am13e230x": {
-        ctsPin: ["CTS", "CTS_CS0"],
-        rtsPin: ["RTS", "RTS_POCI"]
-    },
-    "am13e232x": {
-        ctsPin: ["CTS", "CTS_CS0"],
-        rtsPin: ["RTS", "RTS_POCI"]
-    }
-};
-
 function getConfig(common, deviceName, halMetaFile)
 {
     let driverlibMetaFile = system.getScript("/driverlib/device_driverlib_peripherals/" +

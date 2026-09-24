@@ -1,5 +1,6 @@
 % let common = system.getScript("/common")
 % let soc = system.getScript(`/soc/${common.getSocName()}/hal_drivers`);
+% let useGpioHal = soc.getHalPinmuxBackend() === "GPIO_HAL";
 % let keys = soc.getSysCfgModulesList();
 % let genUtils = system.getScript("/hal_drivers/templates/hal_config_gen_utils");
 % let genSection = (contentType) => genUtils.genSection(keys, "confighalh", contentType);
@@ -21,7 +22,13 @@ extern "C" {
 
 /* SDK includes */
 #include "Std_Types.h"
-#include "ti_sdk_dl_config.h"
+% if (useGpioHal) {
+#include "hw_memmap.h"
+#include "hw_pinmap.h"
+#include "Gpio_Hal.h"
+% } else {
+#include "driverlib.h"
+% }
 `genIncludeSection("HalHSdkInclude")`
 
 /* ========================================================================== */
@@ -31,6 +38,7 @@ extern "C" {
 #ifndef SYSCONFIG_WEAK
 #define SYSCONFIG_WEAK __attribute__((weak))
 #endif
+
 `genSection("HalHDefine")`
 
 /* ========================================================================== */
@@ -43,11 +51,19 @@ extern "C" {
 /*                 Extern'ed Variables                                        */
 /* ========================================================================== */
 
+% if (useGpioHal) {
+extern Gpio_Hal_InstanceType SYSCFG_HAL_Gpio_Instance;
+% }
 `genSection("HalHVarDecl")`
 
 /* ========================================================================== */
 /*                 Public Functions                                           */
 /* ========================================================================== */
+
+/**
+ * Init pin mux for all HAL drivers
+ */
+SYSCONFIG_WEAK void SYSCFG_HAL_PinMux_Init();
 
 /**
  * Init all HAL drivers

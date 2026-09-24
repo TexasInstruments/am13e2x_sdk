@@ -50,8 +50,7 @@
 /* Device specific configuration */
 
 /* Syscfg includes */
-#include "ti_sdk_dl_config.h"
-#include "ti_sdk_hal_config.h"
+#include "ti_sdk_sysconfig.h"
 
 /* ========================================================================== */
 /*                 Private Definitions and Macros                             */
@@ -80,8 +79,7 @@ int main(void)
     uint32 loopCount;
 
     Device_Init();
-    SYSCFG_DL_init();
-    SYSCFG_HAL_Init();
+    SYSCFG_Init();
 
     /* Setup UART for LOG output */
     (void)LOG_REGISTER_OUTPUT(App_Log_Uart_StringOutput, App_Log_Uart_CharOutput);
@@ -151,14 +149,14 @@ static void App_Log_Uart_Transmit(const uint8 *bufPtr, uint32 len)
     if ((bufPtr != NULL_PTR) && (len > 0U))
     {
         /* Start polling TX for buffer */
-        apiStatus = Uart_Hal_TxPolling(&SYSCFG_HAL_UART0_Inst, (uint8 *)bufPtr, len);
+        apiStatus = Uart_Hal_TxPolling(&SYSCFG_HAL_UART0_Instance, (uint8 *)bufPtr, len);
 
         if (apiStatus == UART_HAL_ERROR_NONE)
         {
             /* Wait for TX to complete */
             do
             {
-                apiStatus = Uart_Hal_TxContinuePolling(&SYSCFG_HAL_UART0_Inst, &txStatus);
+                apiStatus = Uart_Hal_TxContinuePolling(&SYSCFG_HAL_UART0_Instance, &txStatus);
             } while ((apiStatus == UART_HAL_ERROR_NONE) && (txStatus.IsTxComplete == FALSE) &&
                      (txStatus.ErrorCodeMask == 0U));
         }

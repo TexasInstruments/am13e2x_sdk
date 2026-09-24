@@ -5,48 +5,14 @@
 "use strict";
 
 let common = system.getScript("/common");
+let pinmuxWrapper = system.getScript("/hal_drivers/pinmux/pinmux_wrapper");
+let uartPinmux = system.getScript("/hal_drivers/uart/uart_pinmux");
 
 const DEVICE_NAME = common.getSocName();
 
-let halMetaFile = system.getScript("../../../source/hal/.meta/device_hal_peripherals/"+ DEVICE_NAME +"/uart_hal.js");
+let halMetaFile = common.getHalMetaFile("uart");
 
-/* SOC - UART IP name mapping */
-const IP_NAME_MAP = {
-    "am13e230x": "unicomm",
-    "am13e232x": "unicomm",
-    "am2cx": "dwc",
-};
-
-let uartIp = system.getScript("./uart_" + IP_NAME_MAP[DEVICE_NAME]);
-
-const PINMUX_INFO_MAP = {
-    "am13e230x": {
-        txPin: ["TX_SDA", "TX_SDA_PICO"],
-        rxPin: ["RX_SCL", "RX_SCL_SCLK"],
-        interfaceName: "UCx"
-    },
-    "am13e232x": {
-        txPin: ["TX_SDA", "TX_SDA_PICO"],
-        rxPin: ["RX_SCL", "RX_SCL_SCLK"],
-        interfaceName: "UCx"
-    },
-    "am2cx": {
-        txPin: ["UART#TX"],
-        rxPin: ["UART#RX"],
-        interfaceName: "UART",
-        wakeupSS: {
-            txPin: ["LPD_B_UART#TX"],
-            rxPin: ["LPD_B_UART#RX"],
-            interfaceName: "LPD_B_UART"
-        }
-    }
-};
-
-const PINMUX_INFO = PINMUX_INFO_MAP[DEVICE_NAME];
-
-/** SOC - Clock Tree Support
- * TODO: Remove conditional logic based on this once clockTree support is added */
-const HAS_CLOCK_TREE_SUPPORT = common.isClockTreeSupported();
+let uartIp = system.getScript("./uart_" + common.getHalIpName("uart"));
 
 let ipConfig = uartIp.getConfig(common, DEVICE_NAME, halMetaFile);
 
@@ -69,7 +35,7 @@ let config = [common.addNameConfig("UART", "hal")];
         }
     });
 
-if (HAS_CLOCK_TREE_SUPPORT) {
+if (common.getBUSCLKFreq !== undefined) {
     config.push({
         name: "halClkSrc",
         displayName: "Clock Source",
@@ -127,7 +93,8 @@ config.push(
         default: "0 bps",
         getValue: (inst) => {
             let baud = uartIp.getActualBaudRate(inst);
-            return Math.round(baud) + " bps";
+            let diffPercent = (baud - inst.halBaudRateBps) / inst.halBaudRateBps * 100;
+            return Math.round(baud) + " bps (" + diffPercent.toFixed(2) + "% diff)";
         }
     },
     {
@@ -160,6 +127,16 @@ config.push({
     config: advanceConfig
 });
 
+config.push(...pinmuxWrapper.getPinConfigGroup());
+
+function moduleInstances(inst)
+{
+    let components = [];
+
+    uartPinmux.pushPinConfigInstances(inst, components);
+
+    return components;
+}
 
 function validate(inst, validation) {
     if (uartIp.validate !== undefined) {
@@ -167,53 +144,6 @@ function validate(inst, validation) {
     }
 }
 
-/*  ======== pinmuxRequirements ========
- *  Returns the peripheral pin requirements for the specified instance.
- *  This resolves RX/TX pins directly on this HAL module instance and
- *  delegates any IP-specific pin requirements to the selected IP module.
- *
- *  param inst       - a fully configured module instance
- *  param isWakeupSS - when true, resolves pins against the Wakeup Domain interface
- *                     instead of the standard (main domain) UART interface
- *
- *  returns req[] - an array of pin requirements needed by inst
- */
-function pinmuxRequirements(inst, isWakeupSS)
-{
-    let pinmuxInfo = isWakeupSS ? PINMUX_INFO.wakeupSS : PINMUX_INFO;
-
-    let tx = {
-        name              : "txPin",  /* config script name */
-        displayName       : "TX Pin", /* GUI name */
-        interfaceNames    : pinmuxInfo.txPin
-    };
-    let rx = {
-        name              : "rxPin",
-        displayName       : "RX Pin",
-        interfaceNames    : pinmuxInfo.rxPin
-    };
-
-    let resources = [rx, tx];
-
-    let signalTypes = {
-        txPin     : pinmuxInfo.txPin,
-        rxPin     : pinmuxInfo.rxPin
-    };
-
-    if (uartIp.pinmuxRequirements !== undefined) {
-        uartIp.pinmuxRequirements(inst, DEVICE_NAME, resources, signalTypes);
-    }
-
-    let uart = {
-        name          : "peripheral",
-        displayName   : "UART Peripheral",
-        interfaceName : pinmuxInfo.interfaceName,
-        resources     : resources,
-        signalTypes   : signalTypes
-    };
-
-    return [uart];
-}
 
 /*  ======== getModule ========
  *  Builds the UART HAL module descriptor.
@@ -232,7 +162,8 @@ function getModule(isWakeupSS = false)
         longDescription: ``,
         validate: validate,
         config: config,
-        pinmuxRequirements: (inst) => pinmuxRequirements(inst, isWakeupSS),
+        moduleInstances: moduleInstances,
+        pinmuxRequirements: (inst) => uartPinmux.getPinmuxRequirements(inst, isWakeupSS),
         /* override device-specific templates */
         templates: {
             confighalh: "/hal_drivers/uart/uart_hal_cfg.h.xdt",

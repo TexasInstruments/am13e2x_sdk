@@ -1,72 +1,54 @@
 %%{
 let common    = system.getScript("/common");
 let soc       = system.getScript('/soc/' + common.getSocName() + '/hal_drivers');
+let uartPinmux = system.getScript("/hal_drivers/uart/uart_pinmux");
 let instances = args[0].$instances;
 let content   = args[1];
-
-function getInitFunction(inst)
-{
-    const rxPinCM         = inst.peripheral.rxPin.$solution.devicePinName;
-    const rxPeripheralPin = inst.peripheral.rxPin.$solution.peripheralPinName;
-    const txPinCM         = inst.peripheral.txPin.$solution.devicePinName;
-    const txPeripheralPin = inst.peripheral.txPin.$solution.peripheralPinName;
-
-    var fnx = `SYSCONFIG_WEAK sint32 SYSCFG_HAL_${inst.$name}_Init(void)
+%%}
+%
+% function printInitFunction(inst)
+% {
+SYSCONFIG_WEAK sint32 SYSCFG_HAL_`inst.$name`_Init(void)
 {
     sint32                  retVal;
     Uart_Hal_InitParamsType initParams;
-
-    DL_GPIO_initPeripheralInputFunction(IOMUX_PINCM_${rxPinCM}, IOMUX_${rxPinCM}_${rxPeripheralPin});
-    DL_GPIO_initPeripheralOutputFunction(IOMUX_PINCM_${txPinCM}, IOMUX_${txPinCM}_${txPeripheralPin});
 
     /* Set default parameters */
     (void)Uart_Hal_InitParamsSetDefault(&initParams);
 
     /* Configure UART parameters from board-specific config */
-    initParams.HwRegsPtr                = SYSCFG_HAL_${inst.$name}_HWREGPTR;
-    initParams.Parity                   = SYSCFG_HAL_${inst.$name}_PARITY;
-    initParams.WordLength               = SYSCFG_HAL_${inst.$name}_WORDLEN;
-    initParams.StopBits                 = SYSCFG_HAL_${inst.$name}_STOPBIT;
-    initParams.BaudRateBps              = SYSCFG_HAL_${inst.$name}_BAUD_BPS;
-    initParams.InputClockHz             = SYSCFG_HAL_${inst.$name}_ICLK_HZ;`
-    if (inst.halDivideRatio !== undefined)
-    {
-        fnx += `
-    initParams.DivideRatio              = SYSCFG_HAL_${inst.$name}_DIVRATIO;`
-    }
-    if(inst.halRxDmaChannelSel !== undefined && inst.halRxDmaChannelSel !== "None" )
-    {
-        fnx +=`
-    initParams.RxDmaInstance            = SYSCFG_HAL_${inst.$name}_RXDMAINST;
-    initParams.RxDmaChannel             = SYSCFG_HAL_${inst.$name}_RXDMACHN;`
-    }
-    if(inst.halTxDmaChannelSel !== undefined && inst.halTxDmaChannelSel !== "None")
-    {
-        fnx +=`
-    initParams.TxDmaInstance            = SYSCFG_HAL_${inst.$name}_TXDMAINST;
-    initParams.TxDmaChannel             = SYSCFG_HAL_${inst.$name}_TXDMACHN;`
-    }
-    if (inst.halRxInterruptTimeoutTicks !== undefined)
-    {
-        fnx += `
-    initParams.RxInterruptTimeoutTicks  = SYSCFG_HAL_${inst.$name}_RTO_TICKS;`
-    }
-    if (inst.halLoopbackEnable !== undefined)
-    {
-        fnx += `
-    initParams.LoopbackEnable           = SYSCFG_HAL_${inst.$name}_LBK_EN;`
-    }
-    fnx += `
+    initParams.HwRegsPtr                = SYSCFG_HAL_`inst.$name`_HWREGPTR;
+    initParams.Parity                   = SYSCFG_HAL_`inst.$name`_PARITY;
+    initParams.WordLength               = SYSCFG_HAL_`inst.$name`_WORDLEN;
+    initParams.StopBits                 = SYSCFG_HAL_`inst.$name`_STOPBIT;
+    initParams.BaudRateBps              = SYSCFG_HAL_`inst.$name`_BAUD_BPS;
+    initParams.InputClockHz             = SYSCFG_HAL_`inst.$name`_ICLK_HZ;
+% if (inst.halDivideRatio !== undefined) {
+    initParams.DivideRatio              = SYSCFG_HAL_`inst.$name`_DIVRATIO;
+% }
+% if (inst.halRxDmaChannelSel !== undefined && inst.halRxDmaChannelSel !== "None") {
+    initParams.RxDmaInstance            = SYSCFG_HAL_`inst.$name`_RXDMAINST;
+    initParams.RxDmaChannel             = SYSCFG_HAL_`inst.$name`_RXDMACHN;
+% }
+% if (inst.halTxDmaChannelSel !== undefined && inst.halTxDmaChannelSel !== "None") {
+    initParams.TxDmaInstance            = SYSCFG_HAL_`inst.$name`_TXDMAINST;
+    initParams.TxDmaChannel             = SYSCFG_HAL_`inst.$name`_TXDMACHN;
+% }
+% if (inst.halRxInterruptTimeoutTicks !== undefined) {
+    initParams.RxInterruptTimeoutTicks  = SYSCFG_HAL_`inst.$name`_RTO_TICKS;
+% }
+% if (inst.halLoopbackEnable !== undefined) {
+    initParams.LoopbackEnable           = SYSCFG_HAL_`inst.$name`_LBK_EN;
+% }
 
     /* Initialize UART HAL instance */
-    retVal = Uart_Hal_Init(&SYSCFG_HAL_${inst.$name}_Inst, &initParams);
+    retVal = Uart_Hal_Init(&SYSCFG_HAL_`inst.$name`_Instance, &initParams);
 
     return retVal;
 }
-    `;
-    return fnx;
-}
-
+% }
+%
+%%{
 if (instances.length == 0)
     return;
 
@@ -82,7 +64,14 @@ case "HalCVarDecl":
     for (let i in instances)
     {
         let inst = instances[i];
-        print(`Uart_Hal_InstanceType SYSCFG_HAL_${inst.$name}_Inst;\n`);
+        print(`Uart_Hal_InstanceType SYSCFG_HAL_${inst.$name}_Instance;\n`);
+    }
+    break;
+case "HalCPinmuxConfig":
+    for (let i in instances)
+    {
+        let inst = instances[i];
+        print(common.getHalPinmuxCode(inst, uartPinmux.getPinmuxPins(inst)));
     }
     break;
 case "HalCInitFxnCall":
@@ -97,7 +86,7 @@ case "HalCPubFxnDef":
     {
         let inst = instances[i];
         print('\n');
-        print(getInitFunction(inst));
+        printInitFunction(inst);
     }
     break;
 case "HalCPrivFxnDef":
