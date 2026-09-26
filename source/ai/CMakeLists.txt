@@ -6,4 +6,4 @@ include(${CMAKE_CURRENT_LIST_DIR}/dap/dap.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/npu/npu.cmake)
 include(${CMAKE_CURRENT_LIST_DIR}/feature_extract/feature_extract.cmake)
 
-ti_sdk_copy_library_to_libs_folder(${TARGET})
+ti_sdk_library_post_build_steps(${TARGET})

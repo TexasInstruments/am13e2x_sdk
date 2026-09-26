@@ -21,4 +21,4 @@ target_link_libraries(${TARGET} PRIVATE utils_api_${TARGET})
 
 set_target_properties(${TARGET} PROPERTIES LINKER_SCRIPT_DEFAULT ${LINKER_SCRIPT_DEFAULT})
 
-ti_sdk_copy_library_to_libs_folder(${TARGET})
+ti_sdk_library_post_build_steps(${TARGET})

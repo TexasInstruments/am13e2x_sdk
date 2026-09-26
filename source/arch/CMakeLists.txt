@@ -6,7 +6,7 @@ include(arch.cmake)
 
 target_link_libraries(${TARGET} PUBLIC ${TI_SDK_CONFIG})
 
-ti_sdk_copy_library_to_libs_folder(${TARGET})
+ti_sdk_library_post_build_steps(${TARGET})
 
 if(TI_SDK_CODE_COVERAGE)
     ti_sdk_add_coverage_target(${TARGET})

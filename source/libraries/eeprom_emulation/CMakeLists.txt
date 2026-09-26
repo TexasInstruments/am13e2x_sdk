@@ -16,4 +16,4 @@ if(${TI_SDK_INCLUDE_DRIVERLIB})
     target_link_libraries(${TARGET} PUBLIC driverlib_${TI_SDK_CONFIG})
 endif()
 
-ti_sdk_copy_library_to_libs_folder(${TARGET})
+ti_sdk_library_post_build_steps(${TARGET})

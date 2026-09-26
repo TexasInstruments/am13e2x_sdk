@@ -21,7 +21,7 @@ include(utils_nortos.cmake)
 target_link_libraries(${TARGET} PUBLIC ${TI_SDK_CONFIG})
 target_link_libraries(${TARGET} PUBLIC arch_${TI_SDK_CONFIG})
 
-ti_sdk_copy_library_to_libs_folder(${TARGET})
+ti_sdk_library_post_build_steps(${TARGET})
 
 #
 # this CMake target specifies the freertos library
@@ -37,5 +37,5 @@ if(${TI_SDK_INCLUDE_FREERTOS})
     target_link_libraries(${TARGET} PUBLIC freertos_${TI_SDK_CONFIG})
     target_link_libraries(${TARGET} PUBLIC arch_${TI_SDK_CONFIG})
 
-    ti_sdk_copy_library_to_libs_folder(${TARGET})
+    ti_sdk_library_post_build_steps(${TARGET})
 endif()

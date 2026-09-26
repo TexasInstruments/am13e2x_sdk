@@ -14,4 +14,4 @@ target_sources(${TARGET} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src/Bmi270/Bmi270_Hal
 target_link_libraries(${TARGET} PUBLIC ${TI_SDK_CONFIG})
 target_link_libraries(${TARGET} PUBLIC hal_${TI_SDK_CONFIG})
 
-ti_sdk_copy_library_to_libs_folder(${TARGET})
+ti_sdk_library_post_build_steps(${TARGET})

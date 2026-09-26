@@ -10,7 +10,7 @@ if(TI_SDK_INCLUDE_DRIVERLIB)
     target_link_libraries(${TARGET} driverlib_${TI_SDK_CONFIG})
 endif()
 
-ti_sdk_copy_library_to_libs_folder(${TARGET})
+ti_sdk_library_post_build_steps(${TARGET} TI_SDK_CHECK_MEMMAP)
 
 if(TI_SDK_CODE_COVERAGE)
     ti_sdk_add_coverage_target(${TARGET})

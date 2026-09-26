@@ -70,4 +70,4 @@ configdsp(CMSISDSP)
 
 target_link_libraries(CMSISDSP cmsis_core)
 
-ti_sdk_copy_library_to_libs_folder(CMSISDSP)
+ti_sdk_library_post_build_steps(CMSISDSP)

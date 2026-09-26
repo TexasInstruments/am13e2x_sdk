@@ -133,6 +133,9 @@ set(CMAKE_LINKER
 set(CMAKE_OBJCOPY
     ${TOOLCHAIN_BIN_DIR}/tiarmobjcopy${TOOLCHAIN_EXT}
     CACHE INTERNAL "C Object Copy")
+set(TOOLCHAIN_READELF
+    ${TOOLCHAIN_BIN_DIR}/tiarmreadelf${TOOLCHAIN_EXT}
+    CACHE INTERNAL "ELF section reader")
 
 # ---------------------------------#
 # Set global variables for targets #

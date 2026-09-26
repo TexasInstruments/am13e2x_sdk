@@ -20,4 +20,4 @@ include(${CMAKE_CURRENT_LIST_DIR}/${TI_SDK_DEVICE}/mcuboot.cmake)
 
 target_link_libraries(${TARGET} PRIVATE ${TI_SDK_CONFIG} driverlib_${TI_SDK_CONFIG})
 
-ti_sdk_copy_library_to_libs_folder(${TARGET})
+ti_sdk_library_post_build_steps(${TARGET})

@@ -15,4 +15,4 @@ target_compile_definitions(${TARGET} PUBLIC __DEVICE_LONG__="AM13E230x")
 
 target_link_libraries(${TARGET} PUBLIC cmsis_core compiler_${TI_SDK_CPU}_${TI_SDK_CGT})
 
-ti_sdk_copy_library_to_libs_folder(${TARGET})
+ti_sdk_library_post_build_steps(${TARGET})

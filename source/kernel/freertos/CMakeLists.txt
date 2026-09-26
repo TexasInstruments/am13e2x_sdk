@@ -20,4 +20,4 @@ include(freertos.cmake)
 
 target_link_libraries(${TARGET} PUBLIC arch_${TI_SDK_CONFIG})
 
-ti_sdk_copy_library_to_libs_folder(${TARGET})
+ti_sdk_library_post_build_steps(${TARGET})

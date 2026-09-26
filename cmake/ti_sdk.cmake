@@ -122,13 +122,34 @@ endfunction()
 # This function is called in library target to copy the library file to a "lib" folder
 # This is needed to consume pre-built libraries with CCS projects
 #
+# Any additional TI-internal post-build steps (e.g. sections JSON generation and MemMap
+# analysis) are handled by ti_sdk_library_post_build_internal_steps(), which is defined
+# in cmake/ti_sdk_internal_functions.cmake (not packaged in SDK release).
+#
 # Parameters,
-# TARGET        target to apply this function on
+# TARGET              target to apply this function on
+# TI_SDK_CHECK_MEMMAP optional flag; when present, the MemMap compliance checker is
+#                     invoked on the generated sections JSON (TI-internal builds only)
 # ~~~
-function(ti_sdk_copy_library_to_libs_folder TARGET)
+function(ti_sdk_library_post_build_steps TARGET)
+    cmake_parse_arguments(PARSE_ARGV
+                          1
+                          ARG
+                          "TI_SDK_CHECK_MEMMAP"
+                          ""
+                          "")
+
     add_custom_command(TARGET ${TARGET}
                        POST_BUILD
                        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:${TARGET}> "${CMAKE_BINARY_DIR}/../lib/${CMAKE_BUILD_TYPE}/lib${TARGET}_${TI_SDK_CPU}_${TI_SDK_CGT}.a")
+
+    if(COMMAND ti_sdk_library_post_build_internal_steps)
+        if(ARG_TI_SDK_CHECK_MEMMAP)
+            ti_sdk_library_post_build_internal_steps(${TARGET} TI_SDK_CHECK_MEMMAP)
+        else()
+            ti_sdk_library_post_build_internal_steps(${TARGET})
+        endif()
+    endif()
 endfunction()
 
 # ~~~
@@ -201,6 +222,11 @@ function(ti_sdk_add_syscfg_file TARGET SYSCONFIG_INPUT_FILE)
     # Add dependency to make sure sysconfig tool is run before building the target
     add_dependencies(${TARGET} ${TARGET}_sysconfig_gen)
 endfunction()
+
+# Load internal-only post-build function definitions
+if(EXISTS ${CMAKE_SOURCE_DIR}/cmake/ti_sdk_internal_functions.cmake)
+    include(${CMAKE_SOURCE_DIR}/cmake/ti_sdk_internal_functions.cmake)
+endif()
 
 if(TI_SDK_CODE_COVERAGE)
     # This include file is valid only in TI developer environment
