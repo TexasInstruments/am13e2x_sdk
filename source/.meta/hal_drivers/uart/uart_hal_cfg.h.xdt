@@ -13,44 +13,44 @@ let content   = args[1];
 /* Hardware register pointer for UART instance */
 #define SYSCFG_HAL_`inst.$name`_HWREGPTR   ((void *)(`common.getHwRegsPtr(inst)`))
 /* Parity setting */
-#define SYSCFG_HAL_`inst.$name`_PARITY     (`inst.halParity`)
+#define SYSCFG_HAL_`inst.$name`_PARITY     (`inst.Parity`)
 /* Word length setting */
-#define SYSCFG_HAL_`inst.$name`_WORDLEN    (`inst.halWordLength`)
+#define SYSCFG_HAL_`inst.$name`_WORDLEN    (`inst.WordLength`)
 /* Stop bits setting */
-#define SYSCFG_HAL_`inst.$name`_STOPBIT    (`inst.halStopBits`)
+#define SYSCFG_HAL_`inst.$name`_STOPBIT    (`inst.StopBits`)
 /* Baud rate in bits per second */
-#define SYSCFG_HAL_`inst.$name`_BAUD_BPS   (`inst.halBaudRateBps`U)
+#define SYSCFG_HAL_`inst.$name`_BAUD_BPS   (`inst.BaudRateBps`U)
 /* Input clock frequency in Hz */
-#define SYSCFG_HAL_`inst.$name`_ICLK_HZ    (`inst.halInputClockHz`U)
+#define SYSCFG_HAL_`inst.$name`_ICLK_HZ    (`inst.InputClockHz`U)
 %
-% if (inst.halDivideRatio !== undefined)
+% if (inst.DivideRatio !== undefined)
 % {
 /* Baud rate divider ratio */
-#define SYSCFG_HAL_`inst.$name`_DIVRATIO   (`inst.halDivideRatio`)
+#define SYSCFG_HAL_`inst.$name`_DIVRATIO   (`inst.DivideRatio`)
 % }
-% if (inst.halRxDmaChannelSel !== undefined && inst.halRxDmaChannelSel !== "None")
+% if (inst.RxDmaChannelSel !== undefined && inst.RxDmaChannelSel !== "None")
 % {
 /* RX DMA instance identifier */
-#define SYSCFG_HAL_`inst.$name`_RXDMAINST  (`common.getDmaInstanceName(inst.halRxDmaChannelSel)`)
+#define SYSCFG_HAL_`inst.$name`_RXDMAINST  (`common.getDmaInstanceName(inst.RxDmaChannelSel)`)
 /* RX DMA channel number */
-#define SYSCFG_HAL_`inst.$name`_RXDMACHN   (`common.getDmaChannelNum(inst.halRxDmaChannelSel)`U)
+#define SYSCFG_HAL_`inst.$name`_RXDMACHN   (`common.getDmaChannelNum(inst.RxDmaChannelSel)`U)
 % }
-% if (inst.halTxDmaChannelSel !== undefined && inst.halTxDmaChannelSel !== "None")
+% if (inst.TxDmaChannelSel !== undefined && inst.TxDmaChannelSel !== "None")
 % {
 /* TX DMA instance identifier */
-#define SYSCFG_HAL_`inst.$name`_TXDMAINST  (`common.getDmaInstanceName(inst.halTxDmaChannelSel)`)
+#define SYSCFG_HAL_`inst.$name`_TXDMAINST  (`common.getDmaInstanceName(inst.TxDmaChannelSel)`)
 /* TX DMA channel number */
-#define SYSCFG_HAL_`inst.$name`_TXDMACHN   (`common.getDmaChannelNum(inst.halTxDmaChannelSel)`U)
+#define SYSCFG_HAL_`inst.$name`_TXDMACHN   (`common.getDmaChannelNum(inst.TxDmaChannelSel)`U)
 % }
-% if (inst.halRxInterruptTimeoutTicks !== undefined)
+% if (inst.RxInterruptTimeoutTicks !== undefined)
 % {
 /* RX interrupt timeout ticks */
-#define SYSCFG_HAL_`inst.$name`_RTO_TICKS  (`inst.halRxInterruptTimeoutTicks`U)
+#define SYSCFG_HAL_`inst.$name`_RTO_TICKS  (`inst.RxInterruptTimeoutTicks`U)
 % }
-% if (inst.halLoopbackEnable !== undefined)
+% if (inst.LoopbackEnable !== undefined)
 % {
 /* Loopback enable flag */
-#define SYSCFG_HAL_`inst.$name`_LBK_EN     (`common.getBoolean(inst.halLoopbackEnable)`)
+#define SYSCFG_HAL_`inst.$name`_LBK_EN     (`common.getBoolean(inst.LoopbackEnable)`)
 % }
 /* Pinmux defines */
 `common.getHalPinmuxDefines(uartPinmux.getPinmuxPins(inst))`

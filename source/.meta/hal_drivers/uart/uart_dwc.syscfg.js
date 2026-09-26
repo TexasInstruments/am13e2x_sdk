@@ -16,8 +16,8 @@ function getConfig()
 
 function getActualBaudRate(inst)
 {
-    let clockFreq = parseFloat(inst.halInputClockHz);
-    let baudRate = Number(inst.halBaudRateBps);
+    let clockFreq = parseFloat(inst.InputClockHz);
+    let baudRate = Number(inst.BaudRateBps);
     let oversamplingRate = 16;
     let fractionalScale = 16;
     let baudRateDivisor = oversamplingRate * baudRate;

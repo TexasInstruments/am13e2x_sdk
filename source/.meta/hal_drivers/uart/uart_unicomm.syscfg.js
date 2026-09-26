@@ -11,19 +11,19 @@ function getConfig(common, deviceName, halMetaFile)
 
     let configClk = [
         {
-            name: "halDivideRatio",
+            name: "DivideRatio",
             displayName: "Clock Divide Ratio",
-            description: "Hardware pre-divider applied to halInputClockHz before baud rate generation",
-            longDescription: `Hardware CLKDIV pre-divider on halInputClockHz; unrelated to baud-rate oversampling.`,
+            description: "Hardware pre-divider applied to InputClockHz before baud rate generation",
+            longDescription: `Hardware CLKDIV pre-divider on InputClockHz; unrelated to baud-rate oversampling.`,
             default: driverlibMetaFile.DL_UART_CLOCK_DIVIDE_RATIO[0].name,
             options: driverlibMetaFile.DL_UART_CLOCK_DIVIDE_RATIO
         },
         {
-            name: "halCalculatedClockSource",
+            name: "CalculatedClockSource",
             displayName: "Calculated Clock Source",
-            description: "halClkSrc-selected input clock after halDivideRatio is applied -- the actual " +
+            description: "ClkSrc-selected input clock after DivideRatio is applied -- the actual " +
                 "functional clock used for baud rate calculations",
-            longDescription: `Read-only preview of halInputClockHz / halDivideRatio, in Hz.`,
+            longDescription: `Read-only preview of InputClockHz / DivideRatio, in Hz.`,
             default: "0 Hz",
             getValue: (inst) => {
                 let freq = getClockSourceFreq(inst);
@@ -34,26 +34,26 @@ function getConfig(common, deviceName, halMetaFile)
 
     let advanceConfig = [
         {
-            name: "halRxDmaChannelSel",
+            name: "RxDmaChannelSel",
             displayName: "Rx DMA Channel",
             description: "DMA channel to use for RX; select None to disable DMA for RX",
             default: common.getDmaChannelOptions(true)[0].name,
             options: common.getDmaChannelOptions(true),
         },
         {
-            name: "halTxDmaChannelSel",
+            name: "TxDmaChannelSel",
             displayName: "Tx DMA Channel",
             description: "DMA channel to use for TX; select None to disable DMA for TX",
             default: common.getDmaChannelOptions(true)[0].name,
             options: common.getDmaChannelOptions(true),
         },
         {
-            name: "halLoopbackEnable",
+            name: "LoopbackEnable",
             displayName: "Internal Loopback enable",
             default: false
         },
         {
-            name: "halRxInterruptTimeoutTicks",
+            name: "RxInterruptTimeoutTicks",
             displayName: "Rx Interrupt Timeout Ticks",
             default: 16
         }
@@ -71,19 +71,19 @@ function getClockSourceFreq(inst)
 {
     let uartClockFreq = 0;
 
-    switch (inst.halClkSrc) {
+    switch (inst.ClkSrc) {
         case "BUSCLK":
-            uartClockFreq = parseFloat(inst.halInputClockHz);
+            uartClockFreq = parseFloat(inst.InputClockHz);
             break;
     }
 
-    return uartClockFreq / inst.halDivideRatio.slice(-1);
+    return uartClockFreq / inst.DivideRatio.slice(-1);
 }
 
 function getActualBaudRate(inst)
 {
     let clockFreq = getClockSourceFreq(inst);
-    let baudRate = inst.halBaudRateBps;
+    let baudRate = inst.BaudRateBps;
     let ovsRate;
     let divisor;
 
@@ -109,10 +109,10 @@ function getActualBaudRate(inst)
 
 function validate(inst, validation)
 {
-    if (inst.halRxDmaChannelSel !== "None" &&
-        inst.halRxDmaChannelSel === inst.halTxDmaChannelSel) {
-        validation.logError("Rx DMA Channel and Tx DMA Channel cannot be the same", inst, "halTxDmaChannelSel");
-        validation.logError("Rx DMA Channel and Tx DMA Channel cannot be the same", inst, "halRxDmaChannelSel");
+    if (inst.RxDmaChannelSel !== "None" &&
+        inst.RxDmaChannelSel === inst.TxDmaChannelSel) {
+        validation.logError("Rx DMA Channel and Tx DMA Channel cannot be the same", inst, "TxDmaChannelSel");
+        validation.logError("Rx DMA Channel and Tx DMA Channel cannot be the same", inst, "RxDmaChannelSel");
     }
 }
 

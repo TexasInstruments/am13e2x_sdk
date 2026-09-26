@@ -19,7 +19,7 @@ let ipConfig = uartIp.getConfig(common, DEVICE_NAME, halMetaFile);
 let config = [common.addNameConfig("UART", "hal")];
 
     config.push({
-        name: "halSelectedInstance",
+        name: "SelectedInstance",
         displayName: "Selected Peripheral",
         default: "",
         longDescription: `Refer to the PinMux section for peripheral selection.`,
@@ -37,9 +37,9 @@ let config = [common.addNameConfig("UART", "hal")];
 
 if (common.getBUSCLKFreq !== undefined) {
     config.push({
-        name: "halClkSrc",
+        name: "ClkSrc",
         displayName: "Clock Source",
-        description: "Selects which clock feeds halInputClockHz",
+        description: "Selects which clock feeds InputClockHz",
         /* append more { name, displayName } options here directly when the device supports them */
         default: "BUSCLK",
         options: [
@@ -47,15 +47,15 @@ if (common.getBUSCLKFreq !== undefined) {
         ]
     },
     {
-        name: "halInputClockHz",
+        name: "InputClockHz",
         displayName: "Input Clock (Hz)",
-        description: "Read-only, halClkSrc-derived undivided UART peripheral input clock frequency, in Hz",
-        longDescription: `Auto-derived from halClkSrc via the SoC clock tree; feeds the IP-specific baud-rate logic.`,
+        description: "Read-only, ClkSrc-derived undivided UART peripheral input clock frequency, in Hz",
+        longDescription: `Auto-derived from ClkSrc via the SoC clock tree; feeds the IP-specific baud-rate logic.`,
         default: 0,
         getValue: (inst) => {
             let freq = 0;
             try {
-                switch (inst.halClkSrc) {
+                switch (inst.ClkSrc) {
                     case "BUSCLK":
                         freq = common.getBUSCLKFreq("UART");
                         break;
@@ -70,7 +70,7 @@ if (common.getBUSCLKFreq !== undefined) {
 }
 else {
     config.push({
-        name: "halInputClockHz",
+        name: "InputClockHz",
         displayName: "Input Clock (Hz)",
         description: "Enter the UART peripheral input clock frequency, in Hz",
         default: 10000000
@@ -81,36 +81,36 @@ config.push(...ipConfig.config.configClk);
 
 config.push(
     {
-        name: "halBaudRateBps",
+        name: "BaudRateBps",
         displayName: "Baud Rate (Bps)",
         default: 115200,
     },
     {
-        name: "halCalculatedBaudRate",
+        name: "CalculatedBaudRate",
         displayName: "Calculated Baud Rate",
-        description: "Read-only preview of the actual baud rate the hardware will generate for halBaudRateBps",
+        description: "Read-only preview of the actual baud rate the hardware will generate for BaudRateBps",
         longDescription: `Based on actual baud rate computation logic of IBRD/FBRD divisor rounding, with oversampling.`,
         default: "0 bps",
         getValue: (inst) => {
             let baud = uartIp.getActualBaudRate(inst);
-            let diffPercent = (baud - inst.halBaudRateBps) / inst.halBaudRateBps * 100;
+            let diffPercent = (baud - inst.BaudRateBps) / inst.BaudRateBps * 100;
             return Math.round(baud) + " bps (" + diffPercent.toFixed(2) + "% diff)";
         }
     },
     {
-        name: "halParity",
+        name: "Parity",
         displayName: "Parity",
         default: halMetaFile.Uart_Hal_ParityType[0].name,
         options: halMetaFile.Uart_Hal_ParityType
     },
     {
-        name: "halWordLength",
+        name: "WordLength",
         displayName: "WordLength",
         default: halMetaFile.Uart_Hal_DataSizeType[3].name,
         options: halMetaFile.Uart_Hal_DataSizeType
     },
     {
-        name: "halStopBits",
+        name: "StopBits",
         displayName: "StopBits",
         default: halMetaFile.Uart_Hal_StopBitsType[0].name,
         options: halMetaFile.Uart_Hal_StopBitsType
