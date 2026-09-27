@@ -35,12 +35,6 @@ else()
 endif()
 
 # ~~~
-# Other Build Configurations
-# ~~~
-# Enable/Disable memmap check
-set(TI_SDK_CHECK_MEMMAP OFF)
-
-# ~~~
 # Return the list of sysconfig generated .c and .h files
 # ~~~
 function(ti_sdk_get_sys_config_generated_files
