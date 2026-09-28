@@ -46,7 +46,7 @@
 /* ========================================================================== */
 
 /* Application entry point address in flash memory */
-#define APP_MCUBOOT_APPLICATION_ENTRY_ADDR (0x00004100U)
+#define APP_MCUBOOT_APPLICATION_ENTRY_ADDR (0x00010100U)
 
 /* MCUBoot validation success status code */
 #define APP_MCUBOOT_VALIDATION_SUCCESS (0)

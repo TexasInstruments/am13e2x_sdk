@@ -1,1 +1,70 @@
+commit 12505483d67ed359db3ae5e4ede496a3cf28ab0d
+Author: Arpit Sanghai <a-sanghai@ti.com>
+Date:   Fri Sep 18 16:56:44 2026 +0530
+
+    am13e230x: examples: Add MCUBoot firmware update OTA example
+    
+    Add a complete over-the-air firmware update example demonstrating concurrent
+    real-time operation using MCUBoot. The example shows:
+    - Firmware update implementation (fw_update) with packet-based protocol
+      supporting START/DATA/END packet types and CRC32 validation.
+    - Interrupt-driven UART receive/transmit with proper HAL callback integration.
+    - Concurrent execution: periodic timer ISR (priority 1) toggles USER LED while
+      UART firmware update (priority 3) receives 269-byte packets in background.
+    - Flash bank management with atomic erase and program operations.
+    - Complete host-side tool (mcuboot_fw_update_host.py) for image transmission.
+    
+    Includes board configurations for AM13E230X LP and SOM variants with full
+    SysConfig integration and CCS/IAR project support.
+    
+    Fixes: MSDK-3443
+    
+    Signed-off-by: Arpit Sanghai <a-sanghai@ti.com>
+
+ .metadata/.tirex/am13e230x.content.tirex.json      |   64 +
+ cmake/am13e230x/ti_sdk_install_am13e230x.cmake     |   10 +
+ examples/am13e230x_m33.cmake                       |    2 +
+ .../app_mcuboot_boot_manager.h                     |    2 +-
+ .../mcuboot_fw_update/.project/README.md.xdt       |   89 +
+ .../mcuboot_fw_update/.project/example.syscfg.xdt  |   74 +
+ .../security/mcuboot_fw_update/.project/project.js |    8 +
+ .../.project/project_am13e230x.js                  |   50 +
+ .../mcuboot_fw_update/am13e230x_lp/app_cfg.h       |  113 ++
+ .../am13e230x_lp/m33_nortos/CMakeLists.txt         |   27 +
+ .../am13e230x_lp/m33_nortos/example.syscfg         |   70 +
+ .../iar_arm/SysConfig_Generated_Files.ipcf         |   13 +
+ .../m33_nortos/iar_arm/makefile_iar_project.mk     |   21 +
+ ...t_fw_update_am13e230x_lp_m33_nortos_iar_arm.ewd |   52 +
+ ...t_fw_update_am13e230x_lp_m33_nortos_iar_arm.ewp | 1933 ++++++++++++++++++++
+ ..._fw_update_am13e230x_lp_m33_nortos_iar_arm.ipcf |  110 ++
+ ...te_am13e230x_lp_m33_nortos_iar_arm.template.eww |    8 +
+ .../am13e230x_lp/m33_nortos/makefile_syscfg_gui.mk |   12 +
+ .../m33_nortos/ti_arm_clang/example.projectspec    |   91 +
+ .../ti_arm_clang/makefile_ccs_project.mk           |   23 +
+ .../mcuboot_fw_update/am13e230x_som/app_cfg.h      |  130 ++
+ .../am13e230x_som/m33_nortos/CMakeLists.txt        |   27 +
+ .../am13e230x_som/m33_nortos/example.syscfg        |   70 +
+ .../iar_arm/SysConfig_Generated_Files.ipcf         |   13 +
+ .../m33_nortos/iar_arm/makefile_iar_project.mk     |   21 +
+ ..._fw_update_am13e230x_som_m33_nortos_iar_arm.ewd |   52 +
+ ..._fw_update_am13e230x_som_m33_nortos_iar_arm.ewp | 1933 ++++++++++++++++++++
+ ...fw_update_am13e230x_som_m33_nortos_iar_arm.ipcf |  110 ++
+ ...e_am13e230x_som_m33_nortos_iar_arm.template.eww |    8 +
+ .../m33_nortos/makefile_syscfg_gui.mk              |   12 +
+ .../m33_nortos/ti_arm_clang/example.projectspec    |   91 +
+ .../ti_arm_clang/makefile_ccs_project.mk           |   23 +
+ examples/security/mcuboot_fw_update/fw_update.c    |  536 ++++++
+ examples/security/mcuboot_fw_update/fw_update.h    |  271 +++
+ examples/security/mcuboot_fw_update/main.c         |  285 +++
+ .../mcuboot_fw_update/mcuboot_fw_update_host.py    |  481 +++++
+ .../test_mcuboot_fw_update_host.py                 |  353 ++++
+ .../examples/am13e230x/examples_security.md        |    1 +
+ .../am13e230x_lp/test_infra_am13e230x_lp.resource  |   16 +
+ .../am13e230x_lp/test_infra_am13e230x_lp.robot     |   18 +
+ .../test_infra_am13e230x_som.resource              |   16 +
+ .../am13e230x_som/test_infra_am13e230x_som.robot   |   18 +
+ make/am13e230x/makefile_ccs_projects_am13e230x.mk  |    2 +
+ make/am13e230x/makefile_iar_projects_am13e230x.mk  |    2 +
+ .../flash_map_backend/flash_map_backend.h          |   10 +-
+ 45 files changed, 7265 insertions(+), 6 deletions(-)
 

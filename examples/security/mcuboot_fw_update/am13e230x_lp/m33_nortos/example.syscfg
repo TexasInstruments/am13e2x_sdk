@@ -1,0 +1,69 @@
+
+
+
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "AM13E230x" --part "AM13E230x" --package "LQFP64_G" --product "AM13E2X SDK@26.02.00"
+ * @v2CliArgs --device "AM13E23019" --package "LQFP64_G" --product "AM13E2X SDK@26.02.00"
+ */
+
+
+/**
+ * Import the modules used in this configuration.
+ */
+const config     = scripting.addModule("/drivers/config");
+const gpio       = scripting.addModule("/drivers/gpio", {}, false);
+const gpio1      = gpio.addInstance();
+const interrupt  = scripting.addModule("/drivers/interrupt", {}, false);
+const interrupt1 = interrupt.addInstance();
+const timer      = scripting.addModule("/drivers/timer", {}, false);
+const timer1     = timer.addInstance();
+const sysctl     = scripting.addModule("/drivers/sysctl");
+const uart       = scripting.addModule("/hal_drivers/uart", {}, false);
+const uart1      = uart.addInstance();
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+/* LED GPIO outputs — PIN_0 heartbeat, PIN_1 fw_update state indicator; both driven from the periodic timer ISR */
+gpio1.$name                         = "GPIO_GRP_0";
+gpio1.associatedPins.create(2);
+gpio1.associatedPins[0].$name       = "PIN_0";
+gpio1.associatedPins[0].pin.$assign = "PA5";
+gpio1.associatedPins[1].$name       = "PIN_1";
+gpio1.associatedPins[1].pin.$assign = "PB0";
+
+/* UART interrupt — priority 1, used for firmware update */
+interrupt1.$name     = "APP_UART";
+interrupt1.intSource = "UC4_INT";
+interrupt1.priority  = "1";
+
+/* Periodic timer — priority 0 (highest), drives LED blink in ISR; fires every 50 us */
+timer1.$name              = "APP_TIMER_0";
+timer1.registerInterrupt  = true;
+timer1.timerClkDiv        = "DL_TIMER_CLOCK_DIVIDE_8";
+timer1.timerClkPrescale   = 256;
+timer1.interrupts         = ["DL_TIMER_INTERRUPT_ZERO_EVENT"];
+timer1.timerMode          = "DL_TIMER_TIMER_MODE_PERIODIC";
+timer1.timerPeriod        = "0.00005";
+timer1.timerInt.priority  = "0";
+timer1.peripheral.$assign = "TIMG4_0";
+
+/* System clock: HFCLK enabled */
+sysctl.useHFCLK = true;
+
+/* UART UC4: PA0 = TX, PA1 = RX, 115200 baud (firmware update transport) */
+uart1.$name                    = "UART0";
+uart1.peripheral.$assign       = "UC4";
+uart1.peripheral.rxPin.$assign = "PA1";
+uart1.peripheral.txPin.$assign = "PA0";
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */
+sysctl.peripheral.$suggestSolution       = "SYSCTL";
+sysctl.peripheral.x1Pin.$suggestSolution = "PC16_X1";
+sysctl.peripheral.x2Pin.$suggestSolution = "PC17_X2";

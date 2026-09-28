@@ -205,6 +205,8 @@ include examples/mathlib/fastrts/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_c
 include examples/mathlib/fastrts/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/security/mcuboot_boot_manager/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/security/mcuboot_boot_manager/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
+include examples/security/mcuboot_fw_update/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
+include examples/security/mcuboot_fw_update/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/security/security_empty/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/security/security_empty/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include solutions/motor_control/ufoc_lp_bxl/1sh_hall_sen_foc_drv8329a/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
