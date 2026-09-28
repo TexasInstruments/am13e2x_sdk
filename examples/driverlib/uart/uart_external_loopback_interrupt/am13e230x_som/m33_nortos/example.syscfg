@@ -36,9 +36,6 @@ uart1.rxPinConfig.onlyInternalResistor = scripting.forceWrite(false);
 uart1.rxPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
 
 const sysctl        = scripting.addModule("/drivers/sysctl", {}, false);
-sysctl.useHFCLK    = true;
-sysctl.SYSPLL_Pdiv = "DL_SYSCTL_SYSPLL_PDIV_8";
-sysctl.SYSPLL_Qdiv = 125;
 
 uart2.enableFIFO                       = true;
 uart2.targetBaudRate                   = 115200;
@@ -62,6 +59,3 @@ uart2.rxPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
  * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
  * re-solve from scratch.
  */
-sysctl.peripheral.$suggestSolution       = "SYSCTL";
-sysctl.peripheral.x1Pin.$suggestSolution = "PC16_X1";
-sysctl.peripheral.x2Pin.$suggestSolution = "PC17_X2";

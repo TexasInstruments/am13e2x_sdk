@@ -23,9 +23,6 @@ epi1.$name           = "EPI_0";
 epi1.SDRAMBaudCount0 = 1;
 
 const sysctl        = scripting.addModule("/drivers/sysctl", {}, false);
-sysctl.useHFCLK    = true;
-sysctl.SYSPLL_Pdiv = "DL_SYSCTL_SYSPLL_PDIV_8";
-sysctl.SYSPLL_Qdiv = 125;
 
 /**
  * Locked pin assignments for EPI0 on AM13E230x SOM (LQFP128).
@@ -74,6 +71,3 @@ epi1.peripheral.s31ClkPin.$assign = "PB18";
  * Solver suggestions for unlocked pins (SYSCTL crystal).
  * These can be deleted to let the solver re-assign from scratch.
  */
-sysctl.peripheral.$suggestSolution       = "SYSCTL";
-sysctl.peripheral.x1Pin.$suggestSolution = "PC16_X1";
-sysctl.peripheral.x2Pin.$suggestSolution = "PC17_X2";

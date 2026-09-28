@@ -50,8 +50,6 @@ timer1.timerPeriod        = "0.00005";
 timer1.timerInt.priority  = "0";
 timer1.peripheral.$assign = "TIMG4_0";
 
-/* System clock: HFCLK enabled */
-sysctl.useHFCLK = true;
 
 /* UART UC4: PA0 = TX, PA1 = RX, 115200 baud (firmware update transport) */
 uart1.$name                    = "UART0";
@@ -59,11 +57,3 @@ uart1.peripheral.$assign       = "UC4";
 uart1.peripheral.rxPin.$assign = "PA1";
 uart1.peripheral.txPin.$assign = "PA0";
 
-/**
- * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
- * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
- * re-solve from scratch.
- */
-sysctl.peripheral.$suggestSolution       = "SYSCTL";
-sysctl.peripheral.x1Pin.$suggestSolution = "PC16_X1";
-sysctl.peripheral.x2Pin.$suggestSolution = "PC17_X2";

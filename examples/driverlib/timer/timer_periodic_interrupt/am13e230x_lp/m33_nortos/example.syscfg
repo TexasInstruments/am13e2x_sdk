@@ -28,15 +28,9 @@ timer1.peripheral.$assign = "TIMG4_0";
 
 const sysctl = scripting.addModule("/drivers/sysctl", {}, false);
 
-sysctl.useHFCLK    = true;
-sysctl.SYSPLL_Pdiv = "DL_SYSCTL_SYSPLL_PDIV_8";
-sysctl.SYSPLL_Qdiv = 125;
 
 /**
  * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
  * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
  * re-solve from scratch.
  */
-sysctl.peripheral.$suggestSolution = "SYSCTL";
-sysctl.peripheral.x1Pin.$suggestSolution = "PC16_X1";
-sysctl.peripheral.x2Pin.$suggestSolution = "PC17_X2";

@@ -690,7 +690,7 @@ to stabilize the SYSOSC frequency by providing a precise reference current for t
 
 By default, this configuration enables the internal resistor FCL mode for supported devices.
 `,
-            default: false,
+            default: true,
             hidden: false,
         },
         {
@@ -1170,6 +1170,14 @@ Additionally, higher numbers save more power by disabling more features`,
             hidden: false,
             default: false
         },
+        // This does not invoke any functions. But will block the JTAG pins
+        {
+            name: "disableDebugPins",
+            displayName: "Disable Debug Pins",
+            longDescription: `By default all Debug pins are blocked in the PinMux section,
+            hence cannot be used by any other peripheral. Checking this option will unblock the Debug pins.`,
+            default: false
+        },
         // DL_SYSCTL_setVREF
         {
             name: "VREFSource",
@@ -1393,10 +1401,17 @@ function pinmuxRequirements(inst)
             clkOutPin   : ["SYSCT_XCLKOUT"],
         }
     };
+
+    let debug = {
+        name          : "debugPeripheral",
+        displayName   : "DEBUG Peripheral",
+        interfaceName : "DEBUG",
+    }
+
     if(inst.clockTreeEn){
-        return [];
+        return inst.disableDebugPins ? [] : [debug];
     } else {
-        return [sysctl];
+        return inst.disableDebugPins ? [sysctl] : [sysctl, debug]
     }
 }
 
