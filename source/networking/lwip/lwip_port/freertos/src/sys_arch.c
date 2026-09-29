@@ -39,14 +39,6 @@
 extern sys_mutex_t lock_tcpip_core;
 #endif
 
-/* Set this to 1 if you want the stack size passed to sys_thread_new() to be
- * interpreted as number of stack words (FreeRTOS-like).
- * Default is that they are interpreted as byte count (lwIP-like).
- */
-#ifndef SYS_ARCH_FREERTOS_THREAD_STACKSIZE_IS_STACKWORDS
-#define SYS_ARCH_FREERTOS_THREAD_STACKSIZE_IS_STACKWORDS 0U
-#endif
-
 /* Set this to 1 to use a mutex for SYS_ARCH_PROTECT() critical regions.
  * Default is 0 and locks interrupts/scheduler for SYS_ARCH_PROTECT().
  */
@@ -71,13 +63,6 @@ extern sys_mutex_t lock_tcpip_core;
  * and LWIP_MARK_TCPIP_THREAD() correctly in your lwipopts.h! */
 #ifndef SYS_ARCH_FREERTOS_CHECK_CORE_LOCKING
 #define SYS_ARCH_FREERTOS_CHECK_CORE_LOCKING 0U
-#endif
-
-/* Set this to 0 to implement sys_now() yourself, e.g. using a hw timer.
- * Default is 1, where FreeRTOS ticks are used to calculate back to ms.
- */
-#ifndef SYS_ARCH_FREERTOS_SYS_NOW_FROM_FREERTOS
-#define SYS_ARCH_FREERTOS_SYS_NOW_FROM_FREERTOS 1U
 #endif
 
 /* Forward declaration for sys_arch_msleep */
@@ -106,9 +91,22 @@ void sys_arch_msleep(u32_t delayMs);
  * MEMORY POOL PROTOTYPES (extern references)
  *
  * The application MUST declare these pools using LWIP_MEMPOOL_DECLARE()
- * with the EXACT names shown below. Each tier has a unique name.
- * Type definitions are in arch/sys_arch.h (use sizeof(sys_thread_t),
- * sizeof(sys_mbox_t), etc. for pool element sizes).
+ * with the EXACT names shown below.
+ *
+ * e.g
+ * LWIP_MEMPOOL_DECLARE(SYS_ARCH_MBOX_STORE_8_ITEMS  , 64, SYS_ARCH_MBOX_TIER_8_ITEMS   * sizeof(void *), "mbox buffer 8 items");
+ * LWIP_MEMPOOL_DECLARE(SYS_ARCH_MBOX_STORE_16_ITEMS , 32, SYS_ARCH_MBOX_TIER_16_ITEMS  * sizeof(void *), "mbox buffer 16 items");
+ * LWIP_MEMPOOL_DECLARE(SYS_ARCH_MBOX_STORE_32_ITEMS , 16, SYS_ARCH_MBOX_TIER_32_ITEMS  * sizeof(void *), "mbox buffer 32 items");
+ * LWIP_MEMPOOL_DECLARE(SYS_ARCH_MBOX_STORE_64_ITEMS ,  8, SYS_ARCH_MBOX_TIER_64_ITEMS  * sizeof(void *), "mbox buffer 64 items");
+ * LWIP_MEMPOOL_DECLARE(SYS_ARCH_MBOX_STORE_128_ITEMS,  4, SYS_ARCH_MBOX_TIER_128_ITEMS * sizeof(void *), "mbox buffer 128 items");
+ *
+ * LWIP_MEMPOOL_DECLARE(SYS_ARCH_STACK_128_WORDS , 4, SYS_ARCH_THREAD_TIER_128_WORDS  * sizeof(StackType_t), "task stack 128  words");
+ * LWIP_MEMPOOL_DECLARE(SYS_ARCH_STACK_256_WORDS , 4, SYS_ARCH_THREAD_TIER_256_WORDS  * sizeof(StackType_t), "task stack 256  words");
+ * LWIP_MEMPOOL_DECLARE(SYS_ARCH_STACK_512_WORDS , 4, SYS_ARCH_THREAD_TIER_512_WORDS  * sizeof(StackType_t), "task stack 512  words");
+ * LWIP_MEMPOOL_DECLARE(SYS_ARCH_STACK_1024_WORDS, 4, SYS_ARCH_THREAD_TIER_1024_WORDS * sizeof(StackType_t), "task stack 1024 words");
+ * LWIP_MEMPOOL_DECLARE(SYS_ARCH_STACK_2048_WORDS, 2, SYS_ARCH_THREAD_TIER_2048_WORDS * sizeof(StackType_t), "task stack 2048 words");
+ *
+ * LWIP_MEMPOOL_DECLARE(SYS_ARCH_THREAD_TYPE, 8, sizeof(sys_thread_obj_t), "task object");
  *
  * REQUIRED APPLICATION POOLS:
  * ================================================================ */
@@ -121,13 +119,13 @@ LWIP_MEMPOOL_PROTOTYPE(SYS_ARCH_MBOX_STORE_64_ITEMS);
 LWIP_MEMPOOL_PROTOTYPE(SYS_ARCH_MBOX_STORE_128_ITEMS);
 
 /* Thread stack tiers - application declares one per needed size */
+LWIP_MEMPOOL_PROTOTYPE(SYS_ARCH_STACK_128_WORDS);
+LWIP_MEMPOOL_PROTOTYPE(SYS_ARCH_STACK_256_WORDS);
 LWIP_MEMPOOL_PROTOTYPE(SYS_ARCH_STACK_512_WORDS);
 LWIP_MEMPOOL_PROTOTYPE(SYS_ARCH_STACK_1024_WORDS);
 LWIP_MEMPOOL_PROTOTYPE(SYS_ARCH_STACK_2048_WORDS);
-LWIP_MEMPOOL_PROTOTYPE(SYS_ARCH_STACK_4096_WORDS);
-LWIP_MEMPOOL_PROTOTYPE(SYS_ARCH_STACK_8192_WORDS);
 
-/* To allocated sys_thread_t*/
+/* To allocated sys_thread_obj_t */
 LWIP_MEMPOOL_PROTOTYPE(SYS_ARCH_THREAD_TYPE);
 
 /* ================================================================
@@ -164,8 +162,8 @@ typedef struct
 static SysArch_ContextType SysArch_Context = {0};
 
 /* Forward declarations for helper functions */
-static uint8_t SysArch_AllocThreadTier(sys_thread_t *threadPtr, uint8_t tierIdx);
-static void    SysArch_FreeThreadTier(sys_thread_t *threadPtr);
+static uint8_t SysArch_AllocThreadTier(sys_thread_t threadPtr, uint8_t tierIdx);
+static void    SysArch_FreeThreadTier(sys_thread_t threadPtr);
 static uint8_t SysArch_AllocMboxTier(sys_mbox_t *mboxPtr, uint8_t tierIdx, UBaseType_t uxSize);
 static void    SysArch_FreeMboxTier(sys_mbox_t *mboxPtr);
 static void   *SysArch_AllocThreadStack(uint8_t tierIdx);
@@ -181,11 +179,11 @@ static uint8_t SysArch_FindThreadTier(uint32_t neededWords)
 {
     uint8_t               bestIdx                                               = SYS_ARCH_INVALID_TIER;
     static const uint32_t SysArch_ThreadTierMinWords[SYS_ARCH_NUM_THREAD_TIERS] = {
-        [0] = SYS_ARCH_THREAD_TIER_512_WORDS,
-        [1] = SYS_ARCH_THREAD_TIER_1024_WORDS,
-        [2] = SYS_ARCH_THREAD_TIER_2048_WORDS,
-        [3] = SYS_ARCH_THREAD_TIER_4096_WORDS,
-        [4] = SYS_ARCH_THREAD_TIER_8192_WORDS};
+        [0] = SYS_ARCH_THREAD_TIER_128_WORDS,
+        [1] = SYS_ARCH_THREAD_TIER_256_WORDS,
+        [2] = SYS_ARCH_THREAD_TIER_512_WORDS,
+        [3] = SYS_ARCH_THREAD_TIER_1024_WORDS,
+        [4] = SYS_ARCH_THREAD_TIER_2048_WORDS};
 
     for (uint8_t i = 0U; i < SYS_ARCH_NUM_THREAD_TIERS; i++)
     {
@@ -223,7 +221,7 @@ static uint8_t SysArch_FindMboxTier(uint32_t neededItems)
  * ================================================================ */
 
 /* Thread tier allocation with fallback - initializes caller's struct directly */
-static uint8_t SysArch_AllocThreadTier(sys_thread_t *threadPtr, uint8_t tierIdx)
+static uint8_t SysArch_AllocThreadTier(sys_thread_t threadPtr, uint8_t tierIdx)
 {
     uint8_t allocatedTier = SYS_ARCH_INVALID_TIER;
 
@@ -257,27 +255,27 @@ static void *SysArch_AllocThreadStack(uint8_t tierIdx)
         {
             case 0:
             {
-                stackPtr = LWIP_MEMPOOL_ALLOC(SYS_ARCH_STACK_512_WORDS);
+                stackPtr = LWIP_MEMPOOL_ALLOC(SYS_ARCH_STACK_128_WORDS);
                 break;
             }
             case 1:
             {
-                stackPtr = LWIP_MEMPOOL_ALLOC(SYS_ARCH_STACK_1024_WORDS);
+                stackPtr = LWIP_MEMPOOL_ALLOC(SYS_ARCH_STACK_256_WORDS);
                 break;
             }
             case 2:
             {
-                stackPtr = LWIP_MEMPOOL_ALLOC(SYS_ARCH_STACK_2048_WORDS);
+                stackPtr = LWIP_MEMPOOL_ALLOC(SYS_ARCH_STACK_512_WORDS);
                 break;
             }
             case 3:
             {
-                stackPtr = LWIP_MEMPOOL_ALLOC(SYS_ARCH_STACK_4096_WORDS);
+                stackPtr = LWIP_MEMPOOL_ALLOC(SYS_ARCH_STACK_1024_WORDS);
                 break;
             }
             case 4:
             {
-                stackPtr = LWIP_MEMPOOL_ALLOC(SYS_ARCH_STACK_8192_WORDS);
+                stackPtr = LWIP_MEMPOOL_ALLOC(SYS_ARCH_STACK_2048_WORDS);
                 break;
             }
             default:
@@ -300,27 +298,27 @@ static void SysArch_FreeThreadStack(uint8_t tierIdx, void *stackPtr)
         {
             case 0:
             {
-                LWIP_MEMPOOL_FREE(SYS_ARCH_STACK_512_WORDS, stackPtr);
+                LWIP_MEMPOOL_FREE(SYS_ARCH_STACK_128_WORDS, stackPtr);
                 break;
             }
             case 1:
             {
-                LWIP_MEMPOOL_FREE(SYS_ARCH_STACK_1024_WORDS, stackPtr);
+                LWIP_MEMPOOL_FREE(SYS_ARCH_STACK_256_WORDS, stackPtr);
                 break;
             }
             case 2:
             {
-                LWIP_MEMPOOL_FREE(SYS_ARCH_STACK_2048_WORDS, stackPtr);
+                LWIP_MEMPOOL_FREE(SYS_ARCH_STACK_512_WORDS, stackPtr);
                 break;
             }
             case 3:
             {
-                LWIP_MEMPOOL_FREE(SYS_ARCH_STACK_4096_WORDS, stackPtr);
+                LWIP_MEMPOOL_FREE(SYS_ARCH_STACK_1024_WORDS, stackPtr);
                 break;
             }
             case 4:
             {
-                LWIP_MEMPOOL_FREE(SYS_ARCH_STACK_8192_WORDS, stackPtr);
+                LWIP_MEMPOOL_FREE(SYS_ARCH_STACK_2048_WORDS, stackPtr);
                 break;
             }
             default:
@@ -332,7 +330,7 @@ static void SysArch_FreeThreadStack(uint8_t tierIdx, void *stackPtr)
     }
 }
 
-static void SysArch_FreeThreadTier(sys_thread_t *threadPtr)
+static void SysArch_FreeThreadTier(sys_thread_t threadPtr)
 {
     void   *stackPtr      = NULL;
     uint8_t threadTierIdx = 0U;
@@ -524,11 +522,11 @@ void sys_init(void)
     LWIP_MEMPOOL_INIT(SYS_ARCH_MBOX_STORE_32_ITEMS);
     LWIP_MEMPOOL_INIT(SYS_ARCH_MBOX_STORE_64_ITEMS);
     LWIP_MEMPOOL_INIT(SYS_ARCH_MBOX_STORE_128_ITEMS);
+    LWIP_MEMPOOL_INIT(SYS_ARCH_STACK_128_WORDS);
+    LWIP_MEMPOOL_INIT(SYS_ARCH_STACK_256_WORDS);
     LWIP_MEMPOOL_INIT(SYS_ARCH_STACK_512_WORDS);
     LWIP_MEMPOOL_INIT(SYS_ARCH_STACK_1024_WORDS);
     LWIP_MEMPOOL_INIT(SYS_ARCH_STACK_2048_WORDS);
-    LWIP_MEMPOOL_INIT(SYS_ARCH_STACK_4096_WORDS);
-    LWIP_MEMPOOL_INIT(SYS_ARCH_STACK_8192_WORDS);
 
     LWIP_MEMPOOL_INIT(SYS_ARCH_THREAD_TYPE);
 
@@ -548,12 +546,10 @@ void sys_init(void)
 #endif
 #endif
 
-#if SYS_ARCH_FREERTOS_SYS_NOW_FROM_FREERTOS
 u32_t sys_now(void)
 {
     return (u32_t)((uint32_t)xTaskGetTickCount() * (uint32_t)portTICK_PERIOD_MS);
 }
-#endif
 
 u32_t sys_jiffies(void)
 {
@@ -940,21 +936,16 @@ void sys_mbox_free(sys_mbox_t *mbox)
 
 sys_thread_t sys_thread_new(const char *name, lwip_thread_fn thread, void *arg, int stacksize, int prio)
 {
-    sys_thread_t  outThread  = {0};
-    sys_thread_t *lwipHandle = NULL;
+    sys_thread_t  lwipHandle = NULL;
     uint32_t      stackWords = 0U;
     uint8_t       tierIdx    = SYS_ARCH_INVALID_TIER;
     TaskHandle_t  h          = NULL;
 
     if (stacksize > 0)
     {
-#if SYS_ARCH_FREERTOS_THREAD_STACKSIZE_IS_STACKWORDS
-        stackWords = ((uint32_t)stacksize);
-#else
         stackWords = ((uint32_t)stacksize) / ((uint32_t)sizeof(StackType_t));
-#endif
 
-        lwipHandle = (sys_thread_t *)LWIP_MEMPOOL_ALLOC(SYS_ARCH_THREAD_TYPE);
+        lwipHandle = (sys_thread_t)LWIP_MEMPOOL_ALLOC(SYS_ARCH_THREAD_TYPE);
 
         tierIdx = SysArch_FindThreadTier(stackWords);
 
@@ -977,12 +968,7 @@ sys_thread_t sys_thread_new(const char *name, lwip_thread_fn thread, void *arg, 
         }
     }
 
-    if (lwipHandle != NULL)
-    {
-        outThread = *lwipHandle;
-    }
-
-    return outThread;
+    return lwipHandle;
 }
 
 /* ================================================================

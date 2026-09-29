@@ -48,15 +48,15 @@ extern "C" {
 /* Thread stack tiers (words) */
 
 /* Thread stack tier: 512 words */
-#define SYS_ARCH_THREAD_TIER_512_WORDS  512U
+#define SYS_ARCH_THREAD_TIER_128_WORDS  128U
 /* Thread stack tier: 1024 words */
-#define SYS_ARCH_THREAD_TIER_1024_WORDS 1024U
+#define SYS_ARCH_THREAD_TIER_256_WORDS 256U
 /* Thread stack tier: 2048 words */
-#define SYS_ARCH_THREAD_TIER_2048_WORDS 2048U
+#define SYS_ARCH_THREAD_TIER_512_WORDS 512U
 /* Thread stack tier: 4096 words */
-#define SYS_ARCH_THREAD_TIER_4096_WORDS 4096U
+#define SYS_ARCH_THREAD_TIER_1024_WORDS 1024U
 /* Thread stack tier: 8192 words */
-#define SYS_ARCH_THREAD_TIER_8192_WORDS 8192U
+#define SYS_ARCH_THREAD_TIER_2048_WORDS 2048U
 
 /* Mailbox capacity tiers (items) */
 

@@ -16,7 +16,7 @@ extern "C" {
 /* Error code: scheduling needed */
 #define SYS_ARCH_ERR_NEED_SCHED 1U
 
-/* Thread handle type
+/* Thread object type
  *
  * Embedded control block with FreeRTOS task handle, static TCB, stack pointer,
  * and tier index. Returned by value from sys_thread_new().
@@ -27,7 +27,10 @@ typedef struct
     StaticTask_t TaskTcb;      /* Static task control block */
     StackType_t *StackPtr;     /* Pointer to stack array from tier pool */
     uint8_t      TierIdx;      /* Tier index this allocation came from */
-} sys_thread_t;
+} sys_thread_obj_t;
+
+/* Thread handle type is pointer to sys_thread_obj_t */
+typedef sys_thread_obj_t *sys_thread_t;
 
 /* Protection level type
  *
