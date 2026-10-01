@@ -142,7 +142,7 @@ let clockConfig = [
         default     : "BUSCLK",
         options     : [
             { name: "BUSCLK", displayName: "BUSCLK" },
-            { name: "LFCLK",  displayName: "LFCLK" },
+            // { name: "LFCLK",  displayName: "LFCLK" }, //Not supported in PD1 peripherals
         ],
         onChange    : onChangeSetCustomProfile
     },

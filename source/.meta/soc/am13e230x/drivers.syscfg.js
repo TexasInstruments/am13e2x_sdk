@@ -32,7 +32,7 @@ let timerModulesList = [
     "/drivers/timer",
     "/drivers/timerCapture",
     "/drivers/timerCompare",
-    // "/drivers/timerPwm",
+    "/drivers/timerPwm",
 ];
 
 let analogModulesList = [

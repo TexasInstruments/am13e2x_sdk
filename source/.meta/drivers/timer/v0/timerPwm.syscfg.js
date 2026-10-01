@@ -61,17 +61,16 @@ let gDeadBandRiseDelayChanged = false;
 let gDeadBandFallDelayChanged = false
 
 let profileOptions = [
-    { name: "basic_single_channel_center_align", displayName: "Basic Single Channel Center Align using BUSCLK" },
-    { name: "basic_dual_channel_edge_align", displayName: "Basic Two-Channel Edge Align using BUSCLK"},
-    // { name: "deadband_insertion_center_aligned", displayName: "Dead Band Insertion Center Aligned"},
+    { name: "basic_single_channel_center_align", displayName: "Basic Single Channel Center Align" },
+    { name: "basic_dual_channel_edge_align", displayName: "Basic Two-Channel Edge Align"},
     { name: "CUSTOM", displayName: "Custom" }
 ];
 
 /* PROFILES */
 const EmptyPWMProfile = {
-    // clockSource: "BUSCLK", TODO: Revert after adding this config
-    clockDivider: "DL_TIMER_CLOCK_DIVIDE_1",
-    clockPrescale: 1,
+    timerClkSrc: "BUSCLK",
+    timerClkDiv: "DL_TIMER_CLOCK_DIVIDE_1",
+    timerClkPrescale: 1,
     timerCount: 1000,
     pwmMode: "EDGE_ALIGN",
     ccIndex: [0,1],
@@ -84,33 +83,22 @@ const EmptyPWMProfile = {
 
 const PWMProfiles = [
     {
-        name: "basic_single_channel_center_align",
-        clockPrescale: 256,
-        timerCount: 100,
-        pwmMode: "CENTER_ALIGN",
-        ccIndex: [0],
-        dutyArgs: "[50,0]"
+        name                : "basic_single_channel_center_align",
+        timerClkSrc         : "BUSCLK",
+        timerClkPrescale    : 1,
+        timerCount          : 100000,
+        pwmMode             : "CENTER_ALIGN",
+        ccIndex             : [0],
+        dutyArgs            : "[50,0]"
     },
-    // TODO : Add LFCLK config once clock Source config is added
     {
-        name: "basic_dual_channel_edge_align",
-        // clockSource: "LFCLK",
-        clockPrescale: 1,
-        timerCount: 32,
-        ccIndex: [0,1],
-        dutyArgs: "[25,75]"
+        name                : "basic_dual_channel_edge_align",
+        timerClkSrc         : "BUSCLK",
+        timerClkPrescale    : 1,
+        timerCount          : 100000,
+        ccIndex             : [0,1],
+        dutyArgs            : "[25,75]"
     },
-    // TODO : As per MSP TRM, deadband is not supported in TIMG4
-    // {
-    //     name: "deadband_insertion_center_aligned",
-    //     clockPrescale: 256,
-    //     pwmMode: "CENTER_ALIGN",
-    //     ccIndex: [0],
-    //     ccIndexCmpl: [0],
-    //     dutyArgs: "[50,0]",
-    //     deadBandEn: true,
-    //     dbRiseDelayTimerCount: 15
-    // },
 ];
 
 let ccIndexOptions = [
@@ -157,10 +145,10 @@ on the given capabilities
 * 32-bit counter without a prescaler
 
 The Quick Profile Options are:
-* **Basic Single Channel Center Align using BUSCLK**:
+* **Basic Single Channel Center Align**:
 * Outputs a 1.25kHz center aligned PWM at a 50% duty cycle
-* **Basic Dual Channel Edge Aligned using LFCLK**:
-* Outputs a pair of 1kHz edge aligned PWM signal at 25% and 75% duty cycle
+* **Basic Dual Channel Edge Aligned**:
+* Outputs a pair of 1.25kHz edge aligned PWM signal at 25% and 75% duty cycle
 * **Dead Band Insertion Center Aligned**:
 * Configures TIMA in PWM center align mode and outputs 2 PWM signals at 50% duty cycles
 * Signals on C0 and C1 are complementary signals with deadband insertion
@@ -216,7 +204,7 @@ The Quick Profile Options are:
                 default: 0,
                 getValue: (inst) => {
                     /* Note: for center align the frequency is divided by 2 as part of the initPWM function */
-                    return inst.timerClk_Freq / (inst.timerCount);
+                    return inst.timerClockFreqNum / (inst.timerCount);
                 }
             },
             {
@@ -349,22 +337,9 @@ function onChangeResetProfile(inst, ui) {
 
 function onChangeCCIndex(inst,ui){
     onChangeResetProfile(inst, ui);
-    updateGUI_SecondCompare(inst, ui);
 }
 
-function updateGUI_SecondCompare(inst, ui){
-    for(let pwmChannel of ccIndexOptions){
-        let channelEnabled = inst.ccIndex.includes(pwmChannel.name);
-        let upCountingEn = (inst["secondCompDirectionCH"+pwmChannel.name.toString()]).includes("UP");
-        let downCountingEn = (inst["secondCompDirectionCH"+pwmChannel.name.toString()]).includes("DOWN");
 
-        ui["secondCompDirectionCH"+pwmChannel.name.toString()].hidden = !channelEnabled || !inst.secondCompEn;
-        ui["secondCompUpSourceCH"+pwmChannel.name.toString()].hidden =  !channelEnabled || !upCountingEn || !inst.secondCompEn;
-        ui["secondCompUpActionCH"+pwmChannel.name.toString()].hidden =  !channelEnabled || !upCountingEn || !inst.secondCompEn;
-        ui["secondCompDownSourceCH"+pwmChannel.name.toString()].hidden =   !channelEnabled || !downCountingEn || !inst.secondCompEn;
-        ui["secondCompDownActionCH"+pwmChannel.name.toString()].hidden =   !channelEnabled || !downCountingEn || !inst.secondCompEn;
-    }
-};
 /************************* Advanced onChange functions *******************************/
 function onChangeEnableShadowLoad(inst,ui)
 {
@@ -447,6 +422,11 @@ function moduleInstances(inst)
     "C1", "Capture/Compare Pin 1",
     "OUTPUT");
 
+    let pinmuxPeripheralIntName = "#_INT"
+    if(common.getSocName() == "am13e232x") {
+        pinmuxPeripheralIntName = "#_0_INT"
+    }
+
     if(inst.registerInterrupt) {
         modInstances.push(
             {
@@ -458,7 +438,7 @@ function moduleInstances(inst)
                 requiredArgs : {
                     $name                   : inst.$name + "_INT",
                     pinmuxPeripheral        : true,
-                    pinmuxPeripheralIntName : "#_INT"
+                    pinmuxPeripheralIntName : pinmuxPeripheralIntName
                 },
             }
         )
@@ -490,32 +470,6 @@ function validate(inst, validation)
     {
         let str = "Clock Source " + inst.clockSource + " not properly initialized in SYSCTL";
         validation.logError(str, inst, "clockSource");
-    }
-
-    /* Second Capture Compare Validation */
-    if(inst.secondCompEn){
-        if((inst.ccIndex.length == 0)){
-            validation.logError("Cannot configure Second Capture Compare if no PWM Channels are enabled.", inst, ["ccIndex", "secondCompEn"]);
-        }
-        /* Validate user does not select a disabled PWM Channel for Second Compare */
-        for(let pwmChannel in inst.ccIndex){
-            if(inst["secondCompDirectionCH"+pwmChannel].includes("UP")){
-                if( !inst.ccIndex.includes(inst["secondCompUpSourceCH"+pwmChannel]) && !(Common.isInternalTimerChannel(inst["secondCompUpSourceCH"+pwmChannel]))) {
-                    validation.logError(
-                        "Selected source must be an enabled PWM Channel or valid Internal Channel",
-                        inst, ["secondCompUpSourceCH"+pwmChannel,"ccIndex"]
-                    );
-                }
-            }
-            if(inst["secondCompDirectionCH"+pwmChannel].includes("DOWN")){
-                if( !inst.ccIndex.includes(inst["secondCompDownSourceCH"+pwmChannel]) && !(Common.isInternalTimerChannel(inst["secondCompDownSourceCH"+pwmChannel]))) {
-                    validation.logError(
-                        "Selected source must be an enabled PWM Channel or valid Internal Channel",
-                        inst, ["secondCompDownSourceCH"+pwmChannel,"ccIndex"]
-                    );
-                }
-            }
-        }
     }
 }
 

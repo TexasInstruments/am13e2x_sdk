@@ -143,6 +143,10 @@ include examples/driverlib/timer/timer_oneshot_interrupt/am13e230x_lp/m33_nortos
 include examples/driverlib/timer/timer_oneshot_interrupt/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/timer/timer_periodic_interrupt/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/timer/timer_periodic_interrupt/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/driverlib/timer/timer_pwm_1ch_centre_aligned/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/driverlib/timer/timer_pwm_1ch_centre_aligned/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/driverlib/timer/timer_pwm_2ch_edge_aligned/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/driverlib/timer/timer_pwm_2ch_edge_aligned/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/uart/uart_external_loopback_interrupt/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/uart/uart_external_loopback_interrupt/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/uart/uart_external_loopback_polling/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
