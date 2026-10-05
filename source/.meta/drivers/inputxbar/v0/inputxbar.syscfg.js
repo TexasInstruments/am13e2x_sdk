@@ -87,6 +87,9 @@ function checkIfPinUsed(pinmuxReqs, modInstance, modName, inputxbarGpio)
         else {
             let solution = modInstance[pinmuxReq.name].$solution
 
+            if(solution == undefined)
+                return ""
+
             // devicePinName is of format PA0 and inputxbarGpio is of format GPIO00_PA0
             if(inputxbarGpio.endsWith(solution.devicePinName)) {
                 return ("GPIO = " + modName)

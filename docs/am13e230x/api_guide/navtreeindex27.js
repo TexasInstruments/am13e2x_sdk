@@ -1,5 +1,6 @@
 var NAVTREEINDEX27 =
 {
+"structUart__Hal__RxStatusType.html#adfccbbab89f1f941a976c40667b79f96":[2,4,3,1,0],
 "structUart__Hal__TxStatusType.html":[2,4,3,0],
 "structUart__Hal__TxStatusType.html#a481db5f75c74aea773923b1372bf9c30":[2,4,3,0,1],
 "structUart__Hal__TxStatusType.html#a84bff37e7e46a18d65575ba2aa9752e6":[2,4,3,0,3],

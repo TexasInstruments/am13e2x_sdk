@@ -43,34 +43,115 @@ let sysctl_options = system.getScript(`/driverlib/device_driverlib_peripherals/$
 
 
 // Default clockConfig - device specific
-let defaults = {};
-if (Common.getSocName() === "am13e230x") {
-    defaults = {
-        "MCLKSource"    : "DL_SYSCTL_MCLK_SOURCE_HSCLK",
-        "HSCLK"         : "DL_SYSCTL_HSCLK_SOURCE_SYSPLL",
-        "HFCLK"         : "XTAL",
-        "SYSPLLSource"  : "DL_SYSCTL_SYSPLL_REF_SYSOSC",
-        "PDIV"          : "DL_SYSCTL_SYSPLL_PDIV_8",
-        "QDIV"          : 125,
-        "RDIVCLK0"      : "DL_SYSCTL_SYSPLL_RDIVCLK0_DIV2",
-        "RDIVCLK1"      : "DL_SYSCTL_SYSPLL_RDIVCLK1_DIV2",
-        "EXTDIVMCLK"    : "1",
-        "CANCLK"        : "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV2",
-    };
-} else if (Common.getSocName() === "am13e232x") {
-    defaults = {
-        "MCLKSource"    : "DL_SYSCTL_MCLK_SOURCE_HSCLK",
-        "HSCLK"         : "DL_SYSCTL_HSCLK_SOURCE_SYSPLL",
-        "HFCLK"         : "HFCLK_IN",
-        "SYSPLLSource"  : "DL_SYSCTL_SYSPLL_REF_SYSOSC",
-        "PDIV"          : "DL_SYSCTL_SYSPLL_PDIV_2",
-        "QDIV"          : 25,
-        "RDIVCLK0"      : "DL_SYSCTL_SYSPLL_RDIVCLK0_DIV2",
-        "RDIVCLK1"      : "DL_SYSCTL_SYSPLL_RDIVCLK1_DIV2",
-        "EXTDIVMCLK"    : "1",
-        "CANCLK"        : "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV2",
-    };
-}
+let defaults  = {
+    "MCLKSource"    : "DL_SYSCTL_MCLK_SOURCE_HSCLK",
+    "HSCLK"         : "DL_SYSCTL_HSCLK_SOURCE_SYSPLL",
+    "HFCLK"         : "XTAL",
+    "SYSPLLSource"  : "DL_SYSCTL_SYSPLL_REF_SYSOSC",
+    "PDIV"          : "DL_SYSCTL_SYSPLL_PDIV_8",
+    "QDIV"          : 125,
+    "RDIVCLK0"      : "DL_SYSCTL_SYSPLL_RDIVCLK0_DIV2",
+    "RDIVCLK1"      : "DL_SYSCTL_SYSPLL_RDIVCLK1_DIV2",
+    "EXTDIVMCLK"    : "1",
+    "CANCLK"        : "DL_SYSCTL_CANCLK_SOURCE_SYSPLL_DIV2",
+};
+
+
+/* QUICK CLOCK PROFILES CONFIGURATION */
+let configClockProfile1 = {
+    name             : "CONFIG_CLOCK_PROFILE_SYSOSC_250", /* 250MHz MCLK, SYSPLL referenced from SYSOSC */
+    useHFCLK         : false,
+    SYSPLLSource     : "DL_SYSCTL_SYSPLL_REF_SYSOSC",
+    SYSPLL_Pdiv      : "DL_SYSCTL_SYSPLL_PDIV_8",
+    SYSPLL_Qdiv      : 125,
+    SYSPLL_CLK0Div   : "DL_SYSCTL_SYSPLL_RDIVCLK0_DIV2",
+    SYSPLL_CLK1Div   : "DL_SYSCTL_SYSPLL_RDIVCLK1_DIV2",
+    HSCLKSource      : "DL_SYSCTL_HSCLK_SOURCE_SYSPLL",
+    EXTDIVMCLK       : "1",
+    MCLKSource       : "DL_SYSCTL_MCLK_SOURCE_HSCLK",
+};
+
+let configClockProfile2 = {
+    name             : "CONFIG_CLOCK_PROFILE_XTAL_250", /* 250MHz MCLK, SYSPLL referenced from 25MHz XTAL */
+    useHFCLK         : true,
+    HFCLKSource      : "XTAL",
+    HFCLK_Freq_input : 25000000,
+    SYSPLLSource     : "DL_SYSCTL_SYSPLL_REF_HFCLK",
+    SYSPLL_Pdiv      : "DL_SYSCTL_SYSPLL_PDIV_1",
+    SYSPLL_Qdiv      : 20,
+    SYSPLL_CLK0Div   : "DL_SYSCTL_SYSPLL_RDIVCLK0_DIV2",
+    SYSPLL_CLK1Div   : "DL_SYSCTL_SYSPLL_RDIVCLK1_DIV2",
+    HSCLKSource      : "DL_SYSCTL_HSCLK_SOURCE_SYSPLL",
+    EXTDIVMCLK       : "1",
+    MCLKSource       : "DL_SYSCTL_MCLK_SOURCE_HSCLK",
+};
+
+let configClockProfile3 = {
+    name             : "CONFIG_CLOCK_PROFILE_XTAL_SE_250", /* 250MHz MCLK, SYSPLL referenced from 25MHz Oscillator (XTAL_SE) */
+    useHFCLK         : true,
+    HFCLKSource      : "XTAL_SE",
+    HFCLK_Freq_input : 25000000,
+    SYSPLLSource     : "DL_SYSCTL_SYSPLL_REF_HFCLK",
+    SYSPLL_Pdiv      : "DL_SYSCTL_SYSPLL_PDIV_1",
+    SYSPLL_Qdiv      : 20,
+    SYSPLL_CLK0Div   : "DL_SYSCTL_SYSPLL_RDIVCLK0_DIV2",
+    SYSPLL_CLK1Div   : "DL_SYSCTL_SYSPLL_RDIVCLK1_DIV2",
+    HSCLKSource      : "DL_SYSCTL_HSCLK_SOURCE_SYSPLL",
+    EXTDIVMCLK       : "1",
+    MCLKSource       : "DL_SYSCTL_MCLK_SOURCE_HSCLK",
+};
+
+let configClockProfile4 = {
+    name             : "CONFIG_CLOCK_PROFILE_SYSOSC_200", /* 200MHz MCLK, SYSPLL referenced from SYSOSC */
+    useHFCLK         : false,
+    SYSPLLSource     : "DL_SYSCTL_SYSPLL_REF_SYSOSC",
+    SYSPLL_Pdiv      : "DL_SYSCTL_SYSPLL_PDIV_8",
+    SYSPLL_Qdiv      : 100,
+    SYSPLL_CLK0Div   : "DL_SYSCTL_SYSPLL_RDIVCLK0_DIV2",
+    SYSPLL_CLK1Div   : "DL_SYSCTL_SYSPLL_RDIVCLK1_DIV2",
+    HSCLKSource      : "DL_SYSCTL_HSCLK_SOURCE_SYSPLL",
+    EXTDIVMCLK       : "1",
+    MCLKSource       : "DL_SYSCTL_MCLK_SOURCE_HSCLK",
+};
+
+let configClockProfile5 = {
+    name             : "CONFIG_CLOCK_PROFILE_XTAL_200", /* 200MHz MCLK, SYSPLL referenced from 25MHz XTAL */
+    useHFCLK         : true,
+    HFCLKSource      : "XTAL",
+    HFCLK_Freq_input : 25000000,
+    SYSPLLSource     : "DL_SYSCTL_SYSPLL_REF_HFCLK",
+    SYSPLL_Pdiv      : "DL_SYSCTL_SYSPLL_PDIV_1",
+    SYSPLL_Qdiv      : 16,
+    SYSPLL_CLK0Div   : "DL_SYSCTL_SYSPLL_RDIVCLK0_DIV2",
+    SYSPLL_CLK1Div   : "DL_SYSCTL_SYSPLL_RDIVCLK1_DIV2",
+    HSCLKSource      : "DL_SYSCTL_HSCLK_SOURCE_SYSPLL",
+    EXTDIVMCLK       : "1",
+    MCLKSource       : "DL_SYSCTL_MCLK_SOURCE_HSCLK",
+};
+
+let configClockProfile6 = {
+    name             : "CONFIG_CLOCK_PROFILE_XTAL_SE_200", /* 200MHz MCLK, SYSPLL referenced from 25MHz Oscillator (XTAL_SE) */
+    useHFCLK         : true,
+    HFCLKSource      : "XTAL_SE",
+    HFCLK_Freq_input : 25000000,
+    SYSPLLSource     : "DL_SYSCTL_SYSPLL_REF_HFCLK",
+    SYSPLL_Pdiv      : "DL_SYSCTL_SYSPLL_PDIV_1",
+    SYSPLL_Qdiv      : 16,
+    SYSPLL_CLK0Div   : "DL_SYSCTL_SYSPLL_RDIVCLK0_DIV2",
+    SYSPLL_CLK1Div   : "DL_SYSCTL_SYSPLL_RDIVCLK1_DIV2",
+    HSCLKSource      : "DL_SYSCTL_HSCLK_SOURCE_SYSPLL",
+    EXTDIVMCLK       : "1",
+    MCLKSource       : "DL_SYSCTL_MCLK_SOURCE_HSCLK",
+};
+
+const clockProfilesSYSCTL = [
+    configClockProfile1,
+    configClockProfile2,
+    configClockProfile3,
+    configClockProfile4,
+    configClockProfile5,
+    configClockProfile6,
+];
 
 const maxFrequencyCLKOUTDir = {
     "SD" : [ 16, 32 ],
@@ -94,9 +175,54 @@ function validate(inst, validation) {
     {
         validation.logError("HFCLK is disabled! Enable it under HFCLK Settings.", inst, 'SYSPLLSource');
     }
+    if(inst.SYSPLL_InputCLKFreqRange == "DL_SYSCTL_SYSPLL_INPUT_FREQ_OUT_OF_RANGE")
+    {
+        validation.logError("PLL Input Frequency is out of range", inst, 'SYSPLL_InputCLK_Freq')
+    }
+}
+
+/*
+ *  ======== onChangeSYSCTLClockProfile ========
+ *  Called when the Quick Clock Profile is changed.
+ *  Pre-configures the clock tree fields according to the selected profile.
+ */
+function onChangeSYSCTLClockProfile(inst, ui) {
+    if (inst.clockProfile != "CUSTOM")
+    {
+        let selectedProfileArray = clockProfilesSYSCTL.filter(obj =>
+                                        {return obj.name === inst.clockProfile});
+        if (selectedProfileArray.length != 0)
+        {
+            const selectedProfile = Object.assign({}, selectedProfileArray[0]);
+            delete selectedProfile.name;
+            Object.assign(inst, selectedProfile);
+        }
+        updateSYSCTLClockProfileGUI(inst, ui);
+    }
+}
+
+function onChangeSetCustomClockProfile(inst, ui) {
+    inst.clockProfile = "CUSTOM";
+}
+
+/*
+ *  ======== updateSYSCTLClockProfileGUI ========
+ *  Refreshes the visibility of fields whose dependencies were changed by
+ *  the quick clock profile selection.
+ */
+function updateSYSCTLClockProfileGUI(inst, ui) {
+    ui.HSCLKSource.hidden     = !(inst.MCLKSource == "DL_SYSCTL_MCLK_SOURCE_HSCLK");
+    ui.EXTDIVMCLK.hidden      = !((inst.MCLKSource == "DL_SYSCTL_MCLK_SOURCE_HSCLK") && (inst.HSCLKSource == "DL_SYSCTL_HSCLK_SOURCE_SYSPLL"));
+    ui.HSCLK_Freq.hidden      = !(inst.MCLKSource == "DL_SYSCTL_MCLK_SOURCE_HSCLK");
+    ui.XTALStartup.hidden           = inst.HFCLKSource != "XTAL";
+    ui.XTALStartupCalculated.hidden = inst.HFCLKSource != "XTAL";
+    ui.HFCLKMonitor.hidden          = inst.HFCLKSource != "XTAL";
+    ui.SYSPLL_CLK0Div.hidden  = !inst.SYSPLL_CLK0En;
+    ui.SYSPLL_CLK1Div.hidden  = !inst.SYSPLL_CLK1En;
 }
 
 function onChangeClockTree(inst, ui) {
+    ui.clockProfile.hidden              = inst.clockTreeEn;
     ui.MCLKSource.hidden               = inst.clockTreeEn
     ui.MCLK_Freq.hidden                = inst.clockTreeEn
     ui.HSCLKSource.hidden              = inst.clockTreeEn || !(inst.MCLKSource == "DL_SYSCTL_MCLK_SOURCE_HSCLK");
@@ -224,6 +350,7 @@ function getMCLKConfig() {
             default: defaults["MCLKSource"],
             options: sysctl_options.DL_SYSCTL_MCLK_SOURCE,
             onChange: (inst, ui) => {
+                onChangeSetCustomClockProfile(inst, ui);
                 ui.HSCLKSource.hidden = !(inst.MCLKSource == "DL_SYSCTL_MCLK_SOURCE_HSCLK");
                 ui.EXTDIVMCLK.hidden = !((inst.MCLKSource == "DL_SYSCTL_MCLK_SOURCE_HSCLK") && (inst.HSCLKSource =="DL_SYSCTL_HSCLK_SOURCE_SYSPLL"));
                 ui.HSCLK_Freq.hidden = !(inst.MCLKSource == "DL_SYSCTL_MCLK_SOURCE_HSCLK");
@@ -262,6 +389,7 @@ function getMCLKConfig() {
                     hidden      : defaults["MCLKSource"] != "DL_SYSCTL_MCLK_SOURCE_HSCLK",
                     options     : sysctl_options.DL_SYSCTL_HSCLK_SOURCE,
                     onChange    : (inst, ui) => {
+                        onChangeSetCustomClockProfile(inst, ui);
                         ui.EXTDIVMCLK.hidden = !((inst.MCLKSource == "DL_SYSCTL_MCLK_SOURCE_HSCLK") && (inst.HSCLKSource =="DL_SYSCTL_HSCLK_SOURCE_SYSPLL"));
                     }
                 },
@@ -274,6 +402,7 @@ function getMCLKConfig() {
                     default         : defaults["EXTDIVMCLK"],
                     options         : [ { name: "1" }, { name: "2" }, { name: "4" }, { name: "6" }, { name: "8" }, { name: "10" },
                                         { name: "12" }, { name: "14" }, { name: "16" } ],
+                    onChange        : onChangeSetCustomClockProfile,
                 },
                 {
                     name            : "HSCLK_Freq",
@@ -372,15 +501,13 @@ function getQtrMCLKConfig()
         ]
 }
 function getHFCLKConfig() {
-    let isHFCLKSupported = (Common.getSocName() === "am13e230x");
     return [
         {
             name        : "useHFCLK",
             displayName : "Enable HFCLK",
             hidden      : false,
-            default     : false,
-            readOnly    : !isHFCLKSupported,
-            description : isHFCLKSupported ? "" : "HFCLK not available on this device (no X1/X2 pins)",
+            default     : true,
+            onChange    : onChangeSetCustomClockProfile,
         },
         {
             name: "HFCLKSource",
@@ -388,9 +515,11 @@ function getHFCLKConfig() {
             default: defaults["HFCLK"],
             options: [
                 {name: "XTAL", displayName: "External XTAL"},
+                {name: "XTAL_SE", displayName: "External XTAL Single-ended mode"},
                 {name: "HFCLK_IN", displayName: "HFCLK Digital In"}
             ],
             onChange: (inst,ui) => {
+                onChangeSetCustomClockProfile(inst, ui);
                 ui.XTALStartup.hidden           = inst.HFCLKSource != "XTAL";
                 ui.XTALStartupCalculated.hidden = inst.HFCLKSource != "XTAL";
                 ui.HFCLKMonitor.hidden          = inst.HFCLKSource != "XTAL";
@@ -426,7 +555,8 @@ function getHFCLKConfig() {
             displayName: "External HF Clock Frequency (Hz)",
             default: 25000000,
             isInteger: true,
-            range: [4000000,48000000]
+            range: [4000000,48000000],
+            onChange: onChangeSetCustomClockProfile,
         },
         {
             name: "HFCLK_Freq",
@@ -573,6 +703,7 @@ function getExtClkOutConfig()
                 let sourceFreq = inst[source + "_Freq"] ? inst[source + "_Freq"] : 0
                 if(source == "ULPCLK") sourceFreq = inst.QtrMCLK_Freq
                 if(source == "SYSPLLOUT1") sourceFreq = inst.SYSPLL_Freq_CLK1
+                if(source == "LFCLK") sourceFreq = inst.LFOSC_Freq
                 let div = (inst.EXCLKDivider.includes("DISABLE")) ? 1 : parseInt(inst.EXCLKDivider.replace("DL_SYSCTL_CLK_OUT_DIVIDE_",""));
                 return Common.getUnitPrefix(sourceFreq / div).str + "Hz"
             }
@@ -724,7 +855,8 @@ function getSYSPLLConfig()
             description : "The available reference clocks for the SYSPLL include SYSOSC and HFCLK.",
             longDescription : "The available reference clocks for the SYSPLL include SYSOSC and HFCLK.",
             default: defaults["SYSPLLSource"],
-            options: sysctl_options.DL_SYSCTL_SYSPLL_REF
+            options: sysctl_options.DL_SYSCTL_SYSPLL_REF,
+            onChange: onChangeSetCustomClockProfile,
         },
         {
             name        : "SYSPLLSource_Freq",
@@ -757,7 +889,8 @@ fLOOPIN = 32MHz / 2 \n
 fLOOPIN = 16MHz \n
 `,
             default: defaults["PDIV"],
-            options: sysctl_options.DL_SYSCTL_SYSPLL_PDIV
+            options: sysctl_options.DL_SYSCTL_SYSPLL_PDIV,
+            onChange: onChangeSetCustomClockProfile,
         },
         {
             name: "SYSPLL_InputCLK_Freq",
@@ -835,6 +968,7 @@ fVCO = 160MHz \n
             isInteger: true,
             default: defaults["QDIV"],
             range: [2, 127],
+            onChange: onChangeSetCustomClockProfile,
         },
         {
             name: "SYSPLL_VCOFreq",
@@ -858,6 +992,7 @@ different modules in the device.
 `,
             default: true,
             onChange: (inst, ui) => {
+                onChangeSetCustomClockProfile(inst, ui);
                 ui.SYSPLL_CLK0Div.hidden = !inst.SYSPLL_CLK0En;
             }
         },
@@ -872,7 +1007,8 @@ For SYSPLLCLK1 and SYSPLLCLK0, the output dividers can be set from /2 to /32 in 
 The SYSPLL output clock frequencies are thus set by the combination of fVCO and the respective dividers.\n
 `,
             default: defaults["RDIVCLK0"],
-            options: sysctl_options.DL_SYSCTL_SYSPLL_RDIVCLK0
+            options: sysctl_options.DL_SYSCTL_SYSPLL_RDIVCLK0,
+            onChange: onChangeSetCustomClockProfile,
         },
         {
             name: "SYSPLL_Freq_CLK0",
@@ -904,6 +1040,7 @@ different modules in the device.
 `,
             default: true,
             onChange: (inst, ui) => {
+                onChangeSetCustomClockProfile(inst, ui);
                 ui.SYSPLL_CLK1Div.hidden = !inst.SYSPLL_CLK1En;
             }
         },
@@ -918,7 +1055,8 @@ For SYSPLLCLK1 and SYSPLLCLK0, the output dividers can be set from /2 to /32 in 
 The SYSPLL output clock frequencies are thus set by the combination of fVCO and the respective dividers.\n
 `,
             default: defaults["RDIVCLK1"],
-            options: sysctl_options.DL_SYSCTL_SYSPLL_RDIVCLK1
+            options: sysctl_options.DL_SYSCTL_SYSPLL_RDIVCLK1,
+            onChange: onChangeSetCustomClockProfile,
         },
         {
             name: "SYSPLL_Freq_CLK1",
@@ -1249,6 +1387,70 @@ The default behavior for some system error conditions can be configured.
             //     readOnly: false
             // },
             {
+                name: "GROUP_CLK_PROFILE",
+                displayName: "Quick Profiles",
+                description: "",
+                longDescription: "",
+                collapsed: false,
+                config: [
+                    {
+                        name        : "clockProfile",
+                        displayName : "Clock Profiles",
+                        description : 'Pre-defined profiles for typical clock configurations',
+                        longDescription: `
+The Quick Clock Profile Options are:
+* **250MHz MCLK using SYSOSC**:
+    * SYSPLL referenced from SYSOSC (32MHz)
+    * SYSPLL PDIV /8, QDIV x125, SYSPLLCLK0/SYSPLLCLK1 divided by 2 (fVCO = 500MHz)
+    * HSCLK sourced from SYSPLL, MCLK sourced from HSCLK
+    * Resulting MCLK = 250MHz
+* **250MHz MCLK using 25Mhz XTAL**:
+    * HFCLK enabled, sourced from an external XTAL (default 25MHz)
+    * SYSPLL referenced from HFCLK
+    * SYSPLL PDIV /1, QDIV x20, SYSPLLCLK0/SYSPLLCLK1 divided by 2 (fVCO = 500MHz)
+    * HSCLK sourced from SYSPLL, MCLK sourced from HSCLK
+    * Resulting MCLK = 250MHz
+* **250MHz MCLK using 25Mhz Oscillator (XTAL Single-ended mode)**:
+    * HFCLK enabled, sourced from an external single-ended oscillator (default 25MHz)
+    * SYSPLL referenced from HFCLK
+    * SYSPLL PDIV /1, QDIV x20, SYSPLLCLK0/SYSPLLCLK1 divided by 2 (fVCO = 500MHz)
+    * HSCLK sourced from SYSPLL, MCLK sourced from HSCLK
+    * Resulting MCLK = 250MHz
+* **200MHz MCLK using SYSOSC**:
+    * SYSPLL referenced from SYSOSC (32MHz)
+    * SYSPLL PDIV /8, QDIV x100, SYSPLLCLK0/SYSPLLCLK1 divided by 2 (fVCO = 400MHz)
+    * HSCLK sourced from SYSPLL, MCLK sourced from HSCLK
+    * Resulting MCLK = 200MHz
+* **200MHz MCLK using 25Mhz XTAL**:
+    * HFCLK enabled, sourced from an external XTAL (default 25MHz)
+    * SYSPLL referenced from HFCLK
+    * SYSPLL PDIV /1, QDIV x16, SYSPLLCLK0/SYSPLLCLK1 divided by 2 (fVCO = 400MHz)
+    * HSCLK sourced from SYSPLL, MCLK sourced from HSCLK
+    * Resulting MCLK = 200MHz
+* **200MHz MCLK using 25Mhz Oscillator (XTAL Single-ended mode)**:
+    * HFCLK enabled, sourced from an external single-ended oscillator (default 25MHz)
+    * SYSPLL referenced from HFCLK
+    * SYSPLL PDIV /1, QDIV x16, SYSPLLCLK0/SYSPLLCLK1 divided by 2 (fVCO = 400MHz)
+    * HSCLK sourced from SYSPLL, MCLK sourced from HSCLK
+    * Resulting MCLK = 200MHz
+* **Custom**:
+    * Allows custom configuration.`,
+                        hidden      : false,
+                        default     : "CUSTOM",
+                        options     : [
+                            {name: "CONFIG_CLOCK_PROFILE_SYSOSC_250", displayName: "250MHz MCLK using SYSOSC"},
+                            {name: "CONFIG_CLOCK_PROFILE_XTAL_250", displayName: "250MHz MCLK using 25Mhz XTAL"},
+                            {name: "CONFIG_CLOCK_PROFILE_XTAL_SE_250", displayName: "250MHz MCLK using 25Mhz Oscillator (XTAL_SE)"},
+                            {name: "CONFIG_CLOCK_PROFILE_SYSOSC_200", displayName: "200MHz MCLK using SYSOSC"},
+                            {name: "CONFIG_CLOCK_PROFILE_XTAL_200", displayName: "200MHz MCLK using 25Mhz XTAL"},
+                            {name: "CONFIG_CLOCK_PROFILE_XTAL_SE_200", displayName: "200MHz MCLK using 25Mhz Oscillator (XTAL_SE)"},
+                            {name: "CUSTOM", displayName: "Custom"},
+                        ],
+                        onChange    : onChangeSYSCTLClockProfile,
+                    },
+                ],
+            },
+            {
                 name: "OSC_NAME",
                 displayName: "Oscillators",
                 description: "",
@@ -1367,6 +1569,13 @@ function pinmuxRequirements(inst)
             interfaceNames  : ["SYSCTL_X2"],
         });
     }
+    else if(inst.useHFCLK && inst.HFCLKSource === "XTAL_SE"){
+        resources.push({
+            name            : "x1Pin",
+            displayName     : "X1",
+            interfaceNames  : ["SYSCTL_X1"],
+        });
+    }
     else if(inst.useHFCLK && inst.HFCLKSource === "HFCLK_IN"){
         resources.push({
             name            : "hfclkInPin",
@@ -1388,18 +1597,19 @@ function pinmuxRequirements(inst)
             interfaceNames  : ["SYSCTL_XCLKOUT"],
         });
     }
+
+    if(Common.getSocName() === "am13e232x")
+    {
+        resources.forEach((resource) => {
+            resource.interfaceNames = resource.interfaceNames.map((name) => name.replace("SYSCTL_", ""));
+        });
+    }
     let sysctl = {
         name          : "peripheral",
         displayName   : "SYSCTL Peripheral",
         interfaceName : "SYSCTL",
         canShareWith  : "CLOCK_TREE",
         resources     : resources,
-        signalTypes   : {
-            x1Pin       : ["SYSCTL_X1"],
-            x2Pin       : ["SYSCTL_X2"],
-            hfclkInPin  : ["SYSCTL_HFCLKIN"],
-            clkOutPin   : ["SYSCT_XCLKOUT"],
-        }
     };
 
     let debug = {

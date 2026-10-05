@@ -302,6 +302,7 @@ var group__DL__SYSCTL__AM13E230X =
     [ "DL_SYSCTL_enableSYSOSCFCL", "group__DL__SYSCTL__AM13E230X.html#ga8209173a763a90618c126b4f3a0a533a", null ],
     [ "DL_SYSCTL_enableTempSensor", "group__DL__SYSCTL__AM13E230X.html#ga6d2c425e8906858734959e2082750a83", null ],
     [ "DL_SYSCTL_enableWriteLock", "group__DL__SYSCTL__AM13E230X.html#gae0b1c86e5a0be32ac2238c2a0e2540b2", null ],
+    [ "DL_SYSCTL_enableXTALSingleEndedMode", "group__DL__SYSCTL__AM13E230X.html#gaef8035f932f989df54035a240326a3a3", null ],
     [ "DL_SYSCTL_forceInterrupt", "group__DL__SYSCTL__AM13E230X.html#ga24a3251a0d5a294e30c5bdab73bb7b6a", null ],
     [ "DL_SYSCTL_forceNonMaskableInterrupt", "group__DL__SYSCTL__AM13E230X.html#gaf43c542f2162389befd138f19516d5d3", null ],
     [ "DL_SYSCTL_getClockStatus", "group__DL__SYSCTL__AM13E230X.html#gabc4dead61fdff7cac031224790efb999", null ],

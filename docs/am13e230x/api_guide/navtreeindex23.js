@@ -1,5 +1,6 @@
 var NAVTREEINDEX23 =
 {
+"structBmi270__Hal__InitParamsType.html#aeef103e6205f3143c844b42ee4ccb5f0":[2,1,0,0,0,8],
 "structBmi270__Hal__InitParamsType.html#af707119320758b3eed74c2b0754edd0f":[2,1,0,0,0,0],
 "structDCL__CSS.html":[2,2,1,0],
 "structDCL__CSS.html#a0219615187a4f8357bd04ed113c6679f":[2,2,1,0,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX23 =
 "structDL__EPI__GPConfig.html#a97bd41ca3ddf0e3cca293862c3adc8c5":[2,3,8,1,4],
 "structDL__EPI__GPConfig.html#ae09425ef06b632b0cd7af1ce2fc07123":[2,3,8,1,2],
 "structDL__EPI__GPConfig.html#ae45f53d1c9bc19d680d67c0c391ee19c":[2,3,8,1,7],
-"structDL__EPI__GPConfig.html#aef578d29d09fc45813c788e55529c48e":[2,3,8,1,9],
-"structDL__EPI__SDRAM__Config.html":[2,3,8,2]
+"structDL__EPI__GPConfig.html#aef578d29d09fc45813c788e55529c48e":[2,3,8,1,9]
 };

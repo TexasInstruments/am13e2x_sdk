@@ -1,5 +1,6 @@
 var NAVTREEINDEX26 =
 {
+"structDL__Timer__PWMConfig.html#a45994360c3017a7e6cafdeded646cacd":[2,3,23,5,2],
 "structDL__Timer__PWMConfig.html#a6ae0abc6d9f987c59bc2ecb517c102b1":[2,3,23,5,1],
 "structDL__Timer__TimerConfig.html":[2,3,23,1],
 "structDL__Timer__TimerConfig.html#ab606ef9d7a0a7c35f3732c9b425ff84f":[2,3,23,1,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX26 =
 "structUart__Hal__RxStatusType.html#a0d3ce3fc49fbafee76c1ca06b90a8fe5":[2,4,3,1,1],
 "structUart__Hal__RxStatusType.html#a8dc3ccc47e1b753d785a09a90de0186e":[2,4,3,1,4],
 "structUart__Hal__RxStatusType.html#a991763f27e6aeffe9f31a07e62ab0c60":[2,4,3,1,2],
-"structUart__Hal__RxStatusType.html#aadb3e5a2df3c173909eb1291cec48805":[2,4,3,1,3],
-"structUart__Hal__RxStatusType.html#adfccbbab89f1f941a976c40667b79f96":[2,4,3,1,0]
+"structUart__Hal__RxStatusType.html#aadb3e5a2df3c173909eb1291cec48805":[2,4,3,1,3]
 };

@@ -103,6 +103,7 @@
 | void | **[DL_SYSCTL_setHFCLKSourceXTAL](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-sethfclksourcextal)**(uint32_t startupTime, bool monitorEnable)<br>Change HFCLK source to external crystal XTAL.  |
 | __STATIC_INLINE void | **[DL_SYSCTL_disableSYSPLL](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-disablesyspll)**(void )<br>Disable the SYSPLL.  |
 | __STATIC_INLINE void | **[DL_SYSCTL_disableXTAL](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-disablextal)**(void )<br>Disable the XTAL.  |
+| __STATIC_INLINE void | **[DL_SYSCTL_enableXTALSingleEndedMode](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-enablextalsingleendedmode)**(void )<br>Enable single-ended mode for the XTAL.  |
 | __STATIC_INLINE void | **[DL_SYSCTL_setHFCLKSourceHFCLKIN](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-sethfclksourcehfclkin)**(void )<br>Change HFCLK source to external digital HFCLK_IN.  |
 | __STATIC_INLINE [DL_SYSCTL_HSCLK_SOURCE](group__DL__SYSCTL__AM13E230X.md#enum-dl-sysctl-hsclk-source) | **[DL_SYSCTL_getHSCLKSource](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-gethsclksource)**(void )<br>Get the source of High Speed Clock (HSCLK)  |
 | __STATIC_INLINE void | **[DL_SYSCTL_setHSCLKSource](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-sethsclksource)**([DL_SYSCTL_HSCLK_SOURCE](group__DL__SYSCTL__AM13E230X.md#enum-dl-sysctl-hsclk-source) source)<br>Set the source of High Speed Clock (HSCLK)  |
@@ -1653,8 +1654,18 @@ Disable the XTAL.
 
 **See**: [DL_SYSCTL_getClockStatus](group__DL__SYSCTL__AM13E230X.md#function-dl-sysctl-getclockstatus)
 
-If XTAL is already enabled, application software must verify that either an HFCLKGOOD indication or an HFCLKOFF (off/dead) indication in the CLKSTATUS register was asserted by hardware before attempting to disable the XTAL by setting OSCOFF. When disabling the XTAL by clearing OSCOFF, the XTAL must not be re-enabled again until the HFCLKOFF bit in the CLKSTATUS register is set by hardware. TODO: Is this comment valid?
+If XTAL is already enabled, application software must verify that either an HFCLKGOOD indication or an HFCLKOFF (off/dead) indication in the CLKSTATUS register was asserted by hardware before attempting to disable the XTAL by setting OSCOFF. When disabling the XTAL by clearing OSCOFF, the XTAL must not be re-enabled again until the HFCLKOFF bit in the CLKSTATUS register is set by hardware.
 
+
+### function DL_SYSCTL_enableXTALSingleEndedMode
+
+```
+__STATIC_INLINE void DL_SYSCTL_enableXTALSingleEndedMode(
+    void 
+)
+```
+
+Enable single-ended mode for the XTAL. 
 
 ### function DL_SYSCTL_setHFCLKSourceHFCLKIN
 

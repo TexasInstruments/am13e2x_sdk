@@ -1,5 +1,6 @@
 var NAVTREEINDEX25 =
 {
+"structDL__MCAN__TxBufElement.html#a38f5b8c634ec4bc491df74fc2331cd7d":[2,3,17,20,7],
 "structDL__MCAN__TxBufElement.html#a3c3a04f173cd3f664829969950c7a121":[2,3,17,20,3],
 "structDL__MCAN__TxBufElement.html#a8c90bafe3bfe485bd0339f068d2e4041":[2,3,17,20,2],
 "structDL__MCAN__TxBufElement.html#ab26f3da8768bea0a59e7387dcf9d5b3c":[2,3,17,20,9],
@@ -248,6 +249,5 @@ var NAVTREEINDEX25 =
 "structDL__Timer__CompareConfig.html#addc91e62a4bf22be31bff8ae8ea0d635":[2,3,23,4,2],
 "structDL__Timer__CompareConfig.html#af76397483a526ed6c8ee121fe9f66028":[2,3,23,4,4],
 "structDL__Timer__PWMConfig.html":[2,3,23,5],
-"structDL__Timer__PWMConfig.html#a08d1a64d0b67f19a602ef97da13c5a4c":[2,3,23,5,0],
-"structDL__Timer__PWMConfig.html#a45994360c3017a7e6cafdeded646cacd":[2,3,23,5,2]
+"structDL__Timer__PWMConfig.html#a08d1a64d0b67f19a602ef97da13c5a4c":[2,3,23,5,0]
 };

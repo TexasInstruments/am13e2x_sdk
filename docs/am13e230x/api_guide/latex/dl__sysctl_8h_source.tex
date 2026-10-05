@@ -788,253 +788,256 @@
 \DoxyCodeLine{01641\ \ \ \ \ SYSCTL-\/>SOCLOCK.XTALCR\ |=\ SYSCTL\_XTALCR\_OSCOFF\_MASK;}
 \DoxyCodeLine{01642\ \}}
 \DoxyCodeLine{01643\ }
-\DoxyCodeLine{01644\ \textcolor{comment}{//\ TODO:\ Add\ function\ for\ SE\ mode?}}
-\DoxyCodeLine{01645\ }
-\DoxyCodeLine{01659\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga3b677e9635ac00678d6513d23a6369e4}{DL\_SYSCTL\_setHFCLKSourceHFCLKIN}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{01660\ \{}
-\DoxyCodeLine{01661\ \ \ \ \ \textcolor{comment}{/*\ Some\ crystal\ configurations\ are\ retained\ in\ lower\ reset\ levels.\ Set}}
-\DoxyCodeLine{01662\ \textcolor{comment}{\ \ \ \ \ *\ default\ behavior\ of\ XTAL\ to\ keep\ a\ consistent\ behavior\ regardless\ of}}
-\DoxyCodeLine{01663\ \textcolor{comment}{\ \ \ \ \ *\ reset\ level.\ */}}
-\DoxyCodeLine{01664\ \ \ \ \ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gab61984f159aee68e259e1941a0851623}{DL\_SYSCTL\_disableXTAL}}();}
-\DoxyCodeLine{01665\ }
-\DoxyCodeLine{01666\ \ \ \ \ SYSCTL-\/>SOCLOCK.HSCLKEN\ |=\ SYSCTL\_HSCLKEN\_USEEXTHFCLK\_ENABLE;}
-\DoxyCodeLine{01667\ \}}
-\DoxyCodeLine{01668\ }
-\DoxyCodeLine{01677\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gadb318a4bb7a5bfb1555f660f63d32fbb}{DL\_SYSCTL\_HSCLK\_SOURCE}}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga878454028c81a441ec3bfd9419d3c51c}{DL\_SYSCTL\_getHSCLKSource}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{01678\ \{}
-\DoxyCodeLine{01679\ \ \ \ \ uint32\_t\ source\ =\ SYSCTL-\/>SOCLOCK.HSCLKCFG\ \&\ SYSCTL\_HSCLKCFG\_HSCLKSEL\_MASK;}
-\DoxyCodeLine{01680\ }
-\DoxyCodeLine{01681\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gadb318a4bb7a5bfb1555f660f63d32fbb}{DL\_SYSCTL\_HSCLK\_SOURCE}})(source);}
-\DoxyCodeLine{01682\ \}}
-\DoxyCodeLine{01683\ }
-\DoxyCodeLine{01692\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga1286904349677daa6ecad36b8d9b83db}{DL\_SYSCTL\_setHSCLKSource}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gadb318a4bb7a5bfb1555f660f63d32fbb}{DL\_SYSCTL\_HSCLK\_SOURCE}}\ source)}
-\DoxyCodeLine{01693\ \{}
-\DoxyCodeLine{01694\ \ \ \ \ SYSCTL-\/>SOCLOCK.HSCLKCFG\ =\ (uint32\_t)source;}
-\DoxyCodeLine{01695\ \}}
-\DoxyCodeLine{01696\ }
-\DoxyCodeLine{01701\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga4e4b9955db6f82755ff9002ecb0f16d4}{DL\_SYSCTL\_setCANCLKSource}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga3b3b16946c690592752e654c27386b13}{DL\_SYSCTL\_CANCLK\_SOURCE}}\ source)}
-\DoxyCodeLine{01702\ \{}
-\DoxyCodeLine{01703\ \ \ \ \ \textcolor{keywordflow}{if}\ (source\ ==\ DL\_SYSCTL\_CANCLK\_SOURCE\_HFCLK)}
-\DoxyCodeLine{01704\ \ \ \ \ \{}
-\DoxyCodeLine{01705\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&SYSCTL-\/>SOCLOCK.GENCLKCFG,\ SYSCTL\_GENCLKCFG\_CANCLKSRC\_HFCLK,}
-\DoxyCodeLine{01706\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SYSCTL\_GENCLKCFG\_CANCLKSRC\_MASK);}
-\DoxyCodeLine{01707\ \ \ \ \ \}}
-\DoxyCodeLine{01708\ \ \ \ \ \textcolor{keywordflow}{else}}
-\DoxyCodeLine{01709\ \ \ \ \ \{}
-\DoxyCodeLine{01710\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&SYSCTL-\/>SOCLOCK.GENCLKCFG,\ SYSCTL\_GENCLKCFG\_CANCLKSRC\_SYSPLLOUT,}
-\DoxyCodeLine{01711\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SYSCTL\_GENCLKCFG\_CANCLKSRC\_MASK);}
-\DoxyCodeLine{01712\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&SYSCTL-\/>SOCLOCK.GENCLKEN,\ (uint32\_t)source,}
-\DoxyCodeLine{01713\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SYSCTL\_GENCLKEN\_CANEXTDIVEN\_MASK\ |\ SYSCTL\_GENCLKEN\_EXTDIVCAN\_MASK);}
-\DoxyCodeLine{01714\ \ \ \ \ \}}
-\DoxyCodeLine{01715\ \}}
-\DoxyCodeLine{01716\ }
-\DoxyCodeLine{01741\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gac17c9e77ba1b2ff630fc5ea449a38695}{DL\_SYSCTL\_enableExternalClock}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga4345c30b25b31b0a0baba36fbcedceed}{DL\_SYSCTL\_CLK\_OUT\_SOURCE}}\ source,\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga981fe3602bfb00a63911e2e14f82f1bf}{DL\_SYSCTL\_CLK\_OUT\_DIVIDE}}\ divider)}
-\DoxyCodeLine{01742\ \{}
-\DoxyCodeLine{01743\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(}
-\DoxyCodeLine{01744\ \ \ \ \ \ \ \ \ \&SYSCTL-\/>SOCLOCK.GENCLKCFG,\ (uint32\_t)divider\ |\ (uint32\_t)source,}
-\DoxyCodeLine{01745\ \ \ \ \ \ \ \ \ SYSCTL\_GENCLKCFG\_EXCLKDIVEN\_MASK\ |\ SYSCTL\_GENCLKCFG\_EXCLKDIVVAL\_MASK\ |\ SYSCTL\_GENCLKCFG\_EXCLKSRC\_MASK);}
-\DoxyCodeLine{01746\ \ \ \ \ SYSCTL-\/>SOCLOCK.GENCLKEN\ |=\ SYSCTL\_GENCLKEN\_EXCLKEN\_ENABLE;}
-\DoxyCodeLine{01747\ \}}
-\DoxyCodeLine{01748\ }
-\DoxyCodeLine{01753\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga296ed5001418143d4c334728094a7221}{DL\_SYSCTL\_disableExternalClock}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{01754\ \{}
-\DoxyCodeLine{01755\ \ \ \ \ SYSCTL-\/>SOCLOCK.GENCLKEN\ \&=\ \string~(SYSCTL\_GENCLKEN\_EXCLKEN\_ENABLE);}
-\DoxyCodeLine{01756\ \}}
-\DoxyCodeLine{01757\ }
-\DoxyCodeLine{01762\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gaca52ca0f8f1ca52a3115cfd3a7ac9645}{DL\_SYSCTL\_disableExternalClockDivider}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{01763\ \{}
-\DoxyCodeLine{01764\ \ \ \ \ SYSCTL-\/>SOCLOCK.GENCLKCFG\ \&=\ \string~(SYSCTL\_GENCLKCFG\_EXCLKDIVEN\_ENABLE);}
-\DoxyCodeLine{01765\ \}}
-\DoxyCodeLine{01766\ }
-\DoxyCodeLine{01770\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gade2f3dcfe0cfd845d49be33060770568}{DL\_SYSCTL\_enablePLLDivider}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga9e7152643da59945694fd95b546dade4}{DL\_SYSCTL\_PLL\_DIVIDER}}\ divider)}
-\DoxyCodeLine{01771\ \{}
-\DoxyCodeLine{01772\ \ \ \ \ SYSCTL-\/>SOCLOCK.GENCLKEN\ =\ (SYSCTL-\/>SOCLOCK.GENCLKEN\ \&\ \string~SYSCTL\_GENCLKEN\_EXTDIVMCLK\_MASK)\ |}
-\DoxyCodeLine{01773\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SYSCTL\_GENCLKEN\_MCLKEXTDIVEN\_ENABLE\ |\ (uint32\_t)divider;}
-\DoxyCodeLine{01774\ \}}
-\DoxyCodeLine{01775\ }
-\DoxyCodeLine{01780\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga228fff0b218429762f1e3620d834d74a}{DL\_SYSCTL\_disablePLLDivider}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{01781\ \{}
-\DoxyCodeLine{01782\ \ \ \ \ SYSCTL-\/>SOCLOCK.GENCLKEN\ \&=\ \string~SYSCTL\_GENCLKEN\_MCLKEXTDIVEN\_ENABLE;}
-\DoxyCodeLine{01783\ \}}
-\DoxyCodeLine{01784\ }
-\DoxyCodeLine{01791\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga449282c13007199d5d46284f369766dc}{DL\_SYSCTL\_blockAllAsyncFastClockRequests}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{01792\ \{}
-\DoxyCodeLine{01793\ \ \ \ \ SYSCTL-\/>SOCLOCK.SYSOSCCFG\ |=\ SYSCTL\_SYSOSCCFG\_BLOCKASYNCALL\_ENABLE;}
-\DoxyCodeLine{01794\ \}}
-\DoxyCodeLine{01795\ }
-\DoxyCodeLine{01805\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga89f44149aa50423b0a37240235a38a71}{DL\_SYSCTL\_allowAllAsyncFastClockRequests}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{01806\ \{}
-\DoxyCodeLine{01807\ \ \ \ \ SYSCTL-\/>SOCLOCK.SYSOSCCFG\ \&=\ \string~(SYSCTL\_SYSOSCCFG\_BLOCKASYNCALL\_ENABLE);}
-\DoxyCodeLine{01808\ \}}
-\DoxyCodeLine{01809\ }
-\DoxyCodeLine{01818\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga3b4ec4f609664cf4e4be7818a730d7d2}{DL\_SYSCTL\_enableFastCPUEventHandling}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{01819\ \{}
-\DoxyCodeLine{01820\ \ \ \ \ SYSCTL-\/>SOCLOCK.SYSOSCCFG\ |=\ SYSCTL\_SYSOSCCFG\_FASTCPUEVENT\_ENABLE;}
-\DoxyCodeLine{01821\ \}}
-\DoxyCodeLine{01822\ }
-\DoxyCodeLine{01828\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gaeeb976e93dce87431582f90277c8d2ac}{DL\_SYSCTL\_disableFastCPUEventHandling}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{01829\ \{}
-\DoxyCodeLine{01830\ \ \ \ \ SYSCTL-\/>SOCLOCK.SYSOSCCFG\ \&=\ \string~(SYSCTL\_SYSOSCCFG\_FASTCPUEVENT\_ENABLE);}
-\DoxyCodeLine{01831\ \}}
-\DoxyCodeLine{01832\ }
-\DoxyCodeLine{01837\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga3d9e793740c9501a14647715e2f9313a}{DL\_SYSCTL\_readFCC}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{01838\ \{}
-\DoxyCodeLine{01839\ \ \ \ \ \textcolor{keywordflow}{return}\ (SYSCTL-\/>SOCLOCK.FCC);}
-\DoxyCodeLine{01840\ \}}
-\DoxyCodeLine{01841\ }
-\DoxyCodeLine{01849\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gac7df43169548c7515fc5352790ec226e}{DL\_SYSCTL\_startFCC}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{01850\ \{}
-\DoxyCodeLine{01851\ \ \ \ \ SYSCTL-\/>SOCLOCK.FCCCMD\ =\ (SYSCTL\_FCCCMD\_KEY\_VALUE\ |\ SYSCTL\_FCCCMD\_GO\_TRUE);}
-\DoxyCodeLine{01852\ \}}
-\DoxyCodeLine{01853\ }
-\DoxyCodeLine{01864\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga1c359b196e7bee473007998b4342a541}{DL\_SYSCTL\_isFCCDone}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{01865\ \{}
-\DoxyCodeLine{01866\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gabc4dead61fdff7cac031224790efb999}{DL\_SYSCTL\_getClockStatus}}()\ \&\ SYSCTL\_CLKSTATUS\_FCCDONE\_DONE)\ ==\ SYSCTL\_CLKSTATUS\_FCCDONE\_DONE;}
-\DoxyCodeLine{01867\ \}}
-\DoxyCodeLine{01868\ }
-\DoxyCodeLine{01887\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gabc3a566bffa1f7cb61c94dddc2ad7870}{DL\_SYSCTL\_configFCC}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gade1fd3f998053938225af73b519f695d}{DL\_SYSCTL\_FCC\_TRIG\_TYPE}}\ trigLvl,\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gad56cf7d1f7fe634c4575f18669403887}{DL\_SYSCTL\_FCC\_TRIG\_SOURCE}}\ trigSrc,}
-\DoxyCodeLine{01888\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga088842c40b39b18edd2e81f898deea08}{DL\_SYSCTL\_FCC\_CLOCK\_SOURCE}}\ clkSrc);}
-\DoxyCodeLine{01889\ }
-\DoxyCodeLine{01899\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga04566c3fe45eed79d9d05248c3173b16}{DL\_SYSCTL\_setFCCPeriods}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga919e05d2b9725602984a9ae8bee98b09}{DL\_SYSCTL\_FCC\_TRIG\_CNT}}\ periods)}
-\DoxyCodeLine{01900\ \{}
-\DoxyCodeLine{01901\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&SYSCTL-\/>SOCLOCK.GENCLKCFG,\ (uint32\_t)periods,\ SYSCTL\_GENCLKCFG\_FCCTRIGCNT\_MASK);}
-\DoxyCodeLine{01902\ \}}
-\DoxyCodeLine{01903\ }
-\DoxyCodeLine{01910\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga919e05d2b9725602984a9ae8bee98b09}{DL\_SYSCTL\_FCC\_TRIG\_CNT}}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga5c3f461bd82d8f9dc1f3eb380502ab25}{DL\_SYSCTL\_getFCCPeriods}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{01911\ \{}
-\DoxyCodeLine{01912\ \ \ \ \ uint32\_t\ periods\ =\ SYSCTL-\/>SOCLOCK.GENCLKCFG\ \&\ SYSCTL\_GENCLKCFG\_FCCTRIGCNT\_MASK;}
-\DoxyCodeLine{01913\ }
-\DoxyCodeLine{01914\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga919e05d2b9725602984a9ae8bee98b09}{DL\_SYSCTL\_FCC\_TRIG\_CNT}})(periods);}
-\DoxyCodeLine{01915\ \}}
-\DoxyCodeLine{01916\ }
-\DoxyCodeLine{01922\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga8209173a763a90618c126b4f3a0a533a}{DL\_SYSCTL\_enableSYSOSCFCL}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{01923\ \{}
-\DoxyCodeLine{01924\ \ \ \ \ SYSCTL-\/>SOCLOCK.SYSOSCFCLCTL\ =\ (SYSCTL\_SYSOSCFCLCTL\_KEY\_VALUE\ |\ SYSCTL\_SYSOSCFCLCTL\_SETUSEFCL\_TRUE);}
-\DoxyCodeLine{01925\ \}}
-\DoxyCodeLine{01926\ }
-\DoxyCodeLine{01935\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gae0b1c86e5a0be32ac2238c2a0e2540b2}{DL\_SYSCTL\_enableWriteLock}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{01936\ \{}
-\DoxyCodeLine{01937\ \ \ \ \ SYSCTL-\/>SOCLOCK.WRITELOCK\ =\ SYSCTL\_WRITELOCK\_ACTIVE\_ENABLE;}
-\DoxyCodeLine{01938\ \}}
-\DoxyCodeLine{01939\ }
-\DoxyCodeLine{01948\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga277a6e9bb37507630bc258f3d0cbcaed}{DL\_SYSCTL\_disableWriteLock}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{01949\ \{}
-\DoxyCodeLine{01950\ \ \ \ \ SYSCTL-\/>SOCLOCK.WRITELOCK\ =\ SYSCTL\_WRITELOCK\_ACTIVE\_DISABLE;}
-\DoxyCodeLine{01951\ \}}
-\DoxyCodeLine{01952\ }
-\DoxyCodeLine{01964\ \_\_STATIC\_INLINE\ uint8\_t\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga41542df65ab8053c8db5695febe0865b}{DL\_SYSCTL\_getShutdownStorageByte}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gac4ba3ae564f39aac9884ee95b1a4bf50}{DL\_SYSCTL\_SHUTDOWN\_STORAGE\_BYTE}}\ index)}
-\DoxyCodeLine{01965\ \{}
-\DoxyCodeLine{01966\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga084083ee12e5262f8e54bb56c15ac8c7}{HWREGB}}(SYSCTL\_BASE\ +\ SYSCTL\_SHUTDNSTORE0\ +\ (uint32\_t)index));}
-\DoxyCodeLine{01967\ \}}
-\DoxyCodeLine{01968\ }
-\DoxyCodeLine{01979\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga3862a4ee9f928a49e09ab17f77448242}{DL\_SYSCTL\_setShutdownStorageByte}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gac4ba3ae564f39aac9884ee95b1a4bf50}{DL\_SYSCTL\_SHUTDOWN\_STORAGE\_BYTE}}\ index,\ uint8\_t\ data)}
-\DoxyCodeLine{01980\ \{}
-\DoxyCodeLine{01981\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga084083ee12e5262f8e54bb56c15ac8c7}{HWREGB}}(SYSCTL\_BASE\ +\ SYSCTL\_SHUTDNSTORE0\ +\ (uint32\_t)index)\ =\ data;}
-\DoxyCodeLine{01982\ \}}
-\DoxyCodeLine{01983\ }
-\DoxyCodeLine{01991\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gaeca20e76a7f28e0623d43a00ae583d80}{DL\_SYSCTL\_releaseShutdownIO}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{01992\ \{}
-\DoxyCodeLine{01993\ \ \ \ \ SYSCTL-\/>SOCLOCK.SHDNIOREL\ =\ (SYSCTL\_SHDNIOREL\_KEY\_VALUE\ |\ SYSCTL\_SHDNIOREL\_RELEASE\_TRUE);}
-\DoxyCodeLine{01994\ \}}
-\DoxyCodeLine{01995\ }
-\DoxyCodeLine{02005\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga484efea497454075cc913a878804d020}{DL\_SYSCTL\_disableNRSTPin}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{02006\ \{}
-\DoxyCodeLine{02007\ \ \ \ \ SYSCTL-\/>SOCLOCK.EXRSTPIN\ =\ (SYSCTL\_EXRSTPIN\_KEY\_VALUE\ |\ SYSCTL\_EXRSTPIN\_DISABLE\_TRUE);}
-\DoxyCodeLine{02008\ \}}
-\DoxyCodeLine{02009\ }
-\DoxyCodeLine{02020\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga3c76ab08305e09c585144dc3f3d08eab}{DL\_SYSCTL\_disableSWD}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{02021\ \{}
-\DoxyCodeLine{02022\ \ \ \ \ SYSCTL-\/>SOCLOCK.SWDJCFG\ =\ (SYSCTL\_SWDJCFG\_KEY\_VALUE\ |\ SYSCTL\_SWDJCFG\_DISABLE\_TRUE);}
-\DoxyCodeLine{02023\ \}}
-\DoxyCodeLine{02024\ }
-\DoxyCodeLine{02035\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga53fa2fae0ecd8a3e025ce8c1e89c7317}{DL\_SYSCTL\_setXTALStartupTime}}(uint32\_t\ startupTime)}
-\DoxyCodeLine{02036\ \{}
-\DoxyCodeLine{02037\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&SYSCTL-\/>SOCLOCK.HFCLKCLKCFG,\ startupTime,\ SYSCTL\_HFCLKCLKCFG\_XTALTIME\_MASK);}
-\DoxyCodeLine{02038\ \}}
-\DoxyCodeLine{02039\ }
-\DoxyCodeLine{02047\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga120e52bdbfd97d0aee23ff0c2ec4e56e}{DL\_SYSCTL\_getXTALStartupTime}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{02048\ \{}
-\DoxyCodeLine{02049\ \ \ \ \ \textcolor{keywordflow}{return}\ (SYSCTL-\/>SOCLOCK.HFCLKCLKCFG\ \&\ SYSCTL\_HFCLKCLKCFG\_XTALTIME\_MASK);}
-\DoxyCodeLine{02050\ \}}
-\DoxyCodeLine{02051\ }
-\DoxyCodeLine{02062\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga90f01dd71b9d1f8a74bdd08859701269}{DL\_SYSCTL\_enableHFCLKStartupMonitor}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{02063\ \{}
-\DoxyCodeLine{02064\ \ \ \ \ SYSCTL-\/>SOCLOCK.HFCLKCLKCFG\ |=\ SYSCTL\_HFCLKCLKCFG\_HFCLKFLTCHK\_ENABLE;}
-\DoxyCodeLine{02065\ \}}
-\DoxyCodeLine{02066\ }
-\DoxyCodeLine{02070\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gacf0d5f1b30a5ee48602236c0415240e1}{DL\_SYSCTL\_disableHFCLKStartupMonitor}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{02071\ \{}
-\DoxyCodeLine{02072\ \ \ \ \ SYSCTL-\/>SOCLOCK.HFCLKCLKCFG\ \&=\ \string~(SYSCTL\_HFCLKCLKCFG\_HFCLKFLTCHK\_MASK);}
-\DoxyCodeLine{02073\ \}}
-\DoxyCodeLine{02074\ }
-\DoxyCodeLine{02082\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga3ce315286c21d4ac0f34179825e82025}{DL\_SYSCTL\_setCompartorHPMux}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gad9dc881859de906ddeb9c2dab87f4241}{DL\_SYSCTL\_CMPSS\_MUX}}\ muxSel,\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga4f364e9f08fab3dae8e82d7bf007efca}{DL\_SYSCTL\_CMP\_HP}}\ value)}
-\DoxyCodeLine{02083\ \{}
-\DoxyCodeLine{02084\ \ \ \ \ uint32\_t\ bit\ =\ (uint32\_t)muxSel\ *\ 3U;}
-\DoxyCodeLine{02085\ \ \ \ \ SYSCTL-\/>SOCLOCK.CMPHPMXSEL\ =}
-\DoxyCodeLine{02086\ \ \ \ \ \ \ \ \ (SYSCTL-\/>SOCLOCK.CMPHPMXSEL\ \&\ \string~(SYSCTL\_CMPHPMXSEL\_CMP0HPMXSEL\_MASK\ <<\ bit))\ |\ ((uint32\_t)value\ <<\ bit);}
-\DoxyCodeLine{02087\ \}}
-\DoxyCodeLine{02088\ }
-\DoxyCodeLine{02096\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga43eeb8852434fd3cf0bb3267c64ee011}{DL\_SYSCTL\_setCompartorHNMux}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gad9dc881859de906ddeb9c2dab87f4241}{DL\_SYSCTL\_CMPSS\_MUX}}\ muxSel,\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga0db21ef92d7cf9186bd8df04637a0c1a}{DL\_SYSCTL\_CMP\_HN}}\ value)}
-\DoxyCodeLine{02097\ \{}
-\DoxyCodeLine{02098\ \ \ \ \ uint32\_t\ bit\ =\ (uint32\_t)muxSel;}
-\DoxyCodeLine{02099\ \ \ \ \ SYSCTL-\/>SOCLOCK.CMPHNMXSEL\ =}
-\DoxyCodeLine{02100\ \ \ \ \ \ \ \ \ (SYSCTL-\/>SOCLOCK.CMPHNMXSEL\ \&\ \string~(SYSCTL\_CMPHNMXSEL\_CMP0HNMXSEL\_MASK\ <<\ bit))\ |\ ((uint32\_t)value\ <<\ bit);}
-\DoxyCodeLine{02101\ \}}
-\DoxyCodeLine{02102\ }
-\DoxyCodeLine{02110\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gae2a244a24acada5b8459326df22971a8}{DL\_SYSCTL\_setCompartorLPMux}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gad9dc881859de906ddeb9c2dab87f4241}{DL\_SYSCTL\_CMPSS\_MUX}}\ muxSel,\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gaa5b72e9ccce1576198a2d31b5a25849d}{DL\_SYSCTL\_CMP\_LP}}\ value)}
-\DoxyCodeLine{02111\ \{}
-\DoxyCodeLine{02112\ \ \ \ \ uint32\_t\ bit\ =\ (uint32\_t)muxSel\ *\ 3U;}
-\DoxyCodeLine{02113\ \ \ \ \ SYSCTL-\/>SOCLOCK.CMPLPMXSEL\ =}
-\DoxyCodeLine{02114\ \ \ \ \ \ \ \ \ (SYSCTL-\/>SOCLOCK.CMPLPMXSEL\ \&\ \string~(SYSCTL\_CMPLPMXSEL\_CMP0LPMXSEL\_MASK\ <<\ bit))\ |\ ((uint32\_t)value\ <<\ bit);}
-\DoxyCodeLine{02115\ \}}
-\DoxyCodeLine{02116\ }
-\DoxyCodeLine{02124\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga191c89c7f4916683e2cf2c4f28d7b1df}{DL\_SYSCTL\_setCompartorLNMux}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gad9dc881859de906ddeb9c2dab87f4241}{DL\_SYSCTL\_CMPSS\_MUX}}\ muxSel,\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gaf34c8c461cc758f4bfa2d2ee739c314f}{DL\_SYSCTL\_CMP\_LN}}\ value)}
-\DoxyCodeLine{02125\ \{}
-\DoxyCodeLine{02126\ \ \ \ \ uint32\_t\ bit\ =\ (uint32\_t)muxSel;}
-\DoxyCodeLine{02127\ \ \ \ \ SYSCTL-\/>SOCLOCK.CMPLNMXSEL\ =}
-\DoxyCodeLine{02128\ \ \ \ \ \ \ \ \ (SYSCTL-\/>SOCLOCK.CMPLNMXSEL\ \&\ \string~(SYSCTL\_CMPLNMXSEL\_CMP0LNMXSEL\_MASK\ <<\ bit))\ |\ ((uint32\_t)value\ <<\ bit);}
-\DoxyCodeLine{02129\ \}}
-\DoxyCodeLine{02130\ }
-\DoxyCodeLine{02135\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gadefb8d2c1dd2b58c16bda3e2bbbd508e}{DL\_SYSCTL\_enableDACOUT}}(uint32\_t\ dacSel)}
-\DoxyCodeLine{02136\ \{}
-\DoxyCodeLine{02137\ \ \ \ \ SYSCTL-\/>SOCLOCK.CMPSSCTL\ |=\ SYSCTL\_CMPSSCTL\_CMPSSCTLEN\_MASK\ |\ dacSel;}
-\DoxyCodeLine{02138\ \}}
-\DoxyCodeLine{02139\ }
-\DoxyCodeLine{02143\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gaf240eac44bd149501aed90e9f915dd7e}{DL\_SYSCTL\_disableDACOUT}}(\textcolor{keywordtype}{void})}
-\DoxyCodeLine{02144\ \{}
-\DoxyCodeLine{02145\ \ \ \ \ SYSCTL-\/>SOCLOCK.CMPSSCTL\ =\ 0;}
-\DoxyCodeLine{02146\ \}}
-\DoxyCodeLine{02147\ }
-\DoxyCodeLine{02154\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga664a3aee5147a6a79f46eab90ed669fd}{DL\_SYSCTL\_setSRAMBusMux}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga5c45304dc8d7290067827e96cb2f398d}{DL\_SYSCTL\_BUSMUX\_ENABLED\_SRAM}}\ sram\_num,\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga10919fd1c12e045991078a90174df577}{DL\_SYSCTL\_SRAM\_BUS}}\ bus)}
-\DoxyCodeLine{02155\ \{}
-\DoxyCodeLine{02156\ \ \ \ \ SYSCTL-\/>SOCLOCK.AM13SPARESOCLOCK2\ =}
-\DoxyCodeLine{02157\ \ \ \ \ \ \ \ \ (SYSCTL-\/>SOCLOCK.AM13SPARESOCLOCK2\ \&\ \string~(0x1\ <<\ (uint32\_t)sram\_num))\ |\ (uint32\_t)bus;}
-\DoxyCodeLine{02158\ \}}
-\DoxyCodeLine{02159\ }
-\DoxyCodeLine{02166\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga19198c220946aec12b885506285a64ff}{DL\_SYSCTL\_setVREF}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga78a213ba49e0c0c6e56bd01ce61f2da3}{DL\_SYSCTL\_VREF\_MODE}}\ mode)}
-\DoxyCodeLine{02167\ \{}
-\DoxyCodeLine{02168\ \ \ \ \ SYSCTL-\/>SOCLOCK.ANAREFCTL\ =\ (uint32\_t)mode;}
-\DoxyCodeLine{02169\ \}}
-\DoxyCodeLine{02170\ }
-\DoxyCodeLine{02175\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga6d2c425e8906858734959e2082750a83}{DL\_SYSCTL\_enableTempSensor}}()}
-\DoxyCodeLine{02176\ \{}
-\DoxyCodeLine{02177\ \ \ \ \ SYSCTL-\/>SOCLOCK.TSNSSCTL\ |=\ SYSCTL\_TSNSSCTL\_ENABLE\_MASK;}
-\DoxyCodeLine{02178\ \}}
-\DoxyCodeLine{02179\ }
-\DoxyCodeLine{02184\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga1cad445659627b98c9d04a3785cdc6fa}{DL\_SYSCTL\_disableTempSensor}}()}
-\DoxyCodeLine{02185\ \{}
-\DoxyCodeLine{02186\ \ \ \ \ SYSCTL-\/>SOCLOCK.TSNSSCTL\ \&=\ \string~SYSCTL\_TSNSSCTL\_ENABLE\_MASK;}
-\DoxyCodeLine{02187\ \}}
-\DoxyCodeLine{02188\ }
-\DoxyCodeLine{02193\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga241d79d44f2ec606b06220f5a2d68044}{DL\_SYSCTL\_selectInternalTestNode}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gae38d15d47664abfa288ff74ac817ba33}{DL\_SYSCTL\_InternalTestNode}}\ select)}
-\DoxyCodeLine{02194\ \{}
-\DoxyCodeLine{02195\ \ \ \ \ SYSCTL-\/>SOCLOCK.INTERNALTESTCTL\ =\ select;}
-\DoxyCodeLine{02196\ \}}
-\DoxyCodeLine{02197\ }
-\DoxyCodeLine{02198\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
-\DoxyCodeLine{02199\ \}}
-\DoxyCodeLine{02200\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{02201\ }
-\DoxyCodeLine{02202\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DL\_SYSCTL\_H\ */}\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01647\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gaef8035f932f989df54035a240326a3a3}{DL\_SYSCTL\_enableXTALSingleEndedMode}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01648\ \{}
+\DoxyCodeLine{01649\ \ \ \ \ SYSCTL-\/>SOCLOCK.XTALCR\ |=\ SYSCTL\_XTALCR\_SE\_TRUE;}
+\DoxyCodeLine{01650\ \}}
+\DoxyCodeLine{01651\ }
+\DoxyCodeLine{01665\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga3b677e9635ac00678d6513d23a6369e4}{DL\_SYSCTL\_setHFCLKSourceHFCLKIN}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01666\ \{}
+\DoxyCodeLine{01667\ \ \ \ \ \textcolor{comment}{/*\ Some\ crystal\ configurations\ are\ retained\ in\ lower\ reset\ levels.\ Set}}
+\DoxyCodeLine{01668\ \textcolor{comment}{\ \ \ \ \ *\ default\ behavior\ of\ XTAL\ to\ keep\ a\ consistent\ behavior\ regardless\ of}}
+\DoxyCodeLine{01669\ \textcolor{comment}{\ \ \ \ \ *\ reset\ level.\ */}}
+\DoxyCodeLine{01670\ \ \ \ \ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gab61984f159aee68e259e1941a0851623}{DL\_SYSCTL\_disableXTAL}}();}
+\DoxyCodeLine{01671\ }
+\DoxyCodeLine{01672\ \ \ \ \ SYSCTL-\/>SOCLOCK.HSCLKEN\ |=\ SYSCTL\_HSCLKEN\_USEEXTHFCLK\_ENABLE;}
+\DoxyCodeLine{01673\ \}}
+\DoxyCodeLine{01674\ }
+\DoxyCodeLine{01683\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gadb318a4bb7a5bfb1555f660f63d32fbb}{DL\_SYSCTL\_HSCLK\_SOURCE}}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga878454028c81a441ec3bfd9419d3c51c}{DL\_SYSCTL\_getHSCLKSource}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01684\ \{}
+\DoxyCodeLine{01685\ \ \ \ \ uint32\_t\ source\ =\ SYSCTL-\/>SOCLOCK.HSCLKCFG\ \&\ SYSCTL\_HSCLKCFG\_HSCLKSEL\_MASK;}
+\DoxyCodeLine{01686\ }
+\DoxyCodeLine{01687\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gadb318a4bb7a5bfb1555f660f63d32fbb}{DL\_SYSCTL\_HSCLK\_SOURCE}})(source);}
+\DoxyCodeLine{01688\ \}}
+\DoxyCodeLine{01689\ }
+\DoxyCodeLine{01698\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga1286904349677daa6ecad36b8d9b83db}{DL\_SYSCTL\_setHSCLKSource}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gadb318a4bb7a5bfb1555f660f63d32fbb}{DL\_SYSCTL\_HSCLK\_SOURCE}}\ source)}
+\DoxyCodeLine{01699\ \{}
+\DoxyCodeLine{01700\ \ \ \ \ SYSCTL-\/>SOCLOCK.HSCLKCFG\ =\ (uint32\_t)source;}
+\DoxyCodeLine{01701\ \}}
+\DoxyCodeLine{01702\ }
+\DoxyCodeLine{01707\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga4e4b9955db6f82755ff9002ecb0f16d4}{DL\_SYSCTL\_setCANCLKSource}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga3b3b16946c690592752e654c27386b13}{DL\_SYSCTL\_CANCLK\_SOURCE}}\ source)}
+\DoxyCodeLine{01708\ \{}
+\DoxyCodeLine{01709\ \ \ \ \ \textcolor{keywordflow}{if}\ (source\ ==\ DL\_SYSCTL\_CANCLK\_SOURCE\_HFCLK)}
+\DoxyCodeLine{01710\ \ \ \ \ \{}
+\DoxyCodeLine{01711\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&SYSCTL-\/>SOCLOCK.GENCLKCFG,\ SYSCTL\_GENCLKCFG\_CANCLKSRC\_HFCLK,}
+\DoxyCodeLine{01712\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SYSCTL\_GENCLKCFG\_CANCLKSRC\_MASK);}
+\DoxyCodeLine{01713\ \ \ \ \ \}}
+\DoxyCodeLine{01714\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{01715\ \ \ \ \ \{}
+\DoxyCodeLine{01716\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&SYSCTL-\/>SOCLOCK.GENCLKCFG,\ SYSCTL\_GENCLKCFG\_CANCLKSRC\_SYSPLLOUT,}
+\DoxyCodeLine{01717\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SYSCTL\_GENCLKCFG\_CANCLKSRC\_MASK);}
+\DoxyCodeLine{01718\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&SYSCTL-\/>SOCLOCK.GENCLKEN,\ (uint32\_t)source,}
+\DoxyCodeLine{01719\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SYSCTL\_GENCLKEN\_CANEXTDIVEN\_MASK\ |\ SYSCTL\_GENCLKEN\_EXTDIVCAN\_MASK);}
+\DoxyCodeLine{01720\ \ \ \ \ \}}
+\DoxyCodeLine{01721\ \}}
+\DoxyCodeLine{01722\ }
+\DoxyCodeLine{01747\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gac17c9e77ba1b2ff630fc5ea449a38695}{DL\_SYSCTL\_enableExternalClock}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga4345c30b25b31b0a0baba36fbcedceed}{DL\_SYSCTL\_CLK\_OUT\_SOURCE}}\ source,\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga981fe3602bfb00a63911e2e14f82f1bf}{DL\_SYSCTL\_CLK\_OUT\_DIVIDE}}\ divider)}
+\DoxyCodeLine{01748\ \{}
+\DoxyCodeLine{01749\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(}
+\DoxyCodeLine{01750\ \ \ \ \ \ \ \ \ \&SYSCTL-\/>SOCLOCK.GENCLKCFG,\ (uint32\_t)divider\ |\ (uint32\_t)source,}
+\DoxyCodeLine{01751\ \ \ \ \ \ \ \ \ SYSCTL\_GENCLKCFG\_EXCLKDIVEN\_MASK\ |\ SYSCTL\_GENCLKCFG\_EXCLKDIVVAL\_MASK\ |\ SYSCTL\_GENCLKCFG\_EXCLKSRC\_MASK);}
+\DoxyCodeLine{01752\ \ \ \ \ SYSCTL-\/>SOCLOCK.GENCLKEN\ |=\ SYSCTL\_GENCLKEN\_EXCLKEN\_ENABLE;}
+\DoxyCodeLine{01753\ \}}
+\DoxyCodeLine{01754\ }
+\DoxyCodeLine{01759\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga296ed5001418143d4c334728094a7221}{DL\_SYSCTL\_disableExternalClock}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01760\ \{}
+\DoxyCodeLine{01761\ \ \ \ \ SYSCTL-\/>SOCLOCK.GENCLKEN\ \&=\ \string~(SYSCTL\_GENCLKEN\_EXCLKEN\_ENABLE);}
+\DoxyCodeLine{01762\ \}}
+\DoxyCodeLine{01763\ }
+\DoxyCodeLine{01768\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gaca52ca0f8f1ca52a3115cfd3a7ac9645}{DL\_SYSCTL\_disableExternalClockDivider}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01769\ \{}
+\DoxyCodeLine{01770\ \ \ \ \ SYSCTL-\/>SOCLOCK.GENCLKCFG\ \&=\ \string~(SYSCTL\_GENCLKCFG\_EXCLKDIVEN\_ENABLE);}
+\DoxyCodeLine{01771\ \}}
+\DoxyCodeLine{01772\ }
+\DoxyCodeLine{01776\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gade2f3dcfe0cfd845d49be33060770568}{DL\_SYSCTL\_enablePLLDivider}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga9e7152643da59945694fd95b546dade4}{DL\_SYSCTL\_PLL\_DIVIDER}}\ divider)}
+\DoxyCodeLine{01777\ \{}
+\DoxyCodeLine{01778\ \ \ \ \ SYSCTL-\/>SOCLOCK.GENCLKEN\ =\ (SYSCTL-\/>SOCLOCK.GENCLKEN\ \&\ \string~SYSCTL\_GENCLKEN\_EXTDIVMCLK\_MASK)\ |}
+\DoxyCodeLine{01779\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SYSCTL\_GENCLKEN\_MCLKEXTDIVEN\_ENABLE\ |\ (uint32\_t)divider;}
+\DoxyCodeLine{01780\ \}}
+\DoxyCodeLine{01781\ }
+\DoxyCodeLine{01786\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga228fff0b218429762f1e3620d834d74a}{DL\_SYSCTL\_disablePLLDivider}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01787\ \{}
+\DoxyCodeLine{01788\ \ \ \ \ SYSCTL-\/>SOCLOCK.GENCLKEN\ \&=\ \string~SYSCTL\_GENCLKEN\_MCLKEXTDIVEN\_ENABLE;}
+\DoxyCodeLine{01789\ \}}
+\DoxyCodeLine{01790\ }
+\DoxyCodeLine{01797\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga449282c13007199d5d46284f369766dc}{DL\_SYSCTL\_blockAllAsyncFastClockRequests}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01798\ \{}
+\DoxyCodeLine{01799\ \ \ \ \ SYSCTL-\/>SOCLOCK.SYSOSCCFG\ |=\ SYSCTL\_SYSOSCCFG\_BLOCKASYNCALL\_ENABLE;}
+\DoxyCodeLine{01800\ \}}
+\DoxyCodeLine{01801\ }
+\DoxyCodeLine{01811\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga89f44149aa50423b0a37240235a38a71}{DL\_SYSCTL\_allowAllAsyncFastClockRequests}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01812\ \{}
+\DoxyCodeLine{01813\ \ \ \ \ SYSCTL-\/>SOCLOCK.SYSOSCCFG\ \&=\ \string~(SYSCTL\_SYSOSCCFG\_BLOCKASYNCALL\_ENABLE);}
+\DoxyCodeLine{01814\ \}}
+\DoxyCodeLine{01815\ }
+\DoxyCodeLine{01824\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga3b4ec4f609664cf4e4be7818a730d7d2}{DL\_SYSCTL\_enableFastCPUEventHandling}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01825\ \{}
+\DoxyCodeLine{01826\ \ \ \ \ SYSCTL-\/>SOCLOCK.SYSOSCCFG\ |=\ SYSCTL\_SYSOSCCFG\_FASTCPUEVENT\_ENABLE;}
+\DoxyCodeLine{01827\ \}}
+\DoxyCodeLine{01828\ }
+\DoxyCodeLine{01834\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gaeeb976e93dce87431582f90277c8d2ac}{DL\_SYSCTL\_disableFastCPUEventHandling}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01835\ \{}
+\DoxyCodeLine{01836\ \ \ \ \ SYSCTL-\/>SOCLOCK.SYSOSCCFG\ \&=\ \string~(SYSCTL\_SYSOSCCFG\_FASTCPUEVENT\_ENABLE);}
+\DoxyCodeLine{01837\ \}}
+\DoxyCodeLine{01838\ }
+\DoxyCodeLine{01843\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga3d9e793740c9501a14647715e2f9313a}{DL\_SYSCTL\_readFCC}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01844\ \{}
+\DoxyCodeLine{01845\ \ \ \ \ \textcolor{keywordflow}{return}\ (SYSCTL-\/>SOCLOCK.FCC);}
+\DoxyCodeLine{01846\ \}}
+\DoxyCodeLine{01847\ }
+\DoxyCodeLine{01855\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gac7df43169548c7515fc5352790ec226e}{DL\_SYSCTL\_startFCC}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01856\ \{}
+\DoxyCodeLine{01857\ \ \ \ \ SYSCTL-\/>SOCLOCK.FCCCMD\ =\ (SYSCTL\_FCCCMD\_KEY\_VALUE\ |\ SYSCTL\_FCCCMD\_GO\_TRUE);}
+\DoxyCodeLine{01858\ \}}
+\DoxyCodeLine{01859\ }
+\DoxyCodeLine{01870\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga1c359b196e7bee473007998b4342a541}{DL\_SYSCTL\_isFCCDone}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01871\ \{}
+\DoxyCodeLine{01872\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gabc4dead61fdff7cac031224790efb999}{DL\_SYSCTL\_getClockStatus}}()\ \&\ SYSCTL\_CLKSTATUS\_FCCDONE\_DONE)\ ==\ SYSCTL\_CLKSTATUS\_FCCDONE\_DONE;}
+\DoxyCodeLine{01873\ \}}
+\DoxyCodeLine{01874\ }
+\DoxyCodeLine{01893\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gabc3a566bffa1f7cb61c94dddc2ad7870}{DL\_SYSCTL\_configFCC}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gade1fd3f998053938225af73b519f695d}{DL\_SYSCTL\_FCC\_TRIG\_TYPE}}\ trigLvl,\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gad56cf7d1f7fe634c4575f18669403887}{DL\_SYSCTL\_FCC\_TRIG\_SOURCE}}\ trigSrc,}
+\DoxyCodeLine{01894\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga088842c40b39b18edd2e81f898deea08}{DL\_SYSCTL\_FCC\_CLOCK\_SOURCE}}\ clkSrc);}
+\DoxyCodeLine{01895\ }
+\DoxyCodeLine{01905\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga04566c3fe45eed79d9d05248c3173b16}{DL\_SYSCTL\_setFCCPeriods}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga919e05d2b9725602984a9ae8bee98b09}{DL\_SYSCTL\_FCC\_TRIG\_CNT}}\ periods)}
+\DoxyCodeLine{01906\ \{}
+\DoxyCodeLine{01907\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&SYSCTL-\/>SOCLOCK.GENCLKCFG,\ (uint32\_t)periods,\ SYSCTL\_GENCLKCFG\_FCCTRIGCNT\_MASK);}
+\DoxyCodeLine{01908\ \}}
+\DoxyCodeLine{01909\ }
+\DoxyCodeLine{01916\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga919e05d2b9725602984a9ae8bee98b09}{DL\_SYSCTL\_FCC\_TRIG\_CNT}}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga5c3f461bd82d8f9dc1f3eb380502ab25}{DL\_SYSCTL\_getFCCPeriods}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01917\ \{}
+\DoxyCodeLine{01918\ \ \ \ \ uint32\_t\ periods\ =\ SYSCTL-\/>SOCLOCK.GENCLKCFG\ \&\ SYSCTL\_GENCLKCFG\_FCCTRIGCNT\_MASK;}
+\DoxyCodeLine{01919\ }
+\DoxyCodeLine{01920\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga919e05d2b9725602984a9ae8bee98b09}{DL\_SYSCTL\_FCC\_TRIG\_CNT}})(periods);}
+\DoxyCodeLine{01921\ \}}
+\DoxyCodeLine{01922\ }
+\DoxyCodeLine{01928\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga8209173a763a90618c126b4f3a0a533a}{DL\_SYSCTL\_enableSYSOSCFCL}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01929\ \{}
+\DoxyCodeLine{01930\ \ \ \ \ SYSCTL-\/>SOCLOCK.SYSOSCFCLCTL\ =\ (SYSCTL\_SYSOSCFCLCTL\_KEY\_VALUE\ |\ SYSCTL\_SYSOSCFCLCTL\_SETUSEFCL\_TRUE);}
+\DoxyCodeLine{01931\ \}}
+\DoxyCodeLine{01932\ }
+\DoxyCodeLine{01941\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gae0b1c86e5a0be32ac2238c2a0e2540b2}{DL\_SYSCTL\_enableWriteLock}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01942\ \{}
+\DoxyCodeLine{01943\ \ \ \ \ SYSCTL-\/>SOCLOCK.WRITELOCK\ =\ SYSCTL\_WRITELOCK\_ACTIVE\_ENABLE;}
+\DoxyCodeLine{01944\ \}}
+\DoxyCodeLine{01945\ }
+\DoxyCodeLine{01954\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga277a6e9bb37507630bc258f3d0cbcaed}{DL\_SYSCTL\_disableWriteLock}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01955\ \{}
+\DoxyCodeLine{01956\ \ \ \ \ SYSCTL-\/>SOCLOCK.WRITELOCK\ =\ SYSCTL\_WRITELOCK\_ACTIVE\_DISABLE;}
+\DoxyCodeLine{01957\ \}}
+\DoxyCodeLine{01958\ }
+\DoxyCodeLine{01970\ \_\_STATIC\_INLINE\ uint8\_t\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga41542df65ab8053c8db5695febe0865b}{DL\_SYSCTL\_getShutdownStorageByte}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gac4ba3ae564f39aac9884ee95b1a4bf50}{DL\_SYSCTL\_SHUTDOWN\_STORAGE\_BYTE}}\ index)}
+\DoxyCodeLine{01971\ \{}
+\DoxyCodeLine{01972\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga084083ee12e5262f8e54bb56c15ac8c7}{HWREGB}}(SYSCTL\_BASE\ +\ SYSCTL\_SHUTDNSTORE0\ +\ (uint32\_t)index));}
+\DoxyCodeLine{01973\ \}}
+\DoxyCodeLine{01974\ }
+\DoxyCodeLine{01985\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga3862a4ee9f928a49e09ab17f77448242}{DL\_SYSCTL\_setShutdownStorageByte}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gac4ba3ae564f39aac9884ee95b1a4bf50}{DL\_SYSCTL\_SHUTDOWN\_STORAGE\_BYTE}}\ index,\ uint8\_t\ data)}
+\DoxyCodeLine{01986\ \{}
+\DoxyCodeLine{01987\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga084083ee12e5262f8e54bb56c15ac8c7}{HWREGB}}(SYSCTL\_BASE\ +\ SYSCTL\_SHUTDNSTORE0\ +\ (uint32\_t)index)\ =\ data;}
+\DoxyCodeLine{01988\ \}}
+\DoxyCodeLine{01989\ }
+\DoxyCodeLine{01997\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gaeca20e76a7f28e0623d43a00ae583d80}{DL\_SYSCTL\_releaseShutdownIO}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01998\ \{}
+\DoxyCodeLine{01999\ \ \ \ \ SYSCTL-\/>SOCLOCK.SHDNIOREL\ =\ (SYSCTL\_SHDNIOREL\_KEY\_VALUE\ |\ SYSCTL\_SHDNIOREL\_RELEASE\_TRUE);}
+\DoxyCodeLine{02000\ \}}
+\DoxyCodeLine{02001\ }
+\DoxyCodeLine{02011\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga484efea497454075cc913a878804d020}{DL\_SYSCTL\_disableNRSTPin}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{02012\ \{}
+\DoxyCodeLine{02013\ \ \ \ \ SYSCTL-\/>SOCLOCK.EXRSTPIN\ =\ (SYSCTL\_EXRSTPIN\_KEY\_VALUE\ |\ SYSCTL\_EXRSTPIN\_DISABLE\_TRUE);}
+\DoxyCodeLine{02014\ \}}
+\DoxyCodeLine{02015\ }
+\DoxyCodeLine{02026\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga3c76ab08305e09c585144dc3f3d08eab}{DL\_SYSCTL\_disableSWD}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{02027\ \{}
+\DoxyCodeLine{02028\ \ \ \ \ SYSCTL-\/>SOCLOCK.SWDJCFG\ =\ (SYSCTL\_SWDJCFG\_KEY\_VALUE\ |\ SYSCTL\_SWDJCFG\_DISABLE\_TRUE);}
+\DoxyCodeLine{02029\ \}}
+\DoxyCodeLine{02030\ }
+\DoxyCodeLine{02041\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga53fa2fae0ecd8a3e025ce8c1e89c7317}{DL\_SYSCTL\_setXTALStartupTime}}(uint32\_t\ startupTime)}
+\DoxyCodeLine{02042\ \{}
+\DoxyCodeLine{02043\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&SYSCTL-\/>SOCLOCK.HFCLKCLKCFG,\ startupTime,\ SYSCTL\_HFCLKCLKCFG\_XTALTIME\_MASK);}
+\DoxyCodeLine{02044\ \}}
+\DoxyCodeLine{02045\ }
+\DoxyCodeLine{02053\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga120e52bdbfd97d0aee23ff0c2ec4e56e}{DL\_SYSCTL\_getXTALStartupTime}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{02054\ \{}
+\DoxyCodeLine{02055\ \ \ \ \ \textcolor{keywordflow}{return}\ (SYSCTL-\/>SOCLOCK.HFCLKCLKCFG\ \&\ SYSCTL\_HFCLKCLKCFG\_XTALTIME\_MASK);}
+\DoxyCodeLine{02056\ \}}
+\DoxyCodeLine{02057\ }
+\DoxyCodeLine{02068\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga90f01dd71b9d1f8a74bdd08859701269}{DL\_SYSCTL\_enableHFCLKStartupMonitor}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{02069\ \{}
+\DoxyCodeLine{02070\ \ \ \ \ SYSCTL-\/>SOCLOCK.HFCLKCLKCFG\ |=\ SYSCTL\_HFCLKCLKCFG\_HFCLKFLTCHK\_ENABLE;}
+\DoxyCodeLine{02071\ \}}
+\DoxyCodeLine{02072\ }
+\DoxyCodeLine{02076\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gacf0d5f1b30a5ee48602236c0415240e1}{DL\_SYSCTL\_disableHFCLKStartupMonitor}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{02077\ \{}
+\DoxyCodeLine{02078\ \ \ \ \ SYSCTL-\/>SOCLOCK.HFCLKCLKCFG\ \&=\ \string~(SYSCTL\_HFCLKCLKCFG\_HFCLKFLTCHK\_MASK);}
+\DoxyCodeLine{02079\ \}}
+\DoxyCodeLine{02080\ }
+\DoxyCodeLine{02088\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga3ce315286c21d4ac0f34179825e82025}{DL\_SYSCTL\_setCompartorHPMux}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gad9dc881859de906ddeb9c2dab87f4241}{DL\_SYSCTL\_CMPSS\_MUX}}\ muxSel,\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga4f364e9f08fab3dae8e82d7bf007efca}{DL\_SYSCTL\_CMP\_HP}}\ value)}
+\DoxyCodeLine{02089\ \{}
+\DoxyCodeLine{02090\ \ \ \ \ uint32\_t\ bit\ =\ (uint32\_t)muxSel\ *\ 3U;}
+\DoxyCodeLine{02091\ \ \ \ \ SYSCTL-\/>SOCLOCK.CMPHPMXSEL\ =}
+\DoxyCodeLine{02092\ \ \ \ \ \ \ \ \ (SYSCTL-\/>SOCLOCK.CMPHPMXSEL\ \&\ \string~(SYSCTL\_CMPHPMXSEL\_CMP0HPMXSEL\_MASK\ <<\ bit))\ |\ ((uint32\_t)value\ <<\ bit);}
+\DoxyCodeLine{02093\ \}}
+\DoxyCodeLine{02094\ }
+\DoxyCodeLine{02102\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga43eeb8852434fd3cf0bb3267c64ee011}{DL\_SYSCTL\_setCompartorHNMux}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gad9dc881859de906ddeb9c2dab87f4241}{DL\_SYSCTL\_CMPSS\_MUX}}\ muxSel,\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga0db21ef92d7cf9186bd8df04637a0c1a}{DL\_SYSCTL\_CMP\_HN}}\ value)}
+\DoxyCodeLine{02103\ \{}
+\DoxyCodeLine{02104\ \ \ \ \ uint32\_t\ bit\ =\ (uint32\_t)muxSel;}
+\DoxyCodeLine{02105\ \ \ \ \ SYSCTL-\/>SOCLOCK.CMPHNMXSEL\ =}
+\DoxyCodeLine{02106\ \ \ \ \ \ \ \ \ (SYSCTL-\/>SOCLOCK.CMPHNMXSEL\ \&\ \string~(SYSCTL\_CMPHNMXSEL\_CMP0HNMXSEL\_MASK\ <<\ bit))\ |\ ((uint32\_t)value\ <<\ bit);}
+\DoxyCodeLine{02107\ \}}
+\DoxyCodeLine{02108\ }
+\DoxyCodeLine{02116\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gae2a244a24acada5b8459326df22971a8}{DL\_SYSCTL\_setCompartorLPMux}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gad9dc881859de906ddeb9c2dab87f4241}{DL\_SYSCTL\_CMPSS\_MUX}}\ muxSel,\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gaa5b72e9ccce1576198a2d31b5a25849d}{DL\_SYSCTL\_CMP\_LP}}\ value)}
+\DoxyCodeLine{02117\ \{}
+\DoxyCodeLine{02118\ \ \ \ \ uint32\_t\ bit\ =\ (uint32\_t)muxSel\ *\ 3U;}
+\DoxyCodeLine{02119\ \ \ \ \ SYSCTL-\/>SOCLOCK.CMPLPMXSEL\ =}
+\DoxyCodeLine{02120\ \ \ \ \ \ \ \ \ (SYSCTL-\/>SOCLOCK.CMPLPMXSEL\ \&\ \string~(SYSCTL\_CMPLPMXSEL\_CMP0LPMXSEL\_MASK\ <<\ bit))\ |\ ((uint32\_t)value\ <<\ bit);}
+\DoxyCodeLine{02121\ \}}
+\DoxyCodeLine{02122\ }
+\DoxyCodeLine{02130\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga191c89c7f4916683e2cf2c4f28d7b1df}{DL\_SYSCTL\_setCompartorLNMux}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gad9dc881859de906ddeb9c2dab87f4241}{DL\_SYSCTL\_CMPSS\_MUX}}\ muxSel,\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gaf34c8c461cc758f4bfa2d2ee739c314f}{DL\_SYSCTL\_CMP\_LN}}\ value)}
+\DoxyCodeLine{02131\ \{}
+\DoxyCodeLine{02132\ \ \ \ \ uint32\_t\ bit\ =\ (uint32\_t)muxSel;}
+\DoxyCodeLine{02133\ \ \ \ \ SYSCTL-\/>SOCLOCK.CMPLNMXSEL\ =}
+\DoxyCodeLine{02134\ \ \ \ \ \ \ \ \ (SYSCTL-\/>SOCLOCK.CMPLNMXSEL\ \&\ \string~(SYSCTL\_CMPLNMXSEL\_CMP0LNMXSEL\_MASK\ <<\ bit))\ |\ ((uint32\_t)value\ <<\ bit);}
+\DoxyCodeLine{02135\ \}}
+\DoxyCodeLine{02136\ }
+\DoxyCodeLine{02141\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gadefb8d2c1dd2b58c16bda3e2bbbd508e}{DL\_SYSCTL\_enableDACOUT}}(uint32\_t\ dacSel)}
+\DoxyCodeLine{02142\ \{}
+\DoxyCodeLine{02143\ \ \ \ \ SYSCTL-\/>SOCLOCK.CMPSSCTL\ |=\ SYSCTL\_CMPSSCTL\_CMPSSCTLEN\_MASK\ |\ dacSel;}
+\DoxyCodeLine{02144\ \}}
+\DoxyCodeLine{02145\ }
+\DoxyCodeLine{02149\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gaf240eac44bd149501aed90e9f915dd7e}{DL\_SYSCTL\_disableDACOUT}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{02150\ \{}
+\DoxyCodeLine{02151\ \ \ \ \ SYSCTL-\/>SOCLOCK.CMPSSCTL\ =\ 0;}
+\DoxyCodeLine{02152\ \}}
+\DoxyCodeLine{02153\ }
+\DoxyCodeLine{02160\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga664a3aee5147a6a79f46eab90ed669fd}{DL\_SYSCTL\_setSRAMBusMux}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga5c45304dc8d7290067827e96cb2f398d}{DL\_SYSCTL\_BUSMUX\_ENABLED\_SRAM}}\ sram\_num,\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga10919fd1c12e045991078a90174df577}{DL\_SYSCTL\_SRAM\_BUS}}\ bus)}
+\DoxyCodeLine{02161\ \{}
+\DoxyCodeLine{02162\ \ \ \ \ SYSCTL-\/>SOCLOCK.AM13SPARESOCLOCK2\ =}
+\DoxyCodeLine{02163\ \ \ \ \ \ \ \ \ (SYSCTL-\/>SOCLOCK.AM13SPARESOCLOCK2\ \&\ \string~(0x1\ <<\ (uint32\_t)sram\_num))\ |\ (uint32\_t)bus;}
+\DoxyCodeLine{02164\ \}}
+\DoxyCodeLine{02165\ }
+\DoxyCodeLine{02172\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga19198c220946aec12b885506285a64ff}{DL\_SYSCTL\_setVREF}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga78a213ba49e0c0c6e56bd01ce61f2da3}{DL\_SYSCTL\_VREF\_MODE}}\ mode)}
+\DoxyCodeLine{02173\ \{}
+\DoxyCodeLine{02174\ \ \ \ \ SYSCTL-\/>SOCLOCK.ANAREFCTL\ =\ (uint32\_t)mode;}
+\DoxyCodeLine{02175\ \}}
+\DoxyCodeLine{02176\ }
+\DoxyCodeLine{02181\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga6d2c425e8906858734959e2082750a83}{DL\_SYSCTL\_enableTempSensor}}()}
+\DoxyCodeLine{02182\ \{}
+\DoxyCodeLine{02183\ \ \ \ \ SYSCTL-\/>SOCLOCK.TSNSSCTL\ |=\ SYSCTL\_TSNSSCTL\_ENABLE\_MASK;}
+\DoxyCodeLine{02184\ \}}
+\DoxyCodeLine{02185\ }
+\DoxyCodeLine{02190\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga1cad445659627b98c9d04a3785cdc6fa}{DL\_SYSCTL\_disableTempSensor}}()}
+\DoxyCodeLine{02191\ \{}
+\DoxyCodeLine{02192\ \ \ \ \ SYSCTL-\/>SOCLOCK.TSNSSCTL\ \&=\ \string~SYSCTL\_TSNSSCTL\_ENABLE\_MASK;}
+\DoxyCodeLine{02193\ \}}
+\DoxyCodeLine{02194\ }
+\DoxyCodeLine{02199\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_ga241d79d44f2ec606b06220f5a2d68044}{DL\_SYSCTL\_selectInternalTestNode}}(\mbox{\hyperlink{group__DL__SYSCTL__AM13E230X_gae38d15d47664abfa288ff74ac817ba33}{DL\_SYSCTL\_InternalTestNode}}\ select)}
+\DoxyCodeLine{02200\ \{}
+\DoxyCodeLine{02201\ \ \ \ \ SYSCTL-\/>SOCLOCK.INTERNALTESTCTL\ =\ select;}
+\DoxyCodeLine{02202\ \}}
+\DoxyCodeLine{02203\ }
+\DoxyCodeLine{02204\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{02205\ \}}
+\DoxyCodeLine{02206\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{02207\ }
+\DoxyCodeLine{02208\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DL\_SYSCTL\_H\ */}\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
 
 \end{DoxyCode}

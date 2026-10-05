@@ -1631,7 +1631,7 @@ __STATIC_INLINE void DL_SYSCTL_disableSYSPLL(void)
  *  register was asserted by hardware before attempting to disable the XTAL
  *  by setting OSCOFF. When disabling the XTAL by clearing OSCOFF, the XTAL
  *  must not be re-enabled again until the HFCLKOFF bit in the CLKSTATUS
- *  register is set by hardware. TODO: Is this comment valid?
+ *  register is set by hardware.
  *
  *  @sa DL_SYSCTL_getClockStatus
  */
@@ -1640,7 +1640,13 @@ __STATIC_INLINE void DL_SYSCTL_disableXTAL(void)
     SYSCTL->SOCLOCK.XTALCR |= SYSCTL_XTALCR_OSCOFF_MASK;
 }
 
-// TODO: Add function for SE mode?
+/**
+ *  @brief      Enable single-ended mode for the XTAL
+ */
+__STATIC_INLINE void DL_SYSCTL_enableXTALSingleEndedMode(void)
+{
+    SYSCTL->SOCLOCK.XTALCR |= SYSCTL_XTALCR_SE_TRUE;
+}
 
 /**
  *  @brief Change HFCLK source to external digital HFCLK_IN

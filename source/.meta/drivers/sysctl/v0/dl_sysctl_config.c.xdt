@@ -147,6 +147,9 @@
     DL_GPIO_initPeripheralAnalogFunction(IOMUX_PINCM_`x1Pin`);
     DL_GPIO_initPeripheralAnalogFunction(IOMUX_PINCM_`x2Pin`);
 %   }
+%   if(useHFCLK && HFCLKSource === "XTAL_SE"){
+    DL_GPIO_initPeripheralAnalogFunction(IOMUX_PINCM_`x1Pin`);
+%   }
 %   if(useHFCLK && HFCLKSource === "HFCLK_IN"){
     DL_GPIO_initPeripheralInputFunction(IOMUX_PINCM_`hfClkPin`, IOMUX_`hfClkPin`_SYSCTL_HFCLKIN);
 %   }
@@ -186,6 +189,10 @@ SYSCONFIG_WEAK void  SYSCFG_DL_SYSCTL_CLK_init(void)
 %   }
 %   if(useHFCLK) {
 %       if(HFCLKSource == "XTAL"){
+    DL_SYSCTL_setHFCLKSourceXTAL(`XTALStartup`, `HFCLKMonitor`);
+%       }
+%       else if(HFCLKSource == "XTAL_SE"){
+    DL_SYSCTL_enableXTALSingleEndedMode();
     DL_SYSCTL_setHFCLKSourceXTAL(`XTALStartup`, `HFCLKMonitor`);
 %       }
 %       else if(HFCLKSource == "HFCLK_IN"){
