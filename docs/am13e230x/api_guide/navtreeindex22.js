@@ -1,10 +1,5 @@
 var NAVTREEINDEX22 =
 {
-"group__M33__IAR__ARM__PLATFORM__TYPES.html#gad01a2745dc0a4d28d20f07fd0e4a6a9e":[2,7,1,1,24],
-"group__M33__IAR__ARM__PLATFORM__TYPES.html#gad1bb2e94a094ef2c978934733e875c1c":[2,7,1,1,22],
-"group__M33__IAR__ARM__PLATFORM__TYPES.html#gad2f1093563dc14c2923f33412a982e83":[2,7,1,1,11],
-"group__M33__IAR__ARM__PLATFORM__TYPES.html#gad3addcd6d7673b009f614717a4714a6d":[2,7,1,1,6],
-"group__M33__IAR__ARM__PLATFORM__TYPES.html#gadde6aaee8457bee49c2a92621fe22b79":[2,7,1,1,28],
 "group__M33__IAR__ARM__PLATFORM__TYPES.html#gae4ae59efb7868de90d2a3239b6106431":[2,7,1,1,19],
 "group__M33__IAR__ARM__PLATFORM__TYPES.html#gae64b9962012ba9dae5329905c091413e":[2,7,1,1,9],
 "group__M33__IAR__ARM__PLATFORM__TYPES.html#gafa6a6b2407852f8963bb2d7e3bec5b29":[2,7,1,1,0],
@@ -249,5 +244,10 @@ var NAVTREEINDEX22 =
 "structBmi270__Hal__InitParamsType.html#a9ec77c902770608c9982ab0c98d174b5":[2,1,0,0,0,11],
 "structBmi270__Hal__InitParamsType.html#ac8707c814167d6c51869e7b36485e51a":[2,1,0,0,0,9],
 "structBmi270__Hal__InitParamsType.html#ad65ad18c063e2748123c0e45a4f46e9f":[2,1,0,0,0,1],
-"structBmi270__Hal__InitParamsType.html#ae6f87538655ead3de16d2d62f7273503":[2,1,0,0,0,6]
+"structBmi270__Hal__InitParamsType.html#ae6f87538655ead3de16d2d62f7273503":[2,1,0,0,0,6],
+"structBmi270__Hal__InitParamsType.html#aeef103e6205f3143c844b42ee4ccb5f0":[2,1,0,0,0,8],
+"structBmi270__Hal__InitParamsType.html#af707119320758b3eed74c2b0754edd0f":[2,1,0,0,0,0],
+"structDCL__CSS.html":[2,2,1,0],
+"structDCL__CSS.html#a0219615187a4f8357bd04ed113c6679f":[2,2,1,0,4],
+"structDCL__CSS.html#a3d93ad7a2c4d1df06ca185990974a5b5":[2,2,1,0,3]
 };

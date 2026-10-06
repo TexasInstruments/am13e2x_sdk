@@ -20,6 +20,13 @@ LIN HW instance structure. Should not be modified by application directly.
 | [boolean](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-boolean) | **[EnableTransmit](structLin__Hal__InstanceType.md#variable-enabletransmit)** <br>TRUE to enable transmit, FALSE to enable receive.  |
 | [uint8](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint8) * | **[BufferPtr](structLin__Hal__InstanceType.md#variable-bufferptr)** <br>Pointer to data buffer to transmit or receive data.  |
 | [uint8](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint8) | **[SizeInBytes](structLin__Hal__InstanceType.md#variable-sizeinbytes)** <br>Size of data to transmit or receive.  |
+| [uint8](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint8) | **[ReceivedFrameId](structLin__Hal__InstanceType.md#variable-receivedframeid)** <br>Raw FrameId of the header most recently seen (controller: sent; target: received)  |
+| [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) | **[TransferErrorStatus](structLin__Hal__InstanceType.md#variable-transfererrorstatus)** <br>Bit mask of errors accumulated during the current transaction, see [Lin_Hal_TransferErrorType].  |
+| [uint8](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint8) | **[BytesTransferred](structLin__Hal__InstanceType.md#variable-bytestransferred)** <br>Payload bytes queued into TX FIFO, or received into BufferPtr; excludes header and checksum.  |
+| [Lin_Hal_TxPhaseType](group__LIN__HAL__AM13E230X.md#enum-lin-hal-txphasetype) | **[TxPhase](structLin__Hal__InstanceType.md#variable-txphase)** <br>Next transmit field to queue; DONE means all outgoing bytes are queued, not sent.  |
+| [Lin_Hal_HeaderStateType](group__LIN__HAL__AM13E230X.md#enum-lin-hal-headerstatetype) | **[HeaderState](structLin__Hal__InstanceType.md#variable-headerstate)** <br>Target-mode software header-detection state.  |
+| [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) | **[TbitWidthCounts](structLin__Hal__InstanceType.md#variable-tbitwidthcounts)** <br>UART bit-time width in peripheral clock counts, used for LIN counter thresholds.  |
+| [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) | **[TbitWidthCpuCycles](structLin__Hal__InstanceType.md#variable-tbitwidthcpucycles)** <br>UART bit-time width in CPU clock cycles, used for break generation timing.  |
 
 ## Public Attributes Documentation
 
@@ -78,4 +85,60 @@ uint8 SizeInBytes;
 ```
 
 Size of data to transmit or receive. 
+
+### variable ReceivedFrameId
+
+```cpp
+uint8 ReceivedFrameId;
+```
+
+Raw FrameId of the header most recently seen (controller: sent; target: received) 
+
+### variable TransferErrorStatus
+
+```cpp
+uint32 TransferErrorStatus;
+```
+
+Bit mask of errors accumulated during the current transaction, see [Lin_Hal_TransferErrorType]. 
+
+### variable BytesTransferred
+
+```cpp
+uint8 BytesTransferred;
+```
+
+Payload bytes queued into TX FIFO, or received into BufferPtr; excludes header and checksum. 
+
+### variable TxPhase
+
+```cpp
+Lin_Hal_TxPhaseType TxPhase;
+```
+
+Next transmit field to queue; DONE means all outgoing bytes are queued, not sent. 
+
+### variable HeaderState
+
+```cpp
+Lin_Hal_HeaderStateType HeaderState;
+```
+
+Target-mode software header-detection state. 
+
+### variable TbitWidthCounts
+
+```cpp
+uint32 TbitWidthCounts;
+```
+
+UART bit-time width in peripheral clock counts, used for LIN counter thresholds. 
+
+### variable TbitWidthCpuCycles
+
+```cpp
+uint32 TbitWidthCpuCycles;
+```
+
+UART bit-time width in CPU clock cycles, used for break generation timing. 
 

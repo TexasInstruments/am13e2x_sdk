@@ -1130,6 +1130,13 @@
     <member refid="structLin__Hal__InstanceType_1a13cc927ca84906fd2692bfb44fc58542" kind="variable"><name>EnableTransmit</name></member>
     <member refid="structLin__Hal__InstanceType_1aa36ddb4327ec6fcfdadde9420c46b414" kind="variable"><name>BufferPtr</name></member>
     <member refid="structLin__Hal__InstanceType_1a731c8946301525571c92f3d4d3b905a2" kind="variable"><name>SizeInBytes</name></member>
+    <member refid="structLin__Hal__InstanceType_1a8f4866e039fdebb5fd5336d1a05b84c3" kind="variable"><name>ReceivedFrameId</name></member>
+    <member refid="structLin__Hal__InstanceType_1a24d7b91ed28d98a1dd76601ca42f2be0" kind="variable"><name>TransferErrorStatus</name></member>
+    <member refid="structLin__Hal__InstanceType_1aaeb09341287756167c9142b4a342a113" kind="variable"><name>BytesTransferred</name></member>
+    <member refid="structLin__Hal__InstanceType_1a87ee328f63cfdee1c68e506f27dde28d" kind="variable"><name>TxPhase</name></member>
+    <member refid="structLin__Hal__InstanceType_1a1a816ab30bc41fc24a56830b1e51e135" kind="variable"><name>HeaderState</name></member>
+    <member refid="structLin__Hal__InstanceType_1aac4ab3a6d2bc31e47eb8e58884720c2a" kind="variable"><name>TbitWidthCounts</name></member>
+    <member refid="structLin__Hal__InstanceType_1a1b1b2d580fdcfc31b4de20186d5450fa" kind="variable"><name>TbitWidthCpuCycles</name></member>
   </compound>
   <compound refid="structLin__Hal__TransactionStatusType" kind="struct"><name>Lin_Hal_TransactionStatusType</name>
     <member refid="structLin__Hal__TransactionStatusType_1a5b5f16f338183d5ad4e25e82ef894d02" kind="variable"><name>BufferPtr</name></member>
@@ -1138,7 +1145,6 @@
     <member refid="structLin__Hal__TransactionStatusType_1a1009287b44b4ed58256e07d6071a6033" kind="variable"><name>ErrorCodeMask</name></member>
   </compound>
   <compound refid="structLin__Hal__TransferParamsType" kind="struct"><name>Lin_Hal_TransferParamsType</name>
-    <member refid="structLin__Hal__TransferParamsType_1a45d3168bd69a3c85d219fa653e902f8b" kind="variable"><name>ChecksumType</name></member>
     <member refid="structLin__Hal__TransferParamsType_1aa134b4181d19e546411c7a3311102d9d" kind="variable"><name>EnableTransmit</name></member>
     <member refid="structLin__Hal__TransferParamsType_1aa187cbdae725f02d6bd73dccbe98f077" kind="variable"><name>DataLenBytes</name></member>
     <member refid="structLin__Hal__TransferParamsType_1aa702231cb7341b7867129a0da662a8c6" kind="variable"><name>FrameId</name></member>
@@ -6271,15 +6277,12 @@
     <member refid="group__LIN__HAL__AM13E230X_1gad1cfc8ebd1458df28c6a5fe86183a00f" kind="define"><name>LIN_HAL_TRANSFER_ERROR_INVALID_PARAMS</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1gaa989a26e32a5b2c8b76b4dff75e12b36" kind="define"><name>LIN_HAL_TRANSFER_ERROR_INVALID_RECEIVED_LENGTH</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1ga5a3de55624fcff940746ae5d9267cc24" kind="define"><name>LIN_HAL_TRANSFER_ERROR_INVALID_BUFFER</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1gaca1e41356faca2436d5962e254a87b3c" kind="define"><name>LIN_HAL_DEFAULT_BAUD_RATE_BPS</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1gaede54ec4485a9b43483c5c4d0799e4f4" kind="define"><name>LIN_HAL_DEFAULT_INPUT_CLOCK_HZ</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1ga713841b75ae52a75c71d6cca7dc28c44" kind="define"><name>LIN_HAL_CHECKSUM_TYPE_COUNT</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1gadd1beacebbb0955e2fb33f40d37fa83b" kind="define"><name>LIN_HAL_MODE_TYPE_COUNT</name></member>
+    <member refid="group__LIN__HAL__AM13E230X_1ga5029b3d4cf4ce826dd10dfd3ea6c8f7f" kind="define"><name>LIN_HAL_TX_PHASE_TYPE_COUNT</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1gaa793013b9aa27114c1e184f3dd5f6a51" kind="enum"><name>Lin_Hal_StateType</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1ga44849fb4900cd3bbc805ca91a52a290f" kind="enum"><name>Lin_Hal_ChecksumType</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1gae754c2ae0509ac23dff19fefe411f389" kind="enum"><name>Lin_Hal_ModeType</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1ga2e35fd29d6c30d17d9be1dd012861a66" kind="enum"><name>Lin_Hal_TransferStatusType</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1gacd19e55f471c9cd5b5e35d437ebbac55" kind="enum"><name>Lin_Hal_HeaderStateType</name></member>
+    <member refid="group__LIN__HAL__AM13E230X_1ga3115d90856dafc21776bf63027a61cd8" kind="enum"><name>Lin_Hal_TxPhaseType</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1gac9a5d9b2e48a70bcbff83b3f444d8829" kind="function"><name>Lin_Hal_InitParamsSetDefault</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1gae9ab4c4181ea9ee9be1bc83602f9199a" kind="function"><name>Lin_Hal_TransferParamsSetDefault</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1gadfeaf04fa04c2d82e1638cd4cc619a20" kind="function"><name>Lin_Hal_Init</name></member>
@@ -6292,8 +6295,6 @@
     <member refid="group__LIN__HAL__AM13E230X_1ga08180e4b2ba5600ccf753520fca55887" kind="function"><name>Lin_Hal_TargetHeaderReceivedCallback</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1gac4a4acdcde08599ecf1e8ded8c093fe5" kind="function"><name>Lin_Hal_ErrorCallback</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1gac94fbe4955e6882b72974ccccb7f3481" kind="function"><name>Lin_Hal_TargetSetStop</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1ga39446aae75b171dde9852dfe52e28f92" kind="function"><name>Lin_Hal_IsBusActive</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1ga212d145ffd130ba136992bbdce1312ef" kind="function"><name>Lin_Hal_IsTransferAbort</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1ga19eef4fe83d31cad7b6322074b642922" kind="function"><name>Lin_Hal_DeInit</name></member>
   </compound>
   <compound refid="Spi__Hal_8h" kind="file"><name>Spi_Hal.h</name>
@@ -12239,16 +12240,9 @@
     <member refid="group__LIN__HAL__AM13E230X_1ggaa793013b9aa27114c1e184f3dd5f6a51a4e627d198633da7059bc7a8a9f7210cd" kind="enumvalue"><name>LIN_HAL_STATE_UNCONFIGURED</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1ggaa793013b9aa27114c1e184f3dd5f6a51a889388bef95ad0a6a43180434475fa28" kind="enumvalue"><name>LIN_HAL_STATE_READY</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1ggaa793013b9aa27114c1e184f3dd5f6a51af63bf34b00e41ce8fbf6fbabc4230c49" kind="enumvalue"><name>LIN_HAL_STATE_TRANSFER</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1ga44849fb4900cd3bbc805ca91a52a290f" kind="enum"><name>Lin_Hal_ChecksumType</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1gga44849fb4900cd3bbc805ca91a52a290fab5080ccd092729ca623eae302566f874" kind="enumvalue"><name>LIN_HAL_CHECKSUM_CLASSIC</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1gga44849fb4900cd3bbc805ca91a52a290faea58ba424d5a9b926622129d4702a3e0" kind="enumvalue"><name>LIN_HAL_CHECKSUM_ENHANCED</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1gae754c2ae0509ac23dff19fefe411f389" kind="enum"><name>Lin_Hal_ModeType</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1ggae754c2ae0509ac23dff19fefe411f389a072b9dead2d95b4399f7b824bc468003" kind="enumvalue"><name>LIN_HAL_MODE_TARGET</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1ggae754c2ae0509ac23dff19fefe411f389a3bfd011cf71abcaa85af6209d60442c9" kind="enumvalue"><name>LIN_HAL_MODE_CONTROLLER</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1ga2e35fd29d6c30d17d9be1dd012861a66" kind="enum"><name>Lin_Hal_TransferStatusType</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1gga2e35fd29d6c30d17d9be1dd012861a66aa300469ab41ceceff4ddf734e786f7c9" kind="enumvalue"><name>LIN_HAL_STATUS_TRANSFER_IN_PROGRESS</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1gga2e35fd29d6c30d17d9be1dd012861a66aa6bbceadfde0e6f0fbd175ad46fefe49" kind="enumvalue"><name>LIN_HAL_STATUS_TRANSFER_COMPLETE</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1gga2e35fd29d6c30d17d9be1dd012861a66a538b79540695d5c9b85aea21742fd16a" kind="enumvalue"><name>LIN_HAL_STATUS_TRANSFER_ABORTED</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1gacd19e55f471c9cd5b5e35d437ebbac55" kind="enum"><name>Lin_Hal_HeaderStateType</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1ggacd19e55f471c9cd5b5e35d437ebbac55a96d9fa2b30126f628e84b429fcdce10e" kind="enumvalue"><name>LIN_HAL_HEADER_STATE_WAIT_FOR_BREAK</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1ggacd19e55f471c9cd5b5e35d437ebbac55ab82ffa7e465050e3bfc2e05c480a9f4f" kind="enumvalue"><name>LIN_HAL_HEADER_STATE_BREAK_FIELD</name></member>
@@ -12256,6 +12250,12 @@
     <member refid="group__LIN__HAL__AM13E230X_1ggacd19e55f471c9cd5b5e35d437ebbac55a9d475e50bf01f2ba31fa599bbe2388e3" kind="enumvalue"><name>LIN_HAL_HEADER_STATE_SYNC_FIELD_POS_EDGE</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1ggacd19e55f471c9cd5b5e35d437ebbac55a2403f3c35670ab267a72fb1024129a8d" kind="enumvalue"><name>LIN_HAL_HEADER_STATE_PID_FIELD</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1ggacd19e55f471c9cd5b5e35d437ebbac55a8e886ec8f6bb1697d775b3294501ef95" kind="enumvalue"><name>LIN_HAL_HEADER_STATE_DATA_FIELD</name></member>
+    <member refid="group__LIN__HAL__AM13E230X_1ga3115d90856dafc21776bf63027a61cd8" kind="enum"><name>Lin_Hal_TxPhaseType</name></member>
+    <member refid="group__LIN__HAL__AM13E230X_1gga3115d90856dafc21776bf63027a61cd8a7daa7fdb09fb446680afab1e5578e286" kind="enumvalue"><name>LIN_HAL_TX_PHASE_SYNC</name></member>
+    <member refid="group__LIN__HAL__AM13E230X_1gga3115d90856dafc21776bf63027a61cd8a89b491e7646757718eeb074bf07d0b1b" kind="enumvalue"><name>LIN_HAL_TX_PHASE_PID</name></member>
+    <member refid="group__LIN__HAL__AM13E230X_1gga3115d90856dafc21776bf63027a61cd8affb4c7d18de634f3b1abcc06cc1f1efd" kind="enumvalue"><name>LIN_HAL_TX_PHASE_DATA</name></member>
+    <member refid="group__LIN__HAL__AM13E230X_1gga3115d90856dafc21776bf63027a61cd8a0cdab7a2f89bf012bb109116e214dd8c" kind="enumvalue"><name>LIN_HAL_TX_PHASE_CHECKSUM</name></member>
+    <member refid="group__LIN__HAL__AM13E230X_1gga3115d90856dafc21776bf63027a61cd8aadacd72f7dd4cccd330f97f2f3088858" kind="enumvalue"><name>LIN_HAL_TX_PHASE_DONE</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1gac9a5d9b2e48a70bcbff83b3f444d8829" kind="function"><name>Lin_Hal_InitParamsSetDefault</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1gae9ab4c4181ea9ee9be1bc83602f9199a" kind="function"><name>Lin_Hal_TransferParamsSetDefault</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1gadfeaf04fa04c2d82e1638cd4cc619a20" kind="function"><name>Lin_Hal_Init</name></member>
@@ -12268,13 +12268,9 @@
     <member refid="group__LIN__HAL__AM13E230X_1ga08180e4b2ba5600ccf753520fca55887" kind="function"><name>Lin_Hal_TargetHeaderReceivedCallback</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1gac4a4acdcde08599ecf1e8ded8c093fe5" kind="function"><name>Lin_Hal_ErrorCallback</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1gac94fbe4955e6882b72974ccccb7f3481" kind="function"><name>Lin_Hal_TargetSetStop</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1ga39446aae75b171dde9852dfe52e28f92" kind="function"><name>Lin_Hal_IsBusActive</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1ga212d145ffd130ba136992bbdce1312ef" kind="function"><name>Lin_Hal_IsTransferAbort</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1ga19eef4fe83d31cad7b6322074b642922" kind="function"><name>Lin_Hal_DeInit</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1gaca1e41356faca2436d5962e254a87b3c" kind="define"><name>LIN_HAL_DEFAULT_BAUD_RATE_BPS</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1gaede54ec4485a9b43483c5c4d0799e4f4" kind="define"><name>LIN_HAL_DEFAULT_INPUT_CLOCK_HZ</name></member>
-    <member refid="group__LIN__HAL__AM13E230X_1ga713841b75ae52a75c71d6cca7dc28c44" kind="define"><name>LIN_HAL_CHECKSUM_TYPE_COUNT</name></member>
     <member refid="group__LIN__HAL__AM13E230X_1gadd1beacebbb0955e2fb33f40d37fa83b" kind="define"><name>LIN_HAL_MODE_TYPE_COUNT</name></member>
+    <member refid="group__LIN__HAL__AM13E230X_1ga5029b3d4cf4ce826dd10dfd3ea6c8f7f" kind="define"><name>LIN_HAL_TX_PHASE_TYPE_COUNT</name></member>
   </compound>
   <compound refid="group__SPI__HAL__AM13E230X" kind="group"><name>SPI_HAL_AM13E230X</name>
     <member refid="group__SPI__HAL__AM13E230X_1gafed589d5036863308cd0dcb8840cc461" kind="define"><name>SPI_HAL_ERROR_NONE</name></member>

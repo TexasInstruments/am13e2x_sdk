@@ -18,10 +18,9 @@
 |                | Name           |
 | -------------- | -------------- |
 | enum| **[Lin_Hal_StateType](group__LIN__HAL__AM13E230X.md#enum-lin-hal-statetype)** { LIN_HAL_STATE_UNCONFIGURED = 0U, LIN_HAL_STATE_READY, LIN_HAL_STATE_TRANSFER}<br>LIN instance states.  |
-| enum| **[Lin_Hal_ChecksumType](group__LIN__HAL__AM13E230X.md#enum-lin-hal-checksumtype)** { LIN_HAL_CHECKSUM_CLASSIC = 0U, LIN_HAL_CHECKSUM_ENHANCED}<br>LIN checksum type: Classic or Enhanced.  |
 | enum| **[Lin_Hal_ModeType](group__LIN__HAL__AM13E230X.md#enum-lin-hal-modetype)** { LIN_HAL_MODE_TARGET = 0U, LIN_HAL_MODE_CONTROLLER}<br>LIN operational mode.  |
-| enum| **[Lin_Hal_TransferStatusType](group__LIN__HAL__AM13E230X.md#enum-lin-hal-transferstatustype)** { LIN_HAL_STATUS_TRANSFER_IN_PROGRESS = 0U, LIN_HAL_STATUS_TRANSFER_COMPLETE, LIN_HAL_STATUS_TRANSFER_ABORTED}<br>Transfer status type (polling mode)  |
 | enum| **[Lin_Hal_HeaderStateType](group__LIN__HAL__AM13E230X.md#enum-lin-hal-headerstatetype)** { LIN_HAL_HEADER_STATE_WAIT_FOR_BREAK = 0U, LIN_HAL_HEADER_STATE_BREAK_FIELD, LIN_HAL_HEADER_STATE_SYNC_FIELD_NEG_EDGE, LIN_HAL_HEADER_STATE_SYNC_FIELD_POS_EDGE, LIN_HAL_HEADER_STATE_PID_FIELD, LIN_HAL_HEADER_STATE_DATA_FIELD}<br>Target-mode header detection state.  |
+| enum| **[Lin_Hal_TxPhaseType](group__LIN__HAL__AM13E230X.md#enum-lin-hal-txphasetype)** { LIN_HAL_TX_PHASE_SYNC = 0U, LIN_HAL_TX_PHASE_PID, LIN_HAL_TX_PHASE_DATA, LIN_HAL_TX_PHASE_CHECKSUM, LIN_HAL_TX_PHASE_DONE}<br>Software transmit progress, independent of received header state.  |
 
 ## Functions
 
@@ -39,8 +38,6 @@
 | void | **[Lin_Hal_TargetHeaderReceivedCallback](group__LIN__HAL__AM13E230X.md#function-lin-hal-targetheaderreceivedcallback)**([Lin_Hal_InstanceType](structLin__Hal__InstanceType.md) * instancePtr, [Lin_Hal_TransferParamsType](structLin__Hal__TransferParamsType.md) * paramsPtr, void * userArgsPtr)<br>Target header received callback.  |
 | void | **[Lin_Hal_ErrorCallback](group__LIN__HAL__AM13E230X.md#function-lin-hal-errorcallback)**([Lin_Hal_InstanceType](structLin__Hal__InstanceType.md) * instancePtr, [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) errorCode, void * userArgsPtr)<br>Error in transmit or receive callback.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Lin_Hal_TargetSetStop](group__LIN__HAL__AM13E230X.md#function-lin-hal-targetsetstop)**([Lin_Hal_InstanceType](structLin__Hal__InstanceType.md) * instancePtr)<br>Stop LIN transfer in target mode.  |
-| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Lin_Hal_IsBusActive](group__LIN__HAL__AM13E230X.md#function-lin-hal-isbusactive)**(const [Lin_Hal_InstanceType](structLin__Hal__InstanceType.md) * instancePtr, [boolean](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-boolean) * isBusActivePtr)<br>Is LIN bus active.  |
-| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Lin_Hal_IsTransferAbort](group__LIN__HAL__AM13E230X.md#function-lin-hal-istransferabort)**(const [Lin_Hal_InstanceType](structLin__Hal__InstanceType.md) * instancePtr, [boolean](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-boolean) * isTransferAbortPtr)<br>Is LIN transfer aborted.  |
 | [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Lin_Hal_DeInit](group__LIN__HAL__AM13E230X.md#function-lin-hal-deinit)**([Lin_Hal_InstanceType](structLin__Hal__InstanceType.md) * instancePtr)<br>De-initialize a LIN HW instance.  |
 
 ## Defines
@@ -59,10 +56,8 @@
 |  | **[LIN_HAL_TRANSFER_ERROR_INVALID_PARAMS](group__LIN__HAL__AM13E230X.md#define-lin-hal-transfer-error-invalid-params)** <br>Error due to invalid transfer params being set by user.  |
 |  | **[LIN_HAL_TRANSFER_ERROR_INVALID_RECEIVED_LENGTH](group__LIN__HAL__AM13E230X.md#define-lin-hal-transfer-error-invalid-received-length)** <br>Error due to invalid data length.  |
 |  | **[LIN_HAL_TRANSFER_ERROR_INVALID_BUFFER](group__LIN__HAL__AM13E230X.md#define-lin-hal-transfer-error-invalid-buffer)** <br>Error due to invalid buffer.  |
-|  | **[LIN_HAL_DEFAULT_BAUD_RATE_BPS](group__LIN__HAL__AM13E230X.md#define-lin-hal-default-baud-rate-bps)** <br>Default LIN baud rate in bits per second.  |
-|  | **[LIN_HAL_DEFAULT_INPUT_CLOCK_HZ](group__LIN__HAL__AM13E230X.md#define-lin-hal-default-input-clock-hz)** <br>Default UART input clock frequency in Hz.  |
-|  | **[LIN_HAL_CHECKSUM_TYPE_COUNT](group__LIN__HAL__AM13E230X.md#define-lin-hal-checksum-type-count)** <br>Number of values in [Lin_Hal_ChecksumType](group__LIN__HAL__AM13E230X.md#enum-lin-hal-checksumtype).  |
 |  | **[LIN_HAL_MODE_TYPE_COUNT](group__LIN__HAL__AM13E230X.md#define-lin-hal-mode-type-count)** <br>Number of values in [Lin_Hal_ModeType](group__LIN__HAL__AM13E230X.md#enum-lin-hal-modetype).  |
+|  | **[LIN_HAL_TX_PHASE_TYPE_COUNT](group__LIN__HAL__AM13E230X.md#define-lin-hal-tx-phase-type-count)** <br>Number of transmit phases.  |
 
 ## Detailed Description
 
@@ -70,7 +65,7 @@
 **Note**: 
 
   * All transfer APIs are non-blocking unless specified otherwise, i.e they dont wait for the RX/TX operation to complete.
-  * On this device, LIN uses the UART/UNICOMM peripheral. Break generation and detection, protected-ID validation, checksum handling, and target header parsing are handled by the HAL using edge-capture and UART interrupts. LIN bit timing uses the UART baud-rate mechanism and is configured using BaudRateBps and InputClockHz. Received data is written directly to the buffer provided in [Lin_Hal_TransferParamsType](structLin__Hal__TransferParamsType.md). 
+  * On this device, LIN runs over the UART/UNICOMM peripheral; timing is configured via BaudRateBps and InputClockHz. 
 
 
 For a given LIN instance, the APIs to use depends on the operation mode - controller or target that is needed. Only APIs valid in a operation mode should be used by the application, else behavior is undefined.
@@ -110,17 +105,6 @@ For Controller the below two modes are used for transfer using LIN transfer APIs
 
 LIN instance states. 
 
-### enum Lin_Hal_ChecksumType
-
-| Enumerator | Value | Description |
-| ---------- | ----- | ----------- |
-| LIN_HAL_CHECKSUM_CLASSIC | 0U|   |
-| LIN_HAL_CHECKSUM_ENHANCED | |   |
-
-
-
-LIN checksum type: Classic or Enhanced. 
-
 ### enum Lin_Hal_ModeType
 
 | Enumerator | Value | Description |
@@ -131,18 +115,6 @@ LIN checksum type: Classic or Enhanced.
 
 
 LIN operational mode. 
-
-### enum Lin_Hal_TransferStatusType
-
-| Enumerator | Value | Description |
-| ---------- | ----- | ----------- |
-| LIN_HAL_STATUS_TRANSFER_IN_PROGRESS | 0U|   |
-| LIN_HAL_STATUS_TRANSFER_COMPLETE | |   |
-| LIN_HAL_STATUS_TRANSFER_ABORTED | |   |
-
-
-
-Transfer status type (polling mode) 
 
 ### enum Lin_Hal_HeaderStateType
 
@@ -161,6 +133,20 @@ Target-mode header detection state.
 
 LIN header detection is implemented in software by monitoring RXD transitions. A valid LIN header consists of: BREAK field (RXD low for >= 9.5 Tbit), SYNC byte (validates bit timing), and PID. 
 
+
+### enum Lin_Hal_TxPhaseType
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| LIN_HAL_TX_PHASE_SYNC | 0U|   |
+| LIN_HAL_TX_PHASE_PID | |   |
+| LIN_HAL_TX_PHASE_DATA | |   |
+| LIN_HAL_TX_PHASE_CHECKSUM | |   |
+| LIN_HAL_TX_PHASE_DONE | |   |
+
+
+
+Software transmit progress, independent of received header state. 
 
 
 ## Functions Documentation
@@ -446,48 +432,10 @@ Stop LIN transfer in target mode.
 
 **Return**: [LIN_HAL_ERROR_NONE](group__LIN__HAL__AM13E230X.md#define-lin-hal-error-none) on success, otherwise error code [Lin_Hal_ErrorType]
 
-**Note**: This resets the internal header state machine and re-arms detection for the next BREAK field, ignoring the current frame.
+**Note**: Resets the header state machine and re-arms detection for the next BREAK field.
 
 Typically after header is received at target, target can decide to stop further transfer by calling this API 
 
-
-### function Lin_Hal_IsBusActive
-
-```
-sint32 Lin_Hal_IsBusActive(
-    const Lin_Hal_InstanceType * instancePtr,
-    boolean * isBusActivePtr
-)
-```
-
-Is LIN bus active. 
-
-**Parameters**: 
-
-  * **instancePtr** Pointer to LIN HW instance 
-  * **isBusActivePtr** TRUE: bus active, FALSE: bus not active
-
-
-**Return**: [LIN_HAL_ERROR_NONE](group__LIN__HAL__AM13E230X.md#define-lin-hal-error-none) on success, otherwise error code [Lin_Hal_ErrorType]
-
-### function Lin_Hal_IsTransferAbort
-
-```
-sint32 Lin_Hal_IsTransferAbort(
-    const Lin_Hal_InstanceType * instancePtr,
-    boolean * isTransferAbortPtr
-)
-```
-
-Is LIN transfer aborted. 
-
-**Parameters**: 
-
-  * **instancePtr** Pointer to LIN HW instance 
-  * **isTransferAbortPtr** TRUE: transfer aborted, FALSE: transfer not aborted
-
-
-**Return**: [LIN_HAL_ERROR_NONE](group__LIN__HAL__AM13E230X.md#define-lin-hal-error-none) on success, otherwise error code [Lin_Hal_ErrorType]
 
 ### function Lin_Hal_DeInit
 
@@ -612,30 +560,6 @@ Error due to invalid data length.
 
 Error due to invalid buffer. 
 
-### define LIN_HAL_DEFAULT_BAUD_RATE_BPS
-
-```
-#define LIN_HAL_DEFAULT_BAUD_RATE_BPS (19200U)
-```
-
-Default LIN baud rate in bits per second. 
-
-### define LIN_HAL_DEFAULT_INPUT_CLOCK_HZ
-
-```
-#define LIN_HAL_DEFAULT_INPUT_CLOCK_HZ (100000000U)
-```
-
-Default UART input clock frequency in Hz. 
-
-### define LIN_HAL_CHECKSUM_TYPE_COUNT
-
-```
-#define LIN_HAL_CHECKSUM_TYPE_COUNT ((uint32)LIN_HAL_CHECKSUM_ENHANCED + 1U)
-```
-
-Number of values in [Lin_Hal_ChecksumType](group__LIN__HAL__AM13E230X.md#enum-lin-hal-checksumtype). 
-
 ### define LIN_HAL_MODE_TYPE_COUNT
 
 ```
@@ -643,5 +567,13 @@ Number of values in [Lin_Hal_ChecksumType](group__LIN__HAL__AM13E230X.md#enum-li
 ```
 
 Number of values in [Lin_Hal_ModeType](group__LIN__HAL__AM13E230X.md#enum-lin-hal-modetype). 
+
+### define LIN_HAL_TX_PHASE_TYPE_COUNT
+
+```
+#define LIN_HAL_TX_PHASE_TYPE_COUNT ((uint32)LIN_HAL_TX_PHASE_DONE + 1U)
+```
+
+Number of transmit phases. 
 
 

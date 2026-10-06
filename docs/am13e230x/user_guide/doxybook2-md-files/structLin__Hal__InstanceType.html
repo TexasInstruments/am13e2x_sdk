@@ -303,6 +303,27 @@
 <tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#variable-sizeinbytes"><span class="std std-ref">SizeInBytes</span></a></strong> <br>Size of data to transmit or receive.</p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-receivedframeid"><span class="std std-ref">ReceivedFrameId</span></a></strong> <br>Raw FrameId of the header most recently seen (controller: sent; target: received)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-transfererrorstatus"><span class="std std-ref">TransferErrorStatus</span></a></strong> <br>Bit mask of errors accumulated during the current transaction, see [Lin_Hal_TransferErrorType].</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-bytestransferred"><span class="std std-ref">BytesTransferred</span></a></strong> <br>Payload bytes queued into TX FIFO, or received into BufferPtr; excludes header and checksum.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__LIN__HAL__AM13E230X.html#enum-lin-hal-txphasetype"><span class="std std-ref">Lin_Hal_TxPhaseType</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-txphase"><span class="std std-ref">TxPhase</span></a></strong> <br>Next transmit field to queue; DONE means all outgoing bytes are queued, not sent.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__LIN__HAL__AM13E230X.html#enum-lin-hal-headerstatetype"><span class="std std-ref">Lin_Hal_HeaderStateType</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-headerstate"><span class="std std-ref">HeaderState</span></a></strong> <br>Target-mode software header-detection state.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-tbitwidthcounts"><span class="std std-ref">TbitWidthCounts</span></a></strong> <br>UART bit-time width in peripheral clock counts, used for LIN counter thresholds.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-tbitwidthcpucycles"><span class="std std-ref">TbitWidthCpuCycles</span></a></strong> <br>UART bit-time width in CPU clock cycles, used for break generation timing.</p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -356,6 +377,55 @@
 </pre></div>
 </div>
 <p>Size of data to transmit or receive.</p>
+</section>
+<section id="variable-receivedframeid">
+<h3>variable ReceivedFrameId<a class="headerlink" href="#variable-receivedframeid" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">uint8</span><span class="w"> </span><span class="n">ReceivedFrameId</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Raw FrameId of the header most recently seen (controller: sent; target: received)</p>
+</section>
+<section id="variable-transfererrorstatus">
+<h3>variable TransferErrorStatus<a class="headerlink" href="#variable-transfererrorstatus" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">uint32</span><span class="w"> </span><span class="n">TransferErrorStatus</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Bit mask of errors accumulated during the current transaction, see [Lin_Hal_TransferErrorType].</p>
+</section>
+<section id="variable-bytestransferred">
+<h3>variable BytesTransferred<a class="headerlink" href="#variable-bytestransferred" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">uint8</span><span class="w"> </span><span class="n">BytesTransferred</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Payload bytes queued into TX FIFO, or received into BufferPtr; excludes header and checksum.</p>
+</section>
+<section id="variable-txphase">
+<h3>variable TxPhase<a class="headerlink" href="#variable-txphase" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Lin_Hal_TxPhaseType</span><span class="w"> </span><span class="n">TxPhase</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Next transmit field to queue; DONE means all outgoing bytes are queued, not sent.</p>
+</section>
+<section id="variable-headerstate">
+<h3>variable HeaderState<a class="headerlink" href="#variable-headerstate" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Lin_Hal_HeaderStateType</span><span class="w"> </span><span class="n">HeaderState</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Target-mode software header-detection state.</p>
+</section>
+<section id="variable-tbitwidthcounts">
+<h3>variable TbitWidthCounts<a class="headerlink" href="#variable-tbitwidthcounts" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">uint32</span><span class="w"> </span><span class="n">TbitWidthCounts</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>UART bit-time width in peripheral clock counts, used for LIN counter thresholds.</p>
+</section>
+<section id="variable-tbitwidthcpucycles">
+<h3>variable TbitWidthCpuCycles<a class="headerlink" href="#variable-tbitwidthcpucycles" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">uint32</span><span class="w"> </span><span class="n">TbitWidthCpuCycles</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>UART bit-time width in CPU clock cycles, used for break generation timing.</p>
 </section>
 </section>
 </section>

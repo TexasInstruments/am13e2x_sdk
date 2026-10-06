@@ -66,11 +66,8 @@
  *   - \ref Lin_Hal_InterruptHandler MUST be called as part of the ISR registered to CPU interrupt line
  *   - \ref Lin_Hal_ControllerContinuePolling should NOT be used
  *
- * \note On this device, LIN uses the UART/UNICOMM peripheral. Break generation and detection,
- * protected-ID validation, checksum handling, and target header parsing are handled by the HAL
- * using edge-capture and UART interrupts. LIN bit timing uses the UART baud-rate mechanism and
- * is configured using BaudRateBps and InputClockHz. Received data is written directly to the
- * buffer provided in \ref Lin_Hal_TransferParamsType.
+ * \note On this device, LIN runs over the UART/UNICOMM peripheral; timing is configured via
+ * BaudRateBps and InputClockHz.
  *
  * @{
  */
@@ -88,11 +85,6 @@ extern "C" {
 /* ========================================================================== */
 /*                 Public Definitions and Macros                              */
 /* ========================================================================== */
-
-/** \brief Default LIN baud rate in bits per second */
-#define LIN_HAL_DEFAULT_BAUD_RATE_BPS  (19200U)
-/** \brief Default UART input clock frequency in Hz */
-#define LIN_HAL_DEFAULT_INPUT_CLOCK_HZ (100000000U)
 
 /**
  * \anchor Lin_Hal_ErrorType
@@ -160,19 +152,6 @@ typedef enum
 } Lin_Hal_StateType;
 
 /**
- * \brief LIN checksum type: Classic or Enhanced
- *
- */
-typedef enum
-{
-    LIN_HAL_CHECKSUM_CLASSIC = 0U,
-    LIN_HAL_CHECKSUM_ENHANCED
-} Lin_Hal_ChecksumType;
-
-/** \brief Number of values in Lin_Hal_ChecksumType */
-#define LIN_HAL_CHECKSUM_TYPE_COUNT ((uint32)LIN_HAL_CHECKSUM_ENHANCED + 1U)
-
-/**
  * \brief LIN operational mode
  *
  */
@@ -184,16 +163,6 @@ typedef enum
 
 /** \brief Number of values in Lin_Hal_ModeType */
 #define LIN_HAL_MODE_TYPE_COUNT ((uint32)LIN_HAL_MODE_CONTROLLER + 1U)
-
-/**
- * \brief Transfer status type (polling mode)
- */
-typedef enum
-{
-    LIN_HAL_STATUS_TRANSFER_IN_PROGRESS = 0U,
-    LIN_HAL_STATUS_TRANSFER_COMPLETE,
-    LIN_HAL_STATUS_TRANSFER_ABORTED
-} Lin_Hal_TransferStatusType;
 
 /**
  * \brief Target-mode header detection state
@@ -211,6 +180,19 @@ typedef enum
     LIN_HAL_HEADER_STATE_PID_FIELD,
     LIN_HAL_HEADER_STATE_DATA_FIELD
 } Lin_Hal_HeaderStateType;
+
+/** \brief Software transmit progress, independent of received header state */
+typedef enum
+{
+    LIN_HAL_TX_PHASE_SYNC = 0U,
+    LIN_HAL_TX_PHASE_PID,
+    LIN_HAL_TX_PHASE_DATA,
+    LIN_HAL_TX_PHASE_CHECKSUM,
+    LIN_HAL_TX_PHASE_DONE
+} Lin_Hal_TxPhaseType;
+
+/** \brief Number of transmit phases */
+#define LIN_HAL_TX_PHASE_TYPE_COUNT ((uint32)LIN_HAL_TX_PHASE_DONE + 1U)
 
 /** \brief LIN HW initialization parameters */
 typedef struct
@@ -231,38 +213,50 @@ typedef struct
 /** \brief LIN HW transfer parameters */
 typedef struct
 {
-    /** \brief Checksum Type */
-    Lin_Hal_ChecksumType ChecksumType;
     /** \brief TRUE to enable transmit, FALSE to enable receive */
-    boolean              EnableTransmit;
+    boolean EnableTransmit;
     /** \brief Size of data to send, valid values 0..8, when value is 0xFF the data length is
      * derived from Lin_Hal_TransferParamsType.FrameId */
-    uint8                DataLenBytes;
+    uint8   DataLenBytes;
     /** \brief LIN frame ID, valid values 0..63 */
-    uint8                FrameId;
+    uint8   FrameId;
     /** \brief Pointer to data buffer to transmit or receive data */
-    uint8               *DataBufferPtr;
+    uint8  *DataBufferPtr;
     /** \brief Decision on received header frame: valid only for target */
-    boolean              ContinueProcessing;
+    boolean ContinueProcessing;
 } Lin_Hal_TransferParamsType;
 
 /** \brief LIN HW instance structure. Should not be modified by application directly */
 typedef struct
 {
     /** \brief Pointer to LIN HW registers */
-    DL_UNICOMM_Inst_Regs *HwRegsPtr;
+    DL_UNICOMM_Inst_Regs   *HwRegsPtr;
     /** \brief Pointer to user arguments, returned back to user when any LIN callback is called */
-    void                 *UserArgsPtr;
+    void                   *UserArgsPtr;
     /** \brief Current state of LIN HAL*/
-    Lin_Hal_StateType     CurrentState;
+    Lin_Hal_StateType       CurrentState;
     /** \brief LIN operating mode: Controller or Target  */
-    Lin_Hal_ModeType      OperatingMode;
+    Lin_Hal_ModeType        OperatingMode;
     /** \brief TRUE to enable transmit, FALSE to enable receive */
-    boolean               EnableTransmit;
+    boolean                 EnableTransmit;
     /** \brief Pointer to data buffer to transmit or receive data */
-    uint8                *BufferPtr;
+    uint8                  *BufferPtr;
     /** \brief Size of data to transmit or receive */
-    uint8                 SizeInBytes;
+    uint8                   SizeInBytes;
+    /** \brief Raw FrameId of the header most recently seen (controller: sent; target: received) */
+    uint8                   ReceivedFrameId;
+    /** \brief Bit mask of errors accumulated during the current transaction, see \ref Lin_Hal_TransferErrorType */
+    uint32                  TransferErrorStatus;
+    /** \brief Payload bytes queued into TX FIFO, or received into BufferPtr; excludes header and checksum */
+    uint8                   BytesTransferred;
+    /** \brief Next transmit field to queue; DONE means all outgoing bytes are queued, not sent */
+    Lin_Hal_TxPhaseType     TxPhase;
+    /** \brief Target-mode software header-detection state */
+    Lin_Hal_HeaderStateType HeaderState;
+    /** \brief UART bit-time width in peripheral clock counts, used for LIN counter thresholds */
+    uint32                  TbitWidthCounts;
+    /** \brief UART bit-time width in CPU clock cycles, used for break generation timing */
+    uint32                  TbitWidthCpuCycles;
 
 } Lin_Hal_InstanceType;
 
@@ -465,35 +459,13 @@ void Lin_Hal_ErrorCallback(Lin_Hal_InstanceType *instancePtr, uint32 errorCode, 
  *
  * Typically after header is received at target, target can decide to stop further transfer by calling
  * this API
- * \note This resets the internal header state machine and re-arms detection for the
- * next BREAK field, ignoring the current frame.
+ * \note Resets the header state machine and re-arms detection for the next BREAK field.
  *
  * \param[in] instancePtr Pointer to LIN HW instance
  *
  * \return \ref LIN_HAL_ERROR_NONE on success, otherwise error code \ref Lin_Hal_ErrorType
  */
 sint32 Lin_Hal_TargetSetStop(Lin_Hal_InstanceType *instancePtr);
-
-/**
- * \brief Is LIN bus active
- *
- * \param[in] instancePtr Pointer to LIN HW instance
- * \param[out] isBusActivePtr TRUE: bus active, FALSE: bus not active
- *
- * \return \ref LIN_HAL_ERROR_NONE on success, otherwise error code \ref Lin_Hal_ErrorType
- */
-sint32 Lin_Hal_IsBusActive(const Lin_Hal_InstanceType *instancePtr, boolean *isBusActivePtr);
-
-/**
- * \brief Is LIN transfer aborted
- *
- * \param[in] instancePtr Pointer to LIN HW instance
- * \param[out] isTransferAbortPtr TRUE: transfer aborted, FALSE: transfer not aborted
- *
- * \return \ref LIN_HAL_ERROR_NONE on success, otherwise error code \ref Lin_Hal_ErrorType
-
- */
-sint32 Lin_Hal_IsTransferAbort(const Lin_Hal_InstanceType *instancePtr, boolean *isTransferAbortPtr);
 
 /**
  * \brief De-initialize a LIN HW instance
