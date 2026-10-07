@@ -19,6 +19,19 @@ function pushPinConfigInstance(inst, modInstances, pinmuxCondition, resourceName
     }
 }
 
+function pushPinConfigInstanceBidirectional(inst, modInstances, pinmuxCondition, resourceName, pinName,
+    pinDisplayName, direction)
+{
+    if (useGpioHal) {
+        gpioHalPinMux.pushPinConfigInstanceBidirectional(inst, modInstances, pinmuxCondition, resourceName, pinName,
+            pinDisplayName, direction);
+    }
+    else {
+        /* Legacy DL_GPIO backend has no bidirectional modeling; falls back to the plain push. */
+        common.pushGPIOConfigInst(inst, modInstances, pinmuxCondition, resourceName, pinName, pinDisplayName, direction);
+    }
+}
+
 function pushPinConfigInstanceHideOutInv(inst, modInstances, pinmuxCondition, resourceName, pinName, pinDisplayName,
     direction)
 {
@@ -57,6 +70,7 @@ function getPinConfigGroup()
 
 exports = {
     pushPinConfigInstance,
+    pushPinConfigInstanceBidirectional,
     pushPinConfigInstanceHideOutInv,
     pushPinConfigInstanceOnlyIntRes,
     getPinConfigGroup,
