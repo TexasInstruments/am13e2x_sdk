@@ -60,6 +60,10 @@ let DL_ESCSS_EEPROM_SIZE = [
     {name: "DL_ESCSS_EEPROM_SIZE_LESS_THAN_16K", displayName: "EEPROM size is less than 16 Kbit"},
     {name: "DL_ESCSS_EEPROM_SIZE_16K_OR_GREATER", displayName: "EEPROM size is 16 Kbit or greater"},
 ]
+let DL_ESCSS_PHY_PORT_COUNT = [
+    {name: "DL_ESCSS_PHY_PORT_COUNT_ONE", displayName: "One port operation (Port0)"},
+    {name: "DL_ESCSS_PHY_PORT_COUNT_TWO", displayName: "Two port operation (Port0, Port1)"},
+]
 let DL_ESCSS_INTERRUPT = [
     {name: "DL_ESCSS_INTERRUPT_SYNC0", displayName: "ESCSS SYNC0 interrupt"},
     {name: "DL_ESCSS_INTERRUPT_SYNC1", displayName: "ESCSS SYNC1 interrupt"},
@@ -67,6 +71,7 @@ let DL_ESCSS_INTERRUPT = [
     {name: "DL_ESCSS_INTERRUPT_DMA_DONE", displayName: "ESCSS DMA transfer complete interrupt"},
     {name: "DL_ESCSS_INTERRUPT_TIMEOUT_ERR", displayName: "ESCSS PDI bus timeout error interrupt"},
     {name: "DL_ESCSS_INTERRUPT_MASTER_RESET", displayName: "ESCSS EtherCAT master reset interrupt"},
+    {name: "DL_ESCSS_INTERRUPT_ALL", displayName: "Bitmask of all ESCSS interrupt sources"},
 ]
 let DL_ESCSS_RESET_DEST = [
     {name: "DL_ESCSS_RESET_DEST_CPU_RESET", displayName: "Route EtherCAT ResetOut to CPU reset"},
@@ -79,12 +84,14 @@ let DL_ESCSS_GPIN_PIN = [
     {name: "DL_ESCSS_GPIN_PIN_1", displayName: "GPI pin 1 bitmask"},
     {name: "DL_ESCSS_GPIN_PIN_2", displayName: "GPI pin 2 bitmask"},
     {name: "DL_ESCSS_GPIN_PIN_3", displayName: "GPI pin 3 bitmask"},
+    {name: "DL_ESCSS_GPIN_PIN_ALL", displayName: "Bitmask of all GPI pins allocated on this device"},
 ]
 let DL_ESCSS_GPOUT_PIN = [
     {name: "DL_ESCSS_GPOUT_PIN_0", displayName: "GPO pin 0 bitmask"},
     {name: "DL_ESCSS_GPOUT_PIN_1", displayName: "GPO pin 1 bitmask"},
     {name: "DL_ESCSS_GPOUT_PIN_2", displayName: "GPO pin 2 bitmask"},
     {name: "DL_ESCSS_GPOUT_PIN_3", displayName: "GPO pin 3 bitmask"},
+    {name: "DL_ESCSS_GPOUT_PIN_ALL", displayName: "Bitmask of all GPO pins allocated on this device"},
 ]
 module.exports = {
     DL_ESCSS_GPIN_GRP_CAP_TRIGGER,
@@ -93,6 +100,7 @@ module.exports = {
     DL_ESCSS_GPOUT_GRP_CAP_GROUP,
     DL_ESCSS_LATCH_SOURCE,
     DL_ESCSS_EEPROM_SIZE,
+    DL_ESCSS_PHY_PORT_COUNT,
     DL_ESCSS_INTERRUPT,
     DL_ESCSS_RESET_DEST,
     DL_ESCSS_GPIN_PIN,

@@ -3,6 +3,7 @@
     let content = args[1];
 
     let common = system.getScript("/common");
+    let soc = common.getSocName();
 
     let instances = I2C.$instances;
     if (instances.length == 0) return;
@@ -21,6 +22,8 @@
 %%}
 %
 % function printDefine() {
+%   // GPIO mode varies by device: am13e230x uses mode "1", am13e232x uses mode "0"
+%   let gpioMode = (soc == "am13e230x") ? "1" : "0";
 %   for (let i in instances) {
 %       let inst = instances[i];
 %       let flavor = inst.peripheral.$solution.peripheralName;
@@ -62,8 +65,8 @@
 %       let sclPinCM = inst.peripheral[sclPinName].$solution.devicePinName;
 %       let sdaPeripheralPin = inst.peripheral[sdaPinName].$solution.peripheralPinName;
 %       let sclPeripheralPin = inst.peripheral[sclPinName].$solution.peripheralPinName;
-%       let sdaGpioName = system.deviceData.devicePins[sdaPackagePin].mux.muxSetting.find(item => item["mode"] === "1").peripheralPin.peripheralName;
-%       let sclGpioName = system.deviceData.devicePins[sclPackagePin].mux.muxSetting.find(item => item["mode"] === "1").peripheralPin.peripheralName;
+%       let sdaGpioName = system.deviceData.devicePins[sdaPackagePin].mux.muxSetting.find(item => item["mode"] === gpioMode).peripheralPin.peripheralName;
+%       let sclGpioName = system.deviceData.devicePins[sclPackagePin].mux.muxSetting.find(item => item["mode"] === gpioMode).peripheralPin.peripheralName;
 %       let sdaPort = common.getGPIOPortMultiPad(sdaPackagePin,inst,"SDA");
 %       let sclPort = common.getGPIOPortMultiPad(sclPackagePin,inst,"SCL");
 %       let sdaGpioPin = common.getGPIONumberMultiPad(sdaPackagePin,inst,"SDA");
