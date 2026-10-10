@@ -333,6 +333,30 @@ function typeMatches(type, nameArray) {
 }
 
 /*
+ *  ======== setConfigGroupHidden ========
+ *  Set the ui.hidden state of every member of a config array, recursing
+ *  into subgroups
+ *
+ *  @param configArray - array of config field/subgroup definitions (as passed
+ *                        to a module's "config" property)
+ *  @param ui          - the ui object passed to onChange/moduleInstances etc.
+ *  @param hidden      - value to assign to each member's ui.hidden state
+ *
+ *  Example: within an onChange handler:
+ *      common.setConfigGroupHidden(targetConfig, ui, isController);
+ */
+function setConfigGroupHidden(configArray, ui, hidden) {
+    for (let field of configArray) {
+        if (field.config !== undefined) {
+            setConfigGroupHidden(field.config, ui, hidden);
+        }
+        else {
+            ui[field.name].hidden = hidden;
+        }
+    }
+}
+
+/*
  *  ======== logError ========
  *  Log a new error
  *
@@ -440,6 +464,7 @@ let common = {
     getGPIOs,
     findDuplicates,
     autoForceModules,
+    setConfigGroupHidden,
     typeMatches,
     logError,
     logWarning,
