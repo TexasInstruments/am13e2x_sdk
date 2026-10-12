@@ -275,4 +275,13 @@ SYSCONFIG_WEAK void SYSCFG_DL_SYSCTL_init(void)
 %   }
 
 }
+
+% /* Init Flash*/
+SYSCONFIG_WEAK void SYSCFG_DL_FLASH_init(void)
+{
+    // Set the flash wait states
+%   let freq = Common.getMCLKFreq() / 1000000;
+%   let waitStates = Math.ceil(freq / 50) - 1;
+    DL_FRI_setReadWaitStates(`waitStates`);
+}
 % } // printFunction()

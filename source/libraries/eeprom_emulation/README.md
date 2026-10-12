@@ -18,3 +18,5 @@ Refer to link above for more details about this library
 
 - Integrated driverlib FLASH and CRCP APIs in interface_flash and interface_crc
 - Adjusted includes to make core/ and interface_*/ independent of ST HAL includes
+
+NOTE: Interupt based API calls are 'NOT SUPPORTED' - [EE_CleanUp_IT()]

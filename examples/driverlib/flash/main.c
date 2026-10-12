@@ -108,7 +108,7 @@ int main(void)
     SYSCFG_DL_init();
 
     /* Initialise flash parameters with defaults (doVerify = 0) */
-    status = DL_Flash_EraseProgramParamsSetDefault(&flashParams);
+    status = DL_Flash_eraseProgramParamsSetDefault(&flashParams);
     LOG_ASSERT(status == DL_FLASH_SUCCESS, "Flash init params failed with status: 0x%X\n", status);
 
     /* Fill a buffer with data to program into the flash */

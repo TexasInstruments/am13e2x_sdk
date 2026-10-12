@@ -165,7 +165,7 @@ typedef struct
  *              - DL_FLASH_SUCCESS: Parameters initialised successfully
  *              - DL_FLASH_INVALID_PARAMS: paramsPtr is NULL
  */
-uint32_t DL_Flash_EraseProgramParamsSetDefault(DL_FLASH_EraseProgramParams *paramsPtr);
+uint32_t DL_Flash_eraseProgramParamsSetDefault(DL_FLASH_EraseProgramParams *paramsPtr);
 
 /**
  *  @brief      Performs bank erase of the given bank address

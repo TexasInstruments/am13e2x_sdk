@@ -25,6 +25,7 @@ ifeq ($(OS_NAME),WINDOWS)
 endif
 
 -include make/$(TI_SDK_DEVICE)/makefile_$(TI_SDK_DEVICE).mk
+-include make/$(TI_SDK_DEVICE)/makefile_commands_$(TI_SDK_DEVICE).mk
 
 showcfg:
 	@$(ECHO) ========================================================================================

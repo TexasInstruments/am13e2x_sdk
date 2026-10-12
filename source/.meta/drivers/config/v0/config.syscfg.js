@@ -26,7 +26,7 @@ let MasterOrder = [
         "epi",
 
         // comm peripherals
-        "uart", "spi", "i2c", "mcan", "lin",
+        "uart", "spi", "i2c", "mcan", "lin", "escss",
 
         // security peripherals
         "aes", "crcp", "gsc",
