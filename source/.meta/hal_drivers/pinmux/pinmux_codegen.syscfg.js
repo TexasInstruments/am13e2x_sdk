@@ -46,9 +46,6 @@ function pushPinConfigInstances(inst, components, interfaceNames, pinSpecs)
         else if (spec.hideOutputInversion) {
             pushFn = pinmuxWrapper.pushPinConfigInstanceHideOutInv;
         }
-        else if (spec.isBidirectional) {
-            pushFn = pinmuxWrapper.pushPinConfigInstanceBidirectional;
-        }
         pushFn(inst, components,
             spec.condition === undefined || spec.condition(inst), spec.resourceName, spec.pinName,
             spec.pinDisplayName, spec.direction);

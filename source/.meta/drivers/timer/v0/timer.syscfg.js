@@ -66,7 +66,7 @@ const TimerProfiles = [
     {
         name: "Basic_Periodic",
         timerClkDiv: "DL_TIMER_CLOCK_DIVIDE_8",
-        timerClkPrescale: 256,
+        timerClkPrescale: 128,
         timerPeriod: "500 ms",
         timerMode: "DL_TIMER_TIMER_MODE_PERIODIC",
         interrupts: ["DL_TIMER_INTERRUPT_ZERO_EVENT"],
@@ -75,7 +75,7 @@ const TimerProfiles = [
     {
         name: "Basic_OneShot",
         timerClkDiv: "DL_TIMER_CLOCK_DIVIDE_8",
-        timerClkPrescale: 256,
+        timerClkPrescale: 128,
         timerPeriod: "500 ms",
         timerMode: "DL_TIMER_TIMER_MODE_ONE_SHOT",
         interrupts: ["DL_TIMER_INTERRUPT_ZERO_EVENT"],

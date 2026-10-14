@@ -333,21 +333,6 @@ the valid ranges based on the CRC polynomial selected:
         ],
 
     },
-    {
-        name: "GROUP_DMA",
-        displayName: "DMA Configuration",
-        description: "",
-        longDescription: "Enable DMA for CRC calculations",
-        collapsed: true,
-        config: [
-            {
-                name: "enableCRCCalcWithDMA",
-                displayName: "Enable DMA for CRC Calculation",
-                description: "Enable DMA-based CRC calculation",
-                default: false,
-            },
-        ]
-    },
 ])
 
 
@@ -399,39 +384,6 @@ function validate(inst, validation)
 }
 
 /*
- * Gets a DMA module if available
- */
-function moduleInstances(inst){
-    let modInstances = []
-
-    if(inst.enableCRCCalcWithDMA){
-        let mod = {
-            name: "DMA_CHANNEL_CRC",
-            displayName: "DMA Channel for CRC",
-            moduleName: '/drivers/dma',
-            group: "GROUP_DMA",
-            args: {
-
-            },
-            requiredArgs: {
-                hideTriggerSelect: true,
-                passedTriggerSelect: 0,
-                triggerNumber: "SOFTWARE_TRIG",
-                triggerSelect:"SW",
-                addressMode:"b2f",
-                transferMode:"SINGLE_BLOCK",
-                transferSize: 1,
-                tableSrcAddressInc:"UNCHANGED",
-            },
-
-        }
-        modInstances.push(mod);
-    }
-
-    return modInstances;
-}
-
-/*
  *  ======== devSpecific ========
  *  Device-specific extensions to be added to base module configuration
  */
@@ -441,17 +393,12 @@ let devSpecific = {
 
     validate: validate,
 
-    moduleInstances: moduleInstances,
-
     modules: setRequiredModules,
 
 };
 
 function setRequiredModules(inst){
     let theModules = ["Board", "SYSCTL"]
-    if(inst.enableCRCCalcWithDMA){
-        theModules.push("DMA");
-    }
 
     let kwargs = theModules;
     let modArray = [];
@@ -488,11 +435,12 @@ given sequences of data in hardware.
     defaultInstanceName: "APP_CRC_",
     config: CRCConfig,
     validate: validate,
-    moduleInstances: moduleInstances,
     templates: {
         configc: "/drivers/crcp/v0/dl_crcp_config.c.xdt",
         configh: "/drivers/crcp/v0/dl_crcp_config.h.xdt",
         Call: true,
+        Reset: true,
+        Power: true,
         Function: true,
     },
 };
