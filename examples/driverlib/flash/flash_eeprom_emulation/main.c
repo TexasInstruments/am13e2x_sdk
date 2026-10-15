@@ -83,7 +83,6 @@ int main(void)
     ee_status status;
 
     Device_Init();
-    DL_CRCP_enablePower(CRC);
     SYSCFG_DL_init();
 
     App_EeObj.f_object   = NULL;

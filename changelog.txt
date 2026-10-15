@@ -1,141 +1,15 @@
-commit c0d1ca266cd3c13ec2d10eaa5ba1459d81d83aa6
+commit 872dc5fb8cb2118e174daf2b2735bd7e3ed41f98
 Author: Sathwik K P <s-kp@ti.com>
-Date:   Mon Oct 12 17:49:27 2026 +0530
+Date:   Wed Oct 14 16:53:08 2026 +0530
 
-    am13e230x: EEPROM Emulation: Demo Example
+    am13e230x: Flash: EEPROM example edit
     
-    - Implementated a demo example with software POR
-    - Example demonstrates data value retention across power cycles
-    - Redefined the README.md files to improve readability
-    - created separate example folders for flash examples
+    Removed DL_CRCP_enablePower() call, bug is fixed
     
     Fixes: MSDK-1188
     
     Signed-off-by: Sathwik K P <s-kp@ti.com>
 
- .metadata/.tirex/am13e230x.content.tirex.json      |   80 +-
- .metadata/.tirex/am13e232x.content.tirex.json      |   40 +-
- cmake/am13e230x/ti_sdk_install_am13e230x.cmake     |   28 +-
- cmake/am13e232x/ti_sdk_install_am13e232x.cmake     |   13 +-
- examples/am13e230x_m33.cmake                       |    6 +-
- examples/am13e232x_m33.cmake                       |    3 +-
- .../m33_nortos/iar_arm/makefile_iar_project.mk     |   21 -
- .../ti_arm_clang/makefile_ccs_project.mk           |   23 -
- .../m33_nortos/iar_arm/makefile_iar_project.mk     |   21 -
- .../ti_arm_clang/makefile_ccs_project.mk           |   23 -
- .../m33_nortos/iar_arm/makefile_iar_project.mk     |   21 -
- .../ti_arm_clang/makefile_ccs_project.mk           |   23 -
- .../flash_eeprom_emulation/.project/README.md.xdt  |   33 +
- .../.project/example.syscfg.xdt                    |   49 +
- .../.project/project.js                            |    0
- .../.project/project_am13e230x.js                  |   47 +
- .../.project/project_am13e232x.js                  |   47 +
- .../am13e230x_lp/m33_nortos/CMakeLists.txt         |   26 +
- .../am13e230x_lp/m33_nortos/example.syscfg         |   49 +
- .../iar_arm/SysConfig_Generated_Files.ipcf         |    0
- ..._emulation_am13e230x_lp_m33_nortos_iar_arm.ewd} |    0
- ...m_emulation_am13e230x_lp_m33_nortos_iar_arm.ewp | 1933 ++++++++++++++++++++
- ..._emulation_am13e230x_lp_m33_nortos_iar_arm.ipcf |  106 ++
- ...on_am13e230x_lp_m33_nortos_iar_arm.template.eww |    8 +
- .../m33_nortos/iar_arm/makefile_iar_project.mk     |   21 +
- .../am13e230x_lp/m33_nortos/makefile_syscfg_gui.mk |    2 +-
- .../m33_nortos/ti_arm_clang/example.projectspec    |   87 +
- .../ti_arm_clang/makefile_ccs_project.mk           |   23 +
- .../am13e230x_som/m33_nortos/CMakeLists.txt        |   26 +
- .../am13e230x_som/m33_nortos/example.syscfg        |   49 +
- .../iar_arm/SysConfig_Generated_Files.ipcf         |    0
- ...emulation_am13e230x_som_m33_nortos_iar_arm.ewd} |    0
- ..._emulation_am13e230x_som_m33_nortos_iar_arm.ewp | 1933 ++++++++++++++++++++
- ...emulation_am13e230x_som_m33_nortos_iar_arm.ipcf |  106 ++
- ...n_am13e230x_som_m33_nortos_iar_arm.template.eww |    8 +
- .../m33_nortos/iar_arm/makefile_iar_project.mk     |   21 +
- .../m33_nortos/makefile_syscfg_gui.mk              |    2 +-
- .../m33_nortos/ti_arm_clang/example.projectspec    |   87 +
- .../ti_arm_clang/makefile_ccs_project.mk           |   23 +
- .../am13e232x_lp/m33_nortos/CMakeLists.txt         |   26 +
- .../am13e232x_lp/m33_nortos/example.syscfg         |   49 +
- .../iar_arm/SysConfig_Generated_Files.ipcf         |    0
- ..._emulation_am13e232x_lp_m33_nortos_iar_arm.ewd} |    0
- ...m_emulation_am13e232x_lp_m33_nortos_iar_arm.ewp | 1933 ++++++++++++++++++++
- ..._emulation_am13e232x_lp_m33_nortos_iar_arm.ipcf |  106 ++
- ...on_am13e232x_lp_m33_nortos_iar_arm.template.eww |    8 +
- .../m33_nortos/iar_arm/makefile_iar_project.mk     |   21 +
- .../am13e232x_lp/m33_nortos/makefile_syscfg_gui.mk |    2 +-
- .../m33_nortos/ti_arm_clang/example.projectspec    |   87 +
- .../ti_arm_clang/makefile_ccs_project.mk           |   23 +
- .../driverlib/flash/flash_eeprom_emulation/main.c  |  184 ++
- .../{ => flash_programming}/.project/README.md.xdt |    0
- .../.project/example.syscfg.xdt                    |    0
- .../flash/flash_programming/.project/project.js    |    8 +
- .../.project/project_am13e230x.js                  |    2 +-
- .../.project/project_am13e232x.js                  |    2 +-
- .../am13e230x_lp}/m33_nortos/CMakeLists.txt        |    2 +-
- .../am13e230x_lp/m33_nortos/example.syscfg         |    0
- .../iar_arm/SysConfig_Generated_Files.ipcf         |   13 +
- ...programming_am13e230x_lp_m33_nortos_iar_arm.ewd |   52 +
- ...rogramming_am13e230x_lp_m33_nortos_iar_arm.ewp} |    2 +-
- ...ogramming_am13e230x_lp_m33_nortos_iar_arm.ipcf} |   12 +-
- ...g_am13e230x_lp_m33_nortos_iar_arm.template.eww} |    2 +-
- .../m33_nortos/iar_arm/makefile_iar_project.mk     |   21 +
- .../am13e230x_lp/m33_nortos/makefile_syscfg_gui.mk |   12 +
- .../m33_nortos/ti_arm_clang/example.projectspec    |   12 +-
- .../ti_arm_clang/makefile_ccs_project.mk           |   23 +
- .../am13e230x_som}/m33_nortos/CMakeLists.txt       |    2 +-
- .../am13e230x_som/m33_nortos/example.syscfg        |    0
- .../iar_arm/SysConfig_Generated_Files.ipcf         |   13 +
- ...rogramming_am13e230x_som_m33_nortos_iar_arm.ewd |   52 +
- ...ogramming_am13e230x_som_m33_nortos_iar_arm.ewp} |    2 +-
- ...gramming_am13e230x_som_m33_nortos_iar_arm.ipcf} |   12 +-
- ..._am13e230x_som_m33_nortos_iar_arm.template.eww} |    2 +-
- .../m33_nortos/iar_arm/makefile_iar_project.mk     |   21 +
- .../m33_nortos/makefile_syscfg_gui.mk              |   12 +
- .../m33_nortos/ti_arm_clang/example.projectspec    |   12 +-
- .../ti_arm_clang/makefile_ccs_project.mk           |   23 +
- .../am13e232x_lp}/m33_nortos/CMakeLists.txt        |    2 +-
- .../am13e232x_lp/m33_nortos/example.syscfg         |    0
- .../iar_arm/SysConfig_Generated_Files.ipcf         |   13 +
- ...programming_am13e232x_lp_m33_nortos_iar_arm.ewd |   52 +
- ...rogramming_am13e232x_lp_m33_nortos_iar_arm.ewp} |    2 +-
- ...ogramming_am13e232x_lp_m33_nortos_iar_arm.ipcf} |   12 +-
- ...g_am13e232x_lp_m33_nortos_iar_arm.template.eww} |    2 +-
- .../m33_nortos/iar_arm/makefile_iar_project.mk     |   21 +
- .../am13e232x_lp/m33_nortos/makefile_syscfg_gui.mk |   12 +
- .../m33_nortos/ti_arm_clang/example.projectspec    |   12 +-
- .../ti_arm_clang/makefile_ccs_project.mk           |   23 +
- .../driverlib/flash/{ => flash_programming}/main.c |    0
- .../examples/am13e230x/examples_driverlib.md       |    3 +-
- .../examples/am13e232x/examples_driverlib.md       |    3 +-
- .../am13e230x_lp/test_infra_am13e230x_lp.robot     |   34 +-
- .../am13e230x_som/test_infra_am13e230x_som.robot   |   34 +-
- .../am13e232x_lp/test_infra_am13e232x_lp.robot     |   34 +-
- make/am13e230x/makefile_ccs_projects_am13e230x.mk  |    6 +-
- make/am13e230x/makefile_iar_projects_am13e230x.mk  |    6 +-
- make/am13e232x/makefile_ccs_projects_am13e232x.mk  |    3 +-
- make/am13e232x/makefile_iar_projects_am13e232x.mk  |    3 +-
- .../device/am13e232x/cmake/am13e232x_ti_sdk.cmake  |    1 +
- source/libraries/eeprom_emulation/README.md        |   30 +-
- .../default/libraries_cfg/eeprom_emul_conf.h       |    4 +-
- .../freertos_mpu/libraries_cfg/eeprom_emul_conf.h  |    4 +-
- ti_sdk_config/am13e232x/default/cfg.cmake          |    1 +
- .../default/libraries_cfg/eeprom_emul_conf.h       |   85 +
- 105 files changed, 7889 insertions(+), 254 deletions(-)
-
-commit c9170029a8ab221661926c94a5fcfb201e210598
-Author: Sajjan Yadav <s-yadav3@ti.com>
-Date:   Tue Oct 13 12:00:38 2026 +0530
-
-    am13e230x: security: crcp bugfix
-    
-    Added the DL_CRCP_enablePower() by default
-    in the syscfg so that when user adds the crcp
-    in the syscfg they don't have to use the
-    DL_CRCP_enablePower() manually in the main code
-    
-    Fixes: MSDK-3831
-    
-    Signed-off-by: Sajjan Yadav <s-yadav3@ti.com>
-
- examples/driverlib/crcp/crcp_checksum/main.c | 12 +++---
- source/.meta/drivers/crcp/v0/crcp.syscfg.js  | 56 +---------------------------
- 2 files changed, 8 insertions(+), 60 deletions(-)
+ examples/driverlib/flash/flash_eeprom_emulation/main.c | 1 -
+ 1 file changed, 1 deletion(-)
 
