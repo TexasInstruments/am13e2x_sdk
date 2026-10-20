@@ -186,12 +186,12 @@ __attribute__((weak)) uint32_t Arch_M33_InstructionAccessViolationUserCallback(v
 {
     Arch_M33_LoopForever();
 
-    return 0;
+    return 0U;
 }
 
 __attribute__((weak)) uint32_t Arch_M33_DataAccessViolationUserCallback(void)
 {
     Arch_M33_LoopForever();
 
-    return 0;
+    return 0U;
 }
