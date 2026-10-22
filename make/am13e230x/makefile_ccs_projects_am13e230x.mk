@@ -193,6 +193,10 @@ include examples/hal/i2c/i2c_loopback_interrupt/am13e230x_lp/m33_nortos/ti_arm_c
 include examples/hal/i2c/i2c_loopback_interrupt/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/hal/i2c/i2c_loopback_polling/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/hal/i2c/i2c_loopback_polling/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
+include examples/hal/lin/hal_lin_loopback_interrupt/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
+include examples/hal/lin/hal_lin_loopback_interrupt/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
+include examples/hal/lin/hal_lin_loopback_polling/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
+include examples/hal/lin/hal_lin_loopback_polling/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/hal/spi/hal_spi_dma_loopback/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/hal/spi/hal_spi_dma_loopback/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/hal/spi/hal_spi_loopback/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
