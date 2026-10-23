@@ -73,21 +73,8 @@
         linkerBuildOptions="
         "
     />
-    <configuration name="ReleaseSignedMCUBOOT"
-        compilerBuildOptions="
-            -O3
-            -ffast-math
-            -finline-functions
-            -DENABLE_SIGNING_MCUBOOT
-        "
-        linkerBuildOptions="
-            -i${COM_TI_AM13E230X_SDK_INSTALL_DIR}/build/am13e230x/lib/Release
-        "
-        postBuildStep="$(MAKE) -f ${COM_TI_AM13E230X_SDK_INSTALL_DIR}/make/ti_cst_sign_binary.mk sign-mcuboot ELF_FILE=${ProjName}.out DEVICE=am13e230x CG_TOOL_ROOT=${CG_TOOL_ROOT} KEY_INDEX=1"
-    />
 
-    <file applicableConfigurations="Debug,Release" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/linker_m33_ti_arm_clang.cmd"/>
-    <file applicableConfigurations="ReleaseSignedMCUBOOT" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/linker_m33_ti_arm_clang_signed_mcuboot.cmd"/>
+    <file path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/linker_m33_ti_arm_clang.cmd"/>
 
     <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/security/mcuboot_fw_update/main.c" targetDirectory="."/>
     <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/examples/security/mcuboot_fw_update/fw_update.c" targetDirectory="."/>

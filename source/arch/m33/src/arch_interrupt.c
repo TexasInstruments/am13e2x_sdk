@@ -55,8 +55,6 @@
 #define ARCH_INTERRUPT_M33_NUM_INTERRUPTS \
     (NVIC_USER_IRQ_OFFSET + ARCH_INTERRUPT_M33_CFG_NUM_DEVICE_PERIPHERAL_INTERRUPTS)
 
-#define ARCH_INTERRUPT_M33_VECTORS_ALIGNMENT (512U)
-
 /* ========================================================================== */
 /*                 Private Typedefs                                           */
 /* ========================================================================== */
@@ -66,7 +64,6 @@
 /* ========================================================================== */
 
 static void Arch_Interrupt_RelocateInterruptVectorTableToRAM(void);
-static void Arch_Interrupt_CheckAlignmentAndRelocateInterruptVectorTableToRAM(void);
 
 /* Default exception handler from startup file */
 extern void Default_Handler(void);
@@ -76,11 +73,11 @@ extern void Default_Handler(void);
 /* ========================================================================== */
 
 #if defined(__IAR_SYSTEMS_ICC__)
-#pragma data_alignment = ARCH_INTERRUPT_M33_VECTORS_ALIGNMENT
+#pragma data_alignment = 256
 static __no_init void (*Arch_Interrupt_M33RAMVectors[ARCH_INTERRUPT_M33_NUM_INTERRUPTS])(void) @ "VTABLE";
 #else
 static __attribute__((section(".vtable"))) void (*Arch_Interrupt_M33RAMVectors[ARCH_INTERRUPT_M33_NUM_INTERRUPTS])(void)
-    __attribute__((aligned(ARCH_INTERRUPT_M33_VECTORS_ALIGNMENT)));
+    __attribute__((aligned(256)));
 #endif
 
 /* ========================================================================== */
@@ -103,8 +100,6 @@ void Arch_Interrupt_Init(void)
         NVIC_ClearPendingIRQ(irqIdx);
         NVIC_SetPriority(irqIdx, ARCH_INTERRUPT_M33_PRIORITY_DEFAULT);
     }
-
-    Arch_Interrupt_CheckAlignmentAndRelocateInterruptVectorTableToRAM();
 
     /* Unmask all interrupts
      * - Set BASEPRI to 0 to disable masking */
@@ -285,14 +280,6 @@ static void Arch_Interrupt_RelocateInterruptVectorTableToRAM(void)
     }
 
     Arch_Interrupt_RestoreAll(key);
-}
-
-static void Arch_Interrupt_CheckAlignmentAndRelocateInterruptVectorTableToRAM(void)
-{
-    if ((SCB->VTOR & (ARCH_INTERRUPT_M33_VECTORS_ALIGNMENT - 1U)) != 0U)
-    {
-        Arch_Interrupt_RelocateInterruptVectorTableToRAM();
-    }
 }
 
 /* ========================================================================== */

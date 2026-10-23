@@ -47,7 +47,7 @@ extern "C" {
 #define EE_ALGO_FLITF
 
 /* Flash frame line size in bytes */
-#define EE_FRAME_LINE_SIZE (8U)
+#define EE_FRAME_LINE_SIZE (8)
 
 /* Base address for page-index arithmetic */
 #define EE_FLASH_BASE_ADDRESS (NVMNW_BANK1_MAIN_ADDRESS)
@@ -56,7 +56,7 @@ extern "C" {
 #define EE_FLASH_PAGE_SIZE (DL_FLASH_SECTOR_SIZE)
 
 /* First sector address used for EEPROM emulation */
-#define EE_START_PAGE_ADDRESS (0x0007E000U)
+#define EE_START_PAGE_ADDRESS (NVMNW_BANK1_MAIN_ADDRESS)
 
 /* Maximum number of virtual variables */
 #define EE_NB_OF_VARIABLES (100U)

@@ -1,0 +1,311 @@
+# Enabling Secure Boot on AM13E230x
+
+This document provides a step-by-step guide to configure any AM13E230x SDK example to support secure boot
+(signed binaries). There are two approaches:
+
+1. **CCS Project**
+2. **CMake-based build**
+
+## Secure Boot Prerequisites
+
+Before enabling secure boot on your application:
+
+1. ✅ **Device must be in HSSE state** - Keys must be provisioned via CyberShield Toolkit (see
+   [Security Overview](overview.md) for details)
+2. ✅ **CyberShield Toolkit installed** - `pip install tools/am13e230x/cybershield_toolkit-x.x.x.whl`
+3. ✅ **ti-arm-clang toolchain** - Secure boot is currently supported with ti-arm-clang only
+4. ✅ **Signing key available** - Key must match one of the provisioned keys on the device
+
+## Secure Boot Flow
+
+Once the device is in HSSE state and secure boot is enabled:
+
+1. Device boots and validates the application signature
+2. Application binary's CMAC signature is verified against stored OTP key
+3. If signature is valid: Application executes normally
+4. If signature is invalid or missing: Boot fails, device does not execute application
+
+---
+
+## CCS Project Configuration
+
+This section describes how to enable secure boot for Code Composer Studio (CCS) projects. You have two
+options:
+
+1. **Modify the project specification file**: For a complete and automated setup, refer to the `empty`
+   example's `example.projectspec` file. This file contains all the secure boot configuration that you can
+   adapt for your own examples.
+
+2. **Manual configuration**: Follow the steps below to manually configure your project without modifying
+   the project specification file.
+
+### Step 1: Import the Project in CCS
+
+First, ensure that your project is imported in Code Composer Studio (CCS):
+
+1. Open Code Composer Studio
+2. Go to **File** → **Import projects**
+3. Navigate to your project directory and select it
+4. Click **Finish** to import the project into your workspace
+
+### Step 2: Update the Linker Command File
+
+Replace the contents of your project's linker command file (`.cmd`) with the signed linker command file
+from the SDK:
+
+```bash
+<SDK_PATH>/ti_sdk_config/am13e230x/default/linker_m33_ti_arm_clang_signed.cmd
+```
+
+This signed linker script includes the necessary sections (`.header` and `.trailer`) for secure boot.
+
+### Step 3: Add Signature Header and Trailer Definitions
+
+Add the signature header and trailer definitions to your application source code. These are placeholder
+sections that will be filled with actual signature data during the post-build process.
+
+Add the following code to your application (e.g., in `main.c` or a dedicated `app_cfg.h`):
+
+```c
+static const uint8_t App_SignatureHeader[128U] __attribute__((section(".header"), used)) = {
+    0x00U /* Dummy initialization — will be updated with actual header binary */
+};
+
+static const uint8_t App_SignatureTrailer[44U] __attribute__((section(".trailer"), used)) = {
+    0x00U /* Dummy initialization — will be updated with actual trailer binary */
+};
+```
+
+**Key points:**
+
+- The signature header is **128 bytes**
+- The signature trailer is **44 bytes**
+- These are placed in dedicated sections (`.header` and `.trailer`) via `__attribute__((section(...)))`
+- The `used` attribute ensures the symbols are preserved by the compiler
+- These placeholders will be replaced with actual signature data during the post-build signing process
+
+### Step 4: Configure Post-Build Steps in CCS
+
+Add the following post-build steps to your CCS project to sign the binary:
+
+1. Right-click on your project in CCS
+2. Select **Properties** → **Build** → **Steps** → **Post-build steps**
+3. Add the following commands (replace placeholders with your paths):
+
+```bash
+${COMPILER_PATH}/bin/tiarmobjcopy --remove-section=.header --remove-section=.trailer --gap-fill=0xFF -O binary ${ProjName}.out ${ProjName}.bin
+ti-cst-sign-binary --binary ${ProjName}.bin --key ${SDK_PATH}/tools/am13e230x/signing_key.bin
+${COMPILER_PATH}/bin/tiarmobjcopy --update-section=.header=mcuboot_header.bin ${ProjName}.out
+${COMPILER_PATH}/bin/tiarmobjcopy --update-section=.trailer=mcuboot_trailer.bin ${ProjName}.out
+echo Finished building signed binary: '${ProjName}.out'
+```
+
+**Placeholder variables:**
+
+- `${COMPILER_PATH}` - Path to your TI ARM LLVM compiler installation
+  (e.g., `<CCS_INSTALL>/tools/compiler/ti-cgt-armllvm_*/`)
+- `${ProjName}` - Your project name (CCS expands this automatically)
+- `${SDK_PATH}` - Path to the AM13E230x SDK root directory
+
+**Example with absolute paths:**
+
+```bash
+/path/to/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/bin/tiarmobjcopy --remove-section=.header --remove-section=.trailer --gap-fill=0xFF -O binary my_project.out my_project.bin
+ti-cst-sign-binary --binary my_project.bin --key /path/to/sdk/tools/am13e230x/signing_key.bin
+/path/to/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/bin/tiarmobjcopy --update-section=.header=mcuboot_header.bin my_project.out
+/path/to/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/bin/tiarmobjcopy --update-section=.trailer=mcuboot_trailer.bin my_project.out
+echo Finished building signed binary: 'my_project.out'
+```
+
+**Post-build step explanation:**
+
+1. **Remove sections**: Extracts the application binary without the header and trailer placeholders
+2. **Sign binary**: Uses `ti-cst-sign-binary` to generate the signature header and trailer
+3. **Update header**: Inserts the generated header into the `.header` section
+4. **Update trailer**: Inserts the generated trailer into the `.trailer` section
+5. **Status message**: Prints completion message
+
+### Step 5: Build the Project
+
+Once you have configured the post-build steps:
+
+1. Right-click on your project in CCS
+2. Select **Build Project** (or use **Project** → **Build Project** from the menu)
+3. The build will compile your application and automatically run the post-build steps to sign the binary
+4. Upon successful completion, your signed binary will be available at the project output location
+
+#### Build Output
+
+The post-build steps will generate the following files:
+
+- `<project_name>.bin` - The signed binary
+- `mcuboot_header.bin` - The generated signature header
+- `mcuboot_trailer.bin` - The generated signature trailer
+- `<project_name>.out` - The final signed executable with header and trailer embedded
+
+### Step 6: Program the Signed Image to Device
+
+After building the project with signing enabled, program the signed binary to the device using CCS
+Flash Plugin:
+
+1. Right-click on your project in CCS
+2. Select **Debug Project**
+3. Once the debugger connects to the device, the signed `.out` file will be automatically loaded
+4. Alternatively, use **Run** → **Debug Project** from the menu to load and run the signed image
+
+#### Alternative: Manual Flash Programming
+
+If you need to program the signed image manually without debugging:
+
+1. Select the appropriate device configuration (CCXML file)
+2. Right-click on the CCXML file and click **Start Project-less Debug**
+3. Right-click on the CORTEX_M33 core and click **Connect**
+4. Go to **Run** → **Load** → **Load Program**
+5. Click **Browse** and select `<project_name>.out`
+6. Click **OK** to flash the signed image to the device
+
+---
+
+## CMake-Based Build Configuration
+
+This section describes how to enable secure boot for CMake-based builds.
+
+### Step 1: Update CMakeLists.txt
+
+Modify the `CMakeLists.txt` file in your example's directory
+(e.g., `am13e230x_lp/m33_nortos/CMakeLists.txt`) to support building signed targets.
+
+Replace the existing target setup with a loop that builds both variants:
+
+```cmake
+#
+# Loop to build unsigned and signed targets
+#
+set(TARGET_TYPES UNSIGNED SIGNED)
+foreach(TARGET_TYPE IN LISTS TARGET_TYPES)
+
+    set(TI_SDK_CONFIG ti_sdk_cfg_default)
+
+    if(TARGET_TYPE STREQUAL "UNSIGNED")
+        set(TARGET ex_<example_name>_<board>)
+
+        get_target_property(LINKER_SCRIPT ${TI_SDK_CONFIG} LINKER_SCRIPT_DEFAULT)
+    else()
+        set(TARGET ex_<example_name>_<board>_signed)
+
+        get_target_property(LINKER_SCRIPT ${TI_SDK_CONFIG} LINKER_SCRIPT_DEFAULT_SIGNED)
+        if(NOT EXISTS ${LINKER_SCRIPT})
+            # if linker script is not found, then it is assumed that signed target not supported and we skip
+            continue()
+        endif()
+    endif()
+
+    add_executable(${TARGET})
+
+    target_sources(${TARGET} PRIVATE ../../main.c)
+
+    target_include_directories(${TARGET} PRIVATE .)
+    target_include_directories(${TARGET} PRIVATE ..)
+    target_include_directories(${TARGET} PRIVATE ../..)
+
+    ti_sdk_add_syscfg_file(${TARGET} ${CMAKE_CURRENT_SOURCE_DIR}/example.syscfg)
+
+    target_link_libraries(${TARGET} PRIVATE arch_${TI_SDK_CONFIG})
+    target_link_libraries(${TARGET} PRIVATE cmsis_core)
+    target_link_libraries(${TARGET} PRIVATE driverlib_${TI_SDK_CONFIG})
+    target_link_libraries(${TARGET} PRIVATE utils_nortos_${TI_SDK_CONFIG})
+    target_link_libraries(${TARGET} PRIVATE ${TI_SDK_DEVICE})
+
+    ti_sdk_set_linker_script_and_map_file(${TARGET} ${LINKER_SCRIPT})
+
+    if(TARGET_TYPE STREQUAL "SIGNED")
+        target_compile_definitions(${TARGET} PRIVATE ENABLE_SIGNING)
+        ti_sdk_sign_executable(${TARGET})
+    endif()
+
+endforeach()
+#
+# End loop to build unsigned and signed targets
+#
+```
+
+**Key points:**
+
+- Replace `<example_name>` with your example name (e.g., `gpio_output_toggle`)
+- Replace `<board>` with your board variant (e.g., `lp`, `som`)
+- For SIGNED targets, a different linker script (`LINKER_SCRIPT_DEFAULT_SIGNED`) is used
+- The `ENABLE_SIGNING` compile definition is set for signed builds only
+  - Defined via `target_compile_definitions(${TARGET} PRIVATE ENABLE_SIGNING)`
+  - This creates the `ENABLE_SIGNING` preprocessor macro for use in source code
+  - Allows `#ifdef ENABLE_SIGNING` guards in your source code
+  - Only signed target builds receive this flag; unsigned targets do not
+- `ti_sdk_sign_executable()` handles the signing process
+
+### Step 2: Add Signature Header and Trailer Definitions
+
+Add the signature header and trailer definitions to your application. You can place these in any
+convenient location:
+
+- In a dedicated header file (e.g., `app_cfg.h`)
+- Directly in `main.c`
+- In an existing board-specific header file
+- In any other source file that is built into your binary
+
+**Implementation:**
+
+```c
+#ifdef ENABLE_SIGNING
+static const uint8_t App_SignatureHeader[128U] __attribute__((section(".header"), used)) = {
+    0x00U /* Dummy initialization — will be updated with actual header binary */
+};
+
+static const uint8_t App_SignatureTrailer[44U] __attribute__((section(".trailer"), used)) = {
+    0x00U /* Dummy initialization — will be updated with actual trailer binary */
+};
+#endif
+```
+
+**Key points:**
+
+- The signature header and trailer are guarded by `#ifdef ENABLE_SIGNING` so they are only included when
+  building signed targets
+- The header (128 bytes) and trailer (44 bytes) are placed in dedicated sections (`.header` and
+  `.trailer`)
+- These placeholders will be filled with actual signature data during the signing process
+- The `__attribute__((section(".header"), used))` ensures the symbols are preserved and placed in the
+  correct sections
+
+### Generated Targets
+
+After building your CMake project, the following targets will be generated:
+
+- **Unsigned target**: `ex_<example_name>_<board>` (e.g., `ex_gpio_output_toggle_lp`)
+- **Signed target**: `ex_<example_name>_<board>_signed` (e.g., `ex_gpio_output_toggle_lp_signed`)
+
+The signed target will only be created if the appropriate signed linker script is available.
+
+### Step 3: Load Signed Image to Device
+
+After building the signed target, load the image to the device using CCS manual flash programming:
+
+If you need to program the signed image manually without debugging:
+
+1. Select the appropriate device configuration (CCXML file)
+2. Right-click on the CCXML file and click **Start Project-less Debug**
+3. Right-click on the CORTEX_M33 core and click **Connect**
+4. Go to **Run** → **Load** → **Load Program**
+5. Click **Browse** and select the signed `.out` file from the build directory:
+   - Release build: `build/am13e230x/m33_ti_arm_clang_release/`
+   - Debug build: `build/am13e230x/m33_ti_arm_clang_debug/`
+6. Click **OK** to flash the signed image to the device
+
+---
+
+## Reference Example
+
+The `empty` example in the SDK demonstrates the secure boot configuration:
+
+- **CMakeLists.txt**: Shows the loop pattern for building signed targets
+- **example.projectspec**: Contains secure boot configuration for CCS projects
+
+You can reference these files when configuring other examples.

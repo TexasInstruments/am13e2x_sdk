@@ -36,6 +36,10 @@
 /* Linker variable that marks the top of the stack. */
 extern uint64_t __STACK_END;
 
+/* External declaration for the reset handler that is to be called when the */
+/* processor is started                                                     */
+extern __NO_RETURN void __PROGRAM_START(void);
+
 /* Forward declaration of the default fault handlers. */
 void        Default_Handler(void) __attribute__((weak));
 extern void Reset_Handler(void) __attribute__((weak));

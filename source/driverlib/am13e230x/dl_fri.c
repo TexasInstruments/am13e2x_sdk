@@ -33,26 +33,6 @@
 
 #include <dl_fri.h>
 
-RAMFUNC void DL_FRI_enableDLB(void)
-{
-    FRI->FRD_INTF_CTRL = (FRI->FRD_INTF_CTRL | FRI_FRD_INTF_CTRL_DLB_EN_MASK);
-}
-
-RAMFUNC void DL_FRI_disableDLB(void)
-{
-    FRI->FRD_INTF_CTRL = (FRI->FRD_INTF_CTRL & (~FRI_FRD_INTF_CTRL_DLB_EN_MASK));
-}
-
-RAMFUNC void DL_FRI_enableCache(void)
-{
-    FRI->FRD_INTF_CTRL = (FRI->FRD_INTF_CTRL | FRI_FRD_INTF_CTRL_CACHE_EN_MASK);
-}
-
-RAMFUNC void DL_FRI_disableCache(void)
-{
-    FRI->FRD_INTF_CTRL = (FRI->FRD_INTF_CTRL & (~FRI_FRD_INTF_CTRL_CACHE_EN_MASK));
-}
-
 RAMFUNC void DL_FRI_setZeroReadWaitStates(void)
 {
     HWREG(FRI_BASE + FRI_FRDCNTL) = HWREG(FRI_BASE + FRI_FRDCNTL) | FRI_FRDCNTL_WS0_MODE_MASK;
@@ -60,9 +40,6 @@ RAMFUNC void DL_FRI_setZeroReadWaitStates(void)
 
 RAMFUNC void DL_FRI_setReadWaitStates(uint32_t states)
 {
-    // Disable cache before changing wait states
-    DL_FRI_disableDLB();
-    DL_FRI_disableCache();
     if (states == DL_FRI_ZERO_WAIT_STATES)
     {
         DL_FRI_setZeroReadWaitStates();
@@ -75,7 +52,4 @@ RAMFUNC void DL_FRI_setReadWaitStates(uint32_t states)
         HWREG(FRI_BASE + FRI_FRDCNTL) = (HWREG(FRI_BASE + FRI_FRDCNTL) & (~FRI_FRDCNTL_RWAIT_MASK)) |
                                         ((states << FRI_FRDCNTL_RWAIT_OFS) & FRI_FRDCNTL_RWAIT_MASK);
     }
-    // Enable cache to improve performance of code executed from flash.
-    DL_FRI_enableDLB();
-    DL_FRI_enableCache();
 }

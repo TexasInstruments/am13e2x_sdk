@@ -39,8 +39,7 @@
 /*                 Static Variables                                           */
 /* ========================================================================== */
 
-__attribute__((aligned(16))) static const uint8_t App_Crcp_InputData[] = {0x31, 0x32, 0x33, 0x34, 0x35,
-                                                                          0x36, 0x37, 0x38, 0x39};
+__attribute__((aligned(16))) static const uint8_t crcp_Data[] = {0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39};
 
 #define APP_CRCP_DATALEN_BYTES (9U)
 
@@ -98,6 +97,7 @@ int main(void)
 static void App_Crcp_Init(void)
 {
     Device_Init();
+    DL_CRCP_enablePower(CRC);
     SYSCFG_DL_init();
 }
 
@@ -188,7 +188,7 @@ static int32_t App_Crcp_RunPollingDemo(void)
     int32_t  status = 0;
 
     /* Calculate CRC */
-    crc16X25Result = App_Crcp_GetCRC16_X25(App_Crcp_InputData, APP_CRCP_DATALEN_BYTES);
+    crc16X25Result = App_Crcp_GetCRC16_X25(crcp_Data, APP_CRCP_DATALEN_BYTES);
     LOG("CRC-16/X.25:        0x%04X\n", crc16X25Result);
     if (crc16X25Result != APP_CRCP_X16_25_VALUE)
     {
@@ -196,7 +196,7 @@ static int32_t App_Crcp_RunPollingDemo(void)
         status = -1;
     }
 
-    crc16AnsiResult = App_Crcp_GetCRC16_ANSI(App_Crcp_InputData, APP_CRCP_DATALEN_BYTES);
+    crc16AnsiResult = App_Crcp_GetCRC16_ANSI(crcp_Data, APP_CRCP_DATALEN_BYTES);
     LOG("CRC-16-ANSI:        0x%04X\n", crc16AnsiResult);
     if (crc16AnsiResult != APP_CRCP_X16_ANSI_VALUE)
     {
@@ -204,7 +204,7 @@ static int32_t App_Crcp_RunPollingDemo(void)
         status = -1;
     }
 
-    crc16BisyncResult = App_Crcp_GetCRC16_Bisync(App_Crcp_InputData, APP_CRCP_DATALEN_BYTES);
+    crc16BisyncResult = App_Crcp_GetCRC16_Bisync(crcp_Data, APP_CRCP_DATALEN_BYTES);
     LOG("CRC-16 Bisync:      0x%04X\n", crc16BisyncResult);
     if (crc16BisyncResult != APP_CRCP_X16_BISYNC_VALUE)
     {
@@ -213,7 +213,7 @@ static int32_t App_Crcp_RunPollingDemo(void)
         status = -1;
     }
 
-    crc32IeeeResult = App_Crcp_GetCRC32_IEEE(App_Crcp_InputData, APP_CRCP_DATALEN_BYTES);
+    crc32IeeeResult = App_Crcp_GetCRC32_IEEE(crcp_Data, APP_CRCP_DATALEN_BYTES);
     LOG("CRC32-IEEE/MPEG2:   0x%08X\n", crc32IeeeResult);
     if (crc32IeeeResult != APP_CRCP_X32_IEEE_VALUE)
     {

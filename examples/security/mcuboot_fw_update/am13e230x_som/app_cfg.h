@@ -40,30 +40,6 @@
 #include "ti_sdk_hal_config.h"
 
 /* ========================================================================== */
-/*                 Global variables                                           */
-/* ========================================================================== */
-
-#ifdef ENABLE_SIGNING_ROM
-static const uint8_t App_McubootSignatureHeader[128] __attribute__((section(".header"), used)) = {
-    0x00U /* Dummy initialization — will be updated with actual header binary */
-};
-
-static const uint8_t App_McubootSignatureTrailer[44] __attribute__((section(".trailer"), used)) = {
-    0x00U /* Dummy initialization — will be updated with actual trailer binary */
-};
-#endif
-
-#ifdef ENABLE_SIGNING_MCUBOOT
-static const uint8_t App_McubootSignatureHeader[32] __attribute__((section(".header"), used)) = {
-    0x00U /* Dummy initialization — will be updated with actual header binary */
-};
-
-static const uint8_t App_McubootSignatureTrailer[24] __attribute__((section(".trailer"), used)) = {
-    0x00U /* Dummy initialization — will be updated with actual trailer binary */
-};
-#endif
-
-/* ========================================================================== */
 /*                 AM13E230X Flash Layout                                     */
 /* ========================================================================== */
 

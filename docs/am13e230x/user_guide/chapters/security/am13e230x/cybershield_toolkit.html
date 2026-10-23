@@ -1,0 +1,475 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AM13E230x CyberShield Toolkit &mdash; AM13E230X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/ti-logo.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Driverlib" href="../../driverlib/driverlib.html" />
+    <link rel="prev" title="Enabling Secure Boot on AM13E230x" href="enabling_secure_boot.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            AM13E230X SDK User Guide v26.02.00
+              <img src="../../../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../tools_and_utilities/tools_and_utilities.html#overview">Overview</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../tools_and_utilities/openocd_setup_am13e230x.html">OpenOCD Setup for AM13E230x</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">AM13E230x CyberShield Toolkit</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#feature-list">Feature List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#installation">Installation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#quick-start">Quick Start</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#device-services">Device Services</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#utility-services">Utility Services</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../tools_and_utilities/bsl_toolkit_am13e230x.html">AM13E230x BSL Toolkit - User Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../tools_and_utilities/bsl_toolkit_ftdi_am13e230x.html">AM13E230x BSL Toolkit - FTDI Setup Guide</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../doxybook2-md-files/index_groups.html">API Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">AM13E230X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../security.html">Security</a></li>
+      <li class="breadcrumb-item active">AM13E230x CyberShield Toolkit</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="am13e230x-cybershield-toolkit">
+<h1>AM13E230x CyberShield Toolkit<a class="headerlink" href="#am13e230x-cybershield-toolkit" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>The <strong>CyberShield Toolkit (CST)</strong> is a security utility which performs several secure operations like key
+provisioning, lifecycle detection, mass erase, factory reset, debug access control, and secure binary
+signing for AM13E230x device lifecycle management.</p>
+</section>
+<section id="feature-list">
+<h2>Feature List<a class="headerlink" href="#feature-list" title="Link to this heading"></a></h2>
+<p>The CyberShield Toolkit provides the following features and services:</p>
+<ul class="simple">
+<li><p><strong>Key Provisioning</strong> - Provision AES-CMAC cryptographic keys into device OTP and transition device
+lifecycle state</p></li>
+<li><p><strong>Lifecycle Detection</strong> - Query current device lifecycle state (HSFS/HSSE)</p></li>
+<li><p><strong>Debug Access Control</strong> - Enable JTAG port access with L0 (simple) and L1 (secure) modes</p></li>
+<li><p><strong>Mass Erase</strong> - Erase main flash banks and return device to blank state</p></li>
+<li><p><strong>Factory Reset</strong> - Reset device to factory defaults while preserving lifecycle state</p></li>
+<li><p><strong>Binary Signing</strong> - Sign application binaries for secure boot authentication using AES-CMAC MCUBoot
+format</p></li>
+<li><p><strong>Key Encoding</strong> - Generate BCH-encoded provisioning payload from cryptographic keys</p></li>
+<li><p><strong>DSSM L1 Signing</strong> - Sign L1 HSSE DSSM passwords for secure command authentication</p></li>
+</ul>
+</section>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
+<section id="prerequisites">
+<h3>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Python 3.10 or higher</p></li>
+<li><p>Texas Instruments CCS (Code Composer Studio)</p></li>
+<li><p>CCXML configuration file for your device</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The CCXML file should be a functional version that corresponds to your customer hardware variant
+(LP/CC - LaunchPad or ControlCard). Ensure the CCXML is properly configured for your specific hardware
+to ensure correct device communication and operation.</p>
+</div>
+</section>
+<section id="installation-via-pip">
+<h3>Installation via pip<a class="headerlink" href="#installation-via-pip" title="Link to this heading"></a></h3>
+<p>To install the CyberShield Toolkit:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>tools/am13e230x/cybershield_toolkit-x.x.x.whl
+</pre></div>
+</div>
+<p>This command installs the wheel file via pip, making the <code class="docutils literal notranslate"><span class="pre">ti-cst</span></code>, <code class="docutils literal notranslate"><span class="pre">ti-cst-sign-binary</span></code>, and
+other CyberShield Toolkit utilities available in your system.</p>
+</section>
+<section id="verify-installation">
+<h3>Verify Installation<a class="headerlink" href="#verify-installation" title="Link to this heading"></a></h3>
+<p>After installation, verify that the toolkit is properly installed:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst<span class="w"> </span>list-devices<span class="w">  </span><span class="c1"># Verify installation</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="quick-start">
+<h2>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst<span class="w"> </span>--help<span class="w">                                  </span><span class="c1"># Show all commands and utilities</span>
+ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span class="w"> </span>--help<span class="w">               </span><span class="c1"># Show device commands with examples</span>
+ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span class="w"> </span>&lt;cmd&gt;<span class="w"> </span>--help<span class="w">         </span><span class="c1"># Show detailed command help</span>
+ti-cst-encode-keys<span class="w"> </span>--help<span class="w">                      </span><span class="c1"># Utility command help</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>During the programming flow, you will be prompted to reset the device using the nRST (reset) button.
+Follow the on-screen prompts to perform the device reset at the appropriate time during each operation.</p>
+</div>
+</section>
+<section id="device-services">
+<h2>Device Services<a class="headerlink" href="#device-services" title="Link to this heading"></a></h2>
+<p>The services offered by CyberShield Toolkit are in the form of commands and utilities. Run
+<code class="docutils literal notranslate"><span class="pre">ti-cst</span> <span class="pre">--help</span></code> for detailed usage.</p>
+<section id="key-provisioning">
+<h3>Key Provisioning<a class="headerlink" href="#key-provisioning" title="Link to this heading"></a></h3>
+<p>This DSSM command is used to provision four 128-bit AES-CMAC cryptographic keys into device OTP
+and transition from HSFS to HSSE state.</p>
+<p><strong>STEP 1: Generate BCH-encoded payload</strong> (if not already available):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst-encode-keys<span class="w"> </span>key1.bin<span class="w"> </span>key2.bin<span class="w"> </span>key3.bin<span class="w"> </span>key4.bin<span class="w"> </span>-o<span class="w"> </span>payload.bin
+</pre></div>
+</div>
+<p><strong>Key File Paths (Mandatory):</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">key1.bin</span></code> — Path to the first 128-bit AES-CMAC key file</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key2.bin</span></code> — Path to the second 128-bit AES-CMAC key file</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key3.bin</span></code> — Path to the third 128-bit AES-CMAC key file</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">key4.bin</span></code> — Path to the fourth 128-bit AES-CMAC key file</p></li>
+</ul>
+<p>You must provide the full paths to all four key files. These are required inputs to the <code class="docutils literal notranslate"><span class="pre">ti-cst-encode-keys</span></code>
+command.</p>
+<p><strong>Output:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">payload.bin</span></code> — BCH-encoded 72-byte provisioning payload file that will be programmed into device OTP
+memory. This file is generated from the four key files using BCH(288,261,7) error correction encoding
+and contains all four keys in encoded format for secure storage on the device.</p></li>
+</ul>
+<p><strong>STEP 2: Program device with payload:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span class="w"> </span>provision-keys<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccxml<span class="w"> </span>config.ccxml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccs-path<span class="w"> </span>/opt/ti/ccs<span class="o">{</span>version<span class="o">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--payload<span class="w"> </span>payload.bin
+</pre></div>
+</div>
+<p><strong>Required Arguments:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--ccxml</span> <span class="pre">PATH</span></code> - Absolute path to CCXML device configuration file</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--ccs-path</span> <span class="pre">PATH</span></code> - Absolute path to CCS installation root directory</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--payload</span> <span class="pre">FILE</span></code> - BCH-encoded 72-byte provisioning payload file</p></li>
+</ul>
+<p>For detailed options, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span class="w"> </span>provision-keys<span class="w"> </span>--help
+</pre></div>
+</div>
+</section>
+<section id="lifecycle-detection">
+<h3>Lifecycle Detection<a class="headerlink" href="#lifecycle-detection" title="Link to this heading"></a></h3>
+<p>This DSSM command queries the current device lifecycle state (HSFS = unsecured, HSSE = secured
+with keys provisioned).</p>
+<p><strong>Command Syntax:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span class="w"> </span>detect-lifecycle<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccxml<span class="w"> </span>config.ccxml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccs-path<span class="w"> </span>/opt/ti/ccs<span class="o">{</span>version<span class="o">}</span>
+</pre></div>
+</div>
+<p><strong>Required Arguments:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--ccxml</span> <span class="pre">PATH</span></code> - Absolute path to CCXML device configuration file</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--ccs-path</span> <span class="pre">PATH</span></code> - Absolute path to CCS installation root directory</p></li>
+</ul>
+<p><strong>Output:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">HSFS</span></code> = High Security Field Securable</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HSSE</span></code> = High Security Security Enforced (Keys Provisioned)</p></li>
+</ul>
+<p>For detailed options, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span class="w"> </span>detect-lifecycle<span class="w"> </span>--help
+</pre></div>
+</div>
+</section>
+<section id="debug-open">
+<h3>Debug Open<a class="headerlink" href="#debug-open" title="Link to this heading"></a></h3>
+<p>This DSSM command enables JTAG port access for development. Supports L0 (simple) and L1 (secure
+with authentication) modes.</p>
+<p><strong>L0 (Simple debug open):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span class="w"> </span>open-debug<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccxml<span class="w"> </span>config.ccxml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccs-path<span class="w"> </span>/opt/ti/ccs<span class="o">{</span>version<span class="o">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--level<span class="w"> </span>L0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--device-type<span class="w"> </span>HSSE
+</pre></div>
+</div>
+<p><strong>L1 HSSE (Secure debug open with signed payload):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst-sign-dssm-l1<span class="w"> </span>password.bin<span class="w"> </span>key.bin<span class="w"> </span>signed_payload.bin
+ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span class="w"> </span>open-debug<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccxml<span class="w"> </span>config.ccxml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccs-path<span class="w"> </span>/opt/ti/ccs<span class="o">{</span>version<span class="o">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--level<span class="w"> </span>L1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--device-type<span class="w"> </span>HSSE<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--password<span class="w"> </span>signed_payload.bin
+</pre></div>
+</div>
+<p><strong>L1 HSFS (Secure debug with password):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span class="w"> </span>open-debug<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccxml<span class="w"> </span>config.ccxml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccs-path<span class="w"> </span>/opt/ti/ccs<span class="o">{</span>version<span class="o">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--level<span class="w"> </span>L1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--device-type<span class="w"> </span>HSFS<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--password<span class="w"> </span>password.bin
+</pre></div>
+</div>
+<p><strong>Required Arguments:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--ccxml</span> <span class="pre">PATH</span></code> - Absolute path to CCXML device configuration file</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--ccs-path</span> <span class="pre">PATH</span></code> - Absolute path to CCS installation root directory</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--level</span> <span class="pre">LEVEL</span></code> - L0 (simple) or L1 (secure, requires password)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--device-type</span> <span class="pre">TYPE</span></code> - Device security state: HSSE or HSFS</p></li>
+</ul>
+<p><strong>Optional Arguments (mandatory for L1):</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--password</span> <span class="pre">FILE</span></code> - 92-byte signed payload (.bin file) for L1 HSSE or 16-byte password file for L1
+HSFS</p></li>
+</ul>
+<p>For detailed options, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span class="w"> </span>open-debug<span class="w"> </span>--help
+</pre></div>
+</div>
+</section>
+<section id="mass-erase">
+<h3>Mass Erase<a class="headerlink" href="#mass-erase" title="Link to this heading"></a></h3>
+<p>This DSSM command erases main flash banks (Flash Bank 0 and 1) and returns device to blank state.
+Supports L0 (simple) and L1 (secure with authentication) modes.</p>
+<p><strong>L0 (Simple erase):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span class="w"> </span>mass-erase<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccxml<span class="w"> </span>config.ccxml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccs-path<span class="w"> </span>/opt/ti/ccs<span class="o">{</span>version<span class="o">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--level<span class="w"> </span>L0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--device-type<span class="w"> </span>HSSE
+</pre></div>
+</div>
+<p><strong>L1 HSSE (Secure erase with signed payload):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst-sign-dssm-l1<span class="w"> </span>password.bin<span class="w"> </span>key.bin<span class="w"> </span>signed_payload.bin
+ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span class="w"> </span>mass-erase<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccxml<span class="w"> </span>config.ccxml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccs-path<span class="w"> </span>/opt/ti/ccs<span class="o">{</span>version<span class="o">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--level<span class="w"> </span>L1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--device-type<span class="w"> </span>HSSE<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--password<span class="w"> </span>signed_payload.bin
+</pre></div>
+</div>
+<p><strong>L1 HSFS (Secure erase with password):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span class="w"> </span>mass-erase<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccxml<span class="w"> </span>config.ccxml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccs-path<span class="w"> </span>/opt/ti/ccs<span class="o">{</span>version<span class="o">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--level<span class="w"> </span>L1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--device-type<span class="w"> </span>HSFS<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--password<span class="w"> </span>password.bin
+</pre></div>
+</div>
+<p><strong>Required Arguments:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--ccxml</span> <span class="pre">PATH</span></code> - Absolute path to CCXML device configuration file</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--ccs-path</span> <span class="pre">PATH</span></code> - Absolute path to CCS installation root directory</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--level</span> <span class="pre">LEVEL</span></code> - L0 (simple) or L1 (secure, requires password)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--device-type</span> <span class="pre">TYPE</span></code> - Device security state: HSSE or HSFS</p></li>
+</ul>
+<p><strong>Optional Arguments (required for L1):</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--password</span> <span class="pre">FILE</span></code> - 92-byte signed payload (.bin file) for L1 HSSE or 16-byte password file for L1
+HSFS</p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Mass Erase L1 configuration will only be valid if Debug Open is also password-based (L1).
+This is applicable only for HSSE devices and not HSFS devices.</p>
+</div>
+<p>For detailed options, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span class="w"> </span>mass-erase<span class="w"> </span>--help
+</pre></div>
+</div>
+</section>
+<section id="factory-reset">
+<h3>Factory Reset<a class="headerlink" href="#factory-reset" title="Link to this heading"></a></h3>
+<p>This DSSM command resets device to factory defaults while preserving lifecycle state. Supports L0
+(simple) and L1 (secure with authentication) modes.</p>
+<p><strong>L0 (Simple reset):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span class="w"> </span>factory-reset<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccxml<span class="w"> </span>config.ccxml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccs-path<span class="w"> </span>/opt/ti/ccs<span class="o">{</span>version<span class="o">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--level<span class="w"> </span>L0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--device-type<span class="w"> </span>HSSE
+</pre></div>
+</div>
+<p><strong>L1 HSSE (Secure reset with signed payload):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst-sign-dssm-l1<span class="w"> </span>password.bin<span class="w"> </span>key.bin<span class="w"> </span>signed_payload.bin
+ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span class="w"> </span>factory-reset<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccxml<span class="w"> </span>config.ccxml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccs-path<span class="w"> </span>/opt/ti/ccs<span class="o">{</span>version<span class="o">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--level<span class="w"> </span>L1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--device-type<span class="w"> </span>HSSE<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--password<span class="w"> </span>signed_payload.bin
+</pre></div>
+</div>
+<p><strong>L1 HSFS (Secure reset with password):</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span class="w"> </span>factory-reset<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccxml<span class="w"> </span>config.ccxml<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--ccs-path<span class="w"> </span>/opt/ti/ccs<span class="o">{</span>version<span class="o">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--level<span class="w"> </span>L1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--device-type<span class="w"> </span>HSFS<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--password<span class="w"> </span>password.bin
+</pre></div>
+</div>
+<p><strong>Required Arguments:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--ccxml</span> <span class="pre">PATH</span></code> - Absolute path to CCXML device configuration file</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--ccs-path</span> <span class="pre">PATH</span></code> - Absolute path to CCS installation root directory</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--level</span> <span class="pre">LEVEL</span></code> - L0 (simple) or L1 (secure, requires password)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--device-type</span> <span class="pre">TYPE</span></code> - Device security state: HSSE or HSFS</p></li>
+</ul>
+<p><strong>Optional Arguments (mandatory for L1):</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--password</span> <span class="pre">FILE</span></code> - 92-byte signed payload (.bin file) for L1 HSSE or 16-byte password file for L1
+HSFS</p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Factory Reset L1 configuration will only be valid if Debug Open is also password-based (L1).
+This is applicable only for HSSE devices and not HSFS devices.</p>
+</div>
+<p>For detailed options, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst<span class="w"> </span>--device<span class="w"> </span>am13e230x<span class="w"> </span>factory-reset<span class="w"> </span>--help
+</pre></div>
+</div>
+</section>
+</section>
+<section id="utility-services">
+<h2>Utility Services<a class="headerlink" href="#utility-services" title="Link to this heading"></a></h2>
+<section id="encode-keys-with-bch">
+<h3>Encode Keys with BCH<a class="headerlink" href="#encode-keys-with-bch" title="Link to this heading"></a></h3>
+<p>Generate 72-byte BCH-encoded provisioning payload from four 16-byte key files. Uses
+BCH(288,261,7) algorithm. Takes first two keys and pads them with five 0s. Passes the padded data
+to the algorithm to get a 288-bit output (256-bit key, 32-bit data). The third and fourth keys
+are also padded in the same way to get a 288-bit output (256-bit key, 32-bit data). The entire
+payload is then formatted as key1, key2, key3, key4, data1, data2.</p>
+<p>ROM verifies this BCH before programming the keys into OTP flash.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst-encode-keys<span class="w"> </span>key1.bin<span class="w"> </span>key2.bin<span class="w"> </span>key3.bin<span class="w"> </span>key4.bin<span class="w"> </span>-o<span class="w"> </span>payload.bin
+</pre></div>
+</div>
+</section>
+<section id="sign-hsse-dssm-l1-commands">
+<h3>Sign HSSE DSSM L1 Commands<a class="headerlink" href="#sign-hsse-dssm-l1-commands" title="Link to this heading"></a></h3>
+<p>Sign L1 HSSE DSSM password (16 bytes) with CMAC key (16 bytes) to produce 92-byte signed payload
+by appending header and trailer to it.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst-sign-dssm-l1<span class="w"> </span>password.bin<span class="w"> </span>cmac_key.bin<span class="w"> </span>signed_payload.bin
+</pre></div>
+</div>
+</section>
+<section id="sign-binary-for-secure-applications">
+<h3>Sign Binary for Secure Applications<a class="headerlink" href="#sign-binary-for-secure-applications" title="Link to this heading"></a></h3>
+<p>Sign application binary (<code class="docutils literal notranslate"><span class="pre">.bin</span></code>) for secure boot authentication using AES-CMAC MCUBoot format.
+Accepts key as binary file (16 bytes).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-cst-sign-binary<span class="w"> </span>--binary<span class="w"> </span>app.bin<span class="w"> </span>--key<span class="w"> </span>signing_key.bin
+</pre></div>
+</div>
+<p><strong>Output Files:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_signed.bin</span></code> - Signed binary (removes <code class="docutils literal notranslate"><span class="pre">_temp</span></code> suffix if present, adds <code class="docutils literal notranslate"><span class="pre">_signed</span></code> if not already
+present)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mcuboot_header.bin</span></code> - MCUBoot header + padding (128 bytes, fixed name)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mcuboot_trailer.bin</span></code> - TLV structure with CMAC signature (44 bytes, fixed name)</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="enabling_secure_boot.html" class="btn btn-neutral float-left" title="Enabling Secure Boot on AM13E230x" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../driverlib/driverlib.html" class="btn btn-neutral float-right" title="Driverlib" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

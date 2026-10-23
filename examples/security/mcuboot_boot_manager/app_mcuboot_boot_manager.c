@@ -37,14 +37,11 @@
 /*                 Global variables                                           */
 /* ========================================================================== */
 
-#ifdef ENABLE_SIGNING_ROM
-static const uint8_t App_McubootSignatureHeader[128] __attribute__((section(".header"), used)) = {
-    0x00U /* Dummy initialization — will be updated with actual header binary */
-};
-
-static const uint8_t App_McubootSignatureTrailer[44] __attribute__((section(".trailer"), used)) = {
-    0x00U /* Dummy initialization — will be updated with actual trailer binary */
-};
+#ifdef ENABLE_SIGNING
+/* Signature header placeholder (replaced during signing) */
+const uint8_t App_McubootSignatureHeader[128] __attribute__((section(".header"), used))  = {0x00U};
+/* Signature trailer placeholder (replaced during signing) */
+const uint8_t App_McubootSignatureTrailer[44] __attribute__((section(".trailer"), used)) = {0x00U};
 #endif
 
 /* ========================================================================== */

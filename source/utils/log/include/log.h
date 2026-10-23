@@ -98,7 +98,7 @@ typedef void (*Log_CharOutputType)(const char ch);
 
 #define LOG_INIT() Log_Init()
 
-#define LOG_REGISTER_OUTPUT(stringOutputCb, charOutputCb) Log_RegisterOutput((stringOutputCb), (charOutputCb))
+#define LOG_REGISTER_OUTPUT(stringOutputCb, charOutputCb) Log_RegisterOutput(stringOutputCb, charOutputCb)
 
 #define LOG_ASSERT(cond, format, ...)              \
     if (!(cond))                                   \
@@ -108,10 +108,10 @@ typedef void (*Log_CharOutputType)(const char ch);
             ;                                      \
     }
 
-#define LOG(format, ...)                  \
-    do                                    \
-    {                                     \
-        Log_Msg((format), ##__VA_ARGS__); \
+#define LOG(format, ...)                \
+    do                                  \
+    {                                   \
+        Log_Msg(format, ##__VA_ARGS__); \
     } while (0)
 
 #define LOG_CHAR(ch) Log_Char(ch)

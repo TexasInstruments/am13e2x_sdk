@@ -127,6 +127,40 @@ __STATIC_INLINE uint32_t DL_FRI_getCacheConfig(void)
 }
 
 /**
+ * @brief Enable the data line buffer on the DMA data read access path
+ */
+__STATIC_INLINE void DL_FRI_enableDLB(void)
+{
+    FRI->FRD_INTF_CTRL = (FRI->FRD_INTF_CTRL | FRI_FRD_INTF_CTRL_DLB_EN_MASK);
+}
+
+/**
+ * @brief Disable the data line buffer on the DMA data read access path
+ */
+__STATIC_INLINE void DL_FRI_disableDLB(void)
+{
+    FRI->FRD_INTF_CTRL = (FRI->FRD_INTF_CTRL & (~FRI_FRD_INTF_CTRL_DLB_EN_MASK));
+}
+
+/**
+ * @brief Enable Flash Cache on the CPU access path, applicable for both code
+ *        fetches as well as data reads
+ */
+__STATIC_INLINE void DL_FRI_enableCache(void)
+{
+    FRI->FRD_INTF_CTRL = (FRI->FRD_INTF_CTRL | FRI_FRD_INTF_CTRL_CACHE_EN_MASK);
+}
+
+/**
+ * @brief Disable Flash Cache on the CPU access path, applicable for both code
+ *        fetches as well as data reads
+ */
+__STATIC_INLINE void DL_FRI_disableCache(void)
+{
+    FRI->FRD_INTF_CTRL = (FRI->FRD_INTF_CTRL & (~FRI_FRD_INTF_CTRL_CACHE_EN_MASK));
+}
+
+/**
  * @brief Enable Flash ECC
  */
 __STATIC_INLINE void DL_FRI_enableECC(void)
@@ -162,27 +196,7 @@ __STATIC_INLINE void DL_FRI_setECCTestMode(uint32_t mode)
 {
     FRI->FECC_CTRL = ((FRI_FECC_CTRL_ECC_TEST_EN_MASK)&mode);
 }
-/**
- * @brief Enable the data line buffer on the DMA data read access path
- */
-void DL_FRI_enableDLB(void);
 
-/**
- * @brief Disable the data line buffer on the DMA data read access path
- */
-void DL_FRI_disableDLB(void);
-
-/**
- * @brief Enable Flash Cache on the CPU access path, applicable for both code
- *        fetches as well as data reads
- */
-void DL_FRI_enableCache(void);
-
-/**
- * @brief Disable Flash Cache on the CPU access path, applicable for both code
- *        fetches as well as data reads
- */
-void DL_FRI_disableCache(void);
 /**
  * @brief Set the number of wait states to zero for a flash read/fetch access
  *

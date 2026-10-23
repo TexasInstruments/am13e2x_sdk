@@ -53,43 +53,14 @@ function(ti_sdk_get_sys_config_generated_files
 endfunction()
 
 # ~~~
-# Sign's the executable represented by the target using either CyberShield Toolkit (ROM) or mcuboot_imgtool (MCUBOOT)
-# ROM Signing Workflow (cst):
+# Sign's the executable represented by the target using CyberShield Toolkit
+# Workflow:
 # 1. Extract clean binary from ELF (removes .header and .trailer sections)
-# 2. Sign binary with cst --device am13e230x sign-binary to generate header, signed binary, and trailer
+# 2. Sign binary with ti-cst-sign-binary to generate header, signed binary, and trailer
 # 3. Update .header section in original ELF with signed header
 # 4. Update .trailer section in original ELF with signed trailer
-#
-# MCUBOOT Signing Workflow (mcuboot_imgtool):
-# 1. Extract clean binary from ELF (removes .header and .trailer sections)
-# 2. Sign binary with mcuboot_imgtool sign --cmac 128 ... to generate complete signed image
-# 3. Extract 32-byte header from start of signed image
-# 4. Extract 24-byte trailer from end of signed image
-# 5. Update .header and .trailer sections in original ELF
-#
-# Usage: ti_sdk_sign_executable(<target> <ROM|MCUBOOT> KEY_INDEX <n> IMG_VERSION <v> [SESSION <name>]
-#                               [SESSION_PASSWORD <pw>])
-# KEY_INDEX and IMG_VERSION are required and are supplied by the example's CMakeLists.txt.
-# SESSION is optional: when empty or omitted, --dev-session is used. SESSION_PASSWORD is required with SESSION.
 # ~~~
-function(ti_sdk_sign_executable TARGET SIGNING_TYPE)
-    cmake_parse_arguments(SIGN
-                          ""
-                          "KEY_INDEX;IMG_VERSION;SESSION;SESSION_PASSWORD"
-                          ""
-                          ${ARGN})
-
-    if("${SIGN_KEY_INDEX}" STREQUAL "" OR "${SIGN_IMG_VERSION}" STREQUAL "")
-        message(FATAL_ERROR "ti_sdk_sign_executable: KEY_INDEX and IMG_VERSION parameters required")
-    endif()
-    if(NOT
-       "${SIGN_SESSION}"
-       STREQUAL
-       ""
-       AND "${SIGN_SESSION_PASSWORD}" STREQUAL "")
-        message(FATAL_ERROR "ti_sdk_sign_executable: SESSION_PASSWORD required when SESSION is specified")
-    endif()
-
+function(ti_sdk_sign_executable TARGET)
     if(NOT
        TI_SDK_CGT
        STREQUAL
@@ -97,60 +68,24 @@ function(ti_sdk_sign_executable TARGET SIGNING_TYPE)
         return()
     endif()
 
-    if(NOT SIGNING_TYPE)
-        message(FATAL_ERROR "ti_sdk_sign_executable: SIGNING_TYPE parameter required (ROM or MCUBOOT)")
-    endif()
-
     set(ELF_FILE $<TARGET_FILE:${TARGET}>)
     set(TARGET_DIR $<TARGET_FILE_DIR:${TARGET}>)
 
     set(BIN ${TARGET_DIR}/${TARGET}_temp.bin)
     set(SIGNED_BIN ${TARGET_DIR}/${TARGET}.bin)
+    set(HEADER_BIN ${TARGET_DIR}/mcuboot_header.bin)
+    set(TRAILER_BIN ${TARGET_DIR}/mcuboot_trailer.bin)
+    set(SIGNING_KEY ${CMAKE_SOURCE_DIR}/tools/am13e230x/signing_key.bin)
 
-    if(SIGNING_TYPE STREQUAL "MCUBOOT")
-        set(HEADER_BIN ${TARGET_DIR}/mcuboot_header.bin)
-        set(TRAILER_BIN ${TARGET_DIR}/mcuboot_trailer.bin)
-    else()
-        set(HEADER_BIN ${TARGET_DIR}/rom_header.bin)
-        set(TRAILER_BIN ${TARGET_DIR}/rom_trailer.bin)
-    endif()
-
-    unset(TI_CST_SIGN_BINARY CACHE)
-    find_program(TI_CST_SIGN_BINARY NAMES ti_cst)
-
-    if(NOT TI_CST_SIGN_BINARY)
-        message(STATUS "${SIGNING_TYPE} signing requested but 'ti_cst' tool not found. Install CyberShield Toolkit (ti_cst) to enable ${SIGNING_TYPE} signing support. Skipping signing step.")
-        return()
-    endif()
-
-    if("${SIGN_SESSION}" STREQUAL "")
-        set(SESSION_ARGS --dev-session)
-    else()
-        set(SESSION_ARGS
-            --session
-            ${SIGN_SESSION}
-            --session-password
-            ${SIGN_SESSION_PASSWORD})
-    endif()
-
-    if(SIGNING_TYPE STREQUAL "ROM")
+    find_program(TI_CST_SIGN_BINARY NAMES ti-cst-sign-binary)
+    if(TI_CST_SIGN_BINARY)
         add_custom_command(TARGET ${TARGET}
                            POST_BUILD
                            COMMAND ${CMAKE_OBJCOPY} --remove-section=.header --remove-section=.trailer --gap-fill=0xFF -O binary ${ELF_FILE} ${BIN}
-                           COMMAND ${TI_CST_SIGN_BINARY} --device am13e230x sign-binary --binary ${BIN} ${SESSION_ARGS} --key-index ${SIGN_KEY_INDEX}
+                           COMMAND ti-cst-sign-binary --binary ${BIN} --key ${SIGNING_KEY}
                            COMMAND ${CMAKE_OBJCOPY} --update-section=.header=${HEADER_BIN} ${ELF_FILE}
                            COMMAND ${CMAKE_OBJCOPY} --update-section=.trailer=${TRAILER_BIN} ${ELF_FILE}
                            COMMAND ${CMAKE_COMMAND} -E remove ${BIN}
-                           COMMENT "Signing ${TARGET} (ROM)" DEPENDS ${SIGNING_KEY})
-    elseif(SIGNING_TYPE STREQUAL "MCUBOOT")
-        add_custom_command(TARGET ${TARGET}
-                           POST_BUILD
-                           COMMAND ${CMAKE_OBJCOPY} --remove-section=.header --remove-section=.trailer --gap-fill=0xFF -O binary ${ELF_FILE} ${BIN}
-                           COMMAND ${TI_CST_SIGN_BINARY} --device am13e230x imgtool-sign ${SESSION_ARGS} --key-index ${SIGN_KEY_INDEX} --cmac 128 --img-version ${SIGN_IMG_VERSION} --align 1
-                                   --header-size 0x20 --slot-size 0x30000 --pad-header ${BIN} ${SIGNED_BIN}
-                           COMMAND ${CMAKE_OBJCOPY} --update-section=.header=${HEADER_BIN} ${ELF_FILE}
-                           COMMAND ${CMAKE_OBJCOPY} --update-section=.trailer=${TRAILER_BIN} ${ELF_FILE}
-                           COMMAND ${CMAKE_COMMAND} -E remove ${BIN}
-                           COMMENT "Signing ${TARGET} (MCUBOOT)" DEPENDS ${SIGNING_KEY})
+                           COMMENT "Signing ${TARGET}" DEPENDS ${SIGNING_KEY})
     endif()
 endfunction()

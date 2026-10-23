@@ -462,7 +462,7 @@ static sint32 FwUpdate_FlushSectorBuffer(FwUpdate_InstanceType *instancePtr, uin
     uint32                      flashStatus = 0U;
     DL_FLASH_EraseProgramParams flashParams = {0};
 
-    flashStatus = DL_Flash_eraseProgramParamsSetDefault(&flashParams);
+    flashStatus = DL_Flash_EraseProgramParamsSetDefault(&flashParams);
     if (flashStatus != DL_FLASH_SUCCESS)
     {
         retVal = FW_UPDATE_ERROR_DATA_WRITE_FAILED;

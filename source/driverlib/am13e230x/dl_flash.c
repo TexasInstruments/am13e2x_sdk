@@ -38,7 +38,7 @@
 
 static uint32_t DL_Flash_getRegion(uint32_t addr);
 
-uint32_t DL_Flash_eraseProgramParamsSetDefault(DL_FLASH_EraseProgramParams *paramsPtr)
+uint32_t DL_Flash_EraseProgramParamsSetDefault(DL_FLASH_EraseProgramParams *paramsPtr)
 {
     uint32_t failStatus = DL_FLASH_SUCCESS;
 
@@ -316,9 +316,9 @@ uint32_t DL_Flash_program(uint32_t flashAddr, uint8_t *buffer, uint32_t sizeInBy
 
         while ((bytesRemaining > 0U) && (failStatus == DL_FLASH_SUCCESS))
         {
-            if ((bytesRemaining > 8U) && ((flashAddr % 16U) == 0U))
+            if ((bytesRemaining >= 8U) && ((flashAddr % 16U) == 0U))
             {
-                /* 128-bit path: address is 16-byte aligned and at least 9 bytes remain */
+                /* 128-bit path: address is 16-byte aligned and at least 8 bytes remain */
                 if (bytesRemaining >= 16U)
                 {
                     /* Full 128-bit write — use source buffer directly */
@@ -353,7 +353,7 @@ uint32_t DL_Flash_program(uint32_t flashAddr, uint8_t *buffer, uint32_t sizeInBy
                 }
                 else
                 {
-                    /* Partial 128-bit write (9..15 bytes): pad to 16 bytes with 0xFF */
+                    /* Partial 128-bit write (8..15 bytes): pad to 16 bytes with 0xFF */
                     uint8_t *dstBytes128 = (uint8_t *)paddedBuffer128;
 
                     for (j = 0U; j < 16U; j++)

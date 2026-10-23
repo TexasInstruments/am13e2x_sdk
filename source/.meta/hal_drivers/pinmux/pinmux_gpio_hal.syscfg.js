@@ -22,7 +22,7 @@ function getPinConfigGroup()
 }
 
 function pushPinConfigInstanceAll(modInstances, pinmuxCondition, resourceName, pinDisplayName, direction,
-    onlyInternalResistor)
+    onlyInternalResistor, isBidirectional = false)
 {
     /* SysConfig instantiates this submodule using the schema in "exports.config" once 'pinmuxCondition' is true. */
     if (pinmuxCondition) {
@@ -35,6 +35,12 @@ function pushPinConfigInstanceAll(modInstances, pinmuxCondition, resourceName, p
             requiredArgs: {
                 direction: `GPIO_HAL_DIRECTION_${direction}`,
                 onlyInternalResistor: onlyInternalResistor,
+                isBidirectional: isBidirectional,
+            },
+            /* Input/bidirectional pins always need the input buffer; direction is fixed (requiredArgs), so
+             * setting this once here is sufficient -- updateVisibility() only handles hidden/readOnly. */
+            args: {
+                inputBufferEnable: isBidirectional || direction === "INPUT",
             },
         };
         modInstances.push(mod);
@@ -45,6 +51,13 @@ function pushPinConfigInstance(inst, modInstances, pinmuxCondition, resourceName
 {
     /* Digital pin: full pin configuration (direction, pull, drive strength, ...) stays user-configurable. */
     pushPinConfigInstanceAll(modInstances, pinmuxCondition, resourceName, pinDisplayName, direction, false);
+}
+
+function pushPinConfigInstanceBidirectional(inst, modInstances, pinmuxCondition, resourceName, pinName,
+    pinDisplayName, direction)
+{
+    /* Bidirectional pin (e.g. I2C SDA/SCL): same as pushPinConfigInstance, with isBidirectional set. */
+    pushPinConfigInstanceAll(modInstances, pinmuxCondition, resourceName, pinDisplayName, direction, false, true);
 }
 
 function pushPinConfigInstanceOnlyIntRes(inst, modInstances, pinmuxCondition, resourceName, pinName, pinDisplayName,
@@ -73,6 +86,7 @@ exports = {
     config: gpioHalPinConfig.getPinConfig(),
     getPinConfigGroup,
     pushPinConfigInstance,
+    pushPinConfigInstanceBidirectional,
     pushPinConfigInstanceOnlyIntRes,
     getGpioHalPinmuxCode,
     getGpioHalPinmuxDefines,
