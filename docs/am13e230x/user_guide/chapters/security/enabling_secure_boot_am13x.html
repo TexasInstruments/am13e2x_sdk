@@ -1,0 +1,845 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enabling Secure Boot &mdash; AM13E230X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/ti-logo.png"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="CyberShield Toolkit (CST)" href="cybershield_toolkit_am13x.html" />
+    <link rel="prev" title="Security Overview" href="security_overview_am13x.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            AM13E230X SDK User Guide v26.02.00
+              <img src="../../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="security.html">Security</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="security.html#overview">Overview</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="security_overview_am13x.html">Security Overview</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Enabling Secure Boot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#introduction">Introduction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#secure-boot-prerequisites">Secure Boot Prerequisites</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#secure-boot-flow-using-device-rom-rom-signing">Secure Boot Flow using Device ROM (ROM Signing)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#secure-boot-flow-and-firmware-update-using-mcuboot-mcuboot-signing">Secure Boot Flow and Firmware Update using MCUBoot (MCUBoot Signing)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ccs-project-configuration">CCS Project Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cmake-based-build-configuration">CMake Based Build Configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="cybershield_toolkit_am13x.html">CyberShield Toolkit (CST)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../doxybook2-md-files/index_groups.html">API Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">AM13E230X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="security.html">Security</a></li>
+      <li class="breadcrumb-item active">Enabling Secure Boot</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="enabling-secure-boot">
+<h1><a class="toc-backref" href="#id3" role="doc-backlink">Enabling Secure Boot</a><a class="headerlink" href="#enabling-secure-boot" title="Link to this heading"></a></h1>
+<nav class="contents" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#enabling-secure-boot" id="id3">Enabling Secure Boot</a></p>
+<ul>
+<li><p><a class="reference internal" href="#introduction" id="id4">Introduction</a></p></li>
+<li><p><a class="reference internal" href="#secure-boot-prerequisites" id="id5">Secure Boot Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#secure-boot-flow-using-device-rom-rom-signing" id="id6">Secure Boot Flow using Device ROM (ROM Signing)</a></p></li>
+<li><p><a class="reference internal" href="#secure-boot-flow-and-firmware-update-using-mcuboot-mcuboot-signing" id="id7">Secure Boot Flow and Firmware Update using MCUBoot (MCUBoot Signing)</a></p>
+<ul>
+<li><p><a class="reference internal" href="#overview" id="id8">Overview</a></p></li>
+<li><p><a class="reference internal" href="#flash-layout" id="id9">Flash Layout</a></p></li>
+<li><p><a class="reference internal" href="#secure-boot-flow" id="id10">Secure Boot Flow</a></p></li>
+<li><p><a class="reference internal" href="#secure-firmware-update-flow" id="id11">Secure Firmware Update Flow</a></p></li>
+<li><p><a class="reference internal" href="#firmware-update-protocol" id="id12">Firmware Update Protocol</a></p></li>
+<li><p><a class="reference internal" href="#example-applications" id="id13">Example Applications</a></p></li>
+<li><p><a class="reference internal" href="#typical-first-run" id="id14">Typical First Run</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#ccs-project-configuration" id="id15">CCS Project Configuration</a></p>
+<ul>
+<li><p><a class="reference internal" href="#use-secure-empty-project-as-reference" id="id16">Use <code class="docutils literal notranslate"><span class="pre">secure_empty</span></code> project as reference</a></p></li>
+<li><p><a class="reference internal" href="#manual-configuration-of-a-ccs-project" id="id17">Manual configuration of a CCS project</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#cmake-based-build-configuration" id="id18">CMake Based Build Configuration</a></p>
+<ul>
+<li><p><a class="reference internal" href="#use-secure-empty-cmakelists-txt-as-reference" id="id19">Use <code class="docutils literal notranslate"><span class="pre">secure_empty</span></code> <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> as reference</a></p></li>
+<li><p><a class="reference internal" href="#manual-configuration-of-a-cmakelists-txt" id="id20">Manual configuration of a <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code></a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="introduction">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Introduction</a><a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
+<p>This document provides a step-by-step guide to configure any SDK example to support secure boot
+(signed binaries). The SDK supports <strong>two types of signing</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>ROM Signing</strong> (<code class="docutils literal notranslate"><span class="pre">SIGNED_ROM</span></code>) — Application signed with ROM key. This application is secure booted by device ROM.
+e.g MCUBoot based bootloader is signed using <code class="docutils literal notranslate"><span class="pre">SIGNED_ROM</span></code>.</p></li>
+<li><p><strong>MCUBoot Signing</strong> (<code class="docutils literal notranslate"><span class="pre">SIGNED_MCUBOOT</span></code>) — Application signed with MCUBoot key. This application is secure booted
+by MCUBoot based bootloader.</p></li>
+</ol>
+<p>There are two approaches to enable secure boot</p>
+<ol class="arabic simple">
+<li><p><strong>Using CCS Project</strong></p></li>
+<li><p><strong>Using CMake build</strong></p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">am13e230x</span></code> is used as the device name in many commands and paths below. Replace with other
+supported device names based on the device you are using.</p>
+</div>
+</section>
+<section id="secure-boot-prerequisites">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Secure Boot Prerequisites</a><a class="headerlink" href="#secure-boot-prerequisites" title="Link to this heading"></a></h2>
+<p>Before enabling secure boot on your application:</p>
+<ol class="arabic simple">
+<li><p><strong>Device must be in HSSE state</strong> - Keys must be provisioned via CyberShield Toolkit (see
+<a class="reference internal" href="security_overview_am13x.html"><span class="std std-doc">Security Overview</span></a> for details)</p></li>
+<li><p><strong>CyberShield Toolkit installed</strong> - <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">tools/&lt;device&gt;/cybershield_toolkit-x.x.x.whl</span></code></p></li>
+<li><p><strong>TI ARM CLANG toolchain</strong> - Secure boot is currently supported with TI ARM CLANG only</p></li>
+<li><p><strong>Signing key available</strong> - Key must match one of the provisioned keys on the device</p></li>
+</ol>
+</section>
+<section id="secure-boot-flow-using-device-rom-rom-signing">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Secure Boot Flow using Device ROM (ROM Signing)</a><a class="headerlink" href="#secure-boot-flow-using-device-rom-rom-signing" title="Link to this heading"></a></h2>
+<p>Once the device is in HSSE state, secure boot is enabled:</p>
+<ol class="arabic simple">
+<li><p>Device ROM boots and validates the application signature</p></li>
+<li><p>Application binary’s CMAC signature is verified against stored OTP key</p></li>
+<li><p>If signature is valid, application executes normally</p></li>
+<li><p>If signature is invalid or missing, boot fails and device does not execute application</p></li>
+</ol>
+<p>In this boot flow, <strong>ROM signing</strong> is used,</p>
+<ul class="simple">
+<li><p>This corresponds to the <code class="docutils literal notranslate"><span class="pre">ReleaseSignedROM</span></code> config in the <code class="docutils literal notranslate"><span class="pre">examples/security/security_empty</span></code> CCS projectspec</p></li>
+<li><p>This corresponds to the <code class="docutils literal notranslate"><span class="pre">SIGNED_ROM</span></code> <code class="docutils literal notranslate"><span class="pre">TARGET_TYPES</span></code> in the <code class="docutils literal notranslate"><span class="pre">examples/security/security_empty</span></code> <code class="docutils literal notranslate"><span class="pre">CMakelists.txt</span></code></p></li>
+</ul>
+</section>
+<section id="secure-boot-flow-and-firmware-update-using-mcuboot-mcuboot-signing">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Secure Boot Flow and Firmware Update using MCUBoot (MCUBoot Signing)</a><a class="headerlink" href="#secure-boot-flow-and-firmware-update-using-mcuboot-mcuboot-signing" title="Link to this heading"></a></h2>
+<section id="overview">
+<h3><a class="toc-backref" href="#id8" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading"></a></h3>
+<p>MCUBoot is the secure bootloader that validates application signatures and enables in-field
+firmware updates without requiring a debugger. The SDK integrates a customized MCUBoot 2.4.0 with two key
+features:</p>
+<ol class="arabic simple">
+<li><p><strong>CMAC-based image authentication</strong> — Applications are signed and verified using AES-CMAC-128 instead of
+RSA/ECDSA. This key is compiled directly into the bootloader, not provisioned via OTP keys.</p></li>
+<li><p><strong>Direct XIP boot strategy</strong> — The bootloader executes images directly from flash (no copying at boot),
+using hardware flash bank swapping to switch between images.</p></li>
+</ol>
+<p>In this boot flow, <strong>MCUBoot signing</strong> is used,</p>
+<ul class="simple">
+<li><p>This corresponds to the <code class="docutils literal notranslate"><span class="pre">ReleaseSignedMCUBOOT</span></code> config in the <code class="docutils literal notranslate"><span class="pre">examples/security/security_empty</span></code> CCS projectspec</p></li>
+<li><p>This corresponds to the <code class="docutils literal notranslate"><span class="pre">SIGNED_MCUBOOT</span></code> <code class="docutils literal notranslate"><span class="pre">TARGET_TYPES</span></code> in the <code class="docutils literal notranslate"><span class="pre">examples/security/security_empty</span></code> <code class="docutils literal notranslate"><span class="pre">CMakelists.txt</span></code></p></li>
+</ul>
+</section>
+<section id="flash-layout">
+<h3><a class="toc-backref" href="#id9" role="doc-backlink">Flash Layout</a><a class="headerlink" href="#flash-layout" title="Link to this heading"></a></h3>
+<p>The device flash is organized as two banks that can be swapped in hardware:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Region</p></th>
+<th class="head"><p>Address Range</p></th>
+<th class="head"><p>Size</p></th>
+<th class="head"><p>Bank</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Bootloader</p></td>
+<td><p>0x00000000 – 0x0000FFFF</p></td>
+<td><p>64 KB</p></td>
+<td><p>Bank 0</p></td>
+</tr>
+<tr class="row-odd"><td><p>Primary slot</p></td>
+<td><p>0x00010000 – 0x0003FFFF</p></td>
+<td><p>192 KB</p></td>
+<td><p>Bank 0</p></td>
+</tr>
+<tr class="row-even"><td><p>Reserved</p></td>
+<td><p>0x00040000 – 0x0004FFFF</p></td>
+<td><p>64 KB</p></td>
+<td><p>Bank 1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Secondary slot</p></td>
+<td><p>0x00050000 – 0x0007FFFF</p></td>
+<td><p>192 KB</p></td>
+<td><p>Bank 1</p></td>
+</tr>
+</tbody>
+</table>
+<p>The application entry point is always fixed at <code class="docutils literal notranslate"><span class="pre">0x00010100</span></code> (primary slot + 32-byte header), regardless of
+which physical bank is mapped. After a bank swap, the secondary image becomes accessible through the primary
+slot’s address range.</p>
+</section>
+<section id="secure-boot-flow">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink">Secure Boot Flow</a><a class="headerlink" href="#secure-boot-flow" title="Link to this heading"></a></h3>
+<p>On every reset, the MCUBoot based bootloader validates both image slots:</p>
+<ol class="arabic simple">
+<li><p>Reads the image header and TLV trailer from primary and secondary slots</p></li>
+<li><p>Verifies each image’s AES-CMAC-128 signature against the key built into the bootloader</p></li>
+<li><p>Selects the validly-signed image with the higher version number</p></li>
+<li><p>If the selected image is in the secondary slot, triggers a hardware flash bank swap</p></li>
+<li><p>Configures the processor to start at the fixed entry address and hands off control to the application</p></li>
+<li><p>If neither image passes authentication, the bootloader halts and the application does not run</p></li>
+</ol>
+<p><strong>Boot behavior:</strong></p>
+<ul class="simple">
+<li><p>Successful boot is silent — no LED or log output from bootloader; control passes to the application</p></li>
+<li><p>If both images fail authentication, the bootloader enters an infinite loop; a validly-signed image must be
+reprogrammed before the device will boot again</p></li>
+<li><p>On HSSE devices: the boot manager itself must be signed via the <strong>ROM signing flow</strong>
+so the device ROM can validate it before handing off control</p></li>
+</ul>
+</section>
+<section id="secure-firmware-update-flow">
+<h3><a class="toc-backref" href="#id11" role="doc-backlink">Secure Firmware Update Flow</a><a class="headerlink" href="#secure-firmware-update-flow" title="Link to this heading"></a></h3>
+<p>The MCUBoot Firmware Update example (<code class="docutils literal notranslate"><span class="pre">examples\security\mcuboot_fw_update</span></code>)
+demonstrates replacing firmware while the application runs:</p>
+<ol class="arabic simple">
+<li><p>A new firmware image is signed offline with the same fixed key built into the bootloader</p></li>
+<li><p>The image is transferred to the running application over UART using fixed-size packets</p></li>
+<li><p>The application buffers data and writes it directly to the secondary slot without disrupting its own
+execution from the primary slot</p></li>
+<li><p>Once complete, the application verifies the transfer against a checksum (this checks transport
+corruption only; the bootloader performs full AES-CMAC-128 validation on the next reset)</p></li>
+<li><p>On the next reset, the boot manager re-validates both slots and selects the new image if it is validly
+signed and has a higher version number than the currently active image</p></li>
+<li><p>If version check passes, a flash bank swap activates the new image; otherwise, the current image
+continues to boot</p></li>
+</ol>
+<p><strong>Important:</strong> Simply completing a firmware transfer does not activate the new firmware. Activation only
+happens on the next reset if the boot manager considers the new image both validly signed and newer than
+the currently running version. If the new image’s version number is not higher, the device keeps booting
+the current image even though the transfer reported success.</p>
+</section>
+<section id="firmware-update-protocol">
+<h3><a class="toc-backref" href="#id12" role="doc-backlink">Firmware Update Protocol</a><a class="headerlink" href="#firmware-update-protocol" title="Link to this heading"></a></h3>
+<p>Firmware is exchanged over UART using fixed-size 262-byte command packets and 5-byte acknowledgement
+packets. All checksums are CRC16 (CCITT, polynomial <code class="docutils literal notranslate"><span class="pre">0x1021</span></code>, initial value <code class="docutils literal notranslate"><span class="pre">0x0000</span></code>).</p>
+<p><strong>Packet types:</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Type</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>START</p></td>
+<td><p>Begin transfer with total image size and expected checksum</p></td>
+</tr>
+<tr class="row-odd"><td><p>DATA</p></td>
+<td><p>Send up to 256 bytes of image data</p></td>
+</tr>
+<tr class="row-even"><td><p>END</p></td>
+<td><p>Confirm completion; device verifies packet count and checksum</p></td>
+</tr>
+<tr class="row-odd"><td><p>PING</p></td>
+<td><p>Query device update state without side effects</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Update states:</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>State</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Idle</p></td>
+<td><p>No transfer in progress</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ready</p></td>
+<td><p>Transfer started; waiting for image data</p></td>
+</tr>
+<tr class="row-even"><td><p>Downloading</p></td>
+<td><p>Receiving and writing data to flash</p></td>
+</tr>
+<tr class="row-odd"><td><p>Complete</p></td>
+<td><p>Full image received and checksum verified</p></td>
+</tr>
+<tr class="row-even"><td><p>Error</p></td>
+<td><p>Transfer failed; send new START packet to retry</p></td>
+</tr>
+</tbody>
+</table>
+<p>Each DATA packet is acknowledged individually. If a checksum, sequence, or flash write error occurs at any
+step, or if packet count does not match, the device moves to Error state. A fresh START packet can be sent
+at any time to restart.</p>
+<p><strong>Status LED during update:</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Update State</p></th>
+<th class="head"><p>LED Behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Idle</p></td>
+<td><p>Off</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ready / Downloading</p></td>
+<td><p>Slow blink</p></td>
+</tr>
+<tr class="row-even"><td><p>Error</p></td>
+<td><p>Fast blink</p></td>
+</tr>
+<tr class="row-odd"><td><p>Complete</p></td>
+<td><p>Solid on</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="example-applications">
+<h3><a class="toc-backref" href="#id13" role="doc-backlink">Example Applications</a><a class="headerlink" href="#example-applications" title="Link to this heading"></a></h3>
+<p>Two examples work together to demonstrate the complete MCUBoot flow:</p>
+<ol class="arabic simple">
+<li><p><strong>MCUBoot Boot Manager</strong> (<code class="docutils literal notranslate"><span class="pre">examples\security\mcuboot_boot_manager</span></code>)
+— The secure bootloader; runs in the Bootloader region (<code class="docutils literal notranslate"><span class="pre">0x00000000</span></code>). On HSSE
+devices, must be signed via the <strong>ROM signing flow</strong></p></li>
+<li><p><strong>MCUBoot Firmware Update</strong> (<code class="docutils literal notranslate"><span class="pre">examples\security\mcuboot_fw_update</span></code>)
+— Runs as the application in the primary slot; receives new images over UART
+and stages them in the secondary slot.</p></li>
+</ol>
+</section>
+<section id="typical-first-run">
+<h3><a class="toc-backref" href="#id14" role="doc-backlink">Typical First Run</a><a class="headerlink" href="#typical-first-run" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>Build and program the MCUBoot Boot Manager (signed on HSSE, unsigned on HSFS) at <code class="docutils literal notranslate"><span class="pre">0x00000000</span></code></p></li>
+<li><p>Build, sign (via <strong>MCUBoot signing</strong>, and program the MCUBoot Firmware Update example at <code class="docutils literal notranslate"><span class="pre">0x00010000</span></code></p></li>
+<li><p>Reset; the boot manager validates and boots the application (heartbeat LED confirms success)</p></li>
+<li><p>Build a second version with a higher version number, sign it, and send over UART:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># .py located at examples\security\mcuboot_fw_update</span>
+python<span class="w"> </span>mcuboot_fw_update_host.py<span class="w"> </span>--file<span class="w"> </span>app_v2_signed.bin<span class="w"> </span>--port<span class="w"> </span><span class="o">{</span>/dev/ttyUSBx<span class="w"> </span><span class="k">in</span><span class="w"> </span>Linux<span class="w"> </span>or<span class="w"> </span>COMxx<span class="w"> </span><span class="k">in</span><span class="w"> </span>Windows<span class="o">}</span>
+</pre></div>
+</div>
+</li>
+<li><p>Reset again; the boot manager finds the new, higher-versioned image, authenticates it, swaps banks, and
+boots it</p></li>
+</ol>
+</section>
+</section>
+<section id="ccs-project-configuration">
+<h2><a class="toc-backref" href="#id15" role="doc-backlink">CCS Project Configuration</a><a class="headerlink" href="#ccs-project-configuration" title="Link to this heading"></a></h2>
+<p>This section describes how to enable secure boot for Code Composer Studio (CCS) projects with support
+for both <strong>ROM signing</strong> and <strong>MCUBoot signing</strong>. You have two options:</p>
+<section id="use-secure-empty-project-as-reference">
+<h3><a class="toc-backref" href="#id16" role="doc-backlink">Use <code class="docutils literal notranslate"><span class="pre">secure_empty</span></code> project as reference</a><a class="headerlink" href="#use-secure-empty-project-as-reference" title="Link to this heading"></a></h3>
+<p>For a complete and automated setup, refer to the <code class="docutils literal notranslate"><span class="pre">examples/security/security_empty</span></code>
+example’s <code class="docutils literal notranslate"><span class="pre">example.projectspec</span></code> file. This file contains all the secure boot configuration for both
+ROM and MCUBoot signing that you can adapt for your own examples.</p>
+</section>
+<section id="manual-configuration-of-a-ccs-project">
+<h3><a class="toc-backref" href="#id17" role="doc-backlink">Manual configuration of a CCS project</a><a class="headerlink" href="#manual-configuration-of-a-ccs-project" title="Link to this heading"></a></h3>
+<p>Follow the steps below to manually configure your project for the signing
+type you need (ROM or MCUBoot).</p>
+<section id="step-1-import-the-project-in-ccs">
+<h4>Step 1: Import the Project in CCS<a class="headerlink" href="#step-1-import-the-project-in-ccs" title="Link to this heading"></a></h4>
+<p>First, ensure that your project is imported in Code Composer Studio (CCS):</p>
+<ol class="arabic simple">
+<li><p>Open Code Composer Studio</p></li>
+<li><p>Go to <strong>File</strong> → <strong>Import projects</strong></p></li>
+<li><p>Navigate to your project directory and select it</p></li>
+<li><p>Click <strong>Finish</strong> to import the project into your workspace</p></li>
+</ol>
+</section>
+<section id="step-2-update-the-linker-command-file">
+<h4>Step 2: Update the Linker Command File<a class="headerlink" href="#step-2-update-the-linker-command-file" title="Link to this heading"></a></h4>
+<p>Replace the contents of your project’s linker command file (<code class="docutils literal notranslate"><span class="pre">.cmd</span></code>) with the appropriate linker
+command file from the SDK based on your signing type</p>
+<section id="for-rom-signing">
+<h5>For ROM Signing<a class="headerlink" href="#for-rom-signing" title="Link to this heading"></a></h5>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>&lt;SDK_PATH&gt;/ti_sdk_config/am13e230x/default/linker_m33_ti_arm_clang_signed_rom.cmd
+</pre></div>
+</div>
+</section>
+<section id="for-mcuboot-signing">
+<h5>For MCUBoot Signing<a class="headerlink" href="#for-mcuboot-signing" title="Link to this heading"></a></h5>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>&lt;SDK_PATH&gt;/ti_sdk_config/am13e230x/default/linker_m33_ti_arm_clang_signed_mcuboot.cmd
+</pre></div>
+</div>
+<p>Each linker script includes the necessary sections (<code class="docutils literal notranslate"><span class="pre">.header</span></code> and <code class="docutils literal notranslate"><span class="pre">.trailer</span></code>) for its respective
+signing type with the appropriate sizes.</p>
+</section>
+</section>
+<section id="step-3-add-signature-header-and-trailer-definitions">
+<h4>Step 3: Add Signature Header and Trailer Definitions<a class="headerlink" href="#step-3-add-signature-header-and-trailer-definitions" title="Link to this heading"></a></h4>
+<p>Add the signature header and trailer definitions to your application source code. These are placeholder
+sections that will be filled with actual signature data during the post-build process. Choose the
+appropriate code for your signing type.</p>
+<section id="id1">
+<h5>For ROM Signing<a class="headerlink" href="#id1" title="Link to this heading"></a></h5>
+<p>Add the following code to your application (e.g., in <code class="docutils literal notranslate"><span class="pre">main.c</span></code> or a dedicated <code class="docutils literal notranslate"><span class="pre">app_cfg.h</span></code>):</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#ifdef ENABLE_SIGNING_ROM</span>
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">App_SignatureHeader</span><span class="p">[</span><span class="mi">128U</span><span class="p">]</span><span class="w"> </span><span class="n">__attribute__</span><span class="p">((</span><span class="n">section</span><span class="p">(</span><span class="s">&quot;.header&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">used</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mh">0x00U</span><span class="w"> </span><span class="cm">/* Dummy initialization — will be updated with actual header binary */</span>
+<span class="p">};</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">App_SignatureTrailer</span><span class="p">[</span><span class="mi">44U</span><span class="p">]</span><span class="w"> </span><span class="n">__attribute__</span><span class="p">((</span><span class="n">section</span><span class="p">(</span><span class="s">&quot;.trailer&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">used</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mh">0x00U</span><span class="w"> </span><span class="cm">/* Dummy initialization — will be updated with actual trailer binary */</span>
+<span class="p">};</span>
+<span class="cp">#endif</span>
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h5>For MCUBoot Signing<a class="headerlink" href="#id2" title="Link to this heading"></a></h5>
+<p>Add the following code to your application:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#ifdef ENABLE_SIGNING_MCUBOOT</span>
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">App_SignatureHeader</span><span class="p">[</span><span class="mi">32U</span><span class="p">]</span><span class="w"> </span><span class="n">__attribute__</span><span class="p">((</span><span class="n">section</span><span class="p">(</span><span class="s">&quot;.header&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">used</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mh">0x00U</span><span class="w"> </span><span class="cm">/* Dummy initialization — will be updated with actual header binary */</span>
+<span class="p">};</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">App_SignatureTrailer</span><span class="p">[</span><span class="mi">24U</span><span class="p">]</span><span class="w"> </span><span class="n">__attribute__</span><span class="p">((</span><span class="n">section</span><span class="p">(</span><span class="s">&quot;.trailer&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">used</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mh">0x00U</span><span class="w"> </span><span class="cm">/* Dummy initialization — will be updated with actual trailer binary */</span>
+<span class="p">};</span>
+<span class="cp">#endif</span>
+</pre></div>
+</div>
+<p><strong>Key points:</strong></p>
+<ul class="simple">
+<li><p><strong>ROM signing:</strong> Header = 128 bytes, Trailer = 44 bytes</p></li>
+<li><p><strong>MCUBoot signing:</strong> Header = 32 bytes, Trailer = 24 bytes</p></li>
+<li><p>Each signing type has its own preprocessor guard: <code class="docutils literal notranslate"><span class="pre">ENABLE_SIGNING_ROM</span></code> or <code class="docutils literal notranslate"><span class="pre">ENABLE_SIGNING_MCUBOOT</span></code></p></li>
+<li><p>Signature header and trailer are placed in dedicated sections (<code class="docutils literal notranslate"><span class="pre">.header</span></code> and <code class="docutils literal notranslate"><span class="pre">.trailer</span></code>) via <code class="docutils literal notranslate"><span class="pre">__attribute__((section(...)))</span></code></p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">used</span></code> attribute ensures the symbols are preserved by the compiler</p></li>
+<li><p>These placeholders will be replaced with actual signature data during the post-build signing process</p></li>
+</ul>
+</section>
+</section>
+<section id="step-4-configure-post-build-steps-in-ccs">
+<h4>Step 4: Configure Post-Build Steps in CCS<a class="headerlink" href="#step-4-configure-post-build-steps-in-ccs" title="Link to this heading"></a></h4>
+<p>Add the post-build steps to your CCS project to sign the binary. The SDK provides a Makefile that handles
+the signing process for each type. You can use either the development session or a custom session with keys.</p>
+<ol class="arabic simple">
+<li><p>Right-click on your project in CCS</p></li>
+<li><p>Select <strong>Properties</strong> → <strong>Build</strong> → <strong>Steps</strong> → <strong>Post-build steps</strong></p></li>
+<li><p>Add the appropriate post-build command for your signing type and key source:</p></li>
+</ol>
+<p><strong>For ROM Signing with Development Session:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">$(</span>MAKE<span class="k">)</span><span class="w"> </span>-f<span class="w"> </span><span class="si">${</span><span class="nv">COM_TI_AM13E230X_SDK_INSTALL_DIR</span><span class="si">}</span>/make/ti_cst_sign_binary.mk<span class="w"> </span>sign-rom<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">ELF_FILE</span><span class="o">=</span><span class="si">${</span><span class="nv">ProjName</span><span class="si">}</span>.out<span class="w"> </span><span class="nv">DEVICE</span><span class="o">=</span>AM13E230x<span class="w"> </span><span class="nv">CG_TOOL_ROOT</span><span class="o">=</span><span class="si">${</span><span class="nv">CG_TOOL_ROOT</span><span class="si">}</span><span class="w"> </span><span class="nv">KEY_INDEX</span><span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+<p><strong>For ROM Signing with Custom Session:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">$(</span>MAKE<span class="k">)</span><span class="w"> </span>-f<span class="w"> </span><span class="si">${</span><span class="nv">COM_TI_AM13E230X_SDK_INSTALL_DIR</span><span class="si">}</span>/make/ti_cst_sign_binary.mk<span class="w"> </span>sign-rom<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">ELF_FILE</span><span class="o">=</span><span class="si">${</span><span class="nv">ProjName</span><span class="si">}</span>.out<span class="w"> </span><span class="nv">DEVICE</span><span class="o">=</span>AM13E230x<span class="w"> </span><span class="nv">CG_TOOL_ROOT</span><span class="o">=</span><span class="si">${</span><span class="nv">CG_TOOL_ROOT</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">KEY_INDEX</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">SESSION</span><span class="o">=</span>my_session<span class="w"> </span><span class="nv">SESSION_PASSWORD</span><span class="o">=</span>my_password
+</pre></div>
+</div>
+<p><strong>For MCUBoot Signing with Development Session:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">$(</span>MAKE<span class="k">)</span><span class="w"> </span>-f<span class="w"> </span><span class="si">${</span><span class="nv">COM_TI_AM13E230X_SDK_INSTALL_DIR</span><span class="si">}</span>/make/ti_cst_sign_binary.mk<span class="w"> </span>sign-mcuboot<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">ELF_FILE</span><span class="o">=</span><span class="si">${</span><span class="nv">ProjName</span><span class="si">}</span>.out<span class="w"> </span><span class="nv">DEVICE</span><span class="o">=</span>AM13E230x<span class="w"> </span><span class="nv">CG_TOOL_ROOT</span><span class="o">=</span><span class="si">${</span><span class="nv">CG_TOOL_ROOT</span><span class="si">}</span><span class="w"> </span><span class="nv">KEY_INDEX</span><span class="o">=</span><span class="m">1</span>
+</pre></div>
+</div>
+<p><strong>For MCUBoot Signing with Custom Session:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">$(</span>MAKE<span class="k">)</span><span class="w"> </span>-f<span class="w"> </span><span class="si">${</span><span class="nv">COM_TI_AM13E230X_SDK_INSTALL_DIR</span><span class="si">}</span>/make/ti_cst_sign_binary.mk<span class="w"> </span>sign-mcuboot<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">ELF_FILE</span><span class="o">=</span><span class="si">${</span><span class="nv">ProjName</span><span class="si">}</span>.out<span class="w"> </span><span class="nv">DEVICE</span><span class="o">=</span>AM13E230x<span class="w"> </span><span class="nv">CG_TOOL_ROOT</span><span class="o">=</span><span class="si">${</span><span class="nv">CG_TOOL_ROOT</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">KEY_INDEX</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">SESSION</span><span class="o">=</span>my_session<span class="w"> </span><span class="nv">SESSION_PASSWORD</span><span class="o">=</span>my_password
+</pre></div>
+</div>
+<p><strong>Setting the image version (optional):</strong></p>
+<p>Append <code class="docutils literal notranslate"><span class="pre">ROM_IMG_VERSION</span></code> or <code class="docutils literal notranslate"><span class="pre">MCUBOOT_IMG_VERSION</span></code> to the post-build command of the matching signing type.
+These can be combined with <code class="docutils literal notranslate"><span class="pre">SESSION</span></code> and <code class="docutils literal notranslate"><span class="pre">SESSION_PASSWORD</span></code>. For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">$(</span>MAKE<span class="k">)</span><span class="w"> </span>-f<span class="w"> </span><span class="si">${</span><span class="nv">COM_TI_AM13E230X_SDK_INSTALL_DIR</span><span class="si">}</span>/make/ti_cst_sign_binary.mk<span class="w"> </span>sign-rom<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">ELF_FILE</span><span class="o">=</span><span class="si">${</span><span class="nv">ProjName</span><span class="si">}</span>.out<span class="w"> </span><span class="nv">DEVICE</span><span class="o">=</span>AM13E230x<span class="w"> </span><span class="nv">CG_TOOL_ROOT</span><span class="o">=</span><span class="si">${</span><span class="nv">CG_TOOL_ROOT</span><span class="si">}</span><span class="w"> </span><span class="nv">KEY_INDEX</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">ROM_IMG_VERSION</span><span class="o">=</span><span class="m">2</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">$(</span>MAKE<span class="k">)</span><span class="w"> </span>-f<span class="w"> </span><span class="si">${</span><span class="nv">COM_TI_AM13E230X_SDK_INSTALL_DIR</span><span class="si">}</span>/make/ti_cst_sign_binary.mk<span class="w"> </span>sign-mcuboot<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="nv">ELF_FILE</span><span class="o">=</span><span class="si">${</span><span class="nv">ProjName</span><span class="si">}</span>.out<span class="w"> </span><span class="nv">DEVICE</span><span class="o">=</span>AM13E230x<span class="w"> </span><span class="nv">CG_TOOL_ROOT</span><span class="o">=</span><span class="si">${</span><span class="nv">CG_TOOL_ROOT</span><span class="si">}</span><span class="w"> </span><span class="nv">KEY_INDEX</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="nv">MCUBOOT_IMG_VERSION</span><span class="o">=</span><span class="m">1</span>.2
+</pre></div>
+</div>
+<p><strong>Makefile Variables:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">${COM_TI_AM13E230X_SDK_INSTALL_DIR}</span></code> — CCS variable pointing to the SDK installation directory (CCS variable, auto-set)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">${ProjName}</span></code> — Your project name (CCS variable, auto-set)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">${CG_TOOL_ROOT}</span></code> — Compiler toolchain path (CCS variable, auto-set)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sign-rom</span></code> or <code class="docutils literal notranslate"><span class="pre">sign-mcuboot</span></code> — Makefile target for the respective signing type</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DEVICE=AM13E230x</span></code> — Device identifier</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ELF_FILE</span></code> — Path to the output ELF file to be signed (CCS variable, auto-set)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KEY_INDEX</span></code> — Key slot number (1-4) to use for signing (default <code class="docutils literal notranslate"><span class="pre">1</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ROM_IMG_VERSION</span></code> — (Optional) Image version for <code class="docutils literal notranslate"><span class="pre">sign-rom</span></code>, integer 1-4 (default <code class="docutils literal notranslate"><span class="pre">1</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MCUBOOT_IMG_VERSION</span></code> — (Optional) Image version for <code class="docutils literal notranslate"><span class="pre">sign-mcuboot</span></code>, dotted version such as <code class="docutils literal notranslate"><span class="pre">1.0</span></code> (default <code class="docutils literal notranslate"><span class="pre">1.0</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SESSION</span></code> — (Optional) Custom session name; if omitted, development session is used</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SESSION_PASSWORD</span></code> — (Optional) Custom session password; required only if SESSION is provided</p></li>
+</ul>
+<p><strong>Post-build step explanation:</strong></p>
+<p>The Makefile (<code class="docutils literal notranslate"><span class="pre">ti_cst_sign_binary.mk</span></code>) automates the entire signing process:</p>
+<ol class="arabic simple">
+<li><p><strong>Determines key source</strong> — Uses development session if SESSION is not provided, otherwise uses custom session</p></li>
+<li><p><strong>Extracts binary</strong> — Removes header and trailer sections from the ELF file</p></li>
+<li><p><strong>Generates signature</strong> — Creates appropriate header and trailer files based on signing type:</p></li>
+<li><p><strong>Embeds signature</strong> — Inserts the generated header and trailer into the ELF file</p></li>
+<li><p><strong>Produces signed binary</strong> — Final signed <code class="docutils literal notranslate"><span class="pre">.out</span></code> file ready for device programming</p></li>
+</ol>
+</section>
+<section id="step-5-build-the-project">
+<h4>Step 5: Build the Project<a class="headerlink" href="#step-5-build-the-project" title="Link to this heading"></a></h4>
+<p>Once you have configured the post-build steps:</p>
+<ol class="arabic simple">
+<li><p>Right-click on your project in CCS</p></li>
+<li><p>Select <strong>Build Project</strong> (or use <strong>Project</strong> → <strong>Build Project</strong> from the menu)</p></li>
+<li><p>The build will compile your application and automatically run the post-build steps to sign the binary</p></li>
+<li><p>Upon successful completion, your signed binary will be available at the project output location</p></li>
+</ol>
+<section id="build-output">
+<h5>Build Output<a class="headerlink" href="#build-output" title="Link to this heading"></a></h5>
+<p>The post-build steps will generate the following files based on signing type:</p>
+<p><strong>For ROM Signing:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;project_name&gt;.bin</span></code> - The extracted binary (intermediate)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rom_header.bin</span></code> - The generated ROM signature header</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rom_trailer.bin</span></code> - The generated ROM signature trailer</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;project_name&gt;.out</span></code> - The final ROM-signed executable with header and trailer embedded</p></li>
+</ul>
+<p><strong>For MCUBoot Signing:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;project_name&gt;.bin</span></code> - The extracted binary (intermediate)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mcuboot_header.bin</span></code> - The generated MCUBoot signature header</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mcuboot_trailer.bin</span></code> - The generated MCUBoot signature trailer</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;project_name&gt;.out</span></code> - The final MCUBoot-signed executable with header and trailer embedded</p></li>
+</ul>
+</section>
+</section>
+<section id="step-6-program-the-signed-image-to-device">
+<h4>Step 6: Program the Signed Image to Device<a class="headerlink" href="#step-6-program-the-signed-image-to-device" title="Link to this heading"></a></h4>
+<p>After building the project with signing enabled, program the signed binary to the device using CCS
+Flash Plugin:</p>
+<ol class="arabic simple">
+<li><p>Right-click on your project in CCS</p></li>
+<li><p>Select <strong>Debug Project</strong></p></li>
+<li><p>Once the debugger connects to the device, the signed <code class="docutils literal notranslate"><span class="pre">.out</span></code> file will be automatically loaded</p></li>
+<li><p>Alternatively, use <strong>Run</strong> → <strong>Debug Project</strong> from the menu to load and run the signed image</p></li>
+</ol>
+</section>
+</section>
+</section>
+<section id="cmake-based-build-configuration">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">CMake Based Build Configuration</a><a class="headerlink" href="#cmake-based-build-configuration" title="Link to this heading"></a></h2>
+<p>This section describes how to enable secure boot for CMake-based builds.</p>
+<section id="use-secure-empty-cmakelists-txt-as-reference">
+<h3><a class="toc-backref" href="#id19" role="doc-backlink">Use <code class="docutils literal notranslate"><span class="pre">secure_empty</span></code> <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> as reference</a><a class="headerlink" href="#use-secure-empty-cmakelists-txt-as-reference" title="Link to this heading"></a></h3>
+<p>For a complete and automated setup, refer to the <code class="docutils literal notranslate"><span class="pre">examples/security/security_empty</span></code>
+example’s <code class="docutils literal notranslate"><span class="pre">am13e230x_lp/m33_nortos/CMakeLists.txt</span></code> file. This file contains all the secure boot configuration for both
+ROM and MCUBoot signing that you can adapt for your own examples.</p>
+</section>
+<section id="manual-configuration-of-a-cmakelists-txt">
+<h3><a class="toc-backref" href="#id20" role="doc-backlink">Manual configuration of a <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code></a><a class="headerlink" href="#manual-configuration-of-a-cmakelists-txt" title="Link to this heading"></a></h3>
+<section id="step-1-update-cmakelists-txt">
+<h4>Step 1: Update CMakeLists.txt<a class="headerlink" href="#step-1-update-cmakelists-txt" title="Link to this heading"></a></h4>
+<p>Modify the <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code> file in your example’s directory
+(e.g., <code class="docutils literal notranslate"><span class="pre">am13e230x_lp/m33_nortos/CMakeLists.txt</span></code>) to support building signed targets.</p>
+<p>Replace the existing target setup with a loop that builds unsigned and both signing variants (ROM and/or MCUBoot):</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="c">#</span>
+<span class="c"># TI_SDK_SIGN_SESSION empty =&gt; --dev-session is used.</span>
+<span class="c">#</span>
+<span class="nb">set</span><span class="p">(</span><span class="s">TI_SDK_SIGN_KEY_INDEX</span>
+<span class="w">    </span><span class="s2">&quot;1&quot;</span>
+<span class="w">    </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">&quot;Key index used for signing&quot;</span><span class="p">)</span>
+<span class="nb">set</span><span class="p">(</span><span class="s">TI_SDK_SIGN_ROM_IMG_VERSION</span>
+<span class="w">    </span><span class="s2">&quot;1&quot;</span>
+<span class="w">    </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">&quot;Image version used for ROM signing (integer 1-4)&quot;</span><span class="p">)</span>
+<span class="nb">set</span><span class="p">(</span><span class="s">TI_SDK_SIGN_MCUBOOT_IMG_VERSION</span>
+<span class="w">    </span><span class="s2">&quot;1.0&quot;</span>
+<span class="w">    </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">&quot;Image version used for MCUBOOT signing&quot;</span><span class="p">)</span>
+<span class="nb">set</span><span class="p">(</span><span class="s">TI_SDK_SIGN_SESSION</span>
+<span class="w">    </span><span class="s2">&quot;&quot;</span>
+<span class="w">    </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">&quot;Signing session name, empty uses --dev-session&quot;</span><span class="p">)</span>
+<span class="nb">set</span><span class="p">(</span><span class="s">TI_SDK_SIGN_SESSION_PASSWORD</span>
+<span class="w">    </span><span class="s2">&quot;&quot;</span>
+<span class="w">    </span><span class="s">CACHE</span><span class="w"> </span><span class="s">STRING</span><span class="w"> </span><span class="s2">&quot;Signing session password&quot;</span><span class="p">)</span>
+<span class="nb">set</span><span class="p">(</span><span class="s">SIGN_ARGS_ROM</span>
+<span class="w">    </span><span class="s">KEY_INDEX</span>
+<span class="w">    </span><span class="o">${</span><span class="nv">TI_SDK_SIGN_KEY_INDEX</span><span class="o">}</span>
+<span class="w">    </span><span class="s">IMG_VERSION</span>
+<span class="w">    </span><span class="o">${</span><span class="nv">TI_SDK_SIGN_ROM_IMG_VERSION</span><span class="o">}</span>
+<span class="w">    </span><span class="s">SESSION</span>
+<span class="w">    </span><span class="s2">&quot;${TI_SDK_SIGN_SESSION}&quot;</span>
+<span class="w">    </span><span class="s">SESSION_PASSWORD</span>
+<span class="w">    </span><span class="s2">&quot;${TI_SDK_SIGN_SESSION_PASSWORD}&quot;</span><span class="p">)</span>
+<span class="nb">set</span><span class="p">(</span><span class="s">SIGN_ARGS_MCUBOOT</span>
+<span class="w">    </span><span class="s">KEY_INDEX</span>
+<span class="w">    </span><span class="o">${</span><span class="nv">TI_SDK_SIGN_KEY_INDEX</span><span class="o">}</span>
+<span class="w">    </span><span class="s">IMG_VERSION</span>
+<span class="w">    </span><span class="o">${</span><span class="nv">TI_SDK_SIGN_MCUBOOT_IMG_VERSION</span><span class="o">}</span>
+<span class="w">    </span><span class="s">SESSION</span>
+<span class="w">    </span><span class="s2">&quot;${TI_SDK_SIGN_SESSION}&quot;</span>
+<span class="w">    </span><span class="s">SESSION_PASSWORD</span>
+<span class="w">    </span><span class="s2">&quot;${TI_SDK_SIGN_SESSION_PASSWORD}&quot;</span><span class="p">)</span>
+
+<span class="c">#</span>
+<span class="c"># Loop to build unsigned, ROM-signed, and MCUBoot-signed targets</span>
+<span class="c">#</span>
+<span class="nb">set</span><span class="p">(</span><span class="s">TI_SDK_CONFIG</span><span class="w"> </span><span class="s">ti_sdk_cfg_default</span><span class="p">)</span>
+<span class="nb">set</span><span class="p">(</span><span class="s">TARGET_TYPES</span><span class="w"> </span><span class="s">UNSIGNED</span><span class="w"> </span><span class="s">SIGNED_ROM</span><span class="w"> </span><span class="s">SIGNED_MCUBOOT</span><span class="p">)</span>
+
+<span class="nb">foreach</span><span class="p">(</span><span class="s">TARGET_TYPE</span><span class="w"> </span><span class="s">IN</span><span class="w"> </span><span class="s">LISTS</span><span class="w"> </span><span class="s">TARGET_TYPES</span><span class="p">)</span>
+
+<span class="w">    </span><span class="nb">if</span><span class="p">(</span><span class="s">TARGET_TYPE</span><span class="w"> </span><span class="s">STREQUAL</span><span class="w"> </span><span class="s2">&quot;UNSIGNED&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="nb">set</span><span class="p">(</span><span class="s">TARGET</span><span class="w"> </span><span class="s">ex_&lt;example_name&gt;_&lt;board&gt;</span><span class="p">)</span>
+
+<span class="w">        </span><span class="nb">get_target_property</span><span class="p">(</span><span class="s">LINKER_SCRIPT</span><span class="w"> </span><span class="o">${</span><span class="nv">TI_SDK_CONFIG</span><span class="o">}</span><span class="w"> </span><span class="s">LINKER_SCRIPT_DEFAULT</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">elseif</span><span class="p">(</span><span class="s">TARGET_TYPE</span><span class="w"> </span><span class="s">STREQUAL</span><span class="w"> </span><span class="s2">&quot;SIGNED_ROM&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="nb">set</span><span class="p">(</span><span class="s">TARGET</span><span class="w"> </span><span class="s">ex_&lt;example_name&gt;_&lt;board&gt;_signed_rom</span><span class="p">)</span>
+
+<span class="w">        </span><span class="nb">get_target_property</span><span class="p">(</span><span class="s">LINKER_SCRIPT</span><span class="w"> </span><span class="o">${</span><span class="nv">TI_SDK_CONFIG</span><span class="o">}</span><span class="w"> </span><span class="s">LINKER_SCRIPT_DEFAULT_SIGNED_ROM</span><span class="p">)</span>
+<span class="w">        </span><span class="nb">if</span><span class="p">(</span><span class="s">NOT</span><span class="w"> </span><span class="s">EXISTS</span><span class="w"> </span><span class="o">${</span><span class="nv">LINKER_SCRIPT</span><span class="o">}</span><span class="p">)</span>
+<span class="w">            </span><span class="c"># if linker script is not found, then ROM signing is not supported and we skip</span>
+<span class="w">            </span><span class="nb">continue</span><span class="p">()</span>
+<span class="w">        </span><span class="nb">endif</span><span class="p">()</span>
+<span class="w">    </span><span class="nb">elseif</span><span class="p">(</span><span class="s">TARGET_TYPE</span><span class="w"> </span><span class="s">STREQUAL</span><span class="w"> </span><span class="s2">&quot;SIGNED_MCUBOOT&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="nb">set</span><span class="p">(</span><span class="s">TARGET</span><span class="w"> </span><span class="s">ex_&lt;example_name&gt;_&lt;board&gt;_signed_mcuboot</span><span class="p">)</span>
+
+<span class="w">        </span><span class="nb">get_target_property</span><span class="p">(</span><span class="s">LINKER_SCRIPT</span><span class="w"> </span><span class="o">${</span><span class="nv">TI_SDK_CONFIG</span><span class="o">}</span><span class="w"> </span><span class="s">LINKER_SCRIPT_DEFAULT_SIGNED_MCUBOOT</span><span class="p">)</span>
+<span class="w">        </span><span class="nb">if</span><span class="p">(</span><span class="s">NOT</span><span class="w"> </span><span class="s">EXISTS</span><span class="w"> </span><span class="o">${</span><span class="nv">LINKER_SCRIPT</span><span class="o">}</span><span class="p">)</span>
+<span class="w">            </span><span class="c"># if linker script is not found, then MCUBoot signing is not supported and we skip</span>
+<span class="w">            </span><span class="nb">continue</span><span class="p">()</span>
+<span class="w">        </span><span class="nb">endif</span><span class="p">()</span>
+<span class="w">    </span><span class="nb">endif</span><span class="p">()</span>
+
+<span class="w">    </span><span class="nb">add_executable</span><span class="p">(</span><span class="o">${</span><span class="nv">TARGET</span><span class="o">}</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c">#</span>
+<span class="w">    </span><span class="c"># ... regular cmake commands to add source files, includes, link libraries, syscfg files, ...</span>
+<span class="w">    </span><span class="c">#</span>
+
+<span class="w">    </span><span class="nb">if</span><span class="p">(</span><span class="s">TARGET_TYPE</span><span class="w"> </span><span class="s">STREQUAL</span><span class="w"> </span><span class="s2">&quot;SIGNED_ROM&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="nb">target_compile_definitions</span><span class="p">(</span><span class="o">${</span><span class="nv">TARGET</span><span class="o">}</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">ENABLE_SIGNING_ROM</span><span class="p">)</span>
+<span class="w">        </span><span class="nb">ti_sdk_sign_executable</span><span class="p">(</span><span class="o">${</span><span class="nv">TARGET</span><span class="o">}</span><span class="w"> </span><span class="s">ROM</span><span class="w"> </span><span class="o">${</span><span class="nv">SIGN_ARGS_ROM</span><span class="o">}</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">endif</span><span class="p">()</span>
+<span class="w">    </span><span class="nb">if</span><span class="p">(</span><span class="s">TARGET_TYPE</span><span class="w"> </span><span class="s">STREQUAL</span><span class="w"> </span><span class="s2">&quot;SIGNED_MCUBOOT&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="nb">target_compile_definitions</span><span class="p">(</span><span class="o">${</span><span class="nv">TARGET</span><span class="o">}</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">ENABLE_SIGNING_MCUBOOT</span><span class="p">)</span>
+<span class="w">        </span><span class="nb">ti_sdk_sign_executable</span><span class="p">(</span><span class="o">${</span><span class="nv">TARGET</span><span class="o">}</span><span class="w"> </span><span class="s">MCUBOOT</span><span class="w"> </span><span class="o">${</span><span class="nv">SIGN_ARGS_MCUBOOT</span><span class="o">}</span><span class="p">)</span>
+<span class="w">    </span><span class="nb">endif</span><span class="p">()</span>
+
+<span class="nb">endforeach</span><span class="p">()</span>
+<span class="c">#</span>
+<span class="c"># End loop to build unsigned, ROM-signed, and MCUBoot-signed targets</span>
+<span class="c">#</span>
+</pre></div>
+</div>
+<p><strong>Key points:</strong></p>
+<ul class="simple">
+<li><p>Replace <code class="docutils literal notranslate"><span class="pre">&lt;example_name&gt;</span></code> with your example name (e.g., <code class="docutils literal notranslate"><span class="pre">gpio_output_toggle</span></code>)</p></li>
+<li><p>Replace <code class="docutils literal notranslate"><span class="pre">&lt;board&gt;</span></code> with your board variant (e.g., <code class="docutils literal notranslate"><span class="pre">lp</span></code>, <code class="docutils literal notranslate"><span class="pre">som</span></code>)</p></li>
+<li><p><strong>TARGET_TYPES</strong> defines which binaries to build. The loop supports:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">UNSIGNED</span></code> — Standard unsigned binary</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SIGNED_ROM</span></code> — Application signed with ROM key</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SIGNED_MCUBOOT</span></code> — Application signed with MCUBoot key</p></li>
+</ul>
+</li>
+<li><p>Each signing type uses its own linker script:</p>
+<ul>
+<li><p>ROM signing: <code class="docutils literal notranslate"><span class="pre">LINKER_SCRIPT_DEFAULT_SIGNED_ROM</span></code></p></li>
+<li><p>MCUBoot signing: <code class="docutils literal notranslate"><span class="pre">LINKER_SCRIPT_DEFAULT_SIGNED_MCUBOOT</span></code></p></li>
+</ul>
+</li>
+<li><p>Compile definitions enable signing-specific code:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">ENABLE_SIGNING_ROM</span></code> for ROM-signed builds</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ENABLE_SIGNING_MCUBOOT</span></code> for MCUBoot-signed builds</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">#ifdef</span> <span class="pre">ENABLE_SIGNING_ROM</span></code> or <code class="docutils literal notranslate"><span class="pre">#ifdef</span> <span class="pre">ENABLE_SIGNING_MCUBOOT</span></code> in source code</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ti_sdk_sign_executable(${TARGET}</span> <span class="pre">ROM</span> <span class="pre">${SIGN_ARGS_ROM})</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ti_sdk_sign_executable(${TARGET}</span> <span class="pre">MCUBOOT</span> <span class="pre">${SIGN_ARGS_MCUBOOT})</span></code> handle respective signing</p></li>
+<li><p>Signing parameters are CMake cache variables and can be overridden at configure time with
+<code class="docutils literal notranslate"><span class="pre">-D&lt;NAME&gt;=&lt;value&gt;</span></code>:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">TI_SDK_SIGN_KEY_INDEX</span></code> — Key index used for signing (default <code class="docutils literal notranslate"><span class="pre">1</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TI_SDK_SIGN_ROM_IMG_VERSION</span></code> — Image version for ROM signing, integer 1-4 (default <code class="docutils literal notranslate"><span class="pre">1</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TI_SDK_SIGN_MCUBOOT_IMG_VERSION</span></code> — Image version for MCUBoot signing (default <code class="docutils literal notranslate"><span class="pre">1.0</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TI_SDK_SIGN_SESSION</span></code> — Signing session name; when empty, <code class="docutils literal notranslate"><span class="pre">--dev-session</span></code> is used</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">TI_SDK_SIGN_SESSION_PASSWORD</span></code> — Signing session password</p></li>
+</ul>
+</li>
+<li><p>If a linker script is unavailable for a signing type, that target is skipped with <code class="docutils literal notranslate"><span class="pre">continue()</span></code></p></li>
+</ul>
+</section>
+<section id="step-2-add-signature-header-and-trailer-definitions">
+<h4>Step 2: Add Signature Header and Trailer Definitions<a class="headerlink" href="#step-2-add-signature-header-and-trailer-definitions" title="Link to this heading"></a></h4>
+<p>Add the signature header and trailer definitions to your application. You can place these in any
+convenient location:</p>
+<ul class="simple">
+<li><p>In a dedicated header file (e.g., <code class="docutils literal notranslate"><span class="pre">app_cfg.h</span></code>)</p></li>
+<li><p>Directly in <code class="docutils literal notranslate"><span class="pre">main.c</span></code></p></li>
+<li><p>In an existing board-specific header file</p></li>
+<li><p>In any other source file that is built into your binary</p></li>
+</ul>
+<p><strong>Implementation for ROM Signing:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#ifdef ENABLE_SIGNING_ROM</span>
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">App_SignatureHeader</span><span class="p">[</span><span class="mi">128U</span><span class="p">]</span><span class="w"> </span><span class="n">__attribute__</span><span class="p">((</span><span class="n">section</span><span class="p">(</span><span class="s">&quot;.header&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">used</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mh">0x00U</span><span class="w"> </span><span class="cm">/* Dummy initialization — will be updated with actual header binary */</span>
+<span class="p">};</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">App_SignatureTrailer</span><span class="p">[</span><span class="mi">44U</span><span class="p">]</span><span class="w"> </span><span class="n">__attribute__</span><span class="p">((</span><span class="n">section</span><span class="p">(</span><span class="s">&quot;.trailer&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">used</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mh">0x00U</span><span class="w"> </span><span class="cm">/* Dummy initialization — will be updated with actual trailer binary */</span>
+<span class="p">};</span>
+<span class="cp">#endif</span>
+</pre></div>
+</div>
+<p><strong>Implementation for MCUBoot Signing:</strong></p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#ifdef ENABLE_SIGNING_MCUBOOT</span>
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">App_SignatureHeader</span><span class="p">[</span><span class="mi">32U</span><span class="p">]</span><span class="w"> </span><span class="n">__attribute__</span><span class="p">((</span><span class="n">section</span><span class="p">(</span><span class="s">&quot;.header&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">used</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mh">0x00U</span><span class="w"> </span><span class="cm">/* Dummy initialization — will be updated with actual header binary */</span>
+<span class="p">};</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">App_SignatureTrailer</span><span class="p">[</span><span class="mi">24U</span><span class="p">]</span><span class="w"> </span><span class="n">__attribute__</span><span class="p">((</span><span class="n">section</span><span class="p">(</span><span class="s">&quot;.trailer&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">used</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mh">0x00U</span><span class="w"> </span><span class="cm">/* Dummy initialization — will be updated with actual trailer binary */</span>
+<span class="p">};</span>
+<span class="cp">#endif</span>
+</pre></div>
+</div>
+<p><strong>Key points:</strong></p>
+<ul class="simple">
+<li><p>ROM signing uses different header/trailer sizes than MCUBoot signing:</p>
+<ul>
+<li><p><strong>ROM:</strong> Header = 128 bytes, Trailer = 44 bytes</p></li>
+<li><p><strong>MCUBoot:</strong> Header = 32 bytes, Trailer = 24 bytes</p></li>
+</ul>
+</li>
+<li><p>Each signing type has its own <code class="docutils literal notranslate"><span class="pre">#ifdef</span></code> guard: <code class="docutils literal notranslate"><span class="pre">ENABLE_SIGNING_ROM</span></code> or <code class="docutils literal notranslate"><span class="pre">ENABLE_SIGNING_MCUBOOT</span></code></p></li>
+<li><p>The header and trailer are placed in dedicated sections (<code class="docutils literal notranslate"><span class="pre">.header</span></code> and <code class="docutils literal notranslate"><span class="pre">.trailer</span></code>)</p></li>
+<li><p>These placeholders will be filled with actual signature data during the signing process</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">__attribute__((section(&quot;.header&quot;),</span> <span class="pre">used))</span></code> ensures the symbols are preserved and placed correctly</p></li>
+</ul>
+</section>
+<section id="generated-targets">
+<h4>Generated Targets<a class="headerlink" href="#generated-targets" title="Link to this heading"></a></h4>
+<p>After building your CMake project, the following targets will be generated:</p>
+<ul class="simple">
+<li><p><strong>Unsigned target</strong>: <code class="docutils literal notranslate"><span class="pre">ex_&lt;example_name&gt;_&lt;board&gt;</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">ex_gpio_output_toggle_lp</span></code>)</p></li>
+<li><p><strong>ROM-signed target</strong>: <code class="docutils literal notranslate"><span class="pre">ex_&lt;example_name&gt;_&lt;board&gt;_signed_rom</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">ex_gpio_output_toggle_lp_signed_rom</span></code>)</p></li>
+<li><p><strong>MCUBoot-signed target</strong>: <code class="docutils literal notranslate"><span class="pre">ex_&lt;example_name&gt;_&lt;board&gt;_signed_mcuboot</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">ex_gpio_output_toggle_lp_signed_mcuboot</span></code>)</p></li>
+</ul>
+<p>Each signed target will only be created if the appropriate signed linker script is available for that signing type.</p>
+</section>
+<section id="step-3-load-signed-image-to-device">
+<h4>Step 3: Load Signed Image to Device<a class="headerlink" href="#step-3-load-signed-image-to-device" title="Link to this heading"></a></h4>
+<p>After building the signed target, load the image to the device using CCS manual flash programming:</p>
+<p>If you need to program the signed image manually without debugging:</p>
+<ol class="arabic simple">
+<li><p>Select the appropriate device configuration (CCXML file)</p></li>
+<li><p>Right-click on the CCXML file and click <strong>Start Project-less Debug</strong></p></li>
+<li><p>Right-click on the CORTEX_M33 core and click <strong>Connect</strong></p></li>
+<li><p>Go to <strong>Run</strong> → <strong>Load</strong> → <strong>Load Program</strong></p></li>
+<li><p>Click <strong>Browse</strong> and select the signed <code class="docutils literal notranslate"><span class="pre">.out</span></code> file from the build directory:</p>
+<ul class="simple">
+<li><p>Release build: <code class="docutils literal notranslate"><span class="pre">build/am13e230x/m33_ti_arm_clang_release/</span></code></p></li>
+<li><p>Debug build: <code class="docutils literal notranslate"><span class="pre">build/am13e230x/m33_ti_arm_clang_debug/</span></code></p></li>
+</ul>
+</li>
+<li><p>Click <strong>OK</strong> to flash the signed image to the device</p></li>
+</ol>
+</section>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="security_overview_am13x.html" class="btn btn-neutral float-left" title="Security Overview" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cybershield_toolkit_am13x.html" class="btn btn-neutral float-right" title="CyberShield Toolkit (CST)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

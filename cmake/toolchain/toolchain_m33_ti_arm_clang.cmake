@@ -65,11 +65,11 @@ set(CMAKE_ASM_FLAGS
 # ~~~
 # Linker Flags
 #
-# Warnings suppressed,
 # 10063: Suppresses [entry-point symbol other than "_c_int00" specified]
+# 10247:Promotes warning of an output section has no SECTIONS placement in linker as an error
 # ~~~
 set(CMAKE_EXE_LINKER_FLAGS
-    "-Wl,--diag_suppress=10063 -Wl,--rom_model -Wl,--reread_libs"
+    "-Wl,--diag_suppress=10063 -Wl,--rom_model -Wl,--reread_libs -Wl,--warn_sections -Wl,--diag_error=10247"
     CACHE INTERNAL "Linker options")
 
 # ---------------------------------------------------------------------------------------

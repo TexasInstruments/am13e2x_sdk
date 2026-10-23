@@ -79,8 +79,10 @@ include examples/driverlib/eqep/eqep_frequency_measurement/am13e230x_lp/m33_nort
 include examples/driverlib/eqep/eqep_frequency_measurement/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/eqep/eqep_position_speed/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/eqep/eqep_position_speed/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
-include examples/driverlib/flash/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
-include examples/driverlib/flash/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/driverlib/flash/flash_eeprom_emulation/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/driverlib/flash/flash_eeprom_emulation/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/driverlib/flash/flash_programming/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/driverlib/flash/flash_programming/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/gpio/gpio_toggle_output/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/gpio/gpio_toggle_output/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/gsc/gsc_privilege_nonprivilege/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
@@ -163,6 +165,10 @@ include examples/hal/i2c/i2c_loopback_interrupt/am13e230x_lp/m33_nortos/iar_arm/
 include examples/hal/i2c/i2c_loopback_interrupt/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/hal/i2c/i2c_loopback_polling/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/hal/i2c/i2c_loopback_polling/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/hal/lin/hal_lin_loopback_interrupt/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/hal/lin/hal_lin_loopback_interrupt/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/hal/lin/hal_lin_loopback_polling/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/hal/lin/hal_lin_loopback_polling/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/hal/spi/hal_spi_dma_loopback/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/hal/spi/hal_spi_dma_loopback/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/hal/spi/hal_spi_loopback/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk

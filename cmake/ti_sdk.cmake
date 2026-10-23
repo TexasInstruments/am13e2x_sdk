@@ -12,6 +12,14 @@ set(CMAKE_EXECUTABLE_SUFFIX ".elf")
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+# TIClang.cmake sets CMAKE_C_RESPONSE_FILE_LINK_FLAG to "-Xlinker" after compiler detection. tiarmar and tic29ar does not support "-Xlinker" on non-AIX OSes. Overriding here so that "@" is used as
+# response-file prefix when the object list is too long. The flag pass-thru to linker is unaffected since this is hardcoded in toolchain_r52_ti_arm_clang.cmake
+if(CMAKE_C_COMPILER_ID STREQUAL "TIClang")
+    set(CMAKE_C_RESPONSE_FILE_LINK_FLAG "@")
+    set(CMAKE_CXX_RESPONSE_FILE_LINK_FLAG "@")
+    set(CMAKE_ASM_RESPONSE_FILE_LINK_FLAG "@")
+endif()
+
 # search path to find modules specified via include()
 list(APPEND
      CMAKE_MODULE_PATH

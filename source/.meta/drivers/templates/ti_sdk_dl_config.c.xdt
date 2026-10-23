@@ -14,9 +14,9 @@
 
 SYSCONFIG_WEAK void SYSCFG_DL_init(void)
 {
+%   if(system.modules["/drivers/sysctl"]){
 %   /* Initialize Flash and set wait states */
     SYSCFG_DL_FLASH_init();
-%   if(system.modules["/drivers/sysctl"]){
     SYSCFG_DL_SYSCTL_CLK_init();
 %   }
     SYSCFG_DL_initPower();
@@ -98,20 +98,3 @@ SYSCONFIG_WEAK void SYSCFG_DL_Pinmux_init(void)
 `gen(mod,"Function")`
 %       }
 % }
-
-% /* Init Flash*/
-SYSCONFIG_WEAK void SYSCFG_DL_FLASH_init(void)
-{
-    // Disable cache before changing wait states
-    DL_FRI_disableDLB();
-    DL_FRI_disableCache();
-
-    // Set the flash wait states
-%   let freq = common.getMCLKFreq() / 1000000;
-%   let waitStates = Math.ceil(freq / 50) - 1;
-    DL_FRI_setReadWaitStates(`waitStates`);
-
-    // Enable cache to improve performance of code executed from flash.
-    DL_FRI_enableDLB();
-    DL_FRI_enableCache();
-}

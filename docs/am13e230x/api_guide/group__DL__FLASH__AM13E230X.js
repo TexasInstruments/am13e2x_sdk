@@ -22,7 +22,7 @@ var group__DL__FLASH__AM13E230X =
     [ "DL_FLASH_SEM_REL_FAIL", "group__DL__FLASH__AM13E230X.html#ga0c386eb3c2f3340c698a59abbc6e7c5f", null ],
     [ "DL_FLASH_SUCCESS", "group__DL__FLASH__AM13E230X.html#gaa63550dfd69319df2e80fded0de89701", null ],
     [ "DL_Flash_eraseBank", "group__DL__FLASH__AM13E230X.html#ga8cba7ab1b1adda86534cdbb8b79381e3", null ],
-    [ "DL_Flash_EraseProgramParamsSetDefault", "group__DL__FLASH__AM13E230X.html#ga7ce7732da019ac27b19302ac4eb9c34d", null ],
+    [ "DL_Flash_eraseProgramParamsSetDefault", "group__DL__FLASH__AM13E230X.html#ga2bf8f324853cbc388f8c5a8e897ff008", null ],
     [ "DL_Flash_eraseSector", "group__DL__FLASH__AM13E230X.html#ga93a4a38374fdaf4eccd81ba798a245ab", null ],
     [ "DL_Flash_program", "group__DL__FLASH__AM13E230X.html#ga1e6ea5ffed4507fa2cea19f3959a97c9", null ]
 ];
