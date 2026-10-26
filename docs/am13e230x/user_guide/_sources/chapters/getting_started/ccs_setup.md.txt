@@ -33,6 +33,26 @@ Restart CCS. {{TI_SDK_DEVICE}} support will now be present.
 :::
 ```
 
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am2cx")
+:::{note}
+Please contact your TI representative to obtain a CCS Patch for Sample-specific GEL files.
+
+After obtaining the CCS Patch, unzip the contents.
+Copy the `ccs_base/` contents of the patch into `{CCS_INSTALL_DIR}/ccs/ccs_base` similar to the Device Support patch.
+`AM2Cx.gel` file will be overwritten while applying the patch.
+
+There will be a separate GEL file for each of the samples.
+After applying the patch, open the file at `{CCS_INSTALL_DIR}/ccs/ccs_base/emulation/gel/AM2Cx/AM2Cx.gel` and update
+the `sampleId` variable at the top of the file based on your current sample.
+Note: This file must be updated everytime a new sample is being used.
+
+With this update, RAM repair will be done as part of the `AM2Cx Device Initialization` sequence.
+To apply the Analog trims for your sample, run `Scripts -> Load Analog Trims`
+
+Once the patch has been applied, restart CCS.
+:::
+```
+
 ```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e232x")
 :::{note}
 For building SDK examples, you might also require updates to Sysconfig tool.
