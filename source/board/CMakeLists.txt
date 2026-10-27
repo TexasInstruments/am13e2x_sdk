@@ -1,3 +1,0 @@
-if(${TI_SDK_INCLUDE_BOARD_TIDA010997})
-    include(${CMAKE_CURRENT_LIST_DIR}/tida010997/tida010997.cmake)
-endif()

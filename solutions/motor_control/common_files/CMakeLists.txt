@@ -1,7 +1,0 @@
-include(motor_control_1shunt_drv8139.cmake)
-include(motor_control_1shunt_drv8329a.cmake)
-include(motor_control_3shunt_drv8300drge.cmake)
-include(motor_control_3shunt_drv8323rh.cmake)
-include(motor_control_common.cmake)
-include(motor_control_dshot.cmake)
-include(motorvision.cmake)
