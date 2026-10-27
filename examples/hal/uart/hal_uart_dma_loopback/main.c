@@ -68,6 +68,7 @@
 
 /* Syscfg-generated peripheral initialisation */
 #include "ti_sdk_dl_config.h"
+#include "ti_sdk_hal_config.h"
 
 /* Example-level declarations shared with callbacks */
 #include "main.h"
@@ -75,9 +76,6 @@
 /* ========================================================================== */
 /*                 Private Variable Declarations                              */
 /* ========================================================================== */
-
-Uart_Hal_InstanceType App_UartDma_TxInstance;
-Uart_Hal_InstanceType App_UartDma_RxInstance;
 
 static uint8 App_UartDma_TxBuffer[APP_UART_DMA_BUFFER_SIZE_BYTES];
 static uint8 App_UartDma_RxBuffer[APP_UART_DMA_BUFFER_SIZE_BYTES];
@@ -90,15 +88,13 @@ volatile uint32  App_UartDma_BytesRx;
 /*                 Private Function Prototypes                                */
 /* ========================================================================== */
 
-static sint32 App_UartDma_Init(Uart_Hal_InstanceType *txInstancePtr, Uart_Hal_InstanceType *rxInstancePtr);
-static sint32 App_UartDma_DeInit(Uart_Hal_InstanceType *txInstancePtr, Uart_Hal_InstanceType *rxInstancePtr);
 static sint32 App_UartDma_StartReceive(Uart_Hal_InstanceType *instancePtr, uint8 *bufferPtr, uint32 sizeInBytes);
 static sint32 App_UartDma_Transmit(Uart_Hal_InstanceType *instancePtr, const uint8 *bufferPtr, uint32 sizeInBytes);
 static sint32 App_UartDma_WaitReceive(uint32 sizeInBytes);
 
-void App_UartDma_TxUartIrqHandler(void);
-void App_UartDma_RxUartIrqHandler(void);
-void App_UartDma_DmaIrqHandler(void);
+void App_UartDma_TxUartIrq_Handler(void);
+void App_UartDma_RxUartIrq_Handler(void);
+void App_UartDma_DmaIrq_Handler(void);
 
 /* ========================================================================== */
 /*                 Main Function                                              */
@@ -106,85 +102,71 @@ void App_UartDma_DmaIrqHandler(void);
 
 int main(void)
 {
-    sint32  apiStatus;
-    uint32  idx;
-    boolean overallPass;
+    sint32 apiStatus;
 
     Device_Init();
     SYSCFG_DL_init();
 
-    overallPass = TRUE;
-
-    do
+    if (UART_HAL_ERROR_NONE != SYSCFG_HAL_Init())
     {
-        apiStatus = App_UartDma_Init(&App_UartDma_TxInstance, &App_UartDma_RxInstance);
-        if (APP_UART_DMA_FNX_PASS != apiStatus)
+        Log_Msg("UART DMA Init fail\r\n");
+        while (TRUE)
         {
-            LOG("UART DMA Init fail\r\n");
-            overallPass = FALSE;
-            break;
         }
-
-        /* Fill TX buffer with an incrementing pattern */
-        for (idx = 0U; idx < APP_UART_DMA_BUFFER_SIZE_BYTES; idx++)
-        {
-            App_UartDma_TxBuffer[idx] = (uint8)(idx + 1U);
-            App_UartDma_RxBuffer[idx] = 0U;
-        }
-
-        /* Arm RX DMA first (non-blocking) so no bytes are missed */
-        apiStatus =
-            App_UartDma_StartReceive(&App_UartDma_RxInstance, App_UartDma_RxBuffer, APP_UART_DMA_BUFFER_SIZE_BYTES);
-        if (APP_UART_DMA_FNX_PASS != apiStatus)
-        {
-            LOG("UART DMA Rx start fail\r\n");
-            overallPass = FALSE;
-            break;
-        }
-
-        /* Transmit and wait for TX DMA to complete */
-        apiStatus = App_UartDma_Transmit(&App_UartDma_TxInstance, App_UartDma_TxBuffer, APP_UART_DMA_BUFFER_SIZE_BYTES);
-        if (APP_UART_DMA_FNX_PASS != apiStatus)
-        {
-            LOG("UART DMA Tx fail\r\n");
-            overallPass = FALSE;
-            break;
-        }
-
-        /* Wait for RX DMA to complete */
-        apiStatus = App_UartDma_WaitReceive(APP_UART_DMA_BUFFER_SIZE_BYTES);
-        if (APP_UART_DMA_FNX_PASS != apiStatus)
-        {
-            LOG("UART DMA Rx wait fail\r\n");
-            overallPass = FALSE;
-            break;
-        }
-
-        /* Verify received data matches transmitted data */
-        if (0U != memcmp(App_UartDma_TxBuffer, App_UartDma_RxBuffer, APP_UART_DMA_BUFFER_SIZE_BYTES))
-        {
-            LOG("Mismatch in RX and TX data\r\n");
-            overallPass = FALSE;
-            break;
-        }
-
-        apiStatus = App_UartDma_DeInit(&App_UartDma_TxInstance, &App_UartDma_RxInstance);
-        if (APP_UART_DMA_FNX_PASS != apiStatus)
-        {
-            LOG("UART DMA DeInit fail\r\n");
-            overallPass = FALSE;
-            break;
-        }
-    } while (0);
-
-    if (TRUE == overallPass)
-    {
-        LOG("\r\n [SUMMARY] Example PASS !");
     }
-    else
+
+    for (uint32 idx = 0U; idx < APP_UART_DMA_BUFFER_SIZE_BYTES; idx++)
     {
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        App_UartDma_TxBuffer[idx] = (uint8)(idx + 1U);
+        App_UartDma_RxBuffer[idx] = 0U;
     }
+
+    App_UartDma_LoopbackInit();
+
+    /* Allow SPGSS routing to settle before the first byte is transmitted.
+     * At 115200 baud one UART frame is ~87 µs; 20 000 cycles @ 200 MHz ≈ 100 µs. */
+    DL_Common_delayCycles(20000U);
+
+    /* Arm RX DMA first (non-blocking) so no bytes are missed */
+    apiStatus =
+        App_UartDma_StartReceive(&SYSCFG_HAL_UART_RX_Instance, App_UartDma_RxBuffer, APP_UART_DMA_BUFFER_SIZE_BYTES);
+
+    if (APP_UART_DMA_FNX_PASS != apiStatus)
+    {
+        LOG("UART DMA Rx start fail\r\n");
+        while (TRUE)
+        {
+        }
+    }
+
+    apiStatus =
+        App_UartDma_Transmit(&SYSCFG_HAL_UART_TX_Instance, App_UartDma_TxBuffer, APP_UART_DMA_BUFFER_SIZE_BYTES);
+    if (APP_UART_DMA_FNX_PASS != apiStatus)
+    {
+        LOG("UART DMA Tx fail\r\n");
+        while (TRUE)
+        {
+        }
+    }
+
+    apiStatus = App_UartDma_WaitReceive(APP_UART_DMA_BUFFER_SIZE_BYTES);
+    if (APP_UART_DMA_FNX_PASS != apiStatus)
+    {
+        LOG("UART DMA Rx wait fail\r\n");
+        while (TRUE)
+        {
+        }
+    }
+
+    if (0U != memcmp(App_UartDma_TxBuffer, App_UartDma_RxBuffer, APP_UART_DMA_BUFFER_SIZE_BYTES))
+    {
+        LOG("Mismatch in RX and TX data\r\n");
+        while (TRUE)
+        {
+        }
+    }
+
+    LOG("\r\nExample PASS !");
 
     return 0;
 }
@@ -192,94 +174,6 @@ int main(void)
 /* ========================================================================== */
 /*                 Private Function Implementations                           */
 /* ========================================================================== */
-
-/*
- * Initialise both UART HAL instances for DMA operation and configure the
- * on-chip SPGSS loopback path (TX instance output → RX instance input).
- */
-static sint32 App_UartDma_Init(Uart_Hal_InstanceType *txInstancePtr, Uart_Hal_InstanceType *rxInstancePtr)
-{
-    sint32                  retVal;
-    sint32                  status;
-    Uart_Hal_InitParamsType txParams;
-    Uart_Hal_InitParamsType rxParams;
-
-    Uart_Hal_InitParamsSetDefault(&txParams);
-    txParams.HwRegsPtr     = APP_UART_DMA_TX_INSTANCE;
-    txParams.BaudRateBps   = APP_UART_DMA_BAUDRATE_BPS;
-    txParams.TxDmaInstance = APP_UART_DMA_DMA_INSTANCE;
-    txParams.TxDmaChannel  = APP_UART_DMA_TX_DMA_CHANNEL;
-
-    Uart_Hal_InitParamsSetDefault(&rxParams);
-    rxParams.HwRegsPtr     = APP_UART_DMA_RX_INSTANCE;
-    rxParams.BaudRateBps   = APP_UART_DMA_BAUDRATE_BPS;
-    rxParams.RxDmaInstance = APP_UART_DMA_DMA_INSTANCE;
-    rxParams.RxDmaChannel  = APP_UART_DMA_RX_DMA_CHANNEL;
-
-    status  = Uart_Hal_Init(txInstancePtr, &txParams);
-    status |= Uart_Hal_Init(rxInstancePtr, &rxParams);
-
-    if (UART_HAL_ERROR_NONE == status)
-    {
-        /* Route TX instance output back to RX instance input via SPGSS */
-        App_UartDma_LoopbackInit();
-
-        /* DMA interrupt — shared by both TX and RX channels */
-        Arch_Interrupt_Disable(APP_UART_DMA_DMA_IRQn);
-        Arch_Interrupt_Clear(APP_UART_DMA_DMA_IRQn);
-        Arch_Interrupt_RegisterHandler(APP_UART_DMA_DMA_IRQn, App_UartDma_DmaIrqHandler);
-        Arch_Interrupt_Enable(APP_UART_DMA_DMA_IRQn);
-
-        /* TX UART interrupt — needed for EOT_DONE in polling fallback */
-        Arch_Interrupt_Disable(APP_UART_DMA_TX_IRQn);
-        Arch_Interrupt_Clear(APP_UART_DMA_TX_IRQn);
-        Arch_Interrupt_RegisterHandler(APP_UART_DMA_TX_IRQn, App_UartDma_TxUartIrqHandler);
-        Arch_Interrupt_Enable(APP_UART_DMA_TX_IRQn);
-
-        retVal = APP_UART_DMA_FNX_PASS;
-    }
-    else
-    {
-        retVal = APP_UART_DMA_FNX_FAIL;
-    }
-
-    return retVal;
-}
-
-/*
- * Disable interrupts, tear down the loopback path and de-initialise both
- * UART HAL instances.
- */
-static sint32 App_UartDma_DeInit(Uart_Hal_InstanceType *txInstancePtr, Uart_Hal_InstanceType *rxInstancePtr)
-{
-    sint32 retVal;
-    sint32 status;
-
-    Arch_Interrupt_Disable(APP_UART_DMA_DMA_IRQn);
-    Arch_Interrupt_Clear(APP_UART_DMA_DMA_IRQn);
-
-    Arch_Interrupt_Disable(APP_UART_DMA_TX_IRQn);
-    Arch_Interrupt_Clear(APP_UART_DMA_TX_IRQn);
-
-    Arch_Interrupt_Disable(APP_UART_DMA_RX_IRQn);
-    Arch_Interrupt_Clear(APP_UART_DMA_RX_IRQn);
-
-    App_UartDma_LoopbackDeInit();
-
-    status  = Uart_Hal_DeInit(txInstancePtr);
-    status |= Uart_Hal_DeInit(rxInstancePtr);
-
-    if (UART_HAL_ERROR_NONE == status)
-    {
-        retVal = APP_UART_DMA_FNX_PASS;
-    }
-    else
-    {
-        retVal = APP_UART_DMA_FNX_FAIL;
-    }
-
-    return retVal;
-}
 
 /*
  * Arm the DMA receive — non-blocking.  Returns immediately after configuring
@@ -356,18 +250,23 @@ static sint32 App_UartDma_WaitReceive(uint32 sizeInBytes)
             /* Busy-wait for DMA RX completion callback */
         }
 
-        /* Snapshot BytesRx before clearing RxComplete to avoid a race:
-         * clearing RxComplete re-opens the interrupt window; if the callback
-         * fires between the clear and the Uart_Hal_RxDma call it would
-         * increment BytesRx, causing the re-arm to use a stale offset. */
+        /*
+         * Snapshot BytesRx before clearing RxComplete: the RX callback can
+         * fire again at any time and update BytesRx/RxComplete concurrently,
+         * so BytesRx must be captured first to avoid racing with the ISR.
+         */
         uint32 bytesRxSnapshot = App_UartDma_BytesRx;
 
         if (bytesRxSnapshot < sizeInBytes)
         {
-            /* More bytes expected — re-arm RX for the remainder */
+            /*
+             * More bytes expected — clear RxComplete before re-arming the
+             * DMA so that a completion signalled by a fast subsequent
+             * transfer is not missed.
+             */
             App_UartDma_RxComplete = FALSE;
-            status                 = Uart_Hal_RxDma(&App_UartDma_RxInstance, &App_UartDma_RxBuffer[bytesRxSnapshot],
-                                                    sizeInBytes - bytesRxSnapshot);
+            status = Uart_Hal_RxDma(&SYSCFG_HAL_UART_RX_Instance, &App_UartDma_RxBuffer[bytesRxSnapshot],
+                                    sizeInBytes - bytesRxSnapshot);
             if (UART_HAL_ERROR_NONE != status)
             {
                 break;
@@ -391,20 +290,20 @@ static sint32 App_UartDma_WaitReceive(uint32 sizeInBytes)
 /*                 Interrupt Handlers and Callbacks                           */
 /* ========================================================================== */
 
-void App_UartDma_TxUartIrqHandler(void)
+void App_UartDma_TxUartIrq_Handler(void)
 {
-    Uart_Hal_InterruptHandler(&App_UartDma_TxInstance);
+    Uart_Hal_InterruptHandler(&SYSCFG_HAL_UART_TX_Instance);
 }
 
-void App_UartDma_RxUartIrqHandler(void)
+void App_UartDma_RxUartIrq_Handler(void)
 {
-    Uart_Hal_InterruptHandler(&App_UartDma_RxInstance);
+    Uart_Hal_InterruptHandler(&SYSCFG_HAL_UART_RX_Instance);
 }
 
-void App_UartDma_DmaIrqHandler(void)
+void App_UartDma_DmaIrq_Handler(void)
 {
-    Uart_Hal_DmaInterruptHandler(&App_UartDma_TxInstance);
-    Uart_Hal_DmaInterruptHandler(&App_UartDma_RxInstance);
+    Uart_Hal_DmaInterruptHandler(&SYSCFG_HAL_UART_TX_Instance);
+    Uart_Hal_DmaInterruptHandler(&SYSCFG_HAL_UART_RX_Instance);
 }
 
 /*
@@ -416,7 +315,7 @@ void Uart_Hal_TxCompleteCallback(Uart_Hal_InstanceType *instancePtr, Uart_Hal_Tx
 {
     (void)userArgsPtr;
 
-    if (&App_UartDma_TxInstance == instancePtr)
+    if (&SYSCFG_HAL_UART_TX_Instance == instancePtr)
     {
         App_UartDma_TxComplete = statusPtr->IsTxComplete;
     }
@@ -431,7 +330,7 @@ void Uart_Hal_RxCompleteCallback(Uart_Hal_InstanceType *instancePtr, Uart_Hal_Rx
 {
     (void)userArgsPtr;
 
-    if (&App_UartDma_RxInstance == instancePtr)
+    if (&SYSCFG_HAL_UART_RX_Instance == instancePtr)
     {
         App_UartDma_BytesRx    += statusPtr->SizeInBytes - statusPtr->RemainingSizeInBytes;
         App_UartDma_RxComplete  = TRUE;

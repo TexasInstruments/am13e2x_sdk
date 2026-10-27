@@ -59,12 +59,6 @@
 /*                 Extern Declarations                                        */
 /* ========================================================================== */
 
-/** \brief UART HAL instance used for DMA transmit */
-extern Uart_Hal_InstanceType App_UartDma_TxInstance;
-
-/** \brief UART HAL instance used for DMA receive */
-extern Uart_Hal_InstanceType App_UartDma_RxInstance;
-
 /** \brief Set TRUE by TX complete callback; volatile for ISR visibility */
 extern volatile boolean App_UartDma_TxComplete;
 

@@ -122,7 +122,7 @@ const float model_test_input[384] = {
 };
 
 // Class: jerk (Index: 213): Expected Model Output
-int8_t golden_output[2] = {
+const int8_t golden_output[2] = {
     18,
     5,
 };
@@ -225,7 +225,7 @@ const float model_test_input[384] = { 191.95312, -7998.04688, -18755.04688, -242
 5526.91406, 2008.91406, 2111.91406, 5533.91406, 10291.91406, 13170.91406, 11650.91406, 6295.91406, 592.91406, } ;
 
 //Class: jerk (Index: 146): Expected Model Output
-int8_t golden_output[2] = { 98, 7, } ;
+const int8_t golden_output[2] = { 98, 7, } ;
 */
 
 /*
@@ -316,7 +316,7 @@ const float model_test_input[384] = { 194.26562, 124.26562, 84.26562, 99.26562, 
 -15.69531, 73.30469, 176.30469, 253.30469, 285.30469, 264.30469, 225.30469, 184.30469, 154.30469, 125.30469, } ;
 
 //Class: smooth (Index: 6): Expected Model Output
-int8_t golden_output[2] = { -5, 13, } ;
+const int8_t golden_output[2] = { -5, 13, } ;
 */
 
 /*
@@ -404,5 +404,5 @@ const float model_test_input[384] = { 3.82812, 4.82812, 2.82812, -56.17188, -78.
 30.61719, 19.61719, 1.61719, 7.61719, 10.61719, -0.38281, 11.61719, 22.61719, 24.61719, -10.38281, } ;
 
 //Class: smooth (Index: 70): Expected Model Output
-int8_t golden_output[2] = { -5, 13, } ;
+const int8_t golden_output[2] = { -5, 13, } ;
 */
