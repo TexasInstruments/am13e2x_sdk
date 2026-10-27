@@ -1,0 +1,397 @@
+var group__DL__TIMER__AM13E230X =
+[
+    [ "DL_Timer_ClockConfig", "structDL__Timer__ClockConfig.html", [
+      [ "clockSel", "structDL__Timer__ClockConfig.html#a71a870807c859e47a0c5e347b737d449", null ],
+      [ "divideRatio", "structDL__Timer__ClockConfig.html#a27a6d8b0ba38ccbdfbf5832901d56286", null ],
+      [ "prescale", "structDL__Timer__ClockConfig.html#a2b371c62605409f9491e51c98582cd9d", null ]
+    ] ],
+    [ "DL_Timer_TimerConfig", "structDL__Timer__TimerConfig.html", [
+      [ "counterVal", "structDL__Timer__TimerConfig.html#ab606ef9d7a0a7c35f3732c9b425ff84f", null ],
+      [ "genIntermInt", "structDL__Timer__TimerConfig.html#acda279eb8c01ce200ea06190bd0234f6", null ],
+      [ "period", "structDL__Timer__TimerConfig.html#afe79bca1552cebb24ee0fafd4e2c808f", null ],
+      [ "startTimer", "structDL__Timer__TimerConfig.html#afc685629e52c8d97a8b009fcf077d653", null ],
+      [ "timerMode", "structDL__Timer__TimerConfig.html#ac8c6638eb6f70ba9b303ebc80943cec3", null ]
+    ] ],
+    [ "DL_Timer_CaptureConfig", "structDL__Timer__CaptureConfig.html", [
+      [ "captureMode", "structDL__Timer__CaptureConfig.html#afe3edde7d49aa1152308519cf5923af8", null ],
+      [ "edgeCaptMode", "structDL__Timer__CaptureConfig.html#a11230882cf7355859b1ba4b47eb4e01b", null ],
+      [ "inputChan", "structDL__Timer__CaptureConfig.html#ab854fc9f9968f4e438ca9e7fab07be2e", null ],
+      [ "inputInvMode", "structDL__Timer__CaptureConfig.html#ae87a9cb1032d6f4c00d1bbf91f1bc0af", null ],
+      [ "period", "structDL__Timer__CaptureConfig.html#a79781031b76a022d7f7864820ab9c439", null ],
+      [ "startTimer", "structDL__Timer__CaptureConfig.html#a6f07c32baec4a04f46a93dbfb8b62e5a", null ]
+    ] ],
+    [ "DL_Timer_CaptureCombinedConfig", "structDL__Timer__CaptureCombinedConfig.html", [
+      [ "captureMode", "structDL__Timer__CaptureCombinedConfig.html#acf7c7cff5536660204c966a7d4e279fe", null ],
+      [ "inputChan", "structDL__Timer__CaptureCombinedConfig.html#a1d4c7d0a4b22cf2caf2693f3a2598f0f", null ],
+      [ "inputInvMode", "structDL__Timer__CaptureCombinedConfig.html#a86893eacc8b47055fb7fe2b733c9eb2d", null ],
+      [ "period", "structDL__Timer__CaptureCombinedConfig.html#aa11d4f8ef70a33e8249657577c2f04ea", null ],
+      [ "startTimer", "structDL__Timer__CaptureCombinedConfig.html#a220b7ab0b7e5948aaaf7b11d5f0144e1", null ]
+    ] ],
+    [ "DL_Timer_CompareConfig", "structDL__Timer__CompareConfig.html", [
+      [ "compareMode", "structDL__Timer__CompareConfig.html#a9807403022db3bfe99732da6012e58ef", null ],
+      [ "count", "structDL__Timer__CompareConfig.html#ab60eefd336427d464e21087918520a4d", null ],
+      [ "edgeDetectMode", "structDL__Timer__CompareConfig.html#addc91e62a4bf22be31bff8ae8ea0d635", null ],
+      [ "inputChan", "structDL__Timer__CompareConfig.html#aad416efe46b0b78824c043aaf47f9421", null ],
+      [ "inputInvMode", "structDL__Timer__CompareConfig.html#af76397483a526ed6c8ee121fe9f66028", null ],
+      [ "startTimer", "structDL__Timer__CompareConfig.html#a61d2375023df7ccbc44082c45d672c1f", null ]
+    ] ],
+    [ "DL_Timer_PWMConfig", "structDL__Timer__PWMConfig.html", [
+      [ "period", "structDL__Timer__PWMConfig.html#a08d1a64d0b67f19a602ef97da13c5a4c", null ],
+      [ "pwmMode", "structDL__Timer__PWMConfig.html#a6ae0abc6d9f987c59bc2ecb517c102b1", null ],
+      [ "startTimer", "structDL__Timer__PWMConfig.html#a45994360c3017a7e6cafdeded646cacd", null ]
+    ] ],
+    [ "DL_TIMER_CC0_INPUT", "group__DL__TIMER__AM13E230X.html#ga2a4e8feb91ae861910342814c0e894d7", null ],
+    [ "DL_TIMER_CC0_OUTPUT", "group__DL__TIMER__AM13E230X.html#ga235c2b7929609f5fb5784ee1c5a872fa", null ],
+    [ "DL_TIMER_CC1_INPUT", "group__DL__TIMER__AM13E230X.html#ga4915ca407613a7613bee974de162729a", null ],
+    [ "DL_TIMER_CC1_OUTPUT", "group__DL__TIMER__AM13E230X.html#gaea6316d9d8940a76a0fe3eccbd910863", null ],
+    [ "DL_TIMER_CC_ACOND_TIMCLK", "group__DL__TIMER__AM13E230X.html#gac69c63bbf387036f98f669a4359d53b4", null ],
+    [ "DL_TIMER_CC_ACOND_TRIG_EDGE", "group__DL__TIMER__AM13E230X.html#gaae9f08abda58bde42f14e0cfbd6cfd42", null ],
+    [ "DL_TIMER_CC_ACOND_TRIG_FALL", "group__DL__TIMER__AM13E230X.html#ga2526f8ef6015a666f474fea08739747b", null ],
+    [ "DL_TIMER_CC_ACOND_TRIG_HIGH", "group__DL__TIMER__AM13E230X.html#gac8930f4697778822ab44de67c798b521", null ],
+    [ "DL_TIMER_CC_ACOND_TRIG_RISE", "group__DL__TIMER__AM13E230X.html#ga3fb0d28bb8afd0a383980d934bd9aa18", null ],
+    [ "DL_TIMER_CC_CCOND_NOCAPTURE", "group__DL__TIMER__AM13E230X.html#gab340ce901c8e364b653638bf6d956115", null ],
+    [ "DL_TIMER_CC_CCOND_TRIG_EDGE", "group__DL__TIMER__AM13E230X.html#ga5b4186f755c79951626dedb236b434cd", null ],
+    [ "DL_TIMER_CC_CCOND_TRIG_FALL", "group__DL__TIMER__AM13E230X.html#ga4f5c1203e50f8b479d300a6c0da3703c", null ],
+    [ "DL_TIMER_CC_CCOND_TRIG_RISE", "group__DL__TIMER__AM13E230X.html#gadcc7bff21c44a999582bdb035f732157", null ],
+    [ "DL_TIMER_CC_CDACT_CCP_HIGH", "group__DL__TIMER__AM13E230X.html#ga5bbd75db37d13e71576db64c10e58bcc", null ],
+    [ "DL_TIMER_CC_CDACT_CCP_LOW", "group__DL__TIMER__AM13E230X.html#ga3ce5aa2d3210725821bc2b4768770a75", null ],
+    [ "DL_TIMER_CC_CDACT_CCP_TOGGLE", "group__DL__TIMER__AM13E230X.html#gad6de07938230d2a0be6333d7452583c2", null ],
+    [ "DL_TIMER_CC_CDACT_DISABLED", "group__DL__TIMER__AM13E230X.html#ga56d98bff71bd54a5306c34fecc963641", null ],
+    [ "DL_TIMER_CC_CUACT_CCP_HIGH", "group__DL__TIMER__AM13E230X.html#ga46b59383c3acf06779fb9e52268367a7", null ],
+    [ "DL_TIMER_CC_CUACT_CCP_LOW", "group__DL__TIMER__AM13E230X.html#ga8cd43ec3688e0e42d15deebc664367d7", null ],
+    [ "DL_TIMER_CC_CUACT_CCP_TOGGLE", "group__DL__TIMER__AM13E230X.html#ga65a05ccfbb7fb70d906e93439bc36f7a", null ],
+    [ "DL_TIMER_CC_CUACT_DISABLED", "group__DL__TIMER__AM13E230X.html#gaf4ac313e3d62181d525452d7c62a0b3d", null ],
+    [ "DL_TIMER_CC_IN_SEL_CCP0", "group__DL__TIMER__AM13E230X.html#gaaececbd47027c473c6aaa32cc7501c1f", null ],
+    [ "DL_TIMER_CC_IN_SEL_CCPX", "group__DL__TIMER__AM13E230X.html#gaa05754cd433be1cc9faabbbd69fd8800", null ],
+    [ "DL_TIMER_CC_IN_SEL_CCPX_PAIR", "group__DL__TIMER__AM13E230X.html#ga1c2bf80fb782e85b2eec91568ce36f74", null ],
+    [ "DL_TIMER_CC_INPUT_FILT_CPV_CONSEC_PER", "group__DL__TIMER__AM13E230X.html#gaef8ea5afe6a345648b6d73b44a9dcbb1", null ],
+    [ "DL_TIMER_CC_INPUT_FILT_CPV_VOTING", "group__DL__TIMER__AM13E230X.html#ga3f3184c54eb750866f00fc86b541d2ed", null ],
+    [ "DL_TIMER_CC_INPUT_FILT_FP_PER_3", "group__DL__TIMER__AM13E230X.html#ga6eb2098d0c545ac160053c6c669f3054", null ],
+    [ "DL_TIMER_CC_INPUT_FILT_FP_PER_5", "group__DL__TIMER__AM13E230X.html#ga932ce94d19d64d261c8bf8aa6cd3aa3e", null ],
+    [ "DL_TIMER_CC_INPUT_FILT_FP_PER_8", "group__DL__TIMER__AM13E230X.html#gaf4840004f63c889daf0ef573e77f9e06", null ],
+    [ "DL_TIMER_CC_INPUT_INV_INVERT", "group__DL__TIMER__AM13E230X.html#ga0182ecc05ab11bbf81ce55e9e132d587", null ],
+    [ "DL_TIMER_CC_INPUT_INV_NOINVERT", "group__DL__TIMER__AM13E230X.html#ga039f4e4a1e947019ecbd4367469cafa7", null ],
+    [ "DL_TIMER_CC_LACT_CCP_HIGH", "group__DL__TIMER__AM13E230X.html#gaf525f9d76410bee24a3109b6ead01985", null ],
+    [ "DL_TIMER_CC_LACT_CCP_LOW", "group__DL__TIMER__AM13E230X.html#gae10ded77ce0f9fd5f12971b27ac43ba3", null ],
+    [ "DL_TIMER_CC_LACT_CCP_TOGGLE", "group__DL__TIMER__AM13E230X.html#ga599400131d7e874a0d68bc187dd80cbe", null ],
+    [ "DL_TIMER_CC_LACT_DISABLED", "group__DL__TIMER__AM13E230X.html#ga14678613b94ee4837f6921e532189a35", null ],
+    [ "DL_TIMER_CC_LCOND_NONE", "group__DL__TIMER__AM13E230X.html#ga8be8f3998dbb68e70a93352f82906653", null ],
+    [ "DL_TIMER_CC_LCOND_TRIG_EDGE", "group__DL__TIMER__AM13E230X.html#ga820a687ab3e6d1ae81dd9c8e912343bd", null ],
+    [ "DL_TIMER_CC_LCOND_TRIG_FALL", "group__DL__TIMER__AM13E230X.html#gab3531cba373f7a8a2266506419a10323", null ],
+    [ "DL_TIMER_CC_LCOND_TRIG_RISE", "group__DL__TIMER__AM13E230X.html#gaf98a4b921e6e3823587137b49ecaed83", null ],
+    [ "DL_TIMER_CC_MODE_CAPTURE", "group__DL__TIMER__AM13E230X.html#ga4a223c308468f55a4606cc1f37f817c0", null ],
+    [ "DL_TIMER_CC_MODE_COMPARE", "group__DL__TIMER__AM13E230X.html#ga672f2da592521dbcd3e9311debe8135c", null ],
+    [ "DL_TIMER_CC_OCTL_INIT_VAL_HIGH", "group__DL__TIMER__AM13E230X.html#ga269641a1129165a8377137a6b4b28cd0", null ],
+    [ "DL_TIMER_CC_OCTL_INIT_VAL_LOW", "group__DL__TIMER__AM13E230X.html#gae28d69fa390fb4d031b6e29b728d8e67", null ],
+    [ "DL_TIMER_CC_OCTL_INV_OUT_DISABLED", "group__DL__TIMER__AM13E230X.html#ga8521869662a0c5a9c5fa0c5f1e0a312d", null ],
+    [ "DL_TIMER_CC_OCTL_INV_OUT_ENABLED", "group__DL__TIMER__AM13E230X.html#gab309196fb857d73ade401df00b9d5a27", null ],
+    [ "DL_TIMER_CC_OCTL_SRC_CAPCOND", "group__DL__TIMER__AM13E230X.html#ga1a536d255fa70de9ec0dad9ee131f1a0", null ],
+    [ "DL_TIMER_CC_OCTL_SRC_CC0_MIRR_ALL", "group__DL__TIMER__AM13E230X.html#ga8d40921aebb75fe8810c309c4039e3ea", null ],
+    [ "DL_TIMER_CC_OCTL_SRC_CC1_MIRR_ALL", "group__DL__TIMER__AM13E230X.html#ga9526fd0410bdba40870254dc00cdd53c", null ],
+    [ "DL_TIMER_CC_OCTL_SRC_CMPVAL", "group__DL__TIMER__AM13E230X.html#ga05fa0b150051ea6cb8da1b2bd94aa028", null ],
+    [ "DL_TIMER_CC_OCTL_SRC_CNTDIR", "group__DL__TIMER__AM13E230X.html#ga0ff3f9ee4d511056323ab9f7ae581aa4", null ],
+    [ "DL_TIMER_CC_OCTL_SRC_DEAD_BAND", "group__DL__TIMER__AM13E230X.html#gac33f6508ce5957827fa4d485a49fc383", null ],
+    [ "DL_TIMER_CC_OCTL_SRC_FAULTCOND", "group__DL__TIMER__AM13E230X.html#gaf60487c8e1f1138b452d332730582f48", null ],
+    [ "DL_TIMER_CC_OCTL_SRC_FUNCVAL", "group__DL__TIMER__AM13E230X.html#ga89514882fbdb42b1d84c5014e584bd60", null ],
+    [ "DL_TIMER_CC_OCTL_SRC_LOAD", "group__DL__TIMER__AM13E230X.html#ga77721a8e0572a7d10aeb14cf6774918f", null ],
+    [ "DL_TIMER_CC_OCTL_SRC_ZERO", "group__DL__TIMER__AM13E230X.html#gaa07b4400b093249a408bba29da7a74f1", null ],
+    [ "DL_TIMER_CC_ZACT_CCP_HIGH", "group__DL__TIMER__AM13E230X.html#ga6c6fc753303c044f546d4d1794720014", null ],
+    [ "DL_TIMER_CC_ZACT_CCP_LOW", "group__DL__TIMER__AM13E230X.html#gab44c492925447b969f6dd706b82c6e94", null ],
+    [ "DL_TIMER_CC_ZACT_CCP_TOGGLE", "group__DL__TIMER__AM13E230X.html#gab16708c19a2d9fa5351b3f8ba4743d7c", null ],
+    [ "DL_TIMER_CC_ZACT_DISABLED", "group__DL__TIMER__AM13E230X.html#gaa2d6d829af9428335916caa051f0f277", null ],
+    [ "DL_TIMER_CC_ZCOND_NONE", "group__DL__TIMER__AM13E230X.html#gadf97c6f208be9af25cb8c13d4ece0a3f", null ],
+    [ "DL_TIMER_CC_ZCOND_TRIG_EDGE", "group__DL__TIMER__AM13E230X.html#gad418ab6db3972d1ee505dd2c1df47f07", null ],
+    [ "DL_TIMER_CC_ZCOND_TRIG_FALL", "group__DL__TIMER__AM13E230X.html#gae142ba4a4c42d9346ee21d8afde9183c", null ],
+    [ "DL_TIMER_CC_ZCOND_TRIG_RISE", "group__DL__TIMER__AM13E230X.html#ga71e46b5f38d7c3290c35d3dae20f76f4", null ],
+    [ "DL_TIMER_CCP0_DIS_OUT_ADV_FORCE_LOW", "group__DL__TIMER__AM13E230X.html#gad7afa44148458dbc0657e0a10de62221", null ],
+    [ "DL_TIMER_CCP0_DIS_OUT_ADV_SET_BY_OCTL", "group__DL__TIMER__AM13E230X.html#ga498b517ee2ddbfeefca7b0e6d9d5b219", null ],
+    [ "DL_TIMER_CCP1_DIS_OUT_ADV_FORCE_LOW", "group__DL__TIMER__AM13E230X.html#gac5e825df851b22909337a4fb58c652de", null ],
+    [ "DL_TIMER_CCP1_DIS_OUT_ADV_SET_BY_OCTL", "group__DL__TIMER__AM13E230X.html#gaf7d2ef6764a8e1a0cc597c2771ba930b", null ],
+    [ "DL_TIMER_EVENT_CC0_DN_EVENT", "group__DL__TIMER__AM13E230X.html#gaa14297b063aff1cd4b1b2665660322ef", null ],
+    [ "DL_TIMER_EVENT_CC0_UP_EVENT", "group__DL__TIMER__AM13E230X.html#ga512570ea364339c78dc054b0d71cb6a1", null ],
+    [ "DL_TIMER_EVENT_CC1_DN_EVENT", "group__DL__TIMER__AM13E230X.html#ga3dd439b2d5cb60b67092925b6c1a30b4", null ],
+    [ "DL_TIMER_EVENT_CC1_UP_EVENT", "group__DL__TIMER__AM13E230X.html#ga2cf04bba29751da5978a1b95af9741ea", null ],
+    [ "DL_TIMER_EVENT_LOAD_EVENT", "group__DL__TIMER__AM13E230X.html#ga2d53d4e17b9624d864ced01c5bd33c9c", null ],
+    [ "DL_TIMER_EVENT_OVERFLOW_EVENT", "group__DL__TIMER__AM13E230X.html#ga56501c94d94dc29f0b6a3310e44e8911", null ],
+    [ "DL_TIMER_EVENT_ZERO_EVENT", "group__DL__TIMER__AM13E230X.html#gae3297a1c7d16b00d6ebbf51ace6444e3", null ],
+    [ "DL_TIMER_INTERRUPT_CC0_DN_EVENT", "group__DL__TIMER__AM13E230X.html#gad2ada60688be83326fc21c4de5b3f71f", null ],
+    [ "DL_TIMER_INTERRUPT_CC0_UP_EVENT", "group__DL__TIMER__AM13E230X.html#ga4361570ee9427422c4b00e59ddcf9b57", null ],
+    [ "DL_TIMER_INTERRUPT_CC1_DN_EVENT", "group__DL__TIMER__AM13E230X.html#gaaed7ba821a9739ca4c54d10a23557694", null ],
+    [ "DL_TIMER_INTERRUPT_CC1_UP_EVENT", "group__DL__TIMER__AM13E230X.html#gaeba024826d73cd6772c3ed3dc08fee8a", null ],
+    [ "DL_TIMER_INTERRUPT_LOAD_EVENT", "group__DL__TIMER__AM13E230X.html#ga775e0e66ef12675fe4a7a0030f39a224", null ],
+    [ "DL_TIMER_INTERRUPT_OVERFLOW_EVENT", "group__DL__TIMER__AM13E230X.html#ga5189dad95856e7a875109de919661651", null ],
+    [ "DL_TIMER_INTERRUPT_ZERO_EVENT", "group__DL__TIMER__AM13E230X.html#gaf2551684765d20761a05d73eb6f7851a", null ],
+    [ "DL_TIMER", "group__DL__TIMER__AM13E230X.html#ga8889ef42dc433cdaf7bd26e9b0e503b6", [
+      [ "DL_TIMER_START", "group__DL__TIMER__AM13E230X.html#gga8889ef42dc433cdaf7bd26e9b0e503b6a6fe3d6b22eca66ad50577a35d3252a2d", null ],
+      [ "DL_TIMER_STOP", "group__DL__TIMER__AM13E230X.html#gga8889ef42dc433cdaf7bd26e9b0e503b6a782d2fd1b6441c70ecb7be08efd5d998", null ]
+    ] ],
+    [ "DL_TIMER_CAC", "group__DL__TIMER__AM13E230X.html#ga0fd16b8a35c96c43590b91676c206d2b", [
+      [ "DL_TIMER_CAC_CCCTL0_ACOND", "group__DL__TIMER__AM13E230X.html#gga0fd16b8a35c96c43590b91676c206d2ba577c0992444e9a820c184517049fc926", null ],
+      [ "DL_TIMER_CAC_CCCTL1_ACOND", "group__DL__TIMER__AM13E230X.html#gga0fd16b8a35c96c43590b91676c206d2baec54723618ed0fe7138081836c42bc1d", null ]
+    ] ],
+    [ "DL_TIMER_CAPTURE_COMBINED_MODE", "group__DL__TIMER__AM13E230X.html#ga8e8d7949224cce8f7306608e5414cc19", [
+      [ "DL_TIMER_CAPTURE_COMBINED_MODE_PULSE_WIDTH_AND_PERIOD", "group__DL__TIMER__AM13E230X.html#gga8e8d7949224cce8f7306608e5414cc19a35e3fa27d7a11fb9365f45dd25308494", null ],
+      [ "DL_TIMER_CAPTURE_COMBINED_MODE_PULSE_WIDTH_AND_PERIOD_UP", "group__DL__TIMER__AM13E230X.html#gga8e8d7949224cce8f7306608e5414cc19a614b69f6a2f9d13fef6743602535a0fd", null ]
+    ] ],
+    [ "DL_TIMER_CAPTURE_EDGE_DETECTION_MODE", "group__DL__TIMER__AM13E230X.html#ga301090df5f37e34251d720ac6b27b46a", [
+      [ "DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_RISING", "group__DL__TIMER__AM13E230X.html#gga301090df5f37e34251d720ac6b27b46aa1198d6eed9af356ea93a96801cf9f85e", null ],
+      [ "DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_FALLING", "group__DL__TIMER__AM13E230X.html#gga301090df5f37e34251d720ac6b27b46aaf3019a1af9222d2ae0114526a68a50b2", null ],
+      [ "DL_TIMER_CAPTURE_EDGE_DETECTION_MODE_EDGE", "group__DL__TIMER__AM13E230X.html#gga301090df5f37e34251d720ac6b27b46aa1bc3e13bd9db721ff9e17201dbf19ed6", null ]
+    ] ],
+    [ "DL_TIMER_CAPTURE_MODE", "group__DL__TIMER__AM13E230X.html#ga7af958c9e76a3924249f65e386352900", [
+      [ "DL_TIMER_CAPTURE_MODE_EDGE_TIME", "group__DL__TIMER__AM13E230X.html#gga7af958c9e76a3924249f65e386352900aa56aabf8569d4dee43c3b302b679c731", null ],
+      [ "DL_TIMER_CAPTURE_MODE_PERIOD_CAPTURE", "group__DL__TIMER__AM13E230X.html#gga7af958c9e76a3924249f65e386352900a26e8c6d7d353a73e97611832294f6a68", null ],
+      [ "DL_TIMER_CAPTURE_MODE_PULSE_WIDTH", "group__DL__TIMER__AM13E230X.html#gga7af958c9e76a3924249f65e386352900a0af1e61853cf7cc90714a95d6807661c", null ],
+      [ "DL_TIMER_CAPTURE_MODE_EDGE_TIME_UP", "group__DL__TIMER__AM13E230X.html#gga7af958c9e76a3924249f65e386352900ab277fed6e20a95d76f338bc93499915b", null ],
+      [ "DL_TIMER_CAPTURE_MODE_PERIOD_CAPTURE_UP", "group__DL__TIMER__AM13E230X.html#gga7af958c9e76a3924249f65e386352900a4404f0660eef2efc6880cffbf54bc39e", null ],
+      [ "DL_TIMER_CAPTURE_MODE_PULSE_WIDTH_UP", "group__DL__TIMER__AM13E230X.html#gga7af958c9e76a3924249f65e386352900ac3117f3f19f8c926c2cc325a77becf7d", null ]
+    ] ],
+    [ "DL_TIMER_CC_INDEX", "group__DL__TIMER__AM13E230X.html#gacbf745cd89582e044de7aac0b46aa620", [
+      [ "DL_TIMER_CC_0_INDEX", "group__DL__TIMER__AM13E230X.html#ggacbf745cd89582e044de7aac0b46aa620abe518a72d52f7f72ca1ef4ea23a28ead", null ],
+      [ "DL_TIMER_CC_1_INDEX", "group__DL__TIMER__AM13E230X.html#ggacbf745cd89582e044de7aac0b46aa620a16f2abcbec4f38c77cd5ddeb0a3b62a1", null ]
+    ] ],
+    [ "DL_TIMER_CC_UPDATE_METHOD", "group__DL__TIMER__AM13E230X.html#ga3c5241acef0cec52c2ab68760fd56e70", [
+      [ "DL_TIMER_CC_UPDATE_METHOD_IMMEDIATE", "group__DL__TIMER__AM13E230X.html#gga3c5241acef0cec52c2ab68760fd56e70a5cb897dbc21ee58b66fc0ac27192b7ea", null ],
+      [ "DL_TIMER_CC_UPDATE_METHOD_ZERO_EVT", "group__DL__TIMER__AM13E230X.html#gga3c5241acef0cec52c2ab68760fd56e70a6d2dedbab2d9bd0f65875d2cc1d6bd32", null ],
+      [ "DL_TIMER_CC_UPDATE_METHOD_COMP_DN_EVT", "group__DL__TIMER__AM13E230X.html#gga3c5241acef0cec52c2ab68760fd56e70ae72ad2521d80ef7349c7fd84341d7dfe", null ],
+      [ "DL_TIMER_CC_UPDATE_METHOD_COMP_UP_EVT", "group__DL__TIMER__AM13E230X.html#gga3c5241acef0cec52c2ab68760fd56e70a82def685b03958041c9b08badc584776", null ],
+      [ "DL_TIMER_CC_UPDATE_METHOD_ZERO_OR_LOAD_EVT", "group__DL__TIMER__AM13E230X.html#gga3c5241acef0cec52c2ab68760fd56e70a2fd0fc81b58f66308d540bd105c2c134", null ],
+      [ "DL_TIMER_CC_UPDATE_METHOD_ZERO_RC_EVT", "group__DL__TIMER__AM13E230X.html#gga3c5241acef0cec52c2ab68760fd56e70a1b361835f748cc4449a2d694ede6d56c", null ],
+      [ "DL_TIMER_CC_UPDATE_METHOD_TRIG_EVT", "group__DL__TIMER__AM13E230X.html#gga3c5241acef0cec52c2ab68760fd56e70aa4a4bf3833084b3bceec8132bbe4276b", null ]
+    ] ],
+    [ "DL_TIMER_CCP_DIS_OUT", "group__DL__TIMER__AM13E230X.html#ga90ea6d4b0c69f1be5386a4f3307837cd", [
+      [ "DL_TIMER_CCP_DIS_OUT_LOW", "group__DL__TIMER__AM13E230X.html#gga90ea6d4b0c69f1be5386a4f3307837cda824e481ad0533e1bf0010d2043679cc7", null ],
+      [ "DL_TIMER_CCP_DIS_OUT_SET_BY_OCTL", "group__DL__TIMER__AM13E230X.html#gga90ea6d4b0c69f1be5386a4f3307837cda8a0d9d5df7043ed1d210b4a2cca0b99d", null ]
+    ] ],
+    [ "DL_TIMER_CLC", "group__DL__TIMER__AM13E230X.html#ga9eda8ceca2510928f79364577b0a5664", [
+      [ "DL_TIMER_CLC_CCCTL0_LCOND", "group__DL__TIMER__AM13E230X.html#gga9eda8ceca2510928f79364577b0a5664a79e2c06eea54a3801b89e5bcceea6cef", null ],
+      [ "DL_TIMER_CLC_CCCTL1_LCOND", "group__DL__TIMER__AM13E230X.html#gga9eda8ceca2510928f79364577b0a5664a77e361647868e1772eb0b543797fe678", null ]
+    ] ],
+    [ "DL_TIMER_CLOCK", "group__DL__TIMER__AM13E230X.html#ga7d7852e0a1f7db7231224c8c03243d92", [
+      [ "DL_TIMER_CLOCK_BUSCLK", "group__DL__TIMER__AM13E230X.html#gga7d7852e0a1f7db7231224c8c03243d92a4efaf8e7fab766a10685044d35160525", null ],
+      [ "DL_TIMER_CLOCK_LFCLK", "group__DL__TIMER__AM13E230X.html#gga7d7852e0a1f7db7231224c8c03243d92ac690128c3f5d609c5c087b3eeff51f62", null ],
+      [ "DL_TIMER_CLOCK_DISABLE", "group__DL__TIMER__AM13E230X.html#gga7d7852e0a1f7db7231224c8c03243d92a5bed5705da974c39f007ad0533022e5e", null ]
+    ] ],
+    [ "DL_TIMER_CLOCK_DIVIDE", "group__DL__TIMER__AM13E230X.html#ga153dffa4c38e4d76e7bf1e8ca7a26293", [
+      [ "DL_TIMER_CLOCK_DIVIDE_1", "group__DL__TIMER__AM13E230X.html#gga153dffa4c38e4d76e7bf1e8ca7a26293a42e47dc087d148f01d4020fc0662a939", null ],
+      [ "DL_TIMER_CLOCK_DIVIDE_2", "group__DL__TIMER__AM13E230X.html#gga153dffa4c38e4d76e7bf1e8ca7a26293aa70442d4f6cbee033145366178ca98e5", null ],
+      [ "DL_TIMER_CLOCK_DIVIDE_3", "group__DL__TIMER__AM13E230X.html#gga153dffa4c38e4d76e7bf1e8ca7a26293a4df298b362bd1409ddad33feb3b2baae", null ],
+      [ "DL_TIMER_CLOCK_DIVIDE_4", "group__DL__TIMER__AM13E230X.html#gga153dffa4c38e4d76e7bf1e8ca7a26293afdfd72f220162b81e705a5620186d4c5", null ],
+      [ "DL_TIMER_CLOCK_DIVIDE_5", "group__DL__TIMER__AM13E230X.html#gga153dffa4c38e4d76e7bf1e8ca7a26293af6e48134c7ef5c1d07686e43715331dd", null ],
+      [ "DL_TIMER_CLOCK_DIVIDE_6", "group__DL__TIMER__AM13E230X.html#gga153dffa4c38e4d76e7bf1e8ca7a26293ae9efb6ec6567bf501fae666167b3b89d", null ],
+      [ "DL_TIMER_CLOCK_DIVIDE_7", "group__DL__TIMER__AM13E230X.html#gga153dffa4c38e4d76e7bf1e8ca7a26293a8cb2a7e8a44e14a0acf7b41361d776fe", null ],
+      [ "DL_TIMER_CLOCK_DIVIDE_8", "group__DL__TIMER__AM13E230X.html#gga153dffa4c38e4d76e7bf1e8ca7a26293af3cf2ae06d1af047162cc95a88e42cae", null ]
+    ] ],
+    [ "DL_TIMER_COMPARE_EDGE_DETECTION_MODE", "group__DL__TIMER__AM13E230X.html#ga55d8d5d1a8ebadb9f47655f2b47ef4ff", [
+      [ "DL_TIMER_COMPARE_EDGE_DETECTION_MODE_RISING", "group__DL__TIMER__AM13E230X.html#gga55d8d5d1a8ebadb9f47655f2b47ef4ffa7177502372b9890921642407420f048d", null ],
+      [ "DL_TIMER_COMPARE_EDGE_DETECTION_MODE_FALLING", "group__DL__TIMER__AM13E230X.html#gga55d8d5d1a8ebadb9f47655f2b47ef4ffa82722d342def19a7c5e56db71c5feae0", null ],
+      [ "DL_TIMER_COMPARE_EDGE_DETECTION_MODE_EDGE", "group__DL__TIMER__AM13E230X.html#gga55d8d5d1a8ebadb9f47655f2b47ef4ffa0c16f111cff122f33c75219f017b1ccb", null ]
+    ] ],
+    [ "DL_TIMER_COMPARE_MODE", "group__DL__TIMER__AM13E230X.html#ga4f5e5828cc01b8b793cd2bccd2892624", [
+      [ "DL_TIMER_COMPARE_MODE_EDGE_COUNT", "group__DL__TIMER__AM13E230X.html#gga4f5e5828cc01b8b793cd2bccd2892624a6c5cefc809b7d2190f20b3f6e7f0cbb4", null ],
+      [ "DL_TIMER_COMPARE_MODE_EDGE_COUNT_UP", "group__DL__TIMER__AM13E230X.html#gga4f5e5828cc01b8b793cd2bccd2892624a3b00e3a12710a714a100d84cf0065eec", null ],
+      [ "DL_TIMER_COMPARE_MODE_EDGE_COUNT_UP_DOWN", "group__DL__TIMER__AM13E230X.html#gga4f5e5828cc01b8b793cd2bccd2892624a2596754f25f1203acc47c8d63fd5971f", null ]
+    ] ],
+    [ "DL_TIMER_CORE_HALT", "group__DL__TIMER__AM13E230X.html#gafcd01d47536a9e84bda01d0d35346526", [
+      [ "DL_TIMER_CORE_HALT_IMMEDIATE", "group__DL__TIMER__AM13E230X.html#ggafcd01d47536a9e84bda01d0d35346526a24c4a1832cb793b7a7e210d3b09460d0", null ],
+      [ "DL_TIMER_CORE_HALT_DELAYED", "group__DL__TIMER__AM13E230X.html#ggafcd01d47536a9e84bda01d0d35346526a4e2278388b6668b13cdbcb807cdd6650", null ],
+      [ "DL_TIMER_CORE_HALT_FREE_RUN", "group__DL__TIMER__AM13E230X.html#ggafcd01d47536a9e84bda01d0d35346526a42c7408d087cbe20b52cf2cf76159b41", null ]
+    ] ],
+    [ "DL_TIMER_COUNT_AFTER_EN", "group__DL__TIMER__AM13E230X.html#ga96b5061de43bd9fa536215c1a4660535", [
+      [ "DL_TIMER_COUNT_AFTER_EN_LOAD_VAL", "group__DL__TIMER__AM13E230X.html#gga96b5061de43bd9fa536215c1a4660535afabc05879e99cf0a300029c3041fd956", null ],
+      [ "DL_TIMER_COUNT_AFTER_EN_NO_CHANGE", "group__DL__TIMER__AM13E230X.html#gga96b5061de43bd9fa536215c1a4660535a5b7788cd3e73f2983f17ed2cc1fa1d2e", null ],
+      [ "DL_TIMER_COUNT_AFTER_EN_ZERO", "group__DL__TIMER__AM13E230X.html#gga96b5061de43bd9fa536215c1a4660535a46ab83e3455f29a8441c0053a1b7bcae", null ]
+    ] ],
+    [ "DL_TIMER_COUNT_MODE", "group__DL__TIMER__AM13E230X.html#ga5dd454d5500cc27fce31ef913a518ac6", [
+      [ "DL_TIMER_COUNT_MODE_DOWN", "group__DL__TIMER__AM13E230X.html#gga5dd454d5500cc27fce31ef913a518ac6a76b5ead69f83320a8f4e1c9d2b68e607", null ],
+      [ "DL_TIMER_COUNT_MODE_UP_DOWN", "group__DL__TIMER__AM13E230X.html#gga5dd454d5500cc27fce31ef913a518ac6a652901b64434f9340308bdafa4d90eb3", null ],
+      [ "DL_TIMER_COUNT_MODE_UP", "group__DL__TIMER__AM13E230X.html#gga5dd454d5500cc27fce31ef913a518ac6ad44cfeb151b61b753a6bf3cf27bb6e59", null ]
+    ] ],
+    [ "DL_TIMER_CZC", "group__DL__TIMER__AM13E230X.html#ga0db09c6220277273b7b16e3e9f2ea26a", [
+      [ "DL_TIMER_CZC_CCCTL0_ZCOND", "group__DL__TIMER__AM13E230X.html#gga0db09c6220277273b7b16e3e9f2ea26aab98ed9160b17513da784755bd79c4ebe", null ],
+      [ "DL_TIMER_CZC_CCCTL1_ZCOND", "group__DL__TIMER__AM13E230X.html#gga0db09c6220277273b7b16e3e9f2ea26aa3dbbc8326b5bedba71aa1cbaef3aeab3", null ]
+    ] ],
+    [ "DL_TIMER_DEBUG_RES", "group__DL__TIMER__AM13E230X.html#ga5da657764876e22c06126aec453bd103", [
+      [ "DL_TIMER_DEBUG_RES_RESUME", "group__DL__TIMER__AM13E230X.html#gga5da657764876e22c06126aec453bd103ac0bc34d91b9e8f36078d367457cf591d", null ],
+      [ "DL_TIMER_DEBUG_RES_CVAE_ACTION", "group__DL__TIMER__AM13E230X.html#gga5da657764876e22c06126aec453bd103ac464b8bd40b198118415d915950950c3", null ]
+    ] ],
+    [ "DL_TIMER_EVENT_ROUTE", "group__DL__TIMER__AM13E230X.html#gad85823491310f3188509107794811185", [
+      [ "DL_TIMER_GEN_EVENT0", "group__DL__TIMER__AM13E230X.html#ggad85823491310f3188509107794811185a23d7e02c7b9c6d43ad9d8dfad7bf93ce", null ],
+      [ "DL_TIMER_GEN_EVENT1", "group__DL__TIMER__AM13E230X.html#ggad85823491310f3188509107794811185ad446e4df527d1fea713f9d4fabecfa05", null ]
+    ] ],
+    [ "DL_TIMER_EXT_TRIG_SEL", "group__DL__TIMER__AM13E230X.html#ga91bf1df358568005c9acc9d39aadfe1c", [
+      [ "DL_TIMER_EXT_TRIG_SEL_TRIG_0", "group__DL__TIMER__AM13E230X.html#gga91bf1df358568005c9acc9d39aadfe1ca67e7e674cf8961bc1efa6947213b377c", null ],
+      [ "DL_TIMER_EXT_TRIG_SEL_TRIG_1", "group__DL__TIMER__AM13E230X.html#gga91bf1df358568005c9acc9d39aadfe1ca9a319851f82c8a52efb9e5036f8806b1", null ],
+      [ "DL_TIMER_EXT_TRIG_SEL_TRIG_2", "group__DL__TIMER__AM13E230X.html#gga91bf1df358568005c9acc9d39aadfe1ca2d2f2b41b1f0474c19aa9c89f6650d7e", null ],
+      [ "DL_TIMER_EXT_TRIG_SEL_TRIG_3", "group__DL__TIMER__AM13E230X.html#gga91bf1df358568005c9acc9d39aadfe1ca0f1f683608f2d5d9e7820136fbd0b74a", null ],
+      [ "DL_TIMER_EXT_TRIG_SEL_TRIG_4", "group__DL__TIMER__AM13E230X.html#gga91bf1df358568005c9acc9d39aadfe1ca48ecf70f65bdfc191d4211df75c03e22", null ],
+      [ "DL_TIMER_EXT_TRIG_SEL_TRIG_5", "group__DL__TIMER__AM13E230X.html#gga91bf1df358568005c9acc9d39aadfe1ca96832a649c1457e5fe1973bb24302aa4", null ],
+      [ "DL_TIMER_EXT_TRIG_SEL_TRIG_6", "group__DL__TIMER__AM13E230X.html#gga91bf1df358568005c9acc9d39aadfe1cacc29a75b351ad6debc8f5af73e691681", null ],
+      [ "DL_TIMER_EXT_TRIG_SEL_TRIG_7", "group__DL__TIMER__AM13E230X.html#gga91bf1df358568005c9acc9d39aadfe1ca05f185997313702918711685a0a3e464", null ],
+      [ "DL_TIMER_EXT_TRIG_SEL_TRIG_8", "group__DL__TIMER__AM13E230X.html#gga91bf1df358568005c9acc9d39aadfe1ca24300fe4f3a28abfca513b4a132b52d7", null ],
+      [ "DL_TIMER_EXT_TRIG_SEL_TRIG_9", "group__DL__TIMER__AM13E230X.html#gga91bf1df358568005c9acc9d39aadfe1ca2e26ab01e38bc9125c023de832c1df54", null ],
+      [ "DL_TIMER_EXT_TRIG_SEL_TRIG_10", "group__DL__TIMER__AM13E230X.html#gga91bf1df358568005c9acc9d39aadfe1ca84fffd559782e3d49cc5d52d7c490eb3", null ],
+      [ "DL_TIMER_EXT_TRIG_SEL_TRIG_11", "group__DL__TIMER__AM13E230X.html#gga91bf1df358568005c9acc9d39aadfe1cade16f239b59efbc0ff59654095c40a59", null ],
+      [ "DL_TIMER_EXT_TRIG_SEL_TRIG_12", "group__DL__TIMER__AM13E230X.html#gga91bf1df358568005c9acc9d39aadfe1ca29a5b74296d71f4cbadd7da1c9bc118d", null ],
+      [ "DL_TIMER_EXT_TRIG_SEL_TRIG_13", "group__DL__TIMER__AM13E230X.html#gga91bf1df358568005c9acc9d39aadfe1ca27be3e9d9e93435c07c190b14089eedc", null ],
+      [ "DL_TIMER_EXT_TRIG_SEL_TRIG_14", "group__DL__TIMER__AM13E230X.html#gga91bf1df358568005c9acc9d39aadfe1caa3ed5dae45f9e5456720c881e2f313e9", null ],
+      [ "DL_TIMER_EXT_TRIG_SEL_TRIG_15", "group__DL__TIMER__AM13E230X.html#gga91bf1df358568005c9acc9d39aadfe1ca3714c556654e91ae759cb6b89c6ed80b", null ],
+      [ "DL_TIMER_EXT_TRIG_SEL_TRIG_SUB_0", "group__DL__TIMER__AM13E230X.html#gga91bf1df358568005c9acc9d39aadfe1cab59974afe32f305d84e5473bcdff1562", null ],
+      [ "DL_TIMER_EXT_TRIG_SEL_TRIG_SUB_1", "group__DL__TIMER__AM13E230X.html#gga91bf1df358568005c9acc9d39aadfe1ca5f4f58a7378b8d332ae9dadaccf37202", null ]
+    ] ],
+    [ "DL_TIMER_FORCE_OUT", "group__DL__TIMER__AM13E230X.html#gaeda28f6b760917716d3a671878ab1f38", [
+      [ "DL_TIMER_FORCE_OUT_DISABLED", "group__DL__TIMER__AM13E230X.html#ggaeda28f6b760917716d3a671878ab1f38a5354455c79e1db506c34680e73c41cbd", null ],
+      [ "DL_TIMER_FORCE_OUT_HIGH", "group__DL__TIMER__AM13E230X.html#ggaeda28f6b760917716d3a671878ab1f38a0522b1970656cf7a1fa777bf767fa033", null ],
+      [ "DL_TIMER_FORCE_OUT_LOW", "group__DL__TIMER__AM13E230X.html#ggaeda28f6b760917716d3a671878ab1f38a9c444ee14c2ccac790c23822797413fa", null ]
+    ] ],
+    [ "DL_TIMER_IIDX", "group__DL__TIMER__AM13E230X.html#gac2fe50d5692d7b1a6c419a4d3f185a4a", [
+      [ "DL_TIMER_IIDX_ZERO", "group__DL__TIMER__AM13E230X.html#ggac2fe50d5692d7b1a6c419a4d3f185a4aaadfb2f9cb5d229db8554dd38d7c0f625", null ],
+      [ "DL_TIMER_IIDX_LOAD", "group__DL__TIMER__AM13E230X.html#ggac2fe50d5692d7b1a6c419a4d3f185a4aadff756b388141e8b0e0f055460f503a9", null ],
+      [ "DL_TIMER_IIDX_CC0_DN", "group__DL__TIMER__AM13E230X.html#ggac2fe50d5692d7b1a6c419a4d3f185a4aa4acf6d992380ba7af4b67b3ab39abd2a", null ],
+      [ "DL_TIMER_IIDX_CC1_DN", "group__DL__TIMER__AM13E230X.html#ggac2fe50d5692d7b1a6c419a4d3f185a4aa7c3a7f7a4fc6ad14b418b48ba2795074", null ],
+      [ "DL_TIMER_IIDX_CC0_UP", "group__DL__TIMER__AM13E230X.html#ggac2fe50d5692d7b1a6c419a4d3f185a4aaeea2605301b883fda617cb7ae1a10ea1", null ],
+      [ "DL_TIMER_IIDX_CC1_UP", "group__DL__TIMER__AM13E230X.html#ggac2fe50d5692d7b1a6c419a4d3f185a4aad9f0ac4242e51613f88b18d093ce5869", null ],
+      [ "DL_TIMER_IIDX_OVERFLOW", "group__DL__TIMER__AM13E230X.html#ggac2fe50d5692d7b1a6c419a4d3f185a4aaaeaf999695c5def2b6d6f29039a24f3c", null ]
+    ] ],
+    [ "DL_TIMER_INPUT_CHAN", "group__DL__TIMER__AM13E230X.html#ga054cbefc5b47f5a811f5acaced478217", [
+      [ "DL_TIMER_INPUT_CHAN_0", "group__DL__TIMER__AM13E230X.html#gga054cbefc5b47f5a811f5acaced478217aa75013315328ba022e3ff6bc422923e7", null ],
+      [ "DL_TIMER_INPUT_CHAN_1", "group__DL__TIMER__AM13E230X.html#gga054cbefc5b47f5a811f5acaced478217af27849a28897892c3fcfaf5a5ebf83f3", null ]
+    ] ],
+    [ "DL_TIMER_INTERM_INT", "group__DL__TIMER__AM13E230X.html#ga51c5917c0f519f12e408bf690c3b09c8", [
+      [ "DL_TIMER_INTERM_INT_ENABLED", "group__DL__TIMER__AM13E230X.html#gga51c5917c0f519f12e408bf690c3b09c8a801b147cf58d2b99ac7e6d4136a4f6dd", null ],
+      [ "DL_TIMER_INTERM_INT_DISABLED", "group__DL__TIMER__AM13E230X.html#gga51c5917c0f519f12e408bf690c3b09c8a7ce62b3ebf8f73dfe6e12081ebb7451f", null ]
+    ] ],
+    [ "DL_TIMER_PWM_MODE", "group__DL__TIMER__AM13E230X.html#gacf31b05fca56885f136a432a5dff8ded", [
+      [ "DL_TIMER_PWM_MODE_EDGE_ALIGN", "group__DL__TIMER__AM13E230X.html#ggacf31b05fca56885f136a432a5dff8deda1c72362c40b967297c2b5dd4df7aa4d6", null ],
+      [ "DL_TIMER_PWM_MODE_EDGE_ALIGN_UP", "group__DL__TIMER__AM13E230X.html#ggacf31b05fca56885f136a432a5dff8deda0002cb6edea86dec42bbf6346e77e38f", null ],
+      [ "DL_TIMER_PWM_MODE_CENTER_ALIGN", "group__DL__TIMER__AM13E230X.html#ggacf31b05fca56885f136a432a5dff8dedab623d9f1f4b086cb7c4ebb6258721a1c", null ]
+    ] ],
+    [ "DL_TIMER_REPEAT_MODE", "group__DL__TIMER__AM13E230X.html#ga63049c8b6cee8d89faa6e8904798029d", [
+      [ "DL_TIMER_REPEAT_MODE_DISABLED", "group__DL__TIMER__AM13E230X.html#gga63049c8b6cee8d89faa6e8904798029dabcee01eb5ba4a6d3d5d578764df4b990", null ],
+      [ "DL_TIMER_REPEAT_MODE_ENABLED", "group__DL__TIMER__AM13E230X.html#gga63049c8b6cee8d89faa6e8904798029da6a0c0a0ee890994890009b4572866627", null ],
+      [ "DL_TIMER_REPEAT_MODE_ENABLED_DEBUG", "group__DL__TIMER__AM13E230X.html#gga63049c8b6cee8d89faa6e8904798029da3342ae1f0c814152a30caa1a65ecb84b", null ]
+    ] ],
+    [ "DL_TIMER_SEC_COMP_DOWN_ACT_SEL", "group__DL__TIMER__AM13E230X.html#gaf993ef5885d592d03b276e5f6f34e98b", [
+      [ "DL_TIMER_SEC_COMP_DOWN_ACT_SEL_DISABLE", "group__DL__TIMER__AM13E230X.html#ggaf993ef5885d592d03b276e5f6f34e98ba809da99101e7fff943dd461a1d9447bd", null ],
+      [ "DL_TIMER_SEC_COMP_DOWN_ACT_SEL_HIGH", "group__DL__TIMER__AM13E230X.html#ggaf993ef5885d592d03b276e5f6f34e98ba0e870c46533137347a339665b7ac25b1", null ],
+      [ "DL_TIMER_SEC_COMP_DOWN_ACT_SEL_LOW", "group__DL__TIMER__AM13E230X.html#ggaf993ef5885d592d03b276e5f6f34e98baa9c0f3875000e5a2211188218e1f24c2", null ],
+      [ "DL_TIMER_SEC_COMP_DOWN_ACT_SEL_TOGGLE", "group__DL__TIMER__AM13E230X.html#ggaf993ef5885d592d03b276e5f6f34e98badfac0cafd0bd1e3f009f148338179e18", null ]
+    ] ],
+    [ "DL_TIMER_SEC_COMP_DOWN_EVT", "group__DL__TIMER__AM13E230X.html#ga1894fe71cea0b71826d3e41976112931", [
+      [ "DL_TIMER_SEC_COMP_DOWN_EVT_SEL_CC0", "group__DL__TIMER__AM13E230X.html#gga1894fe71cea0b71826d3e41976112931a65e0cf9d0247ec659d49406de62746d0", null ],
+      [ "DL_TIMER_SEC_COMP_DOWN_EVT_SEL_CC1", "group__DL__TIMER__AM13E230X.html#gga1894fe71cea0b71826d3e41976112931a50b249cfb8fe70f4f9dc48f125665d5b", null ],
+      [ "DL_TIMER_SEC_COMP_DOWN_EVT_SEL_CC2", "group__DL__TIMER__AM13E230X.html#gga1894fe71cea0b71826d3e41976112931a1f3eadfc2226eb2f98bfadbb680f07bf", null ],
+      [ "DL_TIMER_SEC_COMP_DOWN_EVT_SEL_CC3", "group__DL__TIMER__AM13E230X.html#gga1894fe71cea0b71826d3e41976112931aab9f4b167ce0644eb893ab415fe2ae05", null ],
+      [ "DL_TIMER_SEC_COMP_DOWN_EVT_SEL_CC4", "group__DL__TIMER__AM13E230X.html#gga1894fe71cea0b71826d3e41976112931aa6b37f22a68c557ba99b93697fac1e3c", null ],
+      [ "DL_TIMER_SEC_COMP_DOWN_EVT_SEL_CC5", "group__DL__TIMER__AM13E230X.html#gga1894fe71cea0b71826d3e41976112931a285d6bc41d7764fa969b33535660689b", null ]
+    ] ],
+    [ "DL_TIMER_SEC_COMP_UP_ACT_SEL", "group__DL__TIMER__AM13E230X.html#ga270cb10573b8c4974bd0bf53c2caf087", [
+      [ "DL_TIMER_SEC_COMP_UP_ACT_SEL_DISABLE", "group__DL__TIMER__AM13E230X.html#gga270cb10573b8c4974bd0bf53c2caf087adcb5101c12fd23c0254ac9008a9be8e7", null ],
+      [ "DL_TIMER_SEC_COMP_UP_ACT_SEL_HIGH", "group__DL__TIMER__AM13E230X.html#gga270cb10573b8c4974bd0bf53c2caf087a68d60c96a59196eacd1e41779748dca2", null ],
+      [ "DL_TIMER_SEC_COMP_UP_ACT_SEL_LOW", "group__DL__TIMER__AM13E230X.html#gga270cb10573b8c4974bd0bf53c2caf087ad5efec52662a0be197cb145061db8970", null ],
+      [ "DL_TIMER_SEC_COMP_UP_ACT_SEL_TOGGLE", "group__DL__TIMER__AM13E230X.html#gga270cb10573b8c4974bd0bf53c2caf087acfd723be9c2fffff9821f639704b30dd", null ]
+    ] ],
+    [ "DL_TIMER_SEC_COMP_UP_EVT", "group__DL__TIMER__AM13E230X.html#ga800d536aa23a73321e3770b30ebe42d0", [
+      [ "DL_TIMER_SEC_COMP_UP_EVT_SEL_CC0", "group__DL__TIMER__AM13E230X.html#gga800d536aa23a73321e3770b30ebe42d0ab7b1cec790ee14d9dd76b096962372c4", null ],
+      [ "DL_TIMER_SEC_COMP_UP_EVT_SEL_CC1", "group__DL__TIMER__AM13E230X.html#gga800d536aa23a73321e3770b30ebe42d0a4fb3dcc4bd309efdbd5aeec25eb74160", null ],
+      [ "DL_TIMER_SEC_COMP_UP_EVT_SEL_CC2", "group__DL__TIMER__AM13E230X.html#gga800d536aa23a73321e3770b30ebe42d0a76c048a3e1914e73f02778b8b767f67a", null ],
+      [ "DL_TIMER_SEC_COMP_UP_EVT_SEL_CC3", "group__DL__TIMER__AM13E230X.html#gga800d536aa23a73321e3770b30ebe42d0ad88a7fd4afabb12fc15f09f7dfb40b68", null ],
+      [ "DL_TIMER_SEC_COMP_UP_EVT_SEL_CC4", "group__DL__TIMER__AM13E230X.html#gga800d536aa23a73321e3770b30ebe42d0a69d1643c14d8865621ee9ec0c923a1ca", null ],
+      [ "DL_TIMER_SEC_COMP_UP_EVT_SEL_CC5", "group__DL__TIMER__AM13E230X.html#gga800d536aa23a73321e3770b30ebe42d0ad3cc50e3c2de14b8d74de8b26572f22a", null ]
+    ] ],
+    [ "DL_TIMER_TIMER_MODE", "group__DL__TIMER__AM13E230X.html#gac181bce471b2143c5772eb0cafb4103b", [
+      [ "DL_TIMER_TIMER_MODE_ONE_SHOT", "group__DL__TIMER__AM13E230X.html#ggac181bce471b2143c5772eb0cafb4103ba18a0c45c35dd1bc422817254707ea4e9", null ],
+      [ "DL_TIMER_TIMER_MODE_PERIODIC", "group__DL__TIMER__AM13E230X.html#ggac181bce471b2143c5772eb0cafb4103baf45360d6613f4c825d04c43fbda8320b", null ],
+      [ "DL_TIMER_TIMER_MODE_ONE_SHOT_UP", "group__DL__TIMER__AM13E230X.html#ggac181bce471b2143c5772eb0cafb4103baf311fb482d997475f8ec1ea205df52b5", null ],
+      [ "DL_TIMER_TIMER_MODE_PERIODIC_UP", "group__DL__TIMER__AM13E230X.html#ggac181bce471b2143c5772eb0cafb4103ba35f37470bc7578b15e7a70ce54d80ba5", null ],
+      [ "DL_TIMER_TIMER_MODE_ONE_SHOT_UP_DOWN", "group__DL__TIMER__AM13E230X.html#ggac181bce471b2143c5772eb0cafb4103ba59b1eead4d2e58b6e328dad1f6234ac7", null ],
+      [ "DL_TIMER_TIMER_MODE_PERIODIC_UP_DOWN", "group__DL__TIMER__AM13E230X.html#ggac181bce471b2143c5772eb0cafb4103bacd1518eecc08c1fccb4a035e4d86f0b6", null ]
+    ] ],
+    [ "DL_Timer_clearEventsStatus", "group__DL__TIMER__AM13E230X.html#ga692c450dff43b7a2215868783314676a", null ],
+    [ "DL_Timer_clearInterruptStatus", "group__DL__TIMER__AM13E230X.html#ga6d1c5f5a18fc421240f8dd9d31a2348a", null ],
+    [ "DL_Timer_disableCaptureCompareInputFilter", "group__DL__TIMER__AM13E230X.html#ga4516c84043248450feec402ca114a53b", null ],
+    [ "DL_Timer_disableClock", "group__DL__TIMER__AM13E230X.html#ga0356ce80f76b6ed9ff3e01e5cd56e264", null ],
+    [ "DL_Timer_disableEvent", "group__DL__TIMER__AM13E230X.html#gaebdcc7fdb984e4a5912a4f9eb0ca4f2d", null ],
+    [ "DL_Timer_disableExternalTrigger", "group__DL__TIMER__AM13E230X.html#ga598c5c9eea66fd99f8dd795190f3206a", null ],
+    [ "DL_Timer_disableInterrupt", "group__DL__TIMER__AM13E230X.html#gab050945cbbaca1c2f346fbbc4bcfdb08", null ],
+    [ "DL_Timer_disablePower", "group__DL__TIMER__AM13E230X.html#ga99cd02e4f3daafd7a01a948b9055d325", null ],
+    [ "DL_Timer_disableShadowFeatures", "group__DL__TIMER__AM13E230X.html#ga981154ec4693d7c45b1cbaa1b73adb99", null ],
+    [ "DL_Timer_disableSuppressionOfCompEvent", "group__DL__TIMER__AM13E230X.html#gaa64faafd07868c4dcfb28f08967c9628", null ],
+    [ "DL_Timer_enableCaptureCompareInputFilter", "group__DL__TIMER__AM13E230X.html#gaaf1dbfecb1cf0d91d192d7335c46a361", null ],
+    [ "DL_Timer_enableClock", "group__DL__TIMER__AM13E230X.html#gaaf4ed956017811fabc954757d9130879", null ],
+    [ "DL_Timer_enableEvent", "group__DL__TIMER__AM13E230X.html#gabe8ac3a94d7facd105ad68009aee6ee7", null ],
+    [ "DL_Timer_enableExternalTrigger", "group__DL__TIMER__AM13E230X.html#gaca4adccc7200679f7d724561cfc98483", null ],
+    [ "DL_Timer_enableInterrupt", "group__DL__TIMER__AM13E230X.html#ga3723c6019af1c1cc74fabc037051c219", null ],
+    [ "DL_Timer_enablePower", "group__DL__TIMER__AM13E230X.html#ga168bc9c1fae3ea97199c6b89a203864a", null ],
+    [ "DL_Timer_enableShadowFeatures", "group__DL__TIMER__AM13E230X.html#ga1b2554109279c3a6a6149c457e754275", null ],
+    [ "DL_Timer_enableSuppressionOfCompEvent", "group__DL__TIMER__AM13E230X.html#gaf2b3e8b7ce3ef0bd71ee7c9b8ae5de9f", null ],
+    [ "DL_Timer_getCaptCompUpdateMethod", "group__DL__TIMER__AM13E230X.html#ga55806fe24e9a87c3b941af217cf79292", null ],
+    [ "DL_Timer_getCaptureCompareAction", "group__DL__TIMER__AM13E230X.html#gab7fdc0262a8d29cbbc1d672267ed6a72", null ],
+    [ "DL_Timer_getCaptureCompareCtl", "group__DL__TIMER__AM13E230X.html#gaf7d6b8790dd234f02ad165a59772fb4b", null ],
+    [ "DL_Timer_getCaptureCompareInput", "group__DL__TIMER__AM13E230X.html#ga99b3f3c38bb3a659d8d113ce77b20bac", null ],
+    [ "DL_Timer_getCaptureCompareInputFilter", "group__DL__TIMER__AM13E230X.html#ga7bd8b86733d6b5aa017e057e480dcfa4", null ],
+    [ "DL_Timer_getCaptureCompareOutCtl", "group__DL__TIMER__AM13E230X.html#ga83dcd39dc40067424ff76e65f082dd1a", null ],
+    [ "DL_Timer_getCaptureCompareValue", "group__DL__TIMER__AM13E230X.html#gafd824de3b860e45eda8d1cdc583304a1", null ],
+    [ "DL_Timer_getCCPDirection", "group__DL__TIMER__AM13E230X.html#ga3d9c8000b61efdcf94acaf6c1f122974", null ],
+    [ "DL_Timer_getClockConfig", "group__DL__TIMER__AM13E230X.html#ga1c29d51126eca093db35f668ff0eab3d", null ],
+    [ "DL_Timer_getCoreHaltBehavior", "group__DL__TIMER__AM13E230X.html#ga53105b387aeefc751d098437e07aae56", null ],
+    [ "DL_Timer_getCounterAdvanceControl", "group__DL__TIMER__AM13E230X.html#ga72612bcbede950dcf52161378a326091", null ],
+    [ "DL_Timer_getCounterLoadControl", "group__DL__TIMER__AM13E230X.html#gae5db6374e630d3d5a5ff4ad15ec241e3", null ],
+    [ "DL_Timer_getCounterMode", "group__DL__TIMER__AM13E230X.html#gad1bbe2a7cc64946ab14ec3e01c06f0d1", null ],
+    [ "DL_Timer_getCounterRepeatMode", "group__DL__TIMER__AM13E230X.html#ga0520dc5ec1cd9fcadf3cd834d0d03828", null ],
+    [ "DL_Timer_getCounterValueAfterEnable", "group__DL__TIMER__AM13E230X.html#ga8fc3d0905978a9e8ff2ef8d32b012de9", null ],
+    [ "DL_Timer_getCounterZeroControl", "group__DL__TIMER__AM13E230X.html#gae34a6d6ee2ccbb06eeb9793897e68cb4", null ],
+    [ "DL_Timer_getDebugReleaseBehavior", "group__DL__TIMER__AM13E230X.html#gab1389df57c4485ee6d803a21d5b895a7", null ],
+    [ "DL_Timer_getEnabledEvents", "group__DL__TIMER__AM13E230X.html#ga412bd9d7622344d3f68b0eecd0803b6d", null ],
+    [ "DL_Timer_getEnabledEventStatus", "group__DL__TIMER__AM13E230X.html#gacbcc7cc4d3e976411da112ed884436d8", null ],
+    [ "DL_Timer_getEnabledInterrupts", "group__DL__TIMER__AM13E230X.html#ga97245b730276c6ec94cf1dabf80ad3d0", null ],
+    [ "DL_Timer_getEnabledInterruptStatus", "group__DL__TIMER__AM13E230X.html#ga63256132a14af86b7532903c51d879ec", null ],
+    [ "DL_Timer_getExternalTriggerEvent", "group__DL__TIMER__AM13E230X.html#ga072ba2017c58a87c67b9bd701c64ca72", null ],
+    [ "DL_Timer_getLoadValue", "group__DL__TIMER__AM13E230X.html#ga09e983b10b264b1f0425ae88b458c86b", null ],
+    [ "DL_Timer_getPendingInterrupt", "group__DL__TIMER__AM13E230X.html#ga605a2267dcd8695932938c655926fd1b", null ],
+    [ "DL_Timer_getRawEventsStatus", "group__DL__TIMER__AM13E230X.html#ga3fed5fde2f420f83f47dd3c06520fe7c", null ],
+    [ "DL_Timer_getRawInterruptStatus", "group__DL__TIMER__AM13E230X.html#ga3c7a85f338f9fd9b5c3419edfe6d3253", null ],
+    [ "DL_Timer_getSecondCompActionDn", "group__DL__TIMER__AM13E230X.html#gafecefd77241993a9dee5fa4ffec5b32b", null ],
+    [ "DL_Timer_getSecondCompActionUp", "group__DL__TIMER__AM13E230X.html#gace7a0d7f925c52ba41fbac7096b01edf", null ],
+    [ "DL_Timer_getSecondCompSrcDn", "group__DL__TIMER__AM13E230X.html#gaf35b6111ef7ee6046d052e116fbc275a", null ],
+    [ "DL_Timer_getSecondCompSrcUp", "group__DL__TIMER__AM13E230X.html#ga1d8379a736df750d20399e43896dbe04", null ],
+    [ "DL_Timer_getTimerCount", "group__DL__TIMER__AM13E230X.html#ga3722f574ae552cde1f9310ad6aafc5ed", null ],
+    [ "DL_Timer_initCaptureCombinedMode", "group__DL__TIMER__AM13E230X.html#ga1183cc42f090a5064b097e8378001f53", null ],
+    [ "DL_Timer_initCaptureMode", "group__DL__TIMER__AM13E230X.html#gab48db4e870d6a9a9ab8f8297c600aac7", null ],
+    [ "DL_Timer_initCompareMode", "group__DL__TIMER__AM13E230X.html#ga019e82f5dc3db42649fd51869237ff06", null ],
+    [ "DL_Timer_initPWMMode", "group__DL__TIMER__AM13E230X.html#ga07fc25cff6e716f607af8b6276e73036", null ],
+    [ "DL_Timer_initTimerMode", "group__DL__TIMER__AM13E230X.html#ga68272d2f890b1e0b8e69a446dad41df5", null ],
+    [ "DL_Timer_isCaptureCompareInputFilterEnabled", "group__DL__TIMER__AM13E230X.html#ga8684e05eadb70eb179f539347d7f6c64", null ],
+    [ "DL_Timer_isClockEnabled", "group__DL__TIMER__AM13E230X.html#ga6b3263fe191dc32b3208956c5627b62c", null ],
+    [ "DL_Timer_isExternalTriggerEnabled", "group__DL__TIMER__AM13E230X.html#ga26947be64700dcc9c0b59ba734f95619", null ],
+    [ "DL_Timer_isPowerEnabled", "group__DL__TIMER__AM13E230X.html#ga59b9083ae7e27c2993cde423acea7959", null ],
+    [ "DL_Timer_isReset", "group__DL__TIMER__AM13E230X.html#ga495477ec5dd1ad9377bf8db3c09d0af1", null ],
+    [ "DL_Timer_isRunning", "group__DL__TIMER__AM13E230X.html#ga91ecfbb99fd514300320e4c8855754f9", null ],
+    [ "DL_Timer_reset", "group__DL__TIMER__AM13E230X.html#gae2cfb69c4bbf68bfdefe449d50c497cc", null ],
+    [ "DL_Timer_resetCounterMode", "group__DL__TIMER__AM13E230X.html#gafa6d8f3917f340dc4bdb4e9692c0b29e", null ],
+    [ "DL_Timer_setCaptCompUpdateMethod", "group__DL__TIMER__AM13E230X.html#gaa95e72dd038916e7f804ae7eb33a5b88", null ],
+    [ "DL_Timer_setCaptureCompareAction", "group__DL__TIMER__AM13E230X.html#ga394430db977bdd71bf6c8be0a0611ab0", null ],
+    [ "DL_Timer_setCaptureCompareCtl", "group__DL__TIMER__AM13E230X.html#gaffa898f0c0977b6f900e009b380ca34a", null ],
+    [ "DL_Timer_setCaptureCompareInput", "group__DL__TIMER__AM13E230X.html#ga3b72bb399d483f0f05a66362c1cfff63", null ],
+    [ "DL_Timer_setCaptureCompareInputFilter", "group__DL__TIMER__AM13E230X.html#ga692b9ca0f147b67f664e4018185487b3", null ],
+    [ "DL_Timer_setCaptureCompareOutCtl", "group__DL__TIMER__AM13E230X.html#gaa26258439bb1197b22b3472c7770951a", null ],
+    [ "DL_Timer_setCaptureCompareValue", "group__DL__TIMER__AM13E230X.html#ga7dfcc39fcb45e035275c3be5f281cc75", null ],
+    [ "DL_Timer_setCCPDirection", "group__DL__TIMER__AM13E230X.html#gace8c6d9c291e56f6a9d089a5b3333640", null ],
+    [ "DL_Timer_setCCPOutputDisabled", "group__DL__TIMER__AM13E230X.html#gaa4fc37e8fa593a5ac69a3d7b5e309e77", null ],
+    [ "DL_Timer_setClockConfig", "group__DL__TIMER__AM13E230X.html#ga48b98b18c015eb190ed4f67550cd8add", null ],
+    [ "DL_Timer_setCoreHaltBehavior", "group__DL__TIMER__AM13E230X.html#ga69cbc2715f58ebf4f648f2e45a4fae37", null ],
+    [ "DL_Timer_setCounterControl", "group__DL__TIMER__AM13E230X.html#ga0e72c0fc8ba72851646663d0c94d2078", null ],
+    [ "DL_Timer_setCounterMode", "group__DL__TIMER__AM13E230X.html#gaebf2f8769c76abb8f1f1c4b90b12c91e", null ],
+    [ "DL_Timer_setCounterRepeatMode", "group__DL__TIMER__AM13E230X.html#ga0266ae676a5188542d0310d0a96cf959", null ],
+    [ "DL_Timer_setCounterValueAfterEnable", "group__DL__TIMER__AM13E230X.html#ga40f2fbc0b5b7e3aea77068846b0ab0ec", null ],
+    [ "DL_Timer_setDebugReleaseBehavior", "group__DL__TIMER__AM13E230X.html#ga334d68385ed4a90da0efebb75db6f662", null ],
+    [ "DL_Timer_setExternalTriggerEvent", "group__DL__TIMER__AM13E230X.html#gaa8886259be30d35df6c27c73bc1b782a", null ],
+    [ "DL_Timer_setLoadValue", "group__DL__TIMER__AM13E230X.html#ga6c949f949d06ebe0087ee10cbfa414a2", null ],
+    [ "DL_Timer_setSecondCompActionDn", "group__DL__TIMER__AM13E230X.html#gab5df0d922c119d7f69012550f0f2cd0a", null ],
+    [ "DL_Timer_setSecondCompActionUp", "group__DL__TIMER__AM13E230X.html#ga7621e10a0edb9ccb7aed4f3b4e0a6aff", null ],
+    [ "DL_Timer_setSecondCompSrcDn", "group__DL__TIMER__AM13E230X.html#ga64e4fc703a7d39f23212534e467780a0", null ],
+    [ "DL_Timer_setSecondCompSrcUp", "group__DL__TIMER__AM13E230X.html#ga6d7e1504f593c38921e7d7c14bad71dc", null ],
+    [ "DL_Timer_setTimerCount", "group__DL__TIMER__AM13E230X.html#gaaa27397db87785bfd41c17e44e11fee3", null ],
+    [ "DL_Timer_startCounter", "group__DL__TIMER__AM13E230X.html#gabce458b8549f86878a22a964f5634b09", null ],
+    [ "DL_Timer_stopCounter", "group__DL__TIMER__AM13E230X.html#ga530c569e5dfa455192837eb73cf21b83", null ]
+];

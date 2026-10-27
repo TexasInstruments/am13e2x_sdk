@@ -1,0 +1,86 @@
+%%{
+    let GPIO = args[0];
+    let content = args[1];
+
+    let common = system.getScript("/common");
+    let soc = system.getScript(`/soc/${common.getSocName()}/drivers`);
+
+    let instances = GPIO.$instances;
+    if (instances.length == 0) return;
+
+    switch(content) {
+        case "Define":
+            printDefine();
+            break;
+        case "Declare":
+            printDeclare();
+            break;
+        default:
+            /* do nothing */
+            return;
+    }
+%%}
+%
+% function printDefine() {
+% let portedGroups = [];
+% let instances = system.modules["/drivers/gpio"].$instances;
+% let pinstances = system.modules["/drivers/gpio/"+soc.getDriverVer("gpio")+"/gpioPin"].$instances;
+% for (let pin in pinstances) {
+%     let pinst = pinstances[pin];
+%     let group = pinst.$ownedBy.$name + "_";
+%     let packagePin = pinst.pin.$solution.packagePinName;
+%     let port = common.getGPIOPortMultiPad(packagePin,pinst,undefined);
+%     /* Used in the event channel define */
+%     let pinID = common.getGPIONumberMultiPad(packagePin,pinst,undefined);
+%     let pinCM = pinst.pin.$solution.devicePinName;
+%     let sameGroupOtherPort = _.filter(pinstances, (pin) => {
+%           return pin.$ownedBy === pinst.$ownedBy &&
+%           common.getGPIOPortMultiPad(pin.pin.$solution.packagePinName,pin,undefined) !== port;});
+%
+%     if(pinst.$ownedBy.port !== "Any" || sameGroupOtherPort.length === 0) {
+%     // specify a specific port per group
+%           if(!portedGroups.includes(group)){
+%               portedGroups.push(group); // allows to only happen once
+%               let portStr = "#define "+group + "PORT";
+%               let portStr2 = "(GPIO"+ port.slice(-1)+")";
+%               let portBaseStr = "#define "+group + "PORT_BASE";
+%               let portBaseStr2 = "(GPIO"+ port.slice(-1)+"_BASE)";
+/* Port definition for Pin Group `pinst.$ownedBy.$name` */
+`portStr.padEnd(40," ")+portStr2.padStart(40," ")`
+`portBaseStr.padEnd(40," ")+portBaseStr2.padStart(40," ")`
+
+/* Defines for `pinst.$name`: `port`.`pinID` with pinCMx `pinCM` on package pin `packagePin` */
+%           } else {
+/* Defines for `pinst.$name`: `port`.`pinID` with pinCMx `pinCM` on package pin `packagePin` */
+%           }
+%     } else {
+%       let portStr = "#define "+group + pinst.$name+"_PORT";
+%       let portStr2 = "(GPIO"+port.slice(-1)+")";
+%       let portBaseStr = "#define "+group + pinst.$name+"_PORT_BASE";
+%       let portBaseStr2 = "(GPIO"+port.slice(-1)+"_BASE)";
+/* Defines for `pinst.$name`: `port`.`pinID` with pinCMx `pinCM` on package pin `packagePin` */
+`portStr.padEnd(60," ")+portStr2.padStart(20," ")`
+`portBaseStr.padEnd(60," ")+portBaseStr2.padStart(20," ")`
+%     }
+%
+%     if(pinst.interruptEn && pinst.direction === "INPUT"){
+%       let pinIIDXStr = "#define " + group + pinst.$name + "_IIDX";
+%       let pinIIDXStr2 = "(DL_GPIO_IIDX_DIO" + parseInt(pinID) + ")";
+`pinIIDXStr.padEnd(60," ") + pinIIDXStr2.padStart(20," ")`
+%     } // if pinst.interruptEn
+%
+%     let pinNumStr = "#define "+group + pinst.$name+"_PIN";
+%     // parse int gets rid of leading 0
+%     let pinNumStr2= "(DL_GPIO_PIN("+parseInt(pinID)+"))";
+`pinNumStr.padEnd(60," ")+pinNumStr2.padStart(20," ")`
+%     let IOMuxStr = "#define "+group + pinst.$name+"_IOMUX";
+%     let IOMuxStr2 = "(IOMUX_PINCM_"+pinCM+")";
+`IOMuxStr.padEnd(60," ")+IOMuxStr2.padStart(20," ")`
+%
+%   } // for let pin in pinstances
+% } // end of function printDefine
+%
+% function printDeclare() {
+% // do nothing, GPIO already part of defines
+% return;
+% }

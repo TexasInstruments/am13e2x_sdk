@@ -1,0 +1,20 @@
+
+export: spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm-export
+build: spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm-build
+clean: spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm-clean
+
+spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm-export: ## export
+	@echo exporting spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm
+	@$(MKDIR) $(IAR_WORKSPACE)/spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm
+	@$(COPY) examples/driverlib/spi/spi_external_loopback_polling/am13e230x_som/m33_nortos/iar_arm/spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm.ewd $(IAR_WORKSPACE)/spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm
+	@$(COPY) examples/driverlib/spi/spi_external_loopback_polling/am13e230x_som/m33_nortos/iar_arm/spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm.ewp $(IAR_WORKSPACE)/spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm
+	@$(COPY) examples/driverlib/spi/spi_external_loopback_polling/am13e230x_som/m33_nortos/iar_arm/spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm.ipcf $(IAR_WORKSPACE)/spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm
+	@$(COPY) examples/driverlib/spi/spi_external_loopback_polling/am13e230x_som/m33_nortos/iar_arm/SysConfig_Generated_Files.ipcf $(IAR_WORKSPACE)/spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm
+
+spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm-build: ## build
+	@$(IAR_CLI) $(IAR_WORKSPACE)/spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm/spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm.ewp -build Debug -varfile tools/iar/TI_AM13E230X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
+	@$(IAR_CLI) $(IAR_WORKSPACE)/spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm/spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm.ewp -build Release -varfile tools/iar/TI_AM13E230X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
+
+spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm-clean: ## clean
+	@$(IAR_CLI) $(IAR_WORKSPACE)/spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm/spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm.ewp -clean Debug -varfile tools/iar/TI_AM13E230X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
+	@$(IAR_CLI) $(IAR_WORKSPACE)/spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm/spi_external_loopback_polling_am13e230x_som_m33_nortos_iar_arm.ewp -clean Release -varfile tools/iar/TI_AM13E230X_SDK_IAR_VARS_$(OS_NAME).custom_argvars

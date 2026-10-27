@@ -1,0 +1,166 @@
+%%{
+    let NONMAIN = system.modules["/bootconfig/nonmain"];
+    let inst = NONMAIN.$static;
+    let common = system.getScript("/common")
+
+    function toHex(value) {
+        return "0x" + value.toString(16).toUpperCase()
+    }
+%%}
+
+/* `common.getTag("AUTO_GENERATED_FILE_HEADER")` */
+
+`common.getTag("LICENSE_TAG", "2024")`
+
+#include "boot_config.h"
+
+/* Bootcode configuration */
+
+PLACE_IN_MEMORY(".BCRConfig")
+const bcUserCfg_t BCRConfig =
+{
+    .BCR_CONFIG_ID          = BC_CFG_ID,
+    .DEBUG_ACCESS           = `inst.debugAccessEnable`,
+    .SWDP_MODE              = `inst.swdEnable ? "BC_CFG_SW_DP_EN" : "BC_CFG_SW_DP_DIS"`,
+    .BSL_PIN_INVOKE         = `inst.bslInvokePinCheck ? "BC_CFG_BSL_PIN_INVOKE_EN" : "BC_CFG_BSL_PIN_INVOKE_DIS"`,
+    .DEBUG_HOLD             = `inst.debugHold ? "BC_CFG_DEBUG_HOLD_EN" : "BC_CFG_DEBUG_HOLD_DIS"`,
+    .CSC_EXISTS             = `inst.cscExists ? "BC_CFG_CSC_EN" : "BC_CFG_CSC_DIS"`,
+    .FLASH_BANK_SWAP_POLICY = `inst.flashBankSwap ? "BC_CFG_FLASH_BANK_SWAP_POLICY_EN" : "BC_CFG_FLASH_BANK_SWAP_POLICY_DIS"`,
+    .FAST_BOOT_MODE         = `inst.fastBootMode ? "BC_CFG_FAST_BOOT_EN" : "BC_CFG_FAST_BOOT_DIS"`,
+
+    .SERVICES = {
+        .BOOTLOADER_MODE    = `inst.bslMode ? "BC_CFG_BOOTLOADER_MODE_EN" : "BC_CFG_BOOTLOADER_MODE_DIS"`,
+        .MASS_ERASE_MODE    = `inst.massEraseMode`,
+        .FACTORY_RESET_MODE = `inst.factoryResetMode`,
+    },
+
+    .PASSWORDS = {
+        .MASS_ERASE = {
+            `toHex(inst.massErasePW0)`, `toHex(inst.massErasePW1)`, `toHex(inst.massErasePW2)`, `toHex(inst.massErasePW3)`,
+        },
+        .RSVD_MASS_ERASE = {
+            0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        },
+        .FACTORY_RESET = {
+            `toHex(inst.factoryResetPW0)`, `toHex(inst.factoryResetPW1)`, `toHex(inst.factoryResetPW2)`, `toHex(inst.factoryResetPW3)`,
+        },
+        .RSVD_FACTORY_RESET = {
+            0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        },
+        .DEBUG_LOCK = {
+            `toHex(inst.debugLockPW0)`, `toHex(inst.debugLockPW1)`, `toHex(inst.debugLockPW2)`, `toHex(inst.debugLockPW3)`,
+        },
+        .RSVD_DEBUG_LOCK = {
+            0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        },
+        .RSVD_PSWD = {
+            0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+            0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+            0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+            0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        }
+    },
+
+    .SECURE_BOOT_MODE           = `inst.secureBootMode`,
+    .BC_RESERVED_0              = 0xFFFF,
+    .USER_SECURE_APP_START_ADDR = `toHex(inst.appAuthStartAddress)`,
+    .USER_SECURE_APP_LENGTH     = `toHex(inst.appAuthLength)`,
+    .USER_SECURE_APP_HASH       = {
+%    if(inst.secureBootMode == "BC_CFG_SECURE_BOOT_HASH_EN") {
+        `toHex(inst.appHash0)`, `toHex(inst.appHash1)`, `toHex(inst.appHash2)`, `toHex(inst.appHash3)`,
+        `toHex(inst.appHash4)`, `toHex(inst.appHash5)`, `toHex(inst.appHash6)`, `toHex(inst.appHash7)`
+%   } else if(inst.secureBootMode == "BC_CFG_SECURE_BOOT_CRC_EN") {
+        `toHex(inst.appAuthCRCValue)`, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+%   } else {
+        0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+        0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+%   }
+    },
+
+    .GSC_CONFIGS = {
+        .BANK0_NM_USER_CONFIG   = `inst.nonMainWriteProtection`,
+        .BC_RESERVED_1          = 0xFFFF,
+        .BANK0 = {
+            .WRITE_ERASE_PROTECTION_A = `toHex(inst.bank0WriteEraseProtectionA)`,
+            .WRITE_ERASE_PROTECTION_B = `toHex(inst.bank0WriteEraseProtectionB)`,
+            .reserved1                = 0xFFFFFFFF,
+            .reserved2                = 0xFFFFFFFF,
+            .PRIVILEGE_PROTECTION_A   = `toHex(inst.bank0PrivilegeProtectionA)`,
+            .PRIVILEGE_PROTECTION_B   = `toHex(inst.bank0PrivilegeProtectionB)`,
+            .reserved3                = 0xFFFFFFFF
+        },
+        .BANK1 = {
+            .WRITE_ERASE_PROTECTION_A = `toHex(inst.bank1WriteEraseProtectionA)`,
+            .WRITE_ERASE_PROTECTION_B = `toHex(inst.bank1WriteEraseProtectionB)`,
+            .reserved1                = 0xFFFFFFFF,
+            .reserved2                = 0xFFFFFFFF,
+            .PRIVILEGE_PROTECTION_A   = `toHex(inst.bank1PrivilegeProtectionA)`,
+            .PRIVILEGE_PROTECTION_B   = `toHex(inst.bank1PrivilegeProtectionB)`,
+            .reserved3                = 0xFFFFFFFF
+        },
+    },
+    .BC_RESERVED_2 = {
+            0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
+    },
+    .SYSPLL_CONFIG              = `inst.syspllConfig`,
+    .SYSPLL_CONFIG_QDIV         = `toHex(inst.syspllConfigQDiv)`,
+    .SYSPLL_CONFIG_RDIV         = `toHex(inst.syspllConfigRDiv)`,
+    .SYSPLL_SOURCE              = `inst.syspllSource`,
+    .SYSPLL_SETTLING_TIME       = `toHex(inst.syspllSettlingTime)`,
+    .XTAL_STARTUP_MONITOR_TIME  = `toHex(inst.xtalStartupMonitorTime)`,
+    .BC_RESERVED_3 = {
+        0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
+        0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF
+    },
+
+    .CRC = `toHex(inst.bootCRC)`
+};
+
+/* Bootloader configuration */
+
+PLACE_IN_MEMORY(".BSLConfig")
+const blUserCfg_t BSLConfig =
+{
+    .BSL_CONFIG_ID = BL_CFG_ID,
+
+    .BLINTERFACE_PINS = {
+        .UART_RXD_pad_num       = `toHex(inst.uartRXPadNum)`,
+        .UART_RXD_PF_mux_sel    = `toHex(inst.uartRXMux)`,
+        .UART_TXD_pad_num       = `toHex(inst.uartTXPadNum)`,
+        .UART_TXD_PF_mux_sel    = `toHex(inst.uartTXMux)`,
+
+        .I2C_SDA_pad_num        = `toHex(inst.i2cSDAPadNum)`,
+        .I2C_SDA_PF_mux_sel     = `toHex(inst.i2cSDAMux)`,
+        .I2C_SCL_pad_num        = `toHex(inst.i2cSCLPadNum)`,
+        .I2C_SCL_PF_mux_sel     = `toHex(inst.i2cSCLMux)`,
+
+        .MCAN_RX_pad_num        = `toHex(inst.mcanRXPadNum)`,
+        .MCAN_RX_PF_mux_sel     = `toHex(inst.mcanRXMux)`,
+        .MCAN_TX_pad_num        = `toHex(inst.mcanTXPadNum)`,
+        .MCAN_TX_PF_mux_sel     = `toHex(inst.mcanTXMux)`
+    },
+
+    .BSLPIN_INVOKE = {
+        .Pin_data_0 = `toHex(inst.bslInvokePinData0)`,
+        .Pin_data_1 = `toHex(inst.bslInvokePinData1)`
+    },
+
+    .READOUT = `inst.bslEnableReadOut ? "BL_CFG_READBACK_EN" : "BL_CFG_READBACK_DIS"`,
+
+    .PASSWORD = {
+        `toHex(inst.bslPW0)`, `toHex(inst.bslPW1)`, `toHex(inst.bslPW2)`, `toHex(inst.bslPW3)`,
+        `toHex(inst.bslPW4)`, `toHex(inst.bslPW5)`, `toHex(inst.bslPW6)`, `toHex(inst.bslPW7)`
+    },
+
+    .APP_REV_POINTER        = (uint32_t *)`toHex(inst.appRevPointer)`,
+    .SECURITY_ALERT_LEVEL   = `inst.bslSecurityConfig`,
+    .UART_BAUD_RATE         = `inst.uartBaudRate`,
+    .I2C_SLAVE_ADDR         = `toHex(inst.i2cSlaveAddress)`,
+    .RESERVED = {
+        0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,
+        0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF
+    },
+
+    .CRC = `toHex(inst.bslCRC)`
+};

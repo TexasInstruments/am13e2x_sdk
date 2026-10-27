@@ -1,0 +1,81 @@
+%%{
+
+/*
+ *  ======== dl_crcp_config.c.xdt ========
+ */
+    let CRCP = args[0];
+    let content = args[1];
+
+    /* get Common /driverlib utility functions */
+    let common = system.getScript("/common");
+    common.getTag("LICENSE_TAG", "2024");
+
+    /* shorthand names for some common references in template below */
+    let instances = CRCP.$instances;
+    if (instances.length == 0) return;
+    let stat = instances[0];
+
+
+    switch(content){
+        case "Call":
+            printCall();
+            break;
+        case "Reset":
+            printReset();
+            break;
+        case "Power":
+            printPower();
+            break;
+        case "GPIO":
+            printGPIO();
+            break;
+        case "Function":
+            printFunction();
+            break;
+        default:
+            /* do nothing */
+            return;
+            break;
+    }
+%%}
+%
+% function printCall(){
+    SYSCFG_DL_CRCP_init();
+% }
+%
+% function printReset(){
+    DL_CRCP_reset(CRC);
+% }
+% function printPower(){
+    DL_CRCP_enablePower(CRC);
+% }
+%
+% function printGPIO(){
+%       /* all of these are defined in the header */
+%       // No need to initialize GPIOs for CRCP functionality
+% }
+%
+% /* Main Function */
+% function printFunction(){
+SYSCONFIG_WEAK void SYSCFG_DL_CRCP_init(void)
+{
+% if(stat.polynomial.slice(14) == "CUSTOM"){
+     DL_CRCP_setPolynomial(CRC, CUSTOM_POLY);
+% }
+% else{
+     DL_CRCP_setPolynomial(CRC, DL_CRCP_CRCPOLY_POLYNOMIAL_`stat.polynomial.slice(0,2)`_`stat.polynomial.slice(14)`);
+% }
+% let byteswapVar;
+% byteswapVar = (stat.byteswap) ? "ENABLED" : "DISABLED";
+     DL_CRCP_init(CRC, DL_CRCP_POLYNOMIAL_SIZE_`stat.polynomial.slice(0,2)`, DL_CRCP_BIT_`stat.bitReverse`,
+         DL_CRCP_INPUT_ENDIANESS_`stat.endianness`, DL_CRCP_OUTPUT_BYTESWAP_`byteswapVar`);
+
+% if(stat.polynomial.slice(0,2) === "32"){
+     DL_CRCP_setSeed32(CRC, CRCP_SEED);
+%}else{
+     DL_CRCP_setSeed16(CRC, CRCP_SEED);
+%}
+}
+%
+%
+% } // printFunction()

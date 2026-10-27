@@ -1,0 +1,343 @@
+% /*
+%  * Copyright (c) 2025 Texas Instruments Incorporated - http://www.ti.com
+%  * All rights reserved.
+%  *
+%  * Redistribution and use in source and binary forms, with or without
+%  * modification, are permitted provided that the following conditions
+%  * are met:
+%  *
+%  * *  Redistributions of source code must retain the above copyright
+%  *    notice, this list of conditions and the following disclaimer.
+%  *
+%  * *  Redistributions in binary form must reproduce the above copyright
+%  *    notice, this list of conditions and the following disclaimer in the
+%  *    documentation and/or other materials provided with the distribution.
+%  *
+%  * *  Neither the name of Texas Instruments Incorporated nor the names of
+%  *    its contributors may be used to endorse or promote products derived
+%  *    from this software without specific prior written permission.
+%  *
+%  * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+%  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+%  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+%  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+%  * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+%  * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+%  * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+%  * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+%  * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+%  * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+%  * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+%  */
+% const mcanModule = system.modules["/drivers/mcan"];
+% const mcan_ram_max_size_bytes = 1024;
+%
+% /* Element sizes in bytes for different configurations */
+% const elemSizeMap = {
+%     "DL_MCAN_ELEM_SIZE_8BYTES": 16,
+%     "DL_MCAN_ELEM_SIZE_12BYTES": 20,
+%     "DL_MCAN_ELEM_SIZE_16BYTES": 24,
+%     "DL_MCAN_ELEM_SIZE_20BYTES": 28,
+%     "DL_MCAN_ELEM_SIZE_24BYTES": 32,
+%     "DL_MCAN_ELEM_SIZE_32BYTES": 40,
+%     "DL_MCAN_ELEM_SIZE_48BYTES": 56,
+%     "DL_MCAN_ELEM_SIZE_64BYTES": 72,
+% };
+% const STD_FILTER_ELEM_SIZE = 4;
+% const EXT_FILTER_ELEM_SIZE = 8;
+% const TX_EVENT_ELEM_SIZE = 8;
+%
+% /* Get element size display name - shows total element size (data + 8 byte header) */
+% function getElemSizeDisplay(elemSize) {
+%     let totalSize = elemSizeMap[elemSize];
+%     if (totalSize) {
+%         let dataSize = totalSize - 8;  /* Subtract 8 byte header */
+%         return totalSize + " bytes (" + dataSize + " data + 8 hdr)";
+%     }
+%     return elemSize;
+% }
+%
+% function getMsgRamSections(inst) {
+%     let sections = [];
+%     if (inst.lss > 0) {
+%         sections.push({
+%             name: "Std ID Filters",
+%             start: inst.flssa,
+%             size: inst.lss * STD_FILTER_ELEM_SIZE,
+%             elements: inst.lss
+%         });
+%     }
+%     if (inst.lse > 0) {
+%         sections.push({
+%             name: "Ext ID Filters",
+%             start: inst.flesa,
+%             size: inst.lse * EXT_FILTER_ELEM_SIZE,
+%             elements: inst.lse
+%         });
+%     }
+%     if (inst.txBufNum > 0 || inst.txFIFOSize > 0) {
+%         let numElems = inst.txBufNum + inst.txFIFOSize;
+%         sections.push({
+%             name: "TX Buffers",
+%             start: inst.txStartAddr,
+%             size: numElems * (elemSizeMap[inst.txBufElemSize] || 72),
+%             elements: numElems
+%         });
+%     }
+%     if (inst.txEventFIFOSize > 0) {
+%         sections.push({
+%             name: "TX Event FIFO",
+%             start: inst.txEventFIFOStartAddr,
+%             size: inst.txEventFIFOSize * TX_EVENT_ELEM_SIZE,
+%             elements: inst.txEventFIFOSize
+%         });
+%     }
+%     if (inst.rxFIFO0size > 0) {
+%         sections.push({
+%             name: "RX FIFO 0",
+%             start: inst.rxFIFO0startAddr,
+%             size: inst.rxFIFO0size * (elemSizeMap[inst.rxFIFO0ElemSize] || 72),
+%             elements: inst.rxFIFO0size
+%         });
+%     }
+%     if (inst.rxFIFO1size > 0) {
+%         sections.push({
+%             name: "RX FIFO 1",
+%             start: inst.rxFIFO1startAddr,
+%             size: inst.rxFIFO1size * (elemSizeMap[inst.rxFIFO1ElemSize] || 72),
+%             elements: inst.rxFIFO1size
+%         });
+%     }
+%     /* RX Buffer - only add if filters are configured to use it */
+%     /* Filter element config "111" means "Store into Rx Buffer or as debug message" */
+%     let rxBufUsed = (inst.stdFiltElem === "111" || inst.extFiltElem === "111");
+%     if (rxBufUsed) {
+%         sections.push({
+%             name: "RX Buffer",
+%             start: inst.rxBufStartAddr,
+%             size: elemSizeMap[inst.rxBufElemSize] || 72,
+%             elements: 1
+%         });
+%     }
+%     sections.sort((a, b) => a.start - b.start);
+%     return sections;
+% }
+%
+% function checkOverlaps(sections) {
+%     let overlaps = [];
+%     for (let i = 0; i < sections.length; i++) {
+%         for (let j = i + 1; j < sections.length; j++) {
+%             let a = sections[i];
+%             let b = sections[j];
+%             let aEnd = a.start + a.size;
+%             let bEnd = b.start + b.size;
+%             if (a.start < bEnd && b.start < aEnd) {
+%                 overlaps.push({
+%                     section1: a.name,
+%                     section2: b.name,
+%                     overlapStart: Math.max(a.start, b.start),
+%                     overlapEnd: Math.min(aEnd, bEnd)
+%                 });
+%             }
+%         }
+%     }
+%     return overlaps;
+% }
+%
+% /* Format frequency with appropriate unit */
+% function formatFreq(freqHz) {
+%     if (freqHz >= 1000000) {
+%         return (freqHz / 1000000).toFixed(2) + " MHz";
+%     } else if (freqHz >= 1000) {
+%         return (freqHz / 1000).toFixed(2) + " kHz";
+%     }
+%     return freqHz + " Hz";
+% }
+%
+% /* Format bit rate */
+% function formatBitRate(kbps) {
+%     if (kbps >= 1000) {
+%         return (kbps / 1000).toFixed(2) + " Mbps";
+%     }
+%     return kbps.toFixed(2) + " kbps";
+% }
+%
+% if (mcanModule) {
+%     for (let inst of mcanModule.$instances) {
+%         let sections = getMsgRamSections(inst);
+%         let overlaps = checkOverlaps(sections);
+%         let totalUsed = sections.reduce((sum, s) => sum + s.size, 0);
+%         let usagePercent = ((totalUsed / mcan_ram_max_size_bytes) * 100).toFixed(1);
+%         let freeSpace = mcan_ram_max_size_bytes - totalUsed;
+# **`inst.$name`** - MCAN Configuration Summary
+
+---
+
+## Protocol Configuration
+
+| Parameter | Value |
+|-----------|-------|
+| **CAN FD Mode** | `inst.fdMode ? "Enabled" : "Disabled"` |
+| **Bit Rate Switching (BRS)** | `inst.brsEnable ? "Enabled" : "Disabled"` |
+| **Loopback Mode** | `inst.loopbackMode === "disabled" ? "Disabled" : (inst.loopbackMode === "external" ? "External" : "Internal")` |
+| **Transmit Pause** | `inst.txpEnable ? "Enabled" : "Disabled"` |
+| **Auto Retransmission** | `inst.darEnable ? "Disabled (Single Shot)" : "Enabled"` |
+| **Protocol Exception Handling** | `inst.pxhddisable ? "Enabled" : "Disabled"` |
+| **Edge Filtering** | `inst.efbi ? "Enabled" : "Disabled"` |
+| **TDC (Transmitter Delay Compensation)** | `inst.tdcEnable ? "Enabled" : "Disabled"` |
+
+---
+
+## Clock Configuration
+
+| Parameter | Value |
+|-----------|-------|
+| **CAN_CLK Frequency** | `formatFreq(inst.can_clk_freq)` |
+| **CAN_CLK Divider** | `inst.can_clk_freq_div.replace("DL_MCAN_CLOCK_DIVIDE_", "÷")` |
+| **MCAN Frequency** | `formatFreq(inst.mcan_freq)` |
+
+---
+
+## Nominal Bit Timing (NBT) - Arbitration Phase
+
+| Parameter | Value |
+|-----------|-------|
+| **Desired Bit Rate** | `inst.desiredNomRate` kbps |
+% if (inst.useCalcNomVal) {
+| **Actual Bit Rate** | `formatBitRate(inst.nomBitRate)` |
+| **Baud Rate Prescaler (NBRP)** | `inst.nomRatePrescalar_calc` |
+| **Time Seg 1 (NTSEG1)** | `inst.nomTimeSeg1_calc` Tq |
+| **Time Seg 2 (NTSEG2)** | `inst.nomTimeSeg2_calc` Tq |
+| **Sync Jump Width (NSJW)** | `inst.nomSynchJumpWidth_calc` Tq |
+| **Sample Point** | `inst.nomSamplePoint.toFixed(1)`% |
+% } else {
+| **Baud Rate Prescaler (NBRP)** | `inst.nomRatePrescalar_manual` (manual) |
+| **Time Seg 1 (NTSEG1)** | `inst.nomTimeSeg1_manual` Tq (manual) |
+| **Time Seg 2 (NTSEG2)** | `inst.nomTimeSeg2_manual` Tq (manual) |
+| **Sync Jump Width (NSJW)** | `inst.nomSynchJumpWidth_manual` Tq (manual) |
+% }
+| **Desired Sample Point** | `inst.spPercent`% |
+
+% if (inst.fdMode && inst.brsEnable) {
+---
+
+## Data Bit Timing (DBT) - Data Phase (CAN FD)
+
+| Parameter | Value |
+|-----------|-------|
+| **Desired Bit Rate** | `inst.desiredDataRate` Mbps |
+% if (inst.useCalcDataVal) {
+| **Actual Bit Rate** | `formatBitRate(inst.dataBitRate)` |
+| **Baud Rate Prescaler (DBRP)** | `inst.dataRatePrescalar_calc` |
+| **Time Seg 1 (DTSEG1)** | `inst.dataTimeSeg1_calc` Tq |
+| **Time Seg 2 (DTSEG2)** | `inst.dataTimeSeg2_calc` Tq |
+| **Sync Jump Width (DSJW)** | `inst.dataSynchJumpWidth_calc` Tq |
+| **Sample Point** | `inst.dataSamplePoint.toFixed(1)`% |
+% } else {
+| **Baud Rate Prescaler (DBRP)** | `inst.dataRatePrescalar_manual` (manual) |
+| **Time Seg 1 (DTSEG1)** | `inst.dataTimeSeg1_manual` Tq (manual) |
+| **Time Seg 2 (DTSEG2)** | `inst.dataTimeSeg2_manual` Tq (manual) |
+| **Sync Jump Width (DSJW)** | `inst.dataSynchJumpWidth_manual` Tq (manual) |
+% }
+
+% if (inst.tdcEnable) {
+### TDC Configuration
+| Parameter | Value |
+|-----------|-------|
+| **TDC Filter Window (TDCF)** | `inst.tdcConfig_tdcf` cycles |
+| **TDC Offset (TDCO)** | `inst.tdcConfig_tdco` cycles |
+% }
+% }
+
+---
+
+## Message RAM Summary
+
+**Total RAM:** `mcan_ram_max_size_bytes` bytes | **Used:** `totalUsed` bytes (`usagePercent`%) | **Free:** `freeSpace` bytes
+
+### RAM Section Allocation
+
+| Section | Start Addr | End Addr | Size | Elements | Element Size |
+|---------|------------|----------|------|----------|--------------|
+% for (let section of sections) {
+%     let endAddr = section.start + section.size;
+%     let elemSize = "-";
+%     if (section.name === "Std ID Filters") elemSize = "4 bytes";
+%     else if (section.name === "Ext ID Filters") elemSize = "8 bytes";
+%     else if (section.name === "TX Event FIFO") elemSize = "8 bytes";
+%     else if (section.name === "TX Buffers") elemSize = getElemSizeDisplay(inst.txBufElemSize);
+%     else if (section.name === "RX FIFO 0") elemSize = getElemSizeDisplay(inst.rxFIFO0ElemSize);
+%     else if (section.name === "RX FIFO 1") elemSize = getElemSizeDisplay(inst.rxFIFO1ElemSize);
+%     else if (section.name === "RX Buffer") elemSize = getElemSizeDisplay(inst.rxBufElemSize);
+| `section.name` | 0x`section.start.toString(16).toUpperCase().padStart(3, '0')` | 0x`endAddr.toString(16).toUpperCase().padStart(3, '0')` | `section.size` bytes | `section.elements` | `elemSize` |
+% }
+
+% if (overlaps.length > 0) {
+### ⚠️ **WARNING: Overlapping Sections Detected!**
+
+% for (let overlap of overlaps) {
+- **`overlap.section1`** overlaps with **`overlap.section2`** (0x`overlap.overlapStart.toString(16).toUpperCase()` - 0x`overlap.overlapEnd.toString(16).toUpperCase()`)
+% }
+% } else {
+✅ **No overlapping sections detected.**
+% }
+
+% if (totalUsed > mcan_ram_max_size_bytes) {
+### ⚠️ **WARNING: RAM Overflow!**
+
+Total used (`totalUsed` bytes) exceeds available RAM (`mcan_ram_max_size_bytes` bytes) by **`totalUsed - mcan_ram_max_size_bytes`** bytes!
+% }
+
+---
+
+## Filter Configuration
+
+### Standard ID Filter
+| Parameter | Value |
+|-----------|-------|
+| **Number of Filters** | `inst.lss` |
+| **Start Address** | 0x`inst.flssa.toString(16).toUpperCase().padStart(3, '0')` |
+| **Filter Element Config** | `inst.stdFiltElem === "000" ? "Disabled" : inst.stdFiltElem` |
+
+### Extended ID Filter
+| Parameter | Value |
+|-----------|-------|
+| **Number of Filters** | `inst.lse` |
+| **Start Address** | 0x`inst.flesa.toString(16).toUpperCase().padStart(3, '0')` |
+| **Filter Element Config** | `inst.extFiltElem === "000" ? "Disabled" : inst.extFiltElem` |
+
+---
+
+## TX Configuration
+
+| Parameter | Value |
+|-----------|-------|
+| **Dedicated TX Buffers** | `inst.txBufNum` |
+| **TX FIFO Elements** | `inst.txFIFOSize` |
+| **TX Buffer Mode** | `inst.txBufMode === "0" ? "FIFO" : "Queue"` |
+| **TX Element Size** | `getElemSizeDisplay(inst.txBufElemSize)` |
+| **TX Event FIFO Size** | `inst.txEventFIFOSize` |
+| **TX Event FIFO Watermark** | `inst.txEventFIFOWaterMark` |
+
+---
+
+## RX Configuration
+
+| Parameter | Value |
+|-----------|-------|
+| **RX FIFO 0 Elements** | `inst.rxFIFO0size` |
+| **RX FIFO 0 Element Size** | `getElemSizeDisplay(inst.rxFIFO0ElemSize)` |
+| **RX FIFO 0 Watermark** | `inst.rxFIFO0waterMark` |
+| **RX FIFO 0 Mode** | `inst.rxFIFO0OpMode === "0" ? "Blocking" : "Overwrite"` |
+| **RX FIFO 1 Elements** | `inst.rxFIFO1size` |
+| **RX FIFO 1 Element Size** | `getElemSizeDisplay(inst.rxFIFO1ElemSize)` |
+| **RX FIFO 1 Watermark** | `inst.rxFIFO1waterMark` |
+| **RX FIFO 1 Mode** | `inst.rxFIFO1OpMode === "0" ? "Blocking" : "Overwrite"` |
+| **RX Buffer Element Size** | `getElemSizeDisplay(inst.rxBufElemSize)` |
+
+---
+
+%     }
+% } else {
+**No MCAN instances configured.**
+% }

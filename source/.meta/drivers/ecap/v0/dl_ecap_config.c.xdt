@@ -1,0 +1,114 @@
+%%{
+    let ECAP = args[0];
+    let content = args[1];
+
+    let Common = system.getScript("/common");
+
+    let instances = ECAP.$instances;
+    if (instances.length == 0) return;
+
+    switch(content){
+        case "Call":
+            printCall();
+            break;
+        case "Reset":
+            printReset();
+            break;
+        case "Power":
+            printPower();
+            break;
+        case "Pinmux":
+            printPinmux();
+            break;
+        case "Function":
+            printFunction();
+            break;
+        default:
+            /* do nothing */
+            return;
+            break;
+    }
+%%}
+%
+% function printCall(){
+%   for (let inst of instances) {
+    SYSCFG_DL_`inst.$name`_init();
+%   }
+% }
+% function printReset(){
+%   for (let inst of instances) {
+    DL_SYSCTL_resetPeripheral(DL_SYSCTL_RESET_`inst.ecapBase`);
+%   }
+% }
+% function printPower(){
+%   for (let inst of instances) {
+    DL_SYSCTL_enablePower(DL_SYSCTL_PWREN_`inst.ecapBase`);
+%   }
+% }
+%
+% function printPinmux(){
+% } // printPinmux
+%
+% /* Main Function */
+% function printFunction(){
+%   for (let inst of instances) {
+%       let instName = inst.$name;
+
+static const DL_ECAP_Config g`instName`Config = {
+    .modeSelect = DL_ECAP_OPERATING_MODE_`inst.ecapMode`,
+%       if(inst.ecapMode == "CAPTURE") {
+    .captureModeConfig =
+    {
+        .input                              = `inst.ecapInput`,
+        .prescalerValue                     = `inst.eventPrescaler`,
+        .continouousOrOneShot               = `inst.captureMode`,
+        .wrapOrStopAtEvent                  = `inst.eventStop`,
+        .enableCounterResetOnCaptureEvent1  = `inst.counterResetOnEvent.includes("DL_ECAP_EVENT_1")`,
+        .enableCounterResetOnCaptureEvent2  = `inst.counterResetOnEvent.includes("DL_ECAP_EVENT_2")`,
+        .enableCounterResetOnCaptureEvent3  = `inst.counterResetOnEvent.includes("DL_ECAP_EVENT_3")`,
+        .enableCounterResetOnCaptureEvent4  = `inst.counterResetOnEvent.includes("DL_ECAP_EVENT_4")`,
+        .captureEvent1Polarity              = `inst.event1Polarity`,
+        .captureEvent2Polarity              = `inst.event2Polarity`,
+        .captureEvent3Polarity              = `inst.event3Polarity`,
+        .captureEvent4Polarity              = `inst.event4Polarity`,
+        .resetCounter                       = `inst.resetCounters`,
+        .reArm                              = `inst.reArm`
+    },
+%       }
+%       else {
+    .apwmModeConfig =
+    {
+        .compareCount  = `inst.apwmCompare`,
+        .periodCount   = `inst.apwmPeriod `,
+        .polarity      = `inst.apwmPolarity`
+    },
+%       }
+    .syncConfig =
+    {
+        .ecapSyncInSel     = `inst.syncInPulseSource`,
+        .phaseShiftCount   = `inst.phaseShiftCount`,
+        .syncOutSelect     = `inst.syncOutMode`,
+        .enableLoadCounter = `inst.enableLoadCounter`
+        //todo loadCounter in js file unused
+    },
+    .interruptsConfig =
+    {
+%       if(inst.ecapMode == "CAPTURE") {
+        .interruptSourceEnableMask = `inst.interruptSourceCapture.length > 0 ? inst.interruptSourceCapture.join(" | ") : 0`,
+%       }
+%       else {
+        .interruptSourceEnableMask = `inst.interruptSourceAPWM.length > 0 ? inst.interruptSourceAPWM.join(" | ") : 0`,
+%       }
+        .dmaEventSelect            = `inst.dmaSource`
+    },
+    .emulationMode  = `inst.emulationMode`
+};
+
+SYSCONFIG_WEAK void SYSCFG_DL_`instName`_init(void){
+    DL_ECAP_init(`instName`_INST, (DL_ECAP_Config *)&g`instName`Config);
+}
+
+%   } // for i < instances.length
+%
+%
+% } // printFunction()

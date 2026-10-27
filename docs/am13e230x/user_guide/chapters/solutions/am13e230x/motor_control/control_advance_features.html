@@ -1,0 +1,950 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Features &mdash; AM13E230X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/ti-logo.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../../../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Motor Parameter Tuning" href="control_motor_tuning.html" />
+    <link rel="prev" title="Hall Sensor Calibration" href="hall_sensor_calibration.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            AM13E230X SDK User Guide v26.02.00
+              <img src="../../../../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../solutions.html">Solutions</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../solutions.html#overview">Overview</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="solutions_motor_control.html">Solutions - Motor Control</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="control_algorithms.html">Control Algorithms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="motor_control_architecture.html">Motor Control Architecture</a></li>
+<li class="toctree-l4"><a class="reference internal" href="solutions_motor_control.html#examples">Examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../doxybook2-md-files/index_groups.html">API Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">AM13E230X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../solutions.html">Solutions</a></li>
+          <li class="breadcrumb-item"><a href="solutions_motor_control.html">Solutions - Motor Control</a></li>
+          <li class="breadcrumb-item"><a href="control_algorithms.html">Control Algorithms</a></li>
+      <li class="breadcrumb-item active">Advanced Features</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="advanced-features">
+<h1>Advanced Features<a class="headerlink" href="#advanced-features" title="Link to this heading"></a></h1>
+<p>This section describes optional algorithms that improve performance, efficiency, and operating
+range during steady-state closed-loop operation. These features are independent of the startup
+sequence and can be enabled or disabled at runtime.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Algorithm</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="#field-weakening-fwc"><span class="xref myst">Field Weakening (FWC)</span></a></p></td>
+<td><p>Extends operating speed above base speed by reducing d-axis flux</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mtpa-maximum-torque-per-ampere"><span class="xref myst">MTPA</span></a></p></td>
+<td><p>Maximises torque output per ampere for IPM motors</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#dead-time-compensation"><span class="xref myst">Dead-Time Compensation</span></a></p></td>
+<td><p>Corrects inverter voltage distortion due to dead-time</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#esmo-extended-sliding-mode-observer"><span class="xref myst">ESMO</span></a></p></td>
+<td><p>Sliding mode back-EMF observer for sensorless angle estimation</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fast-observer-flux-angle-speed-torque"><span class="xref myst">FAST Observer</span></a></p></td>
+<td><p>TI proprietary sensorless observer providing high-accuracy angle, speed, and torque estimation</p></td>
+</tr>
+</tbody>
+</table>
+<hr class="docutils" />
+<section id="field-weakening-fwc">
+<h2>Field Weakening (FWC)<a class="headerlink" href="#field-weakening-fwc" title="Link to this heading"></a></h2>
+<p>Field Weakening Control (FWC) allows the motor to operate above its base speed by injecting
+a negative d-axis current to reduce the rotor flux linkage. This reduces the back-EMF and
+allows the inverter to maintain voltage control at speeds where the back-EMF would otherwise
+saturate the voltage output.</p>
+<section id="how-it-works">
+<h3>How It Works<a class="headerlink" href="#how-it-works" title="Link to this heading"></a></h3>
+<p>The FWC algorithm uses a PI controller that monitors the output voltage magnitude <code class="docutils literal notranslate"><span class="pre">|Vs|</span></code> and
+compares it against the reference <code class="docutils literal notranslate"><span class="pre">VsRef_pu</span></code>. When <code class="docutils literal notranslate"><span class="pre">|Vs|</span></code> approaches the limit, the PI
+controller generates a negative d-axis current reference (field weakening angle) to reduce
+the flux:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>angleFWC_rad = PI_controller(VsRef_pu - |Vs|)
+Id_ref = Id_MTPA + Id_FWC(angleFWC_rad)
+</pre></div>
+</div>
+<p>The FWC PI controller output is clamped between <code class="docutils literal notranslate"><span class="pre">USER_M1_FWC_MIN_ANGLE_RAD</span></code> (0°, no
+weakening) and <code class="docutils literal notranslate"><span class="pre">USER_M1_FWC_MAX_ANGLE_RAD</span></code> (typically −15°, maximum weakening).</p>
+<p>The FWC PI controller object is embedded in the <code class="docutils literal notranslate"><span class="pre">MOTOR_Vars_t</span></code> structure:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In motor_common.h */</span>
+<span class="n">PI_Obj</span><span class="w"> </span><span class="n">pi_fwc</span><span class="p">;</span><span class="w">  </span><span class="cm">/* Field weakening PI controller object — motorVars_M1.pi_fwc */</span>
+</pre></div>
+</div>
+</section>
+<section id="when-to-use">
+<h3>When to Use<a class="headerlink" href="#when-to-use" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>When the application requires operation above the motor’s base speed (constant-power region).</p></li>
+<li><p>Fan and pump loads where speed range beyond rated speed is needed.</p></li>
+<li><p>Applications with a wide DC bus voltage range where the effective base speed varies.</p></li>
+</ul>
+</section>
+<section id="configuration">
+<h3>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h3>
+<p>FWC parameters are defined in <code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code> and applied in <code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* user_mtr1.h — FWC PI controller gains and angle limits */</span>
+<span class="cp">#define USER_M1_FWC_KP            (0.0225f)   </span><span class="cm">/* FWC proportional gain */</span>
+<span class="cp">#define USER_M1_FWC_KI            (0.00225f)  </span><span class="cm">/* FWC integral gain */</span>
+<span class="cp">#define USER_M1_FWC_MAX_ANGLE     (-15.0f)    </span><span class="cm">/* Maximum field weakening angle (degrees) */</span>
+<span class="cp">#define USER_M1_FWC_MAX_ANGLE_RAD (USER_M1_FWC_MAX_ANGLE / 180.0f * MATH_PI)</span>
+<span class="cp">#define USER_M1_FWC_MIN_ANGLE     (0.0f)      </span><span class="cm">/* Minimum angle — no weakening */</span>
+<span class="cp">#define USER_M1_FWC_MIN_ANGLE_RAD (USER_M1_FWC_MIN_ANGLE / 180.0f * MATH_PI)</span>
+
+<span class="cm">/* mtr1_init.c — FWC PI controller initialisation */</span>
+<span class="n">PI_setGains</span><span class="p">(</span><span class="o">&amp;</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">pi_fwc</span><span class="p">,</span><span class="w"> </span><span class="n">USER_M1_FWC_KP</span><span class="p">,</span><span class="w"> </span><span class="n">USER_M1_FWC_KI</span><span class="p">);</span>
+<span class="n">PI_setUi</span><span class="p">(</span><span class="o">&amp;</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">pi_fwc</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">);</span>
+<span class="n">PI_setMinMax</span><span class="p">(</span><span class="o">&amp;</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">pi_fwc</span><span class="p">,</span><span class="w"> </span><span class="n">USER_M1_FWC_MAX_ANGLE_RAD</span><span class="p">,</span><span class="w"> </span><span class="n">USER_M1_FWC_MIN_ANGLE_RAD</span><span class="p">);</span>
+
+<span class="n">objSets</span><span class="o">-&gt;</span><span class="n">Kp_fwc</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="n">USER_M1_FWC_KP</span><span class="p">;</span>
+<span class="n">objSets</span><span class="o">-&gt;</span><span class="n">Ki_fwc</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="n">USER_M1_FWC_KI</span><span class="p">;</span>
+<span class="n">objSets</span><span class="o">-&gt;</span><span class="n">angleFWCMax_rad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">USER_M1_FWC_MAX_ANGLE_RAD</span><span class="p">;</span>
+
+<span class="cm">/* Activation delay after closed-loop entry */</span>
+<span class="n">objSets</span><span class="o">-&gt;</span><span class="n">fwcTimeDelay_cnt</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)(</span><span class="n">objUser</span><span class="o">-&gt;</span><span class="n">ctrlFreq_Hz</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">FwcDelay_sec</span><span class="p">);</span>
+
+<span class="cm">/* Enable FWC */</span>
+<span class="n">obj</span><span class="o">-&gt;</span><span class="n">inputCtrl</span><span class="p">.</span><span class="n">flagEnableFWC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">FwcDelay_sec</span></code> parameter is defined per-motor in
+<a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define MOTOR_&lt;NAME&gt;_FWC_DELAY_sec  (2.0f)   </span><span class="cm">/* Delay before FWC activates after CL entry (s) */</span>
+
+<span class="cm">/* In motor_params.c */</span>
+<span class="p">.</span><span class="n">FwcDelay_sec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_FWC_DELAY_sec</span><span class="p">,</span>
+</pre></div>
+</div>
+</section>
+<section id="key-parameters">
+<h3>Key Parameters<a class="headerlink" href="#key-parameters" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Source</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">USER_M1_FWC_KP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></p></td>
+<td><p>FWC PI proportional gain</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.0225</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">USER_M1_FWC_KI</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></p></td>
+<td><p>FWC PI integral gain</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.00225</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">USER_M1_FWC_MAX_ANGLE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></p></td>
+<td><p>Maximum field weakening angle (degrees, negative)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">−15.0°</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FwcDelay_sec</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code></p></td>
+<td><p>Delay after closed-loop entry before FWC activates</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.0</span></code> s</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flagEnableFWC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></p></td>
+<td><p>Enable/disable field weakening</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">USER_M1_FWC_MAX_ANGLE</span></code> sets the maximum d-axis current injection angle. A value of −15°
+is a good starting point for most SPM motors. For IPM motors with higher saliency, a larger
+angle (e.g. −30°) may be needed to achieve the desired speed extension.</p>
+<p><code class="docutils literal notranslate"><span class="pre">FwcDelay_sec</span></code> should be long enough for the speed and current controllers to settle after
+closed-loop entry before field weakening is activated. A value of 1–2 s is typical.</p>
+</div>
+</section>
+<section id="watch-window-runtime-control">
+<h3>Watch Window — Runtime Control<a class="headerlink" href="#watch-window-runtime-control" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Watch Window Expression</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.inputCtrl.flagEnableFWC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Enable (<code class="docutils literal notranslate"><span class="pre">true</span></code>) or disable (<code class="docutils literal notranslate"><span class="pre">false</span></code>) field weakening</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.outVars.angleFWC_rad</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Current field weakening angle output (rad)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorSetVars_M1.Kp_fwc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>FWC PI proportional gain</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motorSetVars_M1.Ki_fwc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>FWC PI integral gain</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorSetVars_M1.angleFWCMax_rad</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Maximum field weakening angle (rad)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.pi_fwc.Ui</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>FWC PI integrator state</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="related-algorithms">
+<h3>Related Algorithms<a class="headerlink" href="#related-algorithms" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#mtpa-maximum-torque-per-ampere"><span class="xref myst">MTPA</span></a> — works alongside FWC; MTPA optimises the d/q
+current split in the constant-torque region while FWC extends the speed range.</p></li>
+<li><p><a class="reference internal" href="#fast-observer-flux-angle-speed-torque"><span class="xref myst">FAST Observer</span></a> — provides the speed and flux
+estimates used by the FWC controller.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="mtpa-maximum-torque-per-ampere">
+<h2>MTPA (Maximum Torque Per Ampere)<a class="headerlink" href="#mtpa-maximum-torque-per-ampere" title="Link to this heading"></a></h2>
+<p>Maximum Torque Per Ampere (MTPA) is an optimisation algorithm for Interior Permanent Magnet
+(IPM) motors that computes the optimal d/q current split to maximise the torque produced per
+unit of stator current. For IPM motors, the reluctance torque component (due to the difference
+between d-axis and q-axis inductances) can be exploited to produce additional torque without
+increasing the current magnitude.</p>
+<section id="id1">
+<h3>How It Works<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>For a PMSM, the electromagnetic torque is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Te = (3/2) × P × [λ_pm × Iq + (Ld - Lq) × Id × Iq]
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">λ_pm</span></code> is the permanent magnet flux, <code class="docutils literal notranslate"><span class="pre">Ld</span></code> and <code class="docutils literal notranslate"><span class="pre">Lq</span></code> are the d/q inductances, and <code class="docutils literal notranslate"><span class="pre">P</span></code>
+is the number of pole pairs. For SPM motors (<code class="docutils literal notranslate"><span class="pre">Ld</span> <span class="pre">≈</span> <span class="pre">Lq</span></code>), the reluctance term is negligible
+and MTPA reduces to <code class="docutils literal notranslate"><span class="pre">Id</span> <span class="pre">=</span> <span class="pre">0</span></code>. For IPM motors (<code class="docutils literal notranslate"><span class="pre">Lq</span> <span class="pre">&gt;</span> <span class="pre">Ld</span></code>), a negative <code class="docutils literal notranslate"><span class="pre">Id</span></code> produces additional
+reluctance torque.</p>
+<p>The MTPA algorithm computes the optimal <code class="docutils literal notranslate"><span class="pre">Id</span></code> reference as a function of the total current
+magnitude <code class="docutils literal notranslate"><span class="pre">|Is|</span></code> using a pre-computed look-up table (LUT) derived from the motor inductances:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Id_MTPA = f(|Is|, Ld, Lq, λ_pm)
+</pre></div>
+</div>
+<p>The LUT is computed at compile time from the motor inductance macros in
+<a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+via the <code class="docutils literal notranslate"><span class="pre">MOTOR_PH_Ls_d_H</span></code> / <code class="docutils literal notranslate"><span class="pre">MOTOR_PH_Ls_q_H</span></code> aliases.</p>
+<p>The MTPA handle is embedded in the <code class="docutils literal notranslate"><span class="pre">MOTOR_Vars_t</span></code> structure:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In motor_common.h */</span>
+<span class="n">MTPA_Handle</span><span class="w"> </span><span class="n">mtpaHandle</span><span class="p">;</span><span class="w">  </span><span class="cm">/* MTPA handle — motorVars_M1.mtpaHandle */</span>
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h3>When to Use<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>IPM motors</strong> with significant saliency (<code class="docutils literal notranslate"><span class="pre">Lq/Ld</span> <span class="pre">&gt;</span> <span class="pre">1.2</span></code>). MTPA provides the most benefit
+for motors with high saliency ratios.</p></li>
+<li><p>Applications where efficiency and thermal performance are critical.</p></li>
+<li><p>Not required for SPM motors where <code class="docutils literal notranslate"><span class="pre">Ld</span> <span class="pre">≈</span> <span class="pre">Lq</span></code>.</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>Configuration<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>The MTPA LUT is computed at compile time from the active motor’s inductance aliases in
+<a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* motor_params.h — MTPA compile-time inductance aliases */</span>
+<span class="cm">/* These MUST point to the same motor as motorParams_M1 in motor_params.c */</span>
+<span class="cp">#define MOTOR_PH_Ls_d_H  MOTOR_PANASONIC_BLOWER_Ls_d_H  </span><span class="cm">/* Active motor d-axis inductance */</span>
+<span class="cp">#define MOTOR_PH_Ls_q_H  MOTOR_PANASONIC_BLOWER_Ls_q_H  </span><span class="cm">/* Active motor q-axis inductance */</span>
+</pre></div>
+</div>
+<p>The MTPA object is initialised in <code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Initialise MTPA and compute parameters from motor inductances */</span>
+<span class="n">obj</span><span class="o">-&gt;</span><span class="n">mtpaHandle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MTPA_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">mtpa_M1</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">MTPA_Obj</span><span class="p">));</span>
+<span class="n">MTPA_computeParameters</span><span class="p">(</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">mtpaHandle</span><span class="p">,</span>
+<span class="w">                       </span><span class="n">objUser</span><span class="o">-&gt;</span><span class="n">motor_Ls_d_H</span><span class="p">,</span>
+<span class="w">                       </span><span class="n">objUser</span><span class="o">-&gt;</span><span class="n">motor_Ls_q_H</span><span class="p">,</span>
+<span class="w">                       </span><span class="n">objUser</span><span class="o">-&gt;</span><span class="n">motor_ratedFlux_Wb</span><span class="p">);</span>
+
+<span class="cm">/* Enable MTPA */</span>
+<span class="n">obj</span><span class="o">-&gt;</span><span class="n">inputCtrl</span><span class="p">.</span><span class="n">flagEnableMTPA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When switching the active motor, update <strong>both</strong> the <code class="docutils literal notranslate"><span class="pre">motorParams_M1</span></code> pointer in
+<a class="reference download internal" download="" href="../../../../_downloads/3e7b63b9425b8539822d7d586a0973bd/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>
+<strong>and</strong> the <code class="docutils literal notranslate"><span class="pre">MOTOR_PH_Ls_d_H</span></code> / <code class="docutils literal notranslate"><span class="pre">MOTOR_PH_Ls_q_H</span></code> aliases in
+<a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>.
+The MTPA LUT is a static const array evaluated at compile time — a rebuild is required after
+changing the aliases.</p>
+</div>
+</section>
+<section id="id4">
+<h3>Key Parameters<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Source</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_PH_Ls_d_H</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></p></td>
+<td><p>Active motor d-axis inductance for MTPA LUT (compile-time)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MOTOR_PH_Ls_q_H</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></p></td>
+<td><p>Active motor q-axis inductance for MTPA LUT (compile-time)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flagEnableMTPA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></p></td>
+<td><p>Enable/disable MTPA optimisation</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h3>Watch Window — Runtime Control<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Watch Window Expression</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.inputCtrl.flagEnableMTPA</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Enable (<code class="docutils literal notranslate"><span class="pre">true</span></code>) or disable (<code class="docutils literal notranslate"><span class="pre">false</span></code>) MTPA</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.outVars.angleMTPA_rad</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Current MTPA angle output (rad)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.outVars.mtpaKconst</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>MTPA K constant (saliency factor)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.statusVars.flagUpdateMTPAParams</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> while MTPA parameters are being updated</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id6">
+<h3>Related Algorithms<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#field-weakening-fwc"><span class="xref myst">Field Weakening (FWC)</span></a> — MTPA operates in the constant-torque region;
+FWC extends the speed range above base speed. Both can be active simultaneously.</p></li>
+<li><p><a class="reference internal" href="control_motor_tuning.html#titune-parameter-identification"><span class="std std-ref">TiTune</span></a> — identifies <code class="docutils literal notranslate"><span class="pre">Ld</span></code>
+and <code class="docutils literal notranslate"><span class="pre">Lq</span></code> used to compute the MTPA LUT.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="dead-time-compensation">
+<h2>Dead-Time Compensation<a class="headerlink" href="#dead-time-compensation" title="Link to this heading"></a></h2>
+<p>Dead-time compensation (DTC) corrects the voltage distortion introduced by the mandatory
+dead-time inserted between the turn-off of one switch and the turn-on of the complementary
+switch in an inverter leg. Without compensation, the dead-time causes harmonic distortion in
+the output voltage, leading to torque ripple and reduced control accuracy, especially at low
+speeds and low modulation indices.</p>
+<section id="background">
+<h3>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h3>
+<p>In a three-phase inverter, dead-time is inserted to prevent shoot-through (simultaneous
+conduction of both switches in a leg). During dead-time, the actual output voltage depends on
+the direction of the phase current:</p>
+<ul class="simple">
+<li><p>If current is <strong>positive</strong> (flowing out of the inverter): the output is clamped to the
+negative rail — voltage error is <strong>negative</strong>.</p></li>
+<li><p>If current is <strong>negative</strong> (flowing into the inverter): the output is clamped to the
+positive rail — voltage error is <strong>positive</strong>.</p></li>
+</ul>
+<p>The average voltage error per PWM period is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ΔV = ±(t_dead / T_pwm) × V_dc
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">t_dead</span></code> is the dead-time duration, <code class="docutils literal notranslate"><span class="pre">T_pwm</span></code> is the PWM period, and <code class="docutils literal notranslate"><span class="pre">V_dc</span></code> is the DC bus
+voltage.</p>
+</section>
+<section id="compensation-method">
+<h3>Compensation Method<a class="headerlink" href="#compensation-method" title="Link to this heading"></a></h3>
+<p>The SDK implements a dynamic current control dead-time compensation that adds a corrective voltage
+term to the reference voltages before the Space Vector PWM (SVPWM) modulator:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In mtr1_init.c — DTC initialisation */</span>
+<span class="n">obj</span><span class="o">-&gt;</span><span class="n">deadTimeCompHandle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DTC_getInstance</span><span class="p">(</span><span class="n">DTC_MOTOR_1</span><span class="p">);</span>
+
+<span class="n">DTC_InitParams_t</span><span class="w"> </span><span class="n">dtcParams</span><span class="p">;</span>
+<span class="n">DTC_setDefaultParams</span><span class="p">(</span><span class="o">&amp;</span><span class="n">dtcParams</span><span class="p">);</span>
+<span class="n">dtcParams</span><span class="p">.</span><span class="n">maxOutFactor</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">DTC_DEFAULT_MAX_OUT_FACTOR</span><span class="p">;</span>
+<span class="n">dtcParams</span><span class="p">.</span><span class="n">enableDTC</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span><span class="w">   </span><span class="cm">/* disabled by default */</span>
+<span class="n">DTC_initParams</span><span class="p">(</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">deadTimeCompHandle</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dtcParams</span><span class="p">);</span>
+
+<span class="cm">/* Update compensation gains from current controller Ki values */</span>
+<span class="n">DTC_updateGains</span><span class="p">(</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">deadTimeCompHandle</span><span class="p">,</span>
+<span class="w">                </span><span class="n">objSets</span><span class="o">-&gt;</span><span class="n">Ki_Id</span><span class="p">,</span><span class="w"> </span><span class="n">objSets</span><span class="o">-&gt;</span><span class="n">Ki_Iq</span><span class="p">,</span>
+<span class="w">                </span><span class="n">DTC_DEFAULT_GAIN_ID_SF</span><span class="p">,</span><span class="w"> </span><span class="n">DTC_DEFAULT_GAIN_IQ_SF</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h3>Key Parameters<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>The DTC module is configured via <code class="docutils literal notranslate"><span class="pre">DTC_InitParams_t</span></code> in
+<a class="reference download internal" download="" href="../../../../_downloads/8c231f3c044826141bf0deb40421ea75/dead_time_comp.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">dead_time_comp.h</span></code></span></a>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">speedEnableLimit_Hz</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10.0</span></code> Hz</p></td>
+<td><p>Minimum electrical speed to activate DTC. Below this speed, DTC is disabled.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">speedDisableLimit_Hz</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5.0</span></code> Hz</p></td>
+<td><p>Speed at which DTC is deactivated when decelerating (hysteresis). Must be less than <code class="docutils literal notranslate"><span class="pre">speedEnableLimit_Hz</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">maxOutFactor</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.05</span></code></p></td>
+<td><p>Maximum compensation voltage as a fraction of DC bus voltage (<code class="docutils literal notranslate"><span class="pre">V_comp_max</span> <span class="pre">=</span> <span class="pre">maxOutFactor</span> <span class="pre">×</span> <span class="pre">V_dc</span></code>). Clamps over-compensation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gainIdSf</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>D-axis compensation gain scale factor applied to the current controller Ki.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gainIqSf</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+<td><p>Q-axis compensation gain scale factor applied to the current controller Ki.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">speedEnableLimit_Hz</span></code> and <code class="docutils literal notranslate"><span class="pre">speedDisableLimit_Hz</span></code> form a hysteresis band. At very low speeds,
+the phase current sign is unreliable (near zero-crossing), so DTC is disabled below
+<code class="docutils literal notranslate"><span class="pre">speedDisableLimit_Hz</span></code> and only re-enabled above <code class="docutils literal notranslate"><span class="pre">speedEnableLimit_Hz</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">maxOutFactor</span></code> should be set to approximately <code class="docutils literal notranslate"><span class="pre">(t_dead</span> <span class="pre">/</span> <span class="pre">T_pwm)</span></code> — the theoretical dead-time
+voltage error fraction. Setting it too high risks over-compensation; too low reduces
+effectiveness.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gainIdSf</span></code> and <code class="docutils literal notranslate"><span class="pre">gainIqSf</span></code> scale the compensation relative to the current controller integral
+gain. The default <code class="docutils literal notranslate"><span class="pre">0.5</span></code> is a conservative starting point.</p></li>
+</ul>
+</div>
+</section>
+<section id="how-to-enable">
+<h3>How to Enable<a class="headerlink" href="#how-to-enable" title="Link to this heading"></a></h3>
+<p>DTC is disabled by default. Enable it at runtime via the watch window or configure it during
+initialisation in <code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In mtr1_init.c — DTC initialisation with speed thresholds */</span>
+<span class="n">DTC_InitParams_t</span><span class="w"> </span><span class="n">dtcParams</span><span class="p">;</span>
+<span class="n">DTC_setDefaultParams</span><span class="p">(</span><span class="o">&amp;</span><span class="n">dtcParams</span><span class="p">);</span>
+
+<span class="cm">/* Set speed thresholds for automatic enable/disable */</span>
+<span class="n">dtcParams</span><span class="p">.</span><span class="n">speedEnableLimit_Hz</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mf">10.0f</span><span class="p">;</span><span class="w">  </span><span class="cm">/* Enable DTC above 10 Hz electrical speed */</span>
+<span class="n">dtcParams</span><span class="p">.</span><span class="n">speedDisableLimit_Hz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">5.0f</span><span class="p">;</span><span class="w">   </span><span class="cm">/* Disable DTC below 5 Hz electrical speed */</span>
+
+<span class="cm">/* Set maximum compensation voltage (5% of DC bus) */</span>
+<span class="n">dtcParams</span><span class="p">.</span><span class="n">maxOutFactor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DTC_DEFAULT_MAX_OUT_FACTOR</span><span class="p">;</span><span class="w">  </span><span class="cm">/* 0.05 */</span>
+
+<span class="n">dtcParams</span><span class="p">.</span><span class="n">enableDTC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w">  </span><span class="cm">/* Enable DTC at startup */</span>
+<span class="n">DTC_initParams</span><span class="p">(</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">deadTimeCompHandle</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dtcParams</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="effect-on-performance">
+<h3>Effect on Performance<a class="headerlink" href="#effect-on-performance" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Condition</p></th>
+<th class="head"><p>Without DTC</p></th>
+<th class="head"><p>With DTC</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Low-speed torque ripple</p></td>
+<td><p>High</p></td>
+<td><p>Reduced</p></td>
+</tr>
+<tr class="row-odd"><td><p>Current THD</p></td>
+<td><p>Elevated</p></td>
+<td><p>Improved</p></td>
+</tr>
+<tr class="row-even"><td><p>Speed control bandwidth</p></td>
+<td><p>Limited</p></td>
+<td><p>Improved</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id8">
+<h3>Watch Window — Runtime Control<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Watch Window Expression</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.inputCtrl.flagEnableDTC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Enable (<code class="docutils literal notranslate"><span class="pre">true</span></code>) or disable (<code class="docutils literal notranslate"><span class="pre">false</span></code>) dead-time compensation</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id9">
+<h3>Related Algorithms<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#esmo-extended-sliding-mode-observer"><span class="xref myst">ESMO</span></a> — benefits from improved voltage accuracy
+provided by DTC, especially at low speeds.</p></li>
+<li><p><a class="reference internal" href="control_motor_tuning.html#titune-parameter-identification"><span class="std std-ref">TiTune</span></a> — automated PI tuning
+that benefits from accurate voltage delivery enabled by dead-time compensation.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="esmo-extended-sliding-mode-observer">
+<h2>ESMO (Extended Sliding Mode Observer)<a class="headerlink" href="#esmo-extended-sliding-mode-observer" title="Link to this heading"></a></h2>
+<p>The Extended Sliding Mode Observer (ESMO) is a sensorless rotor position and speed estimation
+algorithm based on sliding mode control theory. It estimates the back-EMF of the motor from
+measured phase currents and applied voltages, then extracts the rotor angle from the estimated
+back-EMF components.</p>
+<p>ESMO is well-suited for medium-to-high speed sensorless FOC applications and is computationally
+efficient, making it a good choice for cost-sensitive designs.</p>
+<section id="algorithm-description">
+<h3>Algorithm Description<a class="headerlink" href="#algorithm-description" title="Link to this heading"></a></h3>
+<p>The ESMO operates in two stages:</p>
+<section id="stage-1-sliding-mode-current-observer">
+<h4>Stage 1: Sliding Mode Current Observer<a class="headerlink" href="#stage-1-sliding-mode-current-observer" title="Link to this heading"></a></h4>
+<p>A sliding mode observer estimates the stator currents in the stationary reference frame.
+The observer uses a switching function (signum or sigmoid) to drive the estimation error to zero:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>d(i_α̂)/dt = (1/Ls) × (V_α - Rs × i_α̂ - ê_α - k × sign(i_α̂ - i_α))
+d(i_β̂)/dt = (1/Ls) × (V_β - Rs × i_β̂ - ê_β - k × sign(i_β̂ - i_β))
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">k</span></code> is the sliding mode gain and <code class="docutils literal notranslate"><span class="pre">ê_α</span></code>, <code class="docutils literal notranslate"><span class="pre">ê_β</span></code> are the estimated back-EMF components.</p>
+</section>
+<section id="stage-2-back-emf-extraction-and-pll-based-angle-tracking">
+<h4>Stage 2: Back-EMF Extraction and PLL-Based Angle Tracking<a class="headerlink" href="#stage-2-back-emf-extraction-and-pll-based-angle-tracking" title="Link to this heading"></a></h4>
+<p>The sliding control output is low-pass filtered to extract the estimated back-EMF components:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Eα = Eα + Kslf × (Zα - Eα)
+Eβ = Eβ + Kslf × (Zbeta - Eβ)
+</pre></div>
+</div>
+<p>where <code class="docutils literal notranslate"><span class="pre">Kslf</span></code> is the back-EMF filter coefficient (set via <code class="docutils literal notranslate"><span class="pre">EsmoBemfKslfFcSf</span></code>).</p>
+<p>The estimated back-EMF is then projected onto the estimated d-q reference frame using the
+current estimated angle <code class="docutils literal notranslate"><span class="pre">θ</span></code>:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Ed = Eα × cos(θ) + Eβ × sin(θ)
+Eq = Eβ × cos(θ) - Eα × sin(θ)
+</pre></div>
+</div>
+<p>A PI controller drives <code class="docutils literal notranslate"><span class="pre">Ed</span> <span class="pre">→</span> <span class="pre">0</span></code> to lock the estimated angle onto the true rotor angle.
+When the estimated angle is correct, all back-EMF appears in the q-axis (<code class="docutils literal notranslate"><span class="pre">Eq</span></code>) and <code class="docutils literal notranslate"><span class="pre">Ed</span> <span class="pre">=</span> <span class="pre">0</span></code>.
+The normalised angle error fed to the PI controller is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>θ_err = Ed / |Eq|
+</pre></div>
+</div>
+<p>The PI output represents the estimated electrical speed, which is integrated to generate
+the rotor angle:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ω_est = Kp × θ_err + Ki × ∫θ_err dt
+θ = θ + ω_est × Ts
+</pre></div>
+</div>
+<p>A low-pass filter smooths the speed estimate for output.</p>
+<p>The ESMO handle is embedded in the <code class="docutils literal notranslate"><span class="pre">MOTOR_Vars_t</span></code> structure:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In motor_common.h */</span>
+<span class="c1">// obj-&gt;esmoHandle — accessed via motorVars_M1.esmoHandle</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id10">
+<h3>How to Enable<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>Select ESMO as the active estimator at runtime via the watch window or in <code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Select ESMO as the sensorless observer */</span>
+<span class="n">obj</span><span class="o">-&gt;</span><span class="n">inputCtrl</span><span class="p">.</span><span class="n">estimatorMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ESTIMATOR_MODE_ESMO</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="key-parameters-and-configuration">
+<h3>Key Parameters and Configuration<a class="headerlink" href="#key-parameters-and-configuration" title="Link to this heading"></a></h3>
+<p>ESMO observer gains are defined as macros in
+<a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+and stored in the <code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code> struct in
+<a class="reference download internal" download="" href="../../../../_downloads/3e7b63b9425b8539822d7d586a0973bd/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>.
+To configure for your motor, update the macro block and struct initializer:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In motor_params.h — define per-motor ESMO gain macros */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_ESMO_KSLIDE_MAX       (0.5f)        </span><span class="cm">/* Max sliding mode gain */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_ESMO_KSLIDE_MIN       (0.1f)        </span><span class="cm">/* Min sliding mode gain */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_ESMO_PLL_KP_MAX       (10.0f)       </span><span class="cm">/* PLL max Kp */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_ESMO_PLL_KP_MIN       (1.5f)        </span><span class="cm">/* PLL min Kp */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_ESMO_PLL_KP_SF        (5.0f)        </span><span class="cm">/* PLL Kp speed-scaling factor */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_ESMO_PLL_KI           (2.8125E-06f) </span><span class="cm">/* PLL Ki (wn^2 * Ts) */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_ESMO_BEMF_THRESHOLD   (0.5f)        </span><span class="cm">/* BEMF threshold (fraction of Vrated) */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_ESMO_BEMF_KSLF_FC_SF  (0.5f)       </span><span class="cm">/* BEMF LPF coefficient (fc*2pi*Ts) */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_ESMO_THETA_OFFSET_SF  (1.0f)        </span><span class="cm">/* Angle offset compensation */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_ESMO_SPEED_LPF_FC_Hz  (50.0f)      </span><span class="cm">/* Speed LPF cutoff (Hz) */</span>
+
+<span class="cm">/* In motor_params.c — populate the Motor_ParamsType struct */</span>
+<span class="p">.</span><span class="n">EsmoKslideMax</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_ESMO_KSLIDE_MAX</span><span class="p">,</span>
+<span class="p">.</span><span class="n">EsmoKslideMin</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_ESMO_KSLIDE_MIN</span><span class="p">,</span>
+<span class="p">.</span><span class="n">EsmoPllKpMax</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_ESMO_PLL_KP_MAX</span><span class="p">,</span>
+<span class="p">.</span><span class="n">EsmoPllKpMin</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_ESMO_PLL_KP_MIN</span><span class="p">,</span>
+<span class="p">.</span><span class="n">EsmoPllKpSf</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_ESMO_PLL_KP_SF</span><span class="p">,</span>
+<span class="p">.</span><span class="n">EsmoPllKi</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_ESMO_PLL_KI</span><span class="p">,</span>
+<span class="p">.</span><span class="n">EsmoBemfThreshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_ESMO_BEMF_THRESHOLD</span><span class="p">,</span>
+<span class="p">.</span><span class="n">EsmoBemfKslfFcSf</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_ESMO_BEMF_KSLF_FC_SF</span><span class="p">,</span>
+<span class="p">.</span><span class="n">EsmoThetaOffsetSf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_ESMO_THETA_OFFSET_SF</span><span class="p">,</span>
+<span class="p">.</span><span class="n">EsmoSpeedLpfFc_Hz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_ESMO_SPEED_LPF_FC_Hz</span><span class="p">,</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter (<code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code> field)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Example (Teknic)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EsmoKslideMax</span></code></p></td>
+<td><p>Maximum sliding mode gain <code class="docutils literal notranslate"><span class="pre">k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EsmoKslideMin</span></code></p></td>
+<td><p>Minimum sliding mode gain <code class="docutils literal notranslate"><span class="pre">k</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.1</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EsmoPllKpMax</span></code></p></td>
+<td><p>PLL maximum proportional gain</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10.0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EsmoPllKpMin</span></code></p></td>
+<td><p>PLL minimum proportional gain</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.5</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EsmoPllKpSf</span></code></p></td>
+<td><p>PLL Kp speed-scaling coefficient</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5.0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EsmoPllKi</span></code></p></td>
+<td><p>PLL integral gain (<code class="docutils literal notranslate"><span class="pre">ωn²</span> <span class="pre">×</span> <span class="pre">Ts</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.8125e-6</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EsmoBemfThreshold</span></code></p></td>
+<td><p>Back-EMF threshold (fraction of rated voltage)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EsmoBemfKslfFcSf</span></code></p></td>
+<td><p>Back-EMF LPF coefficient (<code class="docutils literal notranslate"><span class="pre">fc</span> <span class="pre">×</span> <span class="pre">2π</span> <span class="pre">×</span> <span class="pre">Ts</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EsmoThetaOffsetSf</span></code></p></td>
+<td><p>Angle offset compensation coefficient</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">EsmoSpeedLpfFc_Hz</span></code></p></td>
+<td><p>Speed low-pass filter cutoff frequency</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50.0</span></code> Hz</p></td>
+</tr>
+</tbody>
+</table>
+<p>These are consumed by <code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ESMO_setKslideParams</span><span class="p">(</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">esmoHandle</span><span class="p">,</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">EsmoKslideMax</span><span class="p">,</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">EsmoKslideMin</span><span class="p">);</span>
+<span class="n">ESMO_setPLLParams</span><span class="p">(</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">esmoHandle</span><span class="p">,</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">EsmoPllKpMax</span><span class="p">,</span>
+<span class="w">                  </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">EsmoPllKpMin</span><span class="p">,</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">EsmoPllKpSf</span><span class="p">);</span>
+<span class="n">ESMO_setPLLKi</span><span class="p">(</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">esmoHandle</span><span class="p">,</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">EsmoPllKi</span><span class="p">);</span>
+<span class="n">ESMO_setBEMFThreshold</span><span class="p">(</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">esmoHandle</span><span class="p">,</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">EsmoBemfThreshold</span><span class="p">);</span>
+<span class="n">ESMO_setOffsetCoef</span><span class="p">(</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">esmoHandle</span><span class="p">,</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">EsmoThetaOffsetSf</span><span class="p">);</span>
+<span class="n">ESMO_setBEMFKslfFreq</span><span class="p">(</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">esmoHandle</span><span class="p">,</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">EsmoBemfKslfFcSf</span><span class="p">);</span>
+<span class="n">ESMO_setSpeedFilterFreq</span><span class="p">(</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">esmoHandle</span><span class="p">,</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">EsmoSpeedLpfFc_Hz</span><span class="p">);</span>
+<span class="n">ESMO_setParams</span><span class="p">(</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">esmoHandle</span><span class="p">,</span><span class="w"> </span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">userParamsHandle</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h3>Watch Window — Runtime Control<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Watch Window Expression</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.inputCtrl.estimatorMode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ESTIMATOR_Mode_e</span></code></p></td>
+<td><p>Set to <code class="docutils literal notranslate"><span class="pre">ESTIMATOR_MODE_ESMO</span></code> to use ESMO observer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.outVars.speed_Hz</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Estimated rotor speed (Hz)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.outVars.angleFOC_rad</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>FOC angle used by the controller (rad)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="comparison-with-fast-observer">
+<h3>Comparison with FAST Observer<a class="headerlink" href="#comparison-with-fast-observer" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>ESMO</p></th>
+<th class="head"><p>FAST</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Computational load</p></td>
+<td><p>Low</p></td>
+<td><p>Medium</p></td>
+</tr>
+<tr class="row-odd"><td><p>Low-speed performance</p></td>
+<td><p>Limited</p></td>
+<td><p>Better</p></td>
+</tr>
+<tr class="row-even"><td><p>Parameter sensitivity</p></td>
+<td><p>Moderate</p></td>
+<td><p>Low</p></td>
+</tr>
+<tr class="row-odd"><td><p>Torque estimation</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>Implementation complexity</p></td>
+<td><p>Simple</p></td>
+<td><p>Complex</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="limitations">
+<h3>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Performance degrades at very low speeds (&lt; 5–10% of rated speed) due to low back-EMF magnitude.</p></li>
+<li><p>Requires accurate motor parameters (<code class="docutils literal notranslate"><span class="pre">Rs</span></code>, <code class="docutils literal notranslate"><span class="pre">Ls</span></code>) for good estimation.</p></li>
+<li><p>The sliding mode switching function introduces chattering that must be filtered.</p></li>
+</ul>
+</section>
+<section id="id12">
+<h3>Related Algorithms<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="control_start_sequence.html#initial-position-detection-ipd"><span class="std std-ref">IPD</span></a> — used at standstill before ESMO can operate.</p></li>
+<li><p><a class="reference internal" href="#fast-observer-flux-angle-speed-torque"><span class="xref myst">FAST Observer</span></a> — higher-performance alternative for
+demanding applications.</p></li>
+<li><p><a class="reference internal" href="#dead-time-compensation"><span class="xref myst">Dead-Time Compensation</span></a> — improves voltage accuracy, benefiting ESMO
+estimation quality.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="fast-observer-flux-angle-speed-torque">
+<h2>FAST Observer (Flux, Angle, Speed, Torque)<a class="headerlink" href="#fast-observer-flux-angle-speed-torque" title="Link to this heading"></a></h2>
+<p>The FAST (Flux, Angle, Speed, Torque) observer is TI’s proprietary sensorless estimation
+algorithm embedded in the InstaSPIN-FOC library. It provides high-accuracy rotor angle, speed,
+and torque estimation across a wide speed range, including very low speeds.</p>
+<p>FAST is the default and recommended observer for most applications. It is selected by setting
+<code class="docutils literal notranslate"><span class="pre">estimatorMode</span> <span class="pre">=</span> <span class="pre">ESTIMATOR_MODE_FAST</span></code> in <code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code>.</p>
+<section id="key-characteristics">
+<h3>Key Characteristics<a class="headerlink" href="#key-characteristics" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Speed range</p></td>
+<td><p>Operates from near-zero speed to above rated speed</p></td>
+</tr>
+<tr class="row-odd"><td><p>Torque estimation</p></td>
+<td><p>Yes — provides real-time torque estimate</p></td>
+</tr>
+<tr class="row-even"><td><p>Parameter sensitivity</p></td>
+<td><p>Low — robust to parameter variations</p></td>
+</tr>
+<tr class="row-odd"><td><p>Computational load</p></td>
+<td><p>Medium</p></td>
+</tr>
+<tr class="row-even"><td><p>Flux estimation</p></td>
+<td><p>Yes — tracks rotor flux magnitude</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id13">
+<h3>Configuration<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<p>FAST observer parameters are set via the <code class="docutils literal notranslate"><span class="pre">USER_M1_*</span></code> macros in <code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code>
+and the motor nameplate parameters in
+<a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>.
+See <a class="reference internal" href="control_motor_tuning.html"><span class="std std-doc">Motor Parameter Tuning</span></a> for the full parameter setup procedure.</p>
+</section>
+<section id="id14">
+<h3>Watch Window — Runtime Control<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Watch Window Expression</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.inputCtrl.estimatorMode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ESTIMATOR_Mode_e</span></code></p></td>
+<td><p>Set to <code class="docutils literal notranslate"><span class="pre">ESTIMATOR_MODE_FAST</span></code> to use FAST observer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.outVars.speed_Hz</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Estimated rotor speed (Hz)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.outVars.angleFOC_rad</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>FOC angle used by the controller (rad)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.outVars.torque_Nm</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Estimated motor torque (Nm)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id15">
+<h3>Related Algorithms<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#esmo-extended-sliding-mode-observer"><span class="xref myst">ESMO</span></a> — lower-cost alternative observer.</p></li>
+<li><p><a class="reference internal" href="control_motor_tuning.html#instaspin-parameter-identification"><span class="std std-ref">InstaSPIN Parameter Identification</span></a> — uses FAST
+to identify motor parameters automatically.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="hall_sensor_calibration.html" class="btn btn-neutral float-left" title="Hall Sensor Calibration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="control_motor_tuning.html" class="btn btn-neutral float-right" title="Motor Parameter Tuning" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

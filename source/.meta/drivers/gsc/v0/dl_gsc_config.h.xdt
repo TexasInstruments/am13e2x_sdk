@@ -1,0 +1,192 @@
+%%{
+/*
+ * Copyright (c) 2025 Texas Instruments Incorporated - http://www.ti.com
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ *
+ * *  Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ * *  Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * *  Neither the name of Texas Instruments Incorporated nor the names of
+ *    its contributors may be used to endorse or promote products derived
+ *    from this software without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+ * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+ * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+ * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+ */
+
+/*
+ *  ======== dl_gsc_config.h.xdt ========
+ */
+    let GSC = args[0];
+    let content = args[1];
+
+    /* get Common utility functions */
+    let common = system.getScript("/common");
+
+    let instances = GSC.$instances;
+    if (instances.length == 0) return;
+    let inst = instances[0];
+
+    /*
+     * Generate FPC_WEPROTA / FPC_PRIVATTRIBA mask (sectors 0-31).
+     * Each bit = 1 sector of 2KB. Bit 0 = sector 0, bit 31 = sector 31.
+     * For WEP:  1 = write-erase protected.
+     * For PRIV: 1 = privileged access only.
+     */
+    function generateFlashMaskA(bank, type) {
+        let mask = 0n;
+        for (let i = 0; i < 32; i++) {
+            const val = inst[`bank_${bank}_s${i}_${type}`];
+            if (type === 'wep'  && val === true)  mask |= (1n << BigInt(i));
+            if (type === 'priv' && val !== false) mask |= (1n << BigInt(i));
+        }
+        return `0x${mask.toString(16).toUpperCase().padStart(8, '0')}u`;
+    }
+
+    /*
+     * Generate FPC_WEPROTB / FPC_PRIVATTRIBB mask (sectors 32-127).
+     * Each bit = 8 sectors of 2KB. Bits 4-15 are active (bits 0-3 reserved).
+     * Bit 4 = sectors 32-39, bit 15 = sectors 120-127.
+     */
+    function generateFlashMaskB(bank, type) {
+        let mask = 0n;
+        for (let i = 32; i < 128; i++) {
+            const val = inst[`bank_${bank}_s${i}_${type}`];
+            const bitPos = BigInt(4 + Math.floor((i - 32) / 8));
+            if (type === 'wep'  && val === true)  mask |= (1n << bitPos);
+            if (type === 'priv' && val !== false) mask |= (1n << bitPos);
+        }
+        return `0x${mask.toString(16).toUpperCase().padStart(8, '0')}u`;
+    }
+
+    function hasFlashBankConfig(bank, type) {
+        for (let i = 0; i < 32; i++) {
+            const val = inst[`bank_${bank}_s${i}_${type}`];
+            if (type === 'wep'  && val === true)  return true;
+            if (type === 'priv' && val === false) return true;
+        }
+        for (let i = 32; i < 128; i++) {
+            const val = inst[`bank_${bank}_s${i}_${type}`];
+            if (type === 'wep'  && val === true)  return true;
+            if (type === 'priv' && val === false) return true;
+        }
+        return false;
+    }
+
+    /*
+     * Generate NonMain flash mask (2 sectors per bank).
+     * Each bit = 1 sector of 2KB. Bits 1-0 active.
+     * Default WEP  reset = 00000000h.
+     * Default PRIV reset = 00000003h (both sectors privileged).
+     */
+    function generateNonMainFlashMask(bank, type) {
+        let mask = 0n;
+        for (let i = 0; i < 2; i++) {
+            const val = inst[`nonmain_bank_${bank}_s${i}_${type}`];
+            if (type === 'wep'  && val === true)  mask |= (1n << BigInt(i));
+            if (type === 'priv' && val !== false) mask |= (1n << BigInt(i));
+        }
+        return `0x${mask.toString(16).toUpperCase()}u`;
+    }
+
+    function hasNonMainFlashConfig(bank, type) {
+        for (let i = 0; i < 2; i++) {
+            const val = inst[`nonmain_bank_${bank}_s${i}_${type}`];
+            if (type === 'wep'  && val === true)  return true;
+            if (type === 'priv' && val === false) return true;
+        }
+        return false;
+    }
+    switch(content) {
+        case "Define":
+            printDefine();
+            break;
+        case "Declare":
+            printDeclare();
+            break;
+        default:
+            return;
+    }
+%%}
+%
+% function printDefine() {
+
+
+% /* ---- Main Flash Bank 0 ---- */
+% let wepMaskA0  = generateFlashMaskA(0, 'wep');
+% let wepMaskB0  = generateFlashMaskB(0, 'wep');
+% let privMaskA0 = generateFlashMaskA(0, 'priv');
+% let privMaskB0 = generateFlashMaskB(0, 'priv');
+% if (hasFlashBankConfig(0, 'wep')) {
+/* Main Flash Bank 0 Write-Erase Protection masks */
+#define GSC_FLASH_BANK_0_WEPROTA_MASK         `wepMaskA0`   /* FPC_WEPROTA0: sectors 0-31  */
+#define GSC_FLASH_BANK_0_WEPROTB_MASK         `wepMaskB0`   /* FPC_WEPROTB0: sectors 32-127 */
+% }
+% if (hasFlashBankConfig(0, 'priv')) {
+/* Main Flash Bank 0 Privilege Access masks */
+#define GSC_FLASH_BANK_0_PRIVATTRIBA_MASK     `privMaskA0`  /* FPC_PRIVATTRIBA0: sectors 0-31  */
+#define GSC_FLASH_BANK_0_PRIVATTRIBB_MASK     `privMaskB0`  /* FPC_PRIVATTRIBB0: sectors 32-127 */
+% }
+
+% /* ---- Main Flash Bank 1 ---- */
+% let wepMaskA1  = generateFlashMaskA(1, 'wep');
+% let wepMaskB1  = generateFlashMaskB(1, 'wep');
+% let privMaskA1 = generateFlashMaskA(1, 'priv');
+% let privMaskB1 = generateFlashMaskB(1, 'priv');
+% if (hasFlashBankConfig(1, 'wep')) {
+/* Main Flash Bank 1 Write-Erase Protection masks */
+#define GSC_FLASH_BANK_1_WEPROTA_MASK         `wepMaskA1`   /* FPC_WEPROTA1: sectors 0-31  */
+#define GSC_FLASH_BANK_1_WEPROTB_MASK         `wepMaskB1`   /* FPC_WEPROTB1: sectors 32-127 */
+% }
+% if (hasFlashBankConfig(1, 'priv')) {
+/* Main Flash Bank 1 Privilege Access masks */
+#define GSC_FLASH_BANK_1_PRIVATTRIBA_MASK     `privMaskA1`  /* FPC_PRIVATTRIBA1: sectors 0-31  */
+#define GSC_FLASH_BANK_1_PRIVATTRIBB_MASK     `privMaskB1`  /* FPC_PRIVATTRIBB1: sectors 32-127 */
+% }
+
+% /* ---- NonMain Flash Bank 0 ---- */
+% let nonMainWep0  = generateNonMainFlashMask(0, 'wep');
+% let nonMainPriv0 = generateNonMainFlashMask(0, 'priv');
+% if (hasNonMainFlashConfig(0, 'wep')) {
+/* NonMain Flash Bank 0 Write-Erase Protection mask (2 sectors) */
+#define GSC_NONMAIN_FLASH_BANK_0_WEPROTNONMAIN_MASK    `nonMainWep0`   /* FPC_WEPROTNONMAIN0 */
+% }
+% if (hasNonMainFlashConfig(0, 'priv')) {
+/* NonMain Flash Bank 0 Privilege Access mask (2 sectors) */
+#define GSC_NONMAIN_FLASH_BANK_0_PRIVATTRIB_MASK       `nonMainPriv0`  /* FPC_NONMAIN_PRIVATTRIB0 */
+% }
+
+% /* ---- NonMain Flash Bank 1 ---- */
+% let nonMainWep1  = generateNonMainFlashMask(1, 'wep');
+% let nonMainPriv1 = generateNonMainFlashMask(1, 'priv');
+% if (hasNonMainFlashConfig(1, 'wep')) {
+/* NonMain Flash Bank 1 Write-Erase Protection mask (2 sectors) */
+#define GSC_NONMAIN_FLASH_BANK_1_WEPROTNONMAIN_MASK    `nonMainWep1`   /* FPC_WEPROTNONMAIN1 */
+% }
+% if (hasNonMainFlashConfig(1, 'priv')) {
+/* NonMain Flash Bank 1 Privilege Access mask (2 sectors) */
+#define GSC_NONMAIN_FLASH_BANK_1_PRIVATTRIB_MASK       `nonMainPriv1`  /* FPC_NONMAIN_PRIVATTRIB1 */
+% }
+% }
+%
+% function printDeclare() {
+void SYSCFG_DL_GSC_init(void);
+% }

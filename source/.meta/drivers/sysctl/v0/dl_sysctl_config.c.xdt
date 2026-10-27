@@ -1,0 +1,287 @@
+%%{
+/*
+ * Copyright (c) 2018-2019, Texas Instruments Incorporated - http://www.ti.com
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ *
+ * *  Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ * *  Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * *  Neither the name of Texas Instruments Incorporated nor the names of
+ *    its contributors may be used to endorse or promote products derived
+ *    from this software without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+ * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+ * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+ * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+ */
+
+/*
+ *  ======== SYSCTL.Board.c.xdt ========
+ */
+
+    let SYSCTL = args[0];
+    let content = args[1];
+    let Common = system.getScript("/common");
+
+    /* shorthand names for some common references in template below */
+    // since sysctl is static we don't use the inst variable
+    let stat = SYSCTL.$static;
+
+    // Clock settings
+    if(stat.clockTreeEn)
+    {
+        var SYSPLLSource             = "DL_SYSCTL_SYSPLL_REF_" + system.clockTree.SYSPLLREFSEL.inputSelect
+        var SYSPLL_InputCLKFreqRange = stat.SYSPLL_InputCLKFreqRange
+        var SYSPLL_Pdiv              = "DL_SYSCTL_SYSPLL_PDIV_" + system.clockTree.PLL_PDIV.divideValue
+        var SYSPLL_Qdiv              = system.clockTree.PLL_QDIV.multiplyValue
+        var SYSPLL_CLK1En            = true
+        var SYSPLL_CLK0En            = true
+        var SYSPLL_CLK1Div           = "DL_SYSCTL_SYSPLL_RDIVCLK1_DIV" + system.clockTree.PLL_RDIVCLK1.divideValue
+        var SYSPLL_CLK0Div           = "DL_SYSCTL_SYSPLL_RDIVCLK0_DIV" + system.clockTree.PLL_RDIVCLK0.divideValue
+
+        var enableSYSOSCFCL          = system.clockTree.SYSOSC.enableSYSOSCFCL
+        var useHFCLK                 = SYSPLLSource == "DL_SYSCTL_SYSPLL_REF_HFCLK"
+        var HFCLKSource              = system.clockTree.USEEXTHFCLK.inputSelect == "HFCLK_IN" ? "HFCLK_IN" : "XTAL"
+        var XTALStartup              = 255
+        var HFCLKMonitor             = false
+        var MCLKSource               = "DL_SYSCTL_MCLK_SOURCE_" + system.clockTree.USEHSCLK.inputSelect
+        var HSCLKSource              = system.clockTree.HSCLKSEL.inputSelect == "HFCLK" ? "DL_SYSCTL_HSCLK_SOURCE_HFCLK" : "DL_SYSCTL_HSCLK_SOURCE_SYSPLL"
+        var EXTDIVMCLK               = system.clockTree.EXTDIVMCLK.divideValue
+        var SemiMCLKDiv              = system.clockTree.SEMICLKDIV.divideValue
+        var QtrMCLKDiv               = system.clockTree.QRTRCLKDIV.divideValue
+        var enableEXCLK              = system.clockTree.CLK_OUT.enableEXCLK
+        var EXCLKSource              = "DL_SYSCTL_CLK_OUT_SOURCE_" + system.clockTree.EXCLKSRC.inputSelect
+        var EXCLKDivider             = ("DL_SYSCTL_CLK_OUT_DIVIDE_" + system.clockTree.EXCLKDIV.divideValue).replace("_1","_DISABLE")
+        var CANCLKSource             = "DL_SYSCTL_CANCLK_SOURCE_" + system.clockTree.CANCLKSRC.inputSelect
+        if(CANCLKSource.includes("EXTCANCLK"))
+        {
+            CANCLKSource = CANCLKSource.replace("EXTCANCLK", "SYSPLL")
+            if(system.clockTree.EXTDIVCAN.divideValue > 1)
+                CANCLKSource += "_DIV" + system.clockTree.EXTDIVCAN.divideValue
+        }
+
+        var x1Pin    = system.clockTree.XTAL.Peripheral?.x1Pin?.$solution?.devicePinName
+        var x2Pin    = system.clockTree.XTAL.Peripheral?.x2Pin?.$solution?.devicePinName
+        var hfClkPin = system.clockTree.HFCLK_IN.Peripheral?.hfclkInPin?.$solution?.devicePinName
+        var clkOutPin = system.clockTree.CLK_OUT.Peripheral?.clkOutPin?.$solution?.devicePinName
+    }
+    else
+    {
+        var SYSPLLSource             = stat.SYSPLLSource
+        var SYSPLL_InputCLKFreqRange = stat.SYSPLL_InputCLKFreqRange
+        var SYSPLL_Pdiv              = stat.SYSPLL_Pdiv
+        var SYSPLL_Qdiv              = stat.SYSPLL_Qdiv
+        var SYSPLL_CLK1En            = stat.SYSPLL_CLK1En
+        var SYSPLL_CLK0En            = stat.SYSPLL_CLK0En
+        var SYSPLL_CLK1Div           = stat.SYSPLL_CLK1Div
+        var SYSPLL_CLK0Div           = stat.SYSPLL_CLK0Div
+
+        var enableSYSOSCFCL          = stat.enableSYSOSCFCL
+        var useHFCLK                 = stat.useHFCLK
+        var HFCLKSource              = stat.HFCLKSource
+        var XTALStartup              = stat.XTALStartup
+        var HFCLKMonitor             = stat.HFCLKMonitor
+        var MCLKSource               = stat.MCLKSource
+        var HSCLKSource              = stat.HSCLKSource
+        var EXTDIVMCLK               = stat.EXTDIVMCLK
+        var SemiMCLKDiv              = stat.SemiMCLKDiv
+        var QtrMCLKDiv               = stat.QtrMCLKDiv
+        var enableEXCLK              = stat.enableEXCLK
+        var EXCLKSource              = stat.EXCLKSource
+        var EXCLKDivider             = stat.EXCLKDivider
+        var CANCLKSource             = stat.CANCLKSource
+
+        var x1Pin     = stat.peripheral?.x1Pin?.$solution?.devicePinName
+        var x2Pin     = stat.peripheral?.x2Pin?.$solution?.devicePinName
+        var hfClkPin  = stat.peripheral?.hfclkInPin?.$solution?.devicePinName
+        var clkOutPin = stat.clkOutPinDisplay
+    }
+
+    switch(content){
+        case "Call":
+            printCall();
+            break;
+        case "Reset":
+            //printReset();
+            break;
+        case "Power":
+            //printPower();
+            break;
+        case "Pinmux":
+            printPinmux();
+            break;
+        case "Function":
+            printFunction();
+            break;
+        default:
+            /* do nothing */
+            return;
+            break;
+    }
+%%}
+%
+% function printCall(){
+    SYSCFG_DL_SYSCTL_init();
+% }
+%
+%
+% function printPinmux(){
+%   if(useHFCLK && HFCLKSource === "XTAL"){
+    DL_GPIO_initPeripheralAnalogFunction(IOMUX_PINCM_`x1Pin`);
+    DL_GPIO_initPeripheralAnalogFunction(IOMUX_PINCM_`x2Pin`);
+%   }
+%   if(useHFCLK && HFCLKSource === "XTAL_SE"){
+    DL_GPIO_initPeripheralAnalogFunction(IOMUX_PINCM_`x1Pin`);
+%   }
+%   if(useHFCLK && HFCLKSource === "HFCLK_IN"){
+    DL_GPIO_initPeripheralInputFunction(IOMUX_PINCM_`hfClkPin`, IOMUX_`hfClkPin`_SYSCTL_HFCLKIN);
+%   }
+%   if(enableEXCLK){
+%       if(EXCLKSource.includes("HFCLK") || (EXCLKSource.includes("SYSPLLOUT1"))) {
+    /*
+     * To output a signal that is greater than 32MHz a High-Speed IO (HSIO) pin
+     * needs to be used and have high drive enabled.
+     */
+    DL_GPIO_initPeripheralOutputFunctionFeatures(IOMUX_PINCM_`clkOutPin`, IOMUX_`clkOutPin`_SYSCTL_XCLKOUT,
+        DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_NONE, DL_GPIO_DRIVE_STRENGTH_HIGH, DL_GPIO_HIZ_DISABLE);
+%       }
+%       else {
+    DL_GPIO_initPeripheralOutputFunction(IOMUX_PINCM_`clkOutPin`, IOMUX_`clkOutPin`_SYSCTL_XCLKOUT);
+%       }
+%   }
+% } // function printGPIO
+%
+% function printReset() { return; } // empty
+% function printPower() { return; } // empty
+%
+% function printFunction(){
+static const DL_SYSCTL_SYSPLLConfig gSYSPLLConfig = {
+    .sysPLLRef   = `SYSPLLSource`,
+    .inputFreq   = `SYSPLL_InputCLKFreqRange`,
+    .pDiv        = `SYSPLL_Pdiv`,
+    .qDiv        = `SYSPLL_Qdiv-1`,
+    .enableCLK1  = `SYSPLL_CLK1En ? "DL_SYSCTL_SYSPLL_CLK1_ENABLE" : "DL_SYSCTL_SYSPLL_CLK1_DISABLE"`,
+    .enableCLK0  = `SYSPLL_CLK0En ? "DL_SYSCTL_SYSPLL_CLK0_ENABLE" : "DL_SYSCTL_SYSPLL_CLK0_DISABLE"`,
+    .rDivClk1    = `SYSPLL_CLK1Div`,
+    .rDivClk0    = `SYSPLL_CLK0Div`,
+};
+SYSCONFIG_WEAK void  SYSCFG_DL_SYSCTL_CLK_init(void)
+{
+%   if(enableSYSOSCFCL){
+    DL_SYSCTL_enableSYSOSCFCL();
+%   }
+%   if(useHFCLK) {
+%       if(HFCLKSource == "XTAL"){
+    DL_SYSCTL_setHFCLKSourceXTAL(`XTALStartup`, `HFCLKMonitor`);
+%       }
+%       else if(HFCLKSource == "XTAL_SE"){
+    DL_SYSCTL_enableXTALSingleEndedMode();
+    DL_SYSCTL_setHFCLKSourceXTAL(`XTALStartup`, `HFCLKMonitor`);
+%       }
+%       else if(HFCLKSource == "HFCLK_IN"){
+    DL_SYSCTL_setHFCLKSourceHFCLKIN();
+%       }
+%   }
+    DL_SYSCTL_configSYSPLL((DL_SYSCTL_SYSPLLConfig *)&gSYSPLLConfig);
+
+%   if((MCLKSource == "DL_SYSCTL_MCLK_SOURCE_HSCLK") && (HSCLKSource == "DL_SYSCTL_HSCLK_SOURCE_SYSPLL")){
+%       if(EXTDIVMCLK == 1) {
+    // Before switching to PLL output, step down to a lower frequency and gradually increase
+    DL_SYSCTL_enablePLLDivider(DL_SYSCTL_PLL_DIVIDER_DIV4);
+    DL_SYSCTL_switchMCLKfromSYSOSCtoHSCLK(`HSCLKSource`);
+    DL_SYSCTL_enablePLLDivider(DL_SYSCTL_PLL_DIVIDER_DIV2);
+    DL_Common_delayCycles(20);
+    while ((DL_SYSCTL_getClockStatus() & SYSCTL_CLKSTATUS_HSCLKMUX_MASK) != DL_SYSCTL_CLK_STATUS_MCLK_SOURCE_HSCLK);
+    DL_SYSCTL_disablePLLDivider();
+    DL_Common_delayCycles(20);
+    while ((DL_SYSCTL_getClockStatus() & SYSCTL_CLKSTATUS_HSCLKMUX_MASK) != DL_SYSCTL_CLK_STATUS_MCLK_SOURCE_HSCLK);
+%       }
+%       else if(EXTDIVMCLK == 2){
+    // Before switching to PLL output, step down to a lower frequency and gradually increase
+    DL_SYSCTL_enablePLLDivider(DL_SYSCTL_PLL_DIVIDER_DIV4);
+    DL_SYSCTL_switchMCLKfromSYSOSCtoHSCLK(`HSCLKSource`);
+    DL_SYSCTL_enablePLLDivider(DL_SYSCTL_PLL_DIVIDER_DIV2);
+    DL_Common_delayCycles(20);
+    while ((DL_SYSCTL_getClockStatus() & SYSCTL_CLKSTATUS_HSCLKMUX_MASK) != DL_SYSCTL_CLK_STATUS_MCLK_SOURCE_HSCLK);
+%       }
+%       else {
+
+    DL_SYSCTL_enablePLLDivider(DL_SYSCTL_PLL_DIVIDER_DIV`EXTDIVMCLK`);
+    DL_SYSCTL_switchMCLKfromSYSOSCtoHSCLK(`HSCLKSource`);
+%       }
+
+%   }
+%   else if((MCLKSource == "DL_SYSCTL_MCLK_SOURCE_HSCLK") && (HSCLKSource != "DL_SYSCTL_HSCLK_SOURCE_SYSPLL")){
+    DL_SYSCTL_switchMCLKfromSYSOSCtoHSCLK(`HSCLKSource`);
+%   }
+
+    DL_SYSCTL_setMCLKDivider(DL_SYSCTL_MCLK_DIV_`SemiMCLKDiv`_DIV_`QtrMCLKDiv`);
+    DL_SYSCTL_setCANCLKSource(`CANCLKSource`);
+% if(enableEXCLK){
+    DL_SYSCTL_enableExternalClock(`EXCLKSource`, `EXCLKDivider`);
+% }
+}
+
+SYSCONFIG_WEAK void SYSCFG_DL_SYSCTL_init(void)
+{
+%   if(stat.powerPolicy != "SLEEP") {
+    DL_SYSCTL_setPowerPolicy`stat.powerPolicy`();
+%   }
+%   if (stat.enableSleepOnExit){
+    DL_SYSCTL_enableSleepOnExit();
+%   }
+%   if(stat.enableEventOnPending){
+    DL_SYSCTL_enableEventOnPend();
+%   }
+%   if(stat.disableNRSTPin){
+    DL_SYSCTL_disableNRSTPin();
+%   }
+%   if(stat.enableIntDone){
+    DL_FlashCTL_enableInterrupt(FLASHCTL);
+%   }
+%   if(stat.powerSysInterrupts.length > 0){
+    DL_SYSCTL_enableInterrupt(`stat.powerSysInterrupts.join(" | ")`);
+%   }
+%   if(stat.nmiWWDT0Behav == "NM") {
+    DL_SYSCTL_setWWDT0ErrorBehavior(DL_SYSCTL_ERROR_BEHAVIOR_NMI);
+%   }
+%   if(stat.nmiWWDT1Behav == "NMI") {
+    DL_SYSCTL_setWWDT1ErrorBehavior(DL_SYSCTL_ERROR_BEHAVIOR_NMI);
+%   }
+    DL_SYSCTL_setVREF(`stat.VREFSource`);
+%   if(stat.enableTempSensor) {
+    DL_SYSCTL_enableTempSensor();
+%   }
+%   if(stat.enableFCC){
+    DL_SYSCTL_configFCC(DL_SYSCTL_FCC_TRIG_TYPE_`stat.fccTrigLvl`, `stat.fccTrigSrc`, `stat.fccClkSrc`);
+    DL_SYSCTL_setFCCPeriods(`stat.fccPeriods`);
+%   }
+
+}
+
+% /* Init Flash*/
+SYSCONFIG_WEAK void SYSCFG_DL_FLASH_init(void)
+{
+    // Set the flash wait states
+%   let freq = Common.getMCLKFreq() / 1000000;
+%   let waitStates = Math.ceil(freq / 50) - 1;
+    DL_FRI_setReadWaitStates(`waitStates`);
+}
+% } // printFunction()

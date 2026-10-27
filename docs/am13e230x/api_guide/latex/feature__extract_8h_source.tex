@@ -1,0 +1,100 @@
+\doxysection{feature\+\_\+extract.\+h}
+\hypertarget{feature__extract_8h_source}{}\label{feature__extract_8h_source}\index{feature\_extract.h@{feature\_extract.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ \ Copyright\ (C)\ 2026\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ \ are\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ \ \ \ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ \ \ \ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ \ \ \ distribution.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ \ \ \ its\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ \ "{}AS\ IS"{}\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *\ \ LIMITED\ TO,\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ \ A\ PARTICULAR\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ \ OWNER\ OR\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ \ SPECIAL,\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ \ LIMITED\ TO,\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ \ DATA,\ OR\ PROFITS;\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ \ THEORY\ OF\ LIABILITY,\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ \ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ \ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#ifndef\ FEATURE\_EXTRACT\_H\_}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ FEATURE\_EXTRACT\_H\_}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{comment}{//\ Peripheral\ includes}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#include\ "{}math.h"{}}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#if\ defined(\_\_TMS320C2000\_\_)\ ||\ defined(\_\_C29\_\_)}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#include\ "{}driverlib.h"{}}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#include\ "{}stdint.h"{}}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#include\ "{}stdbool.h"{}}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#include\ "{}user\_input\_config.h"{}}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#include\ "{}artifacts/tvmgen\_default.h"{}}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00055\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#if\ defined(SKIP\_NORMALIZE)}}
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#if\ defined(TVMGEN\_DEFAULT\_BIAS\_LEN)}}
+\DoxyCodeLine{00065\ \textcolor{keyword}{typedef}\ int8\_t\ \mbox{\hyperlink{group__AI__FE_ga8a9e709d3b19487d61b94807c12c8616}{model\_input\_t}};}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00067\ \textcolor{keyword}{typedef}\ uint8\_t\ \mbox{\hyperlink{group__AI__FE_ga8a9e709d3b19487d61b94807c12c8616}{model\_input\_t}};}
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00070\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{group__AI__FE_ga8a9e709d3b19487d61b94807c12c8616}{model\_input\_t}};}
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#if\ defined(OUTPUT\_INT)}}
+\DoxyCodeLine{00079\ \textcolor{keyword}{typedef}\ int8\_t\ \mbox{\hyperlink{group__AI__FE_gaa170278a900d200504b4567ba8b4a80b}{model\_output\_t}};}
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00081\ \textcolor{keyword}{typedef}\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{group__AI__FE_gaa170278a900d200504b4567ba8b4a80b}{model\_output\_t}};}
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00089\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00090\ \{}
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordtype}{void}*\ \ \ \mbox{\hyperlink{structfeature__extraction_ab843b4f5c47620a0b7dba641785639ac}{input\_buffer}};\ \ \ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordtype}{void}*\ \ \ \mbox{\hyperlink{structfeature__extraction_acb7b97faeca1bfc02fadfc5530aea305}{output\_buffer}};\ \ }
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordtype}{void}*\ \ \ \mbox{\hyperlink{structfeature__extraction_a2a0752f17de8d966e7e2b9eb988b046d}{history\_buffer}};\ }
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordtype}{void}*\ \ \ \mbox{\hyperlink{structfeature__extraction_a7aac0131caa1174786b76a2e1dedacd1}{scratch\_buffer}};\ }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \mbox{\hyperlink{structfeature__extraction_a644192f75ffc14eedc256492b9b7e901}{test\_feature\_extraction}};\ \ }
+\DoxyCodeLine{00096\ \ \ \ \ int32\_t\ \mbox{\hyperlink{structfeature__extraction_a3947621a347a20ef4be29e25051c945f}{size\_required\_by\_library}};\ }
+\DoxyCodeLine{00097\ \}\ \mbox{\hyperlink{structfeature__extraction}{feature\_extraction}};}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00102\ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{structfeature__extraction}{feature\_extraction}}*\ \mbox{\hyperlink{group__AI__FE_gaa6abf3551681eeee4770761ed73a3e0e}{feature\_extraction\_handle}};}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00112\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__AI__FE_ga6b569a863d563254563227f97f2f175b}{FE\_allocFeatureExtract}}(\mbox{\hyperlink{group__AI__FE_gaa6abf3551681eeee4770761ed73a3e0e}{feature\_extraction\_handle}}\ fe);}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00123\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__AI__FE_ga36100931ee2afde3b30067f9caa2fd76}{FE\_initFeatureExtract}}(\mbox{\hyperlink{group__AI__FE_gaa6abf3551681eeee4770761ed73a3e0e}{feature\_extraction\_handle}}\ fe);}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00144\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__AI__FE_ga4aa24bbcb90c0c88dbd7f7e38c4c0837}{FE\_runFeatureExtract}}(\mbox{\hyperlink{group__AI__FE_gaa6abf3551681eeee4770761ed73a3e0e}{feature\_extraction\_handle}}\ fe);}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00158\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__AI__FE_gaa2ca38073e43a9157d7b32f376bf1444}{FE\_compareModelInput}}(\mbox{\hyperlink{group__AI__FE_ga8a9e709d3b19487d61b94807c12c8616}{model\_input\_t}}*\ expected\_array,\ \mbox{\hyperlink{group__AI__FE_ga8a9e709d3b19487d61b94807c12c8616}{model\_input\_t}}*\ obtained\_array);}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00172\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{group__AI__FE_ga899ae73d5193f54fff6141c5d23433e7}{FE\_compareModelOutput}}(\mbox{\hyperlink{group__AI__FE_gaa170278a900d200504b4567ba8b4a80b}{model\_output\_t}}*\ expected\_array,\ \mbox{\hyperlink{group__AI__FE_gaa170278a900d200504b4567ba8b4a80b}{model\_output\_t}}*\ obtained\_array);}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00176\ \}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ extern\ "{}C"{}\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ FEATURE\_EXTRACT\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

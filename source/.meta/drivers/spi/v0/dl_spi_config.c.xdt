@@ -1,0 +1,247 @@
+%%{
+    let SPI = args[0];
+    let content = args[1];
+
+    let common = system.getScript("/common");
+
+    let instances = SPI.$instances;
+    if (instances.length == 0) return;
+
+    switch(content){
+        case "Call":
+            printCall();
+            break;
+        case "Reset":
+            printReset();
+            break;
+        case "Power":
+            printPower();
+            break;
+        case "Pinmux":
+            printPinmux();
+            break;
+        case "Function":
+            printFunction();
+            break;
+        default:
+            /* do nothing */
+            return;
+            break;
+    }
+%%}
+%
+% function printCall(){
+%   for (let i in instances) {
+%       let inst = instances[i];
+    SYSCFG_DL_`inst.$name`_init();
+%   }
+% }
+%
+% function printReset(){
+% for (let i in instances) {
+%       let inst = instances[i];
+    DL_SPI_reset(`inst.$name`_INST);
+%   }
+% }
+%
+% function printPower(){
+% for (let i in instances) {
+%       let inst = instances[i];
+%       /* another possibility depending on the driver */
+    DL_SPI_enablePower(`inst.$name`_INST);
+%   }
+% }
+%
+% function printPinmux(){
+%   for (let i in instances) {
+%   let inst = instances[i];
+%   let usePICO = true;
+%   let usePOCI = true;
+%   if(inst.direction.match(/^PICO$/) !== null) {
+%       usePOCI = false;
+%   }
+%   if(inst.direction.match(/^POCI$/) !== null) {
+%       usePICO = false;
+%   }
+%       /* all of these are defined in the header */
+%       let gpioStr = "GPIO_"+inst.$name;
+%if(inst.mode == "DL_SPI_MODE_CONTROLLER"){
+%       /* If Pin Configuration enabled, do not generate duplicate call */
+%       try {
+%           if(!inst["sclkPinConfig"].enableConfig){
+    DL_GPIO_initPeripheralOutputFunction(
+        `gpioStr`_IOMUX_SCLK, `gpioStr`_IOMUX_SCLK_FUNC);
+%           }
+%       } catch (x){/* ignore any exception */}
+% if (usePICO) {
+%       /* If Pin Configuration enabled, do not generate duplicate call */
+%       try {
+%           if(!inst["mosiPinConfig"].enableConfig){
+    DL_GPIO_initPeripheralOutputFunction(
+        `gpioStr`_IOMUX_PICO, `gpioStr`_IOMUX_PICO_FUNC);
+%               }
+%           } catch (x){/* ignore any exception */}
+%}
+% if (usePOCI) {
+%       /* If Pin Configuration enabled, do not generate duplicate call */
+%       try {
+%           if(!inst["misoPinConfig"].enableConfig){
+    DL_GPIO_initPeripheralInputFunction(
+        `gpioStr`_IOMUX_POCI, `gpioStr`_IOMUX_POCI_FUNC);
+%               }
+%           } catch (x){/* ignore any exception */}
+%}
+%if(inst.frameFormat != "MOTO3"){
+%       /* If Pin Configuration enabled, do not generate duplicate call */
+%       try {
+%           if(!inst["cs0"].enableConfig){
+    DL_GPIO_initPeripheralOutputFunction(
+        `gpioStr`_IOMUX_CS0, `gpioStr`_IOMUX_CS0_FUNC);
+%               }
+%           } catch (x){/* ignore any exception */}
+% }//if(inst.frameFormat != "MOTO3")
+% }//inst.mode == "DL_SPI_MODE_CONTROLLER"
+%if(inst.mode == "DL_SPI_MODE_PERIPHERAL"){
+%       /* If Pin Configuration enabled, do not generate duplicate call */
+%       try {
+%           if(!inst["sclkPinConfig"].enableConfig){
+    DL_GPIO_initPeripheralInputFunction(
+        `gpioStr`_IOMUX_SCLK, `gpioStr`_IOMUX_SCLK_FUNC);
+%               }
+%           } catch (x){/* ignore any exception */}
+% if (usePICO) {
+%       /* If Pin Configuration enabled, do not generate duplicate call */
+%       try {
+%           if(!inst["mosiPinConfig"].enableConfig){
+    DL_GPIO_initPeripheralInputFunction(
+        `gpioStr`_IOMUX_PICO, `gpioStr`_IOMUX_PICO_FUNC);
+%               }
+%           } catch (x){/* ignore any exception */}
+%}
+% if (usePOCI) {
+%       /* If Pin Configuration enabled, do not generate duplicate call */
+%       try {
+%           if(!inst["misoPinConfig"].enableConfig){
+    DL_GPIO_initPeripheralOutputFunction(
+        `gpioStr`_IOMUX_POCI, `gpioStr`_IOMUX_POCI_FUNC);
+%               }
+%           } catch (x){/* ignore any exception */}
+%}
+%if(inst.frameFormat != "MOTO3"){
+%       /* If Pin Configuration enabled, do not generate duplicate call */
+%       try {
+%           if(!inst["cs0"].enableConfig){
+    DL_GPIO_initPeripheralInputFunction(
+        `gpioStr`_IOMUX_CS, `gpioStr`_IOMUX_CS_FUNC);
+%               }
+%           } catch (x){/* ignore any exception */}
+%}
+%}//if(inst.mode == "DL_SPI_MODE_PERIPHERAL")
+% let initIOMux = common.getGPIOConfigCode(inst);
+% /* Check if generating empty code */
+% if (/\S/.test(initIOMux)) {
+    `initIOMux`
+%}
+% } //for (let i in instances)
+% } // printPinmux
+%
+% /* Main Function */
+% function printFunction(){
+    %   for (let i in instances) {
+%       let inst = instances[i];
+%       let instName = inst.$name;
+%
+static const DL_SPI_Config g`instName`_config = {
+    .mode        = `inst.mode`,
+%if (inst.frameFormat == "TI_SYNC") {
+    .frameFormat = DL_SPI_FRAME_FORMAT_TI_SYNC,
+%} else {
+    .frameFormat = DL_SPI_FRAME_FORMAT_`inst.frameFormat`_POL`inst.polarity`_PHA`inst.phase`,
+%}
+    .parity      = `inst.parity`,
+    .dataSize    = `inst.dataSize`,
+    .bitOrder    = `inst.bitOrder`,
+};
+
+static const DL_SPI_ClockConfig g`instName`_clockConfig = {
+    .clockSel    = `inst.spiClkSrc`,
+    .divideRatio = `inst.spiClkDiv`
+};
+
+SYSCONFIG_WEAK void SYSCFG_DL_`instName`_init(void) {
+    DL_SPI_setClockConfig(`instName`_INST, (DL_SPI_ClockConfig *) &g`instName`_clockConfig);
+
+    DL_SPI_init(`instName`_INST, (DL_SPI_Config *) &g`instName`_config);
+
+%if (inst.mode == "DL_SPI_MODE_CONTROLLER"){
+    /* Configure Controller mode */
+    /*
+     * Set the bit rate clock divider to generate the serial output clock
+     *     outputBitRate = (spiInputClock) / ((1 + SCR) * 2)
+     *     `inst.calculatedBitRateNum` = (`inst.basicClockSourceCalculated`)/((1 + `inst.scr`) * 2)
+     */
+    DL_SPI_setBitRateSerialClockDivider(`instName`_INST, `inst.scr`);
+%if (inst.enableInternalLoopback == true){
+    DL_SPI_enableLoopbackMode(`instName`_INST);
+%}
+%if (inst.delayedSampling > 0){
+    /* Calculated time for delayed sampling: `inst.delayedSamplingCalc` */
+    DL_SPI_setDelayedSampling(`instName`_INST, `inst.delayedSampling`);
+%}
+%}//if (inst.mode == "DL_SPI_MODE_CONTROLLER")
+%if (inst.mode == "DL_SPI_MODE_PERIPHERAL"){
+    /* Configure Peripheral mode */
+%if (inst.clearRXCounterOnCSIdle == true){
+    DL_SPI_enablePeripheralAlignDataOnChipSelect(`instName`_INST);
+%}
+%if (inst.rxTimeoutValue > 0){
+    /* Calculated time for RX timeout: `inst.rxTimeoutValueCalc` */
+    DL_SPI_setPeripheralReceiveTimeout(`instName`_INST, `inst.rxTimeoutValue`);
+%}
+%}
+% if (inst.parityDirection == "RX") {
+    DL_SPI_disableTransmitParity(`instName`_INST);
+%}
+% if (inst.parityDirection == "TX") {
+    DL_SPI_disableReceiveParity(`instName`_INST);
+%}
+%if (inst.enabledDMAEvent2Triggers != "None" && inst.enableDMAEvent2) {
+
+    /* Enable SPI TX interrupt as a trigger for DMA */
+    DL_SPI_enableDMATransmitEvent(`instName`_INST);
+%}
+%if (inst.enabledDMAEvent1Triggers != "None" && inst.enableDMAEvent1) {
+
+    /* Enable SPI RX interrupt as a trigger for DMA */
+    DL_SPI_enableDMAReceiveEvent(`instName`_INST, `inst.enabledDMAEvent1Triggers`);
+%}
+    /* Set RX and TX FIFO threshold levels */
+    DL_SPI_setFIFOThreshold(`instName`_INST, `inst.rxFifoThreshold`, `inst.txFifoThreshold`);
+%
+%   if (inst.enabledInterrupts.length > 0) {
+%%{
+    /* Create interrupt bit mask to be used in DL_SPI_enableInterrupt() */
+    let intsToEnableOR = "(";
+    for (let intToEnable of inst.enabledInterrupts)
+    {
+        if (intToEnable == inst.enabledInterrupts[inst.enabledInterrupts.length - 1])
+        {
+            intsToEnableOR += (intToEnable + ")");
+        }
+        else
+        {
+            intsToEnableOR += (intToEnable + " |");
+            intsToEnableOR += "\n\t\t";
+        }
+    }
+%%}
+    DL_SPI_enableInterrupt(`instName`_INST, `intsToEnableOR`);
+%   }
+
+    /* Enable module */
+    DL_SPI_enable(`instName`_INST);
+}
+% } // for i < instances.length
+%
+%
+% } // printFunction()

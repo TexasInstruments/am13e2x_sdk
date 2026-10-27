@@ -1,0 +1,296 @@
+%%{
+    let UART = args[0];
+    let content = args[1];
+
+    let common = system.getScript("/common");
+    let soc = system.getScript(`/soc/${common.getSocName()}/drivers`);
+
+    let instances = UART.$instances;
+    if (instances.length == 0) return;
+
+    /* Identify UART Peripheral */
+    let isLIN = (UART.$name == "/drivers/lin");
+
+    switch(content){
+        case "Call":
+            printCall();
+            break;
+        case "Reset":
+            printReset();
+            break;
+        case "Power":
+            printPower();
+            break;
+        case "Pinmux":
+            printPinmux();
+            break;
+        case "Function":
+            printFunction();
+            break;
+        default:
+            /* do nothing */
+            return;
+            break;
+    }
+%%}
+%
+% function printCall(){
+%   for (let i in instances) {
+%       let inst = instances[i];
+    SYSCFG_DL_`inst.$name`_init();
+%   }
+% }
+%
+% function printReset(){
+% for (let i in instances) {
+%       let inst = instances[i];
+    DL_UART_reset(`inst.$name`_INST);
+%   }
+% }
+% function printPower(){
+% for (let i in instances) {
+%       let inst = instances[i];
+    DL_UART_enablePower(`inst.$name`_INST);
+%   }
+% }
+%
+% function printPinmux(){
+%   for (let i in instances) {
+%       let inst = instances[i];
+%   let useRX = true;
+%   let useTX = true;
+%   if(inst.direction.match(/^TX$/) !== null) {
+%       useRX = false;
+%   }
+%   if(inst.direction.match(/^RX$/) !== null) {
+%       useTX = false;
+%   }
+%       /* all of these are defined in the header */
+%       let gpioStr = "GPIO_"+inst.$name;
+% if (useTX) {
+%       let txIomux = gpioStr+"_IOMUX_TX";
+%       let txFunc = gpioStr+"_IOMUX_TX_FUNC";
+%       /* If Pin Configuration enabled, do not generate duplicate call */
+%       try {
+%           if(!inst["txPinConfig"].enableConfig){
+    DL_GPIO_initPeripheralOutputFunction(
+        `txIomux`, `txFunc`);
+%               }
+%           } catch (x){/* ignore any exception */}
+%}
+% if (useRX) {
+%
+%       let rxIomux = gpioStr+"_IOMUX_RX";
+%       let rxFunc = gpioStr+"_IOMUX_RX_FUNC";
+%       /* If Pin Configuration enabled, do not generate duplicate call */
+%       try {
+%           if(!inst["rxPinConfig"].enableConfig){
+    DL_GPIO_initPeripheralInputFunction(
+        `rxIomux`, `rxFunc`);
+%               }
+%           } catch (x){/* ignore any exception */}
+%}
+%   if(inst.flowControl == "DL_UART_FLOW_CONTROL_RTS") {
+%       let rtsIomux = gpioStr+"_IOMUX_RTS";
+%       let rtsFunc = gpioStr+"_IOMUX_RTS_FUNC";
+%       /* If Pin Configuration enabled, do not generate duplicate call */
+%       try {
+%           if(!inst["rtsPinConfig"].enableConfig){
+    DL_GPIO_initPeripheralOutputFunction(
+        `rtsIomux`, `rtsFunc`);
+%               }
+%           } catch (x){/* ignore any exception */}
+%   }
+%   else if(inst.flowControl == "DL_UART_FLOW_CONTROL_CTS") {
+%       let ctsIomux = gpioStr+"_IOMUX_CTS";
+%       let ctsFunc = gpioStr+"_IOMUX_CTS_FUNC";
+%       /* If Pin Configuration enabled, do not generate duplicate call */
+%       try {
+%           if(!inst["ctsPinConfig"].enableConfig){
+    DL_GPIO_initPeripheralInputFunction(
+        `ctsIomux`, `ctsFunc`);
+%               }
+%           } catch (x){/* ignore any exception */}
+%   }
+%   else if(inst.flowControl == "DL_UART_FLOW_CONTROL_RTS_CTS") {
+%       let rtsIomux = gpioStr+"_IOMUX_RTS";
+%       let rtsFunc = gpioStr+"_IOMUX_RTS_FUNC";
+%       /* If Pin Configuration enabled, do not generate duplicate call */
+%       try {
+%           if(!inst["rtsPinConfig"].enableConfig){
+    DL_GPIO_initPeripheralOutputFunction(
+        `rtsIomux`, `rtsFunc`);
+%               }
+%           } catch (x){/* ignore any exception */}
+%       let ctsIomux = gpioStr+"_IOMUX_CTS";
+%       let ctsFunc = gpioStr+"_IOMUX_CTS_FUNC";
+%       /* If Pin Configuration enabled, do not generate duplicate call */
+%       try {
+%           if(!inst["ctsPinConfig"].enableConfig){
+    DL_GPIO_initPeripheralInputFunction(
+        `ctsIomux`, `ctsFunc`);
+%               }
+%           } catch (x){/* ignore any exception */}
+%   }
+% let initIOMux = common.getGPIOConfigCode(inst);
+% /* Check if generating empty code */
+% if (/\S/.test(initIOMux)) {
+    `initIOMux`
+% }
+%   } // for (let i in instances)
+% } // printPinmux
+%
+% /* Main Function */
+% function printFunction(){
+%   for (let i in instances) {
+%       let inst = instances[i];
+%       let instName = inst.$name;
+static const DL_UART_ClockConfig g`instName`_ClockConfig = {
+    .clockSel    = `inst.uartClkSrc`,
+    .divideRatio = `inst.uartClkDiv`
+};
+
+static const DL_UART_Config g`instName`_Config = {
+    .mode        = `inst.uartMode`,
+    .direction   = `inst.direction`,
+    .flowControl = `inst.flowControl`,
+    .parity      = `inst.parity`,
+    .wordLength  = `inst.wordLength`,
+    .stopBits    = `inst.stopBits`
+};
+
+SYSCONFIG_WEAK void SYSCFG_DL_`instName`_init(void)
+{
+    DL_UART_setClockConfig(`instName`_INST, (DL_UART_ClockConfig *) &g`instName`_ClockConfig);
+
+    DL_UART_init(`instName`_INST, (DL_UART_Config *) &g`instName`_Config);
+    /*
+     * Configure baud rate by setting oversampling and baud rate divisors.
+     *  Target baud rate: `inst.targetBaudRate`
+     *  Actual baud rate: `inst.calculatedBaudRateNum`
+     */
+% let inputFreqStr = common.getUnitPrefix(inst.basicClockSourceCalculatedHidden,0).str+"HZ";
+% inputFreqStr = inputFreqStr.replace(" ","_");
+% let baudIBRD = inst.$name+"_IBRD_"+inputFreqStr+"_"+inst.targetBaudRate+"_BAUD";
+% let baudFBRD = inst.$name+"_FBRD_"+inputFreqStr+"_"+inst.targetBaudRate+"_BAUD";
+    DL_UART_setOversampling(`instName`_INST, `inst.ovsRate`);
+    DL_UART_setBaudRateDivisor(`instName`_INST, `baudIBRD`, `baudFBRD`);
+
+%    /* Interrupt generation */
+%    let interArgs = "";
+%    let interFct = ""
+%    for (let inter of inst.enabledInterrupts) {
+%        interArgs += Array(33).fill(' ').join('')+inter+" |\n";
+%    }
+%    if(inst.enabledInterrupts.length > 0){
+    /* Configure Interrupts */
+%        interArgs = interArgs.slice(0,-3); // remove last
+%        interFct = "DL_UART_enableInterrupt("+instName+"_INST,\n"+interArgs+");";
+%
+    `interFct`
+
+%    } else {
+%        // interFct remains empty
+%    }
+%
+%    /* DMA generation */
+%    if (inst.enabledDMARXTriggers != "None" && inst.enableDMARX) {
+    /* Configure DMA Receive Event */
+    DL_UART_enableDMAReceiveEvent(`instName`_INST, `inst.enabledDMARXTriggers`);
+%   }
+%    if (inst.enabledDMATXTriggers != "None" && inst.enableDMATX) {
+    /* Configure DMA Transmit Event */
+    DL_UART_enableDMATransmitEvent(`instName`_INST);
+%   }
+%    /* FIFO config generation */
+%if (inst.enableFIFO){
+    /* Configure FIFOs */
+%if (inst.direction == "DL_UART_DIRECTION_RX"){
+    DL_UART_setRXFIFOThreshold(`instName`_INST, `inst.rxFifoThreshold`);
+    DL_UART_setTXFIFOThreshold(`instName`_INST, DL_UART_TX_FIFO_LEVEL_NOT_FULL);
+%} else if (inst.direction == "DL_UART_DIRECTION_TX"){
+    DL_UART_setRXFIFOThreshold(`instName`_INST, DL_UART_RX_FIFO_LEVEL_NOT_EMPTY);
+    DL_UART_setTXFIFOThreshold(`instName`_INST, `inst.txFifoThreshold`);
+%} else if (inst.direction == "DL_UART_DIRECTION_TX_RX"){
+    DL_UART_setRXFIFOThreshold(`instName`_INST, `inst.rxFifoThreshold`);
+    DL_UART_setTXFIFOThreshold(`instName`_INST, `inst.txFifoThreshold`);
+%}
+%}
+% else{
+    /* Configure FIFOs */
+%   if (inst.direction == "DL_UART_DIRECTION_RX"){
+    DL_UART_setRXFIFOThreshold(`instName`_INST, DL_UART_RX_FIFO_LEVEL_NOT_EMPTY);
+%   } else if (inst.direction == "DL_UART_DIRECTION_TX"){
+    DL_UART_setTXFIFOThreshold(`instName`_INST, DL_UART_TX_FIFO_LEVEL_NOT_FULL);
+%   } else if (inst.direction == "DL_UART_DIRECTION_TX_RX"){
+    DL_UART_setRXFIFOThreshold(`instName`_INST, DL_UART_RX_FIFO_LEVEL_NOT_EMPTY);
+    DL_UART_setTXFIFOThreshold(`instName`_INST, DL_UART_TX_FIFO_LEVEL_NOT_FULL);
+%   }
+%}
+%    /* Glitch filter config generation */
+%if (inst.digitalGlitchFilter != 0){
+    /* Configure digital glitch filter */
+    DL_UART_setDigitalPulseWidth(`instName`_INST, `inst.digitalGlitchFilter`);
+%}
+%if (inst.rxTimeoutValue != 0){
+
+    DL_UART_setRXInterruptTimeout(`instName`_INST, `inst.rxTimeoutValue`);
+%}
+%if (inst.enableInternalLoopback){
+
+    DL_UART_enableLoopbackMode(`instName`_INST);
+%}
+%if (inst.enableMajorityVoting){
+
+    DL_UART_enableMajorityVoting(`instName`_INST);
+%}
+%if (inst.enableMSBFirst){
+
+    DL_UART_enableMSBFirst(`instName`_INST);
+%}
+%if (inst.uartMode == "DL_UART_MODE_IDLE_LINE" || inst.uartMode == "DL_UART_MODE_DALI" || inst.uartMode == "DL_UART_MODE_ADDR_9_BIT"){
+
+    /* Set the address mask and the address to match */
+    DL_UART_setAddressMask(`instName`_INST, `inst.addressMask`);
+    DL_UART_setAddress(`instName`_INST, `inst.address`);
+%}
+%if (inst.uartMode == "DL_UART_MODE_RS485"){
+
+    /* Configure the number of ticks before the START bit is sent and after the
+     * STOP bit for external driver setup of the RS485.
+     */
+    DL_UART_setExternalDriverSetup(`instName`_INST, `inst.setExtDriverSetup`);
+    DL_UART_setExternalDriverHold(`instName`_INST, `inst.setExtDriverHold`);
+%}
+%
+% if(isLIN) {
+
+    /* Configure LIN settings */
+% if (inst.enableLinCounter) {
+    DL_UART_enableLINCounter(`instName`_INST);
+%}
+    DL_UART_setLINCounterValue(`instName`_INST, 0);
+% if (inst.enableLinCounterCompare) {
+    DL_UART_enableLINCounterCompareMatch(`instName`_INST);
+    DL_UART_setLINCounterCompareValue(`instName`_INST, `inst.$name`_COUNTER_COMPARE_VALUE);
+%}
+% if (inst.enableLinCountWhileLow) {
+    DL_UART_enableLINCountWhileLow(`instName`_INST);
+%}
+% if (inst.enableLinFallingEdgeCapture) {
+    DL_UART_enableLINFallingEdgeCapture(`instName`_INST);
+%}
+% if (inst.enableLinCounterClearFallingEdge) {
+    DL_UART_enableLINCounterClearOnFallingEdge(`instName`_INST);
+%}
+% if (inst.enableLinRisingEdgeCapture) {
+    DL_UART_enableLINRisingEdgeCapture(`instName`_INST);
+%}
+%} // if(isLIN)
+
+    DL_UART_enable(`instName`_INST);
+}
+% } // for i < instances.length
+%
+%
+% } // printFunction()

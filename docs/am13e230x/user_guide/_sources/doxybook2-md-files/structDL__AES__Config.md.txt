@@ -1,0 +1,161 @@
+# DL_AES_Config
+
+**Module:** **[Driverlib (AM13E230X) APIs](group__DL__AM13E230X.md)** **/** **[Driverlib AES API](group__DL__AES__AM13E230X.md)**
+
+
+
+Configuration structure for the AES module. It contains the superset of configurable information for the control module. 
+
+
+`#include <dl_aes.h>`
+
+## Public Attributes
+
+|                | Name           |
+| -------------- | -------------- |
+| [DL_AES_MODE](group__DL__AES__AM13E230X.md#enum-dl-aes-mode) | **[mode](structDL__AES__Config.md#variable-mode)**  |
+| [DL_AES_DIR](group__DL__AES__AM13E230X.md#enum-dl-aes-dir) | **[direction](structDL__AES__Config.md#variable-direction)**  |
+| [DL_AES_CTR_WIDTH](group__DL__AES__AM13E230X.md#enum-dl-aes-ctr-width) | **[ctr_ctrWidth](structDL__AES__Config.md#variable-ctr-ctrwidth)**  |
+| [DL_AES_FB_WIDTH](group__DL__AES__AM13E230X.md#enum-dl-aes-fb-width) | **[cfb_fbWidth](structDL__AES__Config.md#variable-cfb-fbwidth)**  |
+| [DL_AES_CCM_CTR_WIDTH](group__DL__AES__AM13E230X.md#enum-dl-aes-ccm-ctr-width) | **[ccm_ctrWidth](structDL__AES__Config.md#variable-ccm-ctrwidth)**  |
+| [DL_AES_CCM_TAG_WIDTH](group__DL__AES__AM13E230X.md#enum-dl-aes-ccm-tag-width) | **[ccm_tagWidth](structDL__AES__Config.md#variable-ccm-tagwidth)**  |
+| uint8_t * | **[iv](structDL__AES__Config.md#variable-iv)**  |
+| uint8_t * | **[nonce](structDL__AES__Config.md#variable-nonce)**  |
+| uint8_t * | **[k1](structDL__AES__Config.md#variable-k1)**  |
+| uint8_t * | **[k2](structDL__AES__Config.md#variable-k2)**  |
+| uint32_t | **[lowerCryptoLength](structDL__AES__Config.md#variable-lowercryptolength)**  |
+| uint32_t | **[upperCryptoLength](structDL__AES__Config.md#variable-uppercryptolength)**  |
+| uint32_t | **[aadLength](structDL__AES__Config.md#variable-aadlength)**  |
+
+## Public Attributes Documentation
+
+### variable mode
+
+```cpp
+DL_AES_MODE mode;
+```
+
+
+Mode field, one of [DL_AES_MODE](group__DL__AES__AM13E230X.md#enum-dl-aes-mode)
+
+
+### variable direction
+
+```cpp
+DL_AES_DIR direction;
+```
+
+
+Encrypt or decrypt, one of [DL_AES_DIR](group__DL__AES__AM13E230X.md#enum-dl-aes-dir). Note that CBCMAC cannot be configured with the decrypt direction 
+
+
+### variable ctr_ctrWidth
+
+```cpp
+DL_AES_CTR_WIDTH ctr_ctrWidth;
+```
+
+
+Counter mode (CTR) counter width, one of [DL_AES_CTR_WIDTH](group__DL__AES__AM13E230X.md#enum-dl-aes-ctr-width). CTR width is also used in combined operation modes CCM and GCM 
+
+
+### variable cfb_fbWidth
+
+```cpp
+DL_AES_FB_WIDTH cfb_fbWidth;
+```
+
+
+Cipher Feedback (CFB) feedback width, one of [DL_AES_FB_WIDTH](group__DL__AES__AM13E230X.md#enum-dl-aes-fb-width)
+
+
+### variable ccm_ctrWidth
+
+```cpp
+DL_AES_CCM_CTR_WIDTH ccm_ctrWidth;
+```
+
+
+CCM width of the counter length field for CCM operations, one of [DL_AES_CCM_CTR_WIDTH](group__DL__AES__AM13E230X.md#enum-dl-aes-ccm-ctr-width). The ctr_width parameter must be equal to or larger than this value 
+
+
+### variable ccm_tagWidth
+
+```cpp
+DL_AES_CCM_TAG_WIDTH ccm_tagWidth;
+```
+
+
+CCM Width of the authentication field for CCM operations, one of [DL_AES_CCM_TAG_WIDTH](group__DL__AES__AM13E230X.md#enum-dl-aes-ccm-tag-width)
+
+
+### variable iv
+
+```cpp
+uint8_t * iv;
+```
+
+
+Initialization Vector. Should be 32-bit aligned 
+
+
+### variable nonce
+
+```cpp
+uint8_t * nonce;
+```
+
+
+Nonce in the case of CCM, this should point to the nonce. Refer to [DL_AES_loadCCMNonceAndCounter](group__DL__AES__AM13E230X.md#function-dl-aes-loadccmnonceandcounter) in order to determine nonce length used 
+
+
+### variable k1
+
+```cpp
+uint8_t * k1;
+```
+
+
+Derived key K1, used in the authentication-only mode CMAC Must be 32-bit aligned and equal to the block size (128-bits) 
+
+
+### variable k2
+
+```cpp
+uint8_t * k2;
+```
+
+
+Derived key K2, used in the authentication-only mode CMAC must be 32-bit aligned and equal to the block size (128-bits) 
+
+
+### variable lowerCryptoLength
+
+```cpp
+uint32_t lowerCryptoLength;
+```
+
+
+Crypto Data Length - 61-bit value expressed as an upper value and lower value. This is the lower 32-bits 
+
+
+### variable upperCryptoLength
+
+```cpp
+uint32_t upperCryptoLength;
+```
+
+
+Crypto Data Length - 61-bit value expressed as an upper value and lower value. This is the upper 29-bits 
+
+
+### variable aadLength
+
+```cpp
+uint32_t aadLength;
+```
+
+
+Additional Authentication Data (AAD) Length. CCM/GCM specific 
+
+

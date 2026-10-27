@@ -1,0 +1,26 @@
+var group__DCL__API__MODULE =
+[
+    [ "DCL Clamp Functions for Saturation", "group__DCL__API__CLAMP.html", "group__DCL__API__CLAMP" ],
+    [ "DCL Common Support Structures", "group__DCL__API__CSS.html", "group__DCL__API__CSS" ],
+    [ "DCL Auxiliary Macros", "group__DCL__API__MACRO.html", "group__DCL__API__MACRO" ],
+    [ "DCL Polynomial Stability Functions", "group__DCL__API__STABILITY.html", "group__DCL__API__STABILITY" ],
+    [ "DCL ZPK3 Structures", "group__DCL__API__ZPK3.html", "group__DCL__API__ZPK3" ],
+    [ "DCL Common Structures and Functions", "group__DCL__API__COMMON.html", "group__DCL__API__COMMON" ],
+    [ "DCL Direct Form 1 1st Order Functions", "group__DCL__API__DF11.html", "group__DCL__API__DF11" ],
+    [ "DCL Direct Form 1 2nd Order Functions", "group__DCL__API__DF12.html", "group__DCL__API__DF12" ],
+    [ "DCL Direct Form 1 3rd Order Functions", "group__DCL__API__DF13.html", "group__DCL__API__DF13" ],
+    [ "DCL Direct Form 2 2nd Order Functions", "group__DCL__API__DF22.html", "group__DCL__API__DF22" ],
+    [ "DCL Direct Form 2 3rd Order Functions", "group__DCL__API__DF23.html", "group__DCL__API__DF23" ],
+    [ "DCL Error Handling Structures and Macros", "group__DCL__API__ERROR.html", "group__DCL__API__ERROR" ],
+    [ "DCL Floating Point Data Logging Structures", "group__DCL__API__FDLOG.html", "group__DCL__API__FDLOG" ],
+    [ "DCL Gain Scheduler Module (GSM) Functions", "group__DCL__API__GSM.html", "group__DCL__API__GSM" ],
+    [ "DCL Multi-Channel Data Logger (mlog) Functions", "group__DCL__API__MLOG.html", "group__DCL__API__MLOG" ],
+    [ "DCL Reference Generator Module (REFGEN) Functions", "group__DCL__API__REFGEN.html", "group__DCL__API__REFGEN" ],
+    [ "DCL Transient Capture Module (TCM) Functions", "group__DCL__API__TCM.html", "group__DCL__API__TCM" ],
+    [ "DCL PI Controller Functions", "group__DCL__API__PI.html", "group__DCL__API__PI" ],
+    [ "DCL PI2 (double integrator) Controller Functions", "group__DCL__API__PI2.html", "group__DCL__API__PI2" ],
+    [ "DCL Non-Linear PID Controller Functions", "group__DCL__API__NLPID.html", "group__DCL__API__NLPID" ],
+    [ "DCL PID Controller Functions", "group__DCL__API__PID.html", "group__DCL__API__PID" ],
+    [ "DCL_NO_LEGACY_API", "group__DCL__API__MODULE.html#ga002a028ae9f94c7045aafa4107aa0c21", null ],
+    [ "DCL_VERSION", "group__DCL__API__MODULE.html#gaba65638d62bc6c241ce662efcb78e68d", null ]
+];

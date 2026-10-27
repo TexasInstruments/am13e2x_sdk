@@ -1,0 +1,172 @@
+# Flash
+
+The AM13E2X flash driverlib is split across three header files, each serving a distinct purpose.
+Together they provide complete access to the non-volatile memory (NVM) system — from high-level
+erase/program operations, through low-level flash controller register manipulation, to flash read
+interface configuration.
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+| Module | Header | Purpose | API Reference |
+|--------|--------|---------|---------------|
+| **Flash** | `dl_flash.h` | High-level flash erase and program operations (recommended) | **[FLASH API Guide](../../../doxybook2-md-files/group__DL__FLASH__AM13E230X.md)** |
+| **FlashCTL** | `dl_flashctl.h` | Low-level flash controller register APIs | **[FLASHCTL API Guide](../../../doxybook2-md-files/group__DL__FLASHCTL__AM13E230X.md)** |
+| **FRI** | `dl_fri.h` | Flash Read Interface — cache, data line buffer, ECC, and wait state configuration | **[FRI API Guide](../../../doxybook2-md-files/group__DL__FRI__AM13E230X.md)** |
+````
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e232x")
+| Module | Header | Purpose | API Reference |
+|--------|--------|---------|---------------|
+| **Flash** | `dl_flash.h` | High-level flash erase and program operations (recommended) | **[FLASH API Guide](../../../doxybook2-md-files/group__DL__FLASH__AM13E232X.md)** |
+| **FlashCTL** | `dl_flashctl.h` | Low-level flash controller register APIs | **[FLASHCTL API Guide](../../../doxybook2-md-files/group__DL__FLASHCTL__AM13E232X.md)** |
+| **FRI** | `dl_fri.h` | Flash Read Interface — cache, data line buffer, ECC, and wait state configuration | **[FRI API Guide](../../../doxybook2-md-files/group__DL__FRI__AM13E232X.md)** |
+````
+
+---
+
+## dl_flash — Flash (Recommended)
+
+The Flash module is the **recommended high-level** interface for flash erase and program
+operations. It wraps the FlashCTL APIs and handles address validation, semaphore
+acquisition/release, sector unprotection, ECC generation, and post-operation verification
+automatically.
+
+### When to use
+
+- For **most application-level flash operations** — this is the recommended starting point.
+- When you want a **simple erase-then-program workflow** without managing low-level details.
+- When you want **automatic address validation** and meaningful error codes.
+- When you want **automatic ECC generation** and post-operation verification.
+- When you want **automatic semaphore handling** for safe flash access.
+
+```{note}
+`dl_flash.h` only supports programming the **MAIN flash bank**. To program the non-main flash
+bank, use the lower-level `dl_flashctl.h` APIs directly.
+```
+
+---
+
+## dl_flashctl — Flash Controller
+
+The FlashCTL module is the **low-level** interface to the NVM controller hardware registers.
+It exposes every command type the flash controller supports (program, erase, read-verify,
+blank-verify, mode-change, clear-status) and gives the caller full control over command
+parameters such as address, byte-enable masks, data registers, ECC overrides, and
+sector/bank protection.
+
+```{note}
+TI recommends using the higher-level `dl_flash.h` APIs for most use cases.
+Use `dl_flashctl.h` only when you need fine-grained control that the high-level
+APIs do not provide.
+```
+
+```{warning}
+**Flash semaphore must be managed explicitly when using FlashCTL APIs.**
+
+- The flash semaphore **must be acquired** before the first FlashCTL API call and
+  **released** at the end of the flash code sequence.
+- The higher-level `dl_flash.h` APIs **internally acquire and release** the flash
+  semaphore on every call.
+- **FlashCTL only:** When exclusively using `dl_flashctl.h` APIs, acquire the flash
+  semaphore once at the start of the flash code sequence and release it at the end of
+  the flash code sequence.
+- **Intermixing `dl_flash.h` and `dl_flashctl.h`:** Each `dl_flash.h` API call
+  internally releases the flash semaphore upon return. When a `dl_flashctl.h` call
+  follows a `dl_flash.h` call, the flash semaphore **must be re-acquired** before the
+  `dl_flashctl.h` call. This rule applies at every point in the code sequence where a
+  `dl_flashctl.h` call is preceded by a `dl_flash.h` call.
+```
+
+---
+
+### When to use
+
+- When you need **sub-word programming** (e.g. 8-bit or 16-bit writes) with precise byte-enable
+  control.
+- When you need to **manually supply ECC codes** instead of relying on hardware ECC generation.
+- When you need to **directly manipulate sector protection** before issuing commands.
+- When you need **explicit semaphore control** for flash operations.
+- When you need to **program the NON-MAIN flash bank**.
+
+---
+
+## dl_fri — Flash Read Interface (FRI)
+
+The FRI module manages the **flash read interface**, controlling how the CPU and DMA access
+flash memory. It provides APIs to configure the flash cache, data line buffer (DLB), ECC
+(Error Correcting Code), and read wait states. These settings directly affect flash read
+performance and data integrity.
+
+### Wait state recommendations
+
+The number of flash read wait states should be configured based on the system clock (SYSCLK)
+frequency:
+
+| SYSCLK Frequency | Recommended Wait States |
+|-------------------|------------------------|
+| < 50 MHz | 0 |
+| 50 MHz – 100 MHz | 1 |
+| 100 MHz – 150 MHz | 2 |
+| 150 MHz – 200 MHz | 3 |
+| 200 MHz – 250 MHz | 4 |
+
+```{note}
+`DL_FRI_setReadWaitStates()` is declared with the `RAMFUNC` attribute, meaning it executes
+from RAM. This is required because changing flash wait states while executing from flash
+could cause unpredictable behavior.
+```
+
+### When to use
+
+- After **changing the system clock frequency** to update flash read wait states accordingly.
+- To **enable or disable flash cache** for performance tuning or debugging.
+- To **enable or disable the data line buffer** for DMA flash read optimization.
+- To **configure flash ECC** for data integrity checking.
+
+---
+
+## Choosing the right module
+
+```{list-table} Module selection guide
+:header-rows: 1
+:widths: 45 18 18 18
+
+* - Use case
+  - Flash
+  - FlashCTL
+  - FRI
+* - Simple erase + program with error checking
+  - ✅
+  -
+  -
+* - Sub-word programming (8/16-bit)
+  -
+  - ✅
+  -
+* - Manual ECC code injection (write path)
+  -
+  - ✅
+  -
+* - Non-blocking flash operations with interrupt
+  -
+  - ✅
+  -
+* - Fine-grained sector protection control
+  -
+  - ✅
+  -
+* - Semaphore management
+  - ✅ (automatic)
+  - ✅
+  -
+* - Configure flash read wait states
+  -
+  -
+  - ✅
+* - Enable/disable flash cache or data line buffer
+  -
+  -
+  - ✅
+* - Configure flash ECC (read path)
+  -
+  -
+  - ✅

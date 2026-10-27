@@ -1,0 +1,40 @@
+% let common = system.getScript("/common");
+%%{
+    let MCPWM = args[0];
+    let content = args[1];
+
+    let instances = MCPWM.$instances;
+    if (instances.length == 0) return;
+
+    switch(content) {
+        case "Define":
+            printDefine();
+            break;
+        case "Declare":
+            printDeclare();
+            break;
+        default:
+            /* do nothing */
+            return;
+    }
+%%}
+
+% function printDefine() {
+%   for (let inst of instances) {
+%       let name = inst.$name;
+%       let nameStr = "#define " + name
+/* Defines for `inst.$name` */
+`(nameStr + "_INST").padEnd(40, " ") + inst.selectedInstance.padStart(40," ")`
+`(nameStr + "_BASE").padEnd(40, " ") + (inst.selectedInstance + "_BASE").padStart(40," ")`
+`(nameStr + "_PERIOD").padEnd(40, " ") + inst.timeBase.periodValue.toString().padStart(40," ")`
+`(nameStr + "_TBPHS").padEnd(40, " ") + inst.timeBase.phaseShiftValue.toString().padStart(40," ")`
+%       for(let i of Object.keys(inst.counterCompare).filter(x => !x.startsWith("$"))) {
+`(nameStr + "_" + i).padEnd(40, " ") + inst.counterCompare[i].toString().padStart(40," ")`
+%       }
+%   }
+%}
+% function printDeclare() {
+%   for (let inst of instances) {
+void SYSCFG_DL_`inst.$name`_init(void);
+%   }
+%}

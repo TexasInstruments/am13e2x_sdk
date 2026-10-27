@@ -1,0 +1,347 @@
+# Compiler Specific Language Extension Header
+
+**Module:** **[Compiler specific types](group__COMPILER.md)** **/** **[M33 TI ARM CLANG compiler specific types](group__M33__TI__ARM__CLANG__COMPILER.md)**
+
+
+
+## Defines
+
+|                | Name           |
+| -------------- | -------------- |
+|  | **[COMPILER_MAJOR_VERSION](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-compiler-major-version)** <br>Compiler version information.  |
+|  | **[COMPILER_MINOR_VERSION](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-compiler-minor-version)** <br>Compiler version information.  |
+|  | **[COMPILER_PATCH_VERSION](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-compiler-patch-version)** <br>Compiler version information.  |
+|  | **[AUTOMATIC](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-automatic)** <br>Used for the declaration of local pointers.  |
+|  | **[TYPEDEF](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-typedef)** <br>The memory class shall be used within type definitions.  |
+|  | **[NULL_PTR](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-null-ptr)** <br>Void pointer to zero definition.  |
+|  | **[INLINE](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-inline)** <br>Abstraction of the keyword inline.  |
+|  | **[LOCAL_INLINE](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-local-inline)** <br>Abstraction of keyword inline with static scope.  |
+|  | **[FUNC](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-func)**(rettype, memclass) <br>FUNC identification information.  |
+|  | **[FUNC_P2CONST](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-func-p2const)**(rettype, ptrclass, memclass) <br>FUNC_P2CONST identification information.  |
+|  | **[FUNC_P2VAR](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-func-p2var)**(rettype, ptrclass, memclass) <br>FUNC_P2VAR identification information.  |
+|  | **[P2VAR](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-p2var)**(ptrtype, memclass, ptrclass) <br>P2VAR identification information.  |
+|  | **[P2CONST](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-p2const)**(ptrtype, memclass, ptrclass) <br>P2CONST identification information.  |
+|  | **[CONSTP2VAR](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-constp2var)**(ptrtype, memclass, ptrclass) <br>CONSTP2VAR identification information.  |
+|  | **[CONSTP2CONST](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-constp2const)**(ptrtype, memclass, ptrclass) <br>CONSTP2CONST identification information.  |
+|  | **[P2FUNC](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-p2func)**(rettype, ptrclass, fctname) <br>P2FUNC identification information.  |
+|  | **[CONSTP2FUNC](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-constp2func)**(rettype, ptrclass, fctname) <br>CONSTP2FUNC identification information.  |
+|  | **[CONST](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-const)**(consttype, memclass) <br>CONST identification information.  |
+|  | **[VAR](group__M33__TI__ARM__CLANG__COMPILER__TYPES.md#define-var)**(vartype, memclass) <br>VAR identification information.  |
+
+
+
+
+## Macros Documentation
+
+### define COMPILER_MAJOR_VERSION
+
+```
+#define COMPILER_MAJOR_VERSION __TI_COMPILER_MAJOR_VERSION__
+```
+
+Compiler version information. 
+
+### define COMPILER_MINOR_VERSION
+
+```
+#define COMPILER_MINOR_VERSION __TI_COMPILER_MINOR_VERSION__
+```
+
+Compiler version information. 
+
+### define COMPILER_PATCH_VERSION
+
+```
+#define COMPILER_PATCH_VERSION __TI_COMPILER_PATCH_VERSION__
+```
+
+Compiler version information. 
+
+### define AUTOMATIC
+
+```
+#define AUTOMATIC 
+```
+
+Used for the declaration of local pointers. 
+
+### define TYPEDEF
+
+```
+#define TYPEDEF typedef
+```
+
+The memory class shall be used within type definitions. 
+
+### define NULL_PTR
+
+```
+#define NULL_PTR ((void *)0x0)
+```
+
+Void pointer to zero definition. 
+
+### define INLINE
+
+```
+#define INLINE __inline
+```
+
+Abstraction of the keyword inline. 
+
+### define LOCAL_INLINE
+
+```
+#define LOCAL_INLINE static __inline
+```
+
+Abstraction of keyword inline with static scope. 
+
+### define FUNC
+
+```
+#define FUNC(
+    rettype,
+    memclass
+)
+rettype
+```
+
+FUNC identification information. 
+
+**Parameters**: 
+
+  * **rettype** return type of the function 
+  * **memclass** classification of the function itself 
+
+
+The compiler abstraction shall define the FUNC macro for the declaration and definition of functions that ensures correct syntax of function declarations as required by a specific compiler.
+
+
+### define FUNC_P2CONST
+
+```
+#define FUNC_P2CONST(
+    rettype,
+    ptrclass,
+    memclass
+)
+const ptrclass rettype *
+```
+
+FUNC_P2CONST identification information. 
+
+**Parameters**: 
+
+  * **rettype** return type of the function 
+  * **ptrclass** defines the classification of the pointer’s distance 
+  * **memclass** classification of the function itself 
+
+
+The compiler abstraction shall define the FUNC_P2CONST macro for the declaration and definition of functions returning a pointer to a constant. This shall ensure the correct syntax of function declarations as required by a specific compiler.
+
+
+### define FUNC_P2VAR
+
+```
+#define FUNC_P2VAR(
+    rettype,
+    ptrclass,
+    memclass
+)
+ptrclass rettype *
+```
+
+FUNC_P2VAR identification information. 
+
+**Parameters**: 
+
+  * **rettype** return type of the function 
+  * **ptrclass** defines the classification of the pointer’s distance 
+  * **memclass** classification of the function itself 
+
+
+The compiler abstraction shall define the FUNC_P2VAR macro for the declaration and definition of functions returning a pointer to a variable. This shall ensure the correct syntax of function declarations as required by a specific compiler.
+
+
+### define P2VAR
+
+```
+#define P2VAR(
+    ptrtype,
+    memclass,
+    ptrclass
+)
+ptrtype *
+```
+
+P2VAR identification information. 
+
+**Parameters**: 
+
+  * **ptrtype** type of the referenced variable 
+  * **memclass** classification of the variable itself 
+  * **ptrclass** defines the classification of the pointer’s distance 
+
+
+The compiler abstraction shall define the P2VAR macro for the declaration and definition of pointers in RAM, pointing to variables. The pointer itself is modifiable (e.g. ExamplePtr++). The pointer’s target is modifiable (e.g. *ExamplePtr = 5).
+
+
+### define P2CONST
+
+```
+#define P2CONST(
+    ptrtype,
+    memclass,
+    ptrclass
+)
+const ptrtype *
+```
+
+P2CONST identification information. 
+
+**Parameters**: 
+
+  * **ptrtype** type of the referenced variable 
+  * **memclass** classification of the variable itself 
+  * **ptrclass** defines the classification of the pointer’s distance 
+
+
+The compiler abstraction shall define the P2CONST macro for the declaration and definition of pointers in RAM pointing to constants. The pointer itself is modifiable (e.g. ExamplePtr++). The pointer’s target is not modifiable (read only).
+
+
+### define CONSTP2VAR
+
+```
+#define CONSTP2VAR(
+    ptrtype,
+    memclass,
+    ptrclass
+)
+ptrtype *const
+```
+
+CONSTP2VAR identification information. 
+
+**Parameters**: 
+
+  * **ptrtype** type of the referenced variable 
+  * **memclass** classification of the variable itself 
+  * **ptrclass** defines the classification of the pointer’s distance 
+
+
+The compiler abstraction shall define the CONSTP2VAR macro for the declaration and definition of constant pointers accessing variables. The pointer itself is not modifiable (fix address). The pointer’s target is modifiable (e.g. *ExamplePtr = 18).
+
+
+### define CONSTP2CONST
+
+```
+#define CONSTP2CONST(
+    ptrtype,
+    memclass,
+    ptrclass
+)
+const ptrtype *const
+```
+
+CONSTP2CONST identification information. 
+
+**Parameters**: 
+
+  * **ptrtype** type of the referenced variable 
+  * **memclass** classification of the variable itself 
+  * **ptrclass** defines the classification of the pointer’s distance 
+
+
+The compiler abstraction shall define the CONSTP2CONST macro for the declaration and definition of constant pointers accessing constants. The pointer itself is not modifiable (fix address). The pointer’s target is not modifiable (read only).
+
+
+### define P2FUNC
+
+```
+#define P2FUNC(
+    rettype,
+    ptrclass,
+    fctname
+)
+rettype(*fctname)
+```
+
+P2FUNC identification information. 
+
+**Parameters**: 
+
+  * **rettype** return type of the function 
+  * **ptrclass** defines the classification of the pointer’s distance 
+  * **fctname** function name respectively name of the defined type 
+
+
+The compiler abstraction shall define the P2FUNC macro for the type definition of pointers to functions.
+
+
+### define CONSTP2FUNC
+
+```
+#define CONSTP2FUNC(
+    rettype,
+    ptrclass,
+    fctname
+)
+rettype(*const fctname)
+```
+
+CONSTP2FUNC identification information. 
+
+**Parameters**: 
+
+  * **rettype** return type of the function 
+  * **ptrclass** defines the classification of the pointer’s distance 
+  * **fctname** function name respectively name of the defined type 
+
+
+The compiler abstraction shall define the CONSTP2FUNC macro for the type definition of constant pointers to functions.
+
+
+### define CONST
+
+```
+#define CONST(
+    consttype,
+    memclass
+)
+const consttype
+```
+
+CONST identification information. 
+
+**Parameters**: 
+
+  * **consttype** return type of the function 
+  * **memclass** defines the classification of the const variable's distance 
+
+
+The compiler abstraction shall define the CONST macro for the declaration and definition of constants.
+
+
+### define VAR
+
+```
+#define VAR(
+    vartype,
+    memclass
+)
+vartype
+```
+
+VAR identification information. 
+
+**Parameters**: 
+
+  * **vartype** return type of the function 
+  * **memclass** defines the classification of the variable's distance 
+
+
+The compiler abstraction shall define the VAR macro for the declaration and definition of variables.
+
+
+

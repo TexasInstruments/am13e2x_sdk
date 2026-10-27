@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1380" font-family="Arial, sans-serif" font-size="13">
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="white"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="1380" fill="#1e1e1e"/>
+
+  <!-- Title -->
+  <text x="500" y="35" text-anchor="middle" font-size="18" font-weight="bold" fill="white">AM13E230X Keystore Boot Flow</text>
+
+  <!-- ===== SETUP SECTION ===== -->
+  <rect x="50" y="55" width="900" height="155" rx="8" fill="white" stroke="#cc0000" stroke-width="2"/>
+  <text x="500" y="78" text-anchor="middle" font-weight="bold" fill="#cc0000">ONE-TIME SETUP: Program Non-Main Flash (CCS)</text>
+  <text x="80" y="102" fill="#333">1. Right-click project in CCS Project Explorer</text>
+  <text x="80" y="122" fill="#333">2. Properties  ->  Debug  ->  Flash Settings</text>
+  <text x="80" y="142" fill="#333">3. Check "Program Non-Main Flash"</text>
+  <text x="80" y="162" fill="#333">4. Rebuild and flash the application</text>
+  <text x="80" y="182" fill="#555" font-style="italic">Result: BCR in non-main flash now has cscExists = true</text>
+
+  <!-- Arrow: setup -> first boot label -->
+  <line x1="500" y1="210" x2="500" y2="240" stroke="white" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- FIRST BOOT label -->
+  <text x="500" y="258" text-anchor="middle" font-size="14" font-weight="bold" fill="#4CAF50">FIRST BOOT (CSC Phase)</text>
+
+  <!-- Power-on pill -->
+  <rect x="350" y="265" width="300" height="40" rx="20" fill="white" stroke="#cc0000" stroke-width="2"/>
+  <text x="500" y="290" text-anchor="middle" fill="#333" font-weight="bold">Power-on / Reset</text>
+
+  <line x1="500" y1="305" x2="500" y2="335" stroke="white" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ROM Boot Code -->
+  <rect x="350" y="335" width="300" height="40" rx="4" fill="white" stroke="#cc0000" stroke-width="2"/>
+  <text x="500" y="360" text-anchor="middle" fill="#333" font-weight="bold">ROM Boot Code</text>
+
+  <line x1="500" y1="375" x2="500" y2="405" stroke="white" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- CSC is booted box with side note -->
+  <rect x="300" y="405" width="400" height="50" rx="4" fill="white" stroke="#cc0000" stroke-width="2"/>
+  <text x="500" y="425" text-anchor="middle" fill="#333" font-weight="bold">CSC is booted</text>
+  <text x="500" y="443" text-anchor="middle" fill="#555">(INITDONE is not set)</text>
+  <text x="715" y="418" fill="#F44336" font-size="11" font-style="italic">* Prerequisite: cscExists = true</text>
+  <text x="715" y="433" fill="#F44336" font-size="11" font-style="italic">  in non-main flash BCR</text>
+
+  <line x1="500" y1="455" x2="500" y2="485" stroke="white" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ===== DOTTED GROUP BOX: App_Aes_KeystoreInit() function scope ===== -->
+  <rect x="225" y="472" width="545" height="435" rx="8"
+        fill="none" stroke="#888888" stroke-width="2" stroke-dasharray="8,5"/>
+  <text x="235" y="468" fill="#888888" font-size="11" font-style="italic">App_Aes_KeystoreInit()</text>
+
+  <!-- App_Aes_KeystoreInit box -->
+  <rect x="250" y="485" width="500" height="50" rx="4" fill="white" stroke="#cc0000" stroke-width="2"/>
+  <text x="500" y="505" text-anchor="middle" font-weight="bold" fill="#cc0000">App_Aes_KeystoreInit()</text>
+  <text x="500" y="523" text-anchor="middle" fill="#333">Check whether INITDONE has been issued</text>
+
+  <line x1="500" y1="535" x2="500" y2="560" stroke="white" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- INITDONE decision diamond: center (500,615), hw=160, hh=55 -->
+  <polygon points="500,560 660,615 500,670 340,615" fill="white" stroke="#cc0000" stroke-width="2"/>
+  <text x="500" y="603" text-anchor="middle" fill="#333">INITDONE</text>
+  <text x="500" y="620" text-anchor="middle" fill="#333">is set?</text>
+
+  <!-- NO (INITDONE not set): exits bottom -> write key flow -->
+  <line x1="500" y1="670" x2="500" y2="700" stroke="white" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="512" y="688" fill="#F44336" font-weight="bold">NO</text>
+
+  <!-- YES (INITDONE already set): exits right -> routes down to App_Aes_GenerateCmacSubkeys dotted box -->
+  <line x1="660" y1="615" x2="820" y2="615" stroke="white" stroke-width="2"/>
+  <line x1="820" y1="615" x2="820" y2="1040" stroke="white" stroke-width="2"/>
+  <line x1="820" y1="1040" x2="755" y2="1040" stroke="white" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="665" y="608" fill="#4CAF50" font-weight="bold">YES</text>
+  <text x="835" y="820" fill="white" font-size="11" transform="rotate(90,835,820)">INITDONE already set — return immediately</text>
+
+  <!-- Write key steps -->
+  <rect x="250" y="700" width="500" height="100" rx="4" fill="white" stroke="#cc0000" stroke-width="2"/>
+  <text x="500" y="720" text-anchor="middle" font-weight="bold" fill="#cc0000">Write key to keystore</text>
+  <line x1="250" y1="728" x2="750" y2="728" stroke="#cc0000" stroke-width="1"/>
+  <text x="270" y="748" fill="#333">Configure one 256-bit key slot</text>
+  <text x="270" y="766" fill="#333">Write AES key into keystore slot 0</text>
+  <text x="270" y="784" fill="#333">Wait for write to complete, verify slot is valid</text>
+
+  <line x1="500" y1="800" x2="500" y2="830" stroke="white" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Issue INITDONE -->
+  <rect x="300" y="830" width="400" height="50" rx="4" fill="white" stroke="#cc0000" stroke-width="2"/>
+  <text x="500" y="851" text-anchor="middle" font-weight="bold" fill="#cc0000">Issue INITDONE</text>
+  <text x="500" y="869" text-anchor="middle" fill="#333">Hardware triggers SYSRST immediately</text>
+
+  <!-- ===== END DOTTED GROUP BOX: App_Aes_KeystoreInit ===== -->
+
+  <line x1="500" y1="880" x2="500" y2="910" stroke="white" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- SECOND BOOT label -->
+  <text x="500" y="928" text-anchor="middle" font-size="14" font-weight="bold" fill="#4CAF50">SECOND BOOT (Main Application Phase)</text>
+
+  <!-- SYSRST box -->
+  <rect x="300" y="935" width="400" height="40" rx="4" fill="white" stroke="#cc0000" stroke-width="2"/>
+  <text x="500" y="960" text-anchor="middle" fill="#333" font-weight="bold">SYSRST -> main application starts</text>
+
+  <line x1="500" y1="975" x2="500" y2="1005" stroke="white" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ===== DOTTED GROUP BOX 1: App_Aes_GenerateCmacSubkeys() ===== -->
+  <rect x="225" y="992" width="545" height="138" rx="8"
+        fill="none" stroke="#888888" stroke-width="2" stroke-dasharray="8,5"/>
+  <text x="235" y="988" fill="#888888" font-size="11" font-style="italic">App_Aes_GenerateCmacSubkeys()</text>
+
+  <!-- Inner block 1: Transfer key -->
+  <rect x="250" y="1005" width="500" height="45" rx="4" fill="white" stroke="#cc0000" stroke-width="2"/>
+  <text x="500" y="1022" text-anchor="middle" font-weight="bold" fill="#cc0000">Transferring keys stored during CSC phase to AES engine</text>
+  <text x="500" y="1040" text-anchor="middle" fill="#333">DL_KEYSTORECTL_transferKey() — key moves to AES hardware</text>
+
+  <line x1="500" y1="1050" x2="500" y2="1070" stroke="white" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Inner block 2: Derive K1/K2 -->
+  <rect x="250" y="1070" width="500" height="45" rx="4" fill="white" stroke="#cc0000" stroke-width="2"/>
+  <text x="500" y="1087" text-anchor="middle" font-weight="bold" fill="#cc0000">Derive K1 and K2 subkeys</text>
+  <text x="500" y="1105" text-anchor="middle" fill="#333">AES-ECB encrypt zero block, left-shift to get K1 and K2</text>
+
+  <!-- ===== END DOTTED GROUP BOX 1 ===== -->
+
+  <line x1="500" y1="1130" x2="500" y2="1160" stroke="white" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ===== DOTTED GROUP BOX 2: App_Aes_CMAC_GenerateTag_Polling() ===== -->
+  <rect x="225" y="1147" width="545" height="138" rx="8"
+        fill="none" stroke="#888888" stroke-width="2" stroke-dasharray="8,5"/>
+  <text x="235" y="1143" fill="#888888" font-size="11" font-style="italic">App_Aes_CMAC_GenerateTag_Polling()</text>
+
+  <!-- Inner block 1: Transfer key -->
+  <rect x="250" y="1160" width="500" height="45" rx="4" fill="white" stroke="#cc0000" stroke-width="2"/>
+  <text x="500" y="1177" text-anchor="middle" font-weight="bold" fill="#cc0000">Transferring keys stored during CSC phase to AES engine</text>
+  <text x="500" y="1195" text-anchor="middle" fill="#333">DL_KEYSTORECTL_transferKey() — key moves to AES hardware</text>
+
+  <line x1="500" y1="1205" x2="500" y2="1225" stroke="white" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Inner block 2: Run CMAC and read tag -->
+  <rect x="250" y="1225" width="500" height="45" rx="4" fill="white" stroke="#cc0000" stroke-width="2"/>
+  <text x="500" y="1242" text-anchor="middle" font-weight="bold" fill="#cc0000">Run CMAC over message, read authentication tag</text>
+  <text x="500" y="1260" text-anchor="middle" fill="#333">DL_AES_initCMAC(), load input, read TAG output</text>
+
+  <!-- ===== END DOTTED GROUP BOX 2 ===== -->
+
+  <line x1="500" y1="1285" x2="500" y2="1315" stroke="white" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- VerifyMAC pill -->
+  <rect x="350" y="1315" width="300" height="40" rx="20" fill="white" stroke="#cc0000" stroke-width="2"/>
+  <text x="500" y="1340" text-anchor="middle" fill="#333" font-weight="bold">App_Aes_VerifyMAC() -> PASS</text>
+
+</svg>

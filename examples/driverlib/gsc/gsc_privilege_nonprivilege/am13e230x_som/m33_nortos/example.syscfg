@@ -1,0 +1,43 @@
+
+
+
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "AM13E230x" --part "AM13E230x" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ * @v2CliArgs --device "AM13E23019" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ */
+
+
+/**
+ * Import the modules used in this configuration.
+ */
+const config  = scripting.addModule("/drivers/config");
+const gsc     = scripting.addModule("/drivers/gsc");
+const sysctl  = scripting.addModule("/drivers/sysctl");
+const timer   = scripting.addModule("/drivers/timer", {}, false);
+const timer0  = timer.addInstance();
+
+/**
+ * GSC configuration:
+ * - ADC0 set to privileged-only access (PPC)
+ * - NMI generation enabled for PPC privilege violations (default)
+ */
+
+/**
+ * Timer configuration: TIMG4_0 at 500 µs period
+ * At 200 MHz MCLK with /1 prescaler: period = 200MHz * 500us = 100000 counts
+ */
+timer0.$name              = "TIMER_0";
+timer0.profile            = "Basic_Periodic";
+timer0.timerPeriod        = "500 us";
+timer0.registerInterrupt  = true;
+timer0.peripheral.$assign = "TIMG4_0";
+
+/**
+ * SYSCTL: HFCLK + SYSPLL for 200 MHz operation
+ */
+
+/**
+ * Pinmux solution for unlocked pins/peripherals.
+ */

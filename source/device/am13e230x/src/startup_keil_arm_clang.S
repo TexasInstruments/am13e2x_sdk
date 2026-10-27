@@ -1,0 +1,314 @@
+;//*****************************************************************************
+;//
+;// Copyright (C) 2026 Texas Instruments Incorporated - http://www.ti.com/
+;//
+;// Redistribution and use in source and binary forms, with or without
+;// modification, are permitted provided that the following conditions
+;// are met:
+;//
+;//  Redistributions of source code must retain the above copyright
+;//  notice, this list of conditions and the following disclaimer.
+;//
+;//  Redistributions in binary form must reproduce the above copyright
+;//  notice, this list of conditions and the following disclaimer in the
+;//  documentation and/or other materials provided with the
+;//  distribution.
+;//
+;//  Neither the name of Texas Instruments Incorporated nor the names of
+;//  its contributors may be used to endorse or promote products derived
+;//  from this software without specific prior written permission.
+;//
+;// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+;// "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+;// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+;// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+;// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+;// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+;// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+;// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+;// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+;// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+;// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+;//
+;//
+;//****************************************************************************
+;//-------- <<< Use Configuration Wizard in Context Menu >>> ------------------
+;*/
+
+; <h> Stack Configuration
+;   <o> Stack Size (in Bytes) <0x0-0xFFFFFFFF:8>
+; </h>
+
+Stack_Size      EQU     0x00001000
+
+                AREA    STACK, NOINIT, READWRITE, ALIGN=3
+Stack_Mem       SPACE   Stack_Size
+__initial_sp
+
+
+; <h> Heap Configuration
+;   <o>  Heap Size (in Bytes) <0x0-0xFFFFFFFF:8>
+; </h>
+
+Heap_Size       EQU     0x00001000
+
+                AREA    HEAP, NOINIT, READWRITE, ALIGN=3
+__heap_base
+Heap_Mem        SPACE   Heap_Size
+__heap_limit
+
+
+                PRESERVE8
+                THUMB
+
+
+; Vector Table Mapped to Address 0 at Reset
+
+                AREA    RESET, DATA, READONLY
+                EXPORT  __Vectors
+                EXPORT  __Vectors_End
+                EXPORT  __Vectors_Size
+
+__Vectors       DCD     __initial_sp              ; Top of Stack
+                DCD     Reset_Handler             ; Reset Handler
+                DCD     NMI_Handler               ; NMI Handler
+                DCD     HardFault_Handler         ; Hard Fault Handler
+                DCD     0                         ; Reserved
+                DCD     0                         ; Reserved
+                DCD     0                         ; Reserved
+                DCD     0                         ; Reserved
+                DCD     0                         ; Reserved
+                DCD     0                         ; Reserved
+                DCD     0                         ; Reserved
+                DCD     SVC_Handler               ; SVCall Handler
+                DCD     0                         ; Reserved
+                DCD     0                         ; Reserved
+                DCD     PendSV_Handler            ; PendSV Handler
+                DCD     SysTick_Handler           ; SysTick Handler
+
+                ; External Interrupts
+                DCD     PMCU_IRQHandler           ; PMCU interrupt handler
+                DCD     Debug_IRQHandler          ; Debug interrupt handler
+                DCD     Flash_IRQHandler          ; Flash interrupt handler
+                DCD     WWDT0_IRQHandler          ; WWDT0 interrupt handler
+                DCD     GPIO0_IRQHandler          ; GPIO0 interrupt handler
+                DCD     GPIO1_IRQHandler          ; GPIO1 interrupt handler
+                DCD     GPIO2_IRQHandler          ; GPIO2 interrupt handler
+                DCD     GPIO3_IRQHandler          ; GPIO3 interrupt handler
+                DCD     ADC0_INT1_IRQHandler      ; ADC0_INT1 interrupt handler
+                DCD     ADC0_INT2_IRQHandler      ; ADC0_INT2 interrupt handler
+                DCD     ADC0_INT3_IRQHandler      ; ADC0_INT3 interrupt handler
+                DCD     ADC0_INT4_IRQHandler      ; ADC0_INT4 interrupt handler
+                DCD     ADC0_EVT_IRQHandler       ; ADC0_EVT interrupt handler
+                DCD     ADC1_INT1_IRQHandler      ; ADC1_INT1 interrupt handler
+                DCD     ADC1_INT2_IRQHandler      ; ADC1_INT2 interrupt handler
+                DCD     ADC1_INT3_IRQHandler      ; ADC1_INT3 interrupt handler
+                DCD     ADC1_INT4_IRQHandler      ; ADC1_INT4 interrupt handler
+                DCD     ADC1_EVT_IRQHandler       ; ADC1_EVT interrupt handler
+                DCD     ADC2_INT1_IRQHandler      ; ADC2_INT1 interrupt handler
+                DCD     ADC2_INT2_IRQHandler      ; ADC2_INT2 interrupt handler
+                DCD     ADC2_INT3_IRQHandler      ; ADC2_INT3 interrupt handler
+                DCD     ADC2_INT4_IRQHandler      ; ADC2_INT4 interrupt handler
+                DCD     ADC2_EVT_IRQHandler       ; ADC2_EVT interrupt handler
+                DCD     MCAN0_IRQHandler          ; MCAN0 interrupt handler
+                DCD     MCPWM0_IRQHandler         ; MCPWM0 interrupt handler
+                DCD     MCPWM1_IRQHandler         ; MCPWM1 interrupt handler
+                DCD     MCPWM2_IRQHandler         ; MCPWM2 interrupt handler
+                DCD     MCPWM3_IRQHandler         ; MCPWM3 interrupt handler
+                DCD     MCPWM4_IRQHandler         ; MCPWM4 interrupt handler
+                DCD     ECAP0_IRQHandler          ; ECAP0 interrupt handler
+                DCD     ECAP1_IRQHandler          ; ECAP1 interrupt handler
+                DCD     EQEP0_IRQHandler          ; EQEP0 interrupt handler
+                DCD     EQEP1_IRQHandler          ; EQEP1 interrupt handler
+                DCD     EQEP2_IRQHandler          ; EQEP2 interrupt handler
+                DCD     UC0_IRQHandler            ; UC0 interrupt handler
+                DCD     UC1_IRQHandler            ; UC1 interrupt handler
+                DCD     UC2_IRQHandler            ; UC2 interrupt handler
+                DCD     UC3_IRQHandler            ; UC3 interrupt handler
+                DCD     UC4_IRQHandler            ; UC4 interrupt handler
+                DCD     UC5_IRQHandler            ; UC5 interrupt handler
+                DCD     DMA0_IRQHandler           ; DMA interrupt handler
+                DCD     TINIE_LITE_IRQHandler     ; TINIE_LITE interrupt handler
+                DCD     EPI_IRQHandler            ; EPI interrupt handler
+                DCD     AES_IRQHandler            ; AES interrupt handler
+                DCD     TIMG4_0_IRQHandler        ; TIMG4_0 interrupt handler
+                DCD     TIMG12_0_IRQHandler       ; TIMG12_0 interrupt handler
+                DCD     TMU_LUF_IRQHandler        ; TMU_LUF interrupt handler
+                DCD     TMU_LVF_IRQHandler        ; TMU_LVF interrupt handler
+__Vectors_End
+
+__Vectors_Size  EQU     __Vectors_End - __Vectors
+
+                AREA    |.text|, CODE, READONLY
+
+
+; Reset Handler
+
+Reset_Handler   PROC
+                EXPORT  Reset_Handler             [WEAK]
+                IMPORT  SystemInit
+                IMPORT  __main
+                LDR     R0, =SystemInit
+                BLX     R0
+                LDR     R0, =__main
+                BX      R0
+                ENDP
+
+
+; Dummy Exception Handlers (infinite loops which can be modified)
+
+NMI_Handler     PROC
+                EXPORT  NMI_Handler               [WEAK]
+                B       .
+                ENDP
+HardFault_Handler\
+                PROC
+                EXPORT  HardFault_Handler         [WEAK]
+                B       .
+                ENDP
+SVC_Handler     PROC
+                EXPORT  SVC_Handler               [WEAK]
+                B       .
+                ENDP
+PendSV_Handler  PROC
+                EXPORT  PendSV_Handler            [WEAK]
+                B       .
+                ENDP
+SysTick_Handler PROC
+                EXPORT  SysTick_Handler           [WEAK]
+                B       .
+                ENDP
+
+Default_Handler PROC
+                EXPORT  Default_Handler           [WEAK]
+				EXPORT  PMCU_IRQHandler           [WEAK]
+                EXPORT  Debug_IRQHandler          [WEAK]
+                EXPORT  Flash_IRQHandler          [WEAK]
+                EXPORT  WWDT0_IRQHandler          [WEAK]
+                EXPORT  GPIO0_IRQHandler          [WEAK]
+                EXPORT  GPIO1_IRQHandler          [WEAK]
+                EXPORT  GPIO2_IRQHandler          [WEAK]
+                EXPORT  GPIO3_IRQHandler          [WEAK]
+                EXPORT  ADC0_INT1_IRQHandler      [WEAK]
+                EXPORT  ADC0_INT2_IRQHandler      [WEAK]
+                EXPORT  ADC0_INT3_IRQHandler      [WEAK]
+                EXPORT  ADC0_INT4_IRQHandler      [WEAK]
+                EXPORT  ADC0_EVT_IRQHandler       [WEAK]
+                EXPORT  ADC1_INT1_IRQHandler      [WEAK]
+                EXPORT  ADC1_INT2_IRQHandler      [WEAK]
+                EXPORT  ADC1_INT3_IRQHandler      [WEAK]
+                EXPORT  ADC1_INT4_IRQHandler      [WEAK]
+                EXPORT  ADC1_EVT_IRQHandler       [WEAK]
+                EXPORT  ADC2_INT1_IRQHandler      [WEAK]
+                EXPORT  ADC2_INT2_IRQHandler      [WEAK]
+                EXPORT  ADC2_INT3_IRQHandler      [WEAK]
+                EXPORT  ADC2_INT4_IRQHandler      [WEAK]
+                EXPORT  ADC2_EVT_IRQHandler       [WEAK]
+                EXPORT  MCAN0_IRQHandler          [WEAK]
+                EXPORT  MCPWM0_IRQHandler         [WEAK]
+                EXPORT  MCPWM1_IRQHandler         [WEAK]
+                EXPORT  MCPWM2_IRQHandler         [WEAK]
+                EXPORT  MCPWM3_IRQHandler         [WEAK]
+                EXPORT  MCPWM4_IRQHandler         [WEAK]
+                EXPORT  ECAP0_IRQHandler          [WEAK]
+                EXPORT  ECAP1_IRQHandler          [WEAK]
+                EXPORT  EQEP0_IRQHandler          [WEAK]
+                EXPORT  EQEP1_IRQHandler          [WEAK]
+                EXPORT  EQEP2_IRQHandler          [WEAK]
+                EXPORT  UC0_IRQHandler            [WEAK]
+                EXPORT  UC1_IRQHandler            [WEAK]
+                EXPORT  UC2_IRQHandler            [WEAK]
+                EXPORT  UC3_IRQHandler            [WEAK]
+                EXPORT  UC4_IRQHandler            [WEAK]
+                EXPORT  UC5_IRQHandler            [WEAK]
+                EXPORT  DMA0_IRQHandler           [WEAK]
+                EXPORT  TINIE_LITE_IRQHandler     [WEAK]
+                EXPORT  EPI_IRQHandler            [WEAK]
+                EXPORT  AES_IRQHandler            [WEAK]
+                EXPORT  TIMG4_0_IRQHandler        [WEAK]
+                EXPORT  TIMG12_0_IRQHandler       [WEAK]
+                EXPORT  TMU_LUF_IRQHandler        [WEAK]
+                EXPORT  TMU_LVF_IRQHandler        [WEAK]
+
+PMCU_IRQHandler
+Debug_IRQHandler
+Flash_IRQHandler
+WWDT0_IRQHandler
+GPIO0_IRQHandler
+GPIO1_IRQHandler
+GPIO2_IRQHandler
+GPIO3_IRQHandler
+ADC0_INT1_IRQHandler
+ADC0_INT2_IRQHandler
+ADC0_INT3_IRQHandler
+ADC0_INT4_IRQHandler
+ADC0_EVT_IRQHandler
+ADC1_INT1_IRQHandler
+ADC1_INT2_IRQHandler
+ADC1_INT3_IRQHandler
+ADC1_INT4_IRQHandler
+ADC1_EVT_IRQHandler
+ADC2_INT1_IRQHandler
+ADC2_INT2_IRQHandler
+ADC2_INT3_IRQHandler
+ADC2_INT4_IRQHandler
+ADC2_EVT_IRQHandler
+MCAN0_IRQHandler
+MCPWM0_IRQHandler
+MCPWM1_IRQHandler
+MCPWM2_IRQHandler
+MCPWM3_IRQHandler
+MCPWM4_IRQHandler
+ECAP0_IRQHandler
+ECAP1_IRQHandler
+EQEP0_IRQHandler
+EQEP1_IRQHandler
+EQEP2_IRQHandler
+UC0_IRQHandler
+UC1_IRQHandler
+UC2_IRQHandler
+UC3_IRQHandler
+UC4_IRQHandler
+UC5_IRQHandler
+DMA0_IRQHandler
+TINIE_LITE_IRQHandler
+EPI_IRQHandler
+AES_IRQHandler
+TIMG4_0_IRQHandler
+TIMG12_0_IRQHandler
+TMU_LUF_IRQHandler
+TMU_LVF_IRQHandler
+
+                B       .
+                ENDP
+
+                ALIGN
+
+
+; User Initial Stack & Heap
+
+                IF      :DEF:__MICROLIB
+
+                EXPORT  __initial_sp
+                EXPORT  __heap_base
+                EXPORT  __heap_limit
+
+                ELSE
+
+                IMPORT  __use_two_region_memory
+                EXPORT  __user_initial_stackheap
+
+__user_initial_stackheap PROC
+                LDR     R0, =  Heap_Mem
+                LDR     R1, =(Stack_Mem + Stack_Size)
+                LDR     R2, = (Heap_Mem +  Heap_Size)
+                LDR     R3, = Stack_Mem
+                BX      LR
+                ENDP
+
+                ALIGN
+
+                ENDIF
+
+
+                END

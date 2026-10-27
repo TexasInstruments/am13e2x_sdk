@@ -1,0 +1,68 @@
+# Download, Install and Setup Keil
+
+:::{note}
+Only supported in Windows
+:::
+
+## Prerequisites
+
+- Windows 11
+
+## Download and Install Keil
+
+- Download and Install Keil MDK-ARM (Keil uVision) {{VAR_KEIL_VERSION}}. Licensing would apply.
+
+- Ensure the Keil path mentioned in the "{SDK PATH}\imports_{{TI_SDK_DEVICE}}.mk" is valid and update if not.
+
+## Install {{TI_SDK_DEVICE_UPPERCASE}} CMSIS-Pack
+
+- In uVision, select **Project->Manage->Pack Installer**.
+
+- In the Pack Installer, select Texas Instruments devices and select the corresponding AM13x family.
+  Download the CMSIS-Pack.
+
+## Build SDK Libraries
+
+- Ensure in imports_{DEVICE}.mk, `{CPU}_KEIL_ARM_CLANG_BUILD_ENABLE` is set to y.
+  Refer to [Enable Toolchains in imports.mk](sdk_build_cli.md#enable-toolchains-to-include-in-build) for more details.
+
+- Build libraries **from root of SDK**:
+
+```powershell
+gmake TI_SDK_CMAKE_BUILD_EXE_TARGETS=OFF
+```
+
+:::{note}
+For users using flex-licensing, the inbuilt parallelization of the build system may consume multiple license slots
+and cause build errors.
+To solve this, set the following environment variable **before running make**:
+:::
+
+::::{tabs}
+:::{group-tab} Windows Command Line
+
+```batch
+set CMAKE_BUILD_PARALLEL_LEVEL=1
+```
+
+:::
+
+:::{group-tab} Windows PowerShell
+
+```powershell
+$env:CMAKE_BUILD_PARALLEL_LEVEL=1
+```
+
+:::
+::::
+
+## Enabling SysConfig in Keil
+
+- Edit the following files and adjust the SDK and Sysconfig installed directory
+  - `{SDK PATH}/tools/keil/sysconfig_{DEVICE}_menu_import.cfg`
+  - `{SDK PATH}/tools/keil/sysconfig_{DEVICE}.bat`
+
+- In Keil uVision, select `Tools > Customize Tools Menu` from the menu. Click `Import` and point to the
+  sysconfig_{DEVICE}_menu_import.cfg file
+
+- The Tool will now appear on the menu.  It will be used to open the GUI as explained in [](keil_build.md).

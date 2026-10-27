@@ -1,0 +1,25 @@
+var group__DL__FRI__AM13E230X =
+[
+    [ "DL_FRI_CACHE_DISABLED", "group__DL__FRI__AM13E230X.html#ga4f69abb926ca7bd53f47daccdeae47e3", null ],
+    [ "DL_FRI_CACHE_ENABLED", "group__DL__FRI__AM13E230X.html#gafbc842fdc41cc355ae3fa78c89e95bed", null ],
+    [ "DL_FRI_DLB_DISABLED", "group__DL__FRI__AM13E230X.html#ga07606a2d2a1211d67c6107a97eb4bdf0", null ],
+    [ "DL_FRI_DLB_ENABLED", "group__DL__FRI__AM13E230X.html#ga488dc8480fae1615a0f81c79cfead6ac", null ],
+    [ "DL_FRI_ECC_DISABLE", "group__DL__FRI__AM13E230X.html#ga43e2288fa8f3feede401c2555befb22b", null ],
+    [ "DL_FRI_ECC_ENABLE", "group__DL__FRI__AM13E230X.html#ga846808d1336a0ff5c81e509ee9ee56fe", null ],
+    [ "DL_FRI_ECC_TEST_MODE_DISABLE", "group__DL__FRI__AM13E230X.html#gaf108f5ca1c6aff22d731af1204f10413", null ],
+    [ "DL_FRI_ECC_TEST_MODE_ENABLE_1_BIT", "group__DL__FRI__AM13E230X.html#ga10766823b4600212c32ff8dbe6b35a68", null ],
+    [ "DL_FRI_ECC_TEST_MODE_ENABLE_2_BIT", "group__DL__FRI__AM13E230X.html#ga07fe6fb3e2a78c52f18cd7ac7b0448e0", null ],
+    [ "DL_FRI_ZERO_WAIT_STATES", "group__DL__FRI__AM13E230X.html#gae93fcd79bdbc1489868431ae347427aa", null ],
+    [ "DL_FRI_disableCache", "group__DL__FRI__AM13E230X.html#ga0eb9e5da89fe516670cd975dee651275", null ],
+    [ "DL_FRI_disableDLB", "group__DL__FRI__AM13E230X.html#ga37da17df92bea0f86247b1567a287b37", null ],
+    [ "DL_FRI_disableECC", "group__DL__FRI__AM13E230X.html#ga22eb9151b63112cdd006619111fd383f", null ],
+    [ "DL_FRI_enableCache", "group__DL__FRI__AM13E230X.html#ga9830be1c06e002671c870c24ba2a717d", null ],
+    [ "DL_FRI_enableDLB", "group__DL__FRI__AM13E230X.html#ga23b63d73325dac0af6848dc6d3da8388", null ],
+    [ "DL_FRI_enableECC", "group__DL__FRI__AM13E230X.html#ga4abbb9d3637c8128fdfd8834f7834ada", null ],
+    [ "DL_FRI_getCacheConfig", "group__DL__FRI__AM13E230X.html#ga9aaa598d54c62134d303ed07788f7b35", null ],
+    [ "DL_FRI_getReadWaitStates", "group__DL__FRI__AM13E230X.html#ga8930d0787de8256dcbccf8e5975240ee", null ],
+    [ "DL_FRI_setCacheConfig", "group__DL__FRI__AM13E230X.html#ga7b0c98dbc502dd1a103163761a1924f7", null ],
+    [ "DL_FRI_setECCTestMode", "group__DL__FRI__AM13E230X.html#gacda2b0eec9d31de9974e6b952565559c", null ],
+    [ "DL_FRI_setReadWaitStates", "group__DL__FRI__AM13E230X.html#ga997397a85b4616da034ebbd1853297cb", null ],
+    [ "DL_FRI_setZeroReadWaitStates", "group__DL__FRI__AM13E230X.html#ga233cb0ae070214e410c9ec0cab0ed329", null ]
+];

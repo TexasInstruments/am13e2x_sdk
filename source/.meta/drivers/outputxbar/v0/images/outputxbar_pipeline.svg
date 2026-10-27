@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="165" viewBox="0 0 760 165">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#333"/>
+    </marker>
+    <style>
+      text  { font-family: Arial, sans-serif; font-size: 11px; fill: #333; }
+      .lbl  { font-size: 10px; fill: #444; }
+      .sub  { font-size: 9px;  fill: #666; }
+      .core { fill: #dce8f8; stroke: #3a6ea5; stroke-width: 1.5; }
+      .opt  { fill: #fff3e0; stroke: #c07020; stroke-width: 1.5; }
+      .wire { stroke: #333; stroke-width: 1.5; fill: none; marker-end: url(#arr); }
+      .seg  { stroke: #333; stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="760" height="165" fill="white"/>
+
+  <!-- Source signal lines (3 inputs) -->
+  <line x1="80" y1="54" x2="162" y2="54" class="seg"/>
+  <line x1="80" y1="75" x2="162" y2="75" class="seg"/>
+  <line x1="80" y1="96" x2="162" y2="96" class="seg"/>
+
+  <!-- Source signal labels -->
+  <text x="75" y="57"  text-anchor="end" class="lbl">Source 1</text>
+  <text x="75" y="78"  text-anchor="end" class="lbl">Source 2</text>
+  <text x="75" y="99"  text-anchor="end" class="lbl">Source N</text>
+
+  <!-- OR gate body: left edge x=162, right point x=227, y center=75, top=43, bot=107 -->
+  <path d="M 162,43 C 188,43 210,58 227,75 C 210,92 188,107 162,107 Q 175,75 162,43 Z"
+        fill="#dce8f8" stroke="#3a6ea5" stroke-width="1.5"/>
+  <text x="196" y="79" text-anchor="middle" style="font-weight:bold; font-size:12px">OR</text>
+
+  <!-- wire: OR → Invert Before Latch -->
+  <line x1="227" y1="75" x2="258" y2="75" class="wire"/>
+
+  <!-- Invert Before Latch -->
+  <rect x="258" y="48" width="100" height="54" rx="4" class="opt"/>
+  <text x="308" y="69"  text-anchor="middle">Invert Before</text>
+  <text x="308" y="84"  text-anchor="middle">Latch</text>
+  <text x="308" y="96"  text-anchor="middle" class="sub">(optional)</text>
+
+  <!-- wire: → Latch -->
+  <line x1="358" y1="75" x2="385" y2="75" class="wire"/>
+
+  <!-- Latch -->
+  <rect x="385" y="48" width="80" height="54" rx="4" class="opt"/>
+  <text x="425" y="73"  text-anchor="middle">Latch</text>
+  <text x="425" y="96"  text-anchor="middle" class="sub">(optional)</text>
+
+  <!-- wire: → Invert XBAR Output -->
+  <line x1="465" y1="75" x2="492" y2="75" class="wire"/>
+
+  <!-- Invert XBAR Output -->
+  <rect x="492" y="48" width="100" height="54" rx="4" class="opt"/>
+  <text x="542" y="69"  text-anchor="middle">Invert XBAR</text>
+  <text x="542" y="84"  text-anchor="middle">Output</text>
+  <text x="542" y="96"  text-anchor="middle" class="sub">(optional)</text>
+
+  <!-- wire: → GPIO Output -->
+  <line x1="592" y1="75" x2="622" y2="75" class="wire"/>
+
+  <!-- GPIO Output -->
+  <rect x="622" y="53" width="90" height="44" rx="4" class="core"/>
+  <text x="667" y="72"  text-anchor="middle">GPIO</text>
+  <text x="667" y="87"  text-anchor="middle">Output</text>
+
+  <!-- Legend -->
+  <rect x="10" y="140" width="12" height="12" rx="2" class="core"/>
+  <text x="27" y="151" class="lbl">Fixed stage</text>
+  <rect x="115" y="140" width="12" height="12" rx="2" class="opt"/>
+  <text x="132" y="151" class="lbl">Configurable stage</text>
+</svg>

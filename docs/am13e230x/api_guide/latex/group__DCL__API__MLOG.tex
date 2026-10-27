@@ -1,0 +1,198 @@
+\doxysubsection{DCL Multi-\/\+Channel Data Logger (mlog) Functions}
+\hypertarget{group__DCL__API__MLOG}{}\label{group__DCL__API__MLOG}\index{DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}}
+\doxysubsubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__DCL__API__MLOG_ga13fd6e5ee06bcec02db143b909eacf01}\label{group__DCL__API__MLOG_ga13fd6e5ee06bcec02db143b909eacf01} 
+\#define {\bfseries MLOG\+\_\+\+CHANS}~4
+\begin{DoxyCompactList}\small\item\em Defines the number of MLOG channels. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__DCL__API__MLOG_gaa5552fa5e7894e03589d597e7422f97c}{MLOG\+\_\+\+DEFAULTS}}
+\begin{DoxyCompactList}\small\item\em Defines default values to initialise the MLOG structure Note\+: modify to match number of channels. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__DCL__API__MLOG_ga7d6d1ed387a99d3981c24fb3b861f922}\label{group__DCL__API__MLOG_ga7d6d1ed387a99d3981c24fb3b861f922} 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+struct \{\\
+\>\mbox{\hyperlink{group__DCL__API__FDLOG_gace4f8c3500a1ea940da6f0bb9d447382}{DCL\_FDLOG}} {\bfseries captFrame} \mbox{[}\mbox{\hyperlink{group__DCL__API__MLOG_ga13fd6e5ee06bcec02db143b909eacf01}{MLOG\_CHANS}}\mbox{]}\\
+\>\>{\em Capture data frames. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} \texorpdfstring{$\ast$}{*} {\bfseries data} \mbox{[}\mbox{\hyperlink{group__DCL__API__MLOG_ga13fd6e5ee06bcec02db143b909eacf01}{MLOG\_CHANS}}\mbox{]}\\
+\>\>{\em Data channel pointers. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries trigMax}\\
+\>\>{\em Upper trigger threshold. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries trigMin}\\
+\>\>{\em Lower trigger threshold. }\\
+\>uint32\_t {\bfseries tScale}\\
+\>\>{\em Number of samples per log write. }\\
+\>uint32\_t {\bfseries sCount}\\
+\>\>{\em Sample counter. }\\
+\>uint32\_t {\bfseries mode}\\
+\>\>{\em Operating mode. }\\
+\} {\bfseries DCL\_MLOG}\\
+
+\end{tabbing}\begin{DoxyCompactList}\small\item\em Defines the MLOG structure. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{group__DCL__API__MLOG_ga2571716bd7961dddb2fe1fc4442b29eb}{DCL\+\_\+mlog\+\_\+states}} \{ \newline
+\mbox{\hyperlink{group__DCL__API__MLOG_gga2571716bd7961dddb2fe1fc4442b29eba2a288a278ac2ce9a22c1a79ed2797837}{MLOG\+\_\+\+INVALID}} = 0
+, \mbox{\hyperlink{group__DCL__API__MLOG_gga2571716bd7961dddb2fe1fc4442b29eba0ecb9f2b2d2ed0367f96b0e2e7ed4ea6}{MLOG\+\_\+\+IDLE}} = 1
+, \mbox{\hyperlink{group__DCL__API__MLOG_gga2571716bd7961dddb2fe1fc4442b29eba3c719e877572227092b3e4d73af2520b}{MLOG\+\_\+\+ARMED}} = 2
+, \mbox{\hyperlink{group__DCL__API__MLOG_gga2571716bd7961dddb2fe1fc4442b29ebaf8b23414f0233268171240e0972c8d02}{MLOG\+\_\+\+CAPTURE}} = 3
+, \newline
+\mbox{\hyperlink{group__DCL__API__MLOG_gga2571716bd7961dddb2fe1fc4442b29eba89fd9baba87739a1535a6ad5b453ae6f}{MLOG\+\_\+\+COMPLETE}} = 4
+ \}
+\begin{DoxyCompactList}\small\item\em Enumerated MLOG operating modes. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__MLOG_gafb5ee996b8ed7cc4cc0fe5b8389f0ac0}{DCL\+\_\+init\+MLOG}} (\mbox{\hyperlink{group__DCL__API__MLOG_ga7d6d1ed387a99d3981c24fb3b861f922}{DCL\+\_\+\+MLOG}} \texorpdfstring{$\ast$}{*}q, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} \texorpdfstring{$\ast$}{*}addr, uint32\+\_\+t size, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} tmax, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} tmin, uint32\+\_\+t div)
+\begin{DoxyCompactList}\small\item\em Initializes the MLOG module. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__MLOG_gadb5508abc334026d60533d990955aeea}{DCL\+\_\+reset\+MLOG}} (\mbox{\hyperlink{group__DCL__API__MLOG_ga7d6d1ed387a99d3981c24fb3b861f922}{DCL\+\_\+\+MLOG}} \texorpdfstring{$\ast$}{*}q)
+\begin{DoxyCompactList}\small\item\em Resets the MLOG module\+: clears all frame buffers and sets idle mode. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} uint16\+\_\+t \mbox{\hyperlink{group__DCL__API__MLOG_ga509db7aa9b569f7e3840b2e48e9fe8af}{DCL\+\_\+arm\+MLOG}} (\mbox{\hyperlink{group__DCL__API__MLOG_ga7d6d1ed387a99d3981c24fb3b861f922}{DCL\+\_\+\+MLOG}} \texorpdfstring{$\ast$}{*}q)
+\begin{DoxyCompactList}\small\item\em Changes the MLOG mode to "{}\+MLOG\+\_\+\+ARMED"{}. Only valid if current operating mode is "{}\+MLOG\+\_\+\+IDLE"{}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} uint16\+\_\+t \mbox{\hyperlink{group__DCL__API__MLOG_ga7d5793bf6f96a0f56f6338da69d26d64}{DCL\+\_\+run\+MLOG}} (\mbox{\hyperlink{group__DCL__API__MLOG_ga7d6d1ed387a99d3981c24fb3b861f922}{DCL\+\_\+\+MLOG}} \texorpdfstring{$\ast$}{*}q)
+\begin{DoxyCompactList}\small\item\em Runs the MLOG module. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Defines the interface to Multi-\/channel data logger (mlog) 
+
+\doxysubsubsection{Macro Definition Documentation}
+\Hypertarget{group__DCL__API__MLOG_gaa5552fa5e7894e03589d597e7422f97c}\index{DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}!MLOG\_DEFAULTS@{MLOG\_DEFAULTS}}
+\index{MLOG\_DEFAULTS@{MLOG\_DEFAULTS}!DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}}
+\doxysubsubsubsection{\texorpdfstring{MLOG\_DEFAULTS}{MLOG\_DEFAULTS}}
+{\footnotesize\ttfamily \label{group__DCL__API__MLOG_gaa5552fa5e7894e03589d597e7422f97c} 
+\#define MLOG\+\_\+\+DEFAULTS}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \{\{\mbox{\hyperlink{group__DCL__API__FDLOG_gac62352e739ebb853d2941dad78b45d24}{FDLOG\_DEFAULTS}},\ \mbox{\hyperlink{group__DCL__API__FDLOG_gac62352e739ebb853d2941dad78b45d24}{FDLOG\_DEFAULTS}},\ \mbox{\hyperlink{group__DCL__API__FDLOG_gac62352e739ebb853d2941dad78b45d24}{FDLOG\_DEFAULTS}},\ \mbox{\hyperlink{group__DCL__API__FDLOG_gac62352e739ebb853d2941dad78b45d24}{FDLOG\_DEFAULTS}}\},\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \{0x0,\ 0x0,\ 0x0,\ 0x0\},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 0.1,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ -\/0.1,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 1,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 1,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ MLOG\_invalid\}}
+
+\end{DoxyCode}
+
+
+Defines default values to initialise the MLOG structure Note\+: modify to match number of channels. 
+
+
+
+\doxysubsubsection{Enumeration Type Documentation}
+\Hypertarget{group__DCL__API__MLOG_ga2571716bd7961dddb2fe1fc4442b29eb}\index{DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}!DCL\_mlog\_states@{DCL\_mlog\_states}}
+\index{DCL\_mlog\_states@{DCL\_mlog\_states}!DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_mlog\_states}{DCL\_mlog\_states}}
+{\footnotesize\ttfamily \label{group__DCL__API__MLOG_ga2571716bd7961dddb2fe1fc4442b29eb} 
+enum \mbox{\hyperlink{group__DCL__API__MLOG_ga2571716bd7961dddb2fe1fc4442b29eb}{DCL\+\_\+mlog\+\_\+states}}}
+
+
+
+Enumerated MLOG operating modes. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MLOG\_INVALID@{MLOG\_INVALID}!DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}}\index{DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}!MLOG\_INVALID@{MLOG\_INVALID}}}\Hypertarget{group__DCL__API__MLOG_gga2571716bd7961dddb2fe1fc4442b29eba2a288a278ac2ce9a22c1a79ed2797837}\label{group__DCL__API__MLOG_gga2571716bd7961dddb2fe1fc4442b29eba2a288a278ac2ce9a22c1a79ed2797837} 
+MLOG\+\_\+\+INVALID&Buffer pointers not initialised. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MLOG\_IDLE@{MLOG\_IDLE}!DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}}\index{DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}!MLOG\_IDLE@{MLOG\_IDLE}}}\Hypertarget{group__DCL__API__MLOG_gga2571716bd7961dddb2fe1fc4442b29eba0ecb9f2b2d2ed0367f96b0e2e7ed4ea6}\label{group__DCL__API__MLOG_gga2571716bd7961dddb2fe1fc4442b29eba0ecb9f2b2d2ed0367f96b0e2e7ed4ea6} 
+MLOG\+\_\+\+IDLE&Memory initialised but module not armed. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MLOG\_ARMED@{MLOG\_ARMED}!DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}}\index{DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}!MLOG\_ARMED@{MLOG\_ARMED}}}\Hypertarget{group__DCL__API__MLOG_gga2571716bd7961dddb2fe1fc4442b29eba3c719e877572227092b3e4d73af2520b}\label{group__DCL__API__MLOG_gga2571716bd7961dddb2fe1fc4442b29eba3c719e877572227092b3e4d73af2520b} 
+MLOG\+\_\+\+ARMED&Armed\+: capturing monitor frame data and waiting for trigger. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MLOG\_CAPTURE@{MLOG\_CAPTURE}!DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}}\index{DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}!MLOG\_CAPTURE@{MLOG\_CAPTURE}}}\Hypertarget{group__DCL__API__MLOG_gga2571716bd7961dddb2fe1fc4442b29ebaf8b23414f0233268171240e0972c8d02}\label{group__DCL__API__MLOG_gga2571716bd7961dddb2fe1fc4442b29ebaf8b23414f0233268171240e0972c8d02} 
+MLOG\+\_\+\+CAPTURE&Triggered\+: logging data into capture frame. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MLOG\_COMPLETE@{MLOG\_COMPLETE}!DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}}\index{DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}!MLOG\_COMPLETE@{MLOG\_COMPLETE}}}\Hypertarget{group__DCL__API__MLOG_gga2571716bd7961dddb2fe1fc4442b29eba89fd9baba87739a1535a6ad5b453ae6f}\label{group__DCL__API__MLOG_gga2571716bd7961dddb2fe1fc4442b29eba89fd9baba87739a1535a6ad5b453ae6f} 
+MLOG\+\_\+\+COMPLETE&Full data frame captured and available for read-\/out. \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__DCL__API__MLOG_ga509db7aa9b569f7e3840b2e48e9fe8af}\index{DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}!DCL\_armMLOG@{DCL\_armMLOG}}
+\index{DCL\_armMLOG@{DCL\_armMLOG}!DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_armMLOG()}{DCL\_armMLOG()}}
+{\footnotesize\ttfamily \label{group__DCL__API__MLOG_ga509db7aa9b569f7e3840b2e48e9fe8af} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} uint16\+\_\+t DCL\+\_\+arm\+MLOG (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__MLOG_ga7d6d1ed387a99d3981c24fb3b861f922}{DCL\+\_\+\+MLOG}} \texorpdfstring{$\ast$}{*}}]{q}{}\end{DoxyParamCaption})}
+
+
+
+Changes the MLOG mode to "{}\+MLOG\+\_\+\+ARMED"{}. Only valid if current operating mode is "{}\+MLOG\+\_\+\+IDLE"{}. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em q} & The MLOG structure \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The operating mode 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__MLOG_gafb5ee996b8ed7cc4cc0fe5b8389f0ac0}\index{DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}!DCL\_initMLOG@{DCL\_initMLOG}}
+\index{DCL\_initMLOG@{DCL\_initMLOG}!DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_initMLOG()}{DCL\_initMLOG()}}
+{\footnotesize\ttfamily \label{group__DCL__API__MLOG_gafb5ee996b8ed7cc4cc0fe5b8389f0ac0} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+init\+MLOG (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__MLOG_ga7d6d1ed387a99d3981c24fb3b861f922}{DCL\+\_\+\+MLOG}} \texorpdfstring{$\ast$}{*}}]{q}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{addr}{, }\item[{uint32\+\_\+t}]{size}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{tmax}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{tmin}{, }\item[{uint32\+\_\+t}]{div}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the MLOG module. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em q} & The MLOG structure \\
+\hline
+\mbox{\texttt{ in}}  & {\em addr} & The start address of the memory block (must be a continous memory block size of MLOG\+\_\+\+CHANS \texorpdfstring{$\ast$}{*} size \texorpdfstring{$\ast$}{*} 32bit) \\
+\hline
+\mbox{\texttt{ in}}  & {\em size} & The size of each memory block in 32-\/bit words \\
+\hline
+\mbox{\texttt{ in}}  & {\em tmin} & The upper trigger threshold \\
+\hline
+\mbox{\texttt{ in}}  & {\em tmax} & The lower trigger threshold \\
+\hline
+\mbox{\texttt{ in}}  & {\em div} & The divider count, for example, 2 means capture frames everything second occurance of running DCL\+\_\+run\+MLOG. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__MLOG_gadb5508abc334026d60533d990955aeea}\index{DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}!DCL\_resetMLOG@{DCL\_resetMLOG}}
+\index{DCL\_resetMLOG@{DCL\_resetMLOG}!DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_resetMLOG()}{DCL\_resetMLOG()}}
+{\footnotesize\ttfamily \label{group__DCL__API__MLOG_gadb5508abc334026d60533d990955aeea} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+reset\+MLOG (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__MLOG_ga7d6d1ed387a99d3981c24fb3b861f922}{DCL\+\_\+\+MLOG}} \texorpdfstring{$\ast$}{*}}]{q}{}\end{DoxyParamCaption})}
+
+
+
+Resets the MLOG module\+: clears all frame buffers and sets idle mode. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em q} & The MLOG structure \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__MLOG_ga7d5793bf6f96a0f56f6338da69d26d64}\index{DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}!DCL\_runMLOG@{DCL\_runMLOG}}
+\index{DCL\_runMLOG@{DCL\_runMLOG}!DCL Multi-\/Channel Data Logger (mlog) Functions@{DCL Multi-\/Channel Data Logger (mlog) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_runMLOG()}{DCL\_runMLOG()}}
+{\footnotesize\ttfamily \label{group__DCL__API__MLOG_ga7d5793bf6f96a0f56f6338da69d26d64} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} uint16\+\_\+t DCL\+\_\+run\+MLOG (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__MLOG_ga7d6d1ed387a99d3981c24fb3b861f922}{DCL\+\_\+\+MLOG}} \texorpdfstring{$\ast$}{*}}]{q}{}\end{DoxyParamCaption})}
+
+
+
+Runs the MLOG module. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em q} & The MLOG structure \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The operating mode 
+\end{DoxyReturn}

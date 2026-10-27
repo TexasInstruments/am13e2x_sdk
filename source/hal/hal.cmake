@@ -1,0 +1,1 @@
+include(${CMAKE_CURRENT_LIST_DIR}/${TI_SDK_DEVICE}/${TI_SDK_DEVICE}_${TI_SDK_CPU}.cmake)

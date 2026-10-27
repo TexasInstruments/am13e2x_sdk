@@ -1,0 +1,164 @@
+\doxysection{arch\+\_\+mpu\+\_\+armv8.\+h}
+\hypertarget{arch__mpu__armv8_8h_source}{}\label{arch__mpu__armv8_8h_source}\index{arch\_mpu\_armv8.h@{arch\_mpu\_armv8.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ \ Copyright\ (C)\ 2025\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ \ are\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ \ \ \ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ \ \ \ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ \ \ \ distribution.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ \ \ \ its\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ \ "{}AS\ IS"{}\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *\ \ LIMITED\ TO,\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ \ A\ PARTICULAR\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ \ OWNER\ OR\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ \ SPECIAL,\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ \ LIMITED\ TO,\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ \ DATA,\ OR\ PROFITS;\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ \ THEORY\ OF\ LIABILITY,\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ \ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ \ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#ifndef\ ARCH\_MPU\_ARMV8\_H}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_H}}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00117\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#include\ "{}stdint.h"{}}}
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#include\ "{}stdbool.h"{}}}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00124\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Definitions\ and\ Macros\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00125\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_ERROR\_NONE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (0)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_ERROR\_INVALID\_INSTANCE\ \ \ \ \ (1)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_ERROR\_INVALID\_PARAMS\ \ \ \ \ \ \ (2)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_ERROR\_UNSUPPORTED\_FEATURE\ \ (3)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_ERROR\_UNALIGNED\_ADDRESS\ \ \ \ (4)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_ERROR\_INVALID\_REGION\_SIZE\ \ (5)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_ERROR\_INVALID\_ACCESS\_PERM\ \ (6)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_ERROR\_INVALID\_SHAREABILITY\ (7)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_ERROR\_INVALID\_MEM\_ATTR\_IDX\ (8)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_ERROR\_INVALID\_NUM\_REGIONS\ \ (9)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00174\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_DEVICE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (0x0U\ <<\ 4U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_OUTER\_WT\_TRANSIENT\ \ \ \ \ (0x0U\ <<\ 4U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_OUTER\_NON\_CACHEABLE\ \ \ \ (0x4U\ <<\ 4U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_OUTER\_WB\_TRANSIENT\ \ \ \ \ (0x4U\ <<\ 4U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_OUTER\_WT\_NON\_TRANSIENT\ (0x8U\ <<\ 4U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00184\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_OUTER\_WB\_NON\_TRANSIENT\ (0xCU\ <<\ 4U)}\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00210\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_DEVICE\_NGNRNE\ \ \ \ \ \ \ \ \ \ (0x0U\ <<\ 2U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00212\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_DEVICE\_NGNRE\ \ \ \ \ \ \ \ \ \ \ (0x1U\ <<\ 2U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_DEVICE\_NGRE\ \ \ \ \ \ \ \ \ \ \ \ (0x2U\ <<\ 2U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_DEVICE\_GRE\ \ \ \ \ \ \ \ \ \ \ \ \ (0x3U\ <<\ 2U)}\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00223\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_INNER\_WT\_TRANSIENT\ \ \ \ \ (0x0U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00225\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_INNER\_NON\_CACHEABLE\ \ \ \ (0x4U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00227\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_INNER\_WB\_TRANSIENT\ \ \ \ \ (0x4U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00229\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_INNER\_WT\_NON\_TRANSIENT\ (0x8U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00231\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_INNER\_WB\_NON\_TRANSIENT\ (0xCU)}\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00238\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_OUTER\_ALLOC\_WRITE\ \ \ \ \ \ (0x1U\ <<\ 4U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00240\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_OUTER\_ALLOC\_READ\ \ \ \ \ \ \ (0x2U\ <<\ 4U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00242\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_OUTER\_ALLOC\_READ\_WRITE\ (0x3U\ <<\ 4U)}\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00249\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_INNER\_ALLOC\_WRITE\ \ \ \ \ \ (0x1U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00251\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_INNER\_ALLOC\_READ\ \ \ \ \ \ \ (0x2U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00253\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MAIR\_INNER\_ALLOC\_READ\_WRITE\ (0x3U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00266\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MEMORY\_PERIPHERALS\ (ARCH\_MPU\_ARMV8\_MAIR\_DEVICE\ |\ ARCH\_MPU\_ARMV8\_MAIR\_DEVICE\_NGNRNE)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00268\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MEMORY\_CACHED\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00269\ \textcolor{preprocessor}{\ \ \ \ (ARCH\_MPU\_ARMV8\_MAIR\_OUTER\_WB\_NON\_TRANSIENT\ |\ ARCH\_MPU\_ARMV8\_MAIR\_OUTER\_ALLOC\_READ\_WRITE)\ |\ \(\backslash\)}}
+\DoxyCodeLine{00270\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ (ARCH\_MPU\_ARMV8\_MAIR\_INNER\_WB\_NON\_TRANSIENT\ |\ ARCH\_MPU\_ARMV8\_MAIR\_INNER\_ALLOC\_READ\_WRITE)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00272\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_MEMORY\_NON\_CACHED\ \(\backslash\)}}
+\DoxyCodeLine{00273\ \textcolor{preprocessor}{\ \ \ \ (ARCH\_MPU\_ARMV8\_MAIR\_OUTER\_NON\_CACHEABLE\ |\ ARCH\_MPU\_ARMV8\_MAIR\_INNER\_NON\_CACHEABLE)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00275\ }
+\DoxyCodeLine{00291\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_ACCESS\_PERM\_RW\_PRIV\ (0x0U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00293\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_ACCESS\_PERM\_RW\_ANY\ \ (0x1U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00295\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_ACCESS\_PERM\_RO\_PRIV\ (0x2U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00297\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_ACCESS\_PERM\_RO\_ANY\ \ (0x3U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00299\ }
+\DoxyCodeLine{00313\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_EL2\_ACCESS\_PERM\_RW\_EL2\ (0x0U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00315\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_EL2\_ACCESS\_PERM\_RW\_ANY\ (0x1U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00317\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_EL2\_ACCESS\_PERM\_RO\_EL2\ (0x2U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00319\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_EL2\_ACCESS\_PERM\_RO\_ANY\ (0x3U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00321\ }
+\DoxyCodeLine{00323\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_ACCESS\_PERM\_MAX\ (0x3U)}}
+\DoxyCodeLine{00324\ }
+\DoxyCodeLine{00346\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_SHAREABILITY\_NONE\ \ (0x0U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00348\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_SHAREABILITY\_OUTER\ (0x2U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00350\ \textcolor{preprocessor}{\#define\ ARCH\_MPU\_ARMV8\_SHAREABILITY\_INNER\ (0x3U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00352\ }
+\DoxyCodeLine{00353\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00354\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Typedefs\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00355\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00356\ }
+\DoxyCodeLine{00362\ \textcolor{keyword}{typedef}\ uint32\_t\ \mbox{\hyperlink{group__ARCH__MPU__ARMV8_gafb446ad27784d9970f9985a4b099e082}{Arch\_MpuArmv8\_AccessPermType}};}
+\DoxyCodeLine{00363\ }
+\DoxyCodeLine{00368\ \textcolor{keyword}{typedef}\ uint32\_t\ \mbox{\hyperlink{group__ARCH__MPU__ARMV8_ga21f31c035dd44799344c7aa4d6072168}{Arch\_MpuArmv8\_ShareabilityType}};}
+\DoxyCodeLine{00369\ }
+\DoxyCodeLine{00388\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00389\ \{}
+\DoxyCodeLine{00394\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structArch__MpuArmv8__RegionType_a66c931b22c69c3ae731c50f365cbf8a9}{BaseAddr}};}
+\DoxyCodeLine{00399\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structArch__MpuArmv8__RegionType_a68d8035c59acc0a3a1ec6f58230c36c7}{SizeBytes}};}
+\DoxyCodeLine{00401\ \ \ \ \ \mbox{\hyperlink{group__ARCH__MPU__ARMV8_gafb446ad27784d9970f9985a4b099e082}{Arch\_MpuArmv8\_AccessPermType}}\ \ \ \mbox{\hyperlink{structArch__MpuArmv8__RegionType_a8b40387045bbb18f563cb3708518672d}{AccessPerm}};}
+\DoxyCodeLine{00403\ \ \ \ \ \mbox{\hyperlink{group__ARCH__MPU__ARMV8_ga21f31c035dd44799344c7aa4d6072168}{Arch\_MpuArmv8\_ShareabilityType}}\ \mbox{\hyperlink{structArch__MpuArmv8__RegionType_ae8cf5adcb1926fbbb3a4df40c4a3ea67}{Shareability}};}
+\DoxyCodeLine{00405\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structArch__MpuArmv8__RegionType_a0f6cf2195ce11df700dbed45b1d3370d}{IsExecuteNever}};}
+\DoxyCodeLine{00407\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structArch__MpuArmv8__RegionType_a66a9714cfd702513f9f4deab84512a57}{MemoryAttrIndx}};}
+\DoxyCodeLine{00408\ \}\ \mbox{\hyperlink{structArch__MpuArmv8__RegionType}{Arch\_MpuArmv8\_RegionType}};}
+\DoxyCodeLine{00409\ }
+\DoxyCodeLine{00410\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00411\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Functions\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00412\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00413\ }
+\DoxyCodeLine{00424\ int32\_t\ \mbox{\hyperlink{group__ARCH__MPU__ARMV8_gacbf64c7fb4395cdab0ec4343a40e38d5}{Arch\_MpuArmv8\_ConfigMemoryAttributes}}(\textcolor{keyword}{const}\ uint8\_t*\ attributeArrPtr,\ uint8\_t\ numAttributes);}
+\DoxyCodeLine{00425\ }
+\DoxyCodeLine{00438\ int32\_t\ \mbox{\hyperlink{group__ARCH__MPU__ARMV8_ga45f7f05e16f108f054afdda6ce6b96ba}{Arch\_MpuArmv8\_ConfigRegions}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structArch__MpuArmv8__RegionType}{Arch\_MpuArmv8\_RegionType}}*\ regionArrPtr,\ uint32\_t\ numRegions);}
+\DoxyCodeLine{00439\ }
+\DoxyCodeLine{00445\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__ARCH__MPU__ARMV8_ga5d8b61f350c9b54aa30c9394efeb280b}{Arch\_MpuArmv8\_Enable}}(\textcolor{keywordtype}{bool}\ enableBackgroundRegion);}
+\DoxyCodeLine{00446\ }
+\DoxyCodeLine{00450\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__ARCH__MPU__ARMV8_gab031645c2048e560794f491db264469a}{Arch\_MpuArmv8\_Disable}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00451\ }
+\DoxyCodeLine{00456\ }
+\DoxyCodeLine{00467\ int32\_t\ \mbox{\hyperlink{group__ARCH__MPU__ARMV8_gae8bff399da30bdf390ff744508c16c15}{Arch\_MpuArmv8\_El2ConfigMemoryAttributes}}(\textcolor{keyword}{const}\ uint8\_t*\ attributeArrPtr,\ uint8\_t\ numAttributes);}
+\DoxyCodeLine{00468\ }
+\DoxyCodeLine{00479\ int32\_t\ \mbox{\hyperlink{group__ARCH__MPU__ARMV8_ga41e54358bb3cc61bd91c7bd3b2277dd9}{Arch\_MpuArmv8\_El2ConfigRegions}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structArch__MpuArmv8__RegionType}{Arch\_MpuArmv8\_RegionType}}*\ regionArrPtr,\ uint32\_t\ numRegions);}
+\DoxyCodeLine{00480\ }
+\DoxyCodeLine{00486\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__ARCH__MPU__ARMV8_ga386edf4c75566f5cd9094a0301d6b49d}{Arch\_MpuArmv8\_El2Enable}}(\textcolor{keywordtype}{bool}\ enableBackgroundRegion);}
+\DoxyCodeLine{00487\ }
+\DoxyCodeLine{00491\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__ARCH__MPU__ARMV8_gab21d6afb8b5a859cd971551ebb4ec51c}{Arch\_MpuArmv8\_El2Disable}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00492\ }
+\DoxyCodeLine{00503\ \textcolor{preprocessor}{\#define\ Arch\_MpuArmv8\_El1ConfigMemoryAttributes(attributeArrPtr,\ numAttributes)\ \(\backslash\)}}
+\DoxyCodeLine{00504\ \textcolor{preprocessor}{\ \ \ \ Arch\_MpuArmv8\_ConfigMemoryAttributes((attributeArrPtr),\ (numAttributes))}}
+\DoxyCodeLine{00505\ }
+\DoxyCodeLine{00516\ \textcolor{preprocessor}{\#define\ Arch\_MpuArmv8\_El1ConfigRegions(regionArrPtr,\ numRegions)\ \(\backslash\)}}
+\DoxyCodeLine{00517\ \textcolor{preprocessor}{\ \ \ \ Arch\_MpuArmv8\_ConfigRegions((regionArrPtr),\ (numRegions))}}
+\DoxyCodeLine{00518\ }
+\DoxyCodeLine{00524\ \textcolor{preprocessor}{\#define\ Arch\_MpuArmv8\_El1Enable(enableBackgroundRegion)\ Arch\_MpuArmv8\_Enable((enableBackgroundRegion))}}
+\DoxyCodeLine{00525\ }
+\DoxyCodeLine{00529\ \textcolor{preprocessor}{\#define\ Arch\_MpuArmv8\_El1Disable()\ Arch\_MpuArmv8\_Disable()}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00531\ }
+\DoxyCodeLine{00532\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00533\ \}}
+\DoxyCodeLine{00534\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00535\ }
+\DoxyCodeLine{00536\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ ARCH\_MPU\_ARMV8\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00537\ }
+
+\end{DoxyCode}

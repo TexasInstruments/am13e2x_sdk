@@ -1,0 +1,75 @@
+# Download, Install and Setup IAR
+
+:::{note}
+The steps on this page need to be done once on a given host machine
+:::
+
+:::{note}
+Only supported in Windows
+:::
+
+## Download and Install IAR
+
+- Download and Install IAR Embedded WorkBench for Arm (EWARM) {{VAR_IAR_VERSION}} from IAR. Licensing would apply.
+
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+
+## Install {{TI_SDK_DEVICE_UPPERCASE}} Device Support Package
+
+This step is needed only if you are using EWARM v9.70 or lesser, which does not have {{TI_SDK_DEVICE_UPPERCASE}} Device support inbuilt.
+
+- Download the "Texas Instruments AM13x device support" package from this link - https://updates.iar.com/?product=EWARM
+- Follow the steps mentioned in the txt file provided in the zip package
+- Ensure the IAR path mentioned in the "{SDK PATH}\imports_{{TI_SDK_DEVICE}}.mk" is valid and update if not.
+
+```
+
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e232x")
+
+## Install {{TI_SDK_DEVICE_UPPERCASE}} Device Support Package
+
+This step is needed only if you are using EWARM v9.70 or lesser, which does not have {{TI_SDK_DEVICE_UPPERCASE}} Device support inbuilt.
+
+- Download the IAR Device Support Package provided along with this SDK.
+- Make sure the IAR EWARM IDE is closed while doing below.
+- Copy the `arm` folder from the IAR Device Support Package to the installed IAR folder, `ewarm-{version}/arm`.
+- Restart IAR
+- Ensure the IAR path mentioned in the "{SDK PATH}\imports_{{TI_SDK_DEVICE}}.mk" is valid and update if not.
+
+```
+
+## Install standalone SysConfig
+
+See [](#install-sysconfig)
+
+## Enabling IDE projects for the SDK
+
+```{note}
+Perform `Custom Argument Variables` and `Configure Viewers` settings only for `global` and not for `workspace`.
+
+Make sure that these settings are done before importing any project.
+```
+
+- Edit the file "{SDK PATH}/tools/iar/TI_{{TI_SDK_DEVICE_UPPERCASE}}_SDK_IAR_VARS_WINDOWS.custom_argvars" and adjust
+  path values to match the SDK and SysConfig installed directory/version
+- Open IAR IDE
+- Goto `Toolbar > Tools > Configure Custom Argument Variables`
+  - Navigate to `Global` tab and click `Import`
+  - Navigate to SDK folder and select file
+    "{SDK PATH}/tools/iar/TI_{{TI_SDK_DEVICE_UPPERCASE}}_SDK_IAR_VARS_WINDOWS.custom_argvars", import it
+
+    ```{image} ./images/iar_custom_arg_vars.png
+    :alt: IAR Configure Custom Argument Variables
+    :align: center
+    ```
+
+- Goto `Toolbar > Tools > Configure Viewers`
+  - If you have any row for `.syscfg` extension remove it
+  - Click `Import`
+  - Navigate to SDK folder and select file "{SDK PATH}/tools/iar/sysconfig_{{TI_SDK_DEVICE}}_iar_setup.xml"
+    and import it
+
+    ```{image} ./images/iar_viewers.png
+    :alt: IAR Configure Viewers
+    :align: center
+    ```

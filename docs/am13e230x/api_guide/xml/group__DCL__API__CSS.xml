@@ -1,0 +1,201 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.13.2" xml:lang="en-US">
+  <compounddef id="group__DCL__API__CSS" kind="group">
+    <compoundname>DCL_API_CSS</compoundname>
+    <title>DCL Common Support Structures</title>
+    <innerclass refid="structDCL__CSS" prot="public">DCL_CSS</innerclass>
+    <innerclass refid="structDCL__CSSF64" prot="public">DCL_CSSF64</innerclass>
+    <sectiondef kind="enum">
+      <memberdef kind="enum" id="group__DCL__API__CSS_1gabd63beedea8785b0ed7dedc60bba30e6" prot="public" static="no" strong="no">
+        <type></type>
+        <name>DCL_status_bits</name>
+        <enumvalue id="group__DCL__API__CSS_1ggabd63beedea8785b0ed7dedc60bba30e6aeec7151424ee953d8cc2b39cddace294" prot="public">
+          <name>DCL_STS_NONE</name>
+          <initializer>= 0U</initializer>
+          <briefdescription>
+<para>Status empty. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group__DCL__API__CSS_1ggabd63beedea8785b0ed7dedc60bba30e6a6ba5699dc604dfca2d4cee5ee1c3125b" prot="public">
+          <name>DCL_STS_PARAM_UPDATE</name>
+          <initializer>= (1U &lt;&lt; 0)</initializer>
+          <briefdescription>
+<para>Parameter update-in-progress flag, high if ongoing parameter update. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="group__DCL__API__CSS_1ggabd63beedea8785b0ed7dedc60bba30e6a9f9b19d8ccd6bc5a410d5b02876023f0" prot="public">
+          <name>DCL_STS_CTRL_RUNNING</name>
+          <initializer>= (1U &lt;&lt; 1)</initializer>
+          <briefdescription>
+<para>Controller operation-in-progress flag, high if operation is in progress. </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>Defines the library enumerated status bits. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>To perform a safe parameter update, the user first loads new parameter into the controller&apos;s SPS. Then either invoke DCL_update() for an one-time update, or in the case of an ISR routine update, the user could use DCL_setPendingStatus() to indicate an pending update. In which the next call to DCL_pendingUpdate() would update the controller parameter and clear the flag.</para>
+<para>Both DCL_update() and DCL_pendingUpdate() disables global interrupts to ensure a safe update. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" line="126" column="1" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" bodystart="127" bodyend="131"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="define">
+      <memberdef kind="define" id="group__DCL__API__CSS_1ga8cc8e449a418e8de122e088efce42306" prot="public" static="no">
+        <name>DCL_CSS_DEFAULTS</name>
+        <initializer>{0.0f, <ref refid="group__DCL__API__MACRO_1gaaf32e3e563ed6425c578c5e6cb6bf8fa" kindref="member">DCL_DEFAULT_PERIOD_S</ref>, 0U, 0U, 0U, <ref refid="group__DCL__API__MACRO_1ga070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>}</initializer>
+        <briefdescription>
+<para>Default values to initialize the CSS structure. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" line="87" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" bodystart="87" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__DCL__API__CSS_1gaa907720c8d9ac2574aaa4939f8d6f127" prot="public" static="no">
+        <name>DCL_CSSF64_DEFAULTS</name>
+        <initializer>{0.0L, <ref refid="group__DCL__API__MACRO_1ga2a0456a5ef584c4af474a213b2df1d79" kindref="member">DCL_DEFAULT_PERIODF64_S</ref>, 0U, 0U, 0U, <ref refid="group__DCL__API__MACRO_1ga070d2ce7b6bb7e5c05602aa8c308d0c4" kindref="member">NULL</ref>}</initializer>
+        <briefdescription>
+<para>Default values to initialize the CSS 64bit structure. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" line="103" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" bodystart="103" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__DCL__API__CSS_1gada41a8e1371d708c12a826aca11ffbd9" prot="public" static="no">
+        <name>DCL_setControllerPeriod</name>
+        <param><defname>p</defname></param>
+        <param><defname>t_sec</defname></param>
+        <initializer>((p)-&gt;css-&gt;T = t_sec)</initializer>
+        <briefdescription>
+<para>Loads the controller period in the CSS CSS pointer must be configured first. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">p</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to the controller structure </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername direction="in">t_sec</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Controller period in seconds </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>None </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" line="112" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" bodystart="112" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__DCL__API__CSS_1ga967fb129e49b997769198570cc430744" prot="public" static="no">
+        <name>DCL_setUpdateStatus</name>
+        <param><defname>p</defname></param>
+        <initializer>((p)-&gt;css-&gt;sts |= <ref refid="group__DCL__API__CSS_1ggabd63beedea8785b0ed7dedc60bba30e6a6ba5699dc604dfca2d4cee5ee1c3125b" kindref="member">DCL_STS_PARAM_UPDATE</ref>)</initializer>
+        <briefdescription>
+<para>Macros to set the update-in-progress flag. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" line="135" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" bodystart="135" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__DCL__API__CSS_1gaa654d0d6646052bb94f8a6a53213078e" prot="public" static="no">
+        <name>DCL_clearUpdateStatus</name>
+        <param><defname>p</defname></param>
+        <initializer>((p)-&gt;css-&gt;sts &amp;= ~<ref refid="group__DCL__API__CSS_1ggabd63beedea8785b0ed7dedc60bba30e6a6ba5699dc604dfca2d4cee5ee1c3125b" kindref="member">DCL_STS_PARAM_UPDATE</ref>)</initializer>
+        <briefdescription>
+<para>Macro to clear the update-in-progress flag. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" line="139" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" bodystart="139" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__DCL__API__CSS_1ga46dcbe91d69c30d3127ec026389d70f6" prot="public" static="no">
+        <name>DCL_getUpdateStatus</name>
+        <param><defname>p</defname></param>
+        <initializer>(0U != ((p)-&gt;css-&gt;sts &amp; <ref refid="group__DCL__API__CSS_1ggabd63beedea8785b0ed7dedc60bba30e6a6ba5699dc604dfca2d4cee5ee1c3125b" kindref="member">DCL_STS_PARAM_UPDATE</ref>))</initializer>
+        <briefdescription>
+<para>Determine whether a parameter update-in-progress flag is set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>&apos;true&apos; if update status is set, otherwise false </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" line="145" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" bodystart="145" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__DCL__API__CSS_1ga5eb082452505c03cc954a4c3b8be26c2" prot="public" static="no">
+        <name>DCL_setControllerStatus</name>
+        <param><defname>p</defname></param>
+        <initializer>((p)-&gt;css-&gt;sts |= <ref refid="group__DCL__API__CSS_1ggabd63beedea8785b0ed7dedc60bba30e6a9f9b19d8ccd6bc5a410d5b02876023f0" kindref="member">DCL_STS_CTRL_RUNNING</ref>)</initializer>
+        <briefdescription>
+<para>Macros placed at the beginning and end of the controller so that other functions know a control operation is in progress. Typically only used with complex controllers which may not be atomic. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" line="152" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" bodystart="152" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__DCL__API__CSS_1ga4e9a8b99474b788e78a78d58dab29505" prot="public" static="no">
+        <name>DCL_clearControllerStatus</name>
+        <param><defname>p</defname></param>
+        <initializer>((p)-&gt;css-&gt;sts &amp;= ~<ref refid="group__DCL__API__CSS_1ggabd63beedea8785b0ed7dedc60bba30e6a9f9b19d8ccd6bc5a410d5b02876023f0" kindref="member">DCL_STS_CTRL_RUNNING</ref>)</initializer>
+        <briefdescription>
+<para>See <ref refid="group__DCL__API__CSS_1ga5eb082452505c03cc954a4c3b8be26c2" kindref="member">DCL_setControllerStatus</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" line="154" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" bodystart="154" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="group__DCL__API__CSS_1ga16cc0ba789c23bcd0cc797336e7d7108" prot="public" static="no">
+        <name>DCL_getControllerStatus</name>
+        <param><defname>p</defname></param>
+        <initializer>(0U != ((p)-&gt;css-&gt;sts &amp; <ref refid="group__DCL__API__CSS_1ggabd63beedea8785b0ed7dedc60bba30e6a9f9b19d8ccd6bc5a410d5b02876023f0" kindref="member">DCL_STS_CTRL_RUNNING</ref>))</initializer>
+        <briefdescription>
+<para>Determine whether a controller operation-in-progress flag is set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>&apos;true&apos; if controller running flag is set, otherwise false </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" line="160" column="9" bodyfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/dcl/include/common/dcl_css.h" bodystart="160" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Defines Controller Common Support Structure (CSS) and related macros </para>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

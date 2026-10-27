@@ -1,0 +1,33 @@
+% let common = system.getScript("/common");
+%%{
+    let PWMXBAR = args[0];
+    let content = args[1];
+
+    let instances = PWMXBAR.$instances;
+    if (instances.length == 0) return;
+
+    switch(content) {
+        case "Define":
+            printDefine();
+            break;
+        case "Declare":
+            printDeclare();
+            break;
+        default:
+            /* do nothing */
+            return;
+    }
+%%}
+
+% function printDefine() {
+%   for (let inst of instances) {
+%       let nameStr = "#define " + inst.$name
+/* Defines for `inst.$name` */
+`nameStr.padEnd(40, " ") + inst.tripInput.padStart(40," ")`
+`(nameStr + "_CBC").padEnd(40, " ") + inst.tzNum.replace("TZ","DL_MCPWM_TZ_SIGNAL_CBC").padStart(40," ")`
+`(nameStr + "_OST").padEnd(40, " ") + inst.tzNum.replace("TZ","DL_MCPWM_TZ_SIGNAL_OST").padStart(40," ")`
+%   }
+% }
+% function printDeclare() {
+void SYSCFG_DL_PWMXBAR_init(void);
+%}

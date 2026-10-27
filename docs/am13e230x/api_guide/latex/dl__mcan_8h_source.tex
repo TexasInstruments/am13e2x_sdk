@@ -1,0 +1,1007 @@
+\doxysection{dl\+\_\+mcan.\+h}
+\hypertarget{dl__mcan_8h_source}{}\label{dl__mcan_8h_source}\index{dl\_mcan.h@{dl\_mcan.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*This\ file\ is\ AUTO\ GENERATED,\ DO\ NOT\ EDIT\ manually*/}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ Copyright\ (c)\ 2024,\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ All\ rights\ reserved.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ are\ met:}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ *\ \ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ *\ \ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the\ distribution.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ *\ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *\ \ \ \ its\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#ifndef\ DL\_MCAN\_H}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_H}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#include\ "{}soc.h"{}}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#include\ "{}dl\_common.h"{}}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00049\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_MASK\_ALL\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\ \ \ \ (MCAN\_IR\_RF0N\_MASK\ |\ MCAN\_IR\_RF0W\_MASK\ |\ MCAN\_IR\_RF0F\_MASK\ |\ MCAN\_IR\_RF0L\_MASK\ |\ MCAN\_IR\_RF1N\_MASK\ |\ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\ \ \ \ \ MCAN\_IR\_RF1W\_MASK\ |\ MCAN\_IR\_RF1F\_MASK\ |\ MCAN\_IR\_RF1L\_MASK\ |\ MCAN\_IR\_HPM\_MASK\ |\ MCAN\_IR\_TC\_MASK\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\ \ \ \ \ MCAN\_IR\_TCF\_MASK\ |\ MCAN\_IR\_TFE\_MASK\ |\ MCAN\_IR\_TEFN\_MASK\ |\ MCAN\_IR\_TEFW\_MASK\ |\ MCAN\_IR\_TEFF\_MASK\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\ \ \ \ \ MCAN\_IR\_TEFL\_MASK\ |\ MCAN\_IR\_TSW\_MASK\ |\ MCAN\_IR\_MRAF\_MASK\ |\ MCAN\_IR\_TOO\_MASK\ |\ MCAN\_IR\_DRX\_MASK\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\ \ \ \ \ MCAN\_IR\_BEU\_MASK\ |\ MCAN\_IR\_ELO\_MASK\ |\ MCAN\_IR\_EP\_MASK\ |\ MCAN\_IR\_EW\_MASK\ |\ MCAN\_IR\_BO\_MASK\ |\ MCAN\_IR\_WDI\_MASK\ |\ \(\backslash\)}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\ \ \ \ \ MCAN\_IR\_PEA\_MASK\ |\ MCAN\_IR\_PED\_MASK\ |\ MCAN\_IR\_ARA\_MASK)}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_MAX\_PAYLOAD\_BYTES\ (64U)}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00075\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_ARA\ (MCAN\_IR\_ARA\_MASK)}}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_PED\ (MCAN\_IR\_PED\_MASK)}}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_PEA\ (MCAN\_IR\_PEA\_MASK)}}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_WDI\ (MCAN\_IR\_WDI\_MASK)}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_BO\ (MCAN\_IR\_BO\_MASK)}}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_EW\ (MCAN\_IR\_EW\_MASK)}}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_EP\ (MCAN\_IR\_EP\_MASK)}}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_ELO\ (MCAN\_IR\_ELO\_MASK)}}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_BEU\ (MCAN\_IR\_BEU\_MASK)}}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_DRX\ (MCAN\_IR\_DRX\_MASK)}}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_TOO\ (MCAN\_IR\_TOO\_MASK)}}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_MRAF\ (MCAN\_IR\_MRAF\_MASK)}}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_TSW\ (MCAN\_IR\_TSW\_MASK)}}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_TEFL\ (MCAN\_IR\_TEFL\_MASK)}}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_TEFF\ (MCAN\_IR\_TEFF\_MASK)}}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_TEFW\ (MCAN\_IR\_TEFW\_MASK)}}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_TEFN\ (MCAN\_IR\_TEFN\_MASK)}}
+\DoxyCodeLine{00156\ }
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_TFE\ (MCAN\_IR\_TFE\_MASK)}}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_TCF\ (MCAN\_IR\_TCF\_MASK)}}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_TC\ (MCAN\_IR\_TC\_MASK)}}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_HPM\ (MCAN\_IR\_HPM\_MASK)}}
+\DoxyCodeLine{00176\ }
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_RF1L\ (MCAN\_IR\_RF1L\_MASK)}}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_RF1F\ (MCAN\_IR\_RF1F\_MASK)}}
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_RF1W\ (MCAN\_IR\_RF1W\_MASK)}}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00195\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_RF1N\ (MCAN\_IR\_RF1N\_MASK)}}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00200\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_RF0L\ (MCAN\_IR\_RF0L\_MASK)}}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00205\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_RF0F\ (MCAN\_IR\_RF0F\_MASK)}}
+\DoxyCodeLine{00206\ }
+\DoxyCodeLine{00210\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_RF0W\ (MCAN\_IR\_RF0W\_MASK)}}
+\DoxyCodeLine{00211\ }
+\DoxyCodeLine{00215\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_RF0N\ (MCAN\_IR\_RF0N\_MASK)}}
+\DoxyCodeLine{00216\ }
+\DoxyCodeLine{00218\ }
+\DoxyCodeLine{00227\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_WAKEUP\ (MCAN\_IMASK\_WAKEUP\_SET)}}
+\DoxyCodeLine{00228\ }
+\DoxyCodeLine{00232\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_TIMESTAMP\_OVERFLOW\ (MCAN\_IMASK\_EXT\_TS\_CNTR\_OVFL\_SET)}}
+\DoxyCodeLine{00233\ }
+\DoxyCodeLine{00237\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_DOUBLE\_ERROR\_DETECTION\ (MCAN\_IMASK\_DED\_SET)}}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00242\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_SINGLE\_ERROR\_CORRECTION\ (MCAN\_IMASK\_SEC\_SET)}}
+\DoxyCodeLine{00243\ }
+\DoxyCodeLine{00247\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_LINE1\ (MCAN\_IMASK\_INTL1\_SET)}}
+\DoxyCodeLine{00248\ }
+\DoxyCodeLine{00252\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTERRUPT\_LINE0\ (MCAN\_IMASK\_INTL0\_SET)}}
+\DoxyCodeLine{00253\ }
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00264\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_RX\_FIFO0\_NEW\_MSG\ (MCAN\_IR\_RF0N\_MASK)}}
+\DoxyCodeLine{00265\ }
+\DoxyCodeLine{00269\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_RX\_FIFO0\_WATERMARK\ (MCAN\_IR\_RF0W\_MASK)}}
+\DoxyCodeLine{00270\ }
+\DoxyCodeLine{00274\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_RX\_FIFO0\_FULL\ (MCAN\_IR\_RF0F\_MASK)}}
+\DoxyCodeLine{00275\ }
+\DoxyCodeLine{00279\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_RX\_FIFO0\_MSG\_LOST\ (MCAN\_IR\_RF0L\_MASK)}}
+\DoxyCodeLine{00280\ }
+\DoxyCodeLine{00284\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_RX\_FIFO1\_NEW\_MSG\ (MCAN\_IR\_RF1N\_MASK)}}
+\DoxyCodeLine{00285\ }
+\DoxyCodeLine{00289\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_RX\_FIFO1\_WATERMARK\ (MCAN\_IR\_RF1W\_MASK)}}
+\DoxyCodeLine{00290\ }
+\DoxyCodeLine{00294\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_RX\_FIFO1\_FULL\ (MCAN\_IR\_RF1F\_MASK)}}
+\DoxyCodeLine{00295\ }
+\DoxyCodeLine{00299\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_RX\_FIFO1\_MSG\_LOST\ (MCAN\_IR\_RF1L\_MASK)}}
+\DoxyCodeLine{00300\ }
+\DoxyCodeLine{00304\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_HIGH\_PRIO\_MSG\ (MCAN\_IR\_HPM\_MASK)}}
+\DoxyCodeLine{00305\ }
+\DoxyCodeLine{00309\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_TRANS\_COMPLETE\ (MCAN\_IR\_TC\_MASK)}}
+\DoxyCodeLine{00310\ }
+\DoxyCodeLine{00314\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_TRANS\_CANCEL\_FINISH\ (MCAN\_IR\_TCF\_MASK)}}
+\DoxyCodeLine{00315\ }
+\DoxyCodeLine{00319\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_TX\_FIFO\_EMPTY\ (MCAN\_IR\_TFE\_MASK)}}
+\DoxyCodeLine{00320\ }
+\DoxyCodeLine{00324\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_TX\_EVT\_FIFO\_NEW\_ENTRY\ (MCAN\_IR\_TEFN\_MASK)}}
+\DoxyCodeLine{00325\ }
+\DoxyCodeLine{00329\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_TX\_EVT\_FIFO\_WATERMARK\ (MCAN\_IR\_TEFW\_MASK)}}
+\DoxyCodeLine{00330\ }
+\DoxyCodeLine{00334\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_TX\_EVT\_FIFO\_FULL\ (MCAN\_IR\_TEFF\_MASK)}}
+\DoxyCodeLine{00335\ }
+\DoxyCodeLine{00339\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_TX\_EVT\_FIFO\_ELEM\_LOST\ (MCAN\_IR\_TEFL\_MASK)}}
+\DoxyCodeLine{00340\ }
+\DoxyCodeLine{00344\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_TIMESTAMP\_WRAPAROUND\ (MCAN\_IR\_TSW\_MASK)}}
+\DoxyCodeLine{00345\ }
+\DoxyCodeLine{00349\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_MSG\_RAM\_ACCESS\_FAILURE\ (MCAN\_IR\_MRAF\_MASK)}}
+\DoxyCodeLine{00350\ }
+\DoxyCodeLine{00354\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_TIMEOUT\ (MCAN\_IR\_TOO\_MASK)}}
+\DoxyCodeLine{00355\ }
+\DoxyCodeLine{00359\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_DEDICATED\_RX\_BUFF\_MSG\ (MCAN\_IR\_DRX\_MASK)}}
+\DoxyCodeLine{00360\ }
+\DoxyCodeLine{00364\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_BIT\_ERR\_UNCORRECTED\ (MCAN\_IR\_BEU\_MASK)}}
+\DoxyCodeLine{00365\ }
+\DoxyCodeLine{00369\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_ERR\_LOG\_OVRFLW\ (MCAN\_IR\_ELO\_MASK)}}
+\DoxyCodeLine{00370\ }
+\DoxyCodeLine{00374\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_ERR\_PASSIVE\ (MCAN\_IR\_EP\_MASK)}}
+\DoxyCodeLine{00375\ }
+\DoxyCodeLine{00379\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_WARNING\_STATUS\ (MCAN\_IR\_EW\_MASK)}}
+\DoxyCodeLine{00380\ }
+\DoxyCodeLine{00384\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_BUS\_OFF\_STATUS\ (MCAN\_IR\_BO\_MASK)}}
+\DoxyCodeLine{00385\ }
+\DoxyCodeLine{00389\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_WATCHDOG\ (MCAN\_IR\_WDI\_MASK)}}
+\DoxyCodeLine{00390\ }
+\DoxyCodeLine{00394\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_PROTOCOL\_ERR\_ARB\ (MCAN\_IR\_PEA\_MASK)}}
+\DoxyCodeLine{00395\ }
+\DoxyCodeLine{00399\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_PROTOCOL\_ERR\_DATA\ (MCAN\_IR\_PED\_MASK)}}
+\DoxyCodeLine{00400\ }
+\DoxyCodeLine{00404\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_INTR\_SRC\_RES\_ADDR\_ACCESS\ (MCAN\_IR\_ARA\_MASK)}}
+\DoxyCodeLine{00405\ }
+\DoxyCodeLine{00407\ }
+\DoxyCodeLine{00408\ \textcolor{comment}{/*\ User\ defined\ ranges\ */}}
+\DoxyCodeLine{00412\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_DBTP\_DSJW\_MAX\ \ \ (0xFU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00416\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_DBTP\_DTSEG2\_MAX\ (0xFU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00420\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_DBTP\_DTSEG1\_MAX\ (0x1FU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00424\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_DBTP\_DBRP\_MAX\ \ \ (0x1FU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00428\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_NBTP\_NSJW\_MAX\ \ \ (0x7FU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00432\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_NBTP\_NTSEG2\_MAX\ (0x7FU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00436\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_NBTP\_NTSEG1\_MAX\ (0xFFU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00440\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_NBTP\_NBRP\_MAX\ \ \ (0x1FFU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00444\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_RWD\_WDC\_MAX\ \ \ \ \ (0xFFU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00448\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_TDCR\_TDCF\_MAX\ \ \ (0x7FU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00452\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_TDCR\_TDCO\_MAX\ \ \ (0x7FU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00456\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_XIDAM\_EIDM\_MAX\ \ (0x1FFFFFFFU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00460\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_TSCC\_TCP\_MAX\ \ \ \ (0xFU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00464\ \textcolor{preprocessor}{\#define\ DL\_MCAN\_TOCC\_TOP\_MAX\ \ \ \ (0xFFFFU)}}
+\DoxyCodeLine{00465\ }
+\DoxyCodeLine{00469\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00470\ \{}
+\DoxyCodeLine{00472\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga687492fa529549bc1dff8c5fb068a783a526ad370817f0aa998058d3b756b4e37}{DL\_MCAN\_INSTANCE\_0}}\ =\ SYSCTL\_SYSSTATUS\_MCAN0READY\_MASK,}
+\DoxyCodeLine{00473\ \}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga687492fa529549bc1dff8c5fb068a783}{DL\_MCAN\_INSTANCE}};}
+\DoxyCodeLine{00474\ }
+\DoxyCodeLine{00478\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00479\ \{}
+\DoxyCodeLine{00481\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga985cd91c1ef1d743b905a3a09390551da39943d858b225e818a44fdd9044b95e4}{DL\_MCAN\_FCLK\_DIV\_1}}\ =\ MCAN\_CLKDIV\_RATIO\_DIV\_BY\_1\_,}
+\DoxyCodeLine{00483\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga985cd91c1ef1d743b905a3a09390551dacc801e92517a25491f3310873cd51199}{DL\_MCAN\_FCLK\_DIV\_2}}\ =\ MCAN\_CLKDIV\_RATIO\_DIV\_BY\_2\_,}
+\DoxyCodeLine{00485\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga985cd91c1ef1d743b905a3a09390551dad7e1cd73d2169c1ca8a96b593d42731d}{DL\_MCAN\_FCLK\_DIV\_4}}\ =\ MCAN\_CLKDIV\_RATIO\_DIV\_BY\_4\_,}
+\DoxyCodeLine{00486\ \}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga985cd91c1ef1d743b905a3a09390551d}{DL\_MCAN\_FCLK\_DIV}};}
+\DoxyCodeLine{00487\ }
+\DoxyCodeLine{00491\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00492\ \{}
+\DoxyCodeLine{00494\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga24de2b0d8cfaaf6a988a84e549c95b65ac6285e590aab24e50ce13c700af16336}{DL\_MCAN\_INTR\_LINE\_NUM\_0}}\ =\ 0U,}
+\DoxyCodeLine{00496\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga24de2b0d8cfaaf6a988a84e549c95b65a36e349da78f20e9d7a67a0e21731d66e}{DL\_MCAN\_INTR\_LINE\_NUM\_1}}\ =\ 1U}
+\DoxyCodeLine{00497\ }
+\DoxyCodeLine{00498\ \}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga24de2b0d8cfaaf6a988a84e549c95b65}{DL\_MCAN\_INTR\_LINE\_NUM}};}
+\DoxyCodeLine{00499\ }
+\DoxyCodeLine{00503\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00504\ \{}
+\DoxyCodeLine{00506\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga5c3eeeee4e9439a29a520aa63962cbc1ac1195e94afc6bb3897d7e4a95c701869}{DL\_MCAN\_ID\_TYPE\_11\_BIT}}\ =\ 0U,}
+\DoxyCodeLine{00508\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga5c3eeeee4e9439a29a520aa63962cbc1a1e8717ffc90953d003359cf028ca42ee}{DL\_MCAN\_ID\_TYPE\_29\_BIT}}\ =\ 1U}
+\DoxyCodeLine{00509\ }
+\DoxyCodeLine{00510\ \}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga5c3eeeee4e9439a29a520aa63962cbc1}{DL\_MCAN\_ID\_TYPE}};}
+\DoxyCodeLine{00511\ }
+\DoxyCodeLine{00515\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00516\ \{}
+\DoxyCodeLine{00518\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga3f990941b7dffbbe19bd2a5f37d0ace7a3c4f433b55a3dde0fa5df20df345a653}{DL\_MCAN\_OPERATION\_MODE\_NORMAL}}\ \ =\ 0U,}
+\DoxyCodeLine{00520\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga3f990941b7dffbbe19bd2a5f37d0ace7ad7ae8c7bff5e61e75f8a577e8c1dfad9}{DL\_MCAN\_OPERATION\_MODE\_SW\_INIT}}\ =\ 1U}
+\DoxyCodeLine{00521\ }
+\DoxyCodeLine{00522\ \}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga3f990941b7dffbbe19bd2a5f37d0ace7}{DL\_MCAN\_OPERATION\_MODE}};}
+\DoxyCodeLine{00523\ }
+\DoxyCodeLine{00527\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00528\ \{}
+\DoxyCodeLine{00530\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggad598a8d0543f124e195d5199bf82a14da1986f36ce871e851e73e86ef5df410ba}{DL\_MCAN\_MEM\_TYPE\_BUF}}\ \ =\ 0U,}
+\DoxyCodeLine{00532\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggad598a8d0543f124e195d5199bf82a14da49e16742088aebcbd6c2320671312247}{DL\_MCAN\_MEM\_TYPE\_FIFO}}\ =\ 1U}
+\DoxyCodeLine{00533\ }
+\DoxyCodeLine{00534\ \}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gad598a8d0543f124e195d5199bf82a14d}{DL\_MCAN\_MEM\_TYPE}};}
+\DoxyCodeLine{00535\ }
+\DoxyCodeLine{00539\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00540\ \{}
+\DoxyCodeLine{00542\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggabfd29ca10ca731f797135588b8fbe636a5542e258d095061cc942dafdb614f363}{DL\_MCAN\_RX\_FIFO\_NUM\_0}}\ =\ 0U,}
+\DoxyCodeLine{00544\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggabfd29ca10ca731f797135588b8fbe636ad5512f71bf07e2d0de9acf47b7582c4e}{DL\_MCAN\_RX\_FIFO\_NUM\_1}}\ =\ 1U}
+\DoxyCodeLine{00545\ \}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gabfd29ca10ca731f797135588b8fbe636}{DL\_MCAN\_RX\_FIFO\_NUM}};}
+\DoxyCodeLine{00546\ }
+\DoxyCodeLine{00550\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00551\ \{}
+\DoxyCodeLine{00553\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga1d4f0ecb73275592b332591fdbbb40a7ad9df3fc3875f8172bca6a33abb787bc3}{DL\_MCAN\_PIN\_TYPE\_RX}}\ =\ 0U,}
+\DoxyCodeLine{00555\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga1d4f0ecb73275592b332591fdbbb40a7a94b2181fb776afc383a1138af4ab0130}{DL\_MCAN\_PIN\_TYPE\_TX}}\ =\ 1U}
+\DoxyCodeLine{00556\ \}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga1d4f0ecb73275592b332591fdbbb40a7}{DL\_MCAN\_PIN\_TYPE}};}
+\DoxyCodeLine{00557\ }
+\DoxyCodeLine{00561\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00562\ \{}
+\DoxyCodeLine{00564\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga605dd6638a4f853f3671cc0c007a4e7ea1bb5bc21a230e5e83af6dbe5a34947ed}{DL\_MCAN\_ELEM\_SIZE\_8BYTES}}\ \ =\ 0U,}
+\DoxyCodeLine{00566\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga605dd6638a4f853f3671cc0c007a4e7ea56d52104438a78dc4514c30d226880ad}{DL\_MCAN\_ELEM\_SIZE\_12BYTES}}\ =\ 1U,}
+\DoxyCodeLine{00568\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga605dd6638a4f853f3671cc0c007a4e7eab31606cc7ffe65bdd23c0a38bac0fb97}{DL\_MCAN\_ELEM\_SIZE\_16BYTES}}\ =\ 2U,}
+\DoxyCodeLine{00570\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga605dd6638a4f853f3671cc0c007a4e7ea8702d41eb289da002cd17948740c1bd6}{DL\_MCAN\_ELEM\_SIZE\_20BYTES}}\ =\ 3U,}
+\DoxyCodeLine{00572\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga605dd6638a4f853f3671cc0c007a4e7ead5ac693628fd21fc3197413a0c77db6f}{DL\_MCAN\_ELEM\_SIZE\_24BYTES}}\ =\ 4U,}
+\DoxyCodeLine{00574\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga605dd6638a4f853f3671cc0c007a4e7ea5e7bb2965dd16b996b31e97707714197}{DL\_MCAN\_ELEM\_SIZE\_32BYTES}}\ =\ 5U,}
+\DoxyCodeLine{00576\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga605dd6638a4f853f3671cc0c007a4e7ea8a5c778c1db750335d011df33f23e65a}{DL\_MCAN\_ELEM\_SIZE\_48BYTES}}\ =\ 6U,}
+\DoxyCodeLine{00578\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga605dd6638a4f853f3671cc0c007a4e7ea813ec8362d3bec4f355e36714b04abbf}{DL\_MCAN\_ELEM\_SIZE\_64BYTES}}\ =\ 7U}
+\DoxyCodeLine{00579\ \}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga605dd6638a4f853f3671cc0c007a4e7e}{DL\_MCAN\_ELEM\_SIZE}};}
+\DoxyCodeLine{00580\ }
+\DoxyCodeLine{00584\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00585\ \{}
+\DoxyCodeLine{00587\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga9681b01b21c5ea89c7f5a5b6147761c2a55cdb8b255586fe385b9e42547a54849}{DL\_MCAN\_TIMEOUT\_SELECT\_CONT}}\ \ \ \ \ \ \ \ \ \ =\ 0U,}
+\DoxyCodeLine{00589\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga9681b01b21c5ea89c7f5a5b6147761c2a562903160d8f745fc3897860b74471f0}{DL\_MCAN\_TIMEOUT\_SELECT\_TX\_EVENT\_FIFO}}\ =\ 1U,}
+\DoxyCodeLine{00591\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga9681b01b21c5ea89c7f5a5b6147761c2adb7864adb11a618f2f6972400e3b0cf1}{DL\_MCAN\_TIMEOUT\_SELECT\_RX\_FIFO0}}\ \ \ \ \ \ =\ 2U,}
+\DoxyCodeLine{00593\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga9681b01b21c5ea89c7f5a5b6147761c2a4d104e9883f97184075bf5c637c55177}{DL\_MCAN\_TIMEOUT\_SELECT\_RX\_FIFO1}}\ \ \ \ \ \ =\ 3U}
+\DoxyCodeLine{00594\ }
+\DoxyCodeLine{00595\ \}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga9681b01b21c5ea89c7f5a5b6147761c2}{DL\_MCAN\_TIMEOUT\_SELECT}};}
+\DoxyCodeLine{00596\ }
+\DoxyCodeLine{00600\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00601\ \{}
+\DoxyCodeLine{00603\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga916af23815a182700e1cb2e16befbadaa676533f0ffcab21dd010f1ee7db30a3c}{DL\_MCAN\_INTR\_SRC\_MCAN\_EXT\_TS}}\ =\ 0x0,}
+\DoxyCodeLine{00605\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga916af23815a182700e1cb2e16befbadaa31cd7151aa951182dfa3326c8bc567e9}{DL\_MCAN\_INTR\_SRC\_MCAN\_LINE\_0}}\ =\ 0x1,}
+\DoxyCodeLine{00607\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga916af23815a182700e1cb2e16befbadaa1c3ca2b81d5b5dd3e75a13368adf8863}{DL\_MCAN\_INTR\_SRC\_MCAN\_LINE\_1}}\ =\ 0x2,}
+\DoxyCodeLine{00608\ \}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga916af23815a182700e1cb2e16befbada}{DL\_MCAN\_INTR\_SRC\_MCAN}};}
+\DoxyCodeLine{00609\ }
+\DoxyCodeLine{00613\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00614\ \{}
+\DoxyCodeLine{00616\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggabba41c2ae6d851a1fe2488d071fd3748a1f4f45546f7c7f6d229b70318ff2f352}{DL\_MCAN\_ECC\_ERR\_TYPE\_SEC}}\ =\ 0U,}
+\DoxyCodeLine{00618\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggabba41c2ae6d851a1fe2488d071fd3748ad1586f4170a6a150d8584c9cc8763900}{DL\_MCAN\_ECC\_ERR\_TYPE\_DED}}\ =\ 1U}
+\DoxyCodeLine{00619\ }
+\DoxyCodeLine{00620\ \}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gabba41c2ae6d851a1fe2488d071fd3748}{DL\_MCAN\_ECC\_ERR\_TYPE}};}
+\DoxyCodeLine{00621\ }
+\DoxyCodeLine{00625\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00626\ \{}
+\DoxyCodeLine{00631\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga3fe30d16f41c03461af60d459ee18b75a86c4f018ebeeec668e16770b2bb703de}{DL\_MCAN\_LPBK\_MODE\_INTERNAL}}\ =\ 0U,}
+\DoxyCodeLine{00640\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga3fe30d16f41c03461af60d459ee18b75a73f3898c6a98b4209d10e0ae7c4c4a04}{DL\_MCAN\_LPBK\_MODE\_EXTERNAL}}\ =\ 1U}
+\DoxyCodeLine{00641\ }
+\DoxyCodeLine{00642\ \}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga3fe30d16f41c03461af60d459ee18b75}{DL\_MCAN\_LPBK\_MODE}};}
+\DoxyCodeLine{00643\ }
+\DoxyCodeLine{00647\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00648\ \{}
+\DoxyCodeLine{00650\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga8cbe28a0973cba5380afb018a5c7d92ca16a9b05f0f2f7640393b102b46f9c44c}{DL\_MCAN\_COM\_STATE\_SYNCHRONIZING}}\ =\ 0U,}
+\DoxyCodeLine{00652\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga8cbe28a0973cba5380afb018a5c7d92caeec01a0d9987b65e9493838c0d75e559}{DL\_MCAN\_COM\_STATE\_IDLE}}\ \ \ \ \ \ \ \ \ \ =\ 1U,}
+\DoxyCodeLine{00654\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga8cbe28a0973cba5380afb018a5c7d92ca292e65f218902b5b3b19ff03263fd38c}{DL\_MCAN\_COM\_STATE\_RECEIVER}}\ \ \ \ \ \ =\ 2U,}
+\DoxyCodeLine{00656\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga8cbe28a0973cba5380afb018a5c7d92ca5190016854978fbe6dedf60cd957b392}{DL\_MCAN\_COM\_STATE\_TRANSMITTER}}\ \ \ =\ 3U}
+\DoxyCodeLine{00657\ \}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga8cbe28a0973cba5380afb018a5c7d92c}{DL\_MCAN\_COM\_STATE}};}
+\DoxyCodeLine{00658\ }
+\DoxyCodeLine{00662\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00663\ \{}
+\DoxyCodeLine{00667\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggad3a95171b1175d7d34fe01ae58667bd9a240425a7b41782fd5a1b78d496046e01}{DL\_MCAN\_ERR\_CODE\_NO\_ERROR}}\ \ \ \ =\ 0U,}
+\DoxyCodeLine{00671\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggad3a95171b1175d7d34fe01ae58667bd9a779415078357873a4e839b95d5a30843}{DL\_MCAN\_ERR\_CODE\_STUFF\_ERROR}}\ =\ 1U,}
+\DoxyCodeLine{00673\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggad3a95171b1175d7d34fe01ae58667bd9a34f739ff5d30b0a80353720e072bcb03}{DL\_MCAN\_ERR\_CODE\_FORM\_ERROR}}\ \ =\ 2U,}
+\DoxyCodeLine{00677\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggad3a95171b1175d7d34fe01ae58667bd9a5a08beb0cb2cb70b23fd96e7a6ced97c}{DL\_MCAN\_ERR\_CODE\_ACK\_ERROR}}\ \ \ =\ 3U,}
+\DoxyCodeLine{00683\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggad3a95171b1175d7d34fe01ae58667bd9ad960156bab50c2cf476d20d1c98eeee0}{DL\_MCAN\_ERR\_CODE\_BIT1\_ERROR}}\ \ =\ 4U,}
+\DoxyCodeLine{00693\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggad3a95171b1175d7d34fe01ae58667bd9aef8c769ad2a919491ef58ad0a17528b8}{DL\_MCAN\_ERR\_CODE\_BIT0\_ERROR}}\ \ =\ 5U,}
+\DoxyCodeLine{00698\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggad3a95171b1175d7d34fe01ae58667bd9a307bcad37c5f35b5270ec0e122c458d2}{DL\_MCAN\_ERR\_CODE\_CRC\_ERROR}}\ \ \ =\ 6U,}
+\DoxyCodeLine{00703\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggad3a95171b1175d7d34fe01ae58667bd9a2523bad47d272bd580dc4fe6951077ed}{DL\_MCAN\_ERR\_CODE\_NO\_CHANGE}}\ \ \ =\ 7U}
+\DoxyCodeLine{00704\ }
+\DoxyCodeLine{00705\ \}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gad3a95171b1175d7d34fe01ae58667bd9}{DL\_MCAN\_ERR\_CODE}};}
+\DoxyCodeLine{00706\ }
+\DoxyCodeLine{00710\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00711\ \{}
+\DoxyCodeLine{00713\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga985cd91c1ef1d743b905a3a09390551d}{DL\_MCAN\_FCLK\_DIV}}\ \mbox{\hyperlink{structDL__MCAN__ClockConfig_a0a251209354be71354b23c9ee2a94c0b}{divider}};}
+\DoxyCodeLine{00714\ \}\ \mbox{\hyperlink{structDL__MCAN__ClockConfig}{DL\_MCAN\_ClockConfig}};}
+\DoxyCodeLine{00715\ }
+\DoxyCodeLine{00721\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00722\ \{}
+\DoxyCodeLine{00726\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__BitTimingParams_aa4ed4e463ed378188b24c227a3b9039a}{nomRatePrescalar}};}
+\DoxyCodeLine{00730\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__BitTimingParams_a6ef06b0f9fb21cee2109336521d030b9}{nomTimeSeg1}};}
+\DoxyCodeLine{00734\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__BitTimingParams_ae423f42903d3808bd35b384959fdd54b}{nomTimeSeg2}};}
+\DoxyCodeLine{00738\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__BitTimingParams_ae14dc1647826f408b55bf2dc981a45d2}{nomSynchJumpWidth}};}
+\DoxyCodeLine{00742\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__BitTimingParams_a52e6a175d58831c11d09db5ca820a708}{dataRatePrescalar}};}
+\DoxyCodeLine{00746\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__BitTimingParams_a49a9b78a788b37e14b167432d987ac9e}{dataTimeSeg1}};}
+\DoxyCodeLine{00750\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__BitTimingParams_a95f82b5dfb3e42e4ba4107c306eeca3e}{dataTimeSeg2}};}
+\DoxyCodeLine{00754\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__BitTimingParams_aa4e8b7dfcf7a0614a3b7d92532baf2f1}{dataSynchJumpWidth}};}
+\DoxyCodeLine{00755\ \}\ \mbox{\hyperlink{structDL__MCAN__BitTimingParams}{DL\_MCAN\_BitTimingParams}};}
+\DoxyCodeLine{00756\ }
+\DoxyCodeLine{00760\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00761\ \{}
+\DoxyCodeLine{00765\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TDCConfig_a42e93918894a98eaf38f02157baff386}{tdcf}};}
+\DoxyCodeLine{00769\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TDCConfig_adb7b6dfcace3af1f498ce85c297ef1a9}{tdco}};}
+\DoxyCodeLine{00770\ \}\ \mbox{\hyperlink{structDL__MCAN__TDCConfig}{DL\_MCAN\_TDCConfig}};}
+\DoxyCodeLine{00771\ }
+\DoxyCodeLine{00775\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00776\ \{}
+\DoxyCodeLine{00781\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__GlobalFiltConfig_acedad2d7f98fb29ced7b4845dcc0514b}{rrfe}};}
+\DoxyCodeLine{00786\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__GlobalFiltConfig_acfec5669c56bd506ac40fc6b28b6f437}{rrfs}};}
+\DoxyCodeLine{00792\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__GlobalFiltConfig_a7cbd26af7431c74253e4ffcf4f9d5303}{anfe}};}
+\DoxyCodeLine{00798\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__GlobalFiltConfig_a89b967f89ea10c35a5aa242d3e3fa35b}{anfs}};}
+\DoxyCodeLine{00799\ \}\ \mbox{\hyperlink{structDL__MCAN__GlobalFiltConfig}{DL\_MCAN\_GlobalFiltConfig}};}
+\DoxyCodeLine{00800\ }
+\DoxyCodeLine{00804\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00805\ \{}
+\DoxyCodeLine{00810\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__InitParams_a7adde6f095d58b8891e642247bcbb4a9}{fdMode}};}
+\DoxyCodeLine{00816\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__InitParams_aacf3f2cd108f2515a7bb757011f623ae}{brsEnable}};}
+\DoxyCodeLine{00822\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__InitParams_acbb4f7b2373023e5c08b7da9767ad263}{txpEnable}};}
+\DoxyCodeLine{00828\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__InitParams_ab852907260ab5e33928224adda16dabf}{efbi}};}
+\DoxyCodeLine{00835\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__InitParams_ac3c4857bdf9b9b9060ddc70d5d2ec5ec}{pxhddisable}};}
+\DoxyCodeLine{00841\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__InitParams_ac1efa9e093e8a1787a30ea51e1e4555e}{darEnable}};}
+\DoxyCodeLine{00846\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__InitParams_a564feecc20fd3a6374e3cb3fb23297c6}{wkupReqEnable}};}
+\DoxyCodeLine{00851\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__InitParams_a1bfedbf5a8a1f552e72f62af464ec2c7}{autoWkupEnable}};}
+\DoxyCodeLine{00856\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__InitParams_a66cf2240297544b164f48794be975808}{emulationEnable}};}
+\DoxyCodeLine{00860\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__InitParams_a736e46f07a7176076272bcf477568bc6}{wdcPreload}};}
+\DoxyCodeLine{00864\ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__TDCConfig}{DL\_MCAN\_TDCConfig}}\ \mbox{\hyperlink{structDL__MCAN__InitParams_a3e838e5bacf7a0da55320d5c2bef4c60}{tdcConfig}};}
+\DoxyCodeLine{00869\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__InitParams_a66b5ba4ffeb19343888d7801855f04ae}{tdcEnable}};}
+\DoxyCodeLine{00870\ \}\ \mbox{\hyperlink{structDL__MCAN__InitParams}{DL\_MCAN\_InitParams}};}
+\DoxyCodeLine{00871\ }
+\DoxyCodeLine{00875\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00876\ \{}
+\DoxyCodeLine{00881\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__ConfigParams_a3365c23351758eee700b42cbd738bc0c}{monEnable}};}
+\DoxyCodeLine{00887\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__ConfigParams_a7fe7bc3f387942282063fb9813d541f1}{asmEnable}};}
+\DoxyCodeLine{00891\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__ConfigParams_a1b364c5806f85c18a632edc9f8a1ca74}{tsPrescalar}};}
+\DoxyCodeLine{00898\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__ConfigParams_ac5ca302127a85918454c9d4c0a20c86f}{tsSelect}};}
+\DoxyCodeLine{00902\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__ConfigParams_a0ee2fe6ed6ded097edf2ddfb0368b3d0}{timeoutSelect}};}
+\DoxyCodeLine{00908\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__ConfigParams_a456a94a2f9eeaefba031e9ded24e6084}{timeoutPreload}};}
+\DoxyCodeLine{00913\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__ConfigParams_aee49997ab9da146c492c23b6b927e1fa}{timeoutCntEnable}};}
+\DoxyCodeLine{00917\ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__GlobalFiltConfig}{DL\_MCAN\_GlobalFiltConfig}}\ \mbox{\hyperlink{structDL__MCAN__ConfigParams_ae96f51deb33fe1f6960747aabe952154}{filterConfig}};}
+\DoxyCodeLine{00918\ \}\ \mbox{\hyperlink{structDL__MCAN__ConfigParams}{DL\_MCAN\_ConfigParams}};}
+\DoxyCodeLine{00919\ }
+\DoxyCodeLine{00923\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00924\ \{}
+\DoxyCodeLine{00926\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ErrCntStatus_a0ad9e4af6a325e35822e74c16e9d28a9}{transErrLogCnt}};}
+\DoxyCodeLine{00928\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ErrCntStatus_a64b0b911810f4690def5247dd1e461ec}{recErrCnt}};}
+\DoxyCodeLine{00933\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ErrCntStatus_aa595279fdb80290f24c47b3ff13558bc}{rpStatus}};}
+\DoxyCodeLine{00935\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ErrCntStatus_a3bc2bb4204ebf529bc47893a9e3a60cc}{canErrLogCnt}};}
+\DoxyCodeLine{00936\ \}\ \mbox{\hyperlink{structDL__MCAN__ErrCntStatus}{DL\_MCAN\_ErrCntStatus}};}
+\DoxyCodeLine{00937\ }
+\DoxyCodeLine{00941\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00942\ \{}
+\DoxyCodeLine{00946\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ProtocolStatus_ae45cf52be32b1aa448933bacbb6c10bb}{lastErrCode}};}
+\DoxyCodeLine{00950\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ProtocolStatus_abaa2bc8ec2e8e71d38f36e06ecc63d38}{act}};}
+\DoxyCodeLine{00955\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ProtocolStatus_ae4fd5653ec42e2af4f0f0fca4a7b8c66}{errPassive}};}
+\DoxyCodeLine{00961\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ProtocolStatus_acfa6fc8cabeb64809c8ba134cdd08f54}{warningStatus}};}
+\DoxyCodeLine{00966\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ProtocolStatus_a957cb8f2c375c871d35dbe7c058db8fc}{busOffStatus}};}
+\DoxyCodeLine{00970\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ProtocolStatus_a8d783014fd6dc36e39483a4423234192}{dlec}};}
+\DoxyCodeLine{00975\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ProtocolStatus_a38f70ec75260c261d83d1c27184bdb7d}{resi}};}
+\DoxyCodeLine{00980\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ProtocolStatus_a3233b8a3bd04b560c8fdef5a0802b2d6}{rbrs}};}
+\DoxyCodeLine{00986\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ProtocolStatus_ab6cadee23bc7448720a320bf0705a17b}{rfdf}};}
+\DoxyCodeLine{00991\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ProtocolStatus_ab3397d534b74220279c43da5ac6fa75e}{pxe}};}
+\DoxyCodeLine{00993\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ProtocolStatus_a549beb3b95d14bfcf1b540148d851b75}{tdcv}};}
+\DoxyCodeLine{00994\ \}\ \mbox{\hyperlink{structDL__MCAN__ProtocolStatus}{DL\_MCAN\_ProtocolStatus}};}
+\DoxyCodeLine{00995\ }
+\DoxyCodeLine{01005\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01006\ \{}
+\DoxyCodeLine{01008\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_a91a3ee3b9bb38ba159e514c8d878c526}{flssa}};}
+\DoxyCodeLine{01014\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_a73a5be952e71c5bf0254c16761543c29}{lss}};}
+\DoxyCodeLine{01016\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_a5d13353c4d55b473ef9c90e7a517fdf3}{flesa}};}
+\DoxyCodeLine{01022\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_a8b1e77e3a00d9c212813580bc8344d5a}{lse}};}
+\DoxyCodeLine{01024\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_a93b60b3e5754fc4f338341d2146fc25b}{txStartAddr}};}
+\DoxyCodeLine{01030\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_ad578949b53f5536f15f24132cde53079}{txBufNum}};}
+\DoxyCodeLine{01036\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_a76432cc344403a786b298541b7996855}{txFIFOSize}};}
+\DoxyCodeLine{01041\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_acd2bafd07dff6499c07eef3538490e8e}{txBufMode}};}
+\DoxyCodeLine{01043\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_a3c05ece4abca6eb3a86fd516298c9bb8}{txBufElemSize}};}
+\DoxyCodeLine{01045\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_a060e6b014db8cabab131a6e233e2f92e}{txEventFIFOStartAddr}};}
+\DoxyCodeLine{01051\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_ae8fd022a948ff9e3048c9e54b9ba8c45}{txEventFIFOSize}};}
+\DoxyCodeLine{01057\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_afc987aa0f4fd17a69cb406b017237115}{txEventFIFOWaterMark}};}
+\DoxyCodeLine{01059\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_a16d56169f0a1d304bc34b24b097a094f}{rxFIFO0startAddr}};}
+\DoxyCodeLine{01065\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_aba9a137fb237637a2f6ca848f979c2a6}{rxFIFO0size}};}
+\DoxyCodeLine{01071\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_ad27ad8c554a99f0f7e02f0fd8d346161}{rxFIFO0waterMark}};}
+\DoxyCodeLine{01076\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_a30321cee23a7bd0d06c92fb7628ef27d}{rxFIFO0OpMode}};}
+\DoxyCodeLine{01078\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_ab6ad0a6b729cc0854af1e044f96090fb}{rxFIFO1startAddr}};}
+\DoxyCodeLine{01084\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_a1f47ad31a2caa94712f9d92fa3d1eb53}{rxFIFO1size}};}
+\DoxyCodeLine{01090\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_a97e53d264a8bde7bb162590be6f354c5}{rxFIFO1waterMark}};}
+\DoxyCodeLine{01095\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_aae6315dba8e95232d3aec81133f1c306}{rxFIFO1OpMode}};}
+\DoxyCodeLine{01097\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_a418dd9b03543ebeee2bf908571674b1a}{rxBufStartAddr}};}
+\DoxyCodeLine{01099\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_a4357d943ba7a97e0b509aa3373235541}{rxBufElemSize}};}
+\DoxyCodeLine{01101\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_a5b090870dbdcf01fa276215a5181b4df}{rxFIFO0ElemSize}};}
+\DoxyCodeLine{01103\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams_a73a75966191832fc89295b60d9430a1d}{rxFIFO1ElemSize}};}
+\DoxyCodeLine{01104\ \}\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams}{DL\_MCAN\_MsgRAMConfigParams}};}
+\DoxyCodeLine{01105\ }
+\DoxyCodeLine{01109\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01110\ \{}
+\DoxyCodeLine{01114\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__HighPriorityMsgInfo_a5dd42751477e49e2341e7419d38a5664}{bufIdx}};}
+\DoxyCodeLine{01122\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__HighPriorityMsgInfo_a22b353d898e801d17ecfa04479050879}{msi}};}
+\DoxyCodeLine{01124\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__HighPriorityMsgInfo_a3222468c0da3ebe5c82f61e964e90a4a}{filterIdx}};}
+\DoxyCodeLine{01129\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__HighPriorityMsgInfo_a31d1c8fe489b491d4809220313d59259}{filterList}};}
+\DoxyCodeLine{01130\ \}\ \mbox{\hyperlink{structDL__MCAN__HighPriorityMsgInfo}{DL\_MCAN\_HighPriorityMsgInfo}};}
+\DoxyCodeLine{01131\ }
+\DoxyCodeLine{01135\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01136\ \{}
+\DoxyCodeLine{01138\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RxNewDataStatus_ac4c4996da6e9eb0df8c5eaf484135101}{statusLow}};}
+\DoxyCodeLine{01140\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RxNewDataStatus_a66fb7dc956d36a5a76138f01fb72be83}{statusHigh}};}
+\DoxyCodeLine{01141\ \}\ \mbox{\hyperlink{structDL__MCAN__RxNewDataStatus}{DL\_MCAN\_RxNewDataStatus}};}
+\DoxyCodeLine{01142\ }
+\DoxyCodeLine{01146\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01147\ \{}
+\DoxyCodeLine{01151\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RxFIFOStatus_ac1a38172e1d3367f66124097c85aa892}{num}};}
+\DoxyCodeLine{01153\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RxFIFOStatus_ae3111b3300169d0e041c4d6668b23d1b}{fillLvl}};}
+\DoxyCodeLine{01155\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RxFIFOStatus_aaec4c78a3dccff5912539533066d8609}{getIdx}};}
+\DoxyCodeLine{01157\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RxFIFOStatus_acb1008d21c93928489aed9f814a33de2}{putIdx}};}
+\DoxyCodeLine{01162\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RxFIFOStatus_a0bec5d41df4fd70b012fdeb0b39caad5}{fifoFull}};}
+\DoxyCodeLine{01164\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RxFIFOStatus_ac59e0d830fdc307e4635240d9aab312b}{msgLost}};}
+\DoxyCodeLine{01165\ \}\ \mbox{\hyperlink{structDL__MCAN__RxFIFOStatus}{DL\_MCAN\_RxFIFOStatus}};}
+\DoxyCodeLine{01166\ }
+\DoxyCodeLine{01170\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01171\ \{}
+\DoxyCodeLine{01173\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxFIFOStatus_a3dccbb8d25b20bb69045da4cde3a4e34}{freeLvl}};}
+\DoxyCodeLine{01177\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxFIFOStatus_ab56b8a96b1c8a1eec11d8ba9bbb6d612}{getIdx}};}
+\DoxyCodeLine{01179\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxFIFOStatus_aa3b605b505f813aa980474713296576e}{putIdx}};}
+\DoxyCodeLine{01184\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxFIFOStatus_a07ff4a1e26380250975d4e3561d4c142}{fifoFull}};}
+\DoxyCodeLine{01185\ \}\ \mbox{\hyperlink{structDL__MCAN__TxFIFOStatus}{DL\_MCAN\_TxFIFOStatus}};}
+\DoxyCodeLine{01186\ }
+\DoxyCodeLine{01190\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01191\ \{}
+\DoxyCodeLine{01193\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOStatus_ade69366b69afee6eaa365a078ceaf1e0}{fillLvl}};}
+\DoxyCodeLine{01195\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOStatus_aca17363370928f670daf37df30dd9e04}{getIdx}};}
+\DoxyCodeLine{01197\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOStatus_acdd93afc47c22081adb533f39f833db6}{putIdx}};}
+\DoxyCodeLine{01202\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOStatus_a859dda1f08b643f1ae973af9438aedcc}{fifoFull}};}
+\DoxyCodeLine{01208\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOStatus_a368b6b0b9467e101efe8b1b4ab8e5613}{eleLost}};}
+\DoxyCodeLine{01209\ \}\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOStatus}{DL\_MCAN\_TxEventFIFOStatus}};}
+\DoxyCodeLine{01210\ }
+\DoxyCodeLine{01214\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01215\ \{}
+\DoxyCodeLine{01219\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCErrForceParams_aa4c545915a40bd23cc51ce4e8b9f9f6c}{errType}};}
+\DoxyCodeLine{01221\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCErrForceParams_a45692a2f3351ce97694b7408cd7c1d13}{rowNum}};}
+\DoxyCodeLine{01225\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCErrForceParams_aaa4d0711b76142c40542c36bc2c25cd5}{bit1}};}
+\DoxyCodeLine{01227\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCErrForceParams_a4a691f2b53807b619224b3fd368eb0c8}{bit2}};}
+\DoxyCodeLine{01231\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCErrForceParams_a33ce12489f4357668d3586868e11ce50}{errOnce}};}
+\DoxyCodeLine{01233\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCErrForceParams_a0e89d24dcd76c7466d9b910bd675b028}{errForce}};}
+\DoxyCodeLine{01234\ \}\ \mbox{\hyperlink{structDL__MCAN__ECCErrForceParams}{DL\_MCAN\_ECCErrForceParams}};}
+\DoxyCodeLine{01235\ }
+\DoxyCodeLine{01239\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01240\ \{}
+\DoxyCodeLine{01245\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCErrStatus_ad1d487216fda592c469db576f6ed7048}{secErr}};}
+\DoxyCodeLine{01250\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCErrStatus_af49a1f91a40602392519e7bb7bb6d297}{dedErr}};}
+\DoxyCodeLine{01254\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCErrStatus_a93153164ca68eefcb9f730b5cd269ed9}{row}};}
+\DoxyCodeLine{01256\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCErrStatus_ad164350ce77c717584bb16f6e35d74d6}{bit1}};}
+\DoxyCodeLine{01257\ }
+\DoxyCodeLine{01258\ \}\ \mbox{\hyperlink{structDL__MCAN__ECCErrStatus}{DL\_MCAN\_ECCErrStatus}};}
+\DoxyCodeLine{01259\ }
+\DoxyCodeLine{01264\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01265\ \{}
+\DoxyCodeLine{01267\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RevisionId_a8656c592c1a577e63c354909b938edc5}{scheme}};}
+\DoxyCodeLine{01269\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RevisionId_a2a0818ba68a7841b919297803c7c9978}{modId}};}
+\DoxyCodeLine{01271\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RevisionId_adba3dd9d750dfdae51932415db17602d}{major}};}
+\DoxyCodeLine{01273\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RevisionId_aa43688681e414e7405de7dcf695051eb}{minor}};}
+\DoxyCodeLine{01275\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RevisionId_acb5126078b152fc11a7aa10ded42e049}{day}};}
+\DoxyCodeLine{01277\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RevisionId_a67bf2dd2d10241acd7c5bdd98e55b977}{mon}};}
+\DoxyCodeLine{01279\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RevisionId_a1fc932823d144cf77663a78944b49826}{year}};}
+\DoxyCodeLine{01281\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RevisionId_a1d8761b6c6463040fb6768fe3cb71147}{subStep}};}
+\DoxyCodeLine{01283\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RevisionId_a2e8a16def27f454dec6c0e13b938e96f}{step}};}
+\DoxyCodeLine{01285\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RevisionId_accc36c1e1bb6b8371f9ca6d893005000}{rel}};}
+\DoxyCodeLine{01286\ \}\ \mbox{\hyperlink{structDL__MCAN__RevisionId}{DL\_MCAN\_RevisionId}};}
+\DoxyCodeLine{01287\ }
+\DoxyCodeLine{01291\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01292\ \{}
+\DoxyCodeLine{01294\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCAggrRevisionId_a196c251e6a01ae730e1aaf8a1e87aa40}{scheme}};}
+\DoxyCodeLine{01296\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCAggrRevisionId_a6d7e3362f9f07d21e73f62a29b27be57}{modId}};}
+\DoxyCodeLine{01298\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCAggrRevisionId_a2f849f555a8e0814205339b607f64a35}{major}};}
+\DoxyCodeLine{01300\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCAggrRevisionId_ad0237f5699b40afea48ee188a80bdbe3}{minor}};}
+\DoxyCodeLine{01301\ \}\ \mbox{\hyperlink{structDL__MCAN__ECCAggrRevisionId}{DL\_MCAN\_ECCAggrRevisionId}};}
+\DoxyCodeLine{01302\ }
+\DoxyCodeLine{01306\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01307\ \{}
+\DoxyCodeLine{01312\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCConfigParams_a371b9225848d650b47bc237b648bb470}{enable}};}
+\DoxyCodeLine{01317\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCConfigParams_afcb7885b7224da5b2821c70118153977}{enableChk}};}
+\DoxyCodeLine{01322\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCConfigParams_a0ddeb0e4556127ae406aff83dbc1045b}{enableRdModWr}};}
+\DoxyCodeLine{01323\ \}\ \mbox{\hyperlink{structDL__MCAN__ECCConfigParams}{DL\_MCAN\_ECCConfigParams}};}
+\DoxyCodeLine{01324\ }
+\DoxyCodeLine{01328\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01329\ \{}
+\DoxyCodeLine{01331\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCWrapRevisionId_afbdf8b478f4e644044ad83827974b734}{scheme}};}
+\DoxyCodeLine{01333\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCWrapRevisionId_a514d9b68cc1b81e01b1638645e42198a}{modId}};}
+\DoxyCodeLine{01335\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCWrapRevisionId_acdc1f906182747f54764dfc3bb108039}{major}};}
+\DoxyCodeLine{01337\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ECCWrapRevisionId_a3a36639e12284b07e74668b26e481ed4}{minor}};}
+\DoxyCodeLine{01338\ \}\ \mbox{\hyperlink{structDL__MCAN__ECCWrapRevisionId}{DL\_MCAN\_ECCWrapRevisionId}};}
+\DoxyCodeLine{01339\ }
+\DoxyCodeLine{01343\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01344\ \{}
+\DoxyCodeLine{01346\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxBufElement_a2e436f3688ff09b3ec987915f0f19502}{id}};}
+\DoxyCodeLine{01351\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxBufElement_ae6a07f22ccb068b82895f76619e9bcb2}{rtr}};}
+\DoxyCodeLine{01356\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxBufElement_ab26f3da8768bea0a59e7387dcf9d5b3c}{xtd}};}
+\DoxyCodeLine{01361\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxBufElement_ae26eaad5e1a39f91d223625e8e455ef2}{esi}};}
+\DoxyCodeLine{01367\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxBufElement_a8c90bafe3bfe485bd0339f068d2e4041}{dlc}};}
+\DoxyCodeLine{01372\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxBufElement_a2a3aea69744a11798066d7644d27ee92}{brs}};}
+\DoxyCodeLine{01377\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxBufElement_a2eff781569bfa79a2fcbeac82af19aeb}{fdf}};}
+\DoxyCodeLine{01382\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxBufElement_a3c3a04f173cd3f664829969950c7a121}{efc}};}
+\DoxyCodeLine{01384\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxBufElement_a38f5b8c634ec4bc491df74fc2331cd7d}{mm}};}
+\DoxyCodeLine{01388\ \ \ \ \ uint8\_t\ \ \mbox{\hyperlink{structDL__MCAN__TxBufElement_ad2cc40f29caa8d73a32cfd8695d1373f}{data}}[\mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga69e203d839951a0d9c13e91586adbaa7}{DL\_MCAN\_MAX\_PAYLOAD\_BYTES}}];}
+\DoxyCodeLine{01389\ \}\ \mbox{\hyperlink{structDL__MCAN__TxBufElement}{DL\_MCAN\_TxBufElement}};}
+\DoxyCodeLine{01390\ }
+\DoxyCodeLine{01394\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01395\ \{}
+\DoxyCodeLine{01397\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RxBufElement_aa76e4c8f4363000e8941f26e1fa1bc1c}{id}};}
+\DoxyCodeLine{01402\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RxBufElement_acffa2b2a9c77d691795dd8714aab7669}{rtr}};}
+\DoxyCodeLine{01407\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RxBufElement_a624cab387e5c898a643ba1ab4cf5f13b}{xtd}};}
+\DoxyCodeLine{01412\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RxBufElement_acae1f8d2c5068a9f6d558158965d0b97}{esi}};}
+\DoxyCodeLine{01414\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RxBufElement_a0208825d77b0801c14398bf32094dd1e}{rxts}};}
+\DoxyCodeLine{01420\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RxBufElement_a688f1ddccecb9c445fde3d41c0de5d1a}{dlc}};}
+\DoxyCodeLine{01425\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RxBufElement_aa4b90767df0626dd7b2728e5d512fbea}{brs}};}
+\DoxyCodeLine{01430\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RxBufElement_ae914e87bd8ce061cba7bc443548259b2}{fdf}};}
+\DoxyCodeLine{01432\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RxBufElement_ad61f5b83235e209899725a37389f3891}{fidx}};}
+\DoxyCodeLine{01437\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__RxBufElement_a628325fd1f834679eeaaac6368b659e3}{anmf}};}
+\DoxyCodeLine{01441\ \ \ \ \ uint8\_t\ \ \mbox{\hyperlink{structDL__MCAN__RxBufElement_a81d4d2b20dc561008df9dcc8ecc9f033}{data}}[\mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga69e203d839951a0d9c13e91586adbaa7}{DL\_MCAN\_MAX\_PAYLOAD\_BYTES}}];}
+\DoxyCodeLine{01442\ \}\ \mbox{\hyperlink{structDL__MCAN__RxBufElement}{DL\_MCAN\_RxBufElement}};}
+\DoxyCodeLine{01443\ }
+\DoxyCodeLine{01447\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01448\ \{}
+\DoxyCodeLine{01450\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOElement_a20bf9ebb81609d46c6a19e412ce83131}{id}};}
+\DoxyCodeLine{01455\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOElement_a1a1db3ea114b2aea44e80024702f6b9d}{rtr}};}
+\DoxyCodeLine{01460\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOElement_a2e80ce7df2465ff8d8326c35f85984a8}{xtd}};}
+\DoxyCodeLine{01465\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOElement_a5a438a84f89c15c855a85625da9eca65}{esi}};}
+\DoxyCodeLine{01467\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOElement_aae221b591854df28429e708f39c0b9aa}{txts}};}
+\DoxyCodeLine{01473\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOElement_a3dc5b3b564b8cedbf07e3bbbbea6e79b}{dlc}};}
+\DoxyCodeLine{01478\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOElement_a22c4c498940414b40a0fb0cef05efa21}{brs}};}
+\DoxyCodeLine{01483\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOElement_a137e9cac86e9744f2f6f25cd72a61ec6}{fdf}};}
+\DoxyCodeLine{01491\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOElement_a7c90c55c03762ed110e621f2ca59c558}{et}};}
+\DoxyCodeLine{01493\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOElement_a22901849cf64e205adacf184c29e386d}{mm}};}
+\DoxyCodeLine{01494\ \}\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOElement}{DL\_MCAN\_TxEventFIFOElement}};}
+\DoxyCodeLine{01495\ }
+\DoxyCodeLine{01499\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01500\ \{}
+\DoxyCodeLine{01502\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__StdMsgIDFilterElement_ac03774b5a38395d7096afcaab51d43a8}{sfid2}};}
+\DoxyCodeLine{01504\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__StdMsgIDFilterElement_a0ddd8c9e15375d9b2b2f33f6fbbf6d71}{sfid1}};}
+\DoxyCodeLine{01518\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__StdMsgIDFilterElement_abd3b725e9a96d06850cc944937814da5}{sfec}};}
+\DoxyCodeLine{01525\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__StdMsgIDFilterElement_a7ad692bb365d3ef9865dbd63718a6946}{sft}};}
+\DoxyCodeLine{01526\ \}\ \mbox{\hyperlink{structDL__MCAN__StdMsgIDFilterElement}{DL\_MCAN\_StdMsgIDFilterElement}};}
+\DoxyCodeLine{01527\ }
+\DoxyCodeLine{01531\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01532\ \{}
+\DoxyCodeLine{01534\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ExtMsgIDFilterElement_aa62ff0040879a29c11771e6404c821f6}{efid1}};}
+\DoxyCodeLine{01548\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ExtMsgIDFilterElement_af7bb398ef33054ad4dddb010fffbbe02}{efec}};}
+\DoxyCodeLine{01550\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ExtMsgIDFilterElement_a46407040779257a090a4a0422b3ac26d}{efid2}};}
+\DoxyCodeLine{01558\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__ExtMsgIDFilterElement_a47894445de07715282237723a81b857f}{eft}};}
+\DoxyCodeLine{01559\ \}\ \mbox{\hyperlink{structDL__MCAN__ExtMsgIDFilterElement}{DL\_MCAN\_ExtMsgIDFilterElement}};}
+\DoxyCodeLine{01560\ }
+\DoxyCodeLine{01566\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01567\ \{}
+\DoxyCodeLine{01569\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a8962251f21f7b5b48a2fff35b143fc61}{clkDivConf}};}
+\DoxyCodeLine{01570\ }
+\DoxyCodeLine{01572\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_ae5f8d65295b1cfc0cc1387383173ffc0}{clkConf}};}
+\DoxyCodeLine{01573\ }
+\DoxyCodeLine{01575\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_abb0eb21b07b5897c3dc7da9ad70fd0c0}{clkEnConf}};}
+\DoxyCodeLine{01576\ }
+\DoxyCodeLine{01578\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_ad8cbc731e700ee300b90d2f4847a2a03}{ctrlConf}};}
+\DoxyCodeLine{01579\ }
+\DoxyCodeLine{01581\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a7c70b1ee393d91f2b257e631d9618797}{nomBitTimeConf}};}
+\DoxyCodeLine{01582\ }
+\DoxyCodeLine{01584\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_ade2719f784bb2d7e811973cb5d135bd6}{dataBitTimeConf}};}
+\DoxyCodeLine{01585\ }
+\DoxyCodeLine{01587\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a571476154691d50dcd41d0136f15a87d}{timeCntConf}};}
+\DoxyCodeLine{01588\ }
+\DoxyCodeLine{01590\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_aab21f29e3f855cb78cc25f6bd08aaeba}{timeCntVal}};}
+\DoxyCodeLine{01591\ }
+\DoxyCodeLine{01593\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a459f2c6dcb5cf7d9f02382b902bf42e7}{timeOutConf}};}
+\DoxyCodeLine{01594\ }
+\DoxyCodeLine{01596\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_ae3be85cc97593c2c6fe1d702027404de}{timeOutCntVal}};}
+\DoxyCodeLine{01597\ }
+\DoxyCodeLine{01599\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a05b6e3e48f590e738e4da8518c143f86}{txDelCompConf}};}
+\DoxyCodeLine{01600\ }
+\DoxyCodeLine{01602\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_ad82f8e04bb9aa1f87fbba10b315841bd}{intEnConf}};}
+\DoxyCodeLine{01603\ }
+\DoxyCodeLine{01605\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_acf0b73ec7c69c7c47b5f4294864eeb65}{intLnSelConf}};}
+\DoxyCodeLine{01606\ }
+\DoxyCodeLine{01608\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a39cc23893ddf8b3dc21ddd5a11e4b5a4}{intLnEnableConf}};}
+\DoxyCodeLine{01609\ }
+\DoxyCodeLine{01611\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a1e71a07dd34219adfee47f8c7ac0e11a}{globFiltIDConf}};}
+\DoxyCodeLine{01612\ }
+\DoxyCodeLine{01614\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_abadcacb3ffe7b602ca4846ee1f657938}{stdFiltIDConf}};}
+\DoxyCodeLine{01615\ }
+\DoxyCodeLine{01617\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a80dc090b7676f678b71bb636c6fc4119}{exFiltIDConf}};}
+\DoxyCodeLine{01618\ }
+\DoxyCodeLine{01620\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_abb4675b91719158d067045506b323b15}{exFiltIDMsk}};}
+\DoxyCodeLine{01621\ }
+\DoxyCodeLine{01623\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a8f7c52609af3dd97d85e915ebee5531f}{rxFIFO0Conf}};}
+\DoxyCodeLine{01624\ }
+\DoxyCodeLine{01626\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_ae1024155be538e0102d09554652df93c}{rxBuffConf}};}
+\DoxyCodeLine{01627\ }
+\DoxyCodeLine{01629\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a892a5024539ba398a17fe29b6ee5a595}{rxFIFO1Conf}};}
+\DoxyCodeLine{01630\ }
+\DoxyCodeLine{01632\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a268f652e3af120379e3979a983d52fe4}{rxDataSize}};}
+\DoxyCodeLine{01633\ }
+\DoxyCodeLine{01635\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a3182fafc8cee5c196c7ae18959b24e4b}{txBuffConf}};}
+\DoxyCodeLine{01636\ }
+\DoxyCodeLine{01638\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a3ab1760d7abc34bef6e48a4201c839b1}{txDataSize}};}
+\DoxyCodeLine{01639\ }
+\DoxyCodeLine{01641\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a6bc8903738e5665d05355da7a2d3ed00}{txBuffTxIntConf}};}
+\DoxyCodeLine{01642\ }
+\DoxyCodeLine{01644\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a80ed724a00abfc61873cc652fbafee20}{txBuffCancIntConf}};}
+\DoxyCodeLine{01645\ }
+\DoxyCodeLine{01647\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_ae7eef09b59c560003509417b77d07f80}{txEvntFIFOConf}};}
+\DoxyCodeLine{01648\ }
+\DoxyCodeLine{01650\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a54def6ecc4b3dc8f62e197da304a145f}{ssCtrlConf}};}
+\DoxyCodeLine{01651\ }
+\DoxyCodeLine{01653\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a6f55c91aecf50c32d9ad4fa9f502fda9}{ssIntEnConf}};}
+\DoxyCodeLine{01654\ }
+\DoxyCodeLine{01656\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a8a59bf35d23b4ac6bcbf66938fd176b7}{preSclConf}};}
+\DoxyCodeLine{01657\ }
+\DoxyCodeLine{01659\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a81271670a8956dd9c972eb5f50665dad}{edcVecConf}};}
+\DoxyCodeLine{01660\ }
+\DoxyCodeLine{01662\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a36cb83fff9b8430e950343c0f5bb6f1e}{edcConf2}};}
+\DoxyCodeLine{01663\ }
+\DoxyCodeLine{01665\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a225792a2a9f5f5f40ca03a511ecf5eb1}{edcConf1}};}
+\DoxyCodeLine{01666\ }
+\DoxyCodeLine{01668\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a9494a2ac73e5548be05b72967bb2a284}{edcConf0}};}
+\DoxyCodeLine{01669\ }
+\DoxyCodeLine{01671\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a875436f9828caa9fd9faf08b83042f34}{intEvnt0Conf}};}
+\DoxyCodeLine{01672\ }
+\DoxyCodeLine{01674\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_aa88c89817df8e0a56b8a8f50ba024923}{ramWDConf}};}
+\DoxyCodeLine{01675\ }
+\DoxyCodeLine{01677\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__MCAN__backupConfig_ad91a37898edf35175aee48b6cde400ae}{testConf}};}
+\DoxyCodeLine{01678\ }
+\DoxyCodeLine{01681\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structDL__MCAN__backupConfig_a503a73bb8ca3ad56a3df7d9531775ae9}{backupRdy}};}
+\DoxyCodeLine{01682\ \}\ \mbox{\hyperlink{structDL__MCAN__backupConfig}{DL\_MCAN\_backupConfig}};}
+\DoxyCodeLine{01683\ }
+\DoxyCodeLine{01685\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{01686\ \{}
+\DoxyCodeLine{01688\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga7f72e2a6cffb6a3463b2b24539f7b473a1bff1cfbfc425cae4194d41a614dd46b}{DL\_MCAN\_CLOCK\_DIVIDE\_1}}\ =\ MCAN\_CLKDIV\_RATIO\_DIV\_BY\_1\_,}
+\DoxyCodeLine{01690\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga7f72e2a6cffb6a3463b2b24539f7b473ae9d2b5ba172d206c890337c9e4b4886a}{DL\_MCAN\_CLOCK\_DIVIDE\_2}}\ =\ MCAN\_CLKDIV\_RATIO\_DIV\_BY\_2\_,}
+\DoxyCodeLine{01692\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gga7f72e2a6cffb6a3463b2b24539f7b473a4e132d4400dc40a2111a4bbcba746034}{DL\_MCAN\_CLOCK\_DIVIDE\_4}}\ =\ MCAN\_CLKDIV\_RATIO\_DIV\_BY\_4\_}
+\DoxyCodeLine{01693\ \}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga7f72e2a6cffb6a3463b2b24539f7b473}{DL\_MCAN\_CLOCK\_DIVIDE}};}
+\DoxyCodeLine{01694\ }
+\DoxyCodeLine{01696\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{01697\ \{}
+\DoxyCodeLine{01699\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggafb8c1360f87967058729532f1c0b7035a5400acf59ea5a76df1e7ebef0f7e7652}{DL\_MCAN\_IIDX\_WAKEUP}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ MCAN\_IIDX\_STAT\_WAKEUP,}
+\DoxyCodeLine{01702\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggafb8c1360f87967058729532f1c0b7035a9be94682f5eed38543274cc680036fbc}{DL\_MCAN\_IIDX\_TIMESTAMP\_OVERFLOW}}\ \ \ \ \ \ =\ MCAN\_IIDX\_STAT\_EXT\_TS\_CNTR\_OVFL,}
+\DoxyCodeLine{01705\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggafb8c1360f87967058729532f1c0b7035a6207dbc7b13f9e0b357806462f1e12ac}{DL\_MCAN\_IIDX\_DOUBLE\_ERROR\_DETECTION}}\ \ =\ MCAN\_IIDX\_STAT\_DED,}
+\DoxyCodeLine{01708\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggafb8c1360f87967058729532f1c0b7035ac0a924f290d83a1ca6fa17eb28fad67f}{DL\_MCAN\_IIDX\_SINGLE\_ERROR\_CORRECTION}}\ =\ MCAN\_IIDX\_STAT\_SEC,}
+\DoxyCodeLine{01710\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggafb8c1360f87967058729532f1c0b7035a0c10afd895142cb7a865a0a5518b01a2}{DL\_MCAN\_IIDX\_LINE1}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ MCAN\_IIDX\_STAT\_INTL1,}
+\DoxyCodeLine{01712\ \ \ \ \ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ggafb8c1360f87967058729532f1c0b7035a22a8bec4e6a3e5358668c59e9f9fc01d}{DL\_MCAN\_IIDX\_LINE0}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ MCAN\_IIDX\_STAT\_INTL0}
+\DoxyCodeLine{01713\ \}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gafb8c1360f87967058729532f1c0b7035}{DL\_MCAN\_IIDX}};}
+\DoxyCodeLine{01714\ }
+\DoxyCodeLine{01724\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gaf96b53b5c72a7d7079f6baa2ec086471}{DL\_MCAN\_isReady}}(\mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga687492fa529549bc1dff8c5fb068a783}{DL\_MCAN\_INSTANCE}}\ instance);}
+\DoxyCodeLine{01725\ }
+\DoxyCodeLine{01733\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga9fc6bfcb14de1747801a6bee7fbf293e}{DL\_MCAN\_setClockConfig}}(MCAN\_Regs\ *mcan,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDL__MCAN__ClockConfig}{DL\_MCAN\_ClockConfig}}\ *config);}
+\DoxyCodeLine{01734\ }
+\DoxyCodeLine{01742\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga4d37f7f6f3c84c7a2db1f1659822fd03}{DL\_MCAN\_getClockConfig}}(MCAN\_Regs\ *mcan,\ \mbox{\hyperlink{structDL__MCAN__ClockConfig}{DL\_MCAN\_ClockConfig}}\ *config);}
+\DoxyCodeLine{01751\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga624290b19824c0abe4b427e817b636ea}{DL\_MCAN\_isInReset}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{01752\ }
+\DoxyCodeLine{01762\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga7df40a5a3f086c10da0e4d03278de669}{DL\_MCAN\_isFDOpEnable}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{01763\ }
+\DoxyCodeLine{01773\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gacf6dcf9d367002c9d07cdbcc0b84192a}{DL\_MCAN\_isMemInitDone}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{01774\ }
+\DoxyCodeLine{01783\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gae0009399ef1ec0ea50be9a3396db769e}{DL\_MCAN\_setOpMode}}(MCAN\_Regs\ *mcan,\ uint32\_t\ mode);}
+\DoxyCodeLine{01784\ }
+\DoxyCodeLine{01792\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gadf79bc80cee4ef9ab4f3ad3754c6598a}{DL\_MCAN\_getOpMode}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{01793\ }
+\DoxyCodeLine{01803\ int32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga9c2f7bdd2bad9c167f1a69e111ef9605}{DL\_MCAN\_init}}(MCAN\_Regs\ *mcan,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDL__MCAN__InitParams}{DL\_MCAN\_InitParams}}\ *initParams);}
+\DoxyCodeLine{01804\ }
+\DoxyCodeLine{01814\ int32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gad59a39ade3c7806a6369d82f88ab6ccd}{DL\_MCAN\_config}}(MCAN\_Regs\ *mcan,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDL__MCAN__ConfigParams}{DL\_MCAN\_ConfigParams}}\ *configParams);}
+\DoxyCodeLine{01815\ }
+\DoxyCodeLine{01825\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gaab463c245b1068c37db948795d3f74b8}{DL\_MCAN\_eccConfig}}(MCAN\_Regs\ *mcan,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDL__MCAN__ECCConfigParams}{DL\_MCAN\_ECCConfigParams}}\ *configParams);}
+\DoxyCodeLine{01826\ }
+\DoxyCodeLine{01836\ int32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga33988270c5b361df730e4ad696d33cb2}{DL\_MCAN\_setBitTime}}(MCAN\_Regs\ *mcan,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDL__MCAN__BitTimingParams}{DL\_MCAN\_BitTimingParams}}\ *configParams);}
+\DoxyCodeLine{01837\ }
+\DoxyCodeLine{01848\ int32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga63438c8f23f483a02e1accd977adde06}{DL\_MCAN\_msgRAMConfig}}(MCAN\_Regs\ *mcan,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDL__MCAN__MsgRAMConfigParams}{DL\_MCAN\_MsgRAMConfigParams}}\ *msgRAMConfigParams);}
+\DoxyCodeLine{01849\ }
+\DoxyCodeLine{01859\ int32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga6dda92601619c8fe994b1b57a3bd7222}{DL\_MCAN\_setExtIDAndMask}}(MCAN\_Regs\ *mcan,\ uint32\_t\ idMask);}
+\DoxyCodeLine{01860\ }
+\DoxyCodeLine{01874\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga7fdbe5e14e478e174cd41bde88b5cde9}{DL\_MCAN\_writeMsgRam}}(MCAN\_Regs\ *mcan,\ uint32\_t\ memType,\ uint32\_t\ bufNum,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDL__MCAN__TxBufElement}{DL\_MCAN\_TxBufElement}}\ *elem);}
+\DoxyCodeLine{01875\ }
+\DoxyCodeLine{01884\ int32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gae2867729dc6feb05c3592a2c88140ab6}{DL\_MCAN\_TXBufAddReq}}(MCAN\_Regs\ *mcan,\ uint32\_t\ bufNum);}
+\DoxyCodeLine{01885\ }
+\DoxyCodeLine{01895\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga0a6d2df509c3f5ec8ec50509d58bfa13}{DL\_MCAN\_getNewDataStatus}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan,\ \mbox{\hyperlink{structDL__MCAN__RxNewDataStatus}{DL\_MCAN\_RxNewDataStatus}}\ *newDataStatus);}
+\DoxyCodeLine{01896\ }
+\DoxyCodeLine{01906\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga4c5a896f88e8377ab704eaa925858f5a}{DL\_MCAN\_clearNewDataStatus}}(MCAN\_Regs\ *mcan,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDL__MCAN__RxNewDataStatus}{DL\_MCAN\_RxNewDataStatus}}\ *newDataStatus);}
+\DoxyCodeLine{01907\ }
+\DoxyCodeLine{01924\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gab2f7e6e74923583567f08a94fcdec0c4}{DL\_MCAN\_readMsgRam}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan,\ uint32\_t\ memType,\ uint32\_t\ bufNum,\ uint32\_t\ fifoNum,}
+\DoxyCodeLine{01925\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__MCAN__RxBufElement}{DL\_MCAN\_RxBufElement}}\ *elem);}
+\DoxyCodeLine{01926\ }
+\DoxyCodeLine{01936\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga84a3ea245cb479611d7c4b43b429ca25}{DL\_MCAN\_readTxEventFIFO}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan,\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOElement}{DL\_MCAN\_TxEventFIFOElement}}\ *txEventElem);}
+\DoxyCodeLine{01937\ }
+\DoxyCodeLine{01952\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga99fd697b79f01240d6949df1ff048a28}{DL\_MCAN\_addStdMsgIDFilter}}(MCAN\_Regs\ *mcan,\ uint32\_t\ filtNum,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDL__MCAN__StdMsgIDFilterElement}{DL\_MCAN\_StdMsgIDFilterElement}}\ *elem);}
+\DoxyCodeLine{01953\ }
+\DoxyCodeLine{01968\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gabcf965a060964bc6ef89ad92b388ad3b}{DL\_MCAN\_addExtMsgIDFilter}}(MCAN\_Regs\ *mcan,\ uint32\_t\ filtNum,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDL__MCAN__ExtMsgIDFilterElement}{DL\_MCAN\_ExtMsgIDFilterElement}}\ *elem);}
+\DoxyCodeLine{01969\ }
+\DoxyCodeLine{01984\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga1c8fdf7c8b27124182f51a467c682d6a}{DL\_MCAN\_lpbkModeEnable}}(MCAN\_Regs\ *mcan,\ uint32\_t\ lpbkMode,\ \textcolor{keywordtype}{bool}\ enable);}
+\DoxyCodeLine{01985\ }
+\DoxyCodeLine{01994\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gaafb4e9d98cea75e84ae4158e4d98b531}{DL\_MCAN\_getErrCounters}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan,\ \mbox{\hyperlink{structDL__MCAN__ErrCntStatus}{DL\_MCAN\_ErrCntStatus}}\ *errCounter);}
+\DoxyCodeLine{01995\ }
+\DoxyCodeLine{02004\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga56c094e48ea966f7df2e841627eaf67d}{DL\_MCAN\_getProtocolStatus}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan,\ \mbox{\hyperlink{structDL__MCAN__ProtocolStatus}{DL\_MCAN\_ProtocolStatus}}\ *protStatus);}
+\DoxyCodeLine{02005\ }
+\DoxyCodeLine{02016\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga34636aec3a13bb42f01e342522c6ceeb}{DL\_MCAN\_enableIntr}}(MCAN\_Regs\ *mcan,\ uint32\_t\ intrMask,\ \textcolor{keywordtype}{bool}\ enable);}
+\DoxyCodeLine{02017\ }
+\DoxyCodeLine{02029\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga9e31a64d052ea0118d9c7f95ae3023fe}{DL\_MCAN\_selectIntrLine}}(MCAN\_Regs\ *mcan,\ uint32\_t\ intrMask,\ uint32\_t\ lineNum);}
+\DoxyCodeLine{02030\ }
+\DoxyCodeLine{02038\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga234e101bb51d9836be58f558fc18f269}{DL\_MCAN\_getIntrLineSelectStatus}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02039\ }
+\DoxyCodeLine{02051\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga322b2514d10a0a746729338df667e0b3}{DL\_MCAN\_enableIntrLine}}(MCAN\_Regs\ *mcan,\ uint32\_t\ lineNum,\ \textcolor{keywordtype}{bool}\ enable);}
+\DoxyCodeLine{02052\ }
+\DoxyCodeLine{02060\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga9d8d675224eee440cee8d74c4d6009a7}{DL\_MCAN\_getIntrStatus}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02061\ }
+\DoxyCodeLine{02071\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga31a8a77f2b0a07ec72e6a9ba460841f9}{DL\_MCAN\_clearIntrStatus}}(MCAN\_Regs\ *mcan,\ uint32\_t\ intrMask,\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga916af23815a182700e1cb2e16befbada}{DL\_MCAN\_INTR\_SRC\_MCAN}}\ eoi);}
+\DoxyCodeLine{02072\ }
+\DoxyCodeLine{02082\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga4901f39a8b2a98130e1a8f81125a34a5}{DL\_MCAN\_getHighPriorityMsgStatus}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan,\ \mbox{\hyperlink{structDL__MCAN__HighPriorityMsgInfo}{DL\_MCAN\_HighPriorityMsgInfo}}\ *hpm);}
+\DoxyCodeLine{02083\ }
+\DoxyCodeLine{02092\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga9e724f662c9df199aef8bc9e1c5bbd11}{DL\_MCAN\_getRxFIFOStatus}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan,\ \mbox{\hyperlink{structDL__MCAN__RxFIFOStatus}{DL\_MCAN\_RxFIFOStatus}}\ *fifoStatus);}
+\DoxyCodeLine{02093\ }
+\DoxyCodeLine{02103\ int32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gaba09cf19a45ecbe83995ca1ba76912dd}{DL\_MCAN\_writeRxFIFOAck}}(MCAN\_Regs\ *mcan,\ uint32\_t\ fifoNum,\ uint32\_t\ idx);}
+\DoxyCodeLine{02104\ }
+\DoxyCodeLine{02113\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga21cfac2801bd56c85411335927b37517}{DL\_MCAN\_getTxFIFOQueStatus}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan,\ \mbox{\hyperlink{structDL__MCAN__TxFIFOStatus}{DL\_MCAN\_TxFIFOStatus}}\ *fifoStatus);}
+\DoxyCodeLine{02114\ }
+\DoxyCodeLine{02122\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga4091779d590ddf87dbe3d43d182a9801}{DL\_MCAN\_getTxBufReqPend}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02123\ }
+\DoxyCodeLine{02132\ int32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gaf4a991ff1f9a3717cd9d608226e80383}{DL\_MCAN\_txBufCancellationReq}}(MCAN\_Regs\ *mcan,\ uint32\_t\ buffNum);}
+\DoxyCodeLine{02133\ }
+\DoxyCodeLine{02141\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga3904167230b4090a4e3d1701d229acd6}{DL\_MCAN\_getTxBufTransmissionStatus}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02142\ }
+\DoxyCodeLine{02150\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga5e1f52e365eff76c7f8ba9cd8f1bdccd}{DL\_MCAN\_txBufCancellationStatus}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02151\ }
+\DoxyCodeLine{02162\ int32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gac12509863c836dac2f9ab7da6d225bf0}{DL\_MCAN\_TXBufTransIntrEnable}}(MCAN\_Regs\ *mcan,\ uint32\_t\ bufNum,\ \textcolor{keywordtype}{bool}\ enable);}
+\DoxyCodeLine{02163\ }
+\DoxyCodeLine{02175\ int32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gaf04b26e90761ea29efdc7050fa4ed1ba}{DL\_MCAN\_getTxBufCancellationIntrEnable}}(MCAN\_Regs\ *mcan,\ uint32\_t\ bufNum,\ \textcolor{keywordtype}{bool}\ enable);}
+\DoxyCodeLine{02176\ }
+\DoxyCodeLine{02187\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gac1b3e06e15f731130440e7cd846c9705}{DL\_MCAN\_addClockStopRequest}}(MCAN\_Regs\ *mcan,\ \textcolor{keywordtype}{bool}\ enable);}
+\DoxyCodeLine{02188\ }
+\DoxyCodeLine{02197\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga66580f78e8bf355fa7edbf23d03c870b}{DL\_MCAN\_getTxEventFIFOStatus}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan,\ \mbox{\hyperlink{structDL__MCAN__TxEventFIFOStatus}{DL\_MCAN\_TxEventFIFOStatus}}\ *fifoStatus);}
+\DoxyCodeLine{02198\ }
+\DoxyCodeLine{02207\ int32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga582cba36b2a0514ce4bf2dba98bde569}{DL\_MCAN\_writeTxEventFIFOAck}}(MCAN\_Regs\ *mcan,\ uint32\_t\ idx);}
+\DoxyCodeLine{02208\ }
+\DoxyCodeLine{02217\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gafe20a4fc9a19cff1f127a593afe64037}{DL\_MCAN\_eccForceError}}(MCAN\_Regs\ *mcan,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDL__MCAN__ECCErrForceParams}{DL\_MCAN\_ECCErrForceParams}}\ *eccErr);}
+\DoxyCodeLine{02218\ }
+\DoxyCodeLine{02226\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gad89df1b46366d0c002cca05005764661}{DL\_MCAN\_eccGetErrorStatus}}(MCAN\_Regs\ *mcan,\ \mbox{\hyperlink{structDL__MCAN__ECCErrStatus}{DL\_MCAN\_ECCErrStatus}}\ *eccErr);}
+\DoxyCodeLine{02227\ }
+\DoxyCodeLine{02236\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga40f6701a9c8d63112a980edad0e46083}{DL\_MCAN\_eccClearErrorStatus}}(MCAN\_Regs\ *mcan,\ uint32\_t\ errType);}
+\DoxyCodeLine{02237\ }
+\DoxyCodeLine{02245\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga71f97fe0b20092a9049f74fd725476c3}{DL\_MCAN\_eccWriteEOI}}(MCAN\_Regs\ *mcan,\ uint32\_t\ errType);}
+\DoxyCodeLine{02246\ }
+\DoxyCodeLine{02256\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga56067e63b0341ba104002102ba408bdb}{DL\_MCAN\_eccEnableIntr}}(MCAN\_Regs\ *mcan,\ uint32\_t\ errType,\ \textcolor{keywordtype}{bool}\ enable);}
+\DoxyCodeLine{02257\ }
+\DoxyCodeLine{02267\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga97872d1d061440fa600d425712eb47ad}{DL\_MCAN\_eccGetIntrStatus}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan,\ uint32\_t\ errType);}
+\DoxyCodeLine{02268\ }
+\DoxyCodeLine{02277\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gacf93298f062f4a3545459235a9425f7d}{DL\_MCAN\_eccClearIntrStatus}}(MCAN\_Regs\ *mcan,\ uint32\_t\ errType);}
+\DoxyCodeLine{02278\ }
+\DoxyCodeLine{02288\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga4f294c42d9c67d0af695b7c969fda49d}{DL\_MCAN\_extTSCounterConfig}}(MCAN\_Regs\ *mcan,\ uint32\_t\ prescalar);}
+\DoxyCodeLine{02289\ }
+\DoxyCodeLine{02299\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga102cc37fed98423c4e983714363ad6f3}{DL\_MCAN\_extTSCounterEnable}}(MCAN\_Regs\ *mcan,\ \textcolor{keywordtype}{bool}\ enable);}
+\DoxyCodeLine{02300\ }
+\DoxyCodeLine{02312\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga36c6535c38484550211c1743c73e7fb0}{DL\_MCAN\_extTSEnableIntr}}(MCAN\_Regs\ *mcan,\ \textcolor{keywordtype}{bool}\ enable);}
+\DoxyCodeLine{02313\ }
+\DoxyCodeLine{02321\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga41d893b31d5ea3b62360aa0bf1c935ee}{DL\_MCAN\_extTSWriteEOI}}(MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02322\ }
+\DoxyCodeLine{02333\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga63ea13209873a59e3d56e62ccb826fff}{DL\_MCAN\_extTSGetUnservicedIntrCount}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02334\ }
+\DoxyCodeLine{02335\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{02336\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Advance\ Functions\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{02337\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{02338\ }
+\DoxyCodeLine{02348\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gac90a177bfe757eb1c062e7b332e3afb5}{DL\_MCAN\_getRevisionId}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan,\ \mbox{\hyperlink{structDL__MCAN__RevisionId}{DL\_MCAN\_RevisionId}}\ *revId);}
+\DoxyCodeLine{02349\ }
+\DoxyCodeLine{02360\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga3c765f12d4fdceab23b8721071d7d669}{DL\_MCAN\_getClockStopAck}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02361\ }
+\DoxyCodeLine{02370\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga0a6d118c3c10051af96bf39e658094f2}{DL\_MCAN\_extTSSetRawStatus}}(MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02371\ }
+\DoxyCodeLine{02380\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gaf50e8bef7ecc0cbe8749e9fd32f5b047}{DL\_MCAN\_extTSClearRawStatus}}(MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02381\ }
+\DoxyCodeLine{02391\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga27bc7dfb6c367eafce902f81b19533a8}{DL\_MCAN\_getRxPinState}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02392\ }
+\DoxyCodeLine{02406\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gaf51e16a80095b6a2b49e2073b8392e89}{DL\_MCAN\_setTxPinState}}(MCAN\_Regs\ *mcan,\ uint32\_t\ state);}
+\DoxyCodeLine{02407\ }
+\DoxyCodeLine{02419\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga40a52ef82f33ac488df4e2365ae69dea}{DL\_MCAN\_getTxPinState}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02420\ }
+\DoxyCodeLine{02428\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga46a45b592cdafec839bdc47cbfd1e700}{DL\_MCAN\_getTSCounterVal}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02429\ }
+\DoxyCodeLine{02440\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gac33a7a1d9e6a499ddf717e0d8ca2ab46}{DL\_MCAN\_getClkStopAck}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02441\ }
+\DoxyCodeLine{02451\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga65c6f7cc78f399560de805bff0117a11}{DL\_MCAN\_getBitTime}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan,\ \mbox{\hyperlink{structDL__MCAN__BitTimingParams}{DL\_MCAN\_BitTimingParams}}\ *configParams);}
+\DoxyCodeLine{02452\ }
+\DoxyCodeLine{02460\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gac1f5a6b437db8e9870959717bab777d8}{DL\_MCAN\_resetTSCounter}}(MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02461\ }
+\DoxyCodeLine{02469\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gac75eaae313190d9d38c52a3ebd1912aa}{DL\_MCAN\_getTOCounterVal}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02470\ }
+\DoxyCodeLine{02480\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga946892df8e6ad8094f01fe83459690df}{DL\_MCAN\_eccAggrGetRevisionId}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan,\ \mbox{\hyperlink{structDL__MCAN__ECCAggrRevisionId}{DL\_MCAN\_ECCAggrRevisionId}}\ *revId);}
+\DoxyCodeLine{02481\ }
+\DoxyCodeLine{02491\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gadb5a443668e77fc680e0d85d27e1e4b2}{DL\_MCAN\_eccWrapGetRevisionId}}(MCAN\_Regs\ *mcan,\ \mbox{\hyperlink{structDL__MCAN__ECCWrapRevisionId}{DL\_MCAN\_ECCWrapRevisionId}}\ *revId);}
+\DoxyCodeLine{02492\ }
+\DoxyCodeLine{02503\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gaf6f70b8ee25785fc47b6d711c814fb0a}{DL\_MCAN\_extTSIsIntrEnable}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02504\ }
+\DoxyCodeLine{02512\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga774fef465e5f342ea63aa20a4c775a89}{DL\_MCAN\_getEndianVal}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02513\ }
+\DoxyCodeLine{02521\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gaac0714c5284cc51e067923a37668b4e6}{DL\_MCAN\_getExtIDANDMask}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan);}
+\DoxyCodeLine{02522\ }
+\DoxyCodeLine{02533\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga7daa10ab06e50b2481bf5f241ae8b079}{DL\_MCAN\_enablePower}}(MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02534\ \{}
+\DoxyCodeLine{02535\ \ \ \ \ mcan-\/>MCANSS.PWREN\ =\ (MCAN\_PWREN\_KEY\_UNLOCK\_W\ |\ MCAN\_PWREN\_ENABLE\_ENABLE);}
+\DoxyCodeLine{02536\ }
+\DoxyCodeLine{02537\ \ \ \ \ \textcolor{comment}{/*\ Allow\ MCAN\ IP\ to\ stabilize\ after\ power\ enable\ */}}
+\DoxyCodeLine{02538\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga947f15555603c54b9b7334a51b9d6132}{DL\_Common\_delayCycles}}(100U);}
+\DoxyCodeLine{02539\ \}}
+\DoxyCodeLine{02540\ }
+\DoxyCodeLine{02551\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga60b3b60dc1ab9096375ccf47b1a96534}{DL\_MCAN\_disablePower}}(MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02552\ \{}
+\DoxyCodeLine{02553\ \ \ \ \ mcan-\/>MCANSS.PWREN\ =\ (MCAN\_PWREN\_KEY\_UNLOCK\_W\ |\ MCAN\_PWREN\_ENABLE\_DISABLE);}
+\DoxyCodeLine{02554\ \}}
+\DoxyCodeLine{02555\ }
+\DoxyCodeLine{02572\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga3ef27e3e5cf588dd239e837b9eb797cc}{DL\_MCAN\_isPowerEnabled}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02573\ \{}
+\DoxyCodeLine{02574\ \ \ \ \ \textcolor{keywordflow}{return}\ ((mcan-\/>MCANSS.PWREN\ \&\ MCAN\_PWREN\_ENABLE\_MASK)\ ==\ MCAN\_PWREN\_ENABLE\_ENABLE);}
+\DoxyCodeLine{02575\ \}}
+\DoxyCodeLine{02576\ }
+\DoxyCodeLine{02582\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga553cf11ffc3adb5b763de966d0f28255}{DL\_MCAN\_reset}}(MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02583\ \{}
+\DoxyCodeLine{02584\ \ \ \ \ mcan-\/>MCANSS.RSTCTL\ =\ (MCAN\_RSTCTL\_KEY\_UNLOCK\_W\ |\ MCAN\_RSTCTL\_RESETSTKYCLR\_CLR\ |\ MCAN\_RSTCTL\_RESETASSERT\_ASSERT);}
+\DoxyCodeLine{02585\ \}}
+\DoxyCodeLine{02586\ }
+\DoxyCodeLine{02596\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gadd61bdcf2c307e6f347925386311c85d}{DL\_MCAN\_isReset}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02597\ \{}
+\DoxyCodeLine{02598\ \ \ \ \ \textcolor{keywordflow}{return}\ ((mcan-\/>MCANSS.STAT\ \&\ MCAN\_STAT\_RESETSTKY\_MASK)\ ==\ MCAN\_STAT\_RESETSTKY\_RESET);}
+\DoxyCodeLine{02599\ \}}
+\DoxyCodeLine{02600\ }
+\DoxyCodeLine{02609\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga7e2d40a156f8b66af65f1457f4ab54ec}{DL\_MCAN\_enableInterrupt}}(MCAN\_Regs\ *mcan,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02610\ \{}
+\DoxyCodeLine{02611\ \ \ \ \ mcan-\/>MCANSS.TI\_WRAPPER.MSP.CPU\_INT.IMASK\ |=\ interruptMask;}
+\DoxyCodeLine{02612\ \}}
+\DoxyCodeLine{02613\ }
+\DoxyCodeLine{02622\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga4f80ad83207fa38b3d7af2096de9d72f}{DL\_MCAN\_disableInterrupt}}(MCAN\_Regs\ *mcan,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02623\ \{}
+\DoxyCodeLine{02624\ \ \ \ \ mcan-\/>MCANSS.TI\_WRAPPER.MSP.CPU\_INT.IMASK\ \&=\ \string~(interruptMask);}
+\DoxyCodeLine{02625\ \}}
+\DoxyCodeLine{02626\ }
+\DoxyCodeLine{02639\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga9a8370632edebb7e4707821f36e74bcb}{DL\_MCAN\_getEnabledInterrupts}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02640\ \{}
+\DoxyCodeLine{02641\ \ \ \ \ \textcolor{keywordflow}{return}\ (mcan-\/>MCANSS.TI\_WRAPPER.MSP.CPU\_INT.IMASK\ \&\ interruptMask);}
+\DoxyCodeLine{02642\ \}}
+\DoxyCodeLine{02643\ }
+\DoxyCodeLine{02659\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga21faa82ad42cef909baa2778f66abdfa}{DL\_MCAN\_getEnabledInterruptStatus}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02660\ \{}
+\DoxyCodeLine{02661\ \ \ \ \ \textcolor{keywordflow}{return}\ (mcan-\/>MCANSS.TI\_WRAPPER.MSP.CPU\_INT.MIS\ \&\ interruptMask);}
+\DoxyCodeLine{02662\ \}}
+\DoxyCodeLine{02663\ }
+\DoxyCodeLine{02679\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gafd743f669dc43c6c6bc23cc71310ab44}{DL\_MCAN\_getRawInterruptStatus}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02680\ \{}
+\DoxyCodeLine{02681\ \ \ \ \ \textcolor{keywordflow}{return}\ (mcan-\/>MCANSS.TI\_WRAPPER.MSP.CPU\_INT.RIS\ \&\ interruptMask);}
+\DoxyCodeLine{02682\ \}}
+\DoxyCodeLine{02683\ }
+\DoxyCodeLine{02696\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gafb8c1360f87967058729532f1c0b7035}{DL\_MCAN\_IIDX}}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga6c1461d804934fc1524a5234bbf0dbd1}{DL\_MCAN\_getPendingInterrupt}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02697\ \{}
+\DoxyCodeLine{02698\ \ \ \ \ \textcolor{comment}{//\ TODO:\ Need\ to\ figure\ out\ return\ values\ for\ this.}}
+\DoxyCodeLine{02699\ \ \ \ \ \textcolor{keywordflow}{return}\ ((\mbox{\hyperlink{group__DL__MCAN__AM13E230X_gafb8c1360f87967058729532f1c0b7035}{DL\_MCAN\_IIDX}})mcan-\/>MCANSS.TI\_WRAPPER.MSP.CPU\_INT.IIDX);}
+\DoxyCodeLine{02700\ \}}
+\DoxyCodeLine{02701\ }
+\DoxyCodeLine{02710\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga726fe9890522c204d76af1e204c876fc}{DL\_MCAN\_clearInterruptStatus}}(MCAN\_Regs\ *mcan,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02711\ \{}
+\DoxyCodeLine{02712\ \ \ \ \ mcan-\/>MCANSS.TI\_WRAPPER.MSP.CPU\_INT.ICLR\ =\ interruptMask;}
+\DoxyCodeLine{02713\ \}}
+\DoxyCodeLine{02714\ }
+\DoxyCodeLine{02723\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga750218f1e2abcdbd028334ad396882f0}{DL\_MCAN\_isModuleClockEnabled}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02724\ \{}
+\DoxyCodeLine{02725\ \ \ \ \ \textcolor{keywordflow}{return}\ ((mcan-\/>MCANSS.TI\_WRAPPER.MSP.MCANSS\_CLKEN\ \&\ MCAN\_CLKEN\_CLK\_REQEN\_MASK)\ ==\ MCAN\_CLKEN\_CLK\_REQEN\_SET);}
+\DoxyCodeLine{02726\ \}}
+\DoxyCodeLine{02727\ }
+\DoxyCodeLine{02738\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga10040624959b921cee8c75d83457734b}{DL\_MCAN\_enableModuleClock}}(MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02739\ \{}
+\DoxyCodeLine{02740\ \ \ \ \ mcan-\/>MCANSS.TI\_WRAPPER.MSP.MCANSS\_CLKEN\ =\ MCAN\_CLKEN\_CLK\_REQEN\_SET;}
+\DoxyCodeLine{02741\ }
+\DoxyCodeLine{02742\ \ \ \ \ \textcolor{comment}{/*\ Wait\ for\ module\ clock\ to\ stabilize\ */}}
+\DoxyCodeLine{02743\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga947f15555603c54b9b7334a51b9d6132}{DL\_Common\_delayCycles}}(100U);}
+\DoxyCodeLine{02744\ \}}
+\DoxyCodeLine{02745\ }
+\DoxyCodeLine{02752\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gac0f4d87af89aa45d03fb99c3719b69e5}{DL\_MCAN\_disableModuleClock}}(MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02753\ \{}
+\DoxyCodeLine{02754\ \ \ \ \ mcan-\/>MCANSS.TI\_WRAPPER.MSP.MCANSS\_CLKEN\ =\ MCAN\_CLKEN\_CLK\_REQEN\_CLR;}
+\DoxyCodeLine{02755\ \}}
+\DoxyCodeLine{02756\ }
+\DoxyCodeLine{02765\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga350fc92b176b562afb347970c28d638f}{DL\_MCAN\_getModuleClockDivider}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02766\ \{}
+\DoxyCodeLine{02767\ \ \ \ \ \textcolor{keywordflow}{return}\ (mcan-\/>MCANSS.TI\_WRAPPER.MSP.MCANSS\_CLKDIV\ \&\ MCAN\_CLKDIV\_RATIO\_MASK);}
+\DoxyCodeLine{02768\ \}}
+\DoxyCodeLine{02769\ }
+\DoxyCodeLine{02779\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga088e8d7b660213c86ea702574e35dfbc}{DL\_MCAN\_setModuleClockDivider}}(MCAN\_Regs\ *mcan,\ uint32\_t\ clkdiv)}
+\DoxyCodeLine{02780\ \{}
+\DoxyCodeLine{02781\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&mcan-\/>MCANSS.TI\_WRAPPER.MSP.MCANSS\_CLKDIV,\ clkdiv,\ MCAN\_CLKDIV\_RATIO\_MASK);}
+\DoxyCodeLine{02782\ \}}
+\DoxyCodeLine{02783\ }
+\DoxyCodeLine{02792\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga209ba0dd2fee2939474afd3b903a05a5}{DL\_MCAN\_isClockStopGateRequestEnabled}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02793\ \{}
+\DoxyCodeLine{02794\ \ \ \ \ \textcolor{keywordflow}{return}\ ((mcan-\/>MCANSS.TI\_WRAPPER.MSP.MCANSS\_CLKCTL\ \&\ MCAN\_CLKCTL\_STOPREQ\_MASK)\ ==\ MCAN\_CLKCTL\_STOPREQ\_ENABLE);}
+\DoxyCodeLine{02795\ \}}
+\DoxyCodeLine{02796\ }
+\DoxyCodeLine{02803\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga5dc609b6fba12890897b97b84998483d}{DL\_MCAN\_enableClockStopGateRequest}}(MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02804\ \{}
+\DoxyCodeLine{02805\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&mcan-\/>MCANSS.TI\_WRAPPER.MSP.MCANSS\_CLKCTL,\ MCAN\_CLKCTL\_STOPREQ\_ENABLE,}
+\DoxyCodeLine{02806\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MCAN\_CLKCTL\_STOPREQ\_MASK);}
+\DoxyCodeLine{02807\ \}}
+\DoxyCodeLine{02808\ }
+\DoxyCodeLine{02815\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga4d0730e9010a30f6aa9850c5c063b10e}{DL\_MCAN\_disableClockStopGateRequest}}(MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02816\ \{}
+\DoxyCodeLine{02817\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&mcan-\/>MCANSS.TI\_WRAPPER.MSP.MCANSS\_CLKCTL,\ MCAN\_CLKCTL\_STOPREQ\_DISABLE,}
+\DoxyCodeLine{02818\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MCAN\_CLKCTL\_STOPREQ\_MASK);}
+\DoxyCodeLine{02819\ \}}
+\DoxyCodeLine{02820\ }
+\DoxyCodeLine{02830\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga011470acd803042b8a75940d5ae271cd}{DL\_MCAN\_isClockStopWakeupInterruptEnabled}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02831\ \{}
+\DoxyCodeLine{02832\ \ \ \ \ \textcolor{keywordflow}{return}\ ((mcan-\/>MCANSS.TI\_WRAPPER.MSP.MCANSS\_CLKCTL\ \&\ MCAN\_CLKCTL\_WAKEUP\_INT\_EN\_MASK)\ ==}
+\DoxyCodeLine{02833\ \ \ \ \ \ \ \ \ \ \ \ \ MCAN\_CLKCTL\_WAKEUP\_INT\_EN\_ENABLE);}
+\DoxyCodeLine{02834\ \}}
+\DoxyCodeLine{02835\ }
+\DoxyCodeLine{02842\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga8bb0b37de812696211785518e2791343}{DL\_MCAN\_enableClockStopWakeupInterrupt}}(MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02843\ \{}
+\DoxyCodeLine{02844\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&mcan-\/>MCANSS.TI\_WRAPPER.MSP.MCANSS\_CLKCTL,\ MCAN\_CLKCTL\_WAKEUP\_INT\_EN\_ENABLE,}
+\DoxyCodeLine{02845\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MCAN\_CLKCTL\_WAKEUP\_INT\_EN\_MASK);}
+\DoxyCodeLine{02846\ \}}
+\DoxyCodeLine{02847\ }
+\DoxyCodeLine{02854\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gad26d8c4212db8c719388023dc6c71310}{DL\_MCAN\_disableClockStopWakeupInterrupt}}(MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02855\ \{}
+\DoxyCodeLine{02856\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&mcan-\/>MCANSS.TI\_WRAPPER.MSP.MCANSS\_CLKCTL,\ MCAN\_CLKCTL\_WAKEUP\_INT\_EN\_DISABLE,}
+\DoxyCodeLine{02857\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MCAN\_CLKCTL\_WAKEUP\_INT\_EN\_MASK);}
+\DoxyCodeLine{02858\ \}}
+\DoxyCodeLine{02859\ }
+\DoxyCodeLine{02871\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga578c56721aea5759de4c0e35542884f7}{DL\_MCAN\_isGlitchFilterWakeupEnabled}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02872\ \{}
+\DoxyCodeLine{02873\ \ \ \ \ \textcolor{keywordflow}{return}\ ((mcan-\/>MCANSS.TI\_WRAPPER.MSP.MCANSS\_CLKCTL\ \&\ MCAN\_CLKCTL\_WKUP\_GLTFLT\_EN\_MASK)\ ==}
+\DoxyCodeLine{02874\ \ \ \ \ \ \ \ \ \ \ \ \ MCAN\_CLKCTL\_WKUP\_GLTFLT\_EN\_ENABLE);}
+\DoxyCodeLine{02875\ \}}
+\DoxyCodeLine{02876\ }
+\DoxyCodeLine{02886\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gac98939aad8ac986b00fffdaaadd7ac28}{DL\_MCAN\_enableGlitchFilterWakeup}}(MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02887\ \{}
+\DoxyCodeLine{02888\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&mcan-\/>MCANSS.TI\_WRAPPER.MSP.MCANSS\_CLKCTL,\ MCAN\_CLKCTL\_WKUP\_GLTFLT\_EN\_ENABLE,}
+\DoxyCodeLine{02889\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MCAN\_CLKCTL\_WKUP\_GLTFLT\_EN\_MASK);}
+\DoxyCodeLine{02890\ \}}
+\DoxyCodeLine{02891\ }
+\DoxyCodeLine{02901\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga5dc9df775555f63aaae74c1a0837be4a}{DL\_MCAN\_disableGlitchFilterWakeup}}(MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02902\ \{}
+\DoxyCodeLine{02903\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&mcan-\/>MCANSS.TI\_WRAPPER.MSP.MCANSS\_CLKCTL,\ MCAN\_CLKCTL\_WKUP\_GLTFLT\_EN\_DISABLE,}
+\DoxyCodeLine{02904\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MCAN\_CLKCTL\_WKUP\_GLTFLT\_EN\_MASK);}
+\DoxyCodeLine{02905\ \}}
+\DoxyCodeLine{02906\ }
+\DoxyCodeLine{02915\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga6ddac518faebc825ee922a0dde8fd0f8}{DL\_MCAN\_getClockStopAcknowledgeStatus}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02916\ \{}
+\DoxyCodeLine{02917\ \ \ \ \ \textcolor{keywordflow}{return}\ ((mcan-\/>MCANSS.TI\_WRAPPER.MSP.MCANSS\_CLKSTS\ \&\ MCAN\_CLKSTS\_CLKSTOP\_ACKSTS\_MASK)\ ==}
+\DoxyCodeLine{02918\ \ \ \ \ \ \ \ \ \ \ \ \ MCAN\_CLKSTS\_CLKSTOP\_ACKSTS\_SET);}
+\DoxyCodeLine{02919\ \}}
+\DoxyCodeLine{02920\ }
+\DoxyCodeLine{02932\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gaa2c1ceb954b0ce4684538dec0158367f}{DL\_MCAN\_getClockStopHardwareOverrideStatus}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02933\ \{}
+\DoxyCodeLine{02934\ \ \ \ \ \textcolor{keywordflow}{return}\ ((mcan-\/>MCANSS.TI\_WRAPPER.MSP.MCANSS\_CLKSTS\ \&\ MCAN\_CLKSTS\_STOPREQ\_HW\_OVR\_MASK)\ ==}
+\DoxyCodeLine{02935\ \ \ \ \ \ \ \ \ \ \ \ \ MCAN\_CLKSTS\_STOPREQ\_HW\_OVR\_SET);}
+\DoxyCodeLine{02936\ \}}
+\DoxyCodeLine{02937\ }
+\DoxyCodeLine{02946\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga2be32dd00329b60d2d51b914883a1dfb}{DL\_MCAN\_getControllerClockRequestStatus}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan)}
+\DoxyCodeLine{02947\ \{}
+\DoxyCodeLine{02948\ \ \ \ \ \textcolor{keywordflow}{return}\ ((mcan-\/>MCANSS.TI\_WRAPPER.MSP.MCANSS\_CLKSTS\ \&\ MCAN\_CLKSTS\_CCLKDONE\_MASK)\ ==\ MCAN\_CLKSTS\_CCLKDONE\_SET);}
+\DoxyCodeLine{02949\ \}}
+\DoxyCodeLine{02950\ }
+\DoxyCodeLine{02963\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_ga5931235039ceb7c5ddb77e7b7e2644d0}{DL\_MCAN\_saveConfiguration}}(\textcolor{keyword}{const}\ MCAN\_Regs\ *mcan,\ \mbox{\hyperlink{structDL__MCAN__backupConfig}{DL\_MCAN\_backupConfig}}\ *ptr);}
+\DoxyCodeLine{02964\ }
+\DoxyCodeLine{02977\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__MCAN__AM13E230X_gae782dcf96b6197b6ab2aee766cbe9f68}{DL\_MCAN\_restoreConfiguration}}(MCAN\_Regs\ *mcan,\ \mbox{\hyperlink{structDL__MCAN__backupConfig}{DL\_MCAN\_backupConfig}}\ *ptr);}
+\DoxyCodeLine{02978\ }
+\DoxyCodeLine{02979\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{02980\ \}}
+\DoxyCodeLine{02981\ }
+\DoxyCodeLine{02982\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*DL\_MCAN\_H*/}\textcolor{preprocessor}{}}
+\DoxyCodeLine{02983\ }
+\DoxyCodeLine{02984\ \textcolor{preprocessor}{\#endif}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

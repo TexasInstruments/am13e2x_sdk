@@ -1,0 +1,64 @@
+%%{
+    let PWMXBAR = args[0];
+    let content = args[1];
+
+    let instances = PWMXBAR.$instances;
+    if (instances.length == 0) return;
+
+    switch(content){
+        case "Call":
+            printCall();
+            break;
+        case "Reset":
+            printReset();
+            break;
+        case "Power":
+            printPower();
+            break;
+        case "Pinmux":
+            printPinmux();
+            break;
+        case "Function":
+            printFunction();
+            break;
+        default:
+            /* do nothing */
+            return;
+            break;
+    }
+%%}
+% function printCall(){
+	SYSCFG_DL_PWMXBAR_init();
+% }
+% function printReset(){
+% // Power and Reset is common for all XBAR. Add only if inputxbar / outputxbar is not added
+%   if(!Object.keys(system.modules).includes("/drivers/inputxbar") && !Object.keys(system.modules).includes("/drivers/outputxbar")) {
+	DL_SYSCTL_resetPeripheral(DL_SYSCTL_RESET_XBAR);
+%   }
+% }
+% function printPower(){
+% // Power and Reset is common for all XBAR. Add only if inputxbar / outputxbar is not added
+%   if(!Object.keys(system.modules).includes("/drivers/inputxbar") && !Object.keys(system.modules).includes("/drivers/outputxbar")) {
+	DL_SYSCTL_enablePower(DL_SYSCTL_PWREN_XBAR);
+%   }
+% }
+% function printPinmux(){
+% }
+% function printFunction(){
+SYSCONFIG_WEAK void	SYSCFG_DL_PWMXBAR_init()
+{
+%	for (let i in instances) {
+%		let inst = instances[i];
+%		for(let src of inst.sourceSignals) {
+    DL_XBAR_selectPWMXBARSource(`inst.tripInput`, `src`);
+%       }
+%       if(inst.invertMode) {
+    DL_XBAR_invertPWMXBARSignal(`inst.tripInput`, true);
+%       }
+
+%   }
+%   if(PWMXBAR.$static.lockConfiguration) {
+    DL_XBAR_lockPWMXBAR();
+%   }
+}
+% }

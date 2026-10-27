@@ -1,0 +1,33 @@
+% let common = system.getScript("/common");
+%%{
+    let WWDT    = args[0];
+    let content = args[1];
+
+    let instances = WWDT.$instances;
+    if (instances.length == 0) return;
+
+    switch(content) {
+        case "Define":
+            printDefine();
+            break;
+        case "Declare":
+            printDeclare();
+            break;
+        default:
+            /* do nothing */
+            return;
+    }
+%%}
+
+% function printDefine() {
+/* Defines for WWDT */
+%   for(let inst of instances){
+#define `inst.$name`_INST `inst.wwdtBase`
+#define `inst.$name`_INT_IRQn `inst.wwdtBase`_INT_IRQn
+%   }
+%}
+% function printDeclare() {
+%   for(let inst of instances){
+void SYSCFG_DL_`inst.$name`_init(void);
+%   }
+%}

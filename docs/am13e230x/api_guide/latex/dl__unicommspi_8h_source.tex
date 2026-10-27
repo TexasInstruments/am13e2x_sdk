@@ -1,0 +1,676 @@
+\doxysection{dl\+\_\+unicommspi.\+h}
+\hypertarget{dl__unicommspi_8h_source}{}\label{dl__unicommspi_8h_source}\index{dl\_unicommspi.h@{dl\_unicommspi.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*This\ file\ is\ AUTO\ GENERATED,\ DO\ NOT\ EDIT\ manually*/}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ Copyright\ (c)\ 2024,\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ All\ rights\ reserved.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ are\ met:}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ *\ \ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ *\ \ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the\ distribution.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ *\ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *\ \ \ \ its\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#ifndef\ DL\_UNICOMMSPI\_H}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ DL\_UNICOMMSPI\_H}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#include\ "{}soc.h"{}}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#include\ "{}dl\_common.h"{}}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#include\ "{}dl\_unicomm.h"{}}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00053\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#define\ DL\_SPI\_INTERRUPT\_DMA\_DONE\_TX\ (UNICOMMSPI\_CPU\_INT\_IMASK\_DMA\_DONE\_TX\_SET)}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ DL\_SPI\_INTERRUPT\_DMA\_DONE\_RX\ (UNICOMMSPI\_CPU\_INT\_IMASK\_DMA\_DONE\_RX\_SET)}}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#define\ DL\_SPI\_INTERRUPT\_DMA\_PREIRQ\_RX\ (UNICOMMSPI\_CPU\_INT\_IMASK\_DMA\_PREIRQ\_RX\_SET)}}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\#define\ DL\_SPI\_INTERRUPT\_DMA\_PREIRQ\_TX\ (UNICOMMSPI\_CPU\_INT\_IMASK\_DMA\_PREIRQ\_TX\_SET)}}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#define\ DL\_SPI\_INTERRUPT\_IDLE\ (UNICOMMSPI\_CPU\_INT\_IMASK\_IDLE\_SET)}}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\#define\ DL\_SPI\_INTERRUPT\_TX\_EMPTY\ (UNICOMMSPI\_CPU\_INT\_IMASK\_TXEMPTY\_SET)}}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#define\ DL\_SPI\_INTERRUPT\_TX\ (UNICOMMSPI\_CPU\_INT\_IMASK\_TX\_SET)}}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#define\ DL\_SPI\_INTERRUPT\_RX\ (UNICOMMSPI\_CPU\_INT\_IMASK\_RX\_SET)}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#define\ DL\_SPI\_INTERRUPT\_RX\_FULL\ (UNICOMMSPI\_CPU\_INT\_IMASK\_RXFULL\_SET)}}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#define\ DL\_SPI\_INTERRUPT\_TX\_UNDERFLOW\ (UNICOMMSPI\_CPU\_INT\_IMASK\_TXFIFO\_UNF\_SET)}}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#define\ DL\_SPI\_INTERRUPT\_PARITY\_ERROR\ (UNICOMMSPI\_CPU\_INT\_IMASK\_PER\_SET)}}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#define\ DL\_SPI\_INTERRUPT\_RX\_OVERFLOW\ (UNICOMMSPI\_CPU\_INT\_IMASK\_RXFIFO\_OVF\_SET)}}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#define\ DL\_SPI\_DMA\_INTERRUPT\_RX\ (UNICOMMSPI\_DMA\_TRIG\_RX\_IMASK\_RX\_SET)}}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{\#define\ DL\_SPI\_DMA\_INTERRUPT\_TX\ (UNICOMMSPI\_DMA\_TRIG\_TX\_IMASK\_TX\_SET)}}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00140\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00141\ \{}
+\DoxyCodeLine{00143\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga773029828a0b68cdff80d13e1fda363bafb807f04f1ff9e7a680743f613911af6}{DL\_SPI\_PARITY\_EVEN}}\ =\ (UNICOMMSPI\_CTL1\_PES\_ENABLE\ |\ UNICOMMSPI\_CTL1\_PREN\_ENABLE\ |\ UNICOMMSPI\_CTL1\_PTEN\_ENABLE),}
+\DoxyCodeLine{00145\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga773029828a0b68cdff80d13e1fda363ba08e50ae539ffea21d62f322349d88814}{DL\_SPI\_PARITY\_ODD}}\ \ =\ (UNICOMMSPI\_CTL1\_PES\_DISABLE\ |\ UNICOMMSPI\_CTL1\_PREN\_ENABLE\ |\ UNICOMMSPI\_CTL1\_PTEN\_ENABLE),}
+\DoxyCodeLine{00147\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga773029828a0b68cdff80d13e1fda363ba74d6cfb81a9045badfdeed0b05064ef7}{DL\_SPI\_PARITY\_NONE}}\ =\ (UNICOMMSPI\_CTL1\_PREN\_DISABLE\ |\ UNICOMMSPI\_CTL1\_PTEN\_DISABLE)}
+\DoxyCodeLine{00148\ \}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga773029828a0b68cdff80d13e1fda363b}{DL\_SPI\_PARITY}};}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00150\ \textcolor{comment}{/*\ clang-\/format\ off\ */}}
+\DoxyCodeLine{00152\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00154\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga1778f795709b41d93eb1408b279e1bd1a27a4ca6631bdd276011fbbc5945adedd}{DL\_SPI\_FRAME\_FORMAT\_MOTO3\_POL0\_PHA0}}\ =\ (UNICOMMSPI\_CTL0\_SPO\_LOW\ |\ UNICOMMSPI\_CTL0\_SPH\_FIRST\ |\ UNICOMMSPI\_CTL0\_FRF\_MOTOROLA\_3WIRE),}
+\DoxyCodeLine{00156\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga1778f795709b41d93eb1408b279e1bd1a7698d1a20993904d623376c374336e96}{DL\_SPI\_FRAME\_FORMAT\_MOTO3\_POL0\_PHA1}}\ =\ (UNICOMMSPI\_CTL0\_SPO\_LOW\ |\ UNICOMMSPI\_CTL0\_SPH\_SECOND\ |\ UNICOMMSPI\_CTL0\_FRF\_MOTOROLA\_3WIRE),}
+\DoxyCodeLine{00158\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga1778f795709b41d93eb1408b279e1bd1a3e642fe572393dff885f0b6398fe1517}{DL\_SPI\_FRAME\_FORMAT\_MOTO3\_POL1\_PHA0}}\ =\ (UNICOMMSPI\_CTL0\_SPO\_HIGH\ |\ UNICOMMSPI\_CTL0\_SPH\_FIRST\ |\ UNICOMMSPI\_CTL0\_FRF\_MOTOROLA\_3WIRE),}
+\DoxyCodeLine{00160\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga1778f795709b41d93eb1408b279e1bd1a467532e43794c934d5fde685d6092527}{DL\_SPI\_FRAME\_FORMAT\_MOTO3\_POL1\_PHA1}}\ =\ (UNICOMMSPI\_CTL0\_SPO\_HIGH\ |\ UNICOMMSPI\_CTL0\_SPH\_SECOND\ |\ UNICOMMSPI\_CTL0\_FRF\_MOTOROLA\_3WIRE),}
+\DoxyCodeLine{00162\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga1778f795709b41d93eb1408b279e1bd1a889cdba0616273308242070aa3c23415}{DL\_SPI\_FRAME\_FORMAT\_MOTO4\_POL0\_PHA0}}\ =\ (UNICOMMSPI\_CTL0\_SPO\_LOW\ |\ UNICOMMSPI\_CTL0\_SPH\_FIRST\ |\ UNICOMMSPI\_CTL0\_FRF\_MOTOROLA\_4WIRE),}
+\DoxyCodeLine{00164\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga1778f795709b41d93eb1408b279e1bd1aea1a45f04370098f4e1e088c3ff39920}{DL\_SPI\_FRAME\_FORMAT\_MOTO4\_POL0\_PHA1}}\ =\ (UNICOMMSPI\_CTL0\_SPO\_LOW\ |\ UNICOMMSPI\_CTL0\_SPH\_SECOND\ |\ UNICOMMSPI\_CTL0\_FRF\_MOTOROLA\_4WIRE),}
+\DoxyCodeLine{00166\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga1778f795709b41d93eb1408b279e1bd1a1680c3cab4e46cd6e5fff0e1f3b31e76}{DL\_SPI\_FRAME\_FORMAT\_MOTO4\_POL1\_PHA0}}\ =\ (UNICOMMSPI\_CTL0\_SPO\_HIGH\ |\ UNICOMMSPI\_CTL0\_SPH\_FIRST\ |\ UNICOMMSPI\_CTL0\_FRF\_MOTOROLA\_4WIRE),}
+\DoxyCodeLine{00168\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga1778f795709b41d93eb1408b279e1bd1ae1c69be67fdb1c844425a33cb21335bd}{DL\_SPI\_FRAME\_FORMAT\_MOTO4\_POL1\_PHA1}}\ =\ (UNICOMMSPI\_CTL0\_SPO\_HIGH\ |\ UNICOMMSPI\_CTL0\_SPH\_SECOND\ |\ UNICOMMSPI\_CTL0\_FRF\_MOTOROLA\_4WIRE),}
+\DoxyCodeLine{00170\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga1778f795709b41d93eb1408b279e1bd1a510e2fbaed450b103d75b09f4dbfd0b7}{DL\_SPI\_FRAME\_FORMAT\_TI\_SYNC}}\ =\ (UNICOMMSPI\_CTL0\_FRF\_TI\_SYNC),}
+\DoxyCodeLine{00171\ \}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga1778f795709b41d93eb1408b279e1bd1}{DL\_SPI\_FRAME\_FORMAT}};}
+\DoxyCodeLine{00172\ \textcolor{comment}{/*\ clang-\/format\ on\ */}}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00175\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00176\ \{}
+\DoxyCodeLine{00178\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ggab5d9c38bb4fa37d93aaa0e67eb22b7aea5b07b2b02432e3eeee94da49ba286b7f}{DL\_SPI\_MODE\_CONTROLLER}}\ =\ (UNICOMMSPI\_CTL1\_CP\_ENABLE),}
+\DoxyCodeLine{00180\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ggab5d9c38bb4fa37d93aaa0e67eb22b7aea3db1834c8f1ce6b1ac97bb86587bf0fe}{DL\_SPI\_MODE\_PERIPHERAL}}\ =\ (UNICOMMSPI\_CTL1\_CP\_DISABLE)}
+\DoxyCodeLine{00181\ \}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gab5d9c38bb4fa37d93aaa0e67eb22b7ae}{DL\_SPI\_MODE}};}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00184\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00185\ \{}
+\DoxyCodeLine{00187\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga79d02b79cd7d5383b93311454ed5f3efaf2bceaa49d585bf730cebb88c121fcf9}{DL\_SPI\_BIT\_ORDER\_MSB\_FIRST}}\ =\ (UNICOMMSPI\_CTL1\_MSB\_ENABLE),}
+\DoxyCodeLine{00189\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga79d02b79cd7d5383b93311454ed5f3efab084a7b9a774fbcf58eba78342e9f9ea}{DL\_SPI\_BIT\_ORDER\_LSB\_FIRST}}\ =\ (UNICOMMSPI\_CTL1\_MSB\_DISABLE)}
+\DoxyCodeLine{00190\ \}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga79d02b79cd7d5383b93311454ed5f3ef}{DL\_SPI\_BIT\_ORDER}};}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00193\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00194\ \{}
+\DoxyCodeLine{00196\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga06925b84fe07eb69a8e1f23ab30d80daa7997ed3f079a0266f4a469cb63fec786}{DL\_SPI\_DATA\_SIZE\_4}}\ \ =\ (UNICOMMSPI\_CTL0\_DSS\_DSS\_4),}
+\DoxyCodeLine{00198\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga06925b84fe07eb69a8e1f23ab30d80daaa6e8f410f354e563f0e23b905b5f13bb}{DL\_SPI\_DATA\_SIZE\_5}}\ \ =\ (UNICOMMSPI\_CTL0\_DSS\_DSS\_5),}
+\DoxyCodeLine{00200\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga06925b84fe07eb69a8e1f23ab30d80daa3fa58ffbefaf1022f39003eb1b28b0b0}{DL\_SPI\_DATA\_SIZE\_6}}\ \ =\ (UNICOMMSPI\_CTL0\_DSS\_DSS\_6),}
+\DoxyCodeLine{00202\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga06925b84fe07eb69a8e1f23ab30d80daaf01c3d840262daea42d9a29b08edcd0c}{DL\_SPI\_DATA\_SIZE\_7}}\ \ =\ (UNICOMMSPI\_CTL0\_DSS\_DSS\_7),}
+\DoxyCodeLine{00204\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga06925b84fe07eb69a8e1f23ab30d80daa7343ddb73f93ee03440626df4f549e89}{DL\_SPI\_DATA\_SIZE\_8}}\ \ =\ (UNICOMMSPI\_CTL0\_DSS\_DSS\_8),}
+\DoxyCodeLine{00206\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga06925b84fe07eb69a8e1f23ab30d80daa3f3ef2ecc4791e7f97c789ca64d37026}{DL\_SPI\_DATA\_SIZE\_9}}\ \ =\ (UNICOMMSPI\_CTL0\_DSS\_DSS\_9),}
+\DoxyCodeLine{00208\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga06925b84fe07eb69a8e1f23ab30d80daa9b1d16811f116e0b793ebb68c83d4b4b}{DL\_SPI\_DATA\_SIZE\_10}}\ =\ (UNICOMMSPI\_CTL0\_DSS\_DSS\_10),}
+\DoxyCodeLine{00210\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga06925b84fe07eb69a8e1f23ab30d80daa8b6473c34ee7b4ffcea9fa5bd304ce8f}{DL\_SPI\_DATA\_SIZE\_11}}\ =\ (UNICOMMSPI\_CTL0\_DSS\_DSS\_11),}
+\DoxyCodeLine{00212\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga06925b84fe07eb69a8e1f23ab30d80daa5c72f5a5d5cc7edddbb432641d80e906}{DL\_SPI\_DATA\_SIZE\_12}}\ =\ (UNICOMMSPI\_CTL0\_DSS\_DSS\_12),}
+\DoxyCodeLine{00214\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga06925b84fe07eb69a8e1f23ab30d80daa6e283c1d9f3bf5f511629bf1a31889bd}{DL\_SPI\_DATA\_SIZE\_13}}\ =\ (UNICOMMSPI\_CTL0\_DSS\_DSS\_13),}
+\DoxyCodeLine{00216\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga06925b84fe07eb69a8e1f23ab30d80daab0d18a521582b11fcdcefe2f01f6dc77}{DL\_SPI\_DATA\_SIZE\_14}}\ =\ (UNICOMMSPI\_CTL0\_DSS\_DSS\_14),}
+\DoxyCodeLine{00218\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga06925b84fe07eb69a8e1f23ab30d80daa8a31728e462d2811bf7e7b4d99a16ad2}{DL\_SPI\_DATA\_SIZE\_15}}\ =\ (UNICOMMSPI\_CTL0\_DSS\_DSS\_15),}
+\DoxyCodeLine{00220\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga06925b84fe07eb69a8e1f23ab30d80daa72419facdf4f677b84a4c5b555d30d4e}{DL\_SPI\_DATA\_SIZE\_16}}\ =\ (UNICOMMSPI\_CTL0\_DSS\_DSS\_16),}
+\DoxyCodeLine{00221\ \}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga06925b84fe07eb69a8e1f23ab30d80da}{DL\_SPI\_DATA\_SIZE}};}
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00224\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00225\ \{}
+\DoxyCodeLine{00227\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga15208bcdee85c9fdd007a85e761a4843abb43613de18290dda1cec93c708c5396}{DL\_SPI\_TX\_FIFO\_LEVEL\_3\_4\_EMPTY}}\ \ \ \ =\ UNICOMMSPI\_IFLS\_TXIFLSEL\_LVL\_3\_4,}
+\DoxyCodeLine{00229\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga15208bcdee85c9fdd007a85e761a4843a6f14fbf777adbf55ce16dbe062cdf31c}{DL\_SPI\_TX\_FIFO\_LEVEL\_1\_2\_EMPTY}}\ \ \ \ =\ UNICOMMSPI\_IFLS\_TXIFLSEL\_LVL\_1\_2,}
+\DoxyCodeLine{00231\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga15208bcdee85c9fdd007a85e761a4843a9e34611ade1ee18e1bf53b0ecc1ebf39}{DL\_SPI\_TX\_FIFO\_LEVEL\_1\_4\_EMPTY}}\ \ \ \ =\ UNICOMMSPI\_IFLS\_TXIFLSEL\_LVL\_1\_4,}
+\DoxyCodeLine{00233\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga15208bcdee85c9fdd007a85e761a4843abedfe7e418880eb13b09acfcd4f29f59}{DL\_SPI\_TX\_FIFO\_LEVEL\_NOT\_FULL}}\ \ \ \ \ =\ UNICOMMSPI\_IFLS\_TXIFLSEL\_LVL\_NOT\_FULL,}
+\DoxyCodeLine{00235\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga15208bcdee85c9fdd007a85e761a4843a99805227a259d9b05d640b29f2997a15}{DL\_SPI\_TX\_FIFO\_LEVEL\_EMPTY}}\ \ \ \ \ \ \ \ =\ UNICOMMSPI\_IFLS\_TXIFLSEL\_LVL\_EMPTY,}
+\DoxyCodeLine{00237\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga15208bcdee85c9fdd007a85e761a4843a521e288322c5de8c427cb5df4f2fd281}{DL\_SPI\_TX\_FIFO\_LEVEL\_ALMOST\_EMPTY}}\ =\ UNICOMMSPI\_IFLS\_TXIFLSEL\_LVL\_ALMOST\_EMPTY,}
+\DoxyCodeLine{00239\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga15208bcdee85c9fdd007a85e761a4843ad967572393429175db13240568abf679}{DL\_SPI\_TX\_FIFO\_LEVEL\_ALMOST\_FULL}}\ \ =\ UNICOMMSPI\_IFLS\_TXIFLSEL\_LVL\_ALMOST\_FULL,}
+\DoxyCodeLine{00240\ \}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga15208bcdee85c9fdd007a85e761a4843}{DL\_SPI\_TX\_FIFO\_LEVEL}};}
+\DoxyCodeLine{00241\ }
+\DoxyCodeLine{00243\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00244\ \{}
+\DoxyCodeLine{00246\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ggad62dc10499a7ad2a0285128125f75b51a9c682129358968ea39ab7c069142b124}{DL\_SPI\_RX\_FIFO\_LEVEL\_FULL}}\ \ \ \ \ \ \ \ \ =\ UNICOMMSPI\_IFLS\_RXIFLSEL\_LVL\_FULL,}
+\DoxyCodeLine{00248\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ggad62dc10499a7ad2a0285128125f75b51ab4aed4387e855feae1cbe6d8e99dda09}{DL\_SPI\_RX\_FIFO\_LEVEL\_3\_4\_FULL}}\ \ \ \ \ =\ UNICOMMSPI\_IFLS\_RXIFLSEL\_LVL\_3\_4,}
+\DoxyCodeLine{00250\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ggad62dc10499a7ad2a0285128125f75b51ae737c589bc33852c2a667e4dec8622d4}{DL\_SPI\_RX\_FIFO\_LEVEL\_1\_2\_FULL}}\ \ \ \ \ =\ UNICOMMSPI\_IFLS\_RXIFLSEL\_LVL\_1\_2,}
+\DoxyCodeLine{00252\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ggad62dc10499a7ad2a0285128125f75b51aad46bfbffdf2e46071271a9b53ed2e02}{DL\_SPI\_RX\_FIFO\_LEVEL\_1\_4\_FULL}}\ \ \ \ \ =\ UNICOMMSPI\_IFLS\_RXIFLSEL\_LVL\_1\_4,}
+\DoxyCodeLine{00254\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ggad62dc10499a7ad2a0285128125f75b51a2fc79efaa93d462ce41f4ec4dace5028}{DL\_SPI\_RX\_FIFO\_LEVEL\_NOT\_EMPTY}}\ \ \ \ =\ UNICOMMSPI\_IFLS\_RXIFLSEL\_LVL\_NOT\_EMPTY,}
+\DoxyCodeLine{00256\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ggad62dc10499a7ad2a0285128125f75b51ab0f5a8be3f8451bf6a7a544fd1e19b8e}{DL\_SPI\_RX\_FIFO\_LEVEL\_ALMOST\_FULL}}\ \ =\ UNICOMMSPI\_IFLS\_RXIFLSEL\_LVL\_ALMOST\_FULL,}
+\DoxyCodeLine{00258\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ggad62dc10499a7ad2a0285128125f75b51a3b23389f0bf3d6d76345dbfd13598e19}{DL\_SPI\_RX\_FIFO\_LEVEL\_ALMOST\_EMPTY}}\ =\ UNICOMMSPI\_IFLS\_RXIFLSEL\_LVL\_ALMOST\_EMPTY,}
+\DoxyCodeLine{00259\ \}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gad62dc10499a7ad2a0285128125f75b51}{DL\_SPI\_RX\_FIFO\_LEVEL}};}
+\DoxyCodeLine{00260\ }
+\DoxyCodeLine{00262\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00263\ \{}
+\DoxyCodeLine{00265\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga2856971e4f44c549983e6358d0fde683ada8236595ccbd339e18d7bac60a1f9c5}{DL\_SPI\_IIDX\_DMA\_DONE\_TX}}\ =\ UNICOMMSPI\_IIDX\_STAT\_DMA\_DONE\_TX,}
+\DoxyCodeLine{00267\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga2856971e4f44c549983e6358d0fde683ad66d08e9d70cab90afb1be5394a60ff0}{DL\_SPI\_IIDX\_DMA\_DONE\_RX}}\ =\ UNICOMMSPI\_IIDX\_STAT\_DMA\_DONE\_RX,}
+\DoxyCodeLine{00270\ }
+\DoxyCodeLine{00271\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga2856971e4f44c549983e6358d0fde683a6bac3917b4fbe3ef3f430c39c6993887}{DL\_SPI\_IIDX\_IDLE}}\ \ \ \ \ \ \ \ \ =\ UNICOMMSPI\_IIDX\_STAT\_IDLE\_EVT,}
+\DoxyCodeLine{00273\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga2856971e4f44c549983e6358d0fde683aa2bc017cf293a353c915ceeef37b7191}{DL\_SPI\_IIDX\_TX\_EMPTY}}\ \ \ \ \ =\ UNICOMMSPI\_IIDX\_STAT\_TX\_EMPTY,}
+\DoxyCodeLine{00275\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga2856971e4f44c549983e6358d0fde683af4d318475c008712649630977815f658}{DL\_SPI\_IIDX\_TX}}\ \ \ \ \ \ \ \ \ \ \ =\ UNICOMMSPI\_IIDX\_STAT\_TX\_EVT,}
+\DoxyCodeLine{00277\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga2856971e4f44c549983e6358d0fde683aeae8178b043e82392af6aa3610c002d7}{DL\_SPI\_IIDX\_RX}}\ \ \ \ \ \ \ \ \ \ \ =\ UNICOMMSPI\_IIDX\_STAT\_RX\_EVT,}
+\DoxyCodeLine{00279\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga2856971e4f44c549983e6358d0fde683a22e489f7f850aeff02d28181b8c9aa40}{DL\_SPI\_IIDX\_RX\_FULL}}\ \ \ \ \ \ =\ UNICOMMSPI\_IIDX\_STAT\_RXFULL\_EVT,}
+\DoxyCodeLine{00281\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga2856971e4f44c549983e6358d0fde683ad8d4f9e952f648a5fdeeeed097b414d3}{DL\_SPI\_IIDX\_TX\_UNDERFLOW}}\ =\ UNICOMMSPI\_IIDX\_STAT\_TXFIFO\_UNF\_EVT,}
+\DoxyCodeLine{00282\ }
+\DoxyCodeLine{00284\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga2856971e4f44c549983e6358d0fde683abbe680e02dae4b5932c47577b00e0eb1}{DL\_SPI\_IIDX\_PARITY\_ERROR}}\ =\ UNICOMMSPI\_IIDX\_STAT\_PER\_EVT,}
+\DoxyCodeLine{00286\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga2856971e4f44c549983e6358d0fde683a0b53f7111949b1d8b08e65f44d7845a7}{DL\_SPI\_IIDX\_RX\_OVERFLOW}}\ \ =\ UNICOMMSPI\_IIDX\_STAT\_RXFIFO\_OFV\_EVT,}
+\DoxyCodeLine{00288\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga2856971e4f44c549983e6358d0fde683af98323e1bf807b0422a23f901b2da54b}{DL\_SPI\_IIDX\_PREIRQ\_RX}}\ \ \ \ =\ UNICOMMSPI\_IIDX\_STAT\_DMA\_PREIRQ\_RX,}
+\DoxyCodeLine{00290\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga2856971e4f44c549983e6358d0fde683a5c45bba1aedaf9345e34d5257c7721bf}{DL\_SPI\_IIDX\_PREIRQ\_TX}}\ \ \ \ =\ UNICOMMSPI\_IIDX\_STAT\_DMA\_PREIRQ\_TX}
+\DoxyCodeLine{00291\ \}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga2856971e4f44c549983e6358d0fde683}{DL\_SPI\_IIDX}};}
+\DoxyCodeLine{00292\ }
+\DoxyCodeLine{00294\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00295\ \{}
+\DoxyCodeLine{00297\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga5eaef8ef8e93903687af3edd8b3684e5a42c4d8e044a542ef104786973a4e4984}{DL\_SPI\_CLOCK\_DIVIDE\_RATIO\_1}}\ =\ UNICOMMSPI\_CLKDIV\_RATIO\_DIV\_BY\_1,}
+\DoxyCodeLine{00299\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga5eaef8ef8e93903687af3edd8b3684e5a29d85bce11775e265d98b07d16019a89}{DL\_SPI\_CLOCK\_DIVIDE\_RATIO\_2}}\ =\ UNICOMMSPI\_CLKDIV\_RATIO\_DIV\_BY\_2,}
+\DoxyCodeLine{00301\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga5eaef8ef8e93903687af3edd8b3684e5addda6d99499d349f4355d1e2b9c634b2}{DL\_SPI\_CLOCK\_DIVIDE\_RATIO\_3}}\ =\ UNICOMMSPI\_CLKDIV\_RATIO\_DIV\_BY\_3,}
+\DoxyCodeLine{00303\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga5eaef8ef8e93903687af3edd8b3684e5ad6e2c336b339209383e69ef114344b8c}{DL\_SPI\_CLOCK\_DIVIDE\_RATIO\_4}}\ =\ UNICOMMSPI\_CLKDIV\_RATIO\_DIV\_BY\_4,}
+\DoxyCodeLine{00305\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga5eaef8ef8e93903687af3edd8b3684e5a03e0631527626808afee6782ac3cf644}{DL\_SPI\_CLOCK\_DIVIDE\_RATIO\_5}}\ =\ UNICOMMSPI\_CLKDIV\_RATIO\_DIV\_BY\_5,}
+\DoxyCodeLine{00307\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga5eaef8ef8e93903687af3edd8b3684e5a9a2f53485e5e406d87014888adf9e0d7}{DL\_SPI\_CLOCK\_DIVIDE\_RATIO\_6}}\ =\ UNICOMMSPI\_CLKDIV\_RATIO\_DIV\_BY\_6,}
+\DoxyCodeLine{00309\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga5eaef8ef8e93903687af3edd8b3684e5aa13ed10b6b2ea0e346ac3257daeec59e}{DL\_SPI\_CLOCK\_DIVIDE\_RATIO\_7}}\ =\ UNICOMMSPI\_CLKDIV\_RATIO\_DIV\_BY\_7,}
+\DoxyCodeLine{00311\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gga5eaef8ef8e93903687af3edd8b3684e5ac0bbf359eb360b92a3b4ef81da1f73f4}{DL\_SPI\_CLOCK\_DIVIDE\_RATIO\_8}}\ =\ UNICOMMSPI\_CLKDIV\_RATIO\_DIV\_BY\_8}
+\DoxyCodeLine{00312\ \}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga5eaef8ef8e93903687af3edd8b3684e5}{DL\_SPI\_CLOCK\_DIVIDE\_RATIO}};}
+\DoxyCodeLine{00313\ }
+\DoxyCodeLine{00315\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00316\ \{}
+\DoxyCodeLine{00318\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ggacadd49262d90984a5c6ff8aec05762f8a139558fe09fdf42df80cae07513ef15e}{DL\_SPI\_CLOCK\_BUSCLK}}\ =\ UNICOMMSPI\_CLKSEL\_BUSCLK\_SEL\_ENABLE,}
+\DoxyCodeLine{00319\ \}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gacadd49262d90984a5c6ff8aec05762f8}{DL\_SPI\_CLOCK}};}
+\DoxyCodeLine{00320\ }
+\DoxyCodeLine{00324\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00325\ \{}
+\DoxyCodeLine{00327\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gab5d9c38bb4fa37d93aaa0e67eb22b7ae}{DL\_SPI\_MODE}}\ \mbox{\hyperlink{structDL__SPI__Config_af4a7c7464cf67b34da6ab3a427538cd5}{mode}};}
+\DoxyCodeLine{00328\ }
+\DoxyCodeLine{00333\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga1778f795709b41d93eb1408b279e1bd1}{DL\_SPI\_FRAME\_FORMAT}}\ \mbox{\hyperlink{structDL__SPI__Config_a01a39a0ca021fc4ebe46e8a020092330}{frameFormat}};}
+\DoxyCodeLine{00334\ }
+\DoxyCodeLine{00339\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga773029828a0b68cdff80d13e1fda363b}{DL\_SPI\_PARITY}}\ \mbox{\hyperlink{structDL__SPI__Config_a11b3fa681115141e587e65c7f6f6c586}{parity}};}
+\DoxyCodeLine{00340\ }
+\DoxyCodeLine{00342\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga06925b84fe07eb69a8e1f23ab30d80da}{DL\_SPI\_DATA\_SIZE}}\ \mbox{\hyperlink{structDL__SPI__Config_a1ad9c791a34c49df83ee4da03357b3dd}{dataSize}};}
+\DoxyCodeLine{00343\ }
+\DoxyCodeLine{00345\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga79d02b79cd7d5383b93311454ed5f3ef}{DL\_SPI\_BIT\_ORDER}}\ \mbox{\hyperlink{structDL__SPI__Config_a130e352beadaf8c81348623d4047c6c4}{bitOrder}};}
+\DoxyCodeLine{00346\ }
+\DoxyCodeLine{00347\ \}\ \mbox{\hyperlink{structDL__SPI__Config}{DL\_SPI\_Config}};}
+\DoxyCodeLine{00348\ }
+\DoxyCodeLine{00352\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00353\ \{}
+\DoxyCodeLine{00355\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gacadd49262d90984a5c6ff8aec05762f8}{DL\_SPI\_CLOCK}}\ \mbox{\hyperlink{structDL__SPI__ClockConfig_a4be6041f85196df8643ac8c3cff8a6ad}{clockSel}};}
+\DoxyCodeLine{00356\ }
+\DoxyCodeLine{00358\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga5eaef8ef8e93903687af3edd8b3684e5}{DL\_SPI\_CLOCK\_DIVIDE\_RATIO}}\ \mbox{\hyperlink{structDL__SPI__ClockConfig_ae704b0012e02b018c5a76c27237f9908}{divideRatio}};}
+\DoxyCodeLine{00359\ }
+\DoxyCodeLine{00360\ \}\ \mbox{\hyperlink{structDL__SPI__ClockConfig}{DL\_SPI\_ClockConfig}};}
+\DoxyCodeLine{00361\ }
+\DoxyCodeLine{00367\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00368\ \{}
+\DoxyCodeLine{00373\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__SPI__backupConfig_af1ed144ceb586df971eb3cc2ce5a5f39}{controlWord0}};}
+\DoxyCodeLine{00374\ }
+\DoxyCodeLine{00379\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__SPI__backupConfig_af141455349f29ba827afbb28e2083e68}{controlWord1}};}
+\DoxyCodeLine{00380\ }
+\DoxyCodeLine{00383\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__SPI__backupConfig_a97df87d905a4712ebff0dc98e6f445a3}{clockControl}};}
+\DoxyCodeLine{00384\ }
+\DoxyCodeLine{00386\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__SPI__backupConfig_a203c09af3a67526a5ebc042df1ee176e}{clockSel}};}
+\DoxyCodeLine{00387\ }
+\DoxyCodeLine{00389\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__SPI__backupConfig_aa7148db60344351efe3f73af77cb6046}{divideRatio}};}
+\DoxyCodeLine{00390\ }
+\DoxyCodeLine{00394\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__SPI__backupConfig_a4784e49cfdbce924d81263082e8805f2}{interruptFifoLevelSelectWord}};}
+\DoxyCodeLine{00395\ }
+\DoxyCodeLine{00398\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__SPI__backupConfig_adec8012340576f0d2c6b6e8900f4b973}{interruptMask0}};}
+\DoxyCodeLine{00399\ }
+\DoxyCodeLine{00402\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__SPI__backupConfig_a50ed3441345c0040224a1d27e7ee90ce}{interruptMask1}};}
+\DoxyCodeLine{00403\ }
+\DoxyCodeLine{00406\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__SPI__backupConfig_a924270533d40920244bf9d10ea01b80f}{interruptMask2}};}
+\DoxyCodeLine{00407\ }
+\DoxyCodeLine{00410\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{structDL__SPI__backupConfig_a4f98fe7f75a85732c6ddb908b640038e}{backupRdy}};}
+\DoxyCodeLine{00411\ \}\ \mbox{\hyperlink{structDL__SPI__backupConfig}{DL\_SPI\_backupConfig}};}
+\DoxyCodeLine{00412\ }
+\DoxyCodeLine{00423\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga1d039ff8af3189ec6bf0395ec940ad47}{DL\_SPI\_init}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{structDL__SPI__Config}{DL\_SPI\_Config}}\ *config);}
+\DoxyCodeLine{00424\ }
+\DoxyCodeLine{00430\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga0612aade0814ae9feb1a9b699d4111a9}{DL\_SPI\_enablePower}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00431\ \{}
+\DoxyCodeLine{00432\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMM__AM13E230X_ga3a87efe1728c8cfac681023abcc84e34}{DL\_UNICOMM\_enablePower}}(unicomm);}
+\DoxyCodeLine{00433\ }
+\DoxyCodeLine{00434\ \ \ \ \ \textcolor{keywordflow}{if}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a283f8c7c283db6046a7bc5287d5d9641}{fixedMode}}\ ==\ \textcolor{keyword}{false})}
+\DoxyCodeLine{00435\ \ \ \ \ \{}
+\DoxyCodeLine{00436\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMM__AM13E230X_ga83e7e8f2f65ab6294c713c62d1750f88}{DL\_UNICOMM\_setIPMode}}(unicomm,\ \mbox{\hyperlink{group__DL__UNICOMM__AM13E230X_ggacaef00ac2572e77393d9dab8b620c9cca5a4a6b495d1c41d3ec617989965bfb40}{DL\_UNICOMM\_SPI}});}
+\DoxyCodeLine{00437\ \ \ \ \ \}}
+\DoxyCodeLine{00438\ \}}
+\DoxyCodeLine{00439\ }
+\DoxyCodeLine{00445\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gaaf0fc31fe9994d03d38528ecef7d3aa8}{DL\_SPI\_disablePower}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00446\ \{}
+\DoxyCodeLine{00447\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMM__AM13E230X_ga280321935e1f67528395ce1862355a34}{DL\_UNICOMM\_disablePower}}(unicomm);}
+\DoxyCodeLine{00448\ \}}
+\DoxyCodeLine{00449\ }
+\DoxyCodeLine{00458\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga86ed0782d07af549b31841427a853553}{DL\_SPI\_isPowerEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00459\ \{}
+\DoxyCodeLine{00460\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{group__DL__UNICOMM__AM13E230X_ga0c797c8f6d8f304beea261e670e919e4}{DL\_UNICOMM\_isPowerEnabled}}(unicomm);}
+\DoxyCodeLine{00461\ \}}
+\DoxyCodeLine{00462\ }
+\DoxyCodeLine{00468\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gae6ea86d19e28c8de567faca152239f60}{DL\_SPI\_reset}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00469\ \{}
+\DoxyCodeLine{00470\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMM__AM13E230X_gac97a2098718f5be04c1565d555586bd2}{DL\_UNICOMM\_reset}}(unicomm);}
+\DoxyCodeLine{00471\ \}}
+\DoxyCodeLine{00472\ }
+\DoxyCodeLine{00482\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gab221badec6cf4ae20b97bd33885ff572}{DL\_SPI\_isReset}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00483\ \{}
+\DoxyCodeLine{00484\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{group__DL__UNICOMM__AM13E230X_ga2bd5ac266c0d760c84e49eb2cc7e88d8}{DL\_UNICOMM\_isReset}}(unicomm);}
+\DoxyCodeLine{00485\ \}}
+\DoxyCodeLine{00486\ }
+\DoxyCodeLine{00492\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gaa7f6d2e64cc6ab2d89f569693fe8760c}{DL\_SPI\_enable}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00493\ \{}
+\DoxyCodeLine{00494\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1\ |=\ UNICOMMSPI\_CTL1\_ENABLE\_ENABLE;}
+\DoxyCodeLine{00495\ \}}
+\DoxyCodeLine{00496\ }
+\DoxyCodeLine{00507\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gab2ef3d9f26eac978c20b241f627313a5}{DL\_SPI\_isEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00508\ \{}
+\DoxyCodeLine{00509\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1\ \&\ UNICOMMSPI\_CTL1\_ENABLE\_MASK)\ ==\ UNICOMMSPI\_CTL1\_ENABLE\_ENABLE);}
+\DoxyCodeLine{00510\ \}}
+\DoxyCodeLine{00511\ }
+\DoxyCodeLine{00517\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gab8eb70c964ca561a3fd779d2d9ab8b17}{DL\_SPI\_disable}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00518\ \{}
+\DoxyCodeLine{00519\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1\ \&=\ \string~(UNICOMMSPI\_CTL1\_ENABLE\_MASK);}
+\DoxyCodeLine{00520\ \}}
+\DoxyCodeLine{00521\ }
+\DoxyCodeLine{00530\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gaac510201c1446fac33ddc2cd5d979642}{DL\_SPI\_setClockConfig}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{structDL__SPI__ClockConfig}{DL\_SPI\_ClockConfig}}\ *config);}
+\DoxyCodeLine{00531\ }
+\DoxyCodeLine{00540\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gae0e98c1738a1f94330bab4e2fad6e48f}{DL\_SPI\_getClockConfig}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{structDL__SPI__ClockConfig}{DL\_SPI\_ClockConfig}}\ *config);}
+\DoxyCodeLine{00541\ }
+\DoxyCodeLine{00552\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga28fd9f8b94c65d3213e8eadbbad78d66}{DL\_SPI\_isBusy}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00553\ \{}
+\DoxyCodeLine{00554\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>STAT\ \&\ UNICOMMSPI\_STAT\_BUSY\_MASK)\ ==\ UNICOMMSPI\_STAT\_BUSY\_ACTIVE);}
+\DoxyCodeLine{00555\ \}}
+\DoxyCodeLine{00556\ }
+\DoxyCodeLine{00567\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga5ee2d06f3a63dbf3ed028138ae2ee00f}{DL\_SPI\_isTXFIFOEmpty}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00568\ \{}
+\DoxyCodeLine{00569\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>STAT\ \&\ UNICOMMSPI\_STAT\_TXFE\_MASK)\ ==\ UNICOMMSPI\_STAT\_TXFE\_EMPTY);}
+\DoxyCodeLine{00570\ \}}
+\DoxyCodeLine{00571\ }
+\DoxyCodeLine{00582\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga175795cb1d9e7bed01bb1ac6bbfc7d78}{DL\_SPI\_isTXFIFOFull}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00583\ \{}
+\DoxyCodeLine{00584\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>STAT\ \&\ UNICOMMSPI\_STAT\_TXFF\_MASK)\ ==\ UNICOMMSPI\_STAT\_TXFF\_SET);}
+\DoxyCodeLine{00585\ \}}
+\DoxyCodeLine{00586\ }
+\DoxyCodeLine{00597\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga684448af1a08d8f68f92f4ef68241227}{DL\_SPI\_isRXFIFOEmpty}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00598\ \{}
+\DoxyCodeLine{00599\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>STAT\ \&\ UNICOMMSPI\_STAT\_RXFE\_MASK)\ ==\ UNICOMMSPI\_STAT\_RXFE\_EMPTY);}
+\DoxyCodeLine{00600\ \}}
+\DoxyCodeLine{00601\ }
+\DoxyCodeLine{00612\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga97be5092ea07a524201dcce912e7a0bd}{DL\_SPI\_isRXFIFOFull}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00613\ \{}
+\DoxyCodeLine{00614\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>STAT\ \&\ UNICOMMSPI\_STAT\_RXFF\_MASK)\ ==\ UNICOMMSPI\_STAT\_RXFF\_SET);}
+\DoxyCodeLine{00615\ \}}
+\DoxyCodeLine{00616\ }
+\DoxyCodeLine{00627\ }
+\DoxyCodeLine{00628\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gac069f15db64590720d335e4814b28e6b}{DL\_SPI\_isTXFIFOCleared}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00629\ \{}
+\DoxyCodeLine{00630\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>STAT\ \&\ UNICOMMSPI\_STAT\_TXCLR\_MASK)\ ==\ UNICOMMSPI\_STAT\_TXCLR\_SET);}
+\DoxyCodeLine{00631\ \}}
+\DoxyCodeLine{00632\ }
+\DoxyCodeLine{00643\ }
+\DoxyCodeLine{00644\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gae6c9275b2f814788a1b698c948e1bb1f}{DL\_SPI\_isRXFIFOCleared}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00645\ \{}
+\DoxyCodeLine{00646\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>STAT\ \&\ UNICOMMSPI\_STAT\_RXCLR\_MASK)\ ==\ UNICOMMSPI\_STAT\_RXCLR\_SET);}
+\DoxyCodeLine{00647\ \}}
+\DoxyCodeLine{00648\ }
+\DoxyCodeLine{00667\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gac33a515b4171c188c2ff6b3f8b7c8944}{DL\_SPI\_setParity}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga773029828a0b68cdff80d13e1fda363b}{DL\_SPI\_PARITY}}\ parity)}
+\DoxyCodeLine{00668\ \{}
+\DoxyCodeLine{00669\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1,\ (uint32\_t)parity,}
+\DoxyCodeLine{00670\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (UNICOMMSPI\_CTL1\_PREN\_MASK\ |\ UNICOMMSPI\_CTL1\_PTEN\_MASK\ |\ UNICOMMSPI\_CTL1\_PES\_MASK));}
+\DoxyCodeLine{00671\ \}}
+\DoxyCodeLine{00672\ }
+\DoxyCodeLine{00682\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga773029828a0b68cdff80d13e1fda363b}{DL\_SPI\_PARITY}}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gaa38463671e048559cf2a615b2efd82fa}{DL\_SPI\_getParity}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00683\ \{}
+\DoxyCodeLine{00684\ \ \ \ \ uint32\_t\ parity\ =}
+\DoxyCodeLine{00685\ \ \ \ \ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1\ \&\ (UNICOMMSPI\_CTL1\_PES\_MASK\ |\ UNICOMMSPI\_CTL1\_PREN\_MASK\ |\ UNICOMMSPI\_CTL1\_PTEN\_MASK);}
+\DoxyCodeLine{00686\ }
+\DoxyCodeLine{00687\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga773029828a0b68cdff80d13e1fda363b}{DL\_SPI\_PARITY}})(parity);}
+\DoxyCodeLine{00688\ \}}
+\DoxyCodeLine{00689\ }
+\DoxyCodeLine{00700\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga6757ca99272fa5eb1c248f3a6c98ab3f}{DL\_SPI\_enableReceiveParity}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00701\ \{}
+\DoxyCodeLine{00702\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1\ |=\ UNICOMMSPI\_CTL1\_PREN\_ENABLE;}
+\DoxyCodeLine{00703\ \}}
+\DoxyCodeLine{00704\ }
+\DoxyCodeLine{00715\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga2ecd28a5ced172377ab4b0439ab6e172}{DL\_SPI\_disableReceiveParity}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00716\ \{}
+\DoxyCodeLine{00717\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1\ \&=\ \string~(UNICOMMSPI\_CTL1\_PREN\_MASK);}
+\DoxyCodeLine{00718\ \}}
+\DoxyCodeLine{00719\ }
+\DoxyCodeLine{00730\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga3f86f4ba97e98a2a2fd262e700228bca}{DL\_SPI\_isReceiveParityEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00731\ \{}
+\DoxyCodeLine{00732\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1\ \&\ UNICOMMSPI\_CTL1\_PREN\_MASK)\ ==\ UNICOMMSPI\_CTL1\_PREN\_ENABLE);}
+\DoxyCodeLine{00733\ \}}
+\DoxyCodeLine{00734\ }
+\DoxyCodeLine{00745\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gae035a817d7f07cb401009ed90a6a395c}{DL\_SPI\_enableTransmitParity}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00746\ \{}
+\DoxyCodeLine{00747\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1\ |=\ UNICOMMSPI\_CTL1\_PTEN\_ENABLE;}
+\DoxyCodeLine{00748\ \}}
+\DoxyCodeLine{00749\ }
+\DoxyCodeLine{00760\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gab877b5bbe12a927173239a5231310dd1}{DL\_SPI\_disableTransmitParity}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00761\ \{}
+\DoxyCodeLine{00762\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1\ \&=\ \string~(UNICOMMSPI\_CTL1\_PTEN\_MASK);}
+\DoxyCodeLine{00763\ \}}
+\DoxyCodeLine{00764\ }
+\DoxyCodeLine{00775\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gac1496e33f15c17ed4bcbd29c0ffb8978}{DL\_SPI\_isTransmitParityEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00776\ \{}
+\DoxyCodeLine{00777\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1\ \&\ UNICOMMSPI\_CTL1\_PTEN\_MASK)\ ==\ UNICOMMSPI\_CTL1\_PTEN\_ENABLE);}
+\DoxyCodeLine{00778\ \}}
+\DoxyCodeLine{00779\ }
+\DoxyCodeLine{00792\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga3ecfaaa267198984cbb23799cda95975}{DL\_SPI\_setFrameFormat}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga1778f795709b41d93eb1408b279e1bd1}{DL\_SPI\_FRAME\_FORMAT}}\ frameFormat)}
+\DoxyCodeLine{00793\ \{}
+\DoxyCodeLine{00794\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL0,\ (uint32\_t)frameFormat,}
+\DoxyCodeLine{00795\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (UNICOMMSPI\_CTL0\_FRF\_MASK\ |\ UNICOMMSPI\_CTL0\_SPO\_MASK\ |\ UNICOMMSPI\_CTL0\_SPH\_MASK));}
+\DoxyCodeLine{00796\ \}}
+\DoxyCodeLine{00797\ }
+\DoxyCodeLine{00807\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga1778f795709b41d93eb1408b279e1bd1}{DL\_SPI\_FRAME\_FORMAT}}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga2cd3dd78aa8edfab7ca64c2fc5e181dc}{DL\_SPI\_getFrameFormat}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00808\ \{}
+\DoxyCodeLine{00809\ \ \ \ \ uint32\_t\ frameFormat\ =}
+\DoxyCodeLine{00810\ \ \ \ \ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL0\ \&\ (UNICOMMSPI\_CTL0\_FRF\_MASK\ |\ UNICOMMSPI\_CTL0\_SPO\_MASK\ |\ UNICOMMSPI\_CTL0\_SPH\_MASK);}
+\DoxyCodeLine{00811\ }
+\DoxyCodeLine{00812\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga1778f795709b41d93eb1408b279e1bd1}{DL\_SPI\_FRAME\_FORMAT}})(frameFormat);}
+\DoxyCodeLine{00813\ \}}
+\DoxyCodeLine{00814\ }
+\DoxyCodeLine{00824\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga13b91a0121a5eee95d2260def5e1c609}{DL\_SPI\_setDataSize}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga06925b84fe07eb69a8e1f23ab30d80da}{DL\_SPI\_DATA\_SIZE}}\ dataSize)}
+\DoxyCodeLine{00825\ \{}
+\DoxyCodeLine{00826\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL0,\ (uint32\_t)dataSize,\ UNICOMMSPI\_CTL0\_DSS\_MASK);}
+\DoxyCodeLine{00827\ \}}
+\DoxyCodeLine{00828\ }
+\DoxyCodeLine{00838\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga06925b84fe07eb69a8e1f23ab30d80da}{DL\_SPI\_DATA\_SIZE}}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga950a9372d6a3a1d6f45eaedd6ab6bad5}{DL\_SPI\_getDataSize}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00839\ \{}
+\DoxyCodeLine{00840\ \ \ \ \ uint32\_t\ dataSize\ =\ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL0\ \&\ UNICOMMSPI\_CTL0\_DSS\_MASK;}
+\DoxyCodeLine{00841\ }
+\DoxyCodeLine{00842\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga06925b84fe07eb69a8e1f23ab30d80da}{DL\_SPI\_DATA\_SIZE}})(dataSize);}
+\DoxyCodeLine{00843\ \}}
+\DoxyCodeLine{00844\ }
+\DoxyCodeLine{00853\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga58c81922a6309ad2ec8a2789fdfa5f89}{DL\_SPI\_setMode}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gab5d9c38bb4fa37d93aaa0e67eb22b7ae}{DL\_SPI\_MODE}}\ mode)}
+\DoxyCodeLine{00854\ \{}
+\DoxyCodeLine{00855\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1,\ UNICOMMSPI\_CTL1\_CP\_ENABLE,\ UNICOMMSPI\_CTL1\_CP\_MASK);}
+\DoxyCodeLine{00856\ \}}
+\DoxyCodeLine{00857\ }
+\DoxyCodeLine{00867\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gab5d9c38bb4fa37d93aaa0e67eb22b7ae}{DL\_SPI\_MODE}}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga97c4ecc24aefb602d1cf85d3b4738df4}{DL\_SPI\_getMode}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00868\ \{}
+\DoxyCodeLine{00869\ \ \ \ \ uint32\_t\ mode\ =\ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1\ \&\ UNICOMMSPI\_CTL1\_CP\_MASK;}
+\DoxyCodeLine{00870\ }
+\DoxyCodeLine{00871\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gab5d9c38bb4fa37d93aaa0e67eb22b7ae}{DL\_SPI\_MODE}})(mode);}
+\DoxyCodeLine{00872\ \}}
+\DoxyCodeLine{00873\ }
+\DoxyCodeLine{00883\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga78c6d798a4815a8231391e9a83cda66b}{DL\_SPI\_setBitOrder}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga79d02b79cd7d5383b93311454ed5f3ef}{DL\_SPI\_BIT\_ORDER}}\ bitOrder)}
+\DoxyCodeLine{00884\ \{}
+\DoxyCodeLine{00885\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1,\ (uint32\_t)bitOrder,\ UNICOMMSPI\_CTL1\_MSB\_MASK);}
+\DoxyCodeLine{00886\ \}}
+\DoxyCodeLine{00887\ }
+\DoxyCodeLine{00897\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga79d02b79cd7d5383b93311454ed5f3ef}{DL\_SPI\_BIT\_ORDER}}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gab1de94dd4ce9bcd406633e2c96d04f6d}{DL\_SPI\_getBitOrder}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00898\ \{}
+\DoxyCodeLine{00899\ \ \ \ \ uint32\_t\ bitOrder\ =\ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1\ \&\ UNICOMMSPI\_CTL1\_MSB\_MASK;}
+\DoxyCodeLine{00900\ }
+\DoxyCodeLine{00901\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga79d02b79cd7d5383b93311454ed5f3ef}{DL\_SPI\_BIT\_ORDER}})(bitOrder);}
+\DoxyCodeLine{00902\ \}}
+\DoxyCodeLine{00903\ }
+\DoxyCodeLine{00912\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga330cb0bfd2b9634c691e2e521fb4df20}{DL\_SPI\_enableLoopbackMode}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00913\ \{}
+\DoxyCodeLine{00914\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1\ |=\ UNICOMMSPI\_CTL1\_LBM\_ENABLE;}
+\DoxyCodeLine{00915\ \}}
+\DoxyCodeLine{00916\ }
+\DoxyCodeLine{00925\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga150a2f42a1cd8b47cda59db59a0fbc9c}{DL\_SPI\_disableLoopbackMode}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00926\ \{}
+\DoxyCodeLine{00927\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1\ \&=\ \string~(UNICOMMSPI\_CTL1\_LBM\_MASK);}
+\DoxyCodeLine{00928\ \}}
+\DoxyCodeLine{00929\ }
+\DoxyCodeLine{00940\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga8042a6ffc02393aa480e81d9a84d154d}{DL\_SPI\_isLoopbackModeEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00941\ \{}
+\DoxyCodeLine{00942\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1\ \&\ UNICOMMSPI\_CTL1\_LBM\_MASK)\ ==\ UNICOMMSPI\_CTL1\_LBM\_ENABLE);}
+\DoxyCodeLine{00943\ \}}
+\DoxyCodeLine{00944\ }
+\DoxyCodeLine{00957\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga57087f5c0c7750b56b73b07323c7fad9}{DL\_SPI\_enablePeripheralAlignDataOnChipSelect}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00958\ \{}
+\DoxyCodeLine{00959\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL0\ |=\ UNICOMMSPI\_CTL0\_CSCLR\_ENABLE;}
+\DoxyCodeLine{00960\ \}}
+\DoxyCodeLine{00961\ }
+\DoxyCodeLine{00972\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga34759d72074d4fe066e82c93408f8f0b}{DL\_SPI\_disablePeripheralAlignDataOnChipSelect}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00973\ \{}
+\DoxyCodeLine{00974\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL0\ \&=\ \string~(UNICOMMSPI\_CTL0\_CSCLR\_MASK);}
+\DoxyCodeLine{00975\ \}}
+\DoxyCodeLine{00976\ }
+\DoxyCodeLine{00987\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga9f2f676520afc7e6eddaa6f83466ef69}{DL\_SPI\_isPeripheralAlignDataOnChipSelectEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00988\ \{}
+\DoxyCodeLine{00989\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL0\ \&\ UNICOMMSPI\_CTL0\_CSCLR\_MASK)\ ==\ UNICOMMSPI\_CTL0\_CSCLR\_ENABLE);}
+\DoxyCodeLine{00990\ \}}
+\DoxyCodeLine{00991\ }
+\DoxyCodeLine{01002\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gaab875330ba1c89144facd23a747e57f6}{DL\_SPI\_enablePeripheralDataOutput}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01003\ \{}
+\DoxyCodeLine{01004\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1\ \&=\ \string~(UNICOMMSPI\_CTL1\_POD\_MASK);}
+\DoxyCodeLine{01005\ \}}
+\DoxyCodeLine{01006\ }
+\DoxyCodeLine{01018\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga50dd6d1a46d6ad2343c9a04d7b968e1d}{DL\_SPI\_disablePeripheralDataOutput}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01019\ \{}
+\DoxyCodeLine{01020\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1\ |=\ UNICOMMSPI\_CTL1\_POD\_ENABLE;}
+\DoxyCodeLine{01021\ \}}
+\DoxyCodeLine{01022\ }
+\DoxyCodeLine{01035\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga6197f49c5246b9f2648124a9c8bc9ce0}{DL\_SPI\_isPeripheralDataOutputEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01036\ \{}
+\DoxyCodeLine{01037\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CTL1\ \&\ UNICOMMSPI\_CTL1\_POD\_MASK)\ ==\ UNICOMMSPI\_CTL1\_POD\_DISABLE);}
+\DoxyCodeLine{01038\ \}}
+\DoxyCodeLine{01039\ }
+\DoxyCodeLine{01052\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gaff4a4af49a70b3fa12d0e3bf54203ef2}{DL\_SPI\_setDelayedSampling}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ delay)}
+\DoxyCodeLine{01053\ \{}
+\DoxyCodeLine{01054\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CLKCTL,\ delay\ <<\ UNICOMMSPI\_CLKCTL\_DSAMPLE\_OFS,\ UNICOMMSPI\_CLKCTL\_DSAMPLE\_MASK);}
+\DoxyCodeLine{01055\ \}}
+\DoxyCodeLine{01056\ }
+\DoxyCodeLine{01072\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga36bfc3dbe563af94517bdea13a006cf7}{DL\_SPI\_getDelayedSampling}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01073\ \{}
+\DoxyCodeLine{01074\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CLKCTL\ \&\ UNICOMMSPI\_CLKCTL\_DSAMPLE\_MASK\ >>\ UNICOMMSPI\_CLKCTL\_DSAMPLE\_OFS);}
+\DoxyCodeLine{01075\ \}}
+\DoxyCodeLine{01076\ }
+\DoxyCodeLine{01095\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gab7999719336b8c170190b09d567212fc}{DL\_SPI\_setFIFOThreshold}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gad62dc10499a7ad2a0285128125f75b51}{DL\_SPI\_RX\_FIFO\_LEVEL}}\ rxThreshold,}
+\DoxyCodeLine{01096\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga15208bcdee85c9fdd007a85e761a4843}{DL\_SPI\_TX\_FIFO\_LEVEL}}\ txThreshold)}
+\DoxyCodeLine{01097\ \{}
+\DoxyCodeLine{01098\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>IFLS,\ (uint32\_t)rxThreshold\ |\ (uint32\_t)txThreshold,}
+\DoxyCodeLine{01099\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ UNICOMMSPI\_IFLS\_RXIFLSEL\_MASK\ |\ UNICOMMSPI\_IFLS\_TXIFLSEL\_MASK);}
+\DoxyCodeLine{01100\ \}}
+\DoxyCodeLine{01101\ }
+\DoxyCodeLine{01111\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga15208bcdee85c9fdd007a85e761a4843}{DL\_SPI\_TX\_FIFO\_LEVEL}}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga71bfdb0ff6ae431437e4f2a5e03dee15}{DL\_SPI\_getTXFIFOThreshold}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01112\ \{}
+\DoxyCodeLine{01113\ \ \ \ \ uint32\_t\ txThreshold\ =\ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>IFLS\ \&\ UNICOMMSPI\_IFLS\_TXIFLSEL\_MASK;}
+\DoxyCodeLine{01114\ }
+\DoxyCodeLine{01115\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga15208bcdee85c9fdd007a85e761a4843}{DL\_SPI\_TX\_FIFO\_LEVEL}})(txThreshold);}
+\DoxyCodeLine{01116\ \}}
+\DoxyCodeLine{01117\ }
+\DoxyCodeLine{01127\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gad62dc10499a7ad2a0285128125f75b51}{DL\_SPI\_RX\_FIFO\_LEVEL}}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga030a7f4cd0443587f0d13eddb6367b8c}{DL\_SPI\_getRXFIFOThreshold}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01128\ \{}
+\DoxyCodeLine{01129\ \ \ \ \ uint32\_t\ rxThreshold\ =\ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>IFLS\ \&\ UNICOMMSPI\_IFLS\_RXIFLSEL\_MASK;}
+\DoxyCodeLine{01130\ }
+\DoxyCodeLine{01131\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gad62dc10499a7ad2a0285128125f75b51}{DL\_SPI\_RX\_FIFO\_LEVEL}})(rxThreshold);}
+\DoxyCodeLine{01132\ \}}
+\DoxyCodeLine{01133\ }
+\DoxyCodeLine{01139\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gad2d27ae91a1e59837deebb50c1983aba}{DL\_SPI\_flushTXFIFO}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01140\ \{}
+\DoxyCodeLine{01141\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>IFLS,\ (uint32\_t)UNICOMMSPI\_IFLS\_TXCLR\_ENABLE,\ UNICOMMSPI\_IFLS\_TXCLR\_MASK);}
+\DoxyCodeLine{01142\ \}}
+\DoxyCodeLine{01143\ }
+\DoxyCodeLine{01149\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gac8ffab5eeac0853f5bdb98e313b90289}{DL\_SPI\_flushRXFIFO}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01150\ \{}
+\DoxyCodeLine{01151\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>IFLS,\ (uint32\_t)UNICOMMSPI\_IFLS\_RXCLR\_ENABLE,\ UNICOMMSPI\_IFLS\_RXCLR\_MASK);}
+\DoxyCodeLine{01152\ \}}
+\DoxyCodeLine{01153\ }
+\DoxyCodeLine{01170\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga75626470839269289e0b5df332fe70c3}{DL\_SPI\_setBitRateSerialClockDivider}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ SCR)}
+\DoxyCodeLine{01171\ \{}
+\DoxyCodeLine{01172\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CLKCTL,\ SCR,\ UNICOMMSPI\_CLKCTL\_SCR\_MASK);}
+\DoxyCodeLine{01173\ \}}
+\DoxyCodeLine{01174\ }
+\DoxyCodeLine{01184\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga86f85afc9fc5bb631ba664528e30b603}{DL\_SPI\_getBitRateSerialClockDivider}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01185\ \{}
+\DoxyCodeLine{01186\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CLKCTL\ \&\ UNICOMMSPI\_CLKCTL\_SCR\_MASK);}
+\DoxyCodeLine{01187\ \}}
+\DoxyCodeLine{01188\ }
+\DoxyCodeLine{01204\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga7976ed4561582cc342407dbcc24d22f1}{DL\_SPI\_transmitData8}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint8\_t\ data)}
+\DoxyCodeLine{01205\ \{}
+\DoxyCodeLine{01206\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>TXDATA\ =\ data;}
+\DoxyCodeLine{01207\ \}}
+\DoxyCodeLine{01208\ }
+\DoxyCodeLine{01224\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga340c7f48a5775e1a1fd31b1b2c1590e7}{DL\_SPI\_transmitData16}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint16\_t\ data)}
+\DoxyCodeLine{01225\ \{}
+\DoxyCodeLine{01226\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>TXDATA\ =\ data;}
+\DoxyCodeLine{01227\ \}}
+\DoxyCodeLine{01228\ }
+\DoxyCodeLine{01246\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gaf398e6041fa349afc44fbf47e0c7140e}{DL\_SPI\_transmitData32}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ data)}
+\DoxyCodeLine{01247\ \{}
+\DoxyCodeLine{01248\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>TXDATA\ =\ data;}
+\DoxyCodeLine{01249\ \}}
+\DoxyCodeLine{01250\ }
+\DoxyCodeLine{01267\ \_\_STATIC\_INLINE\ uint8\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga723d26817aa96ca229d1c779190bab13}{DL\_SPI\_receiveData8}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01268\ \{}
+\DoxyCodeLine{01269\ \ \ \ \ \textcolor{keywordflow}{return}\ ((uint8\_t)(unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>RXDATA));}
+\DoxyCodeLine{01270\ \}}
+\DoxyCodeLine{01271\ }
+\DoxyCodeLine{01288\ \_\_STATIC\_INLINE\ uint16\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga7c366378d664e22b5a8d85a41db9453e}{DL\_SPI\_receiveData16}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01289\ \{}
+\DoxyCodeLine{01290\ \ \ \ \ \textcolor{keywordflow}{return}\ ((uint16\_t)(unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>RXDATA));}
+\DoxyCodeLine{01291\ \}}
+\DoxyCodeLine{01292\ }
+\DoxyCodeLine{01312\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gaba17c9cce68992fcb518ad317d00beaa}{DL\_SPI\_receiveData32}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01313\ \{}
+\DoxyCodeLine{01314\ \ \ \ \ \textcolor{keywordflow}{return}\ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>RXDATA;}
+\DoxyCodeLine{01315\ \}}
+\DoxyCodeLine{01316\ }
+\DoxyCodeLine{01325\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gad2732e5707595a11552c33263fd13a0f}{DL\_SPI\_enableInterrupt}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{01326\ \{}
+\DoxyCodeLine{01327\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CPU\_INT.IMASK\ |=\ interruptMask;}
+\DoxyCodeLine{01328\ \}}
+\DoxyCodeLine{01329\ }
+\DoxyCodeLine{01338\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gad8814fe41646285ca3a52462542123a3}{DL\_SPI\_disableInterrupt}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{01339\ \{}
+\DoxyCodeLine{01340\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CPU\_INT.IMASK\ \&=\ \string~(interruptMask);}
+\DoxyCodeLine{01341\ \}}
+\DoxyCodeLine{01342\ }
+\DoxyCodeLine{01355\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gabc995131a53c24a3092e06b77b8887aa}{DL\_SPI\_getEnabledInterrupts}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{01356\ \{}
+\DoxyCodeLine{01357\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CPU\_INT.IMASK\ \&\ interruptMask);}
+\DoxyCodeLine{01358\ \}}
+\DoxyCodeLine{01359\ }
+\DoxyCodeLine{01377\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga3c4cbca5adf11a2e4cfd21a3c30b11df}{DL\_SPI\_getEnabledInterruptStatus}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{01378\ \{}
+\DoxyCodeLine{01379\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CPU\_INT.MIS\ \&\ interruptMask);}
+\DoxyCodeLine{01380\ \}}
+\DoxyCodeLine{01381\ }
+\DoxyCodeLine{01397\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga77199c0ebdcb96d5a17a53601622ca41}{DL\_SPI\_getRawInterruptStatus}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{01398\ \{}
+\DoxyCodeLine{01399\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CPU\_INT.RIS\ \&\ interruptMask);}
+\DoxyCodeLine{01400\ \}}
+\DoxyCodeLine{01401\ }
+\DoxyCodeLine{01414\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga2856971e4f44c549983e6358d0fde683}{DL\_SPI\_IIDX}}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga3ca607fba809ce66af8e948383e74201}{DL\_SPI\_getPendingInterrupt}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01415\ \{}
+\DoxyCodeLine{01416\ \ \ \ \ \textcolor{keywordflow}{return}\ ((\mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga2856971e4f44c549983e6358d0fde683}{DL\_SPI\_IIDX}})unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CPU\_INT.IIDX);}
+\DoxyCodeLine{01417\ \}}
+\DoxyCodeLine{01418\ }
+\DoxyCodeLine{01427\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga0a2d360f9ccd72385875ee7844593eb5}{DL\_SPI\_clearInterruptStatus}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{01428\ \{}
+\DoxyCodeLine{01429\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>CPU\_INT.ICLR\ =\ interruptMask;}
+\DoxyCodeLine{01430\ \}}
+\DoxyCodeLine{01431\ }
+\DoxyCodeLine{01447\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga691d315f90350e0ff8f35001399badfc}{DL\_SPI\_transmitDataBlocking8}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint8\_t\ data);}
+\DoxyCodeLine{01448\ }
+\DoxyCodeLine{01464\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga62f03066c7d911d4932d350526a6777d}{DL\_SPI\_transmitDataBlocking16}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint16\_t\ data);}
+\DoxyCodeLine{01465\ }
+\DoxyCodeLine{01483\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gaa23b5ad9d6cd41c493b079cb938a3a7e}{DL\_SPI\_transmitDataBlocking32}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ data);}
+\DoxyCodeLine{01484\ }
+\DoxyCodeLine{01501\ uint8\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga46a331c1140686c14f52eb6e0291c72c}{DL\_SPI\_receiveDataBlocking8}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm);}
+\DoxyCodeLine{01502\ }
+\DoxyCodeLine{01519\ uint16\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gad813316132ba5a82b90035eaa264f49d}{DL\_SPI\_receiveDataBlocking16}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm);}
+\DoxyCodeLine{01520\ }
+\DoxyCodeLine{01540\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga261f9b68fe26fad7762091e61f423ba7}{DL\_SPI\_receiveDataBlocking32}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm);}
+\DoxyCodeLine{01541\ }
+\DoxyCodeLine{01562\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gad1066c6eabe8d9331d0379ef6b1d12c7}{DL\_SPI\_transmitDataCheck8}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint8\_t\ data);}
+\DoxyCodeLine{01563\ }
+\DoxyCodeLine{01584\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga8dcd536ec0060f9e7de21a4b225bf8cc}{DL\_SPI\_transmitDataCheck16}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint16\_t\ data);}
+\DoxyCodeLine{01585\ }
+\DoxyCodeLine{01608\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga5750088e7f17bb8375c82713ebd63b60}{DL\_SPI\_transmitDataCheck32}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ data);}
+\DoxyCodeLine{01609\ }
+\DoxyCodeLine{01630\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga9fef16dafb64461e60c78857471b5886}{DL\_SPI\_receiveDataCheck8}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint8\_t\ *buffer);}
+\DoxyCodeLine{01631\ }
+\DoxyCodeLine{01652\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga7b0036b848958bd591e56e1518f8a2b2}{DL\_SPI\_receiveDataCheck16}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint16\_t\ *buffer);}
+\DoxyCodeLine{01653\ }
+\DoxyCodeLine{01675\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gad16fe1ea0dd1d6970125e93a7371922b}{DL\_SPI\_receiveDataCheck32}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ *buffer);}
+\DoxyCodeLine{01676\ }
+\DoxyCodeLine{01686\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gadfff01079ca055cf8f20dcbe75b698bc}{DL\_SPI\_drainRXFIFO8}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint8\_t\ *buffer,\ uint32\_t\ maxCount);}
+\DoxyCodeLine{01687\ }
+\DoxyCodeLine{01697\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga02a26689cd3be15ecf191ea52660b27c}{DL\_SPI\_drainRXFIFO16}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint16\_t\ *buffer,\ uint32\_t\ maxCount);}
+\DoxyCodeLine{01698\ }
+\DoxyCodeLine{01712\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gae9c3d58bdcfeabe2cbb3af0032d03d57}{DL\_SPI\_drainRXFIFO32}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ *buffer,\ uint32\_t\ maxCount);}
+\DoxyCodeLine{01713\ }
+\DoxyCodeLine{01726\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gae5b64795a56e6110cf55ac2bff66063d}{DL\_SPI\_fillTXFIFO8}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint8\_t\ *buffer,\ uint32\_t\ count);}
+\DoxyCodeLine{01727\ }
+\DoxyCodeLine{01740\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gaf5386765806c75a0ab31ca3b98774d99}{DL\_SPI\_fillTXFIFO16}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint16\_t\ *buffer,\ uint32\_t\ count);}
+\DoxyCodeLine{01741\ }
+\DoxyCodeLine{01757\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gae4da4b99294e5f3a03b6f161c3a4535f}{DL\_SPI\_fillTXFIFO32}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ *buffer,\ uint32\_t\ count);}
+\DoxyCodeLine{01758\ }
+\DoxyCodeLine{01774\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gab4f67189f0c3c3d80c0efcc714be3d8a}{DL\_SPI\_enableDMAReceiveEvent}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ interrupt)}
+\DoxyCodeLine{01775\ \{}
+\DoxyCodeLine{01776\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>DMA\_TRIG\_RX.IMASK\ =\ interrupt;}
+\DoxyCodeLine{01777\ \}}
+\DoxyCodeLine{01778\ }
+\DoxyCodeLine{01792\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga74b5d9455923b66eb44494da95a89250}{DL\_SPI\_enableDMATransmitEvent}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01793\ \{}
+\DoxyCodeLine{01794\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>DMA\_TRIG\_TX.IMASK\ =\ UNICOMMSPI\_DMA\_TRIG\_TX\_IMASK\_TX\_SET;}
+\DoxyCodeLine{01795\ \}}
+\DoxyCodeLine{01796\ }
+\DoxyCodeLine{01810\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga2a497c9e4fe2c9465fe44601ab9c0481}{DL\_SPI\_disableDMAReceiveEvent}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ interrupt)}
+\DoxyCodeLine{01811\ \{}
+\DoxyCodeLine{01812\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>DMA\_TRIG\_RX.IMASK\ \&=\ \string~(interrupt);}
+\DoxyCodeLine{01813\ \}}
+\DoxyCodeLine{01814\ }
+\DoxyCodeLine{01828\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga975b68f2f84536ff77095e301f9f1620}{DL\_SPI\_disableDMATransmitEvent}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01829\ \{}
+\DoxyCodeLine{01830\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>DMA\_TRIG\_TX.IMASK\ =\ UNICOMMSPI\_DMA\_TRIG\_TX\_IMASK\_TX\_CLR;}
+\DoxyCodeLine{01831\ \}}
+\DoxyCodeLine{01832\ }
+\DoxyCodeLine{01850\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga0e4d196f72226e17d8864e336b78f3b4}{DL\_SPI\_getEnabledDMAReceiveEvent}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{01851\ \{}
+\DoxyCodeLine{01852\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>DMA\_TRIG\_RX.IMASK\ \&\ interruptMask);}
+\DoxyCodeLine{01853\ \}}
+\DoxyCodeLine{01854\ }
+\DoxyCodeLine{01868\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga542b61802a174ea7d0338ba2880b3e57}{DL\_SPI\_getEnabledDMATransmitEvent}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01869\ \{}
+\DoxyCodeLine{01870\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>DMA\_TRIG\_TX.IMASK\ \&\ UNICOMMSPI\_DMA\_TRIG\_TX\_IMASK\_TX\_MASK);}
+\DoxyCodeLine{01871\ \}}
+\DoxyCodeLine{01872\ }
+\DoxyCodeLine{01894\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga231fe7009028b6b1e77df4b2a9cfa7de}{DL\_SPI\_getEnabledDMAReceiveEventStatus}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{01895\ \{}
+\DoxyCodeLine{01896\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>DMA\_TRIG\_RX.MIS\ \&\ interruptMask);}
+\DoxyCodeLine{01897\ \}}
+\DoxyCodeLine{01898\ }
+\DoxyCodeLine{01916\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gac1b57b6449b9c9a6dc2447264d537e12}{DL\_SPI\_getEnabledDMATransmitEventStatus}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01917\ \{}
+\DoxyCodeLine{01918\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>DMA\_TRIG\_TX.MIS\ \&\ UNICOMMSPI\_DMA\_TRIG\_TX\_MIS\_TX\_MASK);}
+\DoxyCodeLine{01919\ \}}
+\DoxyCodeLine{01920\ }
+\DoxyCodeLine{01938\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga70cfd0bd517d075cd3dc196695b7b592}{DL\_SPI\_getRawDMAReceiveEventStatus}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{01939\ \{}
+\DoxyCodeLine{01940\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>DMA\_TRIG\_RX.RIS\ \&\ interruptMask);}
+\DoxyCodeLine{01941\ \}}
+\DoxyCodeLine{01942\ }
+\DoxyCodeLine{01958\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gab82b118aaf5593ccc4ae5dd03b54f6bc}{DL\_SPI\_getRawDMATransmitEventStatus}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01959\ \{}
+\DoxyCodeLine{01960\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a18a258ffe8a8e1ef6271a74c55be1502}{spi}}-\/>DMA\_TRIG\_TX.RIS\ \&\ UNICOMMSPI\_DMA\_TRIG\_TX\_RIS\_TX\_MASK);}
+\DoxyCodeLine{01961\ \}}
+\DoxyCodeLine{01962\ }
+\DoxyCodeLine{01980\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_ga3774e9ab7c3657b52bf45fe0e6ed17e9}{DL\_SPI\_saveConfiguration}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{structDL__SPI__backupConfig}{DL\_SPI\_backupConfig}}\ *ptr);}
+\DoxyCodeLine{01981\ }
+\DoxyCodeLine{01999\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMSPI__AM13E230X_gaaeda27d9a619631d32018acd9270608c}{DL\_SPI\_restoreConfiguration}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{structDL__SPI__backupConfig}{DL\_SPI\_backupConfig}}\ *ptr);}
+\DoxyCodeLine{02000\ }
+\DoxyCodeLine{02001\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{02002\ \}}
+\DoxyCodeLine{02003\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{02004\ }
+\DoxyCodeLine{02005\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DL\_UNICOMMSPI\_H*/}\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

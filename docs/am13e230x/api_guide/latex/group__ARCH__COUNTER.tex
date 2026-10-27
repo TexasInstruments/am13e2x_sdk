@@ -1,0 +1,221 @@
+\doxysubsection{CPU Architecture Counter API}
+\hypertarget{group__ARCH__COUNTER}{}\label{group__ARCH__COUNTER}\index{CPU Architecture Counter API@{CPU Architecture Counter API}}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{group__ARCH__COUNTER_ga5aa4958bae42daf53a0c8635a81c42b4}{Arch\+\_\+\+Counter\+\_\+\+Init}} (void)
+\begin{DoxyCompactList}\small\item\em Initialize the cycle counter. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__ARCH__COUNTER_gaa502d721ef3411cfaed625fe5f188587}{Arch\+\_\+\+Counter\+\_\+\+Reset}} (void)
+\begin{DoxyCompactList}\small\item\em Reset the cycle counter value. \end{DoxyCompactList}\item 
+uint32\+\_\+t \mbox{\hyperlink{group__ARCH__COUNTER_ga42a7edc8411dc556b11a5a37389c29b9}{Arch\+\_\+\+Counter\+\_\+\+Read32}} (void)
+\begin{DoxyCompactList}\small\item\em Read the current cycle counter value. \end{DoxyCompactList}\item 
+uint64\+\_\+t \mbox{\hyperlink{group__ARCH__COUNTER_gaa1dd4e866c4f914132a4a6097eada043}{Arch\+\_\+\+Counter\+\_\+\+Read64}} (void)
+\begin{DoxyCompactList}\small\item\em Read the 64-\/bit current cycle counter value. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__COMPILER__TYPES_ga4c744b37ed25289d025c28df65653b24}{LOCAL\+\_\+\+INLINE}} uint32\+\_\+t \mbox{\hyperlink{group__ARCH__COUNTER_ga66088ace5859daf1a3ca120a0893b407}{Arch\+\_\+\+Counter\+\_\+\+Calc\+Diff32}} (uint32\+\_\+t start\+Cycles, uint32\+\_\+t end\+Cycles)
+\begin{DoxyCompactList}\small\item\em Calculate the difference between two counter values. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__COMPILER__TYPES_ga4c744b37ed25289d025c28df65653b24}{LOCAL\+\_\+\+INLINE}} uint32\+\_\+t \mbox{\hyperlink{group__ARCH__COUNTER_gaadc372ae71727425dcc47fc099bdd423}{Arch\+\_\+\+Counter\+\_\+\+Usec\+To\+Cycles}} (uint32\+\_\+t usec)
+\begin{DoxyCompactList}\small\item\em Convert microseconds to CPU cycles. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__COMPILER__TYPES_ga4c744b37ed25289d025c28df65653b24}{LOCAL\+\_\+\+INLINE}} uint32\+\_\+t \mbox{\hyperlink{group__ARCH__COUNTER_gaf04c78a435aece7d799ddf766395f43f}{Arch\+\_\+\+Counter\+\_\+\+Msec\+To\+Cycles}} (uint32\+\_\+t msec)
+\begin{DoxyCompactList}\small\item\em Convert milliseconds to CPU cycles. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+This includes APIs for initializing, reading, and managing a CPU cycle counter. The cycle counter is typically used for timing and profiling purposes.
+
+Notes,
+\begin{DoxyItemize}
+\item \doxylink{group__ARCH__COUNTER_ga5aa4958bae42daf53a0c8635a81c42b4}{Arch\+\_\+\+Counter\+\_\+\+Init} must be called once before using other APIs in this module. This enables and start the CPU cycle counter (free-\/running).
+\item The cycle counter is a free-\/running counter that increments with each CPU clock cycle.
+\item The counter is typically a 32-\/bit register that wraps around to zero upon reaching its maximum value.
+\begin{DoxyItemize}
+\item For a CPU running at 200MHz, the 32-\/bit counter will overflow in about 21.\+5 seconds, whereas for a CPU running at 1GHz, it will overflow in about 4.\+3 seconds.
+\item This should be good enough for most timing and profiling use cases.
+\end{DoxyItemize}
+\item \doxylink{group__ARCH__COUNTER_ga42a7edc8411dc556b11a5a37389c29b9}{Arch\+\_\+\+Counter\+\_\+\+Read32} reads the current value of the cycle counter.
+\item \doxylink{group__ARCH__COUNTER_ga66088ace5859daf1a3ca120a0893b407}{Arch\+\_\+\+Counter\+\_\+\+Calc\+Diff32} computes the difference between two counter values, correctly handling counter rollover.
+\item \begin{DoxyNote}{Note}
+For most use cases, simply reading the counter with \doxylink{group__ARCH__COUNTER_ga42a7edc8411dc556b11a5a37389c29b9}{Arch\+\_\+\+Counter\+\_\+\+Read32} and using the utility function \doxylink{group__ARCH__COUNTER_ga66088ace5859daf1a3ca120a0893b407}{Arch\+\_\+\+Counter\+\_\+\+Calc\+Diff32} is recommended, as it correctly handles a single overflow. Reset API \doxylink{group__ARCH__COUNTER_gaa502d721ef3411cfaed625fe5f188587}{Arch\+\_\+\+Counter\+\_\+\+Reset} should be used only if absolutely necessary.
+\end{DoxyNote}
+
+\item For examples, a typical profiling use-\/case would look like\+:-\/
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{uint32\_t\ startCycles,\ endCycles,\ diffCycles;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\mbox{\hyperlink{group__ARCH__COUNTER_ga5aa4958bae42daf53a0c8635a81c42b4}{Arch\_Counter\_Init}}();\ \ \ \ \textcolor{comment}{//\ Call\ once\ at\ the\ start\ of\ application,\ typically\ part\ of\ Device\_init()}}
+\DoxyCodeLine{}
+\DoxyCodeLine{startCycles\ =\ \mbox{\hyperlink{group__ARCH__COUNTER_ga42a7edc8411dc556b11a5a37389c29b9}{Arch\_Counter\_Read32}}();}
+\DoxyCodeLine{do\_something();\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Code\ section\ to\ be\ profiled}}
+\DoxyCodeLine{endCycles\ =\ \mbox{\hyperlink{group__ARCH__COUNTER_ga42a7edc8411dc556b11a5a37389c29b9}{Arch\_Counter\_Read32}}();}
+\DoxyCodeLine{}
+\DoxyCodeLine{diffCycles\ =\ \mbox{\hyperlink{group__ARCH__COUNTER_ga66088ace5859daf1a3ca120a0893b407}{Arch\_Counter\_CalcDiff32}}(startCycles,\ endCycles);}
+\DoxyCodeLine{}
+\DoxyCodeLine{printf(\textcolor{stringliteral}{"{}do\_something()\ took\ \%u\ cycles\(\backslash\)n"{}},\ diffCycles);}
+
+\end{DoxyCode}
+
+\end{DoxyItemize}
+
+{\bfseries{CPU architecture specific notes,}}
+
+
+\begin{DoxyItemize}
+\item {\itshape C29},
+\begin{DoxyItemize}
+\item Uses Embedded Real-\/time Analysis and Diagnostic (ERAD) -\/ System Event Counter (SEC).
+\item \doxylink{group__ARCH__COUNTER_ga5aa4958bae42daf53a0c8635a81c42b4}{Arch\+\_\+\+Counter\+\_\+\+Init} claims SEC unit ownership and enables the cycle counter in free-\/running mode.
+\item \doxylink{group__ARCH__COUNTER_gaa1dd4e866c4f914132a4a6097eada043}{Arch\+\_\+\+Counter\+\_\+\+Read64} is not supported.
+\end{DoxyItemize}
+\item {\bfseries{R52}},
+\begin{DoxyItemize}
+\item Uses Performance Monitor Unit (PMU) -\/ Cycle Counter
+\item \doxylink{group__ARCH__COUNTER_ga5aa4958bae42daf53a0c8635a81c42b4}{Arch\+\_\+\+Counter\+\_\+\+Init} enables user mode access to PMU registers, enables the PMU and the cycle counter.
+\item Following APIs should be used only from a privileged mode. This is due to access restrictions in User mode to read/modify various system registers.
+\begin{DoxyItemize}
+\item \doxylink{group__ARCH__COUNTER_ga5aa4958bae42daf53a0c8635a81c42b4}{Arch\+\_\+\+Counter\+\_\+\+Init}
+\item \doxylink{group__ARCH__COUNTER_gaa502d721ef3411cfaed625fe5f188587}{Arch\+\_\+\+Counter\+\_\+\+Reset}
+\end{DoxyItemize}
+\end{DoxyItemize}
+\item {\bfseries{M33}},
+\begin{DoxyItemize}
+\item Uses Data Watchpoint and Trace (DWT) unit -\/ Cycle Count.
+\item \doxylink{group__ARCH__COUNTER_ga5aa4958bae42daf53a0c8635a81c42b4}{Arch\+\_\+\+Counter\+\_\+\+Init} enables trace (global enable for DWT) and the DWT cycle counter.
+\item \doxylink{group__ARCH__COUNTER_gaa1dd4e866c4f914132a4a6097eada043}{Arch\+\_\+\+Counter\+\_\+\+Read64} is not supported.
+\begin{DoxyItemize}
+\item Usage of the APIs will cause linking errors.
+\end{DoxyItemize}
+\item All APIs should be used only from privileged mode.
+\begin{DoxyItemize}
+\item This is due to DWT and Core\+Debug registers usage constraints -\/ Privileged access only. 
+\end{DoxyItemize}
+\end{DoxyItemize}
+\end{DoxyItemize}
+
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__ARCH__COUNTER_ga66088ace5859daf1a3ca120a0893b407}\index{CPU Architecture Counter API@{CPU Architecture Counter API}!Arch\_Counter\_CalcDiff32@{Arch\_Counter\_CalcDiff32}}
+\index{Arch\_Counter\_CalcDiff32@{Arch\_Counter\_CalcDiff32}!CPU Architecture Counter API@{CPU Architecture Counter API}}
+\doxysubsubsubsection{\texorpdfstring{Arch\_Counter\_CalcDiff32()}{Arch\_Counter\_CalcDiff32()}}
+{\footnotesize\ttfamily \label{group__ARCH__COUNTER_ga66088ace5859daf1a3ca120a0893b407} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__COMPILER__TYPES_ga4c744b37ed25289d025c28df65653b24}{LOCAL\+\_\+\+INLINE}} uint32\+\_\+t Arch\+\_\+\+Counter\+\_\+\+Calc\+Diff32 (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{start\+Cycles}{, }\item[{uint32\+\_\+t}]{end\+Cycles}{}\end{DoxyParamCaption})}
+
+
+
+Calculate the difference between two counter values. 
+
+This computes difference between two counter values, handling counter rollover.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em start\+Cycles} & Start counter value \\
+\hline
+\mbox{\texttt{ in}}  & {\em end\+Cycles} & End counter value\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Difference between start and end counter values 
+\end{DoxyReturn}
+\Hypertarget{group__ARCH__COUNTER_ga5aa4958bae42daf53a0c8635a81c42b4}\index{CPU Architecture Counter API@{CPU Architecture Counter API}!Arch\_Counter\_Init@{Arch\_Counter\_Init}}
+\index{Arch\_Counter\_Init@{Arch\_Counter\_Init}!CPU Architecture Counter API@{CPU Architecture Counter API}}
+\doxysubsubsubsection{\texorpdfstring{Arch\_Counter\_Init()}{Arch\_Counter\_Init()}}
+{\footnotesize\ttfamily \label{group__ARCH__COUNTER_ga5aa4958bae42daf53a0c8635a81c42b4} 
+void Arch\+\_\+\+Counter\+\_\+\+Init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initialize the cycle counter. 
+
+\begin{DoxyNote}{Note}
+Some CPUs will have access restrictions with the execution mode. Refer CPU specific notes for details. 
+\end{DoxyNote}
+\Hypertarget{group__ARCH__COUNTER_gaf04c78a435aece7d799ddf766395f43f}\index{CPU Architecture Counter API@{CPU Architecture Counter API}!Arch\_Counter\_MsecToCycles@{Arch\_Counter\_MsecToCycles}}
+\index{Arch\_Counter\_MsecToCycles@{Arch\_Counter\_MsecToCycles}!CPU Architecture Counter API@{CPU Architecture Counter API}}
+\doxysubsubsubsection{\texorpdfstring{Arch\_Counter\_MsecToCycles()}{Arch\_Counter\_MsecToCycles()}}
+{\footnotesize\ttfamily \label{group__ARCH__COUNTER_gaf04c78a435aece7d799ddf766395f43f} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__COMPILER__TYPES_ga4c744b37ed25289d025c28df65653b24}{LOCAL\+\_\+\+INLINE}} uint32\+\_\+t Arch\+\_\+\+Counter\+\_\+\+Msec\+To\+Cycles (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{msec}{}\end{DoxyParamCaption})}
+
+
+
+Convert milliseconds to CPU cycles. 
+
+This function converts a time value in milliseconds to the equivalent number of CPU cycles based on the CPU frequency value set in arch\+\_\+cpu\+\_\+cfg.\+h.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em msec} & Time value in milliseconds\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of CPU cycles equivalent to the given milliseconds. Returns 0 if ARCH\+\_\+\+CPU\+\_\+\+CFG\+\_\+\+FREQ\+\_\+\+HZ is not defined. 
+\end{DoxyReturn}
+\Hypertarget{group__ARCH__COUNTER_ga42a7edc8411dc556b11a5a37389c29b9}\index{CPU Architecture Counter API@{CPU Architecture Counter API}!Arch\_Counter\_Read32@{Arch\_Counter\_Read32}}
+\index{Arch\_Counter\_Read32@{Arch\_Counter\_Read32}!CPU Architecture Counter API@{CPU Architecture Counter API}}
+\doxysubsubsubsection{\texorpdfstring{Arch\_Counter\_Read32()}{Arch\_Counter\_Read32()}}
+{\footnotesize\ttfamily \label{group__ARCH__COUNTER_ga42a7edc8411dc556b11a5a37389c29b9} 
+uint32\+\_\+t Arch\+\_\+\+Counter\+\_\+\+Read32 (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Read the current cycle counter value. 
+
+\begin{DoxyPrecond}{Precondition}
+\doxylink{group__ARCH__COUNTER_ga5aa4958bae42daf53a0c8635a81c42b4}{Arch\+\_\+\+Counter\+\_\+\+Init} must be called before this API.
+\end{DoxyPrecond}
+\begin{DoxyNote}{Note}
+Some CPUs will have access restrictions with the execution mode. Refer CPU specific notes for details.
+\end{DoxyNote}
+\begin{DoxyReturn}{Returns}
+Current cycle count 
+\end{DoxyReturn}
+\Hypertarget{group__ARCH__COUNTER_gaa1dd4e866c4f914132a4a6097eada043}\index{CPU Architecture Counter API@{CPU Architecture Counter API}!Arch\_Counter\_Read64@{Arch\_Counter\_Read64}}
+\index{Arch\_Counter\_Read64@{Arch\_Counter\_Read64}!CPU Architecture Counter API@{CPU Architecture Counter API}}
+\doxysubsubsubsection{\texorpdfstring{Arch\_Counter\_Read64()}{Arch\_Counter\_Read64()}}
+{\footnotesize\ttfamily \label{group__ARCH__COUNTER_gaa1dd4e866c4f914132a4a6097eada043} 
+uint64\+\_\+t Arch\+\_\+\+Counter\+\_\+\+Read64 (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Read the 64-\/bit current cycle counter value. 
+
+\begin{DoxyPrecond}{Precondition}
+\doxylink{group__ARCH__COUNTER_ga5aa4958bae42daf53a0c8635a81c42b4}{Arch\+\_\+\+Counter\+\_\+\+Init} must be called before this API.
+\end{DoxyPrecond}
+\begin{DoxyNote}{Note}
+Some CPUs may not support this. Refer CPU specific notes for details.
+\end{DoxyNote}
+\begin{DoxyReturn}{Returns}
+Current cycle count 
+\end{DoxyReturn}
+\Hypertarget{group__ARCH__COUNTER_gaa502d721ef3411cfaed625fe5f188587}\index{CPU Architecture Counter API@{CPU Architecture Counter API}!Arch\_Counter\_Reset@{Arch\_Counter\_Reset}}
+\index{Arch\_Counter\_Reset@{Arch\_Counter\_Reset}!CPU Architecture Counter API@{CPU Architecture Counter API}}
+\doxysubsubsubsection{\texorpdfstring{Arch\_Counter\_Reset()}{Arch\_Counter\_Reset()}}
+{\footnotesize\ttfamily \label{group__ARCH__COUNTER_gaa502d721ef3411cfaed625fe5f188587} 
+void Arch\+\_\+\+Counter\+\_\+\+Reset (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Reset the cycle counter value. 
+
+\begin{DoxyNote}{Note}
+Some CPUs will have access restrictions with the execution mode. Refer CPU specific notes for details. 
+\end{DoxyNote}
+\Hypertarget{group__ARCH__COUNTER_gaadc372ae71727425dcc47fc099bdd423}\index{CPU Architecture Counter API@{CPU Architecture Counter API}!Arch\_Counter\_UsecToCycles@{Arch\_Counter\_UsecToCycles}}
+\index{Arch\_Counter\_UsecToCycles@{Arch\_Counter\_UsecToCycles}!CPU Architecture Counter API@{CPU Architecture Counter API}}
+\doxysubsubsubsection{\texorpdfstring{Arch\_Counter\_UsecToCycles()}{Arch\_Counter\_UsecToCycles()}}
+{\footnotesize\ttfamily \label{group__ARCH__COUNTER_gaadc372ae71727425dcc47fc099bdd423} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__COMPILER__TYPES_ga4c744b37ed25289d025c28df65653b24}{LOCAL\+\_\+\+INLINE}} uint32\+\_\+t Arch\+\_\+\+Counter\+\_\+\+Usec\+To\+Cycles (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{usec}{}\end{DoxyParamCaption})}
+
+
+
+Convert microseconds to CPU cycles. 
+
+This function converts a time value in microseconds to the equivalent number of CPU cycles based on the CPU frequency value set in arch\+\_\+cpu\+\_\+cfg.\+h.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em usec} & Time value in microseconds\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of CPU cycles equivalent to the given microseconds. Returns 0 if ARCH\+\_\+\+CPU\+\_\+\+CFG\+\_\+\+FREQ\+\_\+\+HZ is not defined. 
+\end{DoxyReturn}

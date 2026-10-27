@@ -1,0 +1,75 @@
+/*
+ * Copyright (c) 2025, Texas Instruments Incorporated
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ *
+ * *  Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ * *  Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * *  Neither the name of Texas Instruments Incorporated nor the names of
+ *    its contributors may be used to endorse or promote products derived
+ *    from this software without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+ * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+ * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+ * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#include "aes_common_dma.h"
+
+/* ========================================================================== */
+/*                 ECB Mode Test Vectors (NIST SP 800-38A)                    */
+/* ========================================================================== */
+
+static uint8_t App_Aes_Ecb_Key[APP_AES_KEY_SIZE_BYTES] __attribute__((aligned(16))) = {
+    0x60, 0x3d, 0xeb, 0x10, 0x15, 0xca, 0x71, 0xbe, 0x2b, 0x73, 0xae, 0xf0, 0x85, 0x7d, 0x77, 0x81,
+    0x1f, 0x35, 0x2c, 0x07, 0x3b, 0x61, 0x08, 0xd7, 0x2d, 0x98, 0x10, 0xa3, 0x09, 0x14, 0xdf, 0xf4};
+
+static uint8_t App_Aes_Ecb_Plaintext[APP_AES_TOTAL_SIZE_BYTES] __attribute__((aligned(16))) = {
+    0x6b, 0xc1, 0xbe, 0xe2, 0x2e, 0x40, 0x9f, 0x96, 0xe9, 0x3d, 0x7e, 0x11, 0x73, 0x93, 0x17, 0x2a,
+    0xae, 0x2d, 0x8a, 0x57, 0x1e, 0x03, 0xac, 0x9c, 0x9e, 0xb7, 0x6f, 0xac, 0x45, 0xaf, 0x8e, 0x51,
+    0x30, 0xc8, 0x1c, 0x46, 0xa3, 0x5c, 0xe4, 0x11, 0xe5, 0xfb, 0xc1, 0x19, 0x1a, 0x0a, 0x52, 0xef,
+    0xf6, 0x9f, 0x24, 0x45, 0xdf, 0x4f, 0x9b, 0x17, 0xad, 0x2b, 0x41, 0x7b, 0xe6, 0x6c, 0x37, 0x10};
+
+static const uint8_t App_Aes_Ecb_GoldenCiphertext[APP_AES_TOTAL_SIZE_BYTES] = {
+    0xf3, 0xee, 0xd1, 0xbd, 0xb5, 0xd2, 0xa0, 0x3c, 0x06, 0x4b, 0x5a, 0x7e, 0x3d, 0xb1, 0x81, 0xf8,
+    0x59, 0x1c, 0xcb, 0x10, 0xd4, 0x10, 0xed, 0x26, 0xdc, 0x5b, 0xa7, 0x4a, 0x31, 0x36, 0x28, 0x70,
+    0xb6, 0xed, 0x21, 0xb9, 0x9c, 0xa6, 0xf4, 0xf9, 0xf1, 0x53, 0xe7, 0xb1, 0xbe, 0xaf, 0xed, 0x1d,
+    0x23, 0x30, 0x4b, 0x7a, 0x39, 0xf9, 0xf3, 0xff, 0x06, 0x7d, 0x8d, 0x8f, 0x9e, 0x24, 0xec, 0xc7};
+
+static uint8_t App_Aes_Ecb_Ciphertext[APP_AES_TOTAL_SIZE_BYTES] __attribute__((aligned(16)));
+static uint8_t App_Aes_Ecb_Decrypted[APP_AES_TOTAL_SIZE_BYTES] __attribute__((aligned(16)));
+
+/* ========================================================================== */
+/*                 Public Function Implementation                             */
+/* ========================================================================== */
+
+void App_Aes_TestEcbMode(void)
+{
+    LOG("Testing ECB Mode...\r\n");
+
+    /* Perform encryption using DMA */
+    App_Aes_ProcessBlocksDMA(DL_AES_MODE_ECB, DL_AES_DIR_ENCRYPT, App_Aes_Ecb_Key, NULL, App_Aes_Ecb_Plaintext,
+                             App_Aes_Ecb_Ciphertext);
+    App_Aes_VerifyResults(App_Aes_Ecb_GoldenCiphertext, App_Aes_Ecb_Ciphertext, "ECB", "Encryption");
+
+    /* Perform decryption using DMA */
+    App_Aes_ProcessBlocksDMA(DL_AES_MODE_ECB, DL_AES_DIR_DECRYPT, App_Aes_Ecb_Key, NULL, App_Aes_Ecb_Ciphertext,
+                             App_Aes_Ecb_Decrypted);
+    App_Aes_VerifyResults(App_Aes_Ecb_Plaintext, App_Aes_Ecb_Decrypted, "ECB", "Decryption");
+}

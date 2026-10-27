@@ -1,0 +1,121 @@
+\doxysection{arch\+\_\+interrupt.\+h}
+\hypertarget{arch__interrupt_8h_source}{}\label{arch__interrupt_8h_source}\index{arch\_interrupt.h@{arch\_interrupt.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ \ Copyright\ (C)\ 2025\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ \ are\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ \ \ \ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ \ \ \ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ \ \ \ distribution.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ \ \ \ its\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ \ "{}AS\ IS"{}\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *\ \ LIMITED\ TO,\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ \ A\ PARTICULAR\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ \ OWNER\ OR\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ \ SPECIAL,\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ \ LIMITED\ TO,\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ \ DATA,\ OR\ PROFITS;\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ \ THEORY\ OF\ LIABILITY,\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ \ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ \ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#ifndef\ ARCH\_INTERRUPT\_H}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#define\ ARCH\_INTERRUPT\_H}}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00128\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#include\ "{}stdint.h"{}}}
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#include\ "{}stdbool.h"{}}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00135\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Definitions\ and\ Macros\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00136\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\#define\ ARCH\_INTERRUPT\_ERROR\_NONE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (0)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#define\ ARCH\_INTERRUPT\_ERROR\_NOT\_INIT\ \ \ \ \ \ \ \ \ \ \ \ (1)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#define\ ARCH\_INTERRUPT\_ERROR\_INVALID\_INTR\_NUM\ \ \ \ (2)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\#define\ ARCH\_INTERRUPT\_ERROR\_INVALID\_PRIORITY\ \ \ \ (3)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\#define\ ARCH\_INTERRUPT\_ERROR\_INVALID\_HANDLER\ \ \ \ \ (4)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#define\ ARCH\_INTERRUPT\_ERROR\_UNSUPPORTED\_FEATURE\ (5)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#define\ ARCH\_INTERRUPT\_ERROR\_REGISTER\_FAILED\ \ \ \ \ (6)}}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#define\ ARCH\_INTERRUPT\_INVALID\_INTR\_NUM\ (0x5A5A5A5A)}}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00164\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00165\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Typedefs\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00166\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00172\ \textcolor{keyword}{typedef}\ void\ (*\mbox{\hyperlink{group__ARCH__INTERRUPT_ga8acfa16154d1c6c0e9f9c5d566d43de2}{Arch\_Interrupt\_HandlerType}})(void);}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00177\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00178\ \{}
+\DoxyCodeLine{00179\ \ \ \ \ \mbox{\hyperlink{group__ARCH__INTERRUPT_ggadfc342df7f215558ae09e8b203340871a6b158f690521470d221a11e6d35d084c}{ARCH\_INTERRUPT\_TYPE\_IRQ}},\ }
+\DoxyCodeLine{00180\ \ \ \ \ \mbox{\hyperlink{group__ARCH__INTERRUPT_ggadfc342df7f215558ae09e8b203340871acf535e754027c609b919428190230cd2}{ARCH\_INTERRUPT\_TYPE\_FIQ}},\ }
+\DoxyCodeLine{00181\ \}\ \mbox{\hyperlink{group__ARCH__INTERRUPT_gadfc342df7f215558ae09e8b203340871}{Arch\_Interrupt\_Type}};}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00183\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00184\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Functions\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00185\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00192\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__ARCH__INTERRUPT_gac0595e2c39f86a04c6dfe1e3d96295b0}{Arch\_Interrupt\_Init}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00201\ int32\_t\ \mbox{\hyperlink{group__ARCH__INTERRUPT_gaec6c50b2cb213dcd105f99b67ebe0a9f}{Arch\_Interrupt\_RegisterHandler}}(int32\_t\ intrNum,\ \mbox{\hyperlink{group__ARCH__INTERRUPT_ga8acfa16154d1c6c0e9f9c5d566d43de2}{Arch\_Interrupt\_HandlerType}}\ handler);}
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00210\ int32\_t\ \mbox{\hyperlink{group__ARCH__INTERRUPT_gadfcdf17897418dbf315156fcd8030409}{Arch\_Interrupt\_UnRegisterHandler}}(int32\_t\ intrNum);}
+\DoxyCodeLine{00211\ }
+\DoxyCodeLine{00219\ int32\_t\ \mbox{\hyperlink{group__ARCH__INTERRUPT_gafedbcfeb8c0db00ecbb87acac8c2d92f}{Arch\_Interrupt\_Enable}}(int32\_t\ intrNum);}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00228\ int32\_t\ \mbox{\hyperlink{group__ARCH__INTERRUPT_ga658128051d09ad87b5f3bfffd0e86179}{Arch\_Interrupt\_Disable}}(int32\_t\ intrNum);}
+\DoxyCodeLine{00229\ }
+\DoxyCodeLine{00237\ int32\_t\ \mbox{\hyperlink{group__ARCH__INTERRUPT_ga6108a97baf0c569040a0d1151240367c}{Arch\_Interrupt\_Clear}}(int32\_t\ intrNum);}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00244\ int32\_t\ \mbox{\hyperlink{group__ARCH__INTERRUPT_ga7fb624fdd7d28e3505ac404746ef4bbc}{Arch\_Interrupt\_SetPriority}}(int32\_t\ intrNum,\ uint32\_t\ priority);}
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00256\ int32\_t\ \mbox{\hyperlink{group__ARCH__INTERRUPT_ga6de9ee2ffd134336935c6d43ffa1b1f3}{Arch\_Interrupt\_SetTriggerType}}(int32\_t\ intrNum,\ \textcolor{keywordtype}{bool}\ isEdgeTriggered);}
+\DoxyCodeLine{00257\ }
+\DoxyCodeLine{00268\ int32\_t\ \mbox{\hyperlink{group__ARCH__INTERRUPT_ga54dcc6681260e4a7aa95b6ef6500cebb}{Arch\_Interrupt\_SetType}}(int32\_t\ intrNum,\ \mbox{\hyperlink{group__ARCH__INTERRUPT_gadfc342df7f215558ae09e8b203340871}{Arch\_Interrupt\_Type}}\ type);}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00275\ int32\_t\ \mbox{\hyperlink{group__ARCH__INTERRUPT_ga39c5036d4661e929294b98292bc8845f}{Arch\_Interrupt\_Trigger}}(int32\_t\ intrNum);}
+\DoxyCodeLine{00276\ }
+\DoxyCodeLine{00289\ int32\_t\ \mbox{\hyperlink{group__ARCH__INTERRUPT_ga97a60b88aaca83856b22e9a8272c5ad2}{Arch\_Interrupt\_SetPriorityMask}}(uint32\_t\ priority,\ uint32\_t*\ oldIntrPriorityMask);}
+\DoxyCodeLine{00290\ }
+\DoxyCodeLine{00300\ int32\_t\ \mbox{\hyperlink{group__ARCH__INTERRUPT_gadc2421f82fa55e17972d054ac55fa551}{Arch\_Interrupt\_RestorePriorityMask}}(uint32\_t\ oldIntrPriorityMask);}
+\DoxyCodeLine{00301\ }
+\DoxyCodeLine{00306\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__ARCH__INTERRUPT_ga3d0ca2e20cc4fd94fd01fb4091672226}{Arch\_Interrupt\_EnableAll}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00307\ }
+\DoxyCodeLine{00314\ uint32\_t\ \mbox{\hyperlink{group__ARCH__INTERRUPT_gab9ef9ac4bb3e877833dd617ad626b9f6}{Arch\_Interrupt\_DisableAll}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00315\ }
+\DoxyCodeLine{00323\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__ARCH__INTERRUPT_gad3890b754208d1196956c9f5b6a69e1d}{Arch\_Interrupt\_RestoreAll}}(uint32\_t\ key);}
+\DoxyCodeLine{00324\ }
+\DoxyCodeLine{00331\ uint32\_t\ \mbox{\hyperlink{group__ARCH__INTERRUPT_ga7be73c118a2a7dabab6faf3a96677102}{Arch\_Interrupt\_GetIrqNestingCnt}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00332\ }
+\DoxyCodeLine{00343\ int32\_t\ \mbox{\hyperlink{group__ARCH__INTERRUPT_ga559607ee2e011f3ba1b720f9d15ecc48}{Arch\_Interrupt\_GetActiveIrqNum}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00344\ }
+\DoxyCodeLine{00345\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00346\ \}}
+\DoxyCodeLine{00347\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00348\ }
+\DoxyCodeLine{00349\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ ARCH\_INTERRUPT\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00350\ }
+
+\end{DoxyCode}

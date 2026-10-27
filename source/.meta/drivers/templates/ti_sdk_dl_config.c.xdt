@@ -1,0 +1,100 @@
+% let common = system.getScript("/common")
+% let keys = common.getModuleKeys();
+
+/* `common.getTag("AUTO_GENERATED_FILE_HEADER")` */
+
+`common.getTag("LICENSE_TAG", "2024")`
+
+/*
+ *  ======== SYSCFG_DL_init ========
+ *  Perform any initialization needed before using any board APIs
+ */
+
+#include "ti_sdk_dl_config.h"
+
+SYSCONFIG_WEAK void SYSCFG_DL_init(void)
+{
+%   if(system.modules["/drivers/sysctl"]){
+%   /* Initialize Flash and set wait states */
+    SYSCFG_DL_FLASH_init();
+    SYSCFG_DL_SYSCTL_CLK_init();
+%   }
+    SYSCFG_DL_initPower();
+    SYSCFG_DL_Pinmux_init();
+% /* generate init calls in priority order */
+% /* loop over all modules in the current configuration */
+% for (let i = 0; i < keys.length; i++) {
+%       let mod = system.modules[keys[i]];
+%           if (mod.templates && mod.templates.configc && mod.templates.Call) {
+%           /* load its template and expand it with args */
+%           let gen = system.getTemplate(mod.templates.configc);
+%     /* ==== `mod.$name` initialization ==== */
+`_.trimEnd(gen(mod,"Call"))`
+%       }
+% }
+}
+
+% /* Init Power */
+SYSCONFIG_WEAK void SYSCFG_DL_initPower(void)
+{
+% let gpioList = common.getGpioList();
+% for (let gpio in gpioList) {
+    DL_GPIO_reset(`gpioList[gpio]`);
+% }
+
+% /* loop over all modules in the current configuration */
+% for (let i = 0; i < keys.length; i++) {
+%   let mod = system.modules[keys[i]];
+%        /* Reset template */
+%       if (mod.templates && mod.templates.configc && mod.templates.Reset) {
+%       /* load its template and expand it with args */
+%       let gen = system.getTemplate(mod.templates.configc);
+`_.trimEnd(gen(mod,"Reset"))`
+% } }
+
+% for (let gpio in gpioList) {
+    DL_GPIO_enablePower(`gpioList[gpio]`);
+% }
+
+% for (let i = 0; i < keys.length; i++) {
+%   let mod = system.modules[keys[i]];
+%        /* Power template */
+%       if (mod.templates && mod.templates.configc && mod.templates.Power) {
+%       /* load its template and expand it with args */
+%       let gen = system.getTemplate(mod.templates.configc);
+`_.trimEnd(gen(mod,"Power"))`
+% } }
+}
+
+% /* Init Pinmux */
+SYSCONFIG_WEAK void SYSCFG_DL_Pinmux_init(void)
+{
+% /* loop over all modules in the current configuration */
+% for (let i = 0; i < keys.length; i++) {
+%   let mod = system.modules[keys[i]];
+%        /* Pinmux template */
+%       if (mod.templates && mod.templates.configc && mod.templates.Pinmux) {
+%       /* load its template and expand it with args */
+%       let gen = system.getTemplate(mod.templates.configc);
+%       let genString = gen(mod,"Pinmux");
+%       /* Check if generating empty code */
+%       if (/\S/.test(genString)) {
+`genString`
+%       }
+%       }
+%  }
+%  // Analog pinmux. common for all analog IPs
+%  for(let pin of common.getAllocatedAnalogPins()) {
+    DL_GPIO_initPeripheralAnalogFunction(IOMUX_PINCM_`pin`);
+%   }
+}
+
+% for (let i = 0; i < keys.length; i++) {
+%   let mod = system.modules[keys[i]];
+%        /* Module-specific template */
+%       if (mod.templates && mod.templates.configc && mod.templates.Function) {
+%       /* load its template and expand it with args */
+%       let gen = system.getTemplate(mod.templates.configc);
+`gen(mod,"Function")`
+%       }
+% }

@@ -1,0 +1,63 @@
+%%{
+    let INPUTXBAR = args[0];
+    let content = args[1];
+
+    let instances = INPUTXBAR.$instances;
+    if (instances.length == 0) return;
+
+    switch(content){
+        case "Call":
+            printCall();
+            break;
+        case "Reset":
+            printReset();
+            break;
+        case "Power":
+            printPower();
+            break;
+        case "Pinmux":
+            printPinmux();
+            break;
+        case "Function":
+            printFunction();
+            break;
+        default:
+            /* do nothing */
+            return;
+            break;
+    }
+%%}
+% function printCall(){
+	SYSCFG_DL_INPUTXBAR_init();
+% }
+% function printReset(){
+	DL_SYSCTL_resetPeripheral(DL_SYSCTL_RESET_XBAR);
+% }
+% function printPower(){
+	DL_SYSCTL_enablePower(DL_SYSCTL_PWREN_XBAR);
+% }
+% function printPinmux(){
+% }
+% function printFunction(){
+SYSCONFIG_WEAK void	SYSCFG_DL_INPUTXBAR_init()
+{
+%	for (let i in instances) {
+%		let inst = instances[i];
+%		let src = inst.inputxbarGpio;
+%
+%		// inputxbarGpio name (in case a GPIO is selected as source) will be of format GPIO00_PA0. Param to be used is 0
+%		if (src.startsWith("GPIO")){
+%			src = src.split("_")[0].replace("GPIO","");
+%			if(src.startsWith("0")) src = src.slice(1);
+%}
+	DL_XBAR_setInputXBAR(`inst.inputxbarInput`, `src`);
+%}
+
+%	for (let i in instances) {
+%		let inst = instances[i];
+%		if(inst.inputxbarLock) {
+	DL_XBAR_lockInputXBAR(`inst.inputxbarInput`);
+%		}
+%}
+}
+% }

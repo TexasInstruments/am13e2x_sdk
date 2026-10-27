@@ -1,0 +1,38 @@
+% let Common = system.getScript("/common");
+%%{
+    let EQEP = args[0];
+    let content = args[1];
+
+    let instances = EQEP.$instances;
+    if (instances.length == 0) return;
+
+    switch(content) {
+        case "Define":
+            printDefine();
+            break;
+        case "Declare":
+            printDeclare();
+            break;
+        default:
+            /* do nothing */
+            return;
+    }
+%%}
+
+% function printDefine() {
+%   for (let inst of instances) {
+%       let name = inst.$name;
+%       let base = inst.eqepBase;
+%       let nameStr = "#define " + name
+/* Defines for `inst.$name` */
+`(nameStr + "_INST").padEnd(40, " ") + base.padStart(40," ")`
+`(nameStr + "_BASE").padEnd(40, " ") + (base + "_BASE").padStart(40," ")`
+%   }
+% } // printDefine
+%
+% function printDeclare() {
+%   for (let inst of instances) {
+%       let name = inst.$name
+void SYSCFG_DL_`name`_init(void);
+%   }
+% } // print declare

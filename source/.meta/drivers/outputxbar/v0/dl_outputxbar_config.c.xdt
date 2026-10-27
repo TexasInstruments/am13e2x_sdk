@@ -1,0 +1,76 @@
+%%{
+    let OUTPUTXBAR = args[0];
+    let content = args[1];
+
+    let instances = OUTPUTXBAR.$instances;
+    if (instances.length == 0) return;
+
+    switch(content){
+        case "Call":
+            printCall();
+            break;
+        case "Reset":
+            printReset();
+            break;
+        case "Power":
+            printPower();
+            break;
+        case "Pinmux":
+            printPinmux();
+            break;
+        case "Function":
+            printFunction();
+            break;
+        default:
+            /* do nothing */
+            return;
+            break;
+    }
+%%}
+% function printCall(){
+	SYSCFG_DL_OUTPUTXBAR_init();
+% }
+% function printReset(){
+% // Power and Reset is common for all XBAR. Add only if input xbar is not added
+%   if(!Object.keys(system.modules).includes("/drivers/inputxbar")) {
+	DL_SYSCTL_resetPeripheral(DL_SYSCTL_RESET_XBAR);
+%   }
+% }
+% function printPower(){
+% // Power and Reset is common for all XBAR. Add only if input xbar is not added
+%   if(!Object.keys(system.modules).includes("/drivers/inputxbar")) {
+	DL_SYSCTL_enablePower(DL_SYSCTL_PWREN_XBAR);
+%   }
+% }
+% function printPinmux(){
+%	for (let i in instances) {
+%		let inst = instances[i];
+%		let peripheral = inst.peripheral.$solution.peripheralName;
+%		let pin = inst.peripheral.outputXbarPin.$solution.devicePinName;
+    DL_GPIO_initPeripheralOutputFunction(IOMUX_PINCM_`pin`, IOMUX_`pin`_`peripheral`);
+%   }
+% }
+% function printFunction(){
+SYSCONFIG_WEAK void	SYSCFG_DL_OUTPUTXBAR_init()
+{
+%	for (let i in instances) {
+%		let inst = instances[i];
+%		for(let src of inst.sourceSignals) {
+    DL_XBAR_selectOutputXBARSource(DL_`inst.outputNum`, `src`);
+%       }
+%       if(inst.invertOutputBeforeLatch) {
+    DL_XBAR_invertOutputXBARSignalBeforeLatch(DL_`inst.outputNum`, true);
+%       }
+%       if(inst.latchMode) {
+    DL_XBAR_setOutputXBARLatchMode(DL_`inst.outputNum`, true);
+%       }
+%       if(inst.invertMode) {
+    DL_XBAR_invertOutputXBARSignal(DL_`inst.outputNum`, true);
+%       }
+
+%   }
+%   if(OUTPUTXBAR.$static.lockConfiguration) {
+    DL_XBAR_lockOutputXBAR();
+%   }
+}
+% }

@@ -1,0 +1,31 @@
+% let common = system.getScript("/common");
+%%{
+    let OUTPUTXBAR = args[0];
+    let content = args[1];
+
+    let instances = OUTPUTXBAR.$instances;
+    if (instances.length == 0) return;
+
+    switch(content) {
+        case "Define":
+            printDefine();
+            break;
+        case "Declare":
+            printDeclare();
+            break;
+        default:
+            /* do nothing */
+            return;
+    }
+%%}
+
+% function printDefine() {
+%   for (let inst of instances) {
+%       let nameStr = "#define " + inst.$name
+/* Defines for `inst.$name` */
+`nameStr.padEnd(40, " ") + inst.outputNum.padStart(40," ")`
+%   }
+% }
+% function printDeclare() {
+void SYSCFG_DL_OUTPUTXBAR_init(void);
+%}

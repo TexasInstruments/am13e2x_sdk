@@ -1,0 +1,394 @@
+# DCL PID Controller Functions
+
+**Module:** **[Digital Control Library (DCL)](group__DCL__API__MODULE.md)**
+
+ [More...](#detailed-description)
+
+## Structures
+
+|                | Name           |
+| -------------- | -------------- |
+| struct | **[DCL_PID_SPS](structDCL__PID__SPS.md)** <br>Defines [DCL_PID]() shadow parameter set used for updating controller parameter.  |
+
+## Types
+
+|                | Name           |
+| -------------- | -------------- |
+| typedef [_DCL_VOLATILE](group__DCL__API__COMMON.md#define--dcl-volatile) struct  | **[DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid)** <br>[DCL_PID]() object for storing PID specific parameters.  |
+
+## Functions
+
+|                | Name           |
+| -------------- | -------------- |
+| [_DCL_CODE_ACCESS](group__DCL__API__COMMON.md#define--dcl-code-access) void | **[DCL_resetPID](group__DCL__API__PID.md#function-dcl-resetpid)**([DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) * pid)<br>Resets PID internal storage data with interrupt protection.  |
+| [_DCL_CODE_ACCESS](group__DCL__API__COMMON.md#define--dcl-code-access) void | **[DCL_forceUpdatePID](group__DCL__API__PID.md#function-dcl-forceupdatepid)**([DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) * pid)<br>Loads PID tuning parameter from its SPS parameter without interrupt protection.  |
+| [_DCL_CODE_ACCESS](group__DCL__API__COMMON.md#define--dcl-code-access) void | **[DCL_updatePIDNoCheck](group__DCL__API__PID.md#function-dcl-updatepidnocheck)**([DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) * pid)<br>Loads PID tuning parameter from its SPS parameter with interrupt protection.  |
+| [_DCL_CODE_ACCESS](group__DCL__API__COMMON.md#define--dcl-code-access) bool | **[DCL_updatePID](group__DCL__API__PID.md#function-dcl-updatepid)**([DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) * pid)<br>A conditional update based on the update flag. If the update status is set, the function will update PID parameter from its SPS parameter and clear the status flag on completion.  |
+| [_DCL_CODE_ACCESS](group__DCL__API__COMMON.md#define--dcl-code-access) void | **[DCL_setPIDfilterBW](group__DCL__API__PID.md#function-dcl-setpidfilterbw)**([DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) * pid, [float32_t](group__DCL__API__COMMON.md#typedef-float32-t) fc)<br>Loads the derivative path filter shadow coefficients.  |
+| [_DCL_CODE_ACCESS](group__DCL__API__COMMON.md#define--dcl-code-access) void | **[DCL_setActivePIDfilterBW](group__DCL__API__PID.md#function-dcl-setactivepidfilterbw)**([DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) * pid, [float32_t](group__DCL__API__COMMON.md#typedef-float32-t) fc, [float32_t](group__DCL__API__COMMON.md#typedef-float32-t) T)<br>Loads the PID derivative path filter active coefficients.  |
+| [_DCL_CODE_ACCESS](group__DCL__API__COMMON.md#define--dcl-code-access)[float32_t](group__DCL__API__COMMON.md#typedef-float32-t) | **[DCL_getPIDfilterBW](group__DCL__API__PID.md#function-dcl-getpidfilterbw)**([DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) * pid)<br>Calculates the active derivative path filter bandwidth in Hz.  |
+| [_DCL_CODE_ACCESS](group__DCL__API__COMMON.md#define--dcl-code-access) void | **[DCL_loadSeriesPIDasZPK](group__DCL__API__PID.md#function-dcl-loadseriespidaszpk)**([DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) * pid, [DCL_ZPK3](structDCL__ZPK3.md) * zpk)<br>Configures a series PID controller parameter in ZPK form.  |
+| [_DCL_CODE_ACCESS](group__DCL__API__COMMON.md#define--dcl-code-access) void | **[DCL_loadParallelPIDasZPK](group__DCL__API__PID.md#function-dcl-loadparallelpidaszpk)**([DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) * pid, [DCL_ZPK3](structDCL__ZPK3.md) * zpk)<br>Configures a parallel PID controller in ZPK form.  |
+| [_DCL_CRIT_ACCESS](group__DCL__API__COMMON.md#define--dcl-crit-access)[float32_t](group__DCL__API__COMMON.md#typedef-float32-t) | **[DCL_runPIDSeries](group__DCL__API__PID.md#function-dcl-runpidseries)**([DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) * pid, [float32_t](group__DCL__API__COMMON.md#typedef-float32-t) rk, [float32_t](group__DCL__API__COMMON.md#typedef-float32-t) yk, [float32_t](group__DCL__API__COMMON.md#typedef-float32-t) lk)<br>Executes an ideal form PID controller.  |
+| [_DCL_CRIT_ACCESS](group__DCL__API__COMMON.md#define--dcl-crit-access)[float32_t](group__DCL__API__COMMON.md#typedef-float32-t) | **[DCL_runPIDParallel](group__DCL__API__PID.md#function-dcl-runpidparallel)**([DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) * pid, [float32_t](group__DCL__API__COMMON.md#typedef-float32-t) rk, [float32_t](group__DCL__API__COMMON.md#typedef-float32-t) yk, [float32_t](group__DCL__API__COMMON.md#typedef-float32-t) lk)<br>Executes a parallel form PID controller.  |
+
+## Defines
+
+|                | Name           |
+| -------------- | -------------- |
+|  | **[PID_SPS_DEFAULTS](group__DCL__API__PID.md#define-pid-sps-defaults)** <br>Defines default values to initialize [DCL_PID_SPS](structDCL__PID__SPS.md).  |
+|  | **[PID_DEFAULTS](group__DCL__API__PID.md#define-pid-defaults)** <br>Defines default values to initialize the [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) structure.  |
+|  | **[PID_INT_DEFAULTS](group__DCL__API__PID.md#define-pid-int-defaults)** <br>Macro for internal default values to initialize [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) Example: [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) pid_ctrl = { .Kp = 1.0f, .Ki = 0.0f, ... .Umin = -1.0f, PID_INT_DEFAULTS };.  |
+|  | **[DCL_initPID](group__DCL__API__PID.md#define-dcl-initpid)**() <br>Initialize [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) struct with default parameters Example: DCL_PID* pid_ctrl = [DCL_initPID()]();.  |
+|  | **[DCL_initPIDasParam](group__DCL__API__PID.md#define-dcl-initpidasparam)**(kp, ki, kd, kr, _c1, _c2, umax, umin) <br>Initialize [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) struct with input controller parameters Example: DCL_PID* pid_ctrl = DCL_initPIDasParam(1.0f,0.0f,0.0f,1.0f,1.0f,0.0f,1.0f,-1.0f);.  |
+|  | **[DCL_initPIDasSPS](group__DCL__API__PID.md#define-dcl-initpidassps)**(pid_ptr, sps_ptr) <br>Initialize [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) struct with SPS parameters Example: [DCL_PID_SPS](structDCL__PID__SPS.md) pid_sps = { .Kp = , .Ki = , ...}; //initial parameter [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) pid_ctrl; [DCL_initPIasSPS(&pid_ctrl,&pid_sps)](group__DCL__API__PI.md#define-dcl-initpiassps);.  |
+
+## Detailed Description
+
+
+Contains 32-bit PID controller with its related structures and functions 
+
+## Types Documentation
+
+### typedef DCL_PID
+
+```
+typedef _DCL_VOLATILE struct  DCL_PID;
+```
+
+[DCL_PID]() object for storing PID specific parameters. 
+
+
+## Functions Documentation
+
+### function DCL_resetPID
+
+```
+_DCL_CODE_ACCESS void DCL_resetPID(
+    DCL_PID * pid
+)
+```
+
+Resets PID internal storage data with interrupt protection. 
+
+**Parameters**: 
+
+  * **pid** Pointer to the [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) structure 
+
+
+### function DCL_forceUpdatePID
+
+```
+_DCL_CODE_ACCESS void DCL_forceUpdatePID(
+    DCL_PID * pid
+)
+```
+
+Loads PID tuning parameter from its SPS parameter without interrupt protection. 
+
+**Parameters**: 
+
+  * **pid** Pointer to the active [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) controller structure 
+
+
+### function DCL_updatePIDNoCheck
+
+```
+_DCL_CODE_ACCESS void DCL_updatePIDNoCheck(
+    DCL_PID * pid
+)
+```
+
+Loads PID tuning parameter from its SPS parameter with interrupt protection. 
+
+**Parameters**: 
+
+  * **pid** Pointer to the active [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) controller structure 
+
+
+### function DCL_updatePID
+
+```
+_DCL_CODE_ACCESS bool DCL_updatePID(
+    DCL_PID * pid
+)
+```
+
+A conditional update based on the update flag. If the update status is set, the function will update PID parameter from its SPS parameter and clear the status flag on completion. 
+
+**Parameters**: 
+
+  * **pid** Pointer to the [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) controller structure 
+
+
+**Return**: 'true' if an update is applied, otherwise 'false' 
+
+**Note**: Note: Use [DCL_setUpdateStatus(pid)](group__DCL__API__CSS.md#define-dcl-setupdatestatus) to set the update status.
+
+### function DCL_setPIDfilterBW
+
+```
+_DCL_CODE_ACCESS void DCL_setPIDfilterBW(
+    DCL_PID * pid,
+    float32_t fc
+)
+```
+
+Loads the derivative path filter shadow coefficients. 
+
+**Parameters**: 
+
+  * **pid** Pointer to the [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) structure 
+  * **fc** The desired filter bandwidth in Hz 
+
+
+**Note**: Note: Sampling period pid->css->T are used in the calculation. New coefficients take effect when [DCL_updatePID()](group__DCL__API__PID.md#function-dcl-updatepid) is called.
+
+### function DCL_setActivePIDfilterBW
+
+```
+_DCL_CODE_ACCESS void DCL_setActivePIDfilterBW(
+    DCL_PID * pid,
+    float32_t fc,
+    float32_t T
+)
+```
+
+Loads the PID derivative path filter active coefficients. 
+
+**Parameters**: 
+
+  * **pid** Pointer to the [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) structure 
+  * **fc** The desired filter bandwidth in Hz 
+  * **T** The controller update rate in seconds 
+
+
+**Note**: Note: Sampling period pid->css->T are used in the calculation. New coefficients take effect immediately. SPS & CSS contents are unaffected.
+
+### function DCL_getPIDfilterBW
+
+```
+_DCL_CODE_ACCESSfloat32_t DCL_getPIDfilterBW(
+    DCL_PID * pid
+)
+```
+
+Calculates the active derivative path filter bandwidth in Hz. 
+
+**Parameters**: 
+
+  * **pid** Pointer to the [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) structure 
+
+
+**Return**: The filter bandwidth in Hz 
+
+**Note**: Note: Sampling period pid->css->T are used in the calculation.
+
+### function DCL_loadSeriesPIDasZPK
+
+```
+_DCL_CODE_ACCESS void DCL_loadSeriesPIDasZPK(
+    DCL_PID * pid,
+    DCL_ZPK3 * zpk
+)
+```
+
+Configures a series PID controller parameter in ZPK form. 
+
+**Parameters**: 
+
+  * **pid** Pointer to the active [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) controller structure 
+  * **zpk** Pointer to the [DCL_ZPK3](structDCL__ZPK3.md) structure 
+
+
+**Note**: Note: Sampling period pid->css->T are used in the calculation. Parameters take effect after call to [DCL_updatePID()](group__DCL__API__PID.md#function-dcl-updatepid). Only z1, z2 & p2 considered, p1 = 0 assumed.
+
+### function DCL_loadParallelPIDasZPK
+
+```
+_DCL_CODE_ACCESS void DCL_loadParallelPIDasZPK(
+    DCL_PID * pid,
+    DCL_ZPK3 * zpk
+)
+```
+
+Configures a parallel PID controller in ZPK form. 
+
+**Parameters**: 
+
+  * **pid** Pointer to the active [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) controller structure 
+  * **zpk** Pointer to the [DCL_ZPK3](structDCL__ZPK3.md) structure 
+
+
+**Note**: Note: Sampling period pid->css->T are used in the calculation. Parameters take effect after call to [DCL_updatePID()](group__DCL__API__PID.md#function-dcl-updatepid). Only z1, z2 & p2 considered, p1 = 0 assumed.
+
+### function DCL_runPIDSeries
+
+```
+_DCL_CRIT_ACCESSfloat32_t DCL_runPIDSeries(
+    DCL_PID * pid,
+    float32_t rk,
+    float32_t yk,
+    float32_t lk
+)
+```
+
+Executes an ideal form PID controller. 
+
+**Parameters**: 
+
+  * **pid** Pointer to the [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) structure 
+  * **rk** The controller set-point reference 
+  * **yk** The measured feedback value 
+  * **lk** External output clamp flag 
+
+
+**Return**: The control effort 
+
+### function DCL_runPIDParallel
+
+```
+_DCL_CRIT_ACCESSfloat32_t DCL_runPIDParallel(
+    DCL_PID * pid,
+    float32_t rk,
+    float32_t yk,
+    float32_t lk
+)
+```
+
+Executes a parallel form PID controller. 
+
+**Parameters**: 
+
+  * **pid** Pointer to the [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) structure 
+  * **rk** The controller set-point reference 
+  * **yk** The measured feedback value 
+  * **lk** External output clamp flag 
+
+
+**Return**: The control effort 
+
+
+
+## Macros Documentation
+
+### define PID_SPS_DEFAULTS
+
+```
+#define PID_SPS_DEFAULTS {1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, -1.0f}
+```
+
+Defines default values to initialize [DCL_PID_SPS](structDCL__PID__SPS.md). 
+
+### define PID_DEFAULTS
+
+```
+#define PID_DEFAULTS     {1.0f,                           \
+     0.0f,                           \
+     0.0f,                           \
+     1.0f,                           \
+     1.0f,                           \
+     0.0f,                           \
+     1.0f,                           \
+     -1.0f,                          \
+     0.0f,                           \
+     0.0f,                           \
+     0.0f,                           \
+     1.0f,                           \
+     &(DCL_PID_SPS)PID_SPS_DEFAULTS, \
+     &(DCL_CSS)DCL_CSS_DEFAULTS}
+```
+
+Defines default values to initialize the [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) structure. 
+
+### define PID_INT_DEFAULTS
+
+```
+#define PID_INT_DEFAULTS     .d2 = 0.0f, .d3 = 0.0f, .i10 = 0.0f, .i14 = 1.0f, .sps = &(DCL_PID_SPS)PID_SPS_DEFAULTS, \
+    .css = &(DCL_CSS)DCL_CSS_DEFAULTS
+```
+
+Macro for internal default values to initialize [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) Example: [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) pid_ctrl = { .Kp = 1.0f, .Ki = 0.0f, ... .Umin = -1.0f, PID_INT_DEFAULTS };. 
+
+### define DCL_initPID
+
+```
+#define DCL_initPID(
+    
+)
+&(DCL_PID)PID_DEFAULTS
+```
+
+Initialize [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) struct with default parameters Example: DCL_PID* pid_ctrl = [DCL_initPID()]();. 
+
+**Return**: A DCL_PID* pointer 
+
+### define DCL_initPIDasParam
+
+```
+#define DCL_initPIDasParam(
+    kp,
+    ki,
+    kd,
+    kr,
+    _c1,
+    _c2,
+    umax,
+    umin
+)
+    &(DCL_PID)                                                                                                     \
+    {                                                                                                              \
+        .Kp = kp, .Ki = ki, .Kd = kd, .Kr = kr, .c1 = _c1, .c2 = _c2, .Umax = umax, .Umin = umin, PID_INT_DEFAULTS \
+    }
+```
+
+Initialize [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) struct with input controller parameters Example: DCL_PID* pid_ctrl = DCL_initPIDasParam(1.0f,0.0f,0.0f,1.0f,1.0f,0.0f,1.0f,-1.0f);. 
+
+**Return**: A DCL_PID* pointer 
+
+**Note**: Note: input parameter needs to be in the same order as listed in PID_SPS struct
+
+### define DCL_initPIDasSPS
+
+```
+#define DCL_initPIDasSPS(
+    pid_ptr,
+    sps_ptr
+)
+    ({                                                                               \
+        DCL_PID     *new_pid = (pid_ptr) ? pid_ptr : DCL_initPID();                  \
+        DCL_PID_SPS *new_sps = (sps_ptr) ? sps_ptr : &(DCL_PID_SPS)PID_SPS_DEFAULTS; \
+        if (sps_ptr)                                                                 \
+        {                                                                            \
+            *new_pid = (DCL_PID){(new_sps)->Kp,                                      \
+                                 (new_sps)->Ki,                                      \
+                                 (new_sps)->Kd,                                      \
+                                 (new_sps)->Kr,                                      \
+                                 (new_sps)->c1,                                      \
+                                 (new_sps)->c2,                                      \
+                                 (new_sps)->Umax,                                    \
+                                 (new_sps)->Umin,                                    \
+                                 0.0f,                                               \
+                                 0.0f,                                               \
+                                 0.0f,                                               \
+                                 1.0f,                                               \
+                                 (DCL_PID_SPS *)new_sps,                             \
+                                 &(DCL_CSS)DCL_CSS_DEFAULTS};                        \
+        }                                                                            \
+        new_pid;                                                                     \
+    })
+```
+
+Initialize [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) struct with SPS parameters Example: [DCL_PID_SPS](structDCL__PID__SPS.md) pid_sps = { .Kp = , .Ki = , ...}; //initial parameter [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) pid_ctrl; [DCL_initPIasSPS(&pid_ctrl,&pid_sps)](group__DCL__API__PI.md#define-dcl-initpiassps);. 
+
+**Parameters**: 
+
+  * **pid_ptr** DCL_PID* pointer that needs to be initialized 
+  * **sps_ptr** DCL_PID_SPS* pointer with assigned parameters 
+
+
+**Return**: Returns DCL_PID* with set sps parameters, default parameter will be used if sps_ptr is not specified 
+
+**Note**: Note: The newly declared [DCL_PID](group__DCL__API__PID.md#typedef-dcl-pid) structure will use the SPS input parameter as its attribute for sps.
+
+

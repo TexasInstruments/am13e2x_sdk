@@ -1,0 +1,12 @@
+
+let common = system.getScript("/common");
+let soc = system.getScript(`/soc/${common.getSocName()}/drivers`);
+
+function getModule() {
+
+    let driverVer = soc.getDriverVer("gpio");
+
+    return system.getScript(`/drivers/gpio/${driverVer}/gpio`);
+}
+
+exports = getModule();

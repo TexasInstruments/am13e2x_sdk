@@ -1,0 +1,218 @@
+%%{
+/*
+ * Copyright (c) 2018-2019, Texas Instruments Incorporated - http://www.ti.com
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ *
+ * *  Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ * *  Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * *  Neither the name of Texas Instruments Incorporated nor the names of
+ *    its contributors may be used to endorse or promote products derived
+ *    from this software without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+ * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+ * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+ * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+ */
+
+/*
+ *  ======== dl_aes_config.c.xdt ========
+ */
+    let AES = args[0];
+    let content = args[1];
+
+    /* get Common /driverlib utility functions */
+    let common = system.getScript("/common");
+
+    /* shorthand names for some common references in template below */
+    let instances = AES.$instances;
+    if (instances.length == 0) return;
+    let stat = instances[0];
+
+/*
+ * Standard Trampoline:
+ * In order to preserve spacing, it is important to also set the boolean
+ * values in the templates object based on whether that condition should
+ * produce any code
+ * Example:
+ * templates: {
+ *       configc : "/drivers/aes/"+ soc.getDriverVer("aes") + "/dl_aes_config.c.xdt",
+ *       configh : "/drivers/aes/"+ soc.getDriverVer("aes") + "/dl_aes_config.h.xdt",
+ *       Call: true,
+ *       Reset: true,
+ *       Power: true,
+ *       Pinmux: true,
+ *       Function: true
+ * },
+ */
+
+    switch(content){
+        case "Call":
+            printCall();
+            break;
+        case "Reset":
+            printReset();
+            break;
+        case "Power":
+            printPower();
+            break;
+        case "GPIO":
+            printGPIO();
+            break;
+        case "Function":
+            printFunction();
+            break;
+        case "RetentionDeclare":
+            printRetentionDeclare();
+            break;
+        case "RetentionSave":
+            printRetentionSave();
+            break;
+        case "RetentionRestore":
+            printRetentionRestore();
+            break;
+        case "RetentionRdy":
+            printRetentionRdy();
+            break;
+        default:
+            /* do nothing */
+            break;
+    }
+%%}
+%
+% function printCall() {
+    SYSCFG_DL_AES_init();
+% }
+%
+% /* Retention Configuration Code */
+% function printRetentionDeclare(){
+`Common.getStaticRetentionDeclareC(stat,"AES")`
+% }
+% function printRetentionRdy(){
+`Common.getStaticRetentionRdyC(stat,"AES")`
+% }
+% function printRetentionSave(){
+`Common.getStaticRetentionSaveC(stat,"AES")`
+% }
+% function printRetentionRestore(){
+`Common.getStaticRetentionRestoreC(stat,"AES")`
+% }
+%
+% function printReset() {
+    DL_AES_reset(AES);
+% }
+%
+% function printPower() {
+    DL_AES_enablePower(AES);
+% }
+%
+% function printFunction() {
+%%{
+const AESModeInitFunctionMap = new Map([
+    ["DL_AES_MODE_ECB", "DL_AES_initECB(AES, (DL_AES_Config *) &gAES_config)"],
+    ["DL_AES_MODE_CBC", "DL_AES_initCBC(AES, (DL_AES_Config *) &gAES_config)"],
+    ["DL_AES_MODE_CTR", "DL_AES_initCTR(AES, (DL_AES_Config *) &gAES_config)"],
+    ["DL_AES_MODE_ICM", "DL_AES_initICM(AES, (DL_AES_Config *) &gAES_config)"],
+    ["DL_AES_MODE_CFB", "DL_AES_initCFB(AES, (DL_AES_Config *) &gAES_config)"],
+    ["DL_AES_MODE_OFB", "DL_AES_initOFB(AES, (DL_AES_Config *) &gAES_config)"],
+    ["DL_AES_MODE_CMAC", "DL_AES_initCMAC(AES, (DL_AES_Config *) &gAES_config)"],
+    ["DL_AES_MODE_CBCMAC", "DL_AES_initCBCMAC(AES, (DL_AES_Config *) &gAES_config)"],
+    ["DL_AES_MODE_GCM_FORCE_ZERO", "DL_AES_initGCM(AES, (DL_AES_Config *) &gAES_config)"],
+    ["DL_AES_MODE_GCM_LOAD_HASH_KEY", "DL_AES_initGCM(AES, (DL_AES_Config *) &gAES_config)"],
+    ["DL_AES_MODE_GCM_AUTONOMOUS", "DL_AES_initGCM(AES, (DL_AES_Config *) &gAES_config)"],
+    ["DL_AES_MODE_GCM_GHASH_ONLY", "DL_AES_initGCM(AES, (DL_AES_Config *) &gAES_config)"],
+    ["DL_AES_MODE_CCM", "DL_AES_initCCM(AES, (DL_AES_Config *) &gAES_config)"],
+]);
+%%}
+DL_AES_Config gAES_config = {
+    .mode = `stat.mode`,
+    .direction = `stat.direction`,
+    .ctr_ctrWidth = `stat.ctr_ctrWidth`,
+    .cfb_fbWidth = `stat.cfb_fbWidth`,
+    .ccm_ctrWidth = DL_AES_CCM_CTR_WIDTH_`stat.ccm_ctrWidth`_BYTES,
+%   let ccmTagWidthStrSuffix = (stat.ccm_tagWidth > 1) ? "_BYTES" : "_BYTE";
+    .ccm_tagWidth = DL_AES_CCM_TAG_WIDTH_`stat.ccm_tagWidth``ccmTagWidthStrSuffix`,
+    .iv = `(stat.iv && stat.iv.length) ? stat.iv : "NULL"`,
+    .nonce = `(stat.nonce && stat.nonce.length) ? stat.nonce : "NULL"`,
+    .k1 = `(stat.k1 && stat.k1.length) ? stat.k1 : "NULL"`,
+    .k2 = `(stat.k2 && stat.k2.length) ? stat.k2 : "NULL"`,
+    .lowerCryptoLength = `stat.lowerCryptoLength`,
+    .upperCryptoLength = `stat.upperCryptoLength`,
+    .aadLength = `stat.aadLength`,
+};
+extern DL_AES_Config gAES_config;
+
+SYSCONFIG_WEAK void SYSCFG_DL_AES_init(void)
+{
+%   if (stat.enabledInterrupts && stat.enabledInterrupts.length > 0) {
+%%{
+        let interruptCount = 0;
+        var interruptsToEnableOR = "(";
+
+            for (let interruptToEnable in stat.enabledInterrupts)
+            {
+                if (interruptCount == 0)
+                {
+                    interruptsToEnableOR += stat.enabledInterrupts[interruptCount];
+                }
+                else
+                {
+                    interruptsToEnableOR += "\n\t\t";
+                    interruptsToEnableOR += " | " + stat.enabledInterrupts[interruptCount];
+                }
+                interruptCount++;
+            }
+            interruptsToEnableOR += ")";
+%%}
+    /* Enable AES interrupt */
+    DL_AES_clearInterruptStatus(AES, `interruptsToEnableOR`);
+    DL_AES_enableInterrupt(AES, `interruptsToEnableOR`);
+
+%   }
+%
+%   if (!stat.loadApplicationKey) {
+    /*
+     * Wait for the engine to indicate that an input context can be written
+     * before writing the AES context
+     */
+    while (!DL_AES_isInputContextWriteable(AES))
+    {
+        ;
+    }
+
+    /*
+     * The key must be written prior to the init call since the key can
+     * come from plaintext or from the key store controller
+     */
+    DL_AES_setKey(AES, &gKey[0], `stat.keySize`);
+
+%   } else {
+    /*
+     * The key must be initialized and loaded in the application code with
+     * DL_AES_setKey. This must be done prior to SYSCFG_DL_AES_init,
+     * which places the AES engine in the selected AES mode with all of the
+     * necessary control context.
+     */
+
+%   }
+%
+    `AESModeInitFunctionMap.get(stat.mode)`;
+}
+% }

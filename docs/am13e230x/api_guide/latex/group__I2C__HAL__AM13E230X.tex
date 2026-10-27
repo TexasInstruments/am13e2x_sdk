@@ -1,0 +1,932 @@
+\doxysubsection{I2C HAL API}
+\hypertarget{group__I2C__HAL__AM13E230X}{}\label{group__I2C__HAL__AM13E230X}\index{I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structI2c__Hal__ControllerInitParamsType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Init\+Params\+Type}}
+\begin{DoxyCompactList}\small\item\em I2C Controller initialization parameters. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}}
+\begin{DoxyCompactList}\small\item\em I2C Controller instance. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structI2c__Hal__ControllerTransactionType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transaction\+Type}}
+\begin{DoxyCompactList}\small\item\em I2C Controller transaction parameters. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structI2c__Hal__TargetInitParamsType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Init\+Params\+Type}}
+\begin{DoxyCompactList}\small\item\em I2C Target initialization parameters. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}}
+\begin{DoxyCompactList}\small\item\em I2C Target instance. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structI2c__Hal__TargetTransactionType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Transaction\+Type}}
+\begin{DoxyCompactList}\small\item\em I2C Target transaction parameters. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structI2c__Hal__TransactionStatusType}{I2c\+\_\+\+Hal\+\_\+\+Transaction\+Status\+Type}}
+\begin{DoxyCompactList}\small\item\em Transfer status, used by both controller and target APIs. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_ga0e637558a877aad7a58156bde1855ffb}\label{group__I2C__HAL__AM13E230X_ga0e637558a877aad7a58156bde1855ffb} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+CONTROLLER\+\_\+\+TX\+\_\+\+DEFAULT}~    (\mbox{\hyperlink{group__I2C__HAL__AM13E230X_gaa58fed4d487e8ef8ae23bf402eec1dd4}{I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+START\+\_\+\+ENABLE}} \texorpdfstring{$\vert$}{|} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gad8017a06cde2a7bce69afae79b1fe908}{I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+STOP\+\_\+\+ENABLE}} \texorpdfstring{$\vert$}{|} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gae052c4a0460354a098f06921b1405fc5}{I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+WRITE}})
+\begin{DoxyCompactList}\small\item\em Controller transmit transfer options. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_ga3b9d91205b75112793c00da4368a57da}\label{group__I2C__HAL__AM13E230X_ga3b9d91205b75112793c00da4368a57da} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+CONTROLLER\+\_\+\+RX\+\_\+\+DEFAULT}~    (\mbox{\hyperlink{group__I2C__HAL__AM13E230X_gaa58fed4d487e8ef8ae23bf402eec1dd4}{I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+START\+\_\+\+ENABLE}} \texorpdfstring{$\vert$}{|} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gad8017a06cde2a7bce69afae79b1fe908}{I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+STOP\+\_\+\+ENABLE}} \texorpdfstring{$\vert$}{|} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga4f206504cbe62d88b5aaff2eb2f041a5}{I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+READ}})
+\begin{DoxyCompactList}\small\item\em Controller receive transfer options. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_ga0b61d405e6b4f9ac4169c1fe21a47126}\label{group__I2C__HAL__AM13E230X_ga0b61d405e6b4f9ac4169c1fe21a47126} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+TARGET\+\_\+\+TX\+\_\+\+DEFAULT}~    (\mbox{\hyperlink{group__I2C__HAL__AM13E230X_gae052c4a0460354a098f06921b1405fc5}{I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+WRITE}} \texorpdfstring{$\vert$}{|} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gae85f0c3ecf63ff603ef51807602b4649}{I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+CLOCK\+\_\+\+STRETCH\+\_\+\+ENABLE}})
+\begin{DoxyCompactList}\small\item\em Target transmit transfer options. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_gabcab9f4e86aac89dbc646c612dd35439}\label{group__I2C__HAL__AM13E230X_gabcab9f4e86aac89dbc646c612dd35439} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+TARGET\+\_\+\+RX\+\_\+\+DEFAULT}~    (\mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga4f206504cbe62d88b5aaff2eb2f041a5}{I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+READ}} \texorpdfstring{$\vert$}{|} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gae85f0c3ecf63ff603ef51807602b4649}{I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+CLOCK\+\_\+\+STRETCH\+\_\+\+ENABLE}})
+\begin{DoxyCompactList}\small\item\em Target receive transfer options. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga3534bd6c26cc1710bf4f22d00b9f0a30}{I2c\+\_\+\+Hal\+\_\+\+State\+Type}} \{ \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gga3534bd6c26cc1710bf4f22d00b9f0a30a9183124f62df80341c40fa0ef38efd4a}{I2\+C\+\_\+\+HAL\+\_\+\+STATE\+\_\+\+UNCONFIGURED}} = 0U
+, \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gga3534bd6c26cc1710bf4f22d00b9f0a30a45b6c9260acfbf69f29804db86a16bd3}{I2\+C\+\_\+\+HAL\+\_\+\+STATE\+\_\+\+READY}} = 1U
+, \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gga3534bd6c26cc1710bf4f22d00b9f0a30a56f797be62ef300ae116b337985f0841}{I2\+C\+\_\+\+HAL\+\_\+\+STATE\+\_\+\+TRANSFER}} = 2U
+ \}
+\begin{DoxyCompactList}\small\item\em I2C instance states. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gafbce7133d3e07a52d6264e7fef815d61}{I2c\+\_\+\+Hal\+\_\+\+Speed\+Type}} \{ \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ggafbce7133d3e07a52d6264e7fef815d61ae4af2f5db1789c8def2dff5750e3df91}{I2\+C\+\_\+\+HAL\+\_\+\+SPEED\+\_\+\+STANDARD}} = 0U
+, \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ggafbce7133d3e07a52d6264e7fef815d61a86aa3f271aa9e4fd0721a459bf7b5e3f}{I2\+C\+\_\+\+HAL\+\_\+\+SPEED\+\_\+\+FAST}} = 1U
+, \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ggafbce7133d3e07a52d6264e7fef815d61ad5ccf43deb088767551e2609ba4fa4b8}{I2\+C\+\_\+\+HAL\+\_\+\+SPEED\+\_\+\+FAST\+\_\+\+PLUS}} = 2U
+ \}
+\begin{DoxyCompactList}\small\item\em I2C speed modes. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga0652b3b20721e1ad297fef524f87893c}{I2c\+\_\+\+Hal\+\_\+\+Addressing\+Mode\+Type}} \{ \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gga0652b3b20721e1ad297fef524f87893cac6979b220e6172cb5782ed678699514f}{I2\+C\+\_\+\+HAL\+\_\+\+ADDRESSING\+\_\+\+MODE\+\_\+7\+BIT}}
+, \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gga0652b3b20721e1ad297fef524f87893cad7f5329ba2ba05b59e1755c6dde283f3}{I2\+C\+\_\+\+HAL\+\_\+\+ADDRESSING\+\_\+\+MODE\+\_\+10\+BIT}}
+ \}
+\begin{DoxyCompactList}\small\item\em I2C addressing modes. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga1e4bdee783a3a45e4929bb4ce12534c1}{I2c\+\_\+\+Hal\+\_\+\+Operating\+Mode\+Type}} \{ \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gga1e4bdee783a3a45e4929bb4ce12534c1a767da182806f275c1d7ad8e247c90448}{I2\+C\+\_\+\+HAL\+\_\+\+OPERATING\+\_\+\+MODE\+\_\+\+TRANSMIT}}
+, \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gga1e4bdee783a3a45e4929bb4ce12534c1a1001f30b8275a50bee73ae1d19a3a48b}{I2\+C\+\_\+\+HAL\+\_\+\+OPERATING\+\_\+\+MODE\+\_\+\+RECEIVE}}
+ \}
+\begin{DoxyCompactList}\small\item\em I2C Operational Modes. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gad81c4fb52899ea01ca040fa98b448f35}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Init\+Params\+Set\+Default}} (\mbox{\hyperlink{structI2c__Hal__ControllerInitParamsType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Init\+Params\+Type}} \texorpdfstring{$\ast$}{*}params\+Ptr)
+\begin{DoxyCompactList}\small\item\em Initializes the I2C Controller Parameters with default values. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga6ede89a198ce2e2010b0882497f735a1}{I2c\+\_\+\+Hal\+\_\+\+Target\+Init\+Params\+Set\+Default}} (\mbox{\hyperlink{structI2c__Hal__TargetInitParamsType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Init\+Params\+Type}} \texorpdfstring{$\ast$}{*}params\+Ptr)
+\begin{DoxyCompactList}\small\item\em Initializes the I2C Target Parameters with default values. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gadea8836f1a7f88c37de1c6ad0d796a0d}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Init}} (\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}controller\+Instance\+Ptr, const \mbox{\hyperlink{structI2c__Hal__ControllerInitParamsType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Init\+Params\+Type}} \texorpdfstring{$\ast$}{*}params\+Ptr)
+\begin{DoxyCompactList}\small\item\em Initializes the I2C controller hardware. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gaf37b20fd205fa31b234fd68acbdb789f}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Polling}} (\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}controller\+Instance\+Ptr, const \mbox{\hyperlink{structI2c__Hal__ControllerTransactionType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transaction\+Type}} \texorpdfstring{$\ast$}{*}controller\+Transaction\+Ptr)
+\begin{DoxyCompactList}\small\item\em Performs a transfer operation in controller mode using polling. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga6fd8e640c253d92f3d36d2bc1106cecd}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Interrupt}} (\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}controller\+Instance\+Ptr, const \mbox{\hyperlink{structI2c__Hal__ControllerTransactionType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transaction\+Type}} \texorpdfstring{$\ast$}{*}controller\+Transaction\+Ptr)
+\begin{DoxyCompactList}\small\item\em Initiates a transfer operation in controller mode using interrupts. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gac02d9885711d6967232356f86fcb5eaf}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Continue\+Polling}} (\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}controller\+Instance\+Ptr, \mbox{\hyperlink{structI2c__Hal__TransactionStatusType}{I2c\+\_\+\+Hal\+\_\+\+Transaction\+Status\+Type}} \texorpdfstring{$\ast$}{*}transfer\+Status\+Ptr)
+\begin{DoxyCompactList}\small\item\em Continue I2C Controller transfer in polling mode. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gab82f12b93a7c91add28d97de61a4d11d}{I2c\+\_\+\+Hal\+\_\+\+Get\+Controller\+Current\+State}} (const \mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}controller\+Instance\+Ptr, \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga3534bd6c26cc1710bf4f22d00b9f0a30}{I2c\+\_\+\+Hal\+\_\+\+State\+Type}} \texorpdfstring{$\ast$}{*}state\+Ptr)
+\begin{DoxyCompactList}\small\item\em Get I2C Controller Current State. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gaddea4ce6bde07fc4a98df4fa7f8945b6}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Complete\+Callback}} (\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}controller\+Instance\+Ptr, \mbox{\hyperlink{structI2c__Hal__TransactionStatusType}{I2c\+\_\+\+Hal\+\_\+\+Transaction\+Status\+Type}} \texorpdfstring{$\ast$}{*}transfer\+Status\+Ptr, void \texorpdfstring{$\ast$}{*}user\+Args\+Ptr)
+\begin{DoxyCompactList}\small\item\em I2C Controller transfer complete callback (interrupt mode only) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga437fc7947fd323f81e166fe2b5a2e7db}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Error\+Callback}} (\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}controller\+Instance\+Ptr, \mbox{\hyperlink{structI2c__Hal__TransactionStatusType}{I2c\+\_\+\+Hal\+\_\+\+Transaction\+Status\+Type}} \texorpdfstring{$\ast$}{*}transfer\+Status\+Ptr, void \texorpdfstring{$\ast$}{*}user\+Args\+Ptr)
+\begin{DoxyCompactList}\small\item\em I2C Controller error callback (interrupt mode only) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga546ba7a9a7689c3f15674180c23bf40e}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Interrupt\+Handler}} (\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}controller\+Instance\+Ptr)
+\begin{DoxyCompactList}\small\item\em I2C Controller interrupt handler. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga650938d5c66b3b9fd51632927b0900c8}{I2c\+\_\+\+Hal\+\_\+\+Controller\+De\+Init}} (\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}controller\+Instance\+Ptr)
+\begin{DoxyCompactList}\small\item\em De-\/initializes an I2C controller instance. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga2026e7938978261741770bf0af523dfc}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Abort}} (\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}target\+Instance\+Ptr, \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}} timeout\+Count, \mbox{\hyperlink{structI2c__Hal__TransactionStatusType}{I2c\+\_\+\+Hal\+\_\+\+Transaction\+Status\+Type}} \texorpdfstring{$\ast$}{*}transfer\+Status\+Ptr)
+\begin{DoxyCompactList}\small\item\em Aborts an ongoing Controller transaction. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga70b8a583100888f30c2707ff1ac5b2b3}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Dma}} (\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}controller\+Instance\+Ptr, const \mbox{\hyperlink{structI2c__Hal__ControllerTransactionType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transaction\+Type}} \texorpdfstring{$\ast$}{*}controller\+Transaction\+Ptr)
+\begin{DoxyCompactList}\small\item\em Initiates a transfer operation in controller mode using DMA. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga8330c4f55ea436a07090c7178a383b1a}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Abort\+Dma}} (\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}controller\+Instance\+Ptr, \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}} timeout\+Count, \mbox{\hyperlink{structI2c__Hal__TransactionStatusType}{I2c\+\_\+\+Hal\+\_\+\+Transaction\+Status\+Type}} \texorpdfstring{$\ast$}{*}transfer\+Status\+Ptr)
+\begin{DoxyCompactList}\small\item\em Aborts an ongoing Controller DMA transaction. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga39129595f87dbab9d59d5f52568b602b}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Dma\+Interrupt\+Handler}} (\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}controller\+Instance\+Ptr)
+\begin{DoxyCompactList}\small\item\em I2C Controller DMA interrupt handler. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga6e6bb8d7bee3cf94a4c502d015c30703}{I2c\+\_\+\+Hal\+\_\+\+Target\+Init}} (\mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}target\+Instance\+Ptr, const \mbox{\hyperlink{structI2c__Hal__TargetInitParamsType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Init\+Params\+Type}} \texorpdfstring{$\ast$}{*}params\+Ptr)
+\begin{DoxyCompactList}\small\item\em Initializes the I2C target hardware. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga825437e7aa3f60cadba6687e60dadc1a}{I2c\+\_\+\+Hal\+\_\+\+Get\+Target\+Current\+State}} (const \mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}target\+Instance\+Ptr, \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga3534bd6c26cc1710bf4f22d00b9f0a30}{I2c\+\_\+\+Hal\+\_\+\+State\+Type}} \texorpdfstring{$\ast$}{*}state\+Ptr)
+\begin{DoxyCompactList}\small\item\em Get I2C Target Current State. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga75b977435c79f939ec3e531093ef2e4d}{I2c\+\_\+\+Hal\+\_\+\+Target\+Transfer\+Polling}} (\mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}target\+Instance\+Ptr, \mbox{\hyperlink{structI2c__Hal__TargetTransactionType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Transaction\+Type}} \texorpdfstring{$\ast$}{*}target\+Transaction\+Ptr)
+\begin{DoxyCompactList}\small\item\em Performs a transfer operation in target mode using polling. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga6023257da6a18c58d872e46ef2221752}{I2c\+\_\+\+Hal\+\_\+\+Target\+Transfer\+Interrupt}} (\mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}target\+Instance\+Ptr, \mbox{\hyperlink{structI2c__Hal__TargetTransactionType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Transaction\+Type}} \texorpdfstring{$\ast$}{*}target\+Transaction\+Ptr)
+\begin{DoxyCompactList}\small\item\em Performs a transfer operation in target mode using interrupts. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gacd0fbb2f86ed539186c94e44363b4753}{I2c\+\_\+\+Hal\+\_\+\+Target\+Transfer\+Continue\+Polling}} (\mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}target\+Instance\+Ptr, \mbox{\hyperlink{structI2c__Hal__TransactionStatusType}{I2c\+\_\+\+Hal\+\_\+\+Transaction\+Status\+Type}} \texorpdfstring{$\ast$}{*}transfer\+Status\+Ptr)
+\begin{DoxyCompactList}\small\item\em Get Target Transaction Status. Only valid in polling mode. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga2bcaa3243b778f66192b3cbbc0c15559}{I2c\+\_\+\+Hal\+\_\+\+Target\+Interrupt\+Handler}} (\mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}target\+Instance\+Ptr)
+\begin{DoxyCompactList}\small\item\em I2C Target interrupt handler. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga4b491f4fd2bc43a166c33fe935e8aef0}{I2c\+\_\+\+Hal\+\_\+\+Target\+De\+Init}} (\mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}target\+Instance\+Ptr)
+\begin{DoxyCompactList}\small\item\em De-\/initializes an I2C target instance. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gaa3a0a7b2607f043cf350ab02645b3a0a}{I2c\+\_\+\+Hal\+\_\+\+Target\+Transfer\+Abort}} (\mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}target\+Instance\+Ptr, \mbox{\hyperlink{structI2c__Hal__TransactionStatusType}{I2c\+\_\+\+Hal\+\_\+\+Transaction\+Status\+Type}} \texorpdfstring{$\ast$}{*}transfer\+Status\+Ptr)
+\begin{DoxyCompactList}\small\item\em Aborts an ongoing Target transaction. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga0e64da9102e09889c3127bd443c32238}{I2c\+\_\+\+Hal\+\_\+\+Target\+Address\+Match\+Callback}} (\mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}target\+Instance\+Ptr, \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga7670a4e8a07d9ebb00411948b0bbf86d}{boolean}} is\+Transfer\+Direction\+Read, \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga05f6b0ae8f6a6e135b0e290c25fe0e4e}{uint16}} matched\+Address, void \texorpdfstring{$\ast$}{*}user\+Args\+Ptr)
+\begin{DoxyCompactList}\small\item\em I2C Target address match callback handler. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_ga7990fba02aed8ea1cfd1153e3ea6cea4}\label{group__I2C__HAL__AM13E230X_ga7990fba02aed8ea1cfd1153e3ea6cea4} 
+void {\bfseries I2c\+\_\+\+Hal\+\_\+\+Target\+Transfer\+Complete\+Callback} (\mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}target\+Instance\+Ptr, \mbox{\hyperlink{structI2c__Hal__TransactionStatusType}{I2c\+\_\+\+Hal\+\_\+\+Transaction\+Status\+Type}} \texorpdfstring{$\ast$}{*}transfer\+Status\+Ptr, void \texorpdfstring{$\ast$}{*}user\+Args\+Ptr)
+\begin{DoxyCompactList}\small\item\em I2C Target transfer complete callback. Only valid in interrupt mode. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_gab15a812ea15884b2a7bcee0b7a948ded}\label{group__I2C__HAL__AM13E230X_gab15a812ea15884b2a7bcee0b7a948ded} 
+void {\bfseries I2c\+\_\+\+Hal\+\_\+\+Target\+Error\+Callback} (\mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}target\+Instance\+Ptr, \mbox{\hyperlink{structI2c__Hal__TransactionStatusType}{I2c\+\_\+\+Hal\+\_\+\+Transaction\+Status\+Type}} \texorpdfstring{$\ast$}{*}transfer\+Status\+Ptr, void \texorpdfstring{$\ast$}{*}user\+Args\+Ptr)
+\begin{DoxyCompactList}\small\item\em Callback for any error in target mode. Only valid in interrupt. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{I2C HAL API error codes}
+\label{group__I2C__HAL__AM13E230X_I2c_Hal_ErrorType}%
+\Hypertarget{group__I2C__HAL__AM13E230X_I2c_Hal_ErrorType}%
+
+
+All APIs in this module return below error codes \begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_ga032a87086e0d4fa42cfd7cf123f4570f}\label{group__I2C__HAL__AM13E230X_ga032a87086e0d4fa42cfd7cf123f4570f} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE}~(0)
+\begin{DoxyCompactList}\small\item\em No error. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_gaa10cfb381d80f49d7e385f6d17d63cd8}\label{group__I2C__HAL__AM13E230X_gaa10cfb381d80f49d7e385f6d17d63cd8} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+INVALID\+\_\+\+INSTANCE}~(1)
+\begin{DoxyCompactList}\small\item\em Invalid instance pointer. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_ga7225da46255142402804c1ecc0c14673}\label{group__I2C__HAL__AM13E230X_ga7225da46255142402804c1ecc0c14673} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+INVALID\+\_\+\+PARAMS}~(2)
+\begin{DoxyCompactList}\small\item\em Invalid parameters. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_ga8c5a70dbffe1da49fdff8157cdb7c9d5}\label{group__I2C__HAL__AM13E230X_ga8c5a70dbffe1da49fdff8157cdb7c9d5} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+UNSUPPORTED\+\_\+\+FEATURE}~(3)
+\begin{DoxyCompactList}\small\item\em Unsupported Feature (e.\+g., target API in controller mode) \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_gaf410c9df44d826f52f7507e1a58a03f5}\label{group__I2C__HAL__AM13E230X_gaf410c9df44d826f52f7507e1a58a03f5} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+HW\+\_\+\+BUSY}~(4)
+\begin{DoxyCompactList}\small\item\em HW Busy Error. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_gae4a052692662ced2476578e9a89e3be2}\label{group__I2C__HAL__AM13E230X_gae4a052692662ced2476578e9a89e3be2} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+TRANSFER}~(5)
+\begin{DoxyCompactList}\small\item\em API Transfer Error. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{I2C transfer error code bit mask values}
+\label{group__I2C__HAL__AM13E230X_I2c_Hal_TransferErrorType}%
+\Hypertarget{group__I2C__HAL__AM13E230X_I2c_Hal_TransferErrorType}%
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_ga7e5291b8ef18bd2baf1a6e950314b28d}\label{group__I2C__HAL__AM13E230X_ga7e5291b8ef18bd2baf1a6e950314b28d} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+ERROR\+\_\+\+NONE}~(0x00000000U)
+\begin{DoxyCompactList}\small\item\em No error during transfer. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_ga0165537aa459cfbd6aa93f77eaeafcbf}\label{group__I2C__HAL__AM13E230X_ga0165537aa459cfbd6aa93f77eaeafcbf} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+ERROR\+\_\+\+CONTROLLER\+\_\+\+TIMEOUT}~(0x00000001U)
+\begin{DoxyCompactList}\small\item\em Controller operation timed out. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_ga046d29303d72a897a3734bfe332daf0d}\label{group__I2C__HAL__AM13E230X_ga046d29303d72a897a3734bfe332daf0d} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+ERROR\+\_\+\+CLOCK\+\_\+\+LOW\+\_\+\+TIMEOUT}~(0x00000002U)
+\begin{DoxyCompactList}\small\item\em Serial Clock Low Timeout Error. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_ga146f20d10b0faf3fbbb49d60ebafa984}\label{group__I2C__HAL__AM13E230X_ga146f20d10b0faf3fbbb49d60ebafa984} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+ERROR\+\_\+\+ABORT}~(0x00000004U)
+\begin{DoxyCompactList}\small\item\em Transfer Abort/ Terminate Error. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_gacd849bbe822326bc0094023fd249e79c}\label{group__I2C__HAL__AM13E230X_gacd849bbe822326bc0094023fd249e79c} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+ERROR\+\_\+\+TARGET\+\_\+\+RXFIFO\+\_\+\+OVERFLOW}~(0x00000008U)
+\begin{DoxyCompactList}\small\item\em Target Receive FIFO Overflow Error. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_ga828c0b4d20fd7b4faec333a0ca7055dc}\label{group__I2C__HAL__AM13E230X_ga828c0b4d20fd7b4faec333a0ca7055dc} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+ERROR\+\_\+\+CONTROLLER\+\_\+\+NACK\+\_\+\+DATA}~(0x00000010U)
+\begin{DoxyCompactList}\small\item\em Target NACKed the data from controller. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_gacd07057078b4ab8ed91519f466ba2b85}\label{group__I2C__HAL__AM13E230X_gacd07057078b4ab8ed91519f466ba2b85} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+ERROR\+\_\+\+CONTROLLER\+\_\+\+NACK\+\_\+\+ADDR}~(0x00000020U)
+\begin{DoxyCompactList}\small\item\em Target NACKed the address from controller. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_gacef8a947a10a676036152b4e8d7dc6f9}\label{group__I2C__HAL__AM13E230X_gacef8a947a10a676036152b4e8d7dc6f9} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+ERROR\+\_\+\+CONTROLLER\+\_\+\+ARB\+\_\+\+LOST}~(0x00000040U)
+\begin{DoxyCompactList}\small\item\em Controller lost arbitration in multi-\/master mode. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_ga6f740596e2f4f3ca106bb41395d9a969}\label{group__I2C__HAL__AM13E230X_ga6f740596e2f4f3ca106bb41395d9a969} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+ERROR\+\_\+\+BUS\+\_\+\+BUSY}~(0x00000080U)
+\begin{DoxyCompactList}\small\item\em Bus is busy, cannot initiate transfer. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_ga37c65ffa817bbc0cb195d51649ca6f96}\label{group__I2C__HAL__AM13E230X_ga37c65ffa817bbc0cb195d51649ca6f96} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+ERROR\+\_\+\+TARGET\+\_\+\+NACK}~(0x00000100U)
+\begin{DoxyCompactList}\small\item\em Target NACK Error. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_ga2bce3c08bfaedd32e030425a42282c11}\label{group__I2C__HAL__AM13E230X_ga2bce3c08bfaedd32e030425a42282c11} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+ERROR\+\_\+\+BUS\+\_\+\+ERROR}~(0x00000200U)
+\begin{DoxyCompactList}\small\item\em Bus Error. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_ga6b957bac0bfd5ee8fbb62520e0a08bd7}\label{group__I2C__HAL__AM13E230X_ga6b957bac0bfd5ee8fbb62520e0a08bd7} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+ERROR\+\_\+\+TARGET\+\_\+\+TXFIFO\+\_\+\+UNDERFLOW}~(0x00000400U)
+\begin{DoxyCompactList}\small\item\em Target Transmit FIFO Underflow Error. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_gafb14045c9b7b0bbf4489ad1d053f18cf}\label{group__I2C__HAL__AM13E230X_gafb14045c9b7b0bbf4489ad1d053f18cf} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+ERROR\+\_\+\+UNSPECIFIED}~(0x08000000U)
+\begin{DoxyCompactList}\small\item\em Unspecified error. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{I2C transfer options}
+\label{group__I2C__HAL__AM13E230X_I2c_Hal_TransferOptionsType}%
+\Hypertarget{group__I2C__HAL__AM13E230X_I2c_Hal_TransferOptionsType}%
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_gab36d686785696ab86ead2bfeca930118}\label{group__I2C__HAL__AM13E230X_gab36d686785696ab86ead2bfeca930118} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+NONE}~(0x00000000U)
+\begin{DoxyCompactList}\small\item\em None specified. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_gaa58fed4d487e8ef8ae23bf402eec1dd4}\label{group__I2C__HAL__AM13E230X_gaa58fed4d487e8ef8ae23bf402eec1dd4} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+START\+\_\+\+ENABLE}~(0x00000001U)
+\begin{DoxyCompactList}\small\item\em Enable START condition. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_gad8017a06cde2a7bce69afae79b1fe908}\label{group__I2C__HAL__AM13E230X_gad8017a06cde2a7bce69afae79b1fe908} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+STOP\+\_\+\+ENABLE}~(0x00000002U)
+\begin{DoxyCompactList}\small\item\em Enable STOP condition. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_gae052c4a0460354a098f06921b1405fc5}\label{group__I2C__HAL__AM13E230X_gae052c4a0460354a098f06921b1405fc5} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+WRITE}~(0x00000004U)
+\begin{DoxyCompactList}\small\item\em Write operation. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_ga4f206504cbe62d88b5aaff2eb2f041a5}\label{group__I2C__HAL__AM13E230X_ga4f206504cbe62d88b5aaff2eb2f041a5} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+READ}~(0x00000008U)
+\begin{DoxyCompactList}\small\item\em Read operation. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_gae85f0c3ecf63ff603ef51807602b4649}\label{group__I2C__HAL__AM13E230X_gae85f0c3ecf63ff603ef51807602b4649} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+CLOCK\+\_\+\+STRETCH\+\_\+\+ENABLE}~(0x00000010U)
+\begin{DoxyCompactList}\small\item\em Enable clock stretching. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_gae8698b4c9a9ac3ef189cb2b9e02c3acc}\label{group__I2C__HAL__AM13E230X_gae8698b4c9a9ac3ef189cb2b9e02c3acc} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+TRANSFER\+\_\+\+OPTION\+\_\+\+PEC\+\_\+\+ENABLE}~(0x00000020U)
+\begin{DoxyCompactList}\small\item\em Enable Packet Error Checking (PEC) \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{I2C Clock Low/\+High Period in I2C clock cycles}
+\label{group__I2C__HAL__AM13E230X_I2c_Hal_ClockPeriodType}%
+\Hypertarget{group__I2C__HAL__AM13E230X_I2c_Hal_ClockPeriodType}%
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_ga3717851488700437a547c93fb0444258}\label{group__I2C__HAL__AM13E230X_ga3717851488700437a547c93fb0444258} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+SCL\+\_\+\+LOW\+\_\+\+PERIOD}~(6U)
+\begin{DoxyCompactList}\small\item\em SCL low period in I2C clock cycles. \end{DoxyCompactList}\item 
+\Hypertarget{group__I2C__HAL__AM13E230X_gaefd6715a672a34e6d7de83fc4204f936}\label{group__I2C__HAL__AM13E230X_gaefd6715a672a34e6d7de83fc4204f936} 
+\#define {\bfseries I2\+C\+\_\+\+HAL\+\_\+\+SCL\+\_\+\+HIGH\+\_\+\+PERIOD}~(4U)
+\begin{DoxyCompactList}\small\item\em SCL high period in I2C clock cycles. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+For a given I2C instance, the APIs to use depends on the operation mode -\/ controller or target that is needed. Only APIs valid in a operation mode should be used by the application, else behavior is undefined.
+
+\begin{DoxyNote}{Note}
+All transfer APIs are non-\/blocking unless specified otherwise, i.\+e they dont wait for the RX/\+TX operation to complete.
+\end{DoxyNote}
+I2C transfer APIs can be used in below operation modes
+\begin{DoxyItemize}
+\item Polling mode
+\begin{DoxyItemize}
+\item APIs to use for data transfer \doxylink{group__I2C__HAL__AM13E230X_gaf37b20fd205fa31b234fd68acbdb789f}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Polling}, \doxylink{group__I2C__HAL__AM13E230X_ga75b977435c79f939ec3e531093ef2e4d}{I2c\+\_\+\+Hal\+\_\+\+Target\+Transfer\+Polling}.
+\item APIs to use to check for transfer completion,
+\begin{DoxyItemize}
+\item \doxylink{group__I2C__HAL__AM13E230X_gac02d9885711d6967232356f86fcb5eaf}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Continue\+Polling} or \doxylink{group__I2C__HAL__AM13E230X_gacd0fbb2f86ed539186c94e44363b4753}{I2c\+\_\+\+Hal\+\_\+\+Target\+Transfer\+Continue\+Polling} is called in polling mode to wait for completion of the transaction
+\end{DoxyItemize}
+\item \doxylink{group__I2C__HAL__AM13E230X_ga546ba7a9a7689c3f15674180c23bf40e}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Interrupt\+Handler} must not be registered to CPU interrupt line
+\item \doxylink{group__I2C__HAL__AM13E230X_gaddea4ce6bde07fc4a98df4fa7f8945b6}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Complete\+Callback}, \doxylink{group__I2C__HAL__AM13E230X_ga7990fba02aed8ea1cfd1153e3ea6cea4}{I2c\+\_\+\+Hal\+\_\+\+Target\+Transfer\+Complete\+Callback} are not called in this mode
+\end{DoxyItemize}
+\item Interrupt mode
+\begin{DoxyItemize}
+\item APIs to use for data transfer \doxylink{group__I2C__HAL__AM13E230X_ga6fd8e640c253d92f3d36d2bc1106cecd}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Interrupt}, \doxylink{group__I2C__HAL__AM13E230X_ga6023257da6a18c58d872e46ef2221752}{I2c\+\_\+\+Hal\+\_\+\+Target\+Transfer\+Interrupt}
+\item APIs to use to check for transfer completion,
+\begin{DoxyItemize}
+\item \doxylink{group__I2C__HAL__AM13E230X_gaddea4ce6bde07fc4a98df4fa7f8945b6}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Complete\+Callback} or \doxylink{group__I2C__HAL__AM13E230X_ga7990fba02aed8ea1cfd1153e3ea6cea4}{I2c\+\_\+\+Hal\+\_\+\+Target\+Transfer\+Complete\+Callback} is called when the transfer completes
+\end{DoxyItemize}
+\item \doxylink{group__I2C__HAL__AM13E230X_ga437fc7947fd323f81e166fe2b5a2e7db}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Error\+Callback}, \doxylink{group__I2C__HAL__AM13E230X_gab15a812ea15884b2a7bcee0b7a948ded}{I2c\+\_\+\+Hal\+\_\+\+Target\+Error\+Callback} are called in case of any error during transfer
+\item \doxylink{group__I2C__HAL__AM13E230X_ga546ba7a9a7689c3f15674180c23bf40e}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Interrupt\+Handler} or \doxylink{group__I2C__HAL__AM13E230X_ga2bcaa3243b778f66192b3cbbc0c15559}{I2c\+\_\+\+Hal\+\_\+\+Target\+Interrupt\+Handler} must be called as part of the ISR registered to CPU interrupt line
+\item \doxylink{group__I2C__HAL__AM13E230X_gac02d9885711d6967232356f86fcb5eaf}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Continue\+Polling}, \doxylink{group__I2C__HAL__AM13E230X_gacd0fbb2f86ed539186c94e44363b4753}{I2c\+\_\+\+Hal\+\_\+\+Target\+Transfer\+Continue\+Polling} should NOT be used 
+\end{DoxyItemize}
+\end{DoxyItemize}
+
+\doxysubsubsection{Enumeration Type Documentation}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga0652b3b20721e1ad297fef524f87893c}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_AddressingModeType@{I2c\_Hal\_AddressingModeType}}
+\index{I2c\_Hal\_AddressingModeType@{I2c\_Hal\_AddressingModeType}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_AddressingModeType}{I2c\_Hal\_AddressingModeType}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga0652b3b20721e1ad297fef524f87893c} 
+enum \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga0652b3b20721e1ad297fef524f87893c}{I2c\+\_\+\+Hal\+\_\+\+Addressing\+Mode\+Type}}}
+
+
+
+I2C addressing modes. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{I2C\_HAL\_ADDRESSING\_MODE\_7BIT@{I2C\_HAL\_ADDRESSING\_MODE\_7BIT}!I2C HAL API@{I2C HAL API}}\index{I2C HAL API@{I2C HAL API}!I2C\_HAL\_ADDRESSING\_MODE\_7BIT@{I2C\_HAL\_ADDRESSING\_MODE\_7BIT}}}\Hypertarget{group__I2C__HAL__AM13E230X_gga0652b3b20721e1ad297fef524f87893cac6979b220e6172cb5782ed678699514f}\label{group__I2C__HAL__AM13E230X_gga0652b3b20721e1ad297fef524f87893cac6979b220e6172cb5782ed678699514f} 
+I2\+C\+\_\+\+HAL\+\_\+\+ADDRESSING\+\_\+\+MODE\+\_\+7\+BIT&7-\/bit addressing mode \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{I2C\_HAL\_ADDRESSING\_MODE\_10BIT@{I2C\_HAL\_ADDRESSING\_MODE\_10BIT}!I2C HAL API@{I2C HAL API}}\index{I2C HAL API@{I2C HAL API}!I2C\_HAL\_ADDRESSING\_MODE\_10BIT@{I2C\_HAL\_ADDRESSING\_MODE\_10BIT}}}\Hypertarget{group__I2C__HAL__AM13E230X_gga0652b3b20721e1ad297fef524f87893cad7f5329ba2ba05b59e1755c6dde283f3}\label{group__I2C__HAL__AM13E230X_gga0652b3b20721e1ad297fef524f87893cad7f5329ba2ba05b59e1755c6dde283f3} 
+I2\+C\+\_\+\+HAL\+\_\+\+ADDRESSING\+\_\+\+MODE\+\_\+10\+BIT&10-\/bit addressing mode \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga1e4bdee783a3a45e4929bb4ce12534c1}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_OperatingModeType@{I2c\_Hal\_OperatingModeType}}
+\index{I2c\_Hal\_OperatingModeType@{I2c\_Hal\_OperatingModeType}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_OperatingModeType}{I2c\_Hal\_OperatingModeType}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga1e4bdee783a3a45e4929bb4ce12534c1} 
+enum \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga1e4bdee783a3a45e4929bb4ce12534c1}{I2c\+\_\+\+Hal\+\_\+\+Operating\+Mode\+Type}}}
+
+
+
+I2C Operational Modes. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{I2C\_HAL\_OPERATING\_MODE\_TRANSMIT@{I2C\_HAL\_OPERATING\_MODE\_TRANSMIT}!I2C HAL API@{I2C HAL API}}\index{I2C HAL API@{I2C HAL API}!I2C\_HAL\_OPERATING\_MODE\_TRANSMIT@{I2C\_HAL\_OPERATING\_MODE\_TRANSMIT}}}\Hypertarget{group__I2C__HAL__AM13E230X_gga1e4bdee783a3a45e4929bb4ce12534c1a767da182806f275c1d7ad8e247c90448}\label{group__I2C__HAL__AM13E230X_gga1e4bdee783a3a45e4929bb4ce12534c1a767da182806f275c1d7ad8e247c90448} 
+I2\+C\+\_\+\+HAL\+\_\+\+OPERATING\+\_\+\+MODE\+\_\+\+TRANSMIT&I2C Transmit Mode \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{I2C\_HAL\_OPERATING\_MODE\_RECEIVE@{I2C\_HAL\_OPERATING\_MODE\_RECEIVE}!I2C HAL API@{I2C HAL API}}\index{I2C HAL API@{I2C HAL API}!I2C\_HAL\_OPERATING\_MODE\_RECEIVE@{I2C\_HAL\_OPERATING\_MODE\_RECEIVE}}}\Hypertarget{group__I2C__HAL__AM13E230X_gga1e4bdee783a3a45e4929bb4ce12534c1a1001f30b8275a50bee73ae1d19a3a48b}\label{group__I2C__HAL__AM13E230X_gga1e4bdee783a3a45e4929bb4ce12534c1a1001f30b8275a50bee73ae1d19a3a48b} 
+I2\+C\+\_\+\+HAL\+\_\+\+OPERATING\+\_\+\+MODE\+\_\+\+RECEIVE&I2C Receive Mode \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__I2C__HAL__AM13E230X_gafbce7133d3e07a52d6264e7fef815d61}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_SpeedType@{I2c\_Hal\_SpeedType}}
+\index{I2c\_Hal\_SpeedType@{I2c\_Hal\_SpeedType}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_SpeedType}{I2c\_Hal\_SpeedType}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_gafbce7133d3e07a52d6264e7fef815d61} 
+enum \mbox{\hyperlink{group__I2C__HAL__AM13E230X_gafbce7133d3e07a52d6264e7fef815d61}{I2c\+\_\+\+Hal\+\_\+\+Speed\+Type}}}
+
+
+
+I2C speed modes. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{I2C\_HAL\_SPEED\_STANDARD@{I2C\_HAL\_SPEED\_STANDARD}!I2C HAL API@{I2C HAL API}}\index{I2C HAL API@{I2C HAL API}!I2C\_HAL\_SPEED\_STANDARD@{I2C\_HAL\_SPEED\_STANDARD}}}\Hypertarget{group__I2C__HAL__AM13E230X_ggafbce7133d3e07a52d6264e7fef815d61ae4af2f5db1789c8def2dff5750e3df91}\label{group__I2C__HAL__AM13E230X_ggafbce7133d3e07a52d6264e7fef815d61ae4af2f5db1789c8def2dff5750e3df91} 
+I2\+C\+\_\+\+HAL\+\_\+\+SPEED\+\_\+\+STANDARD&Standard mode (100 k\+Hz) \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{I2C\_HAL\_SPEED\_FAST@{I2C\_HAL\_SPEED\_FAST}!I2C HAL API@{I2C HAL API}}\index{I2C HAL API@{I2C HAL API}!I2C\_HAL\_SPEED\_FAST@{I2C\_HAL\_SPEED\_FAST}}}\Hypertarget{group__I2C__HAL__AM13E230X_ggafbce7133d3e07a52d6264e7fef815d61a86aa3f271aa9e4fd0721a459bf7b5e3f}\label{group__I2C__HAL__AM13E230X_ggafbce7133d3e07a52d6264e7fef815d61a86aa3f271aa9e4fd0721a459bf7b5e3f} 
+I2\+C\+\_\+\+HAL\+\_\+\+SPEED\+\_\+\+FAST&Fast mode (400 k\+Hz) \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{I2C\_HAL\_SPEED\_FAST\_PLUS@{I2C\_HAL\_SPEED\_FAST\_PLUS}!I2C HAL API@{I2C HAL API}}\index{I2C HAL API@{I2C HAL API}!I2C\_HAL\_SPEED\_FAST\_PLUS@{I2C\_HAL\_SPEED\_FAST\_PLUS}}}\Hypertarget{group__I2C__HAL__AM13E230X_ggafbce7133d3e07a52d6264e7fef815d61ad5ccf43deb088767551e2609ba4fa4b8}\label{group__I2C__HAL__AM13E230X_ggafbce7133d3e07a52d6264e7fef815d61ad5ccf43deb088767551e2609ba4fa4b8} 
+I2\+C\+\_\+\+HAL\+\_\+\+SPEED\+\_\+\+FAST\+\_\+\+PLUS&Fast mode plus (1 MHz) \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga3534bd6c26cc1710bf4f22d00b9f0a30}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_StateType@{I2c\_Hal\_StateType}}
+\index{I2c\_Hal\_StateType@{I2c\_Hal\_StateType}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_StateType}{I2c\_Hal\_StateType}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga3534bd6c26cc1710bf4f22d00b9f0a30} 
+enum \mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga3534bd6c26cc1710bf4f22d00b9f0a30}{I2c\+\_\+\+Hal\+\_\+\+State\+Type}}}
+
+
+
+I2C instance states. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{I2C\_HAL\_STATE\_UNCONFIGURED@{I2C\_HAL\_STATE\_UNCONFIGURED}!I2C HAL API@{I2C HAL API}}\index{I2C HAL API@{I2C HAL API}!I2C\_HAL\_STATE\_UNCONFIGURED@{I2C\_HAL\_STATE\_UNCONFIGURED}}}\Hypertarget{group__I2C__HAL__AM13E230X_gga3534bd6c26cc1710bf4f22d00b9f0a30a9183124f62df80341c40fa0ef38efd4a}\label{group__I2C__HAL__AM13E230X_gga3534bd6c26cc1710bf4f22d00b9f0a30a9183124f62df80341c40fa0ef38efd4a} 
+I2\+C\+\_\+\+HAL\+\_\+\+STATE\+\_\+\+UNCONFIGURED&Instance not initialized or disabled \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{I2C\_HAL\_STATE\_READY@{I2C\_HAL\_STATE\_READY}!I2C HAL API@{I2C HAL API}}\index{I2C HAL API@{I2C HAL API}!I2C\_HAL\_STATE\_READY@{I2C\_HAL\_STATE\_READY}}}\Hypertarget{group__I2C__HAL__AM13E230X_gga3534bd6c26cc1710bf4f22d00b9f0a30a45b6c9260acfbf69f29804db86a16bd3}\label{group__I2C__HAL__AM13E230X_gga3534bd6c26cc1710bf4f22d00b9f0a30a45b6c9260acfbf69f29804db86a16bd3} 
+I2\+C\+\_\+\+HAL\+\_\+\+STATE\+\_\+\+READY&Instance initialized and ready for use \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{I2C\_HAL\_STATE\_TRANSFER@{I2C\_HAL\_STATE\_TRANSFER}!I2C HAL API@{I2C HAL API}}\index{I2C HAL API@{I2C HAL API}!I2C\_HAL\_STATE\_TRANSFER@{I2C\_HAL\_STATE\_TRANSFER}}}\Hypertarget{group__I2C__HAL__AM13E230X_gga3534bd6c26cc1710bf4f22d00b9f0a30a56f797be62ef300ae116b337985f0841}\label{group__I2C__HAL__AM13E230X_gga3534bd6c26cc1710bf4f22d00b9f0a30a56f797be62ef300ae116b337985f0841} 
+I2\+C\+\_\+\+HAL\+\_\+\+STATE\+\_\+\+TRANSFER&Data transfer is ongoing \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga650938d5c66b3b9fd51632927b0900c8}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_ControllerDeInit@{I2c\_Hal\_ControllerDeInit}}
+\index{I2c\_Hal\_ControllerDeInit@{I2c\_Hal\_ControllerDeInit}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_ControllerDeInit()}{I2c\_Hal\_ControllerDeInit()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga650938d5c66b3b9fd51632927b0900c8} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Controller\+De\+Init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{controller\+Instance\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+De-\/initializes an I2C controller instance. 
+
+This function disables the I2C controller hardware and releases any resources associated with it. After this call, the I2C controller hardware will be in a reset state and must be re-\/initialized before being used again.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em controller\+Instance\+Ptr} & Pointer to the I2C HAL Controller instance\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if successful, otherwise an error code 
+\end{DoxyReturn}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga39129595f87dbab9d59d5f52568b602b}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_ControllerDmaInterruptHandler@{I2c\_Hal\_ControllerDmaInterruptHandler}}
+\index{I2c\_Hal\_ControllerDmaInterruptHandler@{I2c\_Hal\_ControllerDmaInterruptHandler}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_ControllerDmaInterruptHandler()}{I2c\_Hal\_ControllerDmaInterruptHandler()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga39129595f87dbab9d59d5f52568b602b} 
+void I2c\+\_\+\+Hal\+\_\+\+Controller\+Dma\+Interrupt\+Handler (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{controller\+Instance\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+I2C Controller DMA interrupt handler. 
+
+Needs to be called from the ISR registered against the DMA controller\textquotesingle{}s CPU interrupt line (e.\+g. DMA0\+\_\+\+INT\+\_\+\+IRQn), NOT the I2\+C/\+UNICOMM instance\textquotesingle{}s own interrupt line. Do not register this function directly in NVIC for the I2C peripheral interrupt.
+
+This handler only tracks completion/error of the DMA channel(s) servicing the TX/\+RX FIFO for an ongoing \doxylink{group__I2C__HAL__AM13E230X_ga70b8a583100888f30c2707ff1ac5b2b3}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Dma} transfer. It updates internal remaining-\/size bookkeeping and, on a DMA address error, invokes \doxylink{group__I2C__HAL__AM13E230X_ga437fc7947fd323f81e166fe2b5a2e7db}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Error\+Callback} directly.
+
+\begin{DoxyNote}{Note}
+On successful DMA completion (no error), this handler does NOT invoke \doxylink{group__I2C__HAL__AM13E230X_gaddea4ce6bde07fc4a98df4fa7f8945b6}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Complete\+Callback} and does NOT change the instance state. DMA completion only means the FIFO has been fully serviced; the I2C bus transaction (last byte shift-\/out and STOP condition) may still be in progress. Final completion is always signaled via \doxylink{group__I2C__HAL__AM13E230X_ga546ba7a9a7689c3f15674180c23bf40e}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Interrupt\+Handler}\textquotesingle{}s STOP interrupt handling, exactly as in interrupt mode. See Section 4.\+3 of the DMA design plan for details.
+\end{DoxyNote}
+If multiple I2\+C/\+UNICOMM instances share the same DMA controller/interrupt line, the application\textquotesingle{}s shared DMA ISR must call this function once per active I2C controller instance using that DMA controller, mirroring the pattern already used for shared UART DMA interrupts.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em controller\+Instance\+Ptr} & Pointer to the controller instance \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga437fc7947fd323f81e166fe2b5a2e7db}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_ControllerErrorCallback@{I2c\_Hal\_ControllerErrorCallback}}
+\index{I2c\_Hal\_ControllerErrorCallback@{I2c\_Hal\_ControllerErrorCallback}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_ControllerErrorCallback()}{I2c\_Hal\_ControllerErrorCallback()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga437fc7947fd323f81e166fe2b5a2e7db} 
+void I2c\+\_\+\+Hal\+\_\+\+Controller\+Error\+Callback (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{controller\+Instance\+Ptr}{, }\item[{\mbox{\hyperlink{structI2c__Hal__TransactionStatusType}{I2c\+\_\+\+Hal\+\_\+\+Transaction\+Status\+Type}} \texorpdfstring{$\ast$}{*}}]{transfer\+Status\+Ptr}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{user\+Args\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+I2C Controller error callback (interrupt mode only) 
+
+This callback is invoked by \doxylink{group__I2C__HAL__AM13E230X_ga546ba7a9a7689c3f15674180c23bf40e}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Interrupt\+Handler} when an error occurs during a transfer in interrupt mode. Error code bits can be checked using \doxylink{group__I2C__HAL__AM13E230X_I2c_Hal_TransferErrorType}{I2c\+\_\+\+Hal\+\_\+\+Transfer\+Error\+Type} masks. Multiple error bits may be set simultaneously.
+
+\begin{DoxyNote}{Note}
+This callback must be implemented by the application, otherwise a linker error will occur.
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em controller\+Instance\+Ptr} & Pointer to the controller instance \\
+\hline
+\mbox{\texttt{ in}}  & {\em transfer\+Status\+Ptr} & Transfer status with error details \\
+\hline
+\mbox{\texttt{ in}}  & {\em user\+Args\+Ptr} & User-\/defined argument pointer (from init params) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__I2C__HAL__AM13E230X_gadea8836f1a7f88c37de1c6ad0d796a0d}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_ControllerInit@{I2c\_Hal\_ControllerInit}}
+\index{I2c\_Hal\_ControllerInit@{I2c\_Hal\_ControllerInit}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_ControllerInit()}{I2c\_Hal\_ControllerInit()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_gadea8836f1a7f88c37de1c6ad0d796a0d} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Controller\+Init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{controller\+Instance\+Ptr}{, }\item[{const \mbox{\hyperlink{structI2c__Hal__ControllerInitParamsType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Init\+Params\+Type}} \texorpdfstring{$\ast$}{*}}]{params\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the I2C controller hardware. 
+
+This function initializes the I2C controller mode hardware instance with the provided configuration parameters. The function configures clock settings, operating parameters, and prepares the hardware for data transfer operations.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ out}}  & {\em controller\+Instance\+Ptr} & Pointer to the controller instance \\
+\hline
+\mbox{\texttt{ in}}  & {\em params\+Ptr} & Pointer to controller initialization parameters\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if successful, otherwise an error code 
+\end{DoxyReturn}
+\Hypertarget{group__I2C__HAL__AM13E230X_gad81c4fb52899ea01ca040fa98b448f35}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_ControllerInitParamsSetDefault@{I2c\_Hal\_ControllerInitParamsSetDefault}}
+\index{I2c\_Hal\_ControllerInitParamsSetDefault@{I2c\_Hal\_ControllerInitParamsSetDefault}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_ControllerInitParamsSetDefault()}{I2c\_Hal\_ControllerInitParamsSetDefault()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_gad81c4fb52899ea01ca040fa98b448f35} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Controller\+Init\+Params\+Set\+Default (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__ControllerInitParamsType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Init\+Params\+Type}} \texorpdfstring{$\ast$}{*}}]{params\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the I2C Controller Parameters with default values. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ out}}  & {\em params\+Ptr} & Pointer to controller initialization parameters\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if successful, otherwise an error code 
+\end{DoxyReturn}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga546ba7a9a7689c3f15674180c23bf40e}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_ControllerInterruptHandler@{I2c\_Hal\_ControllerInterruptHandler}}
+\index{I2c\_Hal\_ControllerInterruptHandler@{I2c\_Hal\_ControllerInterruptHandler}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_ControllerInterruptHandler()}{I2c\_Hal\_ControllerInterruptHandler()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga546ba7a9a7689c3f15674180c23bf40e} 
+void I2c\+\_\+\+Hal\+\_\+\+Controller\+Interrupt\+Handler (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{controller\+Instance\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+I2C Controller interrupt handler. 
+
+Interrupt handler. Needs to be called from the ISR registered in the device\textquotesingle{}s interrupt controller Application must register an ISR against the appropriate CPU interrupt number after \doxylink{group__I2C__HAL__AM13E230X_gadea8836f1a7f88c37de1c6ad0d796a0d}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Init}
+
+In controller mode, if controller is initialized in polling mode, then interrupt handler should not be registered.
+
+The interrupt handler will call one of below callbacks, depending on the conditions detected within the interrupt handler. The interrupt handler will also clear status and interrupt bits as needed for correct operation.
+
+In each of the callbacks, user arguments passed during initialization are passed back to the user. The callbacks need to be implemented by the application else there will be a linker error.
+
+The supported callbacks are,
+\begin{DoxyItemize}
+\item \doxylink{group__I2C__HAL__AM13E230X_gaddea4ce6bde07fc4a98df4fa7f8945b6}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Complete\+Callback}
+\item \doxylink{group__I2C__HAL__AM13E230X_ga437fc7947fd323f81e166fe2b5a2e7db}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Error\+Callback}
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em controller\+Instance\+Ptr} & Pointer to the controller instance \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga2026e7938978261741770bf0af523dfc}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_ControllerTransferAbort@{I2c\_Hal\_ControllerTransferAbort}}
+\index{I2c\_Hal\_ControllerTransferAbort@{I2c\_Hal\_ControllerTransferAbort}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_ControllerTransferAbort()}{I2c\_Hal\_ControllerTransferAbort()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga2026e7938978261741770bf0af523dfc} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Abort (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{target\+Instance\+Ptr}{, }\item[{\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}}]{timeout\+Count}{, }\item[{\mbox{\hyperlink{structI2c__Hal__TransactionStatusType}{I2c\+\_\+\+Hal\+\_\+\+Transaction\+Status\+Type}} \texorpdfstring{$\ast$}{*}}]{transfer\+Status\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Aborts an ongoing Controller transaction. 
+
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if successful, otherwise an error code 
+\end{DoxyReturn}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga8330c4f55ea436a07090c7178a383b1a}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_ControllerTransferAbortDma@{I2c\_Hal\_ControllerTransferAbortDma}}
+\index{I2c\_Hal\_ControllerTransferAbortDma@{I2c\_Hal\_ControllerTransferAbortDma}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_ControllerTransferAbortDma()}{I2c\_Hal\_ControllerTransferAbortDma()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga8330c4f55ea436a07090c7178a383b1a} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Abort\+Dma (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{controller\+Instance\+Ptr}{, }\item[{\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}}]{timeout\+Count}{, }\item[{\mbox{\hyperlink{structI2c__Hal__TransactionStatusType}{I2c\+\_\+\+Hal\+\_\+\+Transaction\+Status\+Type}} \texorpdfstring{$\ast$}{*}}]{transfer\+Status\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Aborts an ongoing Controller DMA transaction. 
+
+Stops the active TX and/or RX DMA channel(s), disables the I2\+CC DMA event route(s), and then performs the same controller/bus recovery sequence as \doxylink{group__I2C__HAL__AM13E230X_ga2026e7938978261741770bf0af523dfc}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Abort} (flush FIFOs, reset transfer, wait for bus idle up to timeout\+Count, return to \doxylink{group__I2C__HAL__AM13E230X_gga3534bd6c26cc1710bf4f22d00b9f0a30a45b6c9260acfbf69f29804db86a16bd3}{I2\+C\+\_\+\+HAL\+\_\+\+STATE\+\_\+\+READY}).
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em controller\+Instance\+Ptr} & Pointer to the controller instance \\
+\hline
+\mbox{\texttt{ in}}  & {\em timeout\+Count} & CPU cycles to wait for the bus to become idle before giving up \\
+\hline
+\mbox{\texttt{ out}}  & {\em transfer\+Status\+Ptr} & Pointer to transfer status structure\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if successful, otherwise an error code 
+\end{DoxyReturn}
+\Hypertarget{group__I2C__HAL__AM13E230X_gaddea4ce6bde07fc4a98df4fa7f8945b6}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_ControllerTransferCompleteCallback@{I2c\_Hal\_ControllerTransferCompleteCallback}}
+\index{I2c\_Hal\_ControllerTransferCompleteCallback@{I2c\_Hal\_ControllerTransferCompleteCallback}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_ControllerTransferCompleteCallback()}{I2c\_Hal\_ControllerTransferCompleteCallback()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_gaddea4ce6bde07fc4a98df4fa7f8945b6} 
+void I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Complete\+Callback (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{controller\+Instance\+Ptr}{, }\item[{\mbox{\hyperlink{structI2c__Hal__TransactionStatusType}{I2c\+\_\+\+Hal\+\_\+\+Transaction\+Status\+Type}} \texorpdfstring{$\ast$}{*}}]{transfer\+Status\+Ptr}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{user\+Args\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+I2C Controller transfer complete callback (interrupt mode only) 
+
+This callback is invoked by \doxylink{group__I2C__HAL__AM13E230X_ga546ba7a9a7689c3f15674180c23bf40e}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Interrupt\+Handler} when a transfer completes successfully in interrupt mode. The callback is called when\+:
+\begin{DoxyItemize}
+\item All data has been transmitted/received
+\item STOP condition has been detected
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+This callback must be implemented by the application, otherwise a linker error will occur.
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em controller\+Instance\+Ptr} & Pointer to the controller instance \\
+\hline
+\mbox{\texttt{ in}}  & {\em transfer\+Status\+Ptr} & Transfer status with completion details \\
+\hline
+\mbox{\texttt{ in}}  & {\em user\+Args\+Ptr} & User-\/defined argument pointer \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__I2C__HAL__AM13E230X_gac02d9885711d6967232356f86fcb5eaf}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_ControllerTransferContinuePolling@{I2c\_Hal\_ControllerTransferContinuePolling}}
+\index{I2c\_Hal\_ControllerTransferContinuePolling@{I2c\_Hal\_ControllerTransferContinuePolling}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_ControllerTransferContinuePolling()}{I2c\_Hal\_ControllerTransferContinuePolling()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_gac02d9885711d6967232356f86fcb5eaf} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Continue\+Polling (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{controller\+Instance\+Ptr}{, }\item[{\mbox{\hyperlink{structI2c__Hal__TransactionStatusType}{I2c\+\_\+\+Hal\+\_\+\+Transaction\+Status\+Type}} \texorpdfstring{$\ast$}{*}}]{transfer\+Status\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Continue I2C Controller transfer in polling mode. 
+
+This function continues an ongoing controller transfer operation by checking hardware interrupt status flags and performing the appropriate actions. Call this function repeatedly in a loop after \doxylink{group__I2C__HAL__AM13E230X_gaf37b20fd205fa31b234fd68acbdb789f}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Polling} until the transfer is complete.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em controller\+Instance\+Ptr} & Pointer to the controller instance \\
+\hline
+\mbox{\texttt{ out}}  & {\em transfer\+Status\+Ptr} & Pointer to status structure, updated with\+:\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if operation completed successfully, otherwise an appropriate error code 
+\end{DoxyReturn}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga70b8a583100888f30c2707ff1ac5b2b3}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_ControllerTransferDma@{I2c\_Hal\_ControllerTransferDma}}
+\index{I2c\_Hal\_ControllerTransferDma@{I2c\_Hal\_ControllerTransferDma}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_ControllerTransferDma()}{I2c\_Hal\_ControllerTransferDma()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga70b8a583100888f30c2707ff1ac5b2b3} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Dma (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{controller\+Instance\+Ptr}{, }\item[{const \mbox{\hyperlink{structI2c__Hal__ControllerTransactionType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transaction\+Type}} \texorpdfstring{$\ast$}{*}}]{controller\+Transaction\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Initiates a transfer operation in controller mode using DMA. 
+
+This function initiates an asynchronous transfer operation to an I2C target device in controller mode, where FIFO servicing (filling the TX FIFO / draining the RX FIFO) is performed by the DMA controller instead of the CPU. Depending on the transfer options, it can perform\+:
+\begin{DoxyItemize}
+\item Writing data to the target
+\item Reading data from the target
+\end{DoxyItemize}
+
+The function configures the controller to\+:
+\begin{DoxyItemize}
+\item Generate START condition
+\item Transmit target address
+\item Perform data transfer (TX and/or RX), serviced by DMA
+\item Generate STOP condition
+\end{DoxyItemize}
+
+The function returns immediately. Two interrupt sources are involved in completing the transfer asynchronously\+:
+\begin{DoxyItemize}
+\item \doxylink{group__I2C__HAL__AM13E230X_ga39129595f87dbab9d59d5f52568b602b}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Dma\+Interrupt\+Handler} tracks DMA FIFO-\/servicing completion/errors
+\item \doxylink{group__I2C__HAL__AM13E230X_ga546ba7a9a7689c3f15674180c23bf40e}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Interrupt\+Handler} still detects the bus-\/level STOP condition and is the only source of \doxylink{group__I2C__HAL__AM13E230X_gaddea4ce6bde07fc4a98df4fa7f8945b6}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Complete\+Callback} on success
+\end{DoxyItemize}
+
+See also \doxylink{group__I2C__HAL__AM13E230X_gaddea4ce6bde07fc4a98df4fa7f8945b6}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Complete\+Callback}, \doxylink{group__I2C__HAL__AM13E230X_ga437fc7947fd323f81e166fe2b5a2e7db}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Error\+Callback}
+
+\begin{DoxyNote}{Note}
+\doxylink{group__I2C__HAL__AM13E230X_gadea8836f1a7f88c37de1c6ad0d796a0d}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Init} must have been called with valid Tx\+Dma\+Instance/\+Tx\+Dma\+Channel (for write transfers) and/or Rx\+Dma\+Instance/\+Rx\+Dma\+Channel (for read transfers) in \doxylink{structI2c__Hal__ControllerInitParamsType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Init\+Params\+Type}, otherwise this function returns \doxylink{group__I2C__HAL__AM13E230X_ga7225da46255142402804c1ecc0c14673}{I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+INVALID\+\_\+\+PARAMS}.
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em controller\+Instance\+Ptr} & Pointer to the controller instance \\
+\hline
+\mbox{\texttt{ in}}  & {\em controller\+Transaction\+Ptr} & Pointer to transaction parameters (address, buffer, size, options)\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if operation initiated successfully, otherwise an appropriate error code 
+\end{DoxyReturn}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga6fd8e640c253d92f3d36d2bc1106cecd}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_ControllerTransferInterrupt@{I2c\_Hal\_ControllerTransferInterrupt}}
+\index{I2c\_Hal\_ControllerTransferInterrupt@{I2c\_Hal\_ControllerTransferInterrupt}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_ControllerTransferInterrupt()}{I2c\_Hal\_ControllerTransferInterrupt()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga6fd8e640c253d92f3d36d2bc1106cecd} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Interrupt (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{controller\+Instance\+Ptr}{, }\item[{const \mbox{\hyperlink{structI2c__Hal__ControllerTransactionType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transaction\+Type}} \texorpdfstring{$\ast$}{*}}]{controller\+Transaction\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Initiates a transfer operation in controller mode using interrupts. 
+
+This function initiates an asynchronous transfer operation to an I2C target device in controller mode. Depending on the transfer options, it can perform\+:
+\begin{DoxyItemize}
+\item Writing data to the target
+\item Reading data from the target
+\item Combining write and read operations
+\end{DoxyItemize}
+
+The function configures the controller to\+:
+\begin{DoxyItemize}
+\item Generate START condition
+\item Transmit target address
+\item Perform data transfer (TX and/or RX)
+\item Optionally generate STOP condition
+\end{DoxyItemize}
+
+The function returns immediately, and the transfer is handled asynchronously through interrupts. When the transfer is complete, the configured callback function will be invoked.
+
+See also \doxylink{group__I2C__HAL__AM13E230X_gaddea4ce6bde07fc4a98df4fa7f8945b6}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Complete\+Callback}, \doxylink{group__I2C__HAL__AM13E230X_ga437fc7947fd323f81e166fe2b5a2e7db}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Error\+Callback}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em controller\+Instance\+Ptr} & Pointer to the controller instance \\
+\hline
+\mbox{\texttt{ in}}  & {\em controller\+Transaction\+Ptr} & Pointer to transaction parameters\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if operation initiated successfully, otherwise an appropriate error code 
+\end{DoxyReturn}
+\Hypertarget{group__I2C__HAL__AM13E230X_gaf37b20fd205fa31b234fd68acbdb789f}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_ControllerTransferPolling@{I2c\_Hal\_ControllerTransferPolling}}
+\index{I2c\_Hal\_ControllerTransferPolling@{I2c\_Hal\_ControllerTransferPolling}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_ControllerTransferPolling()}{I2c\_Hal\_ControllerTransferPolling()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_gaf37b20fd205fa31b234fd68acbdb789f} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Polling (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{controller\+Instance\+Ptr}{, }\item[{const \mbox{\hyperlink{structI2c__Hal__ControllerTransactionType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transaction\+Type}} \texorpdfstring{$\ast$}{*}}]{controller\+Transaction\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Performs a transfer operation in controller mode using polling. 
+
+This function executes a transfer operation to an I2C target device in controller mode using polling. Depending on the transfer options, it can perform\+:
+\begin{DoxyItemize}
+\item Writing data to the target
+\item Reading data from the target
+\item Combining write and read operations
+\end{DoxyItemize}
+
+The function\+:
+\begin{DoxyItemize}
+\item Generates START condition
+\item Transmits target address
+\item Performs data transfer (TX and/or RX)
+\item Optionally generates STOP condition
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em controller\+Instance\+Ptr} & Pointer to the controller instance (must be initialized) \\
+\hline
+\mbox{\texttt{ in}}  & {\em controller\+Transaction\+Ptr} & Pointer to transaction parameters (address, buffer, size, options)\\
+\hline
+\end{DoxyParams}
+For multi-\/byte transfers, call \doxylink{group__I2C__HAL__AM13E230X_gac02d9885711d6967232356f86fcb5eaf}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Transfer\+Continue\+Polling} repeatedly until transfer is complete.
+
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if operation completed successfully, otherwise an appropriate error code 
+\end{DoxyReturn}
+\Hypertarget{group__I2C__HAL__AM13E230X_gab82f12b93a7c91add28d97de61a4d11d}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_GetControllerCurrentState@{I2c\_Hal\_GetControllerCurrentState}}
+\index{I2c\_Hal\_GetControllerCurrentState@{I2c\_Hal\_GetControllerCurrentState}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_GetControllerCurrentState()}{I2c\_Hal\_GetControllerCurrentState()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_gab82f12b93a7c91add28d97de61a4d11d} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Get\+Controller\+Current\+State (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structI2c__Hal__ControllerInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Controller\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{controller\+Instance\+Ptr}{, }\item[{\mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga3534bd6c26cc1710bf4f22d00b9f0a30}{I2c\+\_\+\+Hal\+\_\+\+State\+Type}} \texorpdfstring{$\ast$}{*}}]{state\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Get I2C Controller Current State. 
+
+This function returns the current state of the controller state machine.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em controller\+Instance\+Ptr} & Pointer to the controller instance \\
+\hline
+\mbox{\texttt{ out}}  & {\em state\+Ptr} & Pointer to store the current state\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if successful, otherwise an appropriate error code 
+\end{DoxyReturn}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga825437e7aa3f60cadba6687e60dadc1a}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_GetTargetCurrentState@{I2c\_Hal\_GetTargetCurrentState}}
+\index{I2c\_Hal\_GetTargetCurrentState@{I2c\_Hal\_GetTargetCurrentState}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_GetTargetCurrentState()}{I2c\_Hal\_GetTargetCurrentState()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga825437e7aa3f60cadba6687e60dadc1a} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Get\+Target\+Current\+State (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{target\+Instance\+Ptr}{, }\item[{\mbox{\hyperlink{group__I2C__HAL__AM13E230X_ga3534bd6c26cc1710bf4f22d00b9f0a30}{I2c\+\_\+\+Hal\+\_\+\+State\+Type}} \texorpdfstring{$\ast$}{*}}]{state\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Get I2C Target Current State. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em target\+Instance\+Ptr} & Pointer to the target instance \\
+\hline
+\mbox{\texttt{ out}}  & {\em state\+Ptr} & Pointer to store the current state\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if operation completed successfully, otherwise an appropriate error code 
+\end{DoxyReturn}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga0e64da9102e09889c3127bd443c32238}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_TargetAddressMatchCallback@{I2c\_Hal\_TargetAddressMatchCallback}}
+\index{I2c\_Hal\_TargetAddressMatchCallback@{I2c\_Hal\_TargetAddressMatchCallback}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_TargetAddressMatchCallback()}{I2c\_Hal\_TargetAddressMatchCallback()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga0e64da9102e09889c3127bd443c32238} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Target\+Address\+Match\+Callback (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{target\+Instance\+Ptr}{, }\item[{\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga7670a4e8a07d9ebb00411948b0bbf86d}{boolean}}}]{is\+Transfer\+Direction\+Read}{, }\item[{\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga05f6b0ae8f6a6e135b0e290c25fe0e4e}{uint16}}}]{matched\+Address}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{user\+Args\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+I2C Target address match callback handler. 
+
+\begin{DoxyNote}{Note}
+These callbacks must be implemented by the application. Weak implementations are provided to avoid linker errors. 
+\end{DoxyNote}
+This function is called internally by the I2C HAL when the target receives an address match event. It handles the address match condition by determining the requested transfer direction and preparing the target hardware for the subsequent data transfer phase. This callback is essential for target mode operation as it initiates the appropriate response based on whether the controller wants to read from or write to the target.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em target\+Instance\+Ptr} & Pointer to the I2C target instance handle \\
+\hline
+\mbox{\texttt{ in}}  & {\em is\+Transfer\+Direction\+Read} & Indicates whether the controller wants to read from (1) or write to (0) the target \\
+\hline
+\mbox{\texttt{ in}}  & {\em matched\+Address} & The matched address value, useful for multi-\/address targets \\
+\hline
+\mbox{\texttt{ in}}  & {\em user\+Args\+Ptr} & User-\/provided data pointer passed during callback registration\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if address match handled successfully, otherwise an appropriate error code 
+\end{DoxyReturn}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga4b491f4fd2bc43a166c33fe935e8aef0}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_TargetDeInit@{I2c\_Hal\_TargetDeInit}}
+\index{I2c\_Hal\_TargetDeInit@{I2c\_Hal\_TargetDeInit}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_TargetDeInit()}{I2c\_Hal\_TargetDeInit()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga4b491f4fd2bc43a166c33fe935e8aef0} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Target\+De\+Init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{target\+Instance\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+De-\/initializes an I2C target instance. 
+
+This function disables the I2C target hardware and releases any resources associated with it. After this call, the I2C target hardware will be in a reset state and must be re-\/initialized before being used again.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em target\+Instance\+Ptr} & Pointer to the target instance\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if successful, otherwise an error code 
+\end{DoxyReturn}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga6e6bb8d7bee3cf94a4c502d015c30703}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_TargetInit@{I2c\_Hal\_TargetInit}}
+\index{I2c\_Hal\_TargetInit@{I2c\_Hal\_TargetInit}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_TargetInit()}{I2c\_Hal\_TargetInit()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga6e6bb8d7bee3cf94a4c502d015c30703} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Target\+Init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{target\+Instance\+Ptr}{, }\item[{const \mbox{\hyperlink{structI2c__Hal__TargetInitParamsType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Init\+Params\+Type}} \texorpdfstring{$\ast$}{*}}]{params\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the I2C target hardware. 
+
+This function initializes the I2C target mode hardware instance with the provided configuration parameters. The function sets up the target address, clock settings, and prepares the hardware to respond to controller requests.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ out}}  & {\em target\+Instance\+Ptr} & Pointer to the target instance \\
+\hline
+\mbox{\texttt{ in}}  & {\em params\+Ptr} & Pointer to target initialization parameters\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if successful, otherwise an error code 
+\end{DoxyReturn}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga6ede89a198ce2e2010b0882497f735a1}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_TargetInitParamsSetDefault@{I2c\_Hal\_TargetInitParamsSetDefault}}
+\index{I2c\_Hal\_TargetInitParamsSetDefault@{I2c\_Hal\_TargetInitParamsSetDefault}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_TargetInitParamsSetDefault()}{I2c\_Hal\_TargetInitParamsSetDefault()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga6ede89a198ce2e2010b0882497f735a1} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Target\+Init\+Params\+Set\+Default (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__TargetInitParamsType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Init\+Params\+Type}} \texorpdfstring{$\ast$}{*}}]{params\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the I2C Target Parameters with default values. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ out}}  & {\em params\+Ptr} & Pointer to target initialization parameters\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if successful, otherwise an error code 
+\end{DoxyReturn}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga2bcaa3243b778f66192b3cbbc0c15559}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_TargetInterruptHandler@{I2c\_Hal\_TargetInterruptHandler}}
+\index{I2c\_Hal\_TargetInterruptHandler@{I2c\_Hal\_TargetInterruptHandler}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_TargetInterruptHandler()}{I2c\_Hal\_TargetInterruptHandler()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga2bcaa3243b778f66192b3cbbc0c15559} 
+void I2c\+\_\+\+Hal\+\_\+\+Target\+Interrupt\+Handler (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{target\+Instance\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+I2C Target interrupt handler. 
+
+Interrupt handler. Needs to be called from the ISR registered in the device\textquotesingle{}s interrupt controller Application must register an ISR against the appropriate CPU interrupt number after \doxylink{group__I2C__HAL__AM13E230X_ga6e6bb8d7bee3cf94a4c502d015c30703}{I2c\+\_\+\+Hal\+\_\+\+Target\+Init} This function must be called as part of the ISR with the right params
+
+In target mode, interrupt handler must always be registered.
+
+The interrupt handler will call one of below callbacks, depending on the conditions detected within the interrupt handler. The interrupt handler will also clear status and interrupt bits as needed for correct operation.
+
+In each of the callbacks, user arguments passed during initialization are passed back to the user.
+
+The callbacks need to be implemented by the application else there will be a linker error.
+
+The Supported callbacks are,
+
+
+\begin{DoxyItemize}
+\item \doxylink{group__I2C__HAL__AM13E230X_ga0e64da9102e09889c3127bd443c32238}{I2c\+\_\+\+Hal\+\_\+\+Target\+Address\+Match\+Callback}
+\item \doxylink{group__I2C__HAL__AM13E230X_ga7990fba02aed8ea1cfd1153e3ea6cea4}{I2c\+\_\+\+Hal\+\_\+\+Target\+Transfer\+Complete\+Callback}
+\item \doxylink{group__I2C__HAL__AM13E230X_gab15a812ea15884b2a7bcee0b7a948ded}{I2c\+\_\+\+Hal\+\_\+\+Target\+Error\+Callback}
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em target\+Instance\+Ptr} & Pointer to the target instance \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__I2C__HAL__AM13E230X_gaa3a0a7b2607f043cf350ab02645b3a0a}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_TargetTransferAbort@{I2c\_Hal\_TargetTransferAbort}}
+\index{I2c\_Hal\_TargetTransferAbort@{I2c\_Hal\_TargetTransferAbort}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_TargetTransferAbort()}{I2c\_Hal\_TargetTransferAbort()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_gaa3a0a7b2607f043cf350ab02645b3a0a} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Target\+Transfer\+Abort (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{target\+Instance\+Ptr}{, }\item[{\mbox{\hyperlink{structI2c__Hal__TransactionStatusType}{I2c\+\_\+\+Hal\+\_\+\+Transaction\+Status\+Type}} \texorpdfstring{$\ast$}{*}}]{transfer\+Status\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Aborts an ongoing Target transaction. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em target\+Instance\+Ptr} & Pointer to the target instance \\
+\hline
+\mbox{\texttt{ out}}  & {\em transfer\+Status\+Ptr} & Pointer to transfer status structure\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if successful, otherwise an error code 
+\end{DoxyReturn}
+\Hypertarget{group__I2C__HAL__AM13E230X_gacd0fbb2f86ed539186c94e44363b4753}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_TargetTransferContinuePolling@{I2c\_Hal\_TargetTransferContinuePolling}}
+\index{I2c\_Hal\_TargetTransferContinuePolling@{I2c\_Hal\_TargetTransferContinuePolling}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_TargetTransferContinuePolling()}{I2c\_Hal\_TargetTransferContinuePolling()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_gacd0fbb2f86ed539186c94e44363b4753} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Target\+Transfer\+Continue\+Polling (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{target\+Instance\+Ptr}{, }\item[{\mbox{\hyperlink{structI2c__Hal__TransactionStatusType}{I2c\+\_\+\+Hal\+\_\+\+Transaction\+Status\+Type}} \texorpdfstring{$\ast$}{*}}]{transfer\+Status\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Get Target Transaction Status. Only valid in polling mode. 
+
+This function retrieves the current status of an ongoing or completed Target transfer operation.
+
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if operation completed successfully, otherwise an appropriate error code 
+\end{DoxyReturn}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga6023257da6a18c58d872e46ef2221752}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_TargetTransferInterrupt@{I2c\_Hal\_TargetTransferInterrupt}}
+\index{I2c\_Hal\_TargetTransferInterrupt@{I2c\_Hal\_TargetTransferInterrupt}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_TargetTransferInterrupt()}{I2c\_Hal\_TargetTransferInterrupt()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga6023257da6a18c58d872e46ef2221752} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Target\+Transfer\+Interrupt (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{target\+Instance\+Ptr}{, }\item[{\mbox{\hyperlink{structI2c__Hal__TargetTransactionType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Transaction\+Type}} \texorpdfstring{$\ast$}{*}}]{target\+Transaction\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Performs a transfer operation in target mode using interrupts. 
+
+This function prepares the I2C target to perform a transfer operation\+:
+\begin{DoxyItemize}
+\item Receiving data from a controller
+\item Sending data to a controller
+\end{DoxyItemize}
+
+It configures the appropriate buffer and sets up the hardware to handle the incoming or outgoing transfer through interrupts. The function returns immediately, and the transfer is processed asynchronously when the target is addressed by a controller.
+
+When the transfer is complete (STOP condition received), the configured callback function will be invoked.
+
+\doxylink{group__I2C__HAL__AM13E230X_ga7990fba02aed8ea1cfd1153e3ea6cea4}{I2c\+\_\+\+Hal\+\_\+\+Target\+Transfer\+Complete\+Callback}
+
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if operation setup successfully, otherwise an appropriate error code 
+\end{DoxyReturn}
+\Hypertarget{group__I2C__HAL__AM13E230X_ga75b977435c79f939ec3e531093ef2e4d}\index{I2C HAL API@{I2C HAL API}!I2c\_Hal\_TargetTransferPolling@{I2c\_Hal\_TargetTransferPolling}}
+\index{I2c\_Hal\_TargetTransferPolling@{I2c\_Hal\_TargetTransferPolling}!I2C HAL API@{I2C HAL API}}
+\doxysubsubsubsection{\texorpdfstring{I2c\_Hal\_TargetTransferPolling()}{I2c\_Hal\_TargetTransferPolling()}}
+{\footnotesize\ttfamily \label{group__I2C__HAL__AM13E230X_ga75b977435c79f939ec3e531093ef2e4d} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} I2c\+\_\+\+Hal\+\_\+\+Target\+Transfer\+Polling (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structI2c__Hal__TargetInstanceType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{target\+Instance\+Ptr}{, }\item[{\mbox{\hyperlink{structI2c__Hal__TargetTransactionType}{I2c\+\_\+\+Hal\+\_\+\+Target\+Transaction\+Type}} \texorpdfstring{$\ast$}{*}}]{target\+Transaction\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Performs a transfer operation in target mode using polling. 
+
+This function prepares the I2C target to perform a transfer operation using polling\+:
+\begin{DoxyItemize}
+\item Receiving data from a controller or
+\item Sending data to a controller
+\end{DoxyItemize}
+
+\begin{DoxyReturn}{Returns}
+I2\+C\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE if operation completed successfully, otherwise an appropriate error code 
+\end{DoxyReturn}

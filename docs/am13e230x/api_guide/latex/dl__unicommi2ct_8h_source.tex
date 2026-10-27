@@ -1,0 +1,1056 @@
+\doxysection{dl\+\_\+unicommi2ct.\+h}
+\hypertarget{dl__unicommi2ct_8h_source}{}\label{dl__unicommi2ct_8h_source}\index{dl\_unicommi2ct.h@{dl\_unicommi2ct.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*This\ file\ is\ AUTO\ GENERATED,\ DO\ NOT\ EDIT\ manually*/}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ Copyright\ (c)\ 2024,\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ All\ rights\ reserved.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ are\ met:}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ *\ \ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ *\ \ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the\ distribution.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ *\ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *\ \ \ \ its\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#ifndef\ DL\_UNICOMMI2CT\_H}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ DL\_UNICOMMI2CT\_H}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#include\ "{}soc.h"{}}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#include\ "{}dl\_common.h"{}}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#include\ "{}hw\_unicommi2ct.h"{}}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#include\ "{}dl\_unicomm.h"{}}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00054\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_STATUS\_ADDRESS\_MATCH\ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_STATUS\_ADDRESS\_MATCH}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_STATUS\_STALE\_TX\_FIFO\ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_STATUS\_STALE\_TX\_FIFO}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_STATUS\_TX\_MODE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_STATUS\_TX\_MODE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_STATUS\_BUS\_BUSY\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_STATUS\_BUS\_BUSY}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_STATUS\_RX\_MODE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_STATUS\_RX\_MODE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_STATUS\_QUICK\_COMMAND\_READ\_WRITE\ \ \ DL\_I2CT\_STATUS\_QUICK\_COMMAND\_READ\_WRITE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_STATUS\_QUICK\_COMMAND\_STATUS\ \ \ \ \ \ \ DL\_I2CT\_STATUS\_QUICK\_COMMAND\_STATUS}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_STATUS\_OWN\_ADDR\_ALTERNATE\_MATCHED\ DL\_I2CT\_STATUS\_OWN\_ADDR\_ALTERNATE\_MATCHED}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_STATUS\_TRANSMIT\_REQUEST\ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_STATUS\_TRANSMIT\_REQUEST}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_STATUS\_RECEIVE\_REQUEST\ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_STATUS\_RECEIVE\_REQUEST}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#define\ DL\_I2C\_INTERRUPT\_TARGET\_RX\_DONE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_INTERRUPT\_RX\_DONE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#define\ DL\_I2C\_INTERRUPT\_TARGET\_TX\_DONE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_INTERRUPT\_TX\_DONE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#define\ DL\_I2C\_INTERRUPT\_TARGET\_STOP\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_INTERRUPT\_STOP}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_ADDRESSING\_MODE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_ADDRESSING\_MODE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_RESPONSE\_OVERRIDE\_VALUE\ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_RESPONSE\_OVERRIDE\_VALUE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_PEC\_STATUS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_PEC\_STATUS}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_PEC\_CHECK\_ERROR\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_PEC\_CHECK\_ERROR}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#define\ DL\_I2C\_INTERRUPT\_TARGET\_RXFIFO\_TRIGGER\ \ \ \ \ \ \ \ \ \ DL\_I2CT\_INTERRUPT\_RXFIFO\_TRIGGER}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#define\ DL\_I2C\_DMA\_INTERRUPT\_TARGET\_RXFIFO\_TRIGGER\ \ \ \ \ \ DL\_I2CT\_DMA\_INTERRUPT\_RXFIFO\_TRIGGER}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#define\ DL\_I2C\_INTERRUPT\_TARGET\_TXFIFO\_TRIGGER\ \ \ \ \ \ \ \ \ \ DL\_I2CT\_INTERRUPT\_TXFIFO\_TRIGGER}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#define\ DL\_I2C\_INTERRUPT\_TARGET\_RXFIFO\_FULL\ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_INTERRUPT\_RXFIFO\_FULL}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#define\ DL\_I2C\_INTERRUPT\_TARGET\_TXFIFO\_EMPTY\ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_INTERRUPT\_TXFIFO\_EMPTY}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#define\ DL\_I2C\_INTERRUPT\_TARGET\_START\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_INTERRUPT\_START}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#define\ DL\_I2C\_INTERRUPT\_TARGET\_GENERAL\_CALL\ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_INTERRUPT\_GENERAL\_CALL}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#define\ DL\_I2C\_INTERRUPT\_TARGET\_EVENT1\_DMA\_DONE\ \ \ \ \ \ \ \ \ DL\_I2CT\_INTERRUPT\_EVENT1\_DMA\_DONE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#define\ DL\_I2C\_INTERRUPT\_TARGET\_EVENT2\_DMA\_DONE\ \ \ \ \ \ \ \ \ DL\_I2CT\_INTERRUPT\_EVENT2\_DMA\_DONE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#define\ DL\_I2C\_INTERRUPT\_TARGET\_PEC\_RX\_ERROR\ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_INTERRUPT\_PEC\_RX\_ERROR}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#define\ DL\_I2C\_INTERRUPT\_TARGET\_TXFIFO\_UNDERFLOW\ \ \ \ \ \ \ \ DL\_I2CT\_INTERRUPT\_TXFIFO\_UNDERFLOW}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#define\ DL\_I2C\_INTERRUPT\_TARGET\_RXFIFO\_OVERFLOW\ \ \ \ \ \ \ \ \ DL\_I2CT\_INTERRUPT\_RXFIFO\_OVERFLOW}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#define\ DL\_I2C\_INTERRUPT\_TARGET\_ARBITRATION\_LOST\ \ \ \ \ \ \ \ DL\_I2CT\_INTERRUPT\_ARBITRATION\_LOST}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#define\ DL\_I2C\_DMA\_INTERRUPT\_TARGET\_TXFIFO\_TRIGGER\ \ \ \ \ \ DL\_I2CT\_DMA\_INTERRUPT\_TXFIFO\_TRIGGER}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_ADDRESSING\_MODE\_7\_BIT\ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_ADDRESSING\_MODE\_7\_BIT}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_ADDRESSING\_MODE\_10\_BIT\ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_ADDRESSING\_MODE\_10\_BIT}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_PEC\_STATUS\_CHECKED\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_PEC\_STATUS\_CHECKED}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_PEC\_STATUS\_NOT\_CHECKED\ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_PEC\_STATUS\_NOT\_CHECKED}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_RESPONSE\_OVERRIDE\_VALUE\_ACK\ \ \ \ \ \ \ DL\_I2CT\_RESPONSE\_OVERRIDE\_VALUE\_ACK}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#define\ DL\_I2C\_TARGET\_RESPONSE\_OVERRIDE\_VALUE\_NACK\ \ \ \ \ \ DL\_I2CT\_RESPONSE\_OVERRIDE\_VALUE\_NACK}}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\#define\ DL\_I2C\_IIDX\_TARGET\_RX\_DONE\ \ \ \ \ \ \ \ \ \ DL\_I2CT\_IIDX\_RX\_DONE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#define\ DL\_I2C\_IIDX\_TARGET\_TX\_DONE\ \ \ \ \ \ \ \ \ \ DL\_I2CT\_IIDX\_TX\_DONE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\#define\ DL\_I2C\_IIDX\_TARGET\_RXFIFO\_TRIGGER\ \ \ DL\_I2CT\_IIDX\_RXFIFO\_TRIGGER}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\#define\ DL\_I2C\_IIDX\_TARGET\_TXFIFO\_TRIGGER\ \ \ DL\_I2CT\_IIDX\_TXFIFO\_TRIGGER}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#define\ DL\_I2C\_IIDX\_TARGET\_RXFIFO\_FULL\ \ \ \ \ \ DL\_I2CT\_IIDX\_RXFIFO\_FULL}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#define\ DL\_I2C\_IIDX\_TARGET\_TXFIFO\_EMPTY\ \ \ \ \ DL\_I2CT\_IIDX\_TXFIFO\_EMPTY}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\#define\ DL\_I2C\_IIDX\_TARGET\_GENERAL\_CALL\ \ \ \ \ DL\_I2CT\_IIDX\_GENERAL\_CALL}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\#define\ DL\_I2C\_IIDX\_TARGET\_START\ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_IIDX\_START}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#define\ DL\_I2C\_IIDX\_TARGET\_STOP\ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_IIDX\_STOP}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#define\ DL\_I2C\_IIDX\_TARGET\_ARBITRATION\_LOST\ DL\_I2CT\_IIDX\_ARBITRATION\_LOST}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\#define\ DL\_I2C\_IIDX\_TARGET\_EVENT1\_DMA\_DONE\ \ DL\_I2CT\_IIDX\_EVENT1\_DMA\_DONE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00161\ \textcolor{preprocessor}{\#define\ DL\_I2C\_IIDX\_TARGET\_EVENT2\_DMA\_DONE\ \ DL\_I2CT\_IIDX\_EVENT2\_DMA\_DONE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\#define\ DL\_I2C\_IIDX\_TARGET\_PEC\_RX\_ERROR\ \ \ \ \ DL\_I2CT\_IIDX\_PEC\_RX\_ERROR}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\#define\ DL\_I2C\_IIDX\_TARGET\_TXFIFO\_UNDERFLOW\ DL\_I2CT\_IIDX\_TXFIFO\_UNDERFLOW}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00167\ \textcolor{preprocessor}{\#define\ DL\_I2C\_IIDX\_TARGET\_RXFIFO\_OVERFLOW\ \ DL\_I2CT\_IIDX\_RXFIFO\_OVERFLOW}}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\#define\ DL\_I2C\_getTargetOwnAddressAlternate\ \ \ \ \ \ \ \ \ DL\_I2CT\_getOwnAddressAlternate}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00172\ \textcolor{preprocessor}{\#define\ I2C\_getTargetOwnAddressAlternateMask\ \ \ \ \ \ \ \ DL\_I2CT\_getOwnAddressAlternateMask}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00174\ \textcolor{preprocessor}{\#define\ DL\_I2C\_isTargetTXFIFOFull\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_isTXFIFOFull}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\#define\ DL\_I2C\_isTargetTXFIFOEmpty\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_isTXFIFOEmpty}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#define\ DL\_I2C\_isTargetRXFIFOEmpty\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_isRXFIFOEmpty}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#define\ DL\_I2C\_fillTargetTXFIFO\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_fillTXFIFO}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#define\ DL\_I2C\_flushTargetTXFIFO\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_flushTXFIFO}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00184\ \textcolor{preprocessor}{\#define\ DL\_I2C\_flushTargetRXFIFO\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_flushRXFIFO}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#define\ DL\_I2C\_transmitTargetDataBlocking\ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_transmitDataBlocking}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\#define\ DL\_I2C\_transmitTargetDataCheck\ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_transmitDataCheck}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#define\ DL\_I2C\_receiveTargetDataBlocking\ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_receiveDataBlocking}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00192\ \textcolor{preprocessor}{\#define\ DL\_I2C\_receiveTargetDataCheck\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_receiveDataCheck}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00194\ \textcolor{preprocessor}{\#define\ DL\_I2C\_setTargetOwnAddress\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_setOwnAddress}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00196\ \textcolor{preprocessor}{\#define\ DL\_I2C\_getTargetOwnAddress\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_getOwnAddress}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00198\ \textcolor{preprocessor}{\#define\ DL\_I2C\_enableTargetOwnAddress\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_enableOwnAddress}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00200\ \textcolor{preprocessor}{\#define\ DL\_I2C\_disableTargetOwnAddress\ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_disableOwnAddress}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00202\ \textcolor{preprocessor}{\#define\ DL\_I2C\_isTargetOwnAddressEnabled\ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_isOwnAddressEnabled}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00204\ \textcolor{preprocessor}{\#define\ DL\_I2C\_setTargetAddressingMode\ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_setAddressingMode}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00206\ \textcolor{preprocessor}{\#define\ DL\_I2C\_getTargetAddressingMode\ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_getAddressingMode}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00208\ \textcolor{preprocessor}{\#define\ DL\_I2C\_setTargetOwnAddressAlternate\ \ \ \ \ \ \ \ \ DL\_I2CT\_setOwnAddressAlternate}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00210\ \textcolor{preprocessor}{\#define\ DL\_I2C\_setTargetOwnAddressAlternateMask\ \ \ \ \ DL\_I2CT\_setOwnAddressAlternateMask}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00212\ \textcolor{preprocessor}{\#define\ DL\_I2C\_disableTargetOwnAddressAlternate\ \ \ \ \ DL\_I2CT\_disableOwnAddressAlternate}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\#define\ DL\_I2C\_isTargetOwnAddressAlternateEnabled\ \ \ DL\_I2CT\_isOwnAddressAlternateEnabled}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\#define\ DL\_I2C\_enableTargetOwnAddressAlternate\ \ \ \ \ \ DL\_I2CT\_enableOwnAddressAlternate}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\#define\ DL\_I2C\_getTargetAddressMatch\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_getAddressMatch}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00220\ \textcolor{preprocessor}{\#define\ DL\_I2C\_disableTargetClockStretching\ \ \ \ \ \ \ \ \ DL\_I2CT\_disableClockStretching}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00222\ \textcolor{preprocessor}{\#define\ DL\_I2C\_isTargetClockStretchingEnabled\ \ \ \ \ \ \ DL\_I2CT\_isClockStretchingEnabled}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00224\ \textcolor{preprocessor}{\#define\ DL\_I2C\_enableTargetClockStretching\ \ \ \ \ \ \ \ \ \ DL\_I2CT\_enableClockStretching}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00226\ \textcolor{preprocessor}{\#define\ DL\_I2C\_disableTargetTXEmptyOnTXRequest\ \ \ \ \ \ DL\_I2CT\_disableTXEmptyOnTXRequest}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00228\ \textcolor{preprocessor}{\#define\ DL\_I2C\_isTargetTXEmptyOnTXRequestEnabled\ \ \ \ DL\_I2CT\_isTXEmptyOnTXRequestEnabled}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00230\ \textcolor{preprocessor}{\#define\ DL\_I2C\_enableTargetTXEmptyOnTXRequest\ \ \ \ \ \ \ DL\_I2CT\_enableTXEmptyOnTXRequest}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00232\ \textcolor{preprocessor}{\#define\ DL\_I2C\_disableTargetTXTriggerInTXMode\ \ \ \ \ \ \ DL\_I2CT\_disableTXTriggerInTXMode}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00234\ \textcolor{preprocessor}{\#define\ DL\_I2C\_isTargetTXTriggerInTXModeEnabled\ \ \ \ \ DL\_I2CT\_isTXTriggerInTXModeEnabled}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00236\ \textcolor{preprocessor}{\#define\ DL\_I2C\_enableTargetTXTriggerInTXMode\ \ \ \ \ \ \ \ DL\_I2CT\_enableTXTriggerInTXMode}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00238\ \textcolor{preprocessor}{\#define\ DL\_I2C\_disableTargetTXWaitWhenTXFIFOStale\ \ \ DL\_I2CT\_disableTXWaitWhenTXFIFOStale}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00240\ \textcolor{preprocessor}{\#define\ DL\_I2C\_isTargetTXWaitWhenTXFIFOStaleEnabled\ DL\_I2CT\_isTXWaitWhenTXFIFOStaleEnabled}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00242\ \textcolor{preprocessor}{\#define\ DL\_I2C\_enableTargetTXWaitWhenTXFIFOStale\ \ \ \ DL\_I2CT\_enableTXWaitWhenTXFIFOStale}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00244\ \textcolor{preprocessor}{\#define\ DL\_I2C\_disableTargetRXFullOnRXRequest\ \ \ \ \ \ \ DL\_I2CT\_disableRXFullOnRXRequest}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00246\ \textcolor{preprocessor}{\#define\ DL\_I2C\_isTargetRXFullOnRXRequestEnabled\ \ \ \ \ DL\_I2CT\_isRXFullOnRXRequestEnabled}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00248\ \textcolor{preprocessor}{\#define\ DL\_I2C\_enableTargetRXFullOnRXRequest\ \ \ \ \ \ \ \ DL\_I2CT\_enableRXFullOnRXRequest}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00250\ \textcolor{preprocessor}{\#define\ DL\_I2C\_disableTargetWakeup\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_disableWakeup}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00252\ \textcolor{preprocessor}{\#define\ DL\_I2C\_isTargetWakeupEnabled\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_isWakeupEnabled}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00254\ \textcolor{preprocessor}{\#define\ DL\_I2C\_enableTargetWakeup\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_enableWakeup}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00256\ \textcolor{preprocessor}{\#define\ DL\_I2C\_disableTarget\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_disable}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00258\ \textcolor{preprocessor}{\#define\ DL\_I2C\_isTargetEnabled\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_isEnabled}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00260\ \textcolor{preprocessor}{\#define\ DL\_I2C\_enableTarget\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_enable}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00262\ \textcolor{preprocessor}{\#define\ DL\_I2C\_getTargetStatus\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_getStatus}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00264\ \textcolor{preprocessor}{\#define\ DL\_I2C\_receiveTargetData\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_receiveData}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00266\ \textcolor{preprocessor}{\#define\ DL\_I2C\_transmitTargetData\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_transmitData}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00268\ \textcolor{preprocessor}{\#define\ DL\_I2C\_disableTargetACKOverride\ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_disableACKOverride}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00270\ \textcolor{preprocessor}{\#define\ DL\_I2C\_isTargetACKOverrideEnabled\ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_isACKOverrideEnabled}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00272\ \textcolor{preprocessor}{\#define\ DL\_I2C\_enableTargetACKOverride\ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_enableACKOverride}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00274\ \textcolor{preprocessor}{\#define\ DL\_I2C\_getTargetACKOverrideValue\ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_getACKOverrideValue}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00276\ \textcolor{preprocessor}{\#define\ DL\_I2C\_setTargetACKOverrideValue\ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_setACKOverrideValue}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00278\ \textcolor{preprocessor}{\#define\ DL\_I2C\_getTargetPECCountValue\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_getPECCountValue}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00280\ \textcolor{preprocessor}{\#define\ DL\_I2C\_setTargetPECCountValue\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_setPECCountValue}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00282\ \textcolor{preprocessor}{\#define\ DL\_I2C\_disableTargetPEC\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_disablePEC}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00284\ \textcolor{preprocessor}{\#define\ DL\_I2C\_isTargetPECEnabled\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_isPECEnabled}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00286\ \textcolor{preprocessor}{\#define\ DL\_I2C\_enableTargetPEC\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_enablePEC}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00288\ \textcolor{preprocessor}{\#define\ DL\_I2C\_getTargetCurrentPECCount\ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_getCurrentPECCount}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00290\ \textcolor{preprocessor}{\#define\ DL\_I2C\_getTargetPECCheckedStatus\ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_getPECCheckedStatus}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00292\ \textcolor{preprocessor}{\#define\ DL\_I2C\_getTargetPECCheckError\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_getPECCheckError}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00294\ \textcolor{preprocessor}{\#define\ DL\_I2C\_getTargetTXFIFOThreshold\ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_getTXFIFOThreshold}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00296\ \textcolor{preprocessor}{\#define\ DL\_I2C\_setTargetTXFIFOThreshold\ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_setTXFIFOThreshold}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00298\ \textcolor{preprocessor}{\#define\ DL\_I2C\_stopFlushTargetTXFIFO\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_stopFlushTXFIFO}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00300\ \textcolor{preprocessor}{\#define\ DL\_I2C\_startFlushTargetTXFIFO\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_startFlushTXFIFO}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00302\ \textcolor{preprocessor}{\#define\ DL\_I2C\_getTargetRXFIFOThreshold\ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_getRXFIFOThreshold}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00304\ \textcolor{preprocessor}{\#define\ DL\_I2C\_setTargetRXFIFOThreshold\ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_setRXFIFOThreshold}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00306\ \textcolor{preprocessor}{\#define\ DL\_I2C\_stopFlushTargetRXFIFO\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_stopFlushRXFIFO}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00308\ \textcolor{preprocessor}{\#define\ DL\_I2C\_startFlushTargetRXFIFO\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_startFlushRXFIFO}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00310\ \textcolor{preprocessor}{\#define\ DL\_I2C\_isTargetRXFIFOFlushActive\ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_isRXFIFOFlushActive}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00312\ \textcolor{preprocessor}{\#define\ DL\_I2C\_isTargetTXFIFOFlushActive\ \ \ \ \ \ \ \ \ \ \ \ DL\_I2CT\_isTXFIFOFlushActive}}
+\DoxyCodeLine{00313\ }
+\DoxyCodeLine{00315\ }
+\DoxyCodeLine{00320\ }
+\DoxyCodeLine{00324\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_STATUS\_ADDRESS\_MATCH\ (UNICOMMI2CT\_SR\_ADDRMATCH\_MASK)}}
+\DoxyCodeLine{00325\ }
+\DoxyCodeLine{00333\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_STATUS\_STALE\_TX\_FIFO\ (UNICOMMI2CT\_SR\_STALE\_TXFIFO\_MASK)}}
+\DoxyCodeLine{00334\ }
+\DoxyCodeLine{00343\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_STATUS\_TX\_MODE\ (UNICOMMI2CT\_SR\_TXMODE\_MASK)}}
+\DoxyCodeLine{00344\ }
+\DoxyCodeLine{00352\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_STATUS\_BUS\_BUSY\ (UNICOMMI2CT\_SR\_BUSBSY\_MASK)}}
+\DoxyCodeLine{00353\ }
+\DoxyCodeLine{00362\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_STATUS\_RX\_MODE\ (UNICOMMI2CT\_SR\_RXMODE\_MASK)}}
+\DoxyCodeLine{00363\ }
+\DoxyCodeLine{00370\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_STATUS\_QUICK\_COMMAND\_READ\_WRITE\ (UNICOMMI2CT\_SR\_QCMDRW\_MASK)}}
+\DoxyCodeLine{00371\ }
+\DoxyCodeLine{00378\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_STATUS\_QUICK\_COMMAND\_STATUS\ (UNICOMMI2CT\_SR\_QCMDST\_MASK)}}
+\DoxyCodeLine{00379\ }
+\DoxyCodeLine{00383\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_STATUS\_OWN\_ADDR\_ALTERNATE\_MATCHED\ (UNICOMMI2CT\_SR\_OAR2SEL\_MASK)}}
+\DoxyCodeLine{00384\ }
+\DoxyCodeLine{00388\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_STATUS\_TRANSMIT\_REQUEST\ (UNICOMMI2CT\_SR\_TREQ\_MASK)}}
+\DoxyCodeLine{00389\ }
+\DoxyCodeLine{00393\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_STATUS\_RECEIVE\_REQUEST\ (UNICOMMI2CT\_SR\_RREQ\_MASK)}}
+\DoxyCodeLine{00394\ }
+\DoxyCodeLine{00396\ }
+\DoxyCodeLine{00404\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_INTERRUPT\_RX\_DONE\ (UNICOMMI2CT\_CPU\_INT\_IMASK\_RXDONE\_SET)}}
+\DoxyCodeLine{00405\ }
+\DoxyCodeLine{00409\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_INTERRUPT\_TX\_DONE\ (UNICOMMI2CT\_CPU\_INT\_IMASK\_TXDONE\_SET)}}
+\DoxyCodeLine{00410\ }
+\DoxyCodeLine{00414\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_INTERRUPT\_RXFIFO\_TRIGGER\ (UNICOMMI2CT\_CPU\_INT\_IMASK\_RXTRG\_SET)}}
+\DoxyCodeLine{00415\ }
+\DoxyCodeLine{00419\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_INTERRUPT\_TXFIFO\_TRIGGER\ (UNICOMMI2CT\_CPU\_INT\_IMASK\_TXTRG\_SET)}}
+\DoxyCodeLine{00420\ }
+\DoxyCodeLine{00424\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_INTERRUPT\_RXFIFO\_FULL\ (UNICOMMI2CT\_CPU\_INT\_IMASK\_RXFULL\_SET)}}
+\DoxyCodeLine{00425\ }
+\DoxyCodeLine{00430\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_INTERRUPT\_TXFIFO\_EMPTY\ (UNICOMMI2CT\_CPU\_INT\_IMASK\_TXEMPTY\_SET)}}
+\DoxyCodeLine{00431\ }
+\DoxyCodeLine{00435\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_INTERRUPT\_START\ (UNICOMMI2CT\_CPU\_INT\_IMASK\_START\_SET)}}
+\DoxyCodeLine{00436\ }
+\DoxyCodeLine{00440\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_INTERRUPT\_STOP\ (UNICOMMI2CT\_CPU\_INT\_IMASK\_STOP\_SET)}}
+\DoxyCodeLine{00441\ }
+\DoxyCodeLine{00445\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_INTERRUPT\_GENERAL\_CALL\ (UNICOMMI2CT\_CPU\_INT\_IMASK\_GENCALL\_SET)}}
+\DoxyCodeLine{00446\ }
+\DoxyCodeLine{00450\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_INTERRUPT\_EVENT1\_DMA\_DONE\ (UNICOMMI2CT\_CPU\_INT\_IMASK\_DMA\_DONE\_TX\_SET)}}
+\DoxyCodeLine{00451\ }
+\DoxyCodeLine{00455\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_INTERRUPT\_EVENT2\_DMA\_DONE\ (UNICOMMI2CT\_CPU\_INT\_IMASK\_DMA\_DONE\_RX\_SET)}}
+\DoxyCodeLine{00456\ }
+\DoxyCodeLine{00460\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_INTERRUPT\_PEC\_RX\_ERROR\ (UNICOMMI2CT\_CPU\_INT\_IMASK\_PEC\_RX\_ERR\_SET)}}
+\DoxyCodeLine{00461\ }
+\DoxyCodeLine{00465\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_INTERRUPT\_TXFIFO\_UNDERFLOW\ (UNICOMMI2CT\_CPU\_INT\_IMASK\_TX\_UNFL\_SET)}}
+\DoxyCodeLine{00466\ }
+\DoxyCodeLine{00470\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_INTERRUPT\_RXFIFO\_OVERFLOW\ (UNICOMMI2CT\_CPU\_INT\_IMASK\_RX\_OVFL\_SET)}}
+\DoxyCodeLine{00471\ }
+\DoxyCodeLine{00475\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_INTERRUPT\_ARBITRATION\_LOST\ (UNICOMMI2CT\_CPU\_INT\_IMASK\_ARBLOST\_SET)}}
+\DoxyCodeLine{00476\ }
+\DoxyCodeLine{00480\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_INTERRUPT\_TIMEOUT\_A\ (UNICOMMI2CT\_CPU\_INT\_IMASK\_TIMEOUTA\_SET)}}
+\DoxyCodeLine{00481\ }
+\DoxyCodeLine{00485\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_INTERRUPT\_TIMEOUT\_B\ (UNICOMMI2CT\_CPU\_INT\_IMASK\_TIMEOUTB\_SET)}}
+\DoxyCodeLine{00486\ }
+\DoxyCodeLine{00488\ }
+\DoxyCodeLine{00496\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_DMA\_INTERRUPT\_TXFIFO\_TRIGGER\ (UNICOMMI2CT\_DMA\_TRIG0\_IMASK\_TXTRG\_SET)}}
+\DoxyCodeLine{00497\ }
+\DoxyCodeLine{00501\ \textcolor{preprocessor}{\#define\ DL\_I2CT\_DMA\_INTERRUPT\_RXFIFO\_TRIGGER\ (UNICOMMI2CT\_DMA\_TRIG1\_IMASK\_RXTRG\_SET)}}
+\DoxyCodeLine{00502\ }
+\DoxyCodeLine{00504\ }
+\DoxyCodeLine{00506\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00507\ \{}
+\DoxyCodeLine{00509\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ggaeed94516990c58b5a852ac3e498de188ad25ee2a0506a46124fb74d1fbfb81c30}{DL\_I2CT\_EVENT\_ROUTE\_1}}\ =\ 0,}
+\DoxyCodeLine{00511\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ggaeed94516990c58b5a852ac3e498de188a6f5e5b86ad56776c99d05555279af5c6}{DL\_I2CT\_EVENT\_ROUTE\_2}}\ =\ 12}
+\DoxyCodeLine{00512\ \}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaeed94516990c58b5a852ac3e498de188}{DL\_I2CT\_EVENT\_ROUTE}};}
+\DoxyCodeLine{00513\ }
+\DoxyCodeLine{00515\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00516\ \{}
+\DoxyCodeLine{00518\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga588a86ab5154b3b99cd189f9e7d5d19baf489206cdf470cd9ce228117dc81ef5c}{DL\_I2CT\_CLOCK\_BUSCLK}}\ =\ UNICOMMI2CT\_CLKSEL\_BUSCLK\_SEL\_ENABLE,}
+\DoxyCodeLine{00519\ \}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga588a86ab5154b3b99cd189f9e7d5d19b}{DL\_I2CT\_CLOCK}};}
+\DoxyCodeLine{00520\ }
+\DoxyCodeLine{00522\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00523\ \{}
+\DoxyCodeLine{00525\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga922783f4cb8902a38751e5725efdf795a7b36623a9155f663f7821c8c1fb28842}{DL\_I2CT\_CLOCK\_DIVIDE\_1}}\ =\ UNICOMMI2CT\_CLKDIV\_RATIO\_DIV\_BY\_1,}
+\DoxyCodeLine{00527\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga922783f4cb8902a38751e5725efdf795af0a31f0dfee1f8d78cd0bcfe69916318}{DL\_I2CT\_CLOCK\_DIVIDE\_2}}\ =\ UNICOMMI2CT\_CLKDIV\_RATIO\_DIV\_BY\_2,}
+\DoxyCodeLine{00529\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga922783f4cb8902a38751e5725efdf795aa8b82b797e8ce99e5de0f8858c042407}{DL\_I2CT\_CLOCK\_DIVIDE\_3}}\ =\ UNICOMMI2CT\_CLKDIV\_RATIO\_DIV\_BY\_3,}
+\DoxyCodeLine{00531\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga922783f4cb8902a38751e5725efdf795a04e90125e7467701379d46c9250da988}{DL\_I2CT\_CLOCK\_DIVIDE\_4}}\ =\ UNICOMMI2CT\_CLKDIV\_RATIO\_DIV\_BY\_4,}
+\DoxyCodeLine{00533\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga922783f4cb8902a38751e5725efdf795abe266bfe58f8cc9db7326d7dfd7b8814}{DL\_I2CT\_CLOCK\_DIVIDE\_5}}\ =\ UNICOMMI2CT\_CLKDIV\_RATIO\_DIV\_BY\_5,}
+\DoxyCodeLine{00535\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga922783f4cb8902a38751e5725efdf795ad6f0791ac19dd57ba4ec937975e6cc89}{DL\_I2CT\_CLOCK\_DIVIDE\_6}}\ =\ UNICOMMI2CT\_CLKDIV\_RATIO\_DIV\_BY\_6,}
+\DoxyCodeLine{00537\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga922783f4cb8902a38751e5725efdf795a585eac9d619ff016a6178a6e67a6c273}{DL\_I2CT\_CLOCK\_DIVIDE\_7}}\ =\ UNICOMMI2CT\_CLKDIV\_RATIO\_DIV\_BY\_7,}
+\DoxyCodeLine{00539\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga922783f4cb8902a38751e5725efdf795ae373ae912735342a66d047f79d1c3ed9}{DL\_I2CT\_CLOCK\_DIVIDE\_8}}\ =\ UNICOMMI2CT\_CLKDIV\_RATIO\_DIV\_BY\_8}
+\DoxyCodeLine{00540\ \}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga922783f4cb8902a38751e5725efdf795}{DL\_I2CT\_CLOCK\_DIVIDE}};}
+\DoxyCodeLine{00541\ }
+\DoxyCodeLine{00543\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00544\ \{}
+\DoxyCodeLine{00546\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga9dd1bfe947c48ff4a200f80b9a85e6fca19a14864e5887d436aa23748897a3a13}{DL\_I2CT\_ADDRESSING\_MODE\_7\_BIT}}\ \ =\ UNICOMMI2CT\_OAR\_MODE\_MODE7,}
+\DoxyCodeLine{00548\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga9dd1bfe947c48ff4a200f80b9a85e6fcab5908eb61ed22696d2d1857ce40fba0c}{DL\_I2CT\_ADDRESSING\_MODE\_10\_BIT}}\ =\ UNICOMMI2CT\_OAR\_MODE\_MODE10,}
+\DoxyCodeLine{00549\ \}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga9dd1bfe947c48ff4a200f80b9a85e6fc}{DL\_I2CT\_ADDRESSING\_MODE}};}
+\DoxyCodeLine{00550\ }
+\DoxyCodeLine{00552\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00553\ \{}
+\DoxyCodeLine{00556\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ggaab93e71dfee6414b6f64df27ab92a854acbf221bc663e6dc3d2f87f3a0fb38ed5}{DL\_I2CT\_PEC\_STATUS\_CHECKED}}\ \ \ \ \ =\ UNICOMMI2CT\_PECSR\_PECSTS\_CHECK\_SET,}
+\DoxyCodeLine{00559\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ggaab93e71dfee6414b6f64df27ab92a854a05b939c7f96da7d42655683b03f348a0}{DL\_I2CT\_PEC\_STATUS\_NOT\_CHECKED}}\ =\ UNICOMMI2CT\_PECSR\_PECSTS\_CHECK\_CLEARED,}
+\DoxyCodeLine{00560\ \}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaab93e71dfee6414b6f64df27ab92a854}{DL\_I2CT\_PEC\_STATUS}};}
+\DoxyCodeLine{00561\ }
+\DoxyCodeLine{00563\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00564\ \{}
+\DoxyCodeLine{00567\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga4fa6d7d43fca112616f49771849e807fae7a875d135b07836f6ebde98e639ab09}{DL\_I2CT\_PEC\_CHECK\_ERROR\_CLEARED}}\ =\ UNICOMMI2CT\_PECSR\_PECSTS\_ERROR\_CLEARED,}
+\DoxyCodeLine{00570\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga4fa6d7d43fca112616f49771849e807fa33fc644cb619b85b4bf6cd036a8febbe}{DL\_I2CT\_PEC\_CHECK\_ERROR\_SET}}\ \ \ \ \ =\ UNICOMMI2CT\_PECSR\_PECSTS\_ERROR\_SET,}
+\DoxyCodeLine{00571\ \}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga4fa6d7d43fca112616f49771849e807f}{DL\_I2CT\_PEC\_CHECK\_ERROR}};}
+\DoxyCodeLine{00572\ }
+\DoxyCodeLine{00574\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00575\ \{}
+\DoxyCodeLine{00577\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ggae89ad57783a1a54d484bab050dbcfcc6a4b25637e875aa7f5230d40cc1c04424e}{DL\_I2CT\_DIGITAL\_GLITCH\_FILTER\_WIDTH\_DISABLED}}\ \ =\ UNICOMMI2CT\_GFCTL\_DGFSEL\_DISABLED,}
+\DoxyCodeLine{00579\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ggae89ad57783a1a54d484bab050dbcfcc6afab5bc9e3c4bd36998898249d7214242}{DL\_I2CT\_DIGITAL\_GLITCH\_FILTER\_WIDTH\_CLOCKS\_1}}\ \ =\ UNICOMMI2CT\_GFCTL\_DGFSEL\_CLK\_1,}
+\DoxyCodeLine{00581\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ggae89ad57783a1a54d484bab050dbcfcc6ad1332d7e94f8dfd8e4f45059130c335f}{DL\_I2CT\_DIGITAL\_GLITCH\_FILTER\_WIDTH\_CLOCKS\_2}}\ \ =\ UNICOMMI2CT\_GFCTL\_DGFSEL\_CLK\_2,}
+\DoxyCodeLine{00583\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ggae89ad57783a1a54d484bab050dbcfcc6a12decfa36501c084e016d4a2d38ecd7e}{DL\_I2CT\_DIGITAL\_GLITCH\_FILTER\_WIDTH\_CLOCKS\_3}}\ \ =\ UNICOMMI2CT\_GFCTL\_DGFSEL\_CLK\_3,}
+\DoxyCodeLine{00585\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ggae89ad57783a1a54d484bab050dbcfcc6aac4ee93df6deb78e3596fcf8ba06c88d}{DL\_I2CT\_DIGITAL\_GLITCH\_FILTER\_WIDTH\_CLOCKS\_4}}\ \ =\ UNICOMMI2CT\_GFCTL\_DGFSEL\_CLK\_4,}
+\DoxyCodeLine{00587\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ggae89ad57783a1a54d484bab050dbcfcc6aa2845a9522355dfc83ed25ebc8429d02}{DL\_I2CT\_DIGITAL\_GLITCH\_FILTER\_WIDTH\_CLOCKS\_8}}\ \ =\ UNICOMMI2CT\_GFCTL\_DGFSEL\_CLK\_8,}
+\DoxyCodeLine{00589\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ggae89ad57783a1a54d484bab050dbcfcc6af052f47776d583fad7746d437c13d755}{DL\_I2CT\_DIGITAL\_GLITCH\_FILTER\_WIDTH\_CLOCKS\_16}}\ =\ UNICOMMI2CT\_GFCTL\_DGFSEL\_CLK\_16,}
+\DoxyCodeLine{00591\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ggae89ad57783a1a54d484bab050dbcfcc6a79b5d6f3d6e17018309038619515117d}{DL\_I2CT\_DIGITAL\_GLITCH\_FILTER\_WIDTH\_CLOCKS\_31}}\ =\ UNICOMMI2CT\_GFCTL\_DGFSEL\_CLK\_31,}
+\DoxyCodeLine{00592\ \}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gae89ad57783a1a54d484bab050dbcfcc6}{DL\_I2CT\_DIGITAL\_GLITCH\_FILTER\_WIDTH}};}
+\DoxyCodeLine{00593\ }
+\DoxyCodeLine{00595\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00596\ \{}
+\DoxyCodeLine{00598\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga40424c7f0102a393828199a6bba8cea8a0a216a93e07306eb339fb8f13a72c4f5}{DL\_I2CT\_TX\_FIFO\_LEVEL\_3\_4\_EMPTY}}\ \ \ \ =\ UNICOMMI2CT\_IFLS\_TXIFLSEL\_LVL\_3\_4,}
+\DoxyCodeLine{00600\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga40424c7f0102a393828199a6bba8cea8a01dae6868ac4ee1c600c6db3e27e3a99}{DL\_I2CT\_TX\_FIFO\_LEVEL\_1\_2\_EMPTY}}\ \ \ \ =\ UNICOMMI2CT\_IFLS\_TXIFLSEL\_LVL\_1\_2,}
+\DoxyCodeLine{00602\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga40424c7f0102a393828199a6bba8cea8af343e5ac2be53adacd9aac75a6da4f93}{DL\_I2CT\_TX\_FIFO\_LEVEL\_1\_4\_EMPTY}}\ \ \ \ =\ UNICOMMI2CT\_IFLS\_TXIFLSEL\_LVL\_1\_4,}
+\DoxyCodeLine{00604\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga40424c7f0102a393828199a6bba8cea8a350eca2e5e512bbb0179527ffbd0d032}{DL\_I2CT\_TX\_FIFO\_LEVEL\_NOT\_FULL}}\ \ \ \ \ =\ UNICOMMI2CT\_IFLS\_TXIFLSEL\_LVL\_NOT\_FULL,}
+\DoxyCodeLine{00606\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga40424c7f0102a393828199a6bba8cea8aacd603a09844f8c1422f73a5ebf8568d}{DL\_I2CT\_TX\_FIFO\_LEVEL\_EMPTY}}\ \ \ \ \ \ \ \ =\ UNICOMMI2CT\_IFLS\_TXIFLSEL\_LVL\_EMPTY,}
+\DoxyCodeLine{00608\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga40424c7f0102a393828199a6bba8cea8a585b4ef1badc1badc4bad9f3b3bb0a40}{DL\_I2CT\_TX\_FIFO\_LEVEL\_ALMOST\_EMPTY}}\ =\ UNICOMMI2CT\_IFLS\_TXIFLSEL\_LVL\_ALMOST\_EMPTY,}
+\DoxyCodeLine{00610\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga40424c7f0102a393828199a6bba8cea8a7b932c93b41c81425493f761051953da}{DL\_I2CT\_TX\_FIFO\_LEVEL\_ALMOST\_FULL}}\ \ =\ UNICOMMI2CT\_IFLS\_TXIFLSEL\_LVL\_ALMOST\_FULL}
+\DoxyCodeLine{00611\ \}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga40424c7f0102a393828199a6bba8cea8}{DL\_I2CT\_TX\_FIFO\_LEVEL}};}
+\DoxyCodeLine{00612\ }
+\DoxyCodeLine{00614\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00615\ \{}
+\DoxyCodeLine{00617\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga1cf05fff87039005255c93b946134492a6ade2a662e00a7f46cacd7c2e7cdcea1}{DL\_I2CT\_RX\_FIFO\_LEVEL\_3\_4\_FULL}}\ \ \ \ \ =\ UNICOMMI2CT\_IFLS\_RXIFLSEL\_LVL\_3\_4,}
+\DoxyCodeLine{00619\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga1cf05fff87039005255c93b946134492a4df6b75b0ed6ff01c243cfd1aaf0d7c7}{DL\_I2CT\_RX\_FIFO\_LEVEL\_1\_2\_FULL}}\ \ \ \ \ =\ UNICOMMI2CT\_IFLS\_RXIFLSEL\_LVL\_1\_2,}
+\DoxyCodeLine{00621\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga1cf05fff87039005255c93b946134492a87621988b408afd917cfb54ba5351ff1}{DL\_I2CT\_RX\_FIFO\_LEVEL\_1\_4\_FULL}}\ \ \ \ \ =\ UNICOMMI2CT\_IFLS\_RXIFLSEL\_LVL\_1\_4,}
+\DoxyCodeLine{00623\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga1cf05fff87039005255c93b946134492abdccbdd3280b661851197ac0264b4c49}{DL\_I2CT\_RX\_FIFO\_LEVEL\_NOT\_EMPTY}}\ \ \ \ =\ UNICOMMI2CT\_IFLS\_RXIFLSEL\_LVL\_NOT\_EMPTY,}
+\DoxyCodeLine{00625\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga1cf05fff87039005255c93b946134492a5f9197071b01cb71d439ba994e53863f}{DL\_I2CT\_RX\_FIFO\_LEVEL\_FULL}}\ \ \ \ \ \ \ \ \ =\ UNICOMMI2CT\_IFLS\_RXIFLSEL\_LVL\_FULL,}
+\DoxyCodeLine{00627\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga1cf05fff87039005255c93b946134492a1c6a0ea236d9e50b7cb97827813a4613}{DL\_I2CT\_RX\_FIFO\_LEVEL\_ALMOST\_EMPTY}}\ =\ UNICOMMI2CT\_IFLS\_RXIFLSEL\_LVL\_ALMOST\_EMPTY,}
+\DoxyCodeLine{00629\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga1cf05fff87039005255c93b946134492a62c8365bfc08b4cfa2c7c3e8f2da31c2}{DL\_I2CT\_RX\_FIFO\_LEVEL\_ALMOST\_FULL}}\ \ =\ UNICOMMI2CT\_IFLS\_RXIFLSEL\_LVL\_ALMOST\_FULL}
+\DoxyCodeLine{00630\ \}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga1cf05fff87039005255c93b946134492}{DL\_I2CT\_RX\_FIFO\_LEVEL}};}
+\DoxyCodeLine{00631\ }
+\DoxyCodeLine{00633\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00634\ \{}
+\DoxyCodeLine{00636\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga3a6c90d8e257835820cda457424f0c17aea444e56cec73f816e7dfcb95bbf8239}{DL\_I2CT\_RESPONSE\_OVERRIDE\_VALUE\_ACK}}\ \ =\ UNICOMMI2CT\_ACKCTL\_ACKOVAL\_DISABLE,}
+\DoxyCodeLine{00638\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga3a6c90d8e257835820cda457424f0c17a7ce2e6629ca22f0831a612424552444b}{DL\_I2CT\_RESPONSE\_OVERRIDE\_VALUE\_NACK}}\ =\ UNICOMMI2CT\_ACKCTL\_ACKOVAL\_ENABLE,}
+\DoxyCodeLine{00639\ \}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga3a6c90d8e257835820cda457424f0c17}{DL\_I2CT\_RESPONSE\_OVERRIDE\_VALUE}};}
+\DoxyCodeLine{00640\ }
+\DoxyCodeLine{00642\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00643\ \{}
+\DoxyCodeLine{00645\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799a53e69ca73a66024c3fb57c9611823986}{DL\_I2CT\_IIDX\_NO\_INT}}\ \ \ \ =\ UNICOMMI2CT\_IIDX\_STAT\_NO\_INTR,}
+\DoxyCodeLine{00647\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799ad95b7bc00873933e90ea5b3070c15427}{DL\_I2CT\_IIDX\_TIMEOUT\_A}}\ =\ UNICOMMI2CT\_IIDX\_STAT\_TIMEOUTA,}
+\DoxyCodeLine{00649\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799a35062fb3ce58cf006b1721a7328f6add}{DL\_I2CT\_IIDX\_TIMEOUT\_B}}\ =\ UNICOMMI2CT\_IIDX\_STAT\_TIMEOUTB,}
+\DoxyCodeLine{00650\ }
+\DoxyCodeLine{00652\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799a66427521748974439b1efd34d3ccae91}{DL\_I2CT\_IIDX\_RX\_DONE}}\ \ \ \ \ \ \ \ \ \ =\ UNICOMMI2CT\_IIDX\_STAT\_RXDONEFG,}
+\DoxyCodeLine{00654\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799a8b6a97377e4d5ded74207248762fc7f8}{DL\_I2CT\_IIDX\_TX\_DONE}}\ \ \ \ \ \ \ \ \ \ =\ UNICOMMI2CT\_IIDX\_STAT\_TXDONEFG,}
+\DoxyCodeLine{00656\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799ab46231862ccdbc038a07a9056fbea76f}{DL\_I2CT\_IIDX\_RXFIFO\_TRIGGER}}\ \ \ =\ UNICOMMI2CT\_IIDX\_STAT\_RXTRG,}
+\DoxyCodeLine{00658\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799afbe56be8c0fb726d01e10cbfaa03b3ae}{DL\_I2CT\_IIDX\_TXFIFO\_TRIGGER}}\ \ \ =\ UNICOMMI2CT\_IIDX\_STAT\_TXTRG,}
+\DoxyCodeLine{00660\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799a6be0432302315478a3f2fe59284c7472}{DL\_I2CT\_IIDX\_RXFIFO\_FULL}}\ \ \ \ \ \ =\ UNICOMMI2CT\_IIDX\_STAT\_RXFULL,}
+\DoxyCodeLine{00663\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799a9f5b6afdded15b5a60c4b51717fbe66d}{DL\_I2CT\_IIDX\_TXFIFO\_EMPTY}}\ \ \ \ \ =\ UNICOMMI2CT\_IIDX\_STAT\_TXEMPTY,}
+\DoxyCodeLine{00665\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799ae419d0a0d2237189639c1403fa2c36b3}{DL\_I2CT\_IIDX\_START}}\ \ \ \ \ \ \ \ \ \ \ \ =\ UNICOMMI2CT\_IIDX\_STAT\_STARTFG,}
+\DoxyCodeLine{00667\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799a6430044bb454a752dc5f8006255d8ddb}{DL\_I2CT\_IIDX\_STOP}}\ \ \ \ \ \ \ \ \ \ \ \ \ =\ UNICOMMI2CT\_IIDX\_STAT\_STOPFG,}
+\DoxyCodeLine{00669\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799aee7a4db64e1ea304e9b41f64da34ca31}{DL\_I2CT\_IIDX\_GENERAL\_CALL}}\ \ \ \ \ =\ UNICOMMI2CT\_IIDX\_STAT\_GENCALL,}
+\DoxyCodeLine{00671\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799a256b58a995492ba1cec01d1998e79f29}{DL\_I2CT\_IIDX\_EVENT1\_DMA\_DONE}}\ \ =\ UNICOMMI2CT\_IIDX\_STAT\_DMA\_DONE\_TX,}
+\DoxyCodeLine{00673\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799ac5649edbb67bae93d5f33dbbb2839ac4}{DL\_I2CT\_IIDX\_EVENT2\_DMA\_DONE}}\ \ =\ UNICOMMI2CT\_IIDX\_STAT\_DMA\_DONE\_RX,}
+\DoxyCodeLine{00675\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799a145b916bde3572b6a104c291ea8f6a60}{DL\_I2CT\_IIDX\_PREEMPT\_INT\_TX}}\ \ \ =\ UNICOMMI2CT\_IIDX\_STAT\_DMA\_PREIRQ\_TX,}
+\DoxyCodeLine{00677\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799a6478d4d904e8609261827e33f0daf278}{DL\_I2CT\_IIDX\_PREEMPT\_INT\_RX}}\ \ \ =\ UNICOMMI2CT\_IIDX\_STAT\_DMA\_PREIRQ\_RX,}
+\DoxyCodeLine{00679\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799a7a2acb85277dc22904155cba0704b2ff}{DL\_I2CT\_IIDX\_PEC\_RX\_ERROR}}\ \ \ \ \ =\ UNICOMMI2CT\_IIDX\_STAT\_PEC\_RX\_ERR,}
+\DoxyCodeLine{00681\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799a806dcc3473d2d0c2b7148cd283ede940}{DL\_I2CT\_IIDX\_TXFIFO\_UNDERFLOW}}\ =\ UNICOMMI2CT\_IIDX\_STAT\_TX\_UNFL,}
+\DoxyCodeLine{00683\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799a19b2d0621dca51bd92f6a527c532de5c}{DL\_I2CT\_IIDX\_RXFIFO\_OVERFLOW}}\ \ =\ UNICOMMI2CT\_IIDX\_STAT\_RX\_OVFL,}
+\DoxyCodeLine{00685\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gga5c2698c3131ac4e523d04bb03af6d799a30f77eedd3006bddda151297d232cba4}{DL\_I2CT\_IIDX\_ARBITRATION\_LOST}}\ =\ UNICOMMI2CT\_IIDX\_STAT\_ARBLOSTFG,}
+\DoxyCodeLine{00686\ }
+\DoxyCodeLine{00687\ \}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga5c2698c3131ac4e523d04bb03af6d799}{DL\_I2CT\_IIDX}};}
+\DoxyCodeLine{00688\ }
+\DoxyCodeLine{00692\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00693\ \{}
+\DoxyCodeLine{00695\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga588a86ab5154b3b99cd189f9e7d5d19b}{DL\_I2CT\_CLOCK}}\ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__I2CT__ClockConfig_ad55bfe8ef4c2fbfdd7b335553c1d2149}{clockSel}};}
+\DoxyCodeLine{00697\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga922783f4cb8902a38751e5725efdf795}{DL\_I2CT\_CLOCK\_DIVIDE}}\ \mbox{\hyperlink{structDL__I2CT__ClockConfig_a858441b3ee2dc8e6db18c7abb3735049}{divideRatio}};}
+\DoxyCodeLine{00698\ \}\ \mbox{\hyperlink{structDL__I2CT__ClockConfig}{DL\_I2CT\_ClockConfig}};}
+\DoxyCodeLine{00699\ }
+\DoxyCodeLine{00708\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaf3ec1760ccb55003094c475e4f1f93f7}{DL\_I2CT\_setClockConfig}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{structDL__I2CT__ClockConfig}{DL\_I2CT\_ClockConfig}}\ *config);}
+\DoxyCodeLine{00709\ }
+\DoxyCodeLine{00718\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga028ce57da4fd7f54d0c2e92663b1df06}{DL\_I2CT\_getClockConfig}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{structDL__I2CT__ClockConfig}{DL\_I2CT\_ClockConfig}}\ *config);}
+\DoxyCodeLine{00719\ }
+\DoxyCodeLine{00730\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gace8c7e0fa09b387e07d9a18b25fb11b9}{DL\_I2CT\_isTXFIFOFull}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00731\ \{}
+\DoxyCodeLine{00732\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>SR\ \&\ UNICOMMI2CT\_SR\_TXFF\_MASK)\ ==\ UNICOMMI2CT\_SR\_TXFF\_SET);}
+\DoxyCodeLine{00733\ \}}
+\DoxyCodeLine{00734\ }
+\DoxyCodeLine{00745\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga3abba53d404668f9c202e3aa99303b50}{DL\_I2CT\_isTXFIFOEmpty}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00746\ \{}
+\DoxyCodeLine{00747\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>SR\ \&\ UNICOMMI2CT\_SR\_TXFE\_MASK)\ ==\ UNICOMMI2CT\_SR\_TXFE\_SET);}
+\DoxyCodeLine{00748\ \}}
+\DoxyCodeLine{00749\ }
+\DoxyCodeLine{00760\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga233e3add6377808a39b0cbc23ef7cfa8}{DL\_I2CT\_isRXFIFOFull}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00761\ \{}
+\DoxyCodeLine{00762\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>SR\ \&\ UNICOMMI2CT\_SR\_RXFF\_MASK)\ ==\ UNICOMMI2CT\_SR\_RXFF\_SET);}
+\DoxyCodeLine{00763\ \}}
+\DoxyCodeLine{00764\ }
+\DoxyCodeLine{00775\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga1a1002ee0b7abfd0a9a1cbbb962b7f45}{DL\_I2CT\_isRXFIFOEmpty}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00776\ \{}
+\DoxyCodeLine{00777\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>SR\ \&\ UNICOMMI2CT\_SR\_RXFE\_MASK)\ ==\ UNICOMMI2CT\_SR\_RXFE\_SET);}
+\DoxyCodeLine{00778\ \}}
+\DoxyCodeLine{00779\ }
+\DoxyCodeLine{00789\ uint8\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga44854d0c424ef88ecc8986909fcef987}{DL\_I2CT\_fillTXFIFO}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint8\_t\ *buffer,\ uint8\_t\ count);}
+\DoxyCodeLine{00790\ }
+\DoxyCodeLine{00796\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga5088b34eec07f497de4afd8977fa8f77}{DL\_I2CT\_flushTXFIFO}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm);}
+\DoxyCodeLine{00797\ }
+\DoxyCodeLine{00803\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gad082360e982c19271d709ee007608ead}{DL\_I2CT\_flushRXFIFO}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm);}
+\DoxyCodeLine{00804\ }
+\DoxyCodeLine{00814\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaf59093f8de40d8b9e9ca3c2b8a4b8d58}{DL\_I2CT\_transmitDataBlocking}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint8\_t\ data);}
+\DoxyCodeLine{00815\ }
+\DoxyCodeLine{00829\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaa5db86116ae4f8efc5172e3e1f69fc21}{DL\_I2CT\_transmitDataCheck}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint8\_t\ data);}
+\DoxyCodeLine{00830\ }
+\DoxyCodeLine{00841\ uint8\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga1aa6deef3261331be94d267e46e8d82b}{DL\_I2CT\_receiveDataBlocking}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm);}
+\DoxyCodeLine{00842\ }
+\DoxyCodeLine{00856\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga77921ce0e5580e5e7052dfb9c8853850}{DL\_I2CT\_receiveDataCheck}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint8\_t\ *buffer);}
+\DoxyCodeLine{00857\ }
+\DoxyCodeLine{00863\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gacd6e560ee178a8c0e1523373adad994e}{DL\_I2CT\_enablePower}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00864\ \{}
+\DoxyCodeLine{00865\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMM__AM13E230X_ga3a87efe1728c8cfac681023abcc84e34}{DL\_UNICOMM\_enablePower}}(unicomm);}
+\DoxyCodeLine{00866\ }
+\DoxyCodeLine{00867\ \ \ \ \ \textcolor{keywordflow}{if}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a283f8c7c283db6046a7bc5287d5d9641}{fixedMode}}\ ==\ \textcolor{keyword}{false})}
+\DoxyCodeLine{00868\ \ \ \ \ \{}
+\DoxyCodeLine{00869\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMM__AM13E230X_ga83e7e8f2f65ab6294c713c62d1750f88}{DL\_UNICOMM\_setIPMode}}(unicomm,\ \mbox{\hyperlink{group__DL__UNICOMM__AM13E230X_ggacaef00ac2572e77393d9dab8b620c9ccaf5b1e0833f9b617892571bca5630d245}{DL\_UNICOMM\_I2C\_TARGET}});}
+\DoxyCodeLine{00870\ \ \ \ \ \}}
+\DoxyCodeLine{00871\ \}}
+\DoxyCodeLine{00872\ }
+\DoxyCodeLine{00878\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga98bfff76c1f52b75183fc02842508a6a}{DL\_I2CT\_disablePower}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00879\ \{}
+\DoxyCodeLine{00880\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMM__AM13E230X_ga280321935e1f67528395ce1862355a34}{DL\_UNICOMM\_disablePower}}(unicomm);}
+\DoxyCodeLine{00881\ \}}
+\DoxyCodeLine{00882\ }
+\DoxyCodeLine{00891\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaf3ebf1c30bae64e8ed44a9662ca7373d}{DL\_I2CT\_isPowerEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00892\ \{}
+\DoxyCodeLine{00893\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{group__DL__UNICOMM__AM13E230X_ga0c797c8f6d8f304beea261e670e919e4}{DL\_UNICOMM\_isPowerEnabled}}(unicomm);}
+\DoxyCodeLine{00894\ \}}
+\DoxyCodeLine{00895\ }
+\DoxyCodeLine{00901\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga4c3dd08093dba2ff6853a142842bb90e}{DL\_I2CT\_reset}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00902\ \{}
+\DoxyCodeLine{00903\ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMM__AM13E230X_gac97a2098718f5be04c1565d555586bd2}{DL\_UNICOMM\_reset}}(unicomm);}
+\DoxyCodeLine{00904\ \}}
+\DoxyCodeLine{00905\ }
+\DoxyCodeLine{00915\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga05871681c2703d039dd0669be87318f1}{DL\_I2CT\_isReset}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00916\ \{}
+\DoxyCodeLine{00917\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{group__DL__UNICOMM__AM13E230X_ga2bd5ac266c0d760c84e49eb2cc7e88d8}{DL\_UNICOMM\_isReset}}(unicomm);}
+\DoxyCodeLine{00918\ \}}
+\DoxyCodeLine{00919\ }
+\DoxyCodeLine{00930\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gac8b0149e8e0958db42ac1fdd8be1271a}{DL\_I2CT\_selectClockSource}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga588a86ab5154b3b99cd189f9e7d5d19b}{DL\_I2CT\_CLOCK}}\ clockSource)}
+\DoxyCodeLine{00931\ \{}
+\DoxyCodeLine{00932\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CLKSEL,\ (uint32\_t)clockSource,\ UNICOMMI2CT\_CLKSEL\_BUSCLK\_SEL\_MASK);}
+\DoxyCodeLine{00933\ \}}
+\DoxyCodeLine{00934\ }
+\DoxyCodeLine{00943\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gab82b5ee8e9fc10ee66c15eb29e864c3e}{DL\_I2CT\_selectClockDivider}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga922783f4cb8902a38751e5725efdf795}{DL\_I2CT\_CLOCK\_DIVIDE}}\ clockDivider)}
+\DoxyCodeLine{00944\ \{}
+\DoxyCodeLine{00945\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CLKDIV,\ (uint32\_t)clockDivider,\ UNICOMMI2CT\_CLKDIV\_RATIO\_MASK);}
+\DoxyCodeLine{00946\ \}}
+\DoxyCodeLine{00947\ }
+\DoxyCodeLine{00960\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gae89ad57783a1a54d484bab050dbcfcc6}{DL\_I2CT\_DIGITAL\_GLITCH\_FILTER\_WIDTH}}}
+\DoxyCodeLine{00961\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gab65d25c8ca9a2020bf7e15df68fece62}{DL\_I2CT\_getDigitalGlitchFilterPulseWidth}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00962\ \{}
+\DoxyCodeLine{00963\ \ \ \ \ uint32\_t\ filterWidth\ =\ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>GFCTL\ \&\ UNICOMMI2CT\_GFCTL\_DGFSEL\_MASK;}
+\DoxyCodeLine{00964\ }
+\DoxyCodeLine{00965\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gae89ad57783a1a54d484bab050dbcfcc6}{DL\_I2CT\_DIGITAL\_GLITCH\_FILTER\_WIDTH}})(filterWidth);}
+\DoxyCodeLine{00966\ \}}
+\DoxyCodeLine{00967\ }
+\DoxyCodeLine{00978\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga598570a50569204b1847466983c4075b}{DL\_I2CT\_setDigitalGlitchFilterPulseWidth}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *unicomm,}
+\DoxyCodeLine{00979\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gae89ad57783a1a54d484bab050dbcfcc6}{DL\_I2CT\_DIGITAL\_GLITCH\_FILTER\_WIDTH}}\ filterWidth)}
+\DoxyCodeLine{00980\ \{}
+\DoxyCodeLine{00981\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>GFCTL,\ (uint32\_t)filterWidth,\ UNICOMMI2CT\_GFCTL\_DGFSEL\_MASK);}
+\DoxyCodeLine{00982\ \}}
+\DoxyCodeLine{00983\ }
+\DoxyCodeLine{00989\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga5784339b0ca73636cae62ad30b024ea2}{DL\_I2CT\_disableAnalogGlitchFilter}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{00990\ \{}
+\DoxyCodeLine{00991\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>GFCTL\ \&=\ \string~(UNICOMMI2CT\_GFCTL\_AGFEN\_MASK);}
+\DoxyCodeLine{00992\ \}}
+\DoxyCodeLine{00993\ }
+\DoxyCodeLine{01004\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga3736b83cb75ee985a8f5c3c2deb15b9d}{DL\_I2CT\_isAnalogGlitchFilterEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01005\ \{}
+\DoxyCodeLine{01006\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>GFCTL\ \&\ UNICOMMI2CT\_GFCTL\_AGFEN\_MASK)\ ==\ UNICOMMI2CT\_GFCTL\_AGFEN\_ENABLE);}
+\DoxyCodeLine{01007\ \}}
+\DoxyCodeLine{01008\ }
+\DoxyCodeLine{01014\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gabfe685e9a5c01e18e065bf7f65a1e0a8}{DL\_I2CT\_enableAnalogGlitchFilter}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01015\ \{}
+\DoxyCodeLine{01016\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>GFCTL\ |=\ UNICOMMI2CT\_GFCTL\_AGFEN\_ENABLE;}
+\DoxyCodeLine{01017\ \}}
+\DoxyCodeLine{01018\ }
+\DoxyCodeLine{01030\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga67ac4299bf7cefc1d874dda440912ac7}{DL\_I2CT\_setOwnAddress}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ addr)}
+\DoxyCodeLine{01031\ \{}
+\DoxyCodeLine{01032\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>OAR,\ addr,\ UNICOMMI2CT\_OAR\_OAR\_MASK);}
+\DoxyCodeLine{01033\ \}}
+\DoxyCodeLine{01034\ }
+\DoxyCodeLine{01048\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga4d073dd9dc9fdeda8afb07028a7f1760}{DL\_I2CT\_getOwnAddress}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01049\ \{}
+\DoxyCodeLine{01050\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>OAR\ \&\ UNICOMMI2CT\_OAR\_OAR\_MASK);}
+\DoxyCodeLine{01051\ \}}
+\DoxyCodeLine{01052\ }
+\DoxyCodeLine{01060\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga1d254d071851bc8a8e3fb0a2cd6cded9}{DL\_I2CT\_enableOwnAddress}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01061\ \{}
+\DoxyCodeLine{01062\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>OAR\ |=\ UNICOMMI2CT\_OAR\_OAREN\_ENABLE;}
+\DoxyCodeLine{01063\ \}}
+\DoxyCodeLine{01064\ }
+\DoxyCodeLine{01070\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga0e705b1638ad09e8f2ecfa4883666cdb}{DL\_I2CT\_disableOwnAddress}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01071\ \{}
+\DoxyCodeLine{01072\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>OAR\ \&=\ \string~(UNICOMMI2CT\_OAR\_OAR\_MASK);}
+\DoxyCodeLine{01073\ \}}
+\DoxyCodeLine{01074\ }
+\DoxyCodeLine{01085\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga4ba59e7b133f398d9729ee3057a6170a}{DL\_I2CT\_isOwnAddressEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01086\ \{}
+\DoxyCodeLine{01087\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>OAR\ \&\ UNICOMMI2CT\_OAR\_OAREN\_MASK)\ ==\ UNICOMMI2CT\_OAR\_OAREN\_ENABLE);}
+\DoxyCodeLine{01088\ \}}
+\DoxyCodeLine{01089\ }
+\DoxyCodeLine{01100\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga3da76b7ebf7cd5c39a4ab2fa44233a0b}{DL\_I2CT\_setAddressingMode}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga9dd1bfe947c48ff4a200f80b9a85e6fc}{DL\_I2CT\_ADDRESSING\_MODE}}\ mode)}
+\DoxyCodeLine{01101\ \{}
+\DoxyCodeLine{01102\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>OAR,\ (uint32\_t)mode,\ UNICOMMI2CT\_OAR\_MODE\_MASK);}
+\DoxyCodeLine{01103\ \}}
+\DoxyCodeLine{01104\ }
+\DoxyCodeLine{01114\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga9dd1bfe947c48ff4a200f80b9a85e6fc}{DL\_I2CT\_ADDRESSING\_MODE}}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga63a97cda7cd446225a69cd03090b139e}{DL\_I2CT\_getAddressingMode}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01115\ \{}
+\DoxyCodeLine{01116\ \ \ \ \ uint32\_t\ mode\ =\ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>OAR\ \&\ UNICOMMI2CT\_OAR\_MODE\_MASK;}
+\DoxyCodeLine{01117\ }
+\DoxyCodeLine{01118\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga9dd1bfe947c48ff4a200f80b9a85e6fc}{DL\_I2CT\_ADDRESSING\_MODE}})(mode);}
+\DoxyCodeLine{01119\ \}}
+\DoxyCodeLine{01120\ }
+\DoxyCodeLine{01129\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gae92764cb55d82fb03202c13a8a7fc520}{DL\_I2CT\_getOwnAddressAlternate}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01130\ \{}
+\DoxyCodeLine{01131\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>OAR2\ \&\ UNICOMMI2CT\_OAR2\_OAR2\_MASK);}
+\DoxyCodeLine{01132\ \}}
+\DoxyCodeLine{01133\ }
+\DoxyCodeLine{01140\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gace28324ff77f7e031c6ab2a2bc948b0b}{DL\_I2CT\_setOwnAddressAlternate}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ addr)}
+\DoxyCodeLine{01141\ \{}
+\DoxyCodeLine{01142\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>OAR2,\ addr,\ UNICOMMI2CT\_OAR2\_OAR2\_MASK);}
+\DoxyCodeLine{01143\ \}}
+\DoxyCodeLine{01144\ }
+\DoxyCodeLine{01155\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga75397f7e3b372f760f258b7d8680cfea}{DL\_I2CT\_getOwnAddressAlternateMask}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01156\ \{}
+\DoxyCodeLine{01157\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>OAR2\ \&\ UNICOMMI2CT\_OAR2\_OAR2\_MASK\_MASK)\ >>\ UNICOMMI2CT\_OAR2\_OAR2\_MASK\_OFS);}
+\DoxyCodeLine{01158\ \}}
+\DoxyCodeLine{01159\ }
+\DoxyCodeLine{01172\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaf8f15e43ef6dbb8a9f17051173569e7a}{DL\_I2CT\_setOwnAddressAlternateMask}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ addressMask)}
+\DoxyCodeLine{01173\ \{}
+\DoxyCodeLine{01174\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>OAR2,\ addressMask\ <<\ UNICOMMI2CT\_OAR2\_OAR2\_MASK\_OFS,}
+\DoxyCodeLine{01175\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ UNICOMMI2CT\_OAR2\_OAR2\_MASK\_MASK);}
+\DoxyCodeLine{01176\ \}}
+\DoxyCodeLine{01177\ }
+\DoxyCodeLine{01183\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga2ffb3745087450a929f5b485fe201459}{DL\_I2CT\_disableOwnAddressAlternate}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01184\ \{}
+\DoxyCodeLine{01185\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>OAR2\ \&=\ \string~(UNICOMMI2CT\_OAR2\_OAR2EN\_MASK);}
+\DoxyCodeLine{01186\ \}}
+\DoxyCodeLine{01187\ }
+\DoxyCodeLine{01198\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga5a628e7f72d32e5e7811fad65e6c7604}{DL\_I2CT\_isOwnAddressAlternateEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01199\ \{}
+\DoxyCodeLine{01200\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>OAR2\ \&\ UNICOMMI2CT\_OAR2\_OAR2EN\_MASK)\ ==\ UNICOMMI2CT\_OAR2\_OAR2EN\_ENABLE);}
+\DoxyCodeLine{01201\ \}}
+\DoxyCodeLine{01202\ }
+\DoxyCodeLine{01208\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga79dc454e89d0e8adc6af4463744cd7a8}{DL\_I2CT\_enableOwnAddressAlternate}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01209\ \{}
+\DoxyCodeLine{01210\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>OAR2\ |=\ UNICOMMI2CT\_OAR2\_OAR2EN\_ENABLE;}
+\DoxyCodeLine{01211\ \}}
+\DoxyCodeLine{01212\ }
+\DoxyCodeLine{01223\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gadfe36872329a9473de65b2f9d1ef36d8}{DL\_I2CT\_getAddressMatch}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01224\ \{}
+\DoxyCodeLine{01225\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>SR\ \&\ UNICOMMI2CT\_SR\_ADDRMATCH\_MASK)\ >>\ UNICOMMI2CT\_SR\_ADDRMATCH\_OFS);}
+\DoxyCodeLine{01226\ \}}
+\DoxyCodeLine{01227\ }
+\DoxyCodeLine{01239\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaf81fd6324e04805ca7278fbd5e07f9a3}{DL\_I2CT\_disableClockStretching}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01240\ \{}
+\DoxyCodeLine{01241\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&=\ \string~(UNICOMMI2CT\_CTR\_CLKSTRETCH\_MASK);}
+\DoxyCodeLine{01242\ \}}
+\DoxyCodeLine{01243\ }
+\DoxyCodeLine{01254\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga79ecb1860ca8fbd3a1f0252179465401}{DL\_I2CT\_isClockStretchingEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01255\ \{}
+\DoxyCodeLine{01256\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&\ UNICOMMI2CT\_CTR\_CLKSTRETCH\_MASK)\ ==\ UNICOMMI2CT\_CTR\_CLKSTRETCH\_ENABLE);}
+\DoxyCodeLine{01257\ \}}
+\DoxyCodeLine{01258\ }
+\DoxyCodeLine{01270\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gade26d8c9e3bf76c0f0d2613ad2481bba}{DL\_I2CT\_enableClockStretching}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01271\ \{}
+\DoxyCodeLine{01272\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ |=\ UNICOMMI2CT\_CTR\_CLKSTRETCH\_ENABLE;}
+\DoxyCodeLine{01273\ \}}
+\DoxyCodeLine{01274\ }
+\DoxyCodeLine{01286\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga127c51a7f50d8903acec419d4cfbd91b}{DL\_I2CT\_disableTXEmptyOnTXRequest}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01287\ \{}
+\DoxyCodeLine{01288\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&=\ \string~(UNICOMMI2CT\_CTR\_TXEMPTY\_ON\_TREQ\_MASK);}
+\DoxyCodeLine{01289\ \}}
+\DoxyCodeLine{01290\ }
+\DoxyCodeLine{01302\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga4cb83640d91642caabea7c981126e81b}{DL\_I2CT\_isTXEmptyOnTXRequestEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01303\ \{}
+\DoxyCodeLine{01304\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&\ UNICOMMI2CT\_CTR\_TXEMPTY\_ON\_TREQ\_MASK)\ ==\ UNICOMMI2CT\_CTR\_TXEMPTY\_ON\_TREQ\_ENABLE);}
+\DoxyCodeLine{01305\ \}}
+\DoxyCodeLine{01306\ }
+\DoxyCodeLine{01316\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga663c279498fcb87bfb83bc16103bb119}{DL\_I2CT\_enableTXEmptyOnTXRequest}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01317\ \{}
+\DoxyCodeLine{01318\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ |=\ UNICOMMI2CT\_CTR\_TXEMPTY\_ON\_TREQ\_ENABLE;}
+\DoxyCodeLine{01319\ \}}
+\DoxyCodeLine{01320\ }
+\DoxyCodeLine{01329\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga206b19afcb97008057326ce8ceb8b7c1}{DL\_I2CT\_disableTXTriggerInTXMode}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01330\ \{}
+\DoxyCodeLine{01331\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&=\ \string~(UNICOMMI2CT\_CTR\_TXTRIG\_TXMODE\_MASK);}
+\DoxyCodeLine{01332\ \}}
+\DoxyCodeLine{01333\ }
+\DoxyCodeLine{01344\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaeb6664358e3746d7c32bc42d9538ab26}{DL\_I2CT\_isTXTriggerInTXModeEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01345\ \{}
+\DoxyCodeLine{01346\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&\ UNICOMMI2CT\_CTR\_TXTRIG\_TXMODE\_MASK)\ ==\ UNICOMMI2CT\_CTR\_TXTRIG\_TXMODE\_ENABLE);}
+\DoxyCodeLine{01347\ \}}
+\DoxyCodeLine{01348\ }
+\DoxyCodeLine{01365\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga2dec6842669c689f3a85d119c4a0441f}{DL\_I2CT\_enableTXTriggerInTXMode}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01366\ \{}
+\DoxyCodeLine{01367\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ |=\ UNICOMMI2CT\_CTR\_TXTRIG\_TXMODE\_ENABLE;}
+\DoxyCodeLine{01368\ \}}
+\DoxyCodeLine{01369\ }
+\DoxyCodeLine{01378\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga6812e124b587482cc7b7ef20bc29c7ce}{DL\_I2CT\_disableTXWaitWhenTXFIFOStale}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01379\ \{}
+\DoxyCodeLine{01380\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&=\ \string~(UNICOMMI2CT\_CTR\_TXWAIT\_STALE\_TXFIFO\_MASK);}
+\DoxyCodeLine{01381\ \}}
+\DoxyCodeLine{01382\ }
+\DoxyCodeLine{01397\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga114452c2fdea63c65cbf497cf3cbe9ff}{DL\_I2CT\_isTXWaitWhenTXFIFOStaleEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01398\ \{}
+\DoxyCodeLine{01399\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&\ UNICOMMI2CT\_CTR\_TXWAIT\_STALE\_TXFIFO\_MASK)\ ==}
+\DoxyCodeLine{01400\ \ \ \ \ \ \ \ \ \ \ \ \ UNICOMMI2CT\_CTR\_TXWAIT\_STALE\_TXFIFO\_ENABLE);}
+\DoxyCodeLine{01401\ \}}
+\DoxyCodeLine{01402\ }
+\DoxyCodeLine{01415\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaa4f84e06d1de51e9aafc4de6f9dcd0b1}{DL\_I2CT\_enableTXWaitWhenTXFIFOStale}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01416\ \{}
+\DoxyCodeLine{01417\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ |=\ UNICOMMI2CT\_CTR\_TXWAIT\_STALE\_TXFIFO\_ENABLE;}
+\DoxyCodeLine{01418\ \}}
+\DoxyCodeLine{01419\ }
+\DoxyCodeLine{01432\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gac4ade64eb5db46ab2c01523e01c5ff1a}{DL\_I2CT\_disableRXFullOnRXRequest}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01433\ \{}
+\DoxyCodeLine{01434\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&=\ \string~(UNICOMMI2CT\_CTR\_RXFULL\_ON\_RREQ\_MASK);}
+\DoxyCodeLine{01435\ \}}
+\DoxyCodeLine{01436\ }
+\DoxyCodeLine{01447\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaf6c93379fe6d10fd3dfa9b816d9514b3}{DL\_I2CT\_isRXFullOnRXRequestEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01448\ \{}
+\DoxyCodeLine{01449\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&\ UNICOMMI2CT\_CTR\_RXFULL\_ON\_RREQ\_MASK)\ ==\ UNICOMMI2CT\_CTR\_RXFULL\_ON\_RREQ\_ENABLE);}
+\DoxyCodeLine{01450\ \}}
+\DoxyCodeLine{01451\ }
+\DoxyCodeLine{01463\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga3c9370eb985086f39b104357f9828886}{DL\_I2CT\_enableRXFullOnRXRequest}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01464\ \{}
+\DoxyCodeLine{01465\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ |=\ UNICOMMI2CT\_CTR\_RXFULL\_ON\_RREQ\_ENABLE;}
+\DoxyCodeLine{01466\ \}}
+\DoxyCodeLine{01467\ }
+\DoxyCodeLine{01478\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaaeca0dac2012c142ba82d45d777c496c}{DL\_I2CT\_disableDefaultHostAddress}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01479\ \{}
+\DoxyCodeLine{01480\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&=\ \string~(UNICOMMI2CT\_CTR\_EN\_DEFHOSTADR\_MASK);}
+\DoxyCodeLine{01481\ \}}
+\DoxyCodeLine{01482\ }
+\DoxyCodeLine{01494\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga5469bcd7b0286a4e0cecdb52dd9430a7}{DL\_I2CT\_isDefaultHostAddressEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01495\ \{}
+\DoxyCodeLine{01496\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&\ UNICOMMI2CT\_CTR\_EN\_DEFHOSTADR\_MASK)\ ==\ UNICOMMI2CT\_CTR\_EN\_DEFHOSTADR\_ENABLE);}
+\DoxyCodeLine{01497\ \}}
+\DoxyCodeLine{01498\ }
+\DoxyCodeLine{01507\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga4ccb889972247d6e0cc127292d00b33f}{DL\_I2CT\_enableDefaultHostAddress}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01508\ \{}
+\DoxyCodeLine{01509\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ |=\ UNICOMMI2CT\_CTR\_EN\_DEFHOSTADR\_ENABLE;}
+\DoxyCodeLine{01510\ \}}
+\DoxyCodeLine{01511\ }
+\DoxyCodeLine{01523\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gad8d79f16077656dd1e2cbeed539419f6}{DL\_I2CT\_disableAlertResponseAddress}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01524\ \{}
+\DoxyCodeLine{01525\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&=\ \string~(UNICOMMI2CT\_CTR\_EN\_ALRESPADR\_MASK);}
+\DoxyCodeLine{01526\ \}}
+\DoxyCodeLine{01527\ }
+\DoxyCodeLine{01539\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gae8dc00dec09c6ba7422c91b9dd73bfdd}{DL\_I2CT\_isAlertResponseAddressEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01540\ \{}
+\DoxyCodeLine{01541\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&\ UNICOMMI2CT\_CTR\_EN\_ALRESPADR\_MASK)\ ==\ UNICOMMI2CT\_CTR\_EN\_ALRESPADR\_ENABLE);}
+\DoxyCodeLine{01542\ \}}
+\DoxyCodeLine{01543\ }
+\DoxyCodeLine{01552\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga476ae5e18389588e29c92483f7fa4c2e}{DL\_I2CT\_enableAlertResponseAddress}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01553\ \{}
+\DoxyCodeLine{01554\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ |=\ UNICOMMI2CT\_CTR\_EN\_ALRESPADR\_ENABLE;}
+\DoxyCodeLine{01555\ \}}
+\DoxyCodeLine{01556\ }
+\DoxyCodeLine{01568\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga144ca0a255976838b58149644619f0e0}{DL\_I2CT\_disableDefaultDeviceAddress}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01569\ \{}
+\DoxyCodeLine{01570\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&=\ \string~(UNICOMMI2CT\_CTR\_EN\_DEFDEVADR\_MASK);}
+\DoxyCodeLine{01571\ \}}
+\DoxyCodeLine{01572\ }
+\DoxyCodeLine{01584\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga046fe2c3febdd8390880cd19e5c252e9}{DL\_I2CT\_isDefaultDeviceAddressEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01585\ \{}
+\DoxyCodeLine{01586\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&\ UNICOMMI2CT\_CTR\_EN\_DEFDEVADR\_MASK)\ ==\ UNICOMMI2CT\_CTR\_EN\_DEFDEVADR\_ENABLE);}
+\DoxyCodeLine{01587\ \}}
+\DoxyCodeLine{01588\ }
+\DoxyCodeLine{01597\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga7d1afcf9af14d5a64a5a32192a2a85b6}{DL\_I2CT\_enableDefaultDeviceAddress}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01598\ \{}
+\DoxyCodeLine{01599\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ |=\ UNICOMMI2CT\_CTR\_EN\_DEFDEVADR\_ENABLE;}
+\DoxyCodeLine{01600\ \}}
+\DoxyCodeLine{01601\ }
+\DoxyCodeLine{01610\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga8998a82d322b11216a184e62dcbf4616}{DL\_I2CT\_disableWakeup}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01611\ \{}
+\DoxyCodeLine{01612\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&=\ \string~(UNICOMMI2CT\_CTR\_WUEN\_MASK);}
+\DoxyCodeLine{01613\ \}}
+\DoxyCodeLine{01614\ }
+\DoxyCodeLine{01625\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga79ec399acad12f37b47849a6913979cb}{DL\_I2CT\_isWakeupEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01626\ \{}
+\DoxyCodeLine{01627\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&\ UNICOMMI2CT\_CTR\_WUEN\_MASK)\ ==\ UNICOMMI2CT\_CTR\_WUEN\_ENABLE);}
+\DoxyCodeLine{01628\ \}}
+\DoxyCodeLine{01629\ }
+\DoxyCodeLine{01640\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga5be172a89487b87f431dd57c54dc4608}{DL\_I2CT\_enableWakeup}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01641\ \{}
+\DoxyCodeLine{01642\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ |=\ UNICOMMI2CT\_CTR\_WUEN\_ENABLE;}
+\DoxyCodeLine{01643\ \}}
+\DoxyCodeLine{01644\ }
+\DoxyCodeLine{01650\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gae3358201e4a126a1510732c5b750154b}{DL\_I2CT\_disable}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01651\ \{}
+\DoxyCodeLine{01652\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&=\ \string~(UNICOMMI2CT\_CTR\_ENABLE\_MASK);}
+\DoxyCodeLine{01653\ \}}
+\DoxyCodeLine{01654\ }
+\DoxyCodeLine{01665\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga7d1f53c85a094d87c3acd2d868f09402}{DL\_I2CT\_isEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01666\ \{}
+\DoxyCodeLine{01667\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&\ UNICOMMI2CT\_CTR\_ENABLE\_MASK)\ ==\ UNICOMMI2CT\_CTR\_ENABLE\_ENABLE);}
+\DoxyCodeLine{01668\ \}}
+\DoxyCodeLine{01669\ }
+\DoxyCodeLine{01675\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga9d7ad6191db284952ad317daea1b318d}{DL\_I2CT\_enable}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01676\ \{}
+\DoxyCodeLine{01677\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ |=\ UNICOMMI2CT\_CTR\_ENABLE\_ENABLE;}
+\DoxyCodeLine{01678\ \}}
+\DoxyCodeLine{01679\ }
+\DoxyCodeLine{01685\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga594d6c59d323a62e446e164013362a0b}{DL\_I2CT\_disableGeneralCall}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01686\ \{}
+\DoxyCodeLine{01687\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&=\ \string~(UNICOMMI2CT\_CTR\_GENCALL\_MASK);}
+\DoxyCodeLine{01688\ \}}
+\DoxyCodeLine{01689\ }
+\DoxyCodeLine{01700\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga22599293f60ec07fd074b541dd5d6e40}{DL\_I2CT\_isGeneralCallEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01701\ \{}
+\DoxyCodeLine{01702\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ \&\ UNICOMMI2CT\_CTR\_GENCALL\_MASK)\ ==\ UNICOMMI2CT\_CTR\_GENCALL\_ENABLE);}
+\DoxyCodeLine{01703\ \}}
+\DoxyCodeLine{01704\ }
+\DoxyCodeLine{01710\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gafd25a7f4f9b485807ffd2eb449931720}{DL\_I2CT\_enableGeneralCall}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01711\ \{}
+\DoxyCodeLine{01712\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CTR\ |=\ UNICOMMI2CT\_CTR\_GENCALL\_ENABLE;}
+\DoxyCodeLine{01713\ \}}
+\DoxyCodeLine{01714\ }
+\DoxyCodeLine{01724\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga213851beaebe3aaafaaea8ed07a924a8}{DL\_I2CT\_getStatus}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01725\ \{}
+\DoxyCodeLine{01726\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>SR);}
+\DoxyCodeLine{01727\ \}}
+\DoxyCodeLine{01728\ }
+\DoxyCodeLine{01740\ \_\_STATIC\_INLINE\ uint8\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga36fed0acb676384ce629c4d0bcb68271}{DL\_I2CT\_receiveData}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01741\ \{}
+\DoxyCodeLine{01742\ \ \ \ \ \textcolor{keywordflow}{return}\ (uint8\_t)(unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>RXDATA\ \&\ UNICOMMI2CT\_RXDATA\_DATA\_MASK);}
+\DoxyCodeLine{01743\ \}}
+\DoxyCodeLine{01744\ }
+\DoxyCodeLine{01752\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga0d5b7b2f323201439cb3a7fd75650deb}{DL\_I2CT\_transmitData}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint8\_t\ data)}
+\DoxyCodeLine{01753\ \{}
+\DoxyCodeLine{01754\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>TXDATA\ =\ data;}
+\DoxyCodeLine{01755\ \}}
+\DoxyCodeLine{01756\ }
+\DoxyCodeLine{01765\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaabbf831973744bf3aca4004f0f5942b5}{DL\_I2CT\_disableACKOverride}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01766\ \{}
+\DoxyCodeLine{01767\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>ACKCTL\ \&=\ \string~(UNICOMMI2CT\_ACKCTL\_ACKOEN\_MASK);}
+\DoxyCodeLine{01768\ \}}
+\DoxyCodeLine{01769\ }
+\DoxyCodeLine{01780\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga25ae3a12e27c06420807b6e85768ff24}{DL\_I2CT\_isACKOverrideEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01781\ \{}
+\DoxyCodeLine{01782\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>ACKCTL\ \&\ UNICOMMI2CT\_ACKCTL\_ACKOEN\_MASK)\ ==\ UNICOMMI2CT\_ACKCTL\_ACKOEN\_ENABLE);}
+\DoxyCodeLine{01783\ \}}
+\DoxyCodeLine{01784\ }
+\DoxyCodeLine{01796\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga3f40d3a1a4b67509ce305255b8476da0}{DL\_I2CT\_enableACKOverride}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01797\ \{}
+\DoxyCodeLine{01798\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>ACKCTL\ |=\ UNICOMMI2CT\_ACKCTL\_ACKOEN\_ENABLE;}
+\DoxyCodeLine{01799\ \}}
+\DoxyCodeLine{01800\ }
+\DoxyCodeLine{01813\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga3a6c90d8e257835820cda457424f0c17}{DL\_I2CT\_RESPONSE\_OVERRIDE\_VALUE}}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga0f6ddb5d148d5c4c0ebe7140ad3df77a}{DL\_I2CT\_getACKOverrideValue}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01814\ \{}
+\DoxyCodeLine{01815\ \ \ \ \ uint32\_t\ value\ =\ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>ACKCTL\ \&\ UNICOMMI2CT\_ACKCTL\_ACKOVAL\_MASK;}
+\DoxyCodeLine{01816\ }
+\DoxyCodeLine{01817\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga3a6c90d8e257835820cda457424f0c17}{DL\_I2CT\_RESPONSE\_OVERRIDE\_VALUE}})(value);}
+\DoxyCodeLine{01818\ \}}
+\DoxyCodeLine{01819\ }
+\DoxyCodeLine{01832\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga3188b31624532ddf60fa273181fc78b6}{DL\_I2CT\_setACKOverrideValue}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga3a6c90d8e257835820cda457424f0c17}{DL\_I2CT\_RESPONSE\_OVERRIDE\_VALUE}}\ value)}
+\DoxyCodeLine{01833\ \{}
+\DoxyCodeLine{01834\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>ACKCTL,\ (uint32\_t)value,\ UNICOMMI2CT\_ACKCTL\_ACKOVAL\_MASK);}
+\DoxyCodeLine{01835\ \}}
+\DoxyCodeLine{01836\ }
+\DoxyCodeLine{01842\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga7a8c794dea1b1023a101cf84075711da}{DL\_I2CT\_disableACKOverrideOnStart}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01843\ \{}
+\DoxyCodeLine{01844\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>ACKCTL\ \&=\ \string~(UNICOMMI2CT\_ACKCTL\_ACKOEN\_ON\_START\_MASK);}
+\DoxyCodeLine{01845\ \}}
+\DoxyCodeLine{01846\ }
+\DoxyCodeLine{01857\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga5991b74028ebf03275079ef7c6ad0997}{DL\_I2CT\_isACKOverrideOnStartEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01858\ \{}
+\DoxyCodeLine{01859\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>ACKCTL\ \&\ UNICOMMI2CT\_ACKCTL\_ACKOEN\_ON\_START\_MASK)\ ==}
+\DoxyCodeLine{01860\ \ \ \ \ \ \ \ \ \ \ \ \ UNICOMMI2CT\_ACKCTL\_ACKOEN\_ON\_START\_ENABLE);}
+\DoxyCodeLine{01861\ \}}
+\DoxyCodeLine{01862\ }
+\DoxyCodeLine{01873\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga3397c2c3d481cf73855fc418cafd88f9}{DL\_I2CT\_enableACKOverrideOnStart}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01874\ \{}
+\DoxyCodeLine{01875\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>ACKCTL\ |=\ UNICOMMI2CT\_ACKCTL\_ACKOEN\_ON\_START\_ENABLE;}
+\DoxyCodeLine{01876\ \}}
+\DoxyCodeLine{01877\ }
+\DoxyCodeLine{01883\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gade769a68beb0fd72b3201ce2a9ac30c8}{DL\_I2CT\_disableACKOverrideOnPECNext}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01884\ \{}
+\DoxyCodeLine{01885\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>ACKCTL\ \&=\ \string~(UNICOMMI2CT\_ACKCTL\_ACKOEN\_ON\_PECNEXT\_MASK);}
+\DoxyCodeLine{01886\ \}}
+\DoxyCodeLine{01887\ }
+\DoxyCodeLine{01899\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gab57c349329ebbafefdaf920ec345d912}{DL\_I2CT\_isACKOverrideOnPECNextEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01900\ \{}
+\DoxyCodeLine{01901\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>ACKCTL\ \&\ UNICOMMI2CT\_ACKCTL\_ACKOEN\_ON\_PECNEXT\_MASK)\ ==}
+\DoxyCodeLine{01902\ \ \ \ \ \ \ \ \ \ \ \ \ UNICOMMI2CT\_ACKCTL\_ACKOEN\_ON\_PECNEXT\_ENABLE);}
+\DoxyCodeLine{01903\ \}}
+\DoxyCodeLine{01904\ }
+\DoxyCodeLine{01918\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga90621de3b24512df76bdf0fdffdb727c}{DL\_I2CT\_enableACKOverrideOnPECNext}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01919\ \{}
+\DoxyCodeLine{01920\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>ACKCTL\ |=\ UNICOMMI2CT\_ACKCTL\_ACKOEN\_ON\_PECNEXT\_ENABLE;}
+\DoxyCodeLine{01921\ \}}
+\DoxyCodeLine{01922\ }
+\DoxyCodeLine{01928\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga7e23794f3c6b2d9b98f64e1605da8e3e}{DL\_I2CT\_disableACKOverrideOnPECDone}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01929\ \{}
+\DoxyCodeLine{01930\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>ACKCTL\ \&=\ \string~(UNICOMMI2CT\_ACKCTL\_ACKOEN\_ON\_PECDONE\_MASK);}
+\DoxyCodeLine{01931\ \}}
+\DoxyCodeLine{01932\ }
+\DoxyCodeLine{01944\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga08db97e0ede16aa042984612914434b3}{DL\_I2CT\_isACKOverrideOnPECDoneEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01945\ \{}
+\DoxyCodeLine{01946\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>ACKCTL\ \&\ UNICOMMI2CT\_ACKCTL\_ACKOEN\_ON\_PECDONE\_MASK)\ ==}
+\DoxyCodeLine{01947\ \ \ \ \ \ \ \ \ \ \ \ \ UNICOMMI2CT\_ACKCTL\_ACKOEN\_ON\_PECDONE\_ENABLE);}
+\DoxyCodeLine{01948\ \}}
+\DoxyCodeLine{01949\ }
+\DoxyCodeLine{01960\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gadf46aa1a2243491d60a5d8d6eaca3b9d}{DL\_I2CT\_enableACKOverrideOnPECDone}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01961\ \{}
+\DoxyCodeLine{01962\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>ACKCTL\ |=\ UNICOMMI2CT\_ACKCTL\_ACKOEN\_ON\_PECDONE\_ENABLE;}
+\DoxyCodeLine{01963\ \}}
+\DoxyCodeLine{01964\ }
+\DoxyCodeLine{01975\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga0f65ffacbc8505b57d0d982c8d3bfbdb}{DL\_I2CT\_getPECCountValue}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{01976\ \{}
+\DoxyCodeLine{01977\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>PECCTL\ \&\ UNICOMMI2CT\_PECCTL\_PECCNT\_MASK);}
+\DoxyCodeLine{01978\ \}}
+\DoxyCodeLine{01979\ }
+\DoxyCodeLine{01991\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga8588df1a6af6089061827f38ed6ee99d}{DL\_I2CT\_setPECCountValue}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ count)}
+\DoxyCodeLine{01992\ \{}
+\DoxyCodeLine{01993\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>PECCTL,\ count,\ UNICOMMI2CT\_PECCTL\_PECCNT\_MASK);}
+\DoxyCodeLine{01994\ \}}
+\DoxyCodeLine{01995\ }
+\DoxyCodeLine{02001\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gac31cec53152820a5404bcb34c452c293}{DL\_I2CT\_disablePEC}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02002\ \{}
+\DoxyCodeLine{02003\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>PECCTL\ \&=\ \string~(UNICOMMI2CT\_PECCTL\_PECEN\_MASK);}
+\DoxyCodeLine{02004\ \}}
+\DoxyCodeLine{02005\ }
+\DoxyCodeLine{02017\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gab525e42cc509718c46df0ed495146ad7}{DL\_I2CT\_isPECEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02018\ \{}
+\DoxyCodeLine{02019\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>PECCTL\ \&\ UNICOMMI2CT\_PECCTL\_PECEN\_MASK)\ ==\ UNICOMMI2CT\_PECCTL\_PECEN\_ENABLE);}
+\DoxyCodeLine{02020\ \}}
+\DoxyCodeLine{02021\ }
+\DoxyCodeLine{02036\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga16c2b7607643f4248357018c1666e923}{DL\_I2CT\_enablePEC}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02037\ \{}
+\DoxyCodeLine{02038\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>PECCTL\ |=\ UNICOMMI2CT\_PECCTL\_PECEN\_ENABLE;}
+\DoxyCodeLine{02039\ \}}
+\DoxyCodeLine{02040\ }
+\DoxyCodeLine{02051\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaef16eb5400626435f95a963b3b4e442c}{DL\_I2CT\_getCurrentPECCount}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02052\ \{}
+\DoxyCodeLine{02053\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>PECCTL\ \&\ UNICOMMI2CT\_PECSR\_PECBYTECNT\_MASK);}
+\DoxyCodeLine{02054\ \}}
+\DoxyCodeLine{02055\ }
+\DoxyCodeLine{02069\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaab93e71dfee6414b6f64df27ab92a854}{DL\_I2CT\_PEC\_STATUS}}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaddd912628cd0f852ebdcb02e15dc2a52}{DL\_I2CT\_getPECCheckedStatus}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02070\ \{}
+\DoxyCodeLine{02071\ \ \ \ \ uint32\_t\ status\ =\ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>PECSR\ \&\ UNICOMMI2CT\_PECSR\_PECSTS\_CHECK\_MASK;}
+\DoxyCodeLine{02072\ }
+\DoxyCodeLine{02073\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaab93e71dfee6414b6f64df27ab92a854}{DL\_I2CT\_PEC\_STATUS}})(status);}
+\DoxyCodeLine{02074\ \}}
+\DoxyCodeLine{02075\ }
+\DoxyCodeLine{02088\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga4fa6d7d43fca112616f49771849e807f}{DL\_I2CT\_PEC\_CHECK\_ERROR}}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga587d97f0c328338379fe6e5378d8ea1b}{DL\_I2CT\_getPECCheckError}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02089\ \{}
+\DoxyCodeLine{02090\ \ \ \ \ uint32\_t\ status\ =\ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>PECSR\ \&\ UNICOMMI2CT\_PECSR\_PECSTS\_ERROR\_MASK;}
+\DoxyCodeLine{02091\ }
+\DoxyCodeLine{02092\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga4fa6d7d43fca112616f49771849e807f}{DL\_I2CT\_PEC\_CHECK\_ERROR}})(status);}
+\DoxyCodeLine{02093\ \}}
+\DoxyCodeLine{02094\ }
+\DoxyCodeLine{02104\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga40424c7f0102a393828199a6bba8cea8}{DL\_I2CT\_TX\_FIFO\_LEVEL}}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gabcd163a057db7bd000e88ef515157f60}{DL\_I2CT\_getTXFIFOThreshold}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02105\ \{}
+\DoxyCodeLine{02106\ \ \ \ \ uint32\_t\ level\ =\ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>IFLS\ \&\ UNICOMMI2CT\_IFLS\_TXIFLSEL\_MASK;}
+\DoxyCodeLine{02107\ }
+\DoxyCodeLine{02108\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga40424c7f0102a393828199a6bba8cea8}{DL\_I2CT\_TX\_FIFO\_LEVEL}})(level);}
+\DoxyCodeLine{02109\ \}}
+\DoxyCodeLine{02110\ }
+\DoxyCodeLine{02119\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gabbf44d7d3a1db02f6900c0f5366bfbef}{DL\_I2CT\_setTXFIFOThreshold}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga40424c7f0102a393828199a6bba8cea8}{DL\_I2CT\_TX\_FIFO\_LEVEL}}\ level)}
+\DoxyCodeLine{02120\ \{}
+\DoxyCodeLine{02121\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>IFLS,\ (uint32\_t)level,\ (uint32\_t)UNICOMMI2CT\_IFLS\_TXIFLSEL\_MASK);}
+\DoxyCodeLine{02122\ \}}
+\DoxyCodeLine{02123\ }
+\DoxyCodeLine{02132\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaf510f1f9261a0fc878d2c42847ad9918}{DL\_I2CT\_stopFlushTXFIFO}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02133\ \{}
+\DoxyCodeLine{02134\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>IFLS\ \&=\ \string~(UNICOMMI2CT\_IFLS\_TXCLR\_ENABLE);}
+\DoxyCodeLine{02135\ \}}
+\DoxyCodeLine{02136\ }
+\DoxyCodeLine{02142\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga4cebf6119a8016e474689e50d36f7fab}{DL\_I2CT\_startFlushTXFIFO}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02143\ \{}
+\DoxyCodeLine{02144\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>IFLS\ |=\ (UNICOMMI2CT\_IFLS\_TXCLR\_ENABLE);}
+\DoxyCodeLine{02145\ \}}
+\DoxyCodeLine{02146\ }
+\DoxyCodeLine{02156\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga1cf05fff87039005255c93b946134492}{DL\_I2CT\_RX\_FIFO\_LEVEL}}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaebea00c500f8e542b9ba08f4d3064229}{DL\_I2CT\_getRXFIFOThreshold}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02157\ \{}
+\DoxyCodeLine{02158\ \ \ \ \ uint32\_t\ level\ =\ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>IFLS\ \&\ UNICOMMI2CT\_IFLS\_RXIFLSEL\_MASK;}
+\DoxyCodeLine{02159\ }
+\DoxyCodeLine{02160\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga1cf05fff87039005255c93b946134492}{DL\_I2CT\_RX\_FIFO\_LEVEL}})(level);}
+\DoxyCodeLine{02161\ \}}
+\DoxyCodeLine{02162\ }
+\DoxyCodeLine{02171\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga1cad3dbed5edb57992d2728da7093921}{DL\_I2CT\_setRXFIFOThreshold}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga1cf05fff87039005255c93b946134492}{DL\_I2CT\_RX\_FIFO\_LEVEL}}\ level)}
+\DoxyCodeLine{02172\ \{}
+\DoxyCodeLine{02173\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>IFLS,\ (uint32\_t)level,\ UNICOMMI2CT\_IFLS\_RXIFLSEL\_MASK);}
+\DoxyCodeLine{02174\ \}}
+\DoxyCodeLine{02175\ }
+\DoxyCodeLine{02184\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga908b5b82272a783110fdd739db796050}{DL\_I2CT\_stopFlushRXFIFO}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02185\ \{}
+\DoxyCodeLine{02186\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>IFLS\ \&=\ \string~(UNICOMMI2CT\_IFLS\_RXCLR\_ENABLE);}
+\DoxyCodeLine{02187\ \}}
+\DoxyCodeLine{02188\ }
+\DoxyCodeLine{02194\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga553790de2c10ddc91a2e455e3adb9af1}{DL\_I2CT\_startFlushRXFIFO}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02195\ \{}
+\DoxyCodeLine{02196\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>IFLS\ |=\ (UNICOMMI2CT\_IFLS\_RXCLR\_ENABLE);}
+\DoxyCodeLine{02197\ \}}
+\DoxyCodeLine{02198\ }
+\DoxyCodeLine{02209\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga4b51086839c7dcf85a2107a758ccfbb1}{DL\_I2CT\_isRXFIFOFlushActive}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02210\ \{}
+\DoxyCodeLine{02211\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>IFLS\ \&\ UNICOMMI2CT\_IFLS\_RXCLR\_MASK)\ ==\ UNICOMMI2CT\_IFLS\_RXCLR\_ENABLE);}
+\DoxyCodeLine{02212\ \}}
+\DoxyCodeLine{02213\ }
+\DoxyCodeLine{02224\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gab064b6a9f929a58ab7f91d9a8bae78cd}{DL\_I2CT\_isTXFIFOFlushActive}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02225\ \{}
+\DoxyCodeLine{02226\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>IFLS\ \&\ UNICOMMI2CT\_IFLS\_TXCLR\_MASK)\ ==\ UNICOMMI2CT\_IFLS\_TXCLR\_ENABLE);}
+\DoxyCodeLine{02227\ \}}
+\DoxyCodeLine{02236\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga19a5f55cd5ca469f0b2fc839a98716fb}{DL\_I2CT\_enableInterrupt}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02237\ \{}
+\DoxyCodeLine{02238\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CPU\_INT.IMASK\ |=\ interruptMask;}
+\DoxyCodeLine{02239\ \}}
+\DoxyCodeLine{02240\ }
+\DoxyCodeLine{02249\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gafb9491f9f28d5ce12afd6364ab6b4023}{DL\_I2CT\_disableInterrupt}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02250\ \{}
+\DoxyCodeLine{02251\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CPU\_INT.IMASK\ \&=\ \string~(interruptMask);}
+\DoxyCodeLine{02252\ \}}
+\DoxyCodeLine{02253\ }
+\DoxyCodeLine{02266\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga376658a15ddf3d5269ee3bce271a620a}{DL\_I2CT\_getEnabledInterrupts}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02267\ \{}
+\DoxyCodeLine{02268\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CPU\_INT.IMASK\ \&\ interruptMask);}
+\DoxyCodeLine{02269\ \}}
+\DoxyCodeLine{02270\ }
+\DoxyCodeLine{02288\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gade04dfcaf52c642e5af612a7c4bb7f0c}{DL\_I2CT\_getEnabledInterruptStatus}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02289\ \{}
+\DoxyCodeLine{02290\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CPU\_INT.MIS\ \&\ interruptMask);}
+\DoxyCodeLine{02291\ \}}
+\DoxyCodeLine{02292\ }
+\DoxyCodeLine{02308\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaff2f2f47a4f6640f92e6dbaff5bcbd48}{DL\_I2CT\_getRawInterruptStatus}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02309\ \{}
+\DoxyCodeLine{02310\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CPU\_INT.RIS\ \&\ interruptMask);}
+\DoxyCodeLine{02311\ \}}
+\DoxyCodeLine{02312\ }
+\DoxyCodeLine{02325\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga5c2698c3131ac4e523d04bb03af6d799}{DL\_I2CT\_IIDX}}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaea4a0f23d5df57be2885ba0d16066006}{DL\_I2CT\_getPendingInterrupt}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02326\ \{}
+\DoxyCodeLine{02327\ \ \ \ \ \textcolor{keywordflow}{return}\ ((\mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga5c2698c3131ac4e523d04bb03af6d799}{DL\_I2CT\_IIDX}})unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CPU\_INT.IIDX);}
+\DoxyCodeLine{02328\ \}}
+\DoxyCodeLine{02329\ }
+\DoxyCodeLine{02338\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gafdada3789ca48ff82072153f3f3491e7}{DL\_I2CT\_clearInterruptStatus}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02339\ \{}
+\DoxyCodeLine{02340\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>CPU\_INT.ICLR\ =\ interruptMask;}
+\DoxyCodeLine{02341\ \}}
+\DoxyCodeLine{02342\ }
+\DoxyCodeLine{02359\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga0159dad1b9f2ec866630ec1835ebf33d}{DL\_I2CT\_enableDMAEvent}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaeed94516990c58b5a852ac3e498de188}{DL\_I2CT\_EVENT\_ROUTE}}\ index,}
+\DoxyCodeLine{02360\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ interrupt)}
+\DoxyCodeLine{02361\ \{}
+\DoxyCodeLine{02362\ \ \ \ \ \textcolor{keywordflow}{switch}\ (index)}
+\DoxyCodeLine{02363\ \ \ \ \ \{}
+\DoxyCodeLine{02364\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ggaeed94516990c58b5a852ac3e498de188ad25ee2a0506a46124fb74d1fbfb81c30}{DL\_I2CT\_EVENT\_ROUTE\_1}}:}
+\DoxyCodeLine{02365\ \ \ \ \ \ \ \ \ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>DMA\_TRIG1.IMASK\ =\ interrupt;}
+\DoxyCodeLine{02366\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02367\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ggaeed94516990c58b5a852ac3e498de188a6f5e5b86ad56776c99d05555279af5c6}{DL\_I2CT\_EVENT\_ROUTE\_2}}:}
+\DoxyCodeLine{02368\ \ \ \ \ \ \ \ \ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>DMA\_TRIG0.IMASK\ =\ interrupt;}
+\DoxyCodeLine{02369\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02370\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{02371\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02372\ \ \ \ \ \}}
+\DoxyCodeLine{02373\ \}}
+\DoxyCodeLine{02374\ }
+\DoxyCodeLine{02389\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gac8523497238b6a1e0ff9db2634f86e01}{DL\_I2CT\_disableDMAEvent}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaeed94516990c58b5a852ac3e498de188}{DL\_I2CT\_EVENT\_ROUTE}}\ index,}
+\DoxyCodeLine{02390\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ interrupt)}
+\DoxyCodeLine{02391\ \{}
+\DoxyCodeLine{02392\ \ \ \ \ \textcolor{keywordflow}{switch}\ (index)}
+\DoxyCodeLine{02393\ \ \ \ \ \{}
+\DoxyCodeLine{02394\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ggaeed94516990c58b5a852ac3e498de188ad25ee2a0506a46124fb74d1fbfb81c30}{DL\_I2CT\_EVENT\_ROUTE\_1}}:}
+\DoxyCodeLine{02395\ \ \ \ \ \ \ \ \ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>DMA\_TRIG1.IMASK\ \&=\ \string~(interrupt);}
+\DoxyCodeLine{02396\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02397\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ggaeed94516990c58b5a852ac3e498de188a6f5e5b86ad56776c99d05555279af5c6}{DL\_I2CT\_EVENT\_ROUTE\_2}}:}
+\DoxyCodeLine{02398\ \ \ \ \ \ \ \ \ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>DMA\_TRIG0.IMASK\ \&=\ \string~(interrupt);}
+\DoxyCodeLine{02399\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02400\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{02401\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02402\ \ \ \ \ \}}
+\DoxyCodeLine{02403\ \}}
+\DoxyCodeLine{02404\ }
+\DoxyCodeLine{02423\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga35a8ecae007b7006657affef877c21a6}{DL\_I2CT\_getEnabledDMAEvents}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaeed94516990c58b5a852ac3e498de188}{DL\_I2CT\_EVENT\_ROUTE}}\ index,}
+\DoxyCodeLine{02424\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02425\ \{}
+\DoxyCodeLine{02426\ \ \ \ \ \textcolor{keyword}{volatile}\ uint32\_t\ *pReg\ =\ \&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>DMA\_TRIG1.IMASK;}
+\DoxyCodeLine{02427\ }
+\DoxyCodeLine{02428\ \ \ \ \ \textcolor{keywordflow}{return}\ ((*(pReg\ +\ (uint32\_t)index)\ \&\ interruptMask));}
+\DoxyCodeLine{02429\ \}}
+\DoxyCodeLine{02430\ }
+\DoxyCodeLine{02453\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga113dbec62dd971650e77bfe2be67b600}{DL\_I2CT\_getEnabledDMAEventStatus}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaeed94516990c58b5a852ac3e498de188}{DL\_I2CT\_EVENT\_ROUTE}}\ index,}
+\DoxyCodeLine{02454\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02455\ \{}
+\DoxyCodeLine{02456\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint32\_t\ *pReg\ =\ \&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>DMA\_TRIG1.MIS;}
+\DoxyCodeLine{02457\ }
+\DoxyCodeLine{02458\ \ \ \ \ \textcolor{keywordflow}{return}\ ((*(pReg\ +\ (uint32\_t)index)\ \&\ interruptMask));}
+\DoxyCodeLine{02459\ \}}
+\DoxyCodeLine{02460\ }
+\DoxyCodeLine{02479\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga089383eaf80dec8f4ec256c23e11dfbb}{DL\_I2CT\_getRawDMAEventStatus}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaeed94516990c58b5a852ac3e498de188}{DL\_I2CT\_EVENT\_ROUTE}}\ index,}
+\DoxyCodeLine{02480\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02481\ \{}
+\DoxyCodeLine{02482\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint32\_t\ *pReg\ =\ \&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>DMA\_TRIG1.RIS;}
+\DoxyCodeLine{02483\ }
+\DoxyCodeLine{02484\ \ \ \ \ \textcolor{keywordflow}{return}\ ((*(pReg\ +\ (uint32\_t)index)\ \&\ interruptMask));}
+\DoxyCodeLine{02485\ \}}
+\DoxyCodeLine{02486\ }
+\DoxyCodeLine{02496\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga8f56e4b9a404d6ee7df648915c4bef6b}{DL\_I2CT\_getTimeoutACount}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02497\ \{}
+\DoxyCodeLine{02498\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>TIMEOUT\_CTL\ \&\ UNICOMMI2CT\_TIMEOUT\_CTL\_TCNTLA\_MASK);}
+\DoxyCodeLine{02499\ \}}
+\DoxyCodeLine{02500\ }
+\DoxyCodeLine{02517\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaf0011b765eb97fbf90ceb5ba78f6bc9a}{DL\_I2CT\_setTimeoutACount}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ count)}
+\DoxyCodeLine{02518\ \{}
+\DoxyCodeLine{02519\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>TIMEOUT\_CTL,\ count,\ UNICOMMI2CT\_TIMEOUT\_CTL\_TCNTLA\_MASK);}
+\DoxyCodeLine{02520\ \}}
+\DoxyCodeLine{02521\ }
+\DoxyCodeLine{02527\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga3f024a3a382f78ac67d819cc45f76e45}{DL\_I2CT\_disableTimeoutA}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02528\ \{}
+\DoxyCodeLine{02529\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>TIMEOUT\_CTL\ \&=\ \string~(UNICOMMI2CT\_TIMEOUT\_CTL\_TCNTAEN\_MASK);}
+\DoxyCodeLine{02530\ \}}
+\DoxyCodeLine{02531\ }
+\DoxyCodeLine{02542\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gac0e4cff036ff7c614dacdaca78735207}{DL\_I2CT\_isTimeoutAEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02543\ \{}
+\DoxyCodeLine{02544\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>TIMEOUT\_CTL\ \&\ UNICOMMI2CT\_TIMEOUT\_CTL\_TCNTAEN\_MASK)\ ==}
+\DoxyCodeLine{02545\ \ \ \ \ \ \ \ \ \ \ \ \ UNICOMMI2CT\_TIMEOUT\_CTL\_TCNTAEN\_ENABLE);}
+\DoxyCodeLine{02546\ \}}
+\DoxyCodeLine{02547\ }
+\DoxyCodeLine{02553\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga79cf97c43f9c4de4bf360122479b7aba}{DL\_I2CT\_enableTimeoutA}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02554\ \{}
+\DoxyCodeLine{02555\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>TIMEOUT\_CTL\ |=\ UNICOMMI2CT\_TIMEOUT\_CTL\_TCNTAEN\_ENABLE;}
+\DoxyCodeLine{02556\ \}}
+\DoxyCodeLine{02557\ }
+\DoxyCodeLine{02570\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gab8f9c51490527730714c1694c10fdb2d}{DL\_I2CT\_getCurrentTimeoutACounter}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02571\ \{}
+\DoxyCodeLine{02572\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>TIMEOUT\_CNT\ \&\ UNICOMMI2CT\_TIMEOUT\_CNT\_TCNTA\_MASK);}
+\DoxyCodeLine{02573\ \}}
+\DoxyCodeLine{02574\ }
+\DoxyCodeLine{02584\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga92a1639acc9f3ae0779bd2ba54e46a91}{DL\_I2CT\_getTimeoutBCount}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02585\ \{}
+\DoxyCodeLine{02586\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>TIMEOUT\_CTL\ \&\ UNICOMMI2CT\_TIMEOUT\_CTL\_TCNTLB\_MASK)\ >>\ UNICOMMI2CT\_TIMEOUT\_CTL\_TCNTLB\_OFS);}
+\DoxyCodeLine{02587\ \}}
+\DoxyCodeLine{02588\ }
+\DoxyCodeLine{02603\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaeae8a6a6eb59d489535305ebe9da6552}{DL\_I2CT\_setTimeoutBCount}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm,\ uint32\_t\ count)}
+\DoxyCodeLine{02604\ \{}
+\DoxyCodeLine{02605\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>TIMEOUT\_CTL,\ (count\ <<\ UNICOMMI2CT\_TIMEOUT\_CTL\_TCNTLB\_OFS),}
+\DoxyCodeLine{02606\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ UNICOMMI2CT\_TIMEOUT\_CTL\_TCNTLB\_MASK);}
+\DoxyCodeLine{02607\ \}}
+\DoxyCodeLine{02608\ }
+\DoxyCodeLine{02614\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gada7af25359fad7314351872ee146426f}{DL\_I2CT\_disableTimeoutB}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02615\ \{}
+\DoxyCodeLine{02616\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>TIMEOUT\_CTL\ \&=\ \string~(UNICOMMI2CT\_TIMEOUT\_CTL\_TCNTBEN\_MASK);}
+\DoxyCodeLine{02617\ \}}
+\DoxyCodeLine{02618\ }
+\DoxyCodeLine{02629\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_ga6805a220cc23c1c1bebd14c1c047ce6e}{DL\_I2CT\_isTimeoutBEnabled}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02630\ \{}
+\DoxyCodeLine{02631\ \ \ \ \ \textcolor{keywordflow}{return}\ ((unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>TIMEOUT\_CTL\ \&\ UNICOMMI2CT\_TIMEOUT\_CTL\_TCNTBEN\_MASK)\ ==}
+\DoxyCodeLine{02632\ \ \ \ \ \ \ \ \ \ \ \ \ UNICOMMI2CT\_TIMEOUT\_CTL\_TCNTBEN\_ENABLE);}
+\DoxyCodeLine{02633\ \}}
+\DoxyCodeLine{02634\ }
+\DoxyCodeLine{02640\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gaeab562541a099f150a6aac7bba038aac}{DL\_I2CT\_enableTimeoutB}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02641\ \{}
+\DoxyCodeLine{02642\ \ \ \ \ unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>TIMEOUT\_CTL\ |=\ UNICOMMI2CT\_TIMEOUT\_CTL\_TCNTBEN\_ENABLE;}
+\DoxyCodeLine{02643\ \}}
+\DoxyCodeLine{02644\ }
+\DoxyCodeLine{02657\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__UNICOMMI2CT__AM13E230X_gac1bc00c2b54c7b67bd6a9365b9635f90}{DL\_I2CT\_getCurrentTimeoutBCounter}}(\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs}{DL\_UNICOMM\_Inst\_Regs}}\ *unicomm)}
+\DoxyCodeLine{02658\ \{}
+\DoxyCodeLine{02659\ \ \ \ \ \textcolor{keywordflow}{return}\ (unicomm-\/>\mbox{\hyperlink{structDL__UNICOMM__Inst__Regs_a5e0467ac45453d0a55d1486fedd21d34}{i2ct}}-\/>TIMEOUT\_CNT\ \&\ UNICOMMI2CT\_TIMEOUT\_CNT\_TCNTB\_MASK);}
+\DoxyCodeLine{02660\ \}}
+\DoxyCodeLine{02661\ }
+\DoxyCodeLine{02662\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{02663\ \}}
+\DoxyCodeLine{02664\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{02665\ }
+\DoxyCodeLine{02666\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ ti\_dl\_dl\_unicommi2ct\_\_include\ */}\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

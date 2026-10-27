@@ -1,0 +1,22 @@
+
+export: epi_sdram_read_write_am13e230x_som_m33_nortos_ti_arm_clang-export
+build: epi_sdram_read_write_am13e230x_som_m33_nortos_ti_arm_clang-build
+clean: epi_sdram_read_write_am13e230x_som_m33_nortos_ti_arm_clang-clean
+
+epi_sdram_read_write_am13e230x_som_m33_nortos_ti_arm_clang-export: ## export
+	@echo exporting epi_sdram_read_write_am13e230x_som_m33_nortos_ti_arm_clang
+	@$(MKDIR) $(CCS_WORKSPACE)
+	@$(CCS_CLI) -workspace $(CCS_WORKSPACE) -application projectCreate -ccs.projectSpec examples/driverlib/epi/epi_sdram_read_write/am13e230x_som/m33_nortos/ti_arm_clang/example.projectspec -ccs.overwrite full
+
+epi_sdram_read_write_am13e230x_som_m33_nortos_ti_arm_clang-build: epi_sdram_read_write_am13e230x_som_m33_nortos_ti_arm_clang-clean
+epi_sdram_read_write_am13e230x_som_m33_nortos_ti_arm_clang-build: ## build
+	@$(CCS_CLI) -workspace $(CCS_WORKSPACE) \
+		-application projectBuild -ccs.projects epi_sdram_read_write_am13e230x_som_m33_nortos_ti_arm_clang -ccs.configuration Release
+	@$(CCS_CLI) -workspace $(CCS_WORKSPACE) \
+		-application projectBuild -ccs.projects epi_sdram_read_write_am13e230x_som_m33_nortos_ti_arm_clang -ccs.configuration Debug
+
+epi_sdram_read_write_am13e230x_som_m33_nortos_ti_arm_clang-clean: ## clean
+	@$(CCS_CLI) -workspace $(CCS_WORKSPACE) \
+	    -application projectBuild -ccs.projects epi_sdram_read_write_am13e230x_som_m33_nortos_ti_arm_clang -ccs.configuration Release -ccs.clean
+	@$(CCS_CLI) -workspace $(CCS_WORKSPACE) \
+		-application projectBuild -ccs.projects epi_sdram_read_write_am13e230x_som_m33_nortos_ti_arm_clang -ccs.configuration Debug -ccs.clean

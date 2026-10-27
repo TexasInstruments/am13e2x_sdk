@@ -1,0 +1,91 @@
+%%{
+
+    let EPI     = args[0];
+    let content = args[1];
+
+    let instances = EPI.$instances;
+    if (instances.length == 0) return;
+
+    /*
+     * Parse a direction-encoded resource key back to its signal name.
+     *   "s0InPin"   → "S0"
+     *   "s16OutPin" → "S16"
+     *   "s31ClkPin" → "S31"
+     * Returns null for any key that is not an EPI signal resource.
+     */
+    function sigFromKey(key) {
+        if (key.endsWith("ClkPin"))  return key.slice(0, -6).toUpperCase();
+        if (key.endsWith("OutPin"))  return key.slice(0, -6).toUpperCase();
+        if (key.endsWith("InPin"))   return key.slice(0, -5).toUpperCase();
+        return null;
+    }
+
+    /* Lookup: DL_EPI_RAM_ADDR enum name to physical base address literal.
+     * Defined here so it is initialized before printDefine() is called. */
+    const RAM_ADDR_TO_VALUE = {
+        "DL_EPI_RAM_ADDR_NOT_MAPPED":  null,
+        "DL_EPI_RAM_ADDR_0x60000000":  "0x60000000U",
+        "DL_EPI_RAM_ADDR_0x80000000":  "0x80000000U",
+        "DL_EPI_RAM_ADDR_QUAD":        "0x80000000U",
+    };
+
+    switch (content) {
+        case "Define":  printDefine();  break;
+        case "Declare": printDeclare(); break;
+        default:        return;
+    }
+
+%%}
+% /* ------------------------------------------------------------------ */
+% function printDefine() {
+%   for (let i in instances) {
+%       let inst      = instances[i];
+%       let name      = inst.$name;
+%       let base      = inst.epiInstance;       /* "EPI0"      */
+%       let sdramBase = base + "SDRAM";         /* "EPI0SDRAM" */
+%       let hb8Base   = base + "HB8";           /* "EPI0HB8"   */
+%       let hb16Base  = base + "HB16";          /* "EPI0HB16"  */
+%       let mode      = inst.operatingMode;
+/* Defines for `name` */
+#define `(name + "_INST").padEnd(40, ' ')``base`
+#define `(name + "_SDRAM_INST").padEnd(40, ' ')``sdramBase`
+#define `(name + "_HB8_INST").padEnd(40, ' ')``hb8Base`
+#define `(name + "_HB16_INST").padEnd(40, ' ')``hb16Base`
+% /* Generate SDRAM base address  */
+% if (mode === "DL_EPI_MODE_SDRAM") {
+%     const addrVal = RAM_ADDR_TO_VALUE[inst.SDRAM_ramAddr];
+%     if (addrVal) {
+#define `(name + "_SDRAM_BASE_ADDR").padEnd(40, ' ')`(`addrVal`)
+%     }
+% }
+%
+%
+%       for (const key of Object.keys(inst.peripheral)) {
+%           const sig = sigFromKey(key);
+%           if (sig === null) continue;   /* skip non-signal keys */
+%           try {
+%               const pinCM    = inst.peripheral[key].$solution.devicePinName;
+%               const iomuxDef = "GPIO_" + name + "_IOMUX_" + sig;
+#define `iomuxDef.padEnd(44, ' ')``"(IOMUX_PINCM_" + pinCM + ")"`
+%           } catch (_) { /* pin not yet assigned by solver — skip */ }
+%       }
+%   }
+% } /* printDefine */
+
+% /* ------------------------------------------------------------------ */
+% function printDeclare() {
+%   for (let i in instances) {
+%       let inst = instances[i];
+%       let name = inst.$name;
+/**
+ * @brief Initialize EPI (`name`) with SysConfig-generated settings.
+ *
+ * For SDRAM mode this function blocks until the SDRAM initialization
+ * sequence is complete (> 100 µs). For all other modes it returns
+ * immediately after configuration; wait at least 8 system clock cycles
+ * before performing the first EPI bus transaction.
+ */
+void SYSCFG_DL_`name`_init(void);
+
+%   }
+% } /* printDeclare */

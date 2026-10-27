@@ -1,0 +1,173 @@
+\doxysection{Dap\+\_\+\+Link.\+h}
+\hypertarget{Dap__Link_8h_source}{}\label{Dap__Link_8h_source}\index{Dap\_Link.h@{Dap\_Link.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ \ Copyright\ (C)\ 2026\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ \ are\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ \ \ \ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ \ \ \ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ \ \ \ distribution.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ \ \ \ its\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ \ "{}AS\ IS"{}\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *\ \ LIMITED\ TO,\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ \ A\ PARTICULAR\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ \ OWNER\ OR\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ \ SPECIAL,\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ \ LIMITED\ TO,\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ \ DATA,\ OR\ PROFITS;\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ \ THEORY\ OF\ LIABILITY,\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ \ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ \ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#ifndef\ DAP\_LINK\_H}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#define\ DAP\_LINK\_H}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00053\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#include\ "{}Std\_Types.h"{}}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#include\ "{}Uart\_Hal.h"{}}}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00060\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Definitions\ and\ Macros\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00061\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#define\ DAP\_LINK\_BUFFER\_SIZE\_BYTES\ \ (500U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#define\ DAP\_LINK\_BUFFER\_ALIGN\_BYTES\ (4U)}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00077\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Typedefs\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00078\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00086\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00087\ \{}
+\DoxyCodeLine{00088\ \ \ \ \ DAP\_LINK\_MODE\_INTERRUPT,\ }
+\DoxyCodeLine{00089\ \ \ \ \ DAP\_LINK\_MODE\_DMA,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00090\ \ \ \ \ DAP\_LINK\_MODE\_MAX\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00091\ \}\ Dap\_Link\_ModeType;}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00096\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00097\ \{}
+\DoxyCodeLine{00098\ \ \ \ \ DAP\_LINK\_TX\_STATE\_IDLE,\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00099\ \ \ \ \ DAP\_LINK\_TX\_STATE\_TRANSMITTING\ }
+\DoxyCodeLine{00100\ \}\ Dap\_Link\_TxStateType;}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00105\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00106\ \{}
+\DoxyCodeLine{00107\ \ \ \ \ DAP\_LINK\_RX\_STATE\_IDLE,\ \ \ \ \ \ \ }
+\DoxyCodeLine{00108\ \ \ \ \ DAP\_LINK\_RX\_STATE\_BUFFERING,\ \ }
+\DoxyCodeLine{00109\ \ \ \ \ DAP\_LINK\_RX\_STATE\_FRAME\_READY\ }
+\DoxyCodeLine{00110\ \}\ Dap\_Link\_RxStateType;}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00115\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00116\ \{}
+\DoxyCodeLine{00118\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ \ \mbox{\hyperlink{structDap__Link__Frame_a2532dd7650bcc5838358cbf1152b232b}{Buffer}}[DAP\_LINK\_BUFFER\_SIZE\_BYTES];}
+\DoxyCodeLine{00120\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ \mbox{\hyperlink{structDap__Link__Frame_a897bae00abcbca93a37956e5a9c3b03b}{Len}};}
+\DoxyCodeLine{00121\ \}\ \mbox{\hyperlink{structDap__Link__Frame}{Dap\_Link\_Frame}};}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00126\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00127\ \{}
+\DoxyCodeLine{00129\ \ \ \ \ \mbox{\hyperlink{structUart__Hal__InstanceType}{Uart\_Hal\_InstanceType}}\ *\mbox{\hyperlink{structDap__Link__InitParamsType_ab28a8de35a49ddb01f916adfd056e69b}{UartInstancePtr}};}
+\DoxyCodeLine{00131\ \ \ \ \ Dap\_Link\_ModeType\ \ \ \ \ \ \mbox{\hyperlink{structDap__Link__InitParamsType_a00ea59a90197a5924bb507d9f11423ba}{LinkTxMode}};}
+\DoxyCodeLine{00133\ \ \ \ \ Dap\_Link\_ModeType\ \ \ \ \ \ \mbox{\hyperlink{structDap__Link__InitParamsType_ae916da82041b18745c653492a0014c52}{LinkRxMode}};}
+\DoxyCodeLine{00134\ \}\ \mbox{\hyperlink{structDap__Link__InitParamsType}{Dap\_Link\_InitParamsType}};}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00139\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00140\ \{}
+\DoxyCodeLine{00142\ \ \ \ \ Dap\_Link\_ModeType\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__Link__TxInstanceType_af6fe6a166720cb17f782b75789d0423c}{Mode}};}
+\DoxyCodeLine{00144\ \ \ \ \ \mbox{\hyperlink{structDap__Link__Frame}{Dap\_Link\_Frame}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__Link__TxInstanceType_a09957e34f28ba4e4d93f7c9b92b3fd76}{Frame}};}
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keyword}{volatile}\ Dap\_Link\_TxStateType\ \mbox{\hyperlink{structDap__Link__TxInstanceType_a8926e265631fef097541f19b349e4390}{State}};}
+\DoxyCodeLine{00147\ \}\ \mbox{\hyperlink{structDap__Link__TxInstanceType}{Dap\_Link\_TxInstanceType}};}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00152\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00153\ \{}
+\DoxyCodeLine{00155\ \ \ \ \ Dap\_Link\_ModeType\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__Link__RxInstanceType_acbd81ab44d15bcd966b05a254ce71e43}{Mode}};}
+\DoxyCodeLine{00157\ \ \ \ \ \mbox{\hyperlink{structDap__Link__Frame}{Dap\_Link\_Frame}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__Link__RxInstanceType_a8877fd83a8f5244c5fd966c5886ab135}{Frame}};}
+\DoxyCodeLine{00159\ \ \ \ \ \textcolor{keyword}{volatile}\ Dap\_Link\_RxStateType\ \mbox{\hyperlink{structDap__Link__RxInstanceType_ab2ec7ef13c82fb937ee1620e456508fe}{State}};}
+\DoxyCodeLine{00161\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__Link__RxInstanceType_a6e1e53892b970ea570472b897bc830f3}{ExpectedFrameLen}};}
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{keywordtype}{boolean}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__Link__RxInstanceType_ad52f7c6aff6dd8c639750d17fbd38f33}{HeaderDecoded}};}
+\DoxyCodeLine{00164\ \}\ \mbox{\hyperlink{structDap__Link__RxInstanceType}{Dap\_Link\_RxInstanceType}};}
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00169\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }Dap\_Link\_InstanceTag}
+\DoxyCodeLine{00170\ \{}
+\DoxyCodeLine{00172\ \ \ \ \ \mbox{\hyperlink{structUart__Hal__InstanceType}{Uart\_Hal\_InstanceType}}\ \ *\mbox{\hyperlink{structDap__Link__InstanceType_ac8933f0e70d5b77ee801ef3ff24adcec}{UartInstancePtr}};}
+\DoxyCodeLine{00174\ \ \ \ \ \mbox{\hyperlink{structDap__Link__TxInstanceType}{Dap\_Link\_TxInstanceType}}\ \mbox{\hyperlink{structDap__Link__InstanceType_ad7a2d09be095a091e4b4a2a23348e7cc}{TxInstance}};}
+\DoxyCodeLine{00176\ \ \ \ \ \mbox{\hyperlink{structDap__Link__RxInstanceType}{Dap\_Link\_RxInstanceType}}\ \mbox{\hyperlink{structDap__Link__InstanceType_a43ad20eeeec94190a777b6e16e57b55f}{RxInstance}};}
+\DoxyCodeLine{00178\ \ \ \ \ \textcolor{keywordtype}{boolean}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__Link__InstanceType_a7d17ad93477dadde38ec1009da480b53}{IsInitialized}};}
+\DoxyCodeLine{00180\ \ \ \ \ \textcolor{keyword}{volatile}\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__Link__InstanceType_a917f4588b8b922729bb937650d55964d}{LastProtocolError}};}
+\DoxyCodeLine{00181\ \}\ \mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}};}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00183\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00184\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Functions\ -\/\ Common\ Link\ APIs\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00185\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00194\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Link\_InitParamsSetDefault(\mbox{\hyperlink{structDap__Link__InitParamsType}{Dap\_Link\_InitParamsType}}\ *paramsPtr);}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00211\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Link\_Init(\mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *instancePtr,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDap__Link__InitParamsType}{Dap\_Link\_InitParamsType}}\ *paramsPtr);}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00220\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Link\_DeInit(\mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *instancePtr);}
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00222\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00223\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Functions\ -\/\ Convenience\ Wrappers\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00224\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00225\ }
+\DoxyCodeLine{00237\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Link\_Send(\mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *instancePtr);}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00252\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Link\_SendRaw(\mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *instancePtr,\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ *dataPtr,\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ sizeInBytes);}
+\DoxyCodeLine{00253\ }
+\DoxyCodeLine{00264\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Link\_StartReceive(\mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *instancePtr);}
+\DoxyCodeLine{00265\ }
+\DoxyCodeLine{00274\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Link\_IsTxComplete(\mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *instancePtr,\ \textcolor{keywordtype}{boolean}\ *isCompletePtr);}
+\DoxyCodeLine{00275\ }
+\DoxyCodeLine{00284\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Link\_IsRxIdle(\mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *instancePtr,\ \textcolor{keywordtype}{boolean}\ *isIdlePtr);}
+\DoxyCodeLine{00285\ }
+\DoxyCodeLine{00299\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Link\_WaitForTxReady(\mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *instancePtr);}
+\DoxyCodeLine{00300\ }
+\DoxyCodeLine{00308\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Link\_ResetRx(\mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *instancePtr);}
+\DoxyCodeLine{00309\ }
+\DoxyCodeLine{00317\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Link\_ResetTx(\mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *instancePtr);}
+\DoxyCodeLine{00318\ }
+\DoxyCodeLine{00327\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Link\_IsFrameReady(\textcolor{keyword}{const}\ \mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *instancePtr,\ \textcolor{keywordtype}{boolean}\ *isFrameReadyPtr);}
+\DoxyCodeLine{00328\ }
+\DoxyCodeLine{00329\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00330\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Functions\ -\/\ Frame\ Access\ APIs\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00331\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00332\ }
+\DoxyCodeLine{00344\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Link\_GetRxFrameData(\textcolor{keyword}{const}\ \mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *instancePtr,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ **bufferPtrPtr,\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ *lengthPtr);}
+\DoxyCodeLine{00345\ }
+\DoxyCodeLine{00358\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Link\_GetTxFrameBuffer(\mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *instancePtr,\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ **bufferPtrPtr,\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ *maxLengthPtr);}
+\DoxyCodeLine{00359\ }
+\DoxyCodeLine{00371\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Link\_SetTxFrameLength(\mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *instancePtr,\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ length);}
+\DoxyCodeLine{00372\ }
+\DoxyCodeLine{00385\ \textcolor{keywordtype}{void}\ Dap\_Link\_ContinueReceive(\mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *instancePtr,\ \mbox{\hyperlink{structUart__Hal__InstanceType}{Uart\_Hal\_InstanceType}}\ *uartInstancePtr,}
+\DoxyCodeLine{00386\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structUart__Hal__RxStatusType}{Uart\_Hal\_RxStatusType}}\ *statusPtr);}
+\DoxyCodeLine{00387\ }
+\DoxyCodeLine{00400\ \textcolor{keywordtype}{void}\ Dap\_Link\_ContinueTransmit(\mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *instancePtr,\ \mbox{\hyperlink{structUart__Hal__InstanceType}{Uart\_Hal\_InstanceType}}\ *uartInstancePtr,}
+\DoxyCodeLine{00401\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structUart__Hal__TxStatusType}{Uart\_Hal\_TxStatusType}}\ *statusPtr);}
+\DoxyCodeLine{00402\ }
+\DoxyCodeLine{00403\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00404\ \}}
+\DoxyCodeLine{00405\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00406\ }
+\DoxyCodeLine{00407\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DAP\_LINK\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

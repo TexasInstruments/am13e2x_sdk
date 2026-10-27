@@ -1,0 +1,379 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DCL Error Handling Structures and Macros &mdash; AM13E230X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../_static/ti-logo.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="DCL Floating Point Data Logging Structures" href="group__DCL__API__FDLOG.html" />
+    <link rel="prev" title="DCL Direct Form 2 3rd Order Functions" href="group__DCL__API__DF23.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            AM13E230X SDK User Guide v26.02.00
+              <img src="../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__BOARD__COMPONENTS.html">Board Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__COMPILER.html">Compiler specific types</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="group__DCL__API__MODULE.html">Digital Control Library (DCL)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__CLAMP.html">DCL Clamp Functions for Saturation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__CSS.html">DCL Common Support Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__MACRO.html">DCL Auxiliary Macros</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__STABILITY.html">DCL Polynomial Stability Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__ZPK3.html">DCL ZPK3 Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__COMMON.html">DCL Common Structures and Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__DF11.html">DCL Direct Form 1 1st Order Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__DF12.html">DCL Direct Form 1 2nd Order Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__DF13.html">DCL Direct Form 1 3rd Order Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__DF22.html">DCL Direct Form 2 2nd Order Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__DF23.html">DCL Direct Form 2 3rd Order Functions</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">DCL Error Handling Structures and Macros</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#types">Types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#defines">Defines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#detailed-description">Detailed Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#types-documentation">Types Documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#macros-documentation">Macros Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__FDLOG.html">DCL Floating Point Data Logging Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__GSM.html">DCL Gain Scheduler Module (GSM) Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__MLOG.html">DCL Multi-Channel Data Logger (mlog) Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__REFGEN.html">DCL Reference Generator Module (REFGEN) Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__TCM.html">DCL Transient Capture Module (TCM) Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__PI.html">DCL PI Controller Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__PI2.html">DCL PI2 (double integrator) Controller Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__NLPID.html">DCL Non-Linear PID Controller Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__PID.html">DCL PID Controller Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__MODULE.html#defines">Defines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__MODULE.html#detailed-description">Detailed Description</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__MODULE.html#macros-documentation">Macros Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="group__DL__AM13E230X.html">Driverlib (AM13E230X) APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__HAL__AM13E230X.html">HAL (AM13E230X) API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__MATHLIB.html">MATHLIB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__UTILS.html">Utils API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_classes.html">Structures</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">AM13E230X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index_groups.html">API Guide</a></li>
+          <li class="breadcrumb-item"><a href="group__DCL__API__MODULE.html">Digital Control Library (DCL)</a></li>
+      <li class="breadcrumb-item active">DCL Error Handling Structures and Macros</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="dcl-error-handling-structures-and-macros">
+<h1>DCL Error Handling Structures and Macros<a class="headerlink" href="#dcl-error-handling-structures-and-macros" title="Link to this heading"></a></h1>
+<p><strong>Module:</strong> <strong><a class="reference internal" href="group__DCL__API__MODULE.html"><span class="std std-doc">Digital Control Library (DCL)</span></a></strong></p>
+<p><a class="reference internal" href="#detailed-description"><span class="xref myst">More…</span></a></p>
+<section id="types">
+<h2>Types<a class="headerlink" href="#types" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dcl-error-codes"><span class="std std-ref">DCL_error_codes</span></a></strong> { dcl_none = 0U, dcl_param_range_err = (1U &lt;&lt; 0), dcl_param_invalid_err = (1U &lt;&lt; 1), dcl_param_warn_err = (1U &lt;&lt; 2), dcl_input_range_err = (1U &lt;&lt; 3), dcl_overflow_err = (1U &lt;&lt; 4), dcl_underflow_err = (1U &lt;&lt; 5), dcl_controller_err = (1U &lt;&lt; 6), dcl_timing_err = (1U &lt;&lt; 7), dcl_comp_err = (1U &lt;&lt; 8)}<br>Defines the library enumerated error codes. These will be applied as bit masks in the error handler.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="defines">
+<h2>Defines<a class="headerlink" href="#defines" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dcl-clearerror"><span class="std std-ref">DCL_clearError</span></a></strong>(ptr) <br>Macro to clear stored error code in CSS.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dcl-seterror"><span class="std std-ref">DCL_setError</span></a></strong>(ptr, code) <br>Macro to set error code in CSS.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dcl-geterrorline"><span class="std std-ref">DCL_getErrorLine</span></a></strong>(ptr) <br>Macro to store line location of error in CSS.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dcl-geterrorfunc"><span class="std std-ref">DCL_getErrorFunc</span></a></strong>(ptr) <br>Macro to store function location of error in CSS.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dcl-geterrorinfo"><span class="std std-ref">DCL_getErrorInfo</span></a></strong>(ptr) <br>Macro to store error info in CSS.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dcl-runerrorhandler"><span class="std std-ref">DCL_runErrorHandler</span></a></strong>(ptr) <br>Prototype for basic error handler.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="detailed-description">
+<h2>Detailed Description<a class="headerlink" href="#detailed-description" title="Link to this heading"></a></h2>
+<p>Defines all error handling strctures and macro</p>
+</section>
+<section id="types-documentation">
+<h2>Types Documentation<a class="headerlink" href="#types-documentation" title="Link to this heading"></a></h2>
+<section id="enum-dcl-error-codes">
+<h3>enum DCL_error_codes<a class="headerlink" href="#enum-dcl-error-codes" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>dcl_none</p></td>
+<td><p>0U</p></td>
+<td><p>No error.</p></td>
+</tr>
+<tr class="row-odd"><td><p>dcl_param_range_err</p></td>
+<td><p>(1U &lt;&lt; 0)</p></td>
+<td><p>Parameter range exceeded.</p></td>
+</tr>
+<tr class="row-even"><td><p>dcl_param_invalid_err</p></td>
+<td><p>(1U &lt;&lt; 1)</p></td>
+<td><p>Parameter not valid.</p></td>
+</tr>
+<tr class="row-odd"><td><p>dcl_param_warn_err</p></td>
+<td><p>(1U &lt;&lt; 2)</p></td>
+<td><p>Parameter warning.</p></td>
+</tr>
+<tr class="row-even"><td><p>dcl_input_range_err</p></td>
+<td><p>(1U &lt;&lt; 3)</p></td>
+<td><p>Input range exceeded.</p></td>
+</tr>
+<tr class="row-odd"><td><p>dcl_overflow_err</p></td>
+<td><p>(1U &lt;&lt; 4)</p></td>
+<td><p>Numerical overflow.</p></td>
+</tr>
+<tr class="row-even"><td><p>dcl_underflow_err</p></td>
+<td><p>(1U &lt;&lt; 5)</p></td>
+<td><p>Numerical underflow.</p></td>
+</tr>
+<tr class="row-odd"><td><p>dcl_controller_err</p></td>
+<td><p>(1U &lt;&lt; 6)</p></td>
+<td><p>Controller operation not completed.</p></td>
+</tr>
+<tr class="row-even"><td><p>dcl_timing_err</p></td>
+<td><p>(1U &lt;&lt; 7)</p></td>
+<td><p>Timing error.</p></td>
+</tr>
+<tr class="row-odd"><td><p>dcl_comp_err</p></td>
+<td><p>(1U &lt;&lt; 8)</p></td>
+<td><p>Computation error.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Defines the library enumerated error codes. These will be applied as bit masks in the error handler.</p>
+</section>
+</section>
+<section id="macros-documentation">
+<h2>Macros Documentation<a class="headerlink" href="#macros-documentation" title="Link to this heading"></a></h2>
+<section id="define-dcl-clearerror">
+<h3>define DCL_clearError<a class="headerlink" href="#define-dcl-clearerror" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DCL_clearError(</span>
+    <span class="n">ptr</span>
+<span class="p">)</span>
+<span class="p">((</span><span class="n">ptr</span><span class="p">)</span><span class="o">-&gt;</span><span class="n">css</span><span class="o">-&gt;</span><span class="n">err</span> <span class="o">=</span> <span class="n">dcl_none</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Macro to clear stored error code in CSS.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>ptr</strong> DCL controller object that contains css</p></li>
+</ul>
+</section>
+<section id="define-dcl-seterror">
+<h3>define DCL_setError<a class="headerlink" href="#define-dcl-seterror" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DCL_setError(</span>
+    <span class="n">ptr</span><span class="p">,</span>
+    <span class="n">code</span>
+<span class="p">)</span>
+<span class="p">((</span><span class="n">ptr</span><span class="p">)</span><span class="o">-&gt;</span><span class="n">css</span><span class="o">-&gt;</span><span class="n">err</span> <span class="o">|=</span> <span class="n">code</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Macro to set error code in CSS.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>ptr</strong> DCL controller object that contains css</p></li>
+<li><p><strong>code</strong> enum dcl_error_codes</p></li>
+</ul>
+</section>
+<section id="define-dcl-geterrorline">
+<h3>define DCL_getErrorLine<a class="headerlink" href="#define-dcl-geterrorline" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>#define DCL_getErrorLine(
+    ptr
+)
+((ptr)-&gt;css-&gt;err_line = ((ptr)-&gt;css-&gt;err) ? __LINE__ : 0)
+</pre></div>
+</div>
+<p>Macro to store line location of error in CSS.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>ptr</strong> DCL controller object that contains css</p></li>
+</ul>
+</section>
+<section id="define-dcl-geterrorfunc">
+<h3>define DCL_getErrorFunc<a class="headerlink" href="#define-dcl-geterrorfunc" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>#define DCL_getErrorFunc(
+    ptr
+)
+((ptr)-&gt;css-&gt;err_func = ((ptr)-&gt;css-&gt;err) ? __FUNCTION__ : NULL)
+</pre></div>
+</div>
+<p>Macro to store function location of error in CSS.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>ptr</strong> DCL controller object that contains css</p></li>
+</ul>
+</section>
+<section id="define-dcl-geterrorinfo">
+<h3>define DCL_getErrorInfo<a class="headerlink" href="#define-dcl-geterrorinfo" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DCL_getErrorInfo(</span>
+    <span class="n">ptr</span>
+<span class="p">)</span>
+    <span class="p">{</span>                          \
+        <span class="n">DCL_getErrorLine</span><span class="p">(</span><span class="n">ptr</span><span class="p">);</span> \
+        <span class="n">DCL_getErrorFunc</span><span class="p">(</span><span class="n">ptr</span><span class="p">);</span> \
+    <span class="p">}</span>
+</pre></div>
+</div>
+<p>Macro to store error info in CSS.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>ptr</strong> DCL controller object that contains css</p></li>
+</ul>
+</section>
+<section id="define-dcl-runerrorhandler">
+<h3>define DCL_runErrorHandler<a class="headerlink" href="#define-dcl-runerrorhandler" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DCL_runErrorHandler(</span>
+    <span class="n">ptr</span>
+<span class="p">)</span>
+    <span class="p">{</span>                                  \
+        <span class="k">if</span> <span class="p">(</span><span class="n">ptr</span><span class="o">-&gt;</span><span class="n">css</span><span class="o">-&gt;</span><span class="n">err</span> <span class="o">!=</span> <span class="n">dcl_none</span><span class="p">)</span> \
+        <span class="p">{</span>                              \
+            <span class="n">DCL_setBreakPoint</span><span class="p">();</span>       \
+            <span class="n">DCL_clearError</span><span class="p">(</span><span class="n">ptr</span><span class="p">);</span>       \
+        <span class="p">}</span>                              \
+    <span class="p">}</span>
+</pre></div>
+</div>
+<p>Prototype for basic error handler.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>ptr</strong> DCL controller object that contains css</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="group__DCL__API__DF23.html" class="btn btn-neutral float-left" title="DCL Direct Form 2 3rd Order Functions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="group__DCL__API__FDLOG.html" class="btn btn-neutral float-right" title="DCL Floating Point Data Logging Structures" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

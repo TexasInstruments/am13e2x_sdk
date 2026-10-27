@@ -1,0 +1,991 @@
+\doxysection{dl\+\_\+timer.\+h}
+\hypertarget{dl__timer_8h_source}{}\label{dl__timer_8h_source}\index{dl\_timer.h@{dl\_timer.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*This\ file\ is\ AUTO\ GENERATED,\ DO\ NOT\ EDIT\ manually*/}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ Copyright\ (c)\ 2024,\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ All\ rights\ reserved.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ are\ met:}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ *\ \ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ *\ \ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the\ distribution.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ *\ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *\ \ \ \ its\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#ifndef\ DL\_TIMER\_H}}
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_H}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00055\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Include\ Files\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00056\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#include\ <soc.h>}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#include\ <dl\_common.h>}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00062\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00066\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Macros\ \&\ Typedefs\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00067\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC0\_OUTPUT\ (GPTIMER\_CCPD\_C0CCP0\_OUTPUT)}}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC0\_INPUT\ (GPTIMER\_CCPD\_C0CCP0\_INPUT)}}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC1\_OUTPUT\ (GPTIMER\_CCPD\_C0CCP1\_OUTPUT)}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC1\_INPUT\ (GPTIMER\_CCPD\_C0CCP1\_INPUT)}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_MODE\_COMPARE\ (GPTIMER\_CCCTL\_01\_COC\_COMPARE)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_MODE\_CAPTURE\ (GPTIMER\_CCCTL\_01\_COC\_CAPTURE)}}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_ZCOND\_NONE\ (GPTIMER\_CCCTL\_01\_ZCOND\_CC\_TRIG\_NO\_EFFECT)}}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_ZCOND\_TRIG\_RISE\ (GPTIMER\_CCCTL\_01\_ZCOND\_CC\_TRIG\_RISE)}}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_ZCOND\_TRIG\_FALL\ (GPTIMER\_CCCTL\_01\_ZCOND\_CC\_TRIG\_FALL)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_ZCOND\_TRIG\_EDGE\ (GPTIMER\_CCCTL\_01\_ZCOND\_CC\_TRIG\_EDGE)}}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_LCOND\_NONE\ (GPTIMER\_CCCTL\_01\_LCOND\_CC\_TRIG\_NO\_EFFECT)}}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_LCOND\_TRIG\_RISE\ (GPTIMER\_CCCTL\_01\_LCOND\_CC\_TRIG\_RISE)}}
+\DoxyCodeLine{00155\ }
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_LCOND\_TRIG\_FALL\ (GPTIMER\_CCCTL\_01\_LCOND\_CC\_TRIG\_FALL)}}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00164\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_LCOND\_TRIG\_EDGE\ (GPTIMER\_CCCTL\_01\_LCOND\_CC\_TRIG\_EDGE)}}
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_ACOND\_TIMCLK\ (GPTIMER\_CCCTL\_01\_ACOND\_TIMCLK)}}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_ACOND\_TRIG\_RISE\ (GPTIMER\_CCCTL\_01\_ACOND\_CC\_TRIG\_RISE)}}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00187\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_ACOND\_TRIG\_FALL\ (GPTIMER\_CCCTL\_01\_ACOND\_CC\_TRIG\_FALL)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_ACOND\_TRIG\_EDGE\ (GPTIMER\_CCCTL\_01\_ACOND\_CC\_TRIG\_EDGE)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00195\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_ACOND\_TRIG\_HIGH\ (GPTIMER\_CCCTL\_01\_ACOND\_CC\_TRIG\_HIGH)}}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00198\ }
+\DoxyCodeLine{00204\ }
+\DoxyCodeLine{00208\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_CCOND\_NOCAPTURE\ (GPTIMER\_CCCTL\_01\_CCOND\_NOCAPTURE)}}
+\DoxyCodeLine{00209\ }
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_CCOND\_TRIG\_RISE\ (GPTIMER\_CCCTL\_01\_CCOND\_CC\_TRIG\_RISE)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_CCOND\_TRIG\_FALL\ (GPTIMER\_CCCTL\_01\_CCOND\_CC\_TRIG\_FALL)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00222\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_CCOND\_TRIG\_EDGE\ (GPTIMER\_CCCTL\_01\_CCOND\_CC\_TRIG\_EDGE)}}
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00225\ }
+\DoxyCodeLine{00234\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_OCTL\_INIT\_VAL\_LOW\ (GPTIMER\_OCTL\_01\_CCPIV\_LOW)}}
+\DoxyCodeLine{00235\ }
+\DoxyCodeLine{00239\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_OCTL\_INIT\_VAL\_HIGH\ (GPTIMER\_OCTL\_01\_CCPIV\_HIGH)}}
+\DoxyCodeLine{00240\ }
+\DoxyCodeLine{00242\ }
+\DoxyCodeLine{00251\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_OCTL\_INV\_OUT\_ENABLED\ (GPTIMER\_OCTL\_01\_CCPOINV\_INV)}}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00256\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_OCTL\_INV\_OUT\_DISABLED\ (GPTIMER\_OCTL\_01\_CCPOINV\_NOINV)}}
+\DoxyCodeLine{00257\ }
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00268\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_OCTL\_SRC\_FUNCVAL\ (GPTIMER\_OCTL\_01\_CCPO\_FUNCVAL)}}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00273\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_OCTL\_SRC\_LOAD\ (GPTIMER\_OCTL\_01\_CCPO\_LOAD)}}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00278\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_OCTL\_SRC\_CMPVAL\ (GPTIMER\_OCTL\_01\_CCPO\_CMPVAL)}}
+\DoxyCodeLine{00279\ }
+\DoxyCodeLine{00283\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_OCTL\_SRC\_ZERO\ (GPTIMER\_OCTL\_01\_CCPO\_ZERO)}}
+\DoxyCodeLine{00284\ }
+\DoxyCodeLine{00288\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_OCTL\_SRC\_CAPCOND\ (GPTIMER\_OCTL\_01\_CCPO\_CAPCOND)}}
+\DoxyCodeLine{00289\ }
+\DoxyCodeLine{00293\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_OCTL\_SRC\_FAULTCOND\ (GPTIMER\_OCTL\_01\_CCPO\_FAULTCOND)}}
+\DoxyCodeLine{00294\ }
+\DoxyCodeLine{00298\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_OCTL\_SRC\_CC0\_MIRR\_ALL\ (GPTIMER\_OCTL\_01\_CCPO\_CC0\_MIRROR\_ALL)}}
+\DoxyCodeLine{00299\ }
+\DoxyCodeLine{00303\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_OCTL\_SRC\_CC1\_MIRR\_ALL\ (GPTIMER\_OCTL\_01\_CCPO\_CC1\_MIRROR\_ALL)}}
+\DoxyCodeLine{00304\ }
+\DoxyCodeLine{00308\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_OCTL\_SRC\_DEAD\_BAND\ (GPTIMER\_OCTL\_01\_CCPO\_DEADBAND)}}
+\DoxyCodeLine{00309\ }
+\DoxyCodeLine{00313\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_OCTL\_SRC\_CNTDIR\ (GPTIMER\_OCTL\_01\_CCPO\_CNTDIR)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00315\ }
+\DoxyCodeLine{00324\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_CUACT\_DISABLED\ \ \ (GPTIMER\_CCACT\_01\_CUACT\_DISABLED)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00328\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_CUACT\_CCP\_HIGH\ \ \ (GPTIMER\_CCACT\_01\_CUACT\_CCP\_HIGH)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00332\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_CUACT\_CCP\_LOW\ \ \ \ (GPTIMER\_CCACT\_01\_CUACT\_CCP\_LOW)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00336\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_CUACT\_CCP\_TOGGLE\ (GPTIMER\_CCACT\_01\_CUACT\_CCP\_TOGGLE)}}
+\DoxyCodeLine{00337\ }
+\DoxyCodeLine{00339\ }
+\DoxyCodeLine{00348\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_CDACT\_DISABLED\ \ \ (GPTIMER\_CCACT\_01\_CDACT\_DISABLED)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00352\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_CDACT\_CCP\_HIGH\ \ \ (GPTIMER\_CCACT\_01\_CDACT\_CCP\_HIGH)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00356\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_CDACT\_CCP\_LOW\ \ \ \ (GPTIMER\_CCACT\_01\_CDACT\_CCP\_LOW)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00360\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_CDACT\_CCP\_TOGGLE\ (GPTIMER\_CCACT\_01\_CDACT\_CCP\_TOGGLE)}}
+\DoxyCodeLine{00361\ }
+\DoxyCodeLine{00363\ }
+\DoxyCodeLine{00369\ }
+\DoxyCodeLine{00373\ }
+\DoxyCodeLine{00374\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_LACT\_DISABLED\ (GPTIMER\_CCACT\_01\_LACT\_DISABLED)}}
+\DoxyCodeLine{00375\ }
+\DoxyCodeLine{00379\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_LACT\_CCP\_HIGH\ (GPTIMER\_CCACT\_01\_LACT\_CCP\_HIGH)}}
+\DoxyCodeLine{00380\ }
+\DoxyCodeLine{00384\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_LACT\_CCP\_LOW\ (GPTIMER\_CCACT\_01\_LACT\_CCP\_LOW)}}
+\DoxyCodeLine{00385\ }
+\DoxyCodeLine{00389\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_LACT\_CCP\_TOGGLE\ (GPTIMER\_CCACT\_01\_LACT\_CCP\_TOGGLE)}}
+\DoxyCodeLine{00390\ }
+\DoxyCodeLine{00392\ }
+\DoxyCodeLine{00401\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_ZACT\_DISABLED\ (GPTIMER\_CCACT\_01\_ZACT\_DISABLED)}}
+\DoxyCodeLine{00402\ }
+\DoxyCodeLine{00406\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_ZACT\_CCP\_HIGH\ (GPTIMER\_CCACT\_01\_ZACT\_CCP\_HIGH)}}
+\DoxyCodeLine{00407\ }
+\DoxyCodeLine{00411\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_ZACT\_CCP\_LOW\ (GPTIMER\_CCACT\_01\_ZACT\_CCP\_LOW)}}
+\DoxyCodeLine{00412\ }
+\DoxyCodeLine{00416\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_ZACT\_CCP\_TOGGLE\ (GPTIMER\_CCACT\_01\_ZACT\_CCP\_TOGGLE)}}
+\DoxyCodeLine{00417\ }
+\DoxyCodeLine{00419\ }
+\DoxyCodeLine{00425\ }
+\DoxyCodeLine{00429\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_INPUT\_INV\_NOINVERT\ (GPTIMER\_IFCTL\_01\_INV\_NOINVERT)}}
+\DoxyCodeLine{00430\ }
+\DoxyCodeLine{00434\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_INPUT\_INV\_INVERT\ (GPTIMER\_IFCTL\_01\_INV\_INVERT)}}
+\DoxyCodeLine{00435\ }
+\DoxyCodeLine{00437\ }
+\DoxyCodeLine{00443\ }
+\DoxyCodeLine{00447\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_IN\_SEL\_CCPX\ (GPTIMER\_IFCTL\_01\_ISEL\_CCPX\_INPUT)}}
+\DoxyCodeLine{00448\ }
+\DoxyCodeLine{00453\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_IN\_SEL\_CCPX\_PAIR\ (GPTIMER\_IFCTL\_01\_ISEL\_CCPX\_INPUT\_PAIR)}}
+\DoxyCodeLine{00454\ }
+\DoxyCodeLine{00458\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_IN\_SEL\_CCP0\ (GPTIMER\_IFCTL\_01\_ISEL\_CCP0\_INPUT)}}
+\DoxyCodeLine{00459\ }
+\DoxyCodeLine{00461\ }
+\DoxyCodeLine{00467\ }
+\DoxyCodeLine{00471\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_INPUT\_FILT\_CPV\_CONSEC\_PER\ (GPTIMER\_IFCTL\_01\_CPV\_CONSECUTIVE)}}
+\DoxyCodeLine{00472\ }
+\DoxyCodeLine{00476\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_INPUT\_FILT\_CPV\_VOTING\ (GPTIMER\_IFCTL\_01\_CPV\_VOTING)}}
+\DoxyCodeLine{00477\ }
+\DoxyCodeLine{00479\ }
+\DoxyCodeLine{00488\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_INPUT\_FILT\_FP\_PER\_3\ (GPTIMER\_IFCTL\_01\_FP\_\_3)}}
+\DoxyCodeLine{00489\ }
+\DoxyCodeLine{00493\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_INPUT\_FILT\_FP\_PER\_5\ (GPTIMER\_IFCTL\_01\_FP\_\_5)}}
+\DoxyCodeLine{00494\ }
+\DoxyCodeLine{00498\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CC\_INPUT\_FILT\_FP\_PER\_8\ (GPTIMER\_IFCTL\_01\_FP\_\_8)}}
+\DoxyCodeLine{00499\ }
+\DoxyCodeLine{00501\ }
+\DoxyCodeLine{00507\ }
+\DoxyCodeLine{00511\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_INTERRUPT\_ZERO\_EVENT\ (GPTIMER\_CPU\_INT\_IMASK\_Z\_SET)}}
+\DoxyCodeLine{00512\ }
+\DoxyCodeLine{00516\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_INTERRUPT\_LOAD\_EVENT\ (GPTIMER\_CPU\_INT\_IMASK\_L\_SET)}}
+\DoxyCodeLine{00517\ }
+\DoxyCodeLine{00521\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_INTERRUPT\_CC0\_DN\_EVENT\ (GPTIMER\_CPU\_INT\_IMASK\_CCD0\_SET)}}
+\DoxyCodeLine{00522\ }
+\DoxyCodeLine{00526\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_INTERRUPT\_CC1\_DN\_EVENT\ (GPTIMER\_CPU\_INT\_IMASK\_CCD1\_SET)}}
+\DoxyCodeLine{00527\ }
+\DoxyCodeLine{00531\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_INTERRUPT\_CC0\_UP\_EVENT\ (GPTIMER\_CPU\_INT\_IMASK\_CCU0\_SET)}}
+\DoxyCodeLine{00532\ }
+\DoxyCodeLine{00536\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_INTERRUPT\_CC1\_UP\_EVENT\ (GPTIMER\_CPU\_INT\_IMASK\_CCU1\_SET)}}
+\DoxyCodeLine{00537\ }
+\DoxyCodeLine{00541\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_INTERRUPT\_OVERFLOW\_EVENT\ (GPTIMER\_CPU\_INT\_IMASK\_TOV\_SET)}}
+\DoxyCodeLine{00542\ }
+\DoxyCodeLine{00544\ }
+\DoxyCodeLine{00550\ }
+\DoxyCodeLine{00554\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_EVENT\_ZERO\_EVENT\ (GPTIMER\_GEN\_EVENT0\_IMASK\_Z\_SET)}}
+\DoxyCodeLine{00555\ }
+\DoxyCodeLine{00559\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_EVENT\_LOAD\_EVENT\ (GPTIMER\_GEN\_EVENT0\_IMASK\_L\_SET)}}
+\DoxyCodeLine{00560\ }
+\DoxyCodeLine{00564\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_EVENT\_CC0\_DN\_EVENT\ (GPTIMER\_GEN\_EVENT0\_IMASK\_CCD0\_SET)}}
+\DoxyCodeLine{00565\ }
+\DoxyCodeLine{00569\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_EVENT\_CC1\_DN\_EVENT\ (GPTIMER\_GEN\_EVENT0\_IMASK\_CCD1\_SET)}}
+\DoxyCodeLine{00570\ }
+\DoxyCodeLine{00574\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_EVENT\_CC0\_UP\_EVENT\ (GPTIMER\_GEN\_EVENT0\_IMASK\_CCU0\_SET)}}
+\DoxyCodeLine{00575\ }
+\DoxyCodeLine{00579\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_EVENT\_CC1\_UP\_EVENT\ (GPTIMER\_GEN\_EVENT0\_IMASK\_CCU1\_SET)}}
+\DoxyCodeLine{00580\ }
+\DoxyCodeLine{00584\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_EVENT\_OVERFLOW\_EVENT\ (GPTIMER\_GEN\_EVENT0\_IMASK\_TOV\_SET)}}
+\DoxyCodeLine{00585\ }
+\DoxyCodeLine{00587\ }
+\DoxyCodeLine{00593\ }
+\DoxyCodeLine{00597\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CCP0\_DIS\_OUT\_ADV\_FORCE\_LOW\ (GPTIMER\_ODIS\_C0CCP0\_CCP\_OUTPUT\_LOW)}}
+\DoxyCodeLine{00598\ }
+\DoxyCodeLine{00602\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CCP0\_DIS\_OUT\_ADV\_SET\_BY\_OCTL\ (GPTIMER\_ODIS\_C0CCP0\_CCP\_OUTPUT\_OCTL)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00604\ }
+\DoxyCodeLine{00610\ }
+\DoxyCodeLine{00614\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CCP1\_DIS\_OUT\_ADV\_FORCE\_LOW\ (GPTIMER\_ODIS\_C0CCP1\_CCP\_OUTPUT\_LOW)}}
+\DoxyCodeLine{00615\ }
+\DoxyCodeLine{00619\ \textcolor{preprocessor}{\#define\ DL\_TIMER\_CCP1\_DIS\_OUT\_ADV\_SET\_BY\_OCTL\ (GPTIMER\_ODIS\_C0CCP1\_CCP\_OUTPUT\_OCTL)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00621\ }
+\DoxyCodeLine{00623\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00624\ \{}
+\DoxyCodeLine{00626\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga7d7852e0a1f7db7231224c8c03243d92a4efaf8e7fab766a10685044d35160525}{DL\_TIMER\_CLOCK\_BUSCLK}}\ \ =\ GPTIMER\_CLKSEL\_BUSCLK\_SEL\_ENABLE,}
+\DoxyCodeLine{00628\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga7d7852e0a1f7db7231224c8c03243d92ac690128c3f5d609c5c087b3eeff51f62}{DL\_TIMER\_CLOCK\_LFCLK}}\ \ \ =\ GPTIMER\_CLKSEL\_LFCLK\_SEL\_ENABLE,}
+\DoxyCodeLine{00630\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga7d7852e0a1f7db7231224c8c03243d92a5bed5705da974c39f007ad0533022e5e}{DL\_TIMER\_CLOCK\_DISABLE}}\ =\ GPTIMER\_CLKSEL\_LFCLK\_SEL\_DISABLE,}
+\DoxyCodeLine{00631\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga7d7852e0a1f7db7231224c8c03243d92}{DL\_TIMER\_CLOCK}};}
+\DoxyCodeLine{00632\ }
+\DoxyCodeLine{00634\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00635\ \{}
+\DoxyCodeLine{00637\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga153dffa4c38e4d76e7bf1e8ca7a26293a42e47dc087d148f01d4020fc0662a939}{DL\_TIMER\_CLOCK\_DIVIDE\_1}}\ =\ GPTIMER\_CLKDIV\_RATIO\_DIV\_BY\_1,}
+\DoxyCodeLine{00639\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga153dffa4c38e4d76e7bf1e8ca7a26293aa70442d4f6cbee033145366178ca98e5}{DL\_TIMER\_CLOCK\_DIVIDE\_2}}\ =\ GPTIMER\_CLKDIV\_RATIO\_DIV\_BY\_2,}
+\DoxyCodeLine{00641\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga153dffa4c38e4d76e7bf1e8ca7a26293a4df298b362bd1409ddad33feb3b2baae}{DL\_TIMER\_CLOCK\_DIVIDE\_3}}\ =\ GPTIMER\_CLKDIV\_RATIO\_DIV\_BY\_3,}
+\DoxyCodeLine{00643\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga153dffa4c38e4d76e7bf1e8ca7a26293afdfd72f220162b81e705a5620186d4c5}{DL\_TIMER\_CLOCK\_DIVIDE\_4}}\ =\ GPTIMER\_CLKDIV\_RATIO\_DIV\_BY\_4,}
+\DoxyCodeLine{00645\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga153dffa4c38e4d76e7bf1e8ca7a26293af6e48134c7ef5c1d07686e43715331dd}{DL\_TIMER\_CLOCK\_DIVIDE\_5}}\ =\ GPTIMER\_CLKDIV\_RATIO\_DIV\_BY\_5,}
+\DoxyCodeLine{00647\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga153dffa4c38e4d76e7bf1e8ca7a26293ae9efb6ec6567bf501fae666167b3b89d}{DL\_TIMER\_CLOCK\_DIVIDE\_6}}\ =\ GPTIMER\_CLKDIV\_RATIO\_DIV\_BY\_6,}
+\DoxyCodeLine{00649\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga153dffa4c38e4d76e7bf1e8ca7a26293a8cb2a7e8a44e14a0acf7b41361d776fe}{DL\_TIMER\_CLOCK\_DIVIDE\_7}}\ =\ GPTIMER\_CLKDIV\_RATIO\_DIV\_BY\_7,}
+\DoxyCodeLine{00651\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga153dffa4c38e4d76e7bf1e8ca7a26293af3cf2ae06d1af047162cc95a88e42cae}{DL\_TIMER\_CLOCK\_DIVIDE\_8}}\ =\ GPTIMER\_CLKDIV\_RATIO\_DIV\_BY\_8,}
+\DoxyCodeLine{00652\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga153dffa4c38e4d76e7bf1e8ca7a26293}{DL\_TIMER\_CLOCK\_DIVIDE}};}
+\DoxyCodeLine{00653\ }
+\DoxyCodeLine{00655\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00656\ \{}
+\DoxyCodeLine{00659\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga90ea6d4b0c69f1be5386a4f3307837cda824e481ad0533e1bf0010d2043679cc7}{DL\_TIMER\_CCP\_DIS\_OUT\_LOW}}\ \ \ \ \ \ \ \ \ =\ GPTIMER\_ODIS\_C0CCP0\_CCP\_OUTPUT\_LOW,}
+\DoxyCodeLine{00661\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga90ea6d4b0c69f1be5386a4f3307837cda8a0d9d5df7043ed1d210b4a2cca0b99d}{DL\_TIMER\_CCP\_DIS\_OUT\_SET\_BY\_OCTL}}\ =\ GPTIMER\_ODIS\_C0CCP0\_CCP\_OUTPUT\_OCTL,}
+\DoxyCodeLine{00662\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga90ea6d4b0c69f1be5386a4f3307837cd}{DL\_TIMER\_CCP\_DIS\_OUT}};}
+\DoxyCodeLine{00663\ }
+\DoxyCodeLine{00665\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00666\ \{}
+\DoxyCodeLine{00668\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggacbf745cd89582e044de7aac0b46aa620abe518a72d52f7f72ca1ef4ea23a28ead}{DL\_TIMER\_CC\_0\_INDEX}}\ =\ 0,}
+\DoxyCodeLine{00670\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggacbf745cd89582e044de7aac0b46aa620a16f2abcbec4f38c77cd5ddeb0a3b62a1}{DL\_TIMER\_CC\_1\_INDEX}}\ =\ 1,}
+\DoxyCodeLine{00671\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}};}
+\DoxyCodeLine{00672\ }
+\DoxyCodeLine{00674\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00675\ \{}
+\DoxyCodeLine{00677\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga91bf1df358568005c9acc9d39aadfe1ca67e7e674cf8961bc1efa6947213b377c}{DL\_TIMER\_EXT\_TRIG\_SEL\_TRIG\_0}}\ \ \ \ \ =\ GPTIMER\_TSEL\_ETSEL\_TRIG0,}
+\DoxyCodeLine{00679\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga91bf1df358568005c9acc9d39aadfe1ca9a319851f82c8a52efb9e5036f8806b1}{DL\_TIMER\_EXT\_TRIG\_SEL\_TRIG\_1}}\ \ \ \ \ =\ GPTIMER\_TSEL\_ETSEL\_TRIG1,}
+\DoxyCodeLine{00681\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga91bf1df358568005c9acc9d39aadfe1ca2d2f2b41b1f0474c19aa9c89f6650d7e}{DL\_TIMER\_EXT\_TRIG\_SEL\_TRIG\_2}}\ \ \ \ \ =\ GPTIMER\_TSEL\_ETSEL\_TRIG2,}
+\DoxyCodeLine{00683\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga91bf1df358568005c9acc9d39aadfe1ca0f1f683608f2d5d9e7820136fbd0b74a}{DL\_TIMER\_EXT\_TRIG\_SEL\_TRIG\_3}}\ \ \ \ \ =\ GPTIMER\_TSEL\_ETSEL\_TRIG3,}
+\DoxyCodeLine{00685\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga91bf1df358568005c9acc9d39aadfe1ca48ecf70f65bdfc191d4211df75c03e22}{DL\_TIMER\_EXT\_TRIG\_SEL\_TRIG\_4}}\ \ \ \ \ =\ GPTIMER\_TSEL\_ETSEL\_TRIG4,}
+\DoxyCodeLine{00687\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga91bf1df358568005c9acc9d39aadfe1ca96832a649c1457e5fe1973bb24302aa4}{DL\_TIMER\_EXT\_TRIG\_SEL\_TRIG\_5}}\ \ \ \ \ =\ GPTIMER\_TSEL\_ETSEL\_TRIG5,}
+\DoxyCodeLine{00689\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga91bf1df358568005c9acc9d39aadfe1cacc29a75b351ad6debc8f5af73e691681}{DL\_TIMER\_EXT\_TRIG\_SEL\_TRIG\_6}}\ \ \ \ \ =\ GPTIMER\_TSEL\_ETSEL\_TRIG6,}
+\DoxyCodeLine{00691\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga91bf1df358568005c9acc9d39aadfe1ca05f185997313702918711685a0a3e464}{DL\_TIMER\_EXT\_TRIG\_SEL\_TRIG\_7}}\ \ \ \ \ =\ GPTIMER\_TSEL\_ETSEL\_TRIG7,}
+\DoxyCodeLine{00693\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga91bf1df358568005c9acc9d39aadfe1ca24300fe4f3a28abfca513b4a132b52d7}{DL\_TIMER\_EXT\_TRIG\_SEL\_TRIG\_8}}\ \ \ \ \ =\ GPTIMER\_TSEL\_ETSEL\_TRIG8,}
+\DoxyCodeLine{00695\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga91bf1df358568005c9acc9d39aadfe1ca2e26ab01e38bc9125c023de832c1df54}{DL\_TIMER\_EXT\_TRIG\_SEL\_TRIG\_9}}\ \ \ \ \ =\ GPTIMER\_TSEL\_ETSEL\_TRIG9,}
+\DoxyCodeLine{00697\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga91bf1df358568005c9acc9d39aadfe1ca84fffd559782e3d49cc5d52d7c490eb3}{DL\_TIMER\_EXT\_TRIG\_SEL\_TRIG\_10}}\ \ \ \ =\ GPTIMER\_TSEL\_ETSEL\_TRIG10,}
+\DoxyCodeLine{00699\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga91bf1df358568005c9acc9d39aadfe1cade16f239b59efbc0ff59654095c40a59}{DL\_TIMER\_EXT\_TRIG\_SEL\_TRIG\_11}}\ \ \ \ =\ GPTIMER\_TSEL\_ETSEL\_TRIG11,}
+\DoxyCodeLine{00701\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga91bf1df358568005c9acc9d39aadfe1ca29a5b74296d71f4cbadd7da1c9bc118d}{DL\_TIMER\_EXT\_TRIG\_SEL\_TRIG\_12}}\ \ \ \ =\ GPTIMER\_TSEL\_ETSEL\_TRIG12,}
+\DoxyCodeLine{00703\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga91bf1df358568005c9acc9d39aadfe1ca27be3e9d9e93435c07c190b14089eedc}{DL\_TIMER\_EXT\_TRIG\_SEL\_TRIG\_13}}\ \ \ \ =\ GPTIMER\_TSEL\_ETSEL\_TRIG13,}
+\DoxyCodeLine{00705\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga91bf1df358568005c9acc9d39aadfe1caa3ed5dae45f9e5456720c881e2f313e9}{DL\_TIMER\_EXT\_TRIG\_SEL\_TRIG\_14}}\ \ \ \ =\ GPTIMER\_TSEL\_ETSEL\_TRIG14,}
+\DoxyCodeLine{00707\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga91bf1df358568005c9acc9d39aadfe1ca3714c556654e91ae759cb6b89c6ed80b}{DL\_TIMER\_EXT\_TRIG\_SEL\_TRIG\_15}}\ \ \ \ =\ GPTIMER\_TSEL\_ETSEL\_TRIG15,}
+\DoxyCodeLine{00709\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga91bf1df358568005c9acc9d39aadfe1cab59974afe32f305d84e5473bcdff1562}{DL\_TIMER\_EXT\_TRIG\_SEL\_TRIG\_SUB\_0}}\ =\ GPTIMER\_TSEL\_ETSEL\_TRIG\_SUB0,}
+\DoxyCodeLine{00711\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga91bf1df358568005c9acc9d39aadfe1ca5f4f58a7378b8d332ae9dadaccf37202}{DL\_TIMER\_EXT\_TRIG\_SEL\_TRIG\_SUB\_1}}\ =\ GPTIMER\_TSEL\_ETSEL\_TRIG\_SUB1,}
+\DoxyCodeLine{00712\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga91bf1df358568005c9acc9d39aadfe1c}{DL\_TIMER\_EXT\_TRIG\_SEL}};}
+\DoxyCodeLine{00713\ }
+\DoxyCodeLine{00715\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00716\ \{}
+\DoxyCodeLine{00718\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggac181bce471b2143c5772eb0cafb4103ba18a0c45c35dd1bc422817254707ea4e9}{DL\_TIMER\_TIMER\_MODE\_ONE\_SHOT}}\ \ \ \ \ \ \ \ \ =\ (GPTIMER\_CTRCTL\_CM\_DOWN\ |\ GPTIMER\_CTRCTL\_REPEAT\_REPEAT\_0),}
+\DoxyCodeLine{00720\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggac181bce471b2143c5772eb0cafb4103baf45360d6613f4c825d04c43fbda8320b}{DL\_TIMER\_TIMER\_MODE\_PERIODIC}}\ \ \ \ \ \ \ \ \ =\ (GPTIMER\_CTRCTL\_CM\_DOWN\ |\ GPTIMER\_CTRCTL\_REPEAT\_REPEAT\_1),}
+\DoxyCodeLine{00722\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggac181bce471b2143c5772eb0cafb4103baf311fb482d997475f8ec1ea205df52b5}{DL\_TIMER\_TIMER\_MODE\_ONE\_SHOT\_UP}}\ \ \ \ \ \ =\ (GPTIMER\_CTRCTL\_CM\_UP\ |\ GPTIMER\_CTRCTL\_REPEAT\_REPEAT\_0),}
+\DoxyCodeLine{00724\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggac181bce471b2143c5772eb0cafb4103ba35f37470bc7578b15e7a70ce54d80ba5}{DL\_TIMER\_TIMER\_MODE\_PERIODIC\_UP}}\ \ \ \ \ \ =\ (GPTIMER\_CTRCTL\_CM\_UP\ |\ GPTIMER\_CTRCTL\_REPEAT\_REPEAT\_1),}
+\DoxyCodeLine{00726\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggac181bce471b2143c5772eb0cafb4103ba59b1eead4d2e58b6e328dad1f6234ac7}{DL\_TIMER\_TIMER\_MODE\_ONE\_SHOT\_UP\_DOWN}}\ =\ (GPTIMER\_CTRCTL\_CM\_UP\_DOWN\ |\ GPTIMER\_CTRCTL\_REPEAT\_REPEAT\_0),}
+\DoxyCodeLine{00728\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggac181bce471b2143c5772eb0cafb4103bacd1518eecc08c1fccb4a035e4d86f0b6}{DL\_TIMER\_TIMER\_MODE\_PERIODIC\_UP\_DOWN}}\ =\ (GPTIMER\_CTRCTL\_CM\_UP\_DOWN\ |\ GPTIMER\_CTRCTL\_REPEAT\_REPEAT\_1),}
+\DoxyCodeLine{00729\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gac181bce471b2143c5772eb0cafb4103b}{DL\_TIMER\_TIMER\_MODE}};}
+\DoxyCodeLine{00730\ }
+\DoxyCodeLine{00732\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00733\ \{}
+\DoxyCodeLine{00735\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga7af958c9e76a3924249f65e386352900aa56aabf8569d4dee43c3b302b679c731}{DL\_TIMER\_CAPTURE\_MODE\_EDGE\_TIME}},}
+\DoxyCodeLine{00737\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga7af958c9e76a3924249f65e386352900a26e8c6d7d353a73e97611832294f6a68}{DL\_TIMER\_CAPTURE\_MODE\_PERIOD\_CAPTURE}},}
+\DoxyCodeLine{00739\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga7af958c9e76a3924249f65e386352900a0af1e61853cf7cc90714a95d6807661c}{DL\_TIMER\_CAPTURE\_MODE\_PULSE\_WIDTH}},}
+\DoxyCodeLine{00741\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga7af958c9e76a3924249f65e386352900ab277fed6e20a95d76f338bc93499915b}{DL\_TIMER\_CAPTURE\_MODE\_EDGE\_TIME\_UP}},}
+\DoxyCodeLine{00743\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga7af958c9e76a3924249f65e386352900a4404f0660eef2efc6880cffbf54bc39e}{DL\_TIMER\_CAPTURE\_MODE\_PERIOD\_CAPTURE\_UP}},}
+\DoxyCodeLine{00745\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga7af958c9e76a3924249f65e386352900ac3117f3f19f8c926c2cc325a77becf7d}{DL\_TIMER\_CAPTURE\_MODE\_PULSE\_WIDTH\_UP}},}
+\DoxyCodeLine{00746\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga7af958c9e76a3924249f65e386352900}{DL\_TIMER\_CAPTURE\_MODE}};}
+\DoxyCodeLine{00747\ }
+\DoxyCodeLine{00749\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00750\ \{}
+\DoxyCodeLine{00752\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga8e8d7949224cce8f7306608e5414cc19a35e3fa27d7a11fb9365f45dd25308494}{DL\_TIMER\_CAPTURE\_COMBINED\_MODE\_PULSE\_WIDTH\_AND\_PERIOD}},}
+\DoxyCodeLine{00754\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga8e8d7949224cce8f7306608e5414cc19a614b69f6a2f9d13fef6743602535a0fd}{DL\_TIMER\_CAPTURE\_COMBINED\_MODE\_PULSE\_WIDTH\_AND\_PERIOD\_UP}},}
+\DoxyCodeLine{00755\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga8e8d7949224cce8f7306608e5414cc19}{DL\_TIMER\_CAPTURE\_COMBINED\_MODE}};}
+\DoxyCodeLine{00756\ }
+\DoxyCodeLine{00758\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00759\ \{}
+\DoxyCodeLine{00761\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga4f5e5828cc01b8b793cd2bccd2892624a6c5cefc809b7d2190f20b3f6e7f0cbb4}{DL\_TIMER\_COMPARE\_MODE\_EDGE\_COUNT}},}
+\DoxyCodeLine{00763\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga4f5e5828cc01b8b793cd2bccd2892624a3b00e3a12710a714a100d84cf0065eec}{DL\_TIMER\_COMPARE\_MODE\_EDGE\_COUNT\_UP}},}
+\DoxyCodeLine{00765\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga4f5e5828cc01b8b793cd2bccd2892624a2596754f25f1203acc47c8d63fd5971f}{DL\_TIMER\_COMPARE\_MODE\_EDGE\_COUNT\_UP\_DOWN}},}
+\DoxyCodeLine{00766\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga4f5e5828cc01b8b793cd2bccd2892624}{DL\_TIMER\_COMPARE\_MODE}};}
+\DoxyCodeLine{00767\ }
+\DoxyCodeLine{00769\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00770\ \{}
+\DoxyCodeLine{00772\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga5dd454d5500cc27fce31ef913a518ac6a76b5ead69f83320a8f4e1c9d2b68e607}{DL\_TIMER\_COUNT\_MODE\_DOWN}}\ \ \ \ =\ GPTIMER\_CTRCTL\_CM\_DOWN,}
+\DoxyCodeLine{00774\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga5dd454d5500cc27fce31ef913a518ac6a652901b64434f9340308bdafa4d90eb3}{DL\_TIMER\_COUNT\_MODE\_UP\_DOWN}}\ =\ GPTIMER\_CTRCTL\_CM\_UP\_DOWN,}
+\DoxyCodeLine{00776\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga5dd454d5500cc27fce31ef913a518ac6ad44cfeb151b61b753a6bf3cf27bb6e59}{DL\_TIMER\_COUNT\_MODE\_UP}}\ \ \ \ \ \ =\ GPTIMER\_CTRCTL\_CM\_UP,}
+\DoxyCodeLine{00777\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga5dd454d5500cc27fce31ef913a518ac6}{DL\_TIMER\_COUNT\_MODE}};}
+\DoxyCodeLine{00778\ }
+\DoxyCodeLine{00780\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00781\ \{}
+\DoxyCodeLine{00783\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga8889ef42dc433cdaf7bd26e9b0e503b6a6fe3d6b22eca66ad50577a35d3252a2d}{DL\_TIMER\_START}}\ =\ GPTIMER\_CTRCTL\_EN\_ENABLED,}
+\DoxyCodeLine{00785\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga8889ef42dc433cdaf7bd26e9b0e503b6a782d2fd1b6441c70ecb7be08efd5d998}{DL\_TIMER\_STOP}}\ \ =\ GPTIMER\_CTRCTL\_EN\_DISABLED,}
+\DoxyCodeLine{00786\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga8889ef42dc433cdaf7bd26e9b0e503b6}{DL\_TIMER}};}
+\DoxyCodeLine{00787\ }
+\DoxyCodeLine{00789\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00790\ \{}
+\DoxyCodeLine{00792\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga51c5917c0f519f12e408bf690c3b09c8a801b147cf58d2b99ac7e6d4136a4f6dd}{DL\_TIMER\_INTERM\_INT\_ENABLED}}\ \ =\ GPTIMER\_CCCTL\_01\_COC\_COMPARE,}
+\DoxyCodeLine{00794\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga51c5917c0f519f12e408bf690c3b09c8a7ce62b3ebf8f73dfe6e12081ebb7451f}{DL\_TIMER\_INTERM\_INT\_DISABLED}}\ =\ GPTIMER\_CCCTL\_01\_COC\_CAPTURE,}
+\DoxyCodeLine{00795\ }
+\DoxyCodeLine{00796\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga51c5917c0f519f12e408bf690c3b09c8}{DL\_TIMER\_INTERM\_INT}};}
+\DoxyCodeLine{00797\ }
+\DoxyCodeLine{00799\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00800\ \{}
+\DoxyCodeLine{00802\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga301090df5f37e34251d720ac6b27b46aa1198d6eed9af356ea93a96801cf9f85e}{DL\_TIMER\_CAPTURE\_EDGE\_DETECTION\_MODE\_RISING}}\ \ =\ GPTIMER\_CCCTL\_01\_CCOND\_CC\_TRIG\_RISE,}
+\DoxyCodeLine{00804\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga301090df5f37e34251d720ac6b27b46aaf3019a1af9222d2ae0114526a68a50b2}{DL\_TIMER\_CAPTURE\_EDGE\_DETECTION\_MODE\_FALLING}}\ =\ GPTIMER\_CCCTL\_01\_CCOND\_CC\_TRIG\_FALL,}
+\DoxyCodeLine{00806\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga301090df5f37e34251d720ac6b27b46aa1bc3e13bd9db721ff9e17201dbf19ed6}{DL\_TIMER\_CAPTURE\_EDGE\_DETECTION\_MODE\_EDGE}}\ \ \ \ =\ GPTIMER\_CCCTL\_01\_CCOND\_CC\_TRIG\_EDGE,}
+\DoxyCodeLine{00807\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga301090df5f37e34251d720ac6b27b46a}{DL\_TIMER\_CAPTURE\_EDGE\_DETECTION\_MODE}};}
+\DoxyCodeLine{00808\ }
+\DoxyCodeLine{00810\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00811\ \{}
+\DoxyCodeLine{00813\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga55d8d5d1a8ebadb9f47655f2b47ef4ffa7177502372b9890921642407420f048d}{DL\_TIMER\_COMPARE\_EDGE\_DETECTION\_MODE\_RISING}}\ \ =\ GPTIMER\_CCCTL\_01\_ACOND\_CC\_TRIG\_RISE,}
+\DoxyCodeLine{00815\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga55d8d5d1a8ebadb9f47655f2b47ef4ffa82722d342def19a7c5e56db71c5feae0}{DL\_TIMER\_COMPARE\_EDGE\_DETECTION\_MODE\_FALLING}}\ =\ GPTIMER\_CCCTL\_01\_ACOND\_CC\_TRIG\_FALL,}
+\DoxyCodeLine{00817\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga55d8d5d1a8ebadb9f47655f2b47ef4ffa0c16f111cff122f33c75219f017b1ccb}{DL\_TIMER\_COMPARE\_EDGE\_DETECTION\_MODE\_EDGE}}\ \ \ \ =\ GPTIMER\_CCCTL\_01\_ACOND\_CC\_TRIG\_EDGE,}
+\DoxyCodeLine{00818\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga55d8d5d1a8ebadb9f47655f2b47ef4ff}{DL\_TIMER\_COMPARE\_EDGE\_DETECTION\_MODE}};}
+\DoxyCodeLine{00819\ }
+\DoxyCodeLine{00821\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00822\ \{}
+\DoxyCodeLine{00824\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggacf31b05fca56885f136a432a5dff8deda1c72362c40b967297c2b5dd4df7aa4d6}{DL\_TIMER\_PWM\_MODE\_EDGE\_ALIGN}}\ \ \ \ =\ GPTIMER\_CTRCTL\_CM\_DOWN,}
+\DoxyCodeLine{00826\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggacf31b05fca56885f136a432a5dff8deda0002cb6edea86dec42bbf6346e77e38f}{DL\_TIMER\_PWM\_MODE\_EDGE\_ALIGN\_UP}}\ =\ GPTIMER\_CTRCTL\_CM\_UP,}
+\DoxyCodeLine{00828\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggacf31b05fca56885f136a432a5dff8dedab623d9f1f4b086cb7c4ebb6258721a1c}{DL\_TIMER\_PWM\_MODE\_CENTER\_ALIGN}}\ \ =\ GPTIMER\_CTRCTL\_CM\_UP\_DOWN,}
+\DoxyCodeLine{00829\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacf31b05fca56885f136a432a5dff8ded}{DL\_TIMER\_PWM\_MODE}};}
+\DoxyCodeLine{00830\ }
+\DoxyCodeLine{00832\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00833\ \{}
+\DoxyCodeLine{00835\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggac2fe50d5692d7b1a6c419a4d3f185a4aaadfb2f9cb5d229db8554dd38d7c0f625}{DL\_TIMER\_IIDX\_ZERO}}\ \ \ \ \ =\ GPTIMER\_CPU\_INT\_IIDX\_STAT\_Z,}
+\DoxyCodeLine{00837\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggac2fe50d5692d7b1a6c419a4d3f185a4aadff756b388141e8b0e0f055460f503a9}{DL\_TIMER\_IIDX\_LOAD}}\ \ \ \ \ =\ GPTIMER\_CPU\_INT\_IIDX\_STAT\_L,}
+\DoxyCodeLine{00839\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggac2fe50d5692d7b1a6c419a4d3f185a4aa4acf6d992380ba7af4b67b3ab39abd2a}{DL\_TIMER\_IIDX\_CC0\_DN}}\ \ \ =\ GPTIMER\_CPU\_INT\_IIDX\_STAT\_CCD0,}
+\DoxyCodeLine{00841\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggac2fe50d5692d7b1a6c419a4d3f185a4aa7c3a7f7a4fc6ad14b418b48ba2795074}{DL\_TIMER\_IIDX\_CC1\_DN}}\ \ \ =\ GPTIMER\_CPU\_INT\_IIDX\_STAT\_CCD1,}
+\DoxyCodeLine{00843\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggac2fe50d5692d7b1a6c419a4d3f185a4aaeea2605301b883fda617cb7ae1a10ea1}{DL\_TIMER\_IIDX\_CC0\_UP}}\ \ \ =\ GPTIMER\_CPU\_INT\_IIDX\_STAT\_CCU0,}
+\DoxyCodeLine{00845\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggac2fe50d5692d7b1a6c419a4d3f185a4aad9f0ac4242e51613f88b18d093ce5869}{DL\_TIMER\_IIDX\_CC1\_UP}}\ \ \ =\ GPTIMER\_CPU\_INT\_IIDX\_STAT\_CCU1,}
+\DoxyCodeLine{00847\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggac2fe50d5692d7b1a6c419a4d3f185a4aaaeaf999695c5def2b6d6f29039a24f3c}{DL\_TIMER\_IIDX\_OVERFLOW}}\ =\ GPTIMER\_CPU\_INT\_IIDX\_STAT\_TOV,}
+\DoxyCodeLine{00848\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gac2fe50d5692d7b1a6c419a4d3f185a4a}{DL\_TIMER\_IIDX}};}
+\DoxyCodeLine{00849\ }
+\DoxyCodeLine{00851\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00852\ \{}
+\DoxyCodeLine{00854\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggad85823491310f3188509107794811185a23d7e02c7b9c6d43ad9d8dfad7bf93ce}{DL\_TIMER\_GEN\_EVENT0}}\ =\ 0,}
+\DoxyCodeLine{00856\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggad85823491310f3188509107794811185ad446e4df527d1fea713f9d4fabecfa05}{DL\_TIMER\_GEN\_EVENT1}}\ =\ 1}
+\DoxyCodeLine{00857\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gad85823491310f3188509107794811185}{DL\_TIMER\_EVENT\_ROUTE}};}
+\DoxyCodeLine{00858\ }
+\DoxyCodeLine{00860\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00861\ \{}
+\DoxyCodeLine{00863\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga054cbefc5b47f5a811f5acaced478217aa75013315328ba022e3ff6bc422923e7}{DL\_TIMER\_INPUT\_CHAN\_0}},}
+\DoxyCodeLine{00865\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga054cbefc5b47f5a811f5acaced478217af27849a28897892c3fcfaf5a5ebf83f3}{DL\_TIMER\_INPUT\_CHAN\_1}},}
+\DoxyCodeLine{00866\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga054cbefc5b47f5a811f5acaced478217}{DL\_TIMER\_INPUT\_CHAN}};}
+\DoxyCodeLine{00867\ }
+\DoxyCodeLine{00869\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00870\ \{}
+\DoxyCodeLine{00872\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga5da657764876e22c06126aec453bd103ac0bc34d91b9e8f36078d367457cf591d}{DL\_TIMER\_DEBUG\_RES\_RESUME}}\ \ \ \ \ \ =\ GPTIMER\_CTRCTL\_DRB\_RESUME,}
+\DoxyCodeLine{00875\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga5da657764876e22c06126aec453bd103ac464b8bd40b198118415d915950950c3}{DL\_TIMER\_DEBUG\_RES\_CVAE\_ACTION}}\ =\ GPTIMER\_CTRCTL\_DRB\_CVAE\_ACTION,}
+\DoxyCodeLine{00876\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga5da657764876e22c06126aec453bd103}{DL\_TIMER\_DEBUG\_RES}};}
+\DoxyCodeLine{00877\ }
+\DoxyCodeLine{00879\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00880\ \{}
+\DoxyCodeLine{00882\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga0db09c6220277273b7b16e3e9f2ea26aab98ed9160b17513da784755bd79c4ebe}{DL\_TIMER\_CZC\_CCCTL0\_ZCOND}}\ =\ GPTIMER\_CTRCTL\_CZC\_CCCTL0\_ZCOND,}
+\DoxyCodeLine{00884\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga0db09c6220277273b7b16e3e9f2ea26aa3dbbc8326b5bedba71aa1cbaef3aeab3}{DL\_TIMER\_CZC\_CCCTL1\_ZCOND}}\ =\ GPTIMER\_CTRCTL\_CZC\_CCCTL1\_ZCOND,}
+\DoxyCodeLine{00885\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga0db09c6220277273b7b16e3e9f2ea26a}{DL\_TIMER\_CZC}};}
+\DoxyCodeLine{00886\ }
+\DoxyCodeLine{00888\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00889\ \{}
+\DoxyCodeLine{00891\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga0fd16b8a35c96c43590b91676c206d2ba577c0992444e9a820c184517049fc926}{DL\_TIMER\_CAC\_CCCTL0\_ACOND}}\ =\ GPTIMER\_CTRCTL\_CAC\_CCCTL0\_ACOND,}
+\DoxyCodeLine{00893\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga0fd16b8a35c96c43590b91676c206d2baec54723618ed0fe7138081836c42bc1d}{DL\_TIMER\_CAC\_CCCTL1\_ACOND}}\ =\ GPTIMER\_CTRCTL\_CAC\_CCCTL1\_ACOND,}
+\DoxyCodeLine{00894\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga0fd16b8a35c96c43590b91676c206d2b}{DL\_TIMER\_CAC}};}
+\DoxyCodeLine{00895\ }
+\DoxyCodeLine{00897\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00898\ \{}
+\DoxyCodeLine{00900\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga9eda8ceca2510928f79364577b0a5664a79e2c06eea54a3801b89e5bcceea6cef}{DL\_TIMER\_CLC\_CCCTL0\_LCOND}}\ =\ GPTIMER\_CTRCTL\_CLC\_CCCTL0\_LCOND,}
+\DoxyCodeLine{00902\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga9eda8ceca2510928f79364577b0a5664a77e361647868e1772eb0b543797fe678}{DL\_TIMER\_CLC\_CCCTL1\_LCOND}}\ =\ GPTIMER\_CTRCTL\_CLC\_CCCTL1\_LCOND,}
+\DoxyCodeLine{00903\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga9eda8ceca2510928f79364577b0a5664}{DL\_TIMER\_CLC}};}
+\DoxyCodeLine{00904\ }
+\DoxyCodeLine{00906\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00907\ \{}
+\DoxyCodeLine{00909\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga96b5061de43bd9fa536215c1a4660535afabc05879e99cf0a300029c3041fd956}{DL\_TIMER\_COUNT\_AFTER\_EN\_LOAD\_VAL}}\ \ =\ GPTIMER\_CTRCTL\_CVAE\_LDVAL,}
+\DoxyCodeLine{00911\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga96b5061de43bd9fa536215c1a4660535a5b7788cd3e73f2983f17ed2cc1fa1d2e}{DL\_TIMER\_COUNT\_AFTER\_EN\_NO\_CHANGE}}\ =\ GPTIMER\_CTRCTL\_CVAE\_NOCHANGE,}
+\DoxyCodeLine{00913\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga96b5061de43bd9fa536215c1a4660535a46ab83e3455f29a8441c0053a1b7bcae}{DL\_TIMER\_COUNT\_AFTER\_EN\_ZERO}}\ \ \ \ \ \ =\ GPTIMER\_CTRCTL\_CVAE\_ZEROVAL,}
+\DoxyCodeLine{00914\ }
+\DoxyCodeLine{00915\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga96b5061de43bd9fa536215c1a4660535}{DL\_TIMER\_COUNT\_AFTER\_EN}};}
+\DoxyCodeLine{00916\ }
+\DoxyCodeLine{00918\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00919\ \{}
+\DoxyCodeLine{00921\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga63049c8b6cee8d89faa6e8904798029dabcee01eb5ba4a6d3d5d578764df4b990}{DL\_TIMER\_REPEAT\_MODE\_DISABLED}}\ \ \ \ \ \ =\ GPTIMER\_CTRCTL\_REPEAT\_REPEAT\_0,}
+\DoxyCodeLine{00923\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga63049c8b6cee8d89faa6e8904798029da6a0c0a0ee890994890009b4572866627}{DL\_TIMER\_REPEAT\_MODE\_ENABLED}}\ \ \ \ \ \ \ =\ GPTIMER\_CTRCTL\_REPEAT\_REPEAT\_1,}
+\DoxyCodeLine{00926\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga63049c8b6cee8d89faa6e8904798029da3342ae1f0c814152a30caa1a65ecb84b}{DL\_TIMER\_REPEAT\_MODE\_ENABLED\_DEBUG}}\ =\ GPTIMER\_CTRCTL\_REPEAT\_REPEAT\_3,}
+\DoxyCodeLine{00927\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga63049c8b6cee8d89faa6e8904798029d}{DL\_TIMER\_REPEAT\_MODE}};}
+\DoxyCodeLine{00928\ }
+\DoxyCodeLine{00930\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00931\ \{}
+\DoxyCodeLine{00933\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga3c5241acef0cec52c2ab68760fd56e70a5cb897dbc21ee58b66fc0ac27192b7ea}{DL\_TIMER\_CC\_UPDATE\_METHOD\_IMMEDIATE}}\ \ \ \ \ \ \ \ =\ (GPTIMER\_CCCTL\_01\_CCUPD\_IMMEDIATELY),}
+\DoxyCodeLine{00937\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga3c5241acef0cec52c2ab68760fd56e70a6d2dedbab2d9bd0f65875d2cc1d6bd32}{DL\_TIMER\_CC\_UPDATE\_METHOD\_ZERO\_EVT}}\ \ \ \ \ \ \ \ \ =\ (GPTIMER\_CCCTL\_01\_CCUPD\_ZERO\_EVT),}
+\DoxyCodeLine{00941\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga3c5241acef0cec52c2ab68760fd56e70ae72ad2521d80ef7349c7fd84341d7dfe}{DL\_TIMER\_CC\_UPDATE\_METHOD\_COMP\_DN\_EVT}}\ \ \ \ \ \ =\ (GPTIMER\_CCCTL\_01\_CCUPD\_COMPARE\_DOWN\_EVT),}
+\DoxyCodeLine{00945\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga3c5241acef0cec52c2ab68760fd56e70a82def685b03958041c9b08badc584776}{DL\_TIMER\_CC\_UPDATE\_METHOD\_COMP\_UP\_EVT}}\ \ \ \ \ \ =\ (GPTIMER\_CCCTL\_01\_CCUPD\_COMPARE\_UP\_EVT),}
+\DoxyCodeLine{00951\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga3c5241acef0cec52c2ab68760fd56e70a2fd0fc81b58f66308d540bd105c2c134}{DL\_TIMER\_CC\_UPDATE\_METHOD\_ZERO\_OR\_LOAD\_EVT}}\ =\ (GPTIMER\_CCCTL\_01\_CCUPD\_ZERO\_LOAD\_EVT),}
+\DoxyCodeLine{00955\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga3c5241acef0cec52c2ab68760fd56e70a1b361835f748cc4449a2d694ede6d56c}{DL\_TIMER\_CC\_UPDATE\_METHOD\_ZERO\_RC\_EVT}}\ \ \ \ \ \ =\ (GPTIMER\_CCCTL\_01\_CCUPD\_ZERO\_RC\_ZERO\_EVT),}
+\DoxyCodeLine{00960\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga3c5241acef0cec52c2ab68760fd56e70aa4a4bf3833084b3bceec8132bbe4276b}{DL\_TIMER\_CC\_UPDATE\_METHOD\_TRIG\_EVT}}\ \ \ \ \ \ \ \ \ =\ (GPTIMER\_CCCTL\_01\_CCUPD\_TRIG),}
+\DoxyCodeLine{00961\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga3c5241acef0cec52c2ab68760fd56e70}{DL\_TIMER\_CC\_UPDATE\_METHOD}};}
+\DoxyCodeLine{00962\ }
+\DoxyCodeLine{00964\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00965\ \{}
+\DoxyCodeLine{00968\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga1894fe71cea0b71826d3e41976112931a65e0cf9d0247ec659d49406de62746d0}{DL\_TIMER\_SEC\_COMP\_DOWN\_EVT\_SEL\_CC0}}\ =\ (GPTIMER\_CCCTL\_01\_CC2SELD\_SEL\_CCD0),}
+\DoxyCodeLine{00971\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga1894fe71cea0b71826d3e41976112931a50b249cfb8fe70f4f9dc48f125665d5b}{DL\_TIMER\_SEC\_COMP\_DOWN\_EVT\_SEL\_CC1}}\ =\ (GPTIMER\_CCCTL\_01\_CC2SELD\_SEL\_CCD1),}
+\DoxyCodeLine{00974\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga1894fe71cea0b71826d3e41976112931a1f3eadfc2226eb2f98bfadbb680f07bf}{DL\_TIMER\_SEC\_COMP\_DOWN\_EVT\_SEL\_CC2}}\ =\ (GPTIMER\_CCCTL\_01\_CC2SELD\_SEL\_CCD2),}
+\DoxyCodeLine{00977\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga1894fe71cea0b71826d3e41976112931aab9f4b167ce0644eb893ab415fe2ae05}{DL\_TIMER\_SEC\_COMP\_DOWN\_EVT\_SEL\_CC3}}\ =\ (GPTIMER\_CCCTL\_01\_CC2SELD\_SEL\_CCD3),}
+\DoxyCodeLine{00980\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga1894fe71cea0b71826d3e41976112931aa6b37f22a68c557ba99b93697fac1e3c}{DL\_TIMER\_SEC\_COMP\_DOWN\_EVT\_SEL\_CC4}}\ =\ (GPTIMER\_CCCTL\_01\_CC2SELD\_SEL\_CCD4),}
+\DoxyCodeLine{00983\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga1894fe71cea0b71826d3e41976112931a285d6bc41d7764fa969b33535660689b}{DL\_TIMER\_SEC\_COMP\_DOWN\_EVT\_SEL\_CC5}}\ =\ (GPTIMER\_CCCTL\_01\_CC2SELD\_SEL\_CCD5),}
+\DoxyCodeLine{00984\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga1894fe71cea0b71826d3e41976112931}{DL\_TIMER\_SEC\_COMP\_DOWN\_EVT}};}
+\DoxyCodeLine{00985\ }
+\DoxyCodeLine{00987\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00988\ \{}
+\DoxyCodeLine{00991\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga800d536aa23a73321e3770b30ebe42d0ab7b1cec790ee14d9dd76b096962372c4}{DL\_TIMER\_SEC\_COMP\_UP\_EVT\_SEL\_CC0}}\ =\ (GPTIMER\_CCCTL\_01\_CC2SELU\_SEL\_CCU0),}
+\DoxyCodeLine{00994\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga800d536aa23a73321e3770b30ebe42d0a4fb3dcc4bd309efdbd5aeec25eb74160}{DL\_TIMER\_SEC\_COMP\_UP\_EVT\_SEL\_CC1}}\ =\ (GPTIMER\_CCCTL\_01\_CC2SELU\_SEL\_CCU1),}
+\DoxyCodeLine{00997\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga800d536aa23a73321e3770b30ebe42d0a76c048a3e1914e73f02778b8b767f67a}{DL\_TIMER\_SEC\_COMP\_UP\_EVT\_SEL\_CC2}}\ =\ (GPTIMER\_CCCTL\_01\_CC2SELU\_SEL\_CCU2),}
+\DoxyCodeLine{01000\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga800d536aa23a73321e3770b30ebe42d0ad88a7fd4afabb12fc15f09f7dfb40b68}{DL\_TIMER\_SEC\_COMP\_UP\_EVT\_SEL\_CC3}}\ =\ (GPTIMER\_CCCTL\_01\_CC2SELU\_SEL\_CCU3),}
+\DoxyCodeLine{01003\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga800d536aa23a73321e3770b30ebe42d0a69d1643c14d8865621ee9ec0c923a1ca}{DL\_TIMER\_SEC\_COMP\_UP\_EVT\_SEL\_CC4}}\ =\ (GPTIMER\_CCCTL\_01\_CC2SELU\_SEL\_CCU4),}
+\DoxyCodeLine{01006\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga800d536aa23a73321e3770b30ebe42d0ad3cc50e3c2de14b8d74de8b26572f22a}{DL\_TIMER\_SEC\_COMP\_UP\_EVT\_SEL\_CC5}}\ =\ (GPTIMER\_CCCTL\_01\_CC2SELU\_SEL\_CCU5),}
+\DoxyCodeLine{01007\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga800d536aa23a73321e3770b30ebe42d0}{DL\_TIMER\_SEC\_COMP\_UP\_EVT}};}
+\DoxyCodeLine{01008\ }
+\DoxyCodeLine{01010\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{01011\ \{}
+\DoxyCodeLine{01013\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga270cb10573b8c4974bd0bf53c2caf087adcb5101c12fd23c0254ac9008a9be8e7}{DL\_TIMER\_SEC\_COMP\_UP\_ACT\_SEL\_DISABLE}}\ =\ GPTIMER\_CCACT\_01\_CC2UACT\_DISABLED,}
+\DoxyCodeLine{01016\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga270cb10573b8c4974bd0bf53c2caf087a68d60c96a59196eacd1e41779748dca2}{DL\_TIMER\_SEC\_COMP\_UP\_ACT\_SEL\_HIGH}}\ \ \ \ =\ GPTIMER\_CCACT\_01\_CC2UACT\_CCP\_HIGH,}
+\DoxyCodeLine{01019\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga270cb10573b8c4974bd0bf53c2caf087ad5efec52662a0be197cb145061db8970}{DL\_TIMER\_SEC\_COMP\_UP\_ACT\_SEL\_LOW}}\ \ \ \ \ =\ GPTIMER\_CCACT\_01\_CC2UACT\_CCP\_LOW,}
+\DoxyCodeLine{01022\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gga270cb10573b8c4974bd0bf53c2caf087acfd723be9c2fffff9821f639704b30dd}{DL\_TIMER\_SEC\_COMP\_UP\_ACT\_SEL\_TOGGLE}}\ \ =\ GPTIMER\_CCACT\_01\_CC2UACT\_CCP\_TOGGLE,}
+\DoxyCodeLine{01023\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga270cb10573b8c4974bd0bf53c2caf087}{DL\_TIMER\_SEC\_COMP\_UP\_ACT\_SEL}};}
+\DoxyCodeLine{01024\ }
+\DoxyCodeLine{01026\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{01027\ \{}
+\DoxyCodeLine{01029\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggaf993ef5885d592d03b276e5f6f34e98ba809da99101e7fff943dd461a1d9447bd}{DL\_TIMER\_SEC\_COMP\_DOWN\_ACT\_SEL\_DISABLE}}\ =\ GPTIMER\_CCACT\_01\_CC2DACT\_DISABLED,}
+\DoxyCodeLine{01032\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggaf993ef5885d592d03b276e5f6f34e98ba0e870c46533137347a339665b7ac25b1}{DL\_TIMER\_SEC\_COMP\_DOWN\_ACT\_SEL\_HIGH}}\ \ \ \ =\ GPTIMER\_CCACT\_01\_CC2DACT\_CCP\_HIGH,}
+\DoxyCodeLine{01035\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggaf993ef5885d592d03b276e5f6f34e98baa9c0f3875000e5a2211188218e1f24c2}{DL\_TIMER\_SEC\_COMP\_DOWN\_ACT\_SEL\_LOW}}\ \ \ \ \ =\ GPTIMER\_CCACT\_01\_CC2DACT\_CCP\_LOW,}
+\DoxyCodeLine{01038\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggaf993ef5885d592d03b276e5f6f34e98badfac0cafd0bd1e3f009f148338179e18}{DL\_TIMER\_SEC\_COMP\_DOWN\_ACT\_SEL\_TOGGLE}}\ \ =\ GPTIMER\_CCACT\_01\_CC2DACT\_CCP\_TOGGLE,}
+\DoxyCodeLine{01039\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaf993ef5885d592d03b276e5f6f34e98b}{DL\_TIMER\_SEC\_COMP\_DOWN\_ACT\_SEL}};}
+\DoxyCodeLine{01040\ }
+\DoxyCodeLine{01042\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{01043\ \{}
+\DoxyCodeLine{01045\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggaeda28f6b760917716d3a671878ab1f38a5354455c79e1db506c34680e73c41cbd}{DL\_TIMER\_FORCE\_OUT\_DISABLED}}\ =\ (GPTIMER\_CCACT\_01\_SWFRCACT\_DISABLED),}
+\DoxyCodeLine{01047\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggaeda28f6b760917716d3a671878ab1f38a0522b1970656cf7a1fa777bf767fa033}{DL\_TIMER\_FORCE\_OUT\_HIGH}}\ \ \ \ \ =\ (GPTIMER\_CCACT\_01\_SWFRCACT\_CCP\_HIGH),}
+\DoxyCodeLine{01049\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggaeda28f6b760917716d3a671878ab1f38a9c444ee14c2ccac790c23822797413fa}{DL\_TIMER\_FORCE\_OUT\_LOW}}\ \ \ \ \ \ =\ (GPTIMER\_CCACT\_01\_SWFRCACT\_CCP\_LOW),}
+\DoxyCodeLine{01050\ }
+\DoxyCodeLine{01051\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaeda28f6b760917716d3a671878ab1f38}{DL\_TIMER\_FORCE\_OUT}};}
+\DoxyCodeLine{01052\ }
+\DoxyCodeLine{01054\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{01055\ \{}
+\DoxyCodeLine{01058\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggafcd01d47536a9e84bda01d0d35346526a24c4a1832cb793b7a7e210d3b09460d0}{DL\_TIMER\_CORE\_HALT\_IMMEDIATE}}\ =\ (GPTIMER\_PDBGCTL\_FREE\_STOP\ |\ GPTIMER\_PDBGCTL\_SOFT\_IMMEDIATE),}
+\DoxyCodeLine{01061\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggafcd01d47536a9e84bda01d0d35346526a4e2278388b6668b13cdbcb807cdd6650}{DL\_TIMER\_CORE\_HALT\_DELAYED}}\ \ \ =\ (GPTIMER\_PDBGCTL\_FREE\_STOP\ |\ GPTIMER\_PDBGCTL\_SOFT\_DELAYED),}
+\DoxyCodeLine{01063\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggafcd01d47536a9e84bda01d0d35346526a42c7408d087cbe20b52cf2cf76159b41}{DL\_TIMER\_CORE\_HALT\_FREE\_RUN}}\ \ =\ (GPTIMER\_PDBGCTL\_FREE\_RUN\ |\ GPTIMER\_PDBGCTL\_SOFT\_DELAYED),}
+\DoxyCodeLine{01064\ \}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gafcd01d47536a9e84bda01d0d35346526}{DL\_TIMER\_CORE\_HALT}};}
+\DoxyCodeLine{01065\ }
+\DoxyCodeLine{01069\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01070\ \{}
+\DoxyCodeLine{01072\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga7d7852e0a1f7db7231224c8c03243d92}{DL\_TIMER\_CLOCK}}\ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__ClockConfig_a71a870807c859e47a0c5e347b737d449}{clockSel}};}
+\DoxyCodeLine{01075\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga153dffa4c38e4d76e7bf1e8ca7a26293}{DL\_TIMER\_CLOCK\_DIVIDE}}\ \mbox{\hyperlink{structDL__Timer__ClockConfig_a27a6d8b0ba38ccbdfbf5832901d56286}{divideRatio}};}
+\DoxyCodeLine{01077\ \ \ \ \ uint8\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__ClockConfig_a2b371c62605409f9491e51c98582cd9d}{prescale}};}
+\DoxyCodeLine{01078\ \}\ \mbox{\hyperlink{structDL__Timer__ClockConfig}{DL\_Timer\_ClockConfig}};}
+\DoxyCodeLine{01079\ }
+\DoxyCodeLine{01083\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01084\ \{}
+\DoxyCodeLine{01087\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gac181bce471b2143c5772eb0cafb4103b}{DL\_TIMER\_TIMER\_MODE}}\ \mbox{\hyperlink{structDL__Timer__TimerConfig_ac8c6638eb6f70ba9b303ebc80943cec3}{timerMode}};}
+\DoxyCodeLine{01090\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__TimerConfig_afe79bca1552cebb24ee0fafd4e2c808f}{period}};}
+\DoxyCodeLine{01092\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga8889ef42dc433cdaf7bd26e9b0e503b6}{DL\_TIMER}}\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__TimerConfig_afc685629e52c8d97a8b009fcf077d653}{startTimer}};}
+\DoxyCodeLine{01095\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga51c5917c0f519f12e408bf690c3b09c8}{DL\_TIMER\_INTERM\_INT}}\ \mbox{\hyperlink{structDL__Timer__TimerConfig_acda279eb8c01ce200ea06190bd0234f6}{genIntermInt}};}
+\DoxyCodeLine{01099\ \ \ \ \ uint16\_t\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__TimerConfig_ab606ef9d7a0a7c35f3732c9b425ff84f}{counterVal}};}
+\DoxyCodeLine{01100\ \}\ \mbox{\hyperlink{structDL__Timer__TimerConfig}{DL\_Timer\_TimerConfig}};}
+\DoxyCodeLine{01101\ }
+\DoxyCodeLine{01105\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01106\ \{}
+\DoxyCodeLine{01108\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga7af958c9e76a3924249f65e386352900}{DL\_TIMER\_CAPTURE\_MODE}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__CaptureConfig_afe3edde7d49aa1152308519cf5923af8}{captureMode}};}
+\DoxyCodeLine{01111\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__CaptureConfig_a79781031b76a022d7f7864820ab9c439}{period}};}
+\DoxyCodeLine{01113\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga8889ef42dc433cdaf7bd26e9b0e503b6}{DL\_TIMER}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__CaptureConfig_a6f07c32baec4a04f46a93dbfb8b62e5a}{startTimer}};}
+\DoxyCodeLine{01116\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga301090df5f37e34251d720ac6b27b46a}{DL\_TIMER\_CAPTURE\_EDGE\_DETECTION\_MODE}}\ \mbox{\hyperlink{structDL__Timer__CaptureConfig_a11230882cf7355859b1ba4b47eb4e01b}{edgeCaptMode}};}
+\DoxyCodeLine{01118\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga054cbefc5b47f5a811f5acaced478217}{DL\_TIMER\_INPUT\_CHAN}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__CaptureConfig_ab854fc9f9968f4e438ca9e7fab07be2e}{inputChan}};}
+\DoxyCodeLine{01121\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__CaptureConfig_ae87a9cb1032d6f4c00d1bbf91f1bc0af}{inputInvMode}};}
+\DoxyCodeLine{01122\ \}\ \mbox{\hyperlink{structDL__Timer__CaptureConfig}{DL\_Timer\_CaptureConfig}};}
+\DoxyCodeLine{01123\ }
+\DoxyCodeLine{01127\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01128\ \{}
+\DoxyCodeLine{01130\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga8e8d7949224cce8f7306608e5414cc19}{DL\_TIMER\_CAPTURE\_COMBINED\_MODE}}\ \mbox{\hyperlink{structDL__Timer__CaptureCombinedConfig_acf7c7cff5536660204c966a7d4e279fe}{captureMode}};}
+\DoxyCodeLine{01133\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__CaptureCombinedConfig_aa11d4f8ef70a33e8249657577c2f04ea}{period}};}
+\DoxyCodeLine{01135\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga8889ef42dc433cdaf7bd26e9b0e503b6}{DL\_TIMER}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__CaptureCombinedConfig_a220b7ab0b7e5948aaaf7b11d5f0144e1}{startTimer}};}
+\DoxyCodeLine{01137\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga054cbefc5b47f5a811f5acaced478217}{DL\_TIMER\_INPUT\_CHAN}}\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__CaptureCombinedConfig_a1d4c7d0a4b22cf2caf2693f3a2598f0f}{inputChan}};}
+\DoxyCodeLine{01140\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__CaptureCombinedConfig_a86893eacc8b47055fb7fe2b733c9eb2d}{inputInvMode}};}
+\DoxyCodeLine{01141\ \}\ \mbox{\hyperlink{structDL__Timer__CaptureCombinedConfig}{DL\_Timer\_CaptureCombinedConfig}};}
+\DoxyCodeLine{01142\ }
+\DoxyCodeLine{01146\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01147\ \{}
+\DoxyCodeLine{01149\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga4f5e5828cc01b8b793cd2bccd2892624}{DL\_TIMER\_COMPARE\_MODE}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__CompareConfig_a9807403022db3bfe99732da6012e58ef}{compareMode}};}
+\DoxyCodeLine{01154\ \ \ \ \ uint16\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__CompareConfig_ab60eefd336427d464e21087918520a4d}{count}};}
+\DoxyCodeLine{01157\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga55d8d5d1a8ebadb9f47655f2b47ef4ff}{DL\_TIMER\_COMPARE\_EDGE\_DETECTION\_MODE}}\ \mbox{\hyperlink{structDL__Timer__CompareConfig_addc91e62a4bf22be31bff8ae8ea0d635}{edgeDetectMode}};}
+\DoxyCodeLine{01159\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga054cbefc5b47f5a811f5acaced478217}{DL\_TIMER\_INPUT\_CHAN}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__CompareConfig_aad416efe46b0b78824c043aaf47f9421}{inputChan}};}
+\DoxyCodeLine{01162\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__CompareConfig_af76397483a526ed6c8ee121fe9f66028}{inputInvMode}};}
+\DoxyCodeLine{01164\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga8889ef42dc433cdaf7bd26e9b0e503b6}{DL\_TIMER}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__CompareConfig_a61d2375023df7ccbc44082c45d672c1f}{startTimer}};}
+\DoxyCodeLine{01165\ \}\ \mbox{\hyperlink{structDL__Timer__CompareConfig}{DL\_Timer\_CompareConfig}};}
+\DoxyCodeLine{01166\ }
+\DoxyCodeLine{01170\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{01171\ \{}
+\DoxyCodeLine{01178\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__PWMConfig_a08d1a64d0b67f19a602ef97da13c5a4c}{period}};}
+\DoxyCodeLine{01180\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacf31b05fca56885f136a432a5dff8ded}{DL\_TIMER\_PWM\_MODE}}\ \mbox{\hyperlink{structDL__Timer__PWMConfig_a6ae0abc6d9f987c59bc2ecb517c102b1}{pwmMode}};}
+\DoxyCodeLine{01182\ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga8889ef42dc433cdaf7bd26e9b0e503b6}{DL\_TIMER}}\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__Timer__PWMConfig_a45994360c3017a7e6cafdeded646cacd}{startTimer}};}
+\DoxyCodeLine{01183\ \}\ \mbox{\hyperlink{structDL__Timer__PWMConfig}{DL\_Timer\_PWMConfig}};}
+\DoxyCodeLine{01184\ }
+\DoxyCodeLine{01185\ \textcolor{comment}{/*\ ===========================================================================\ */}}
+\DoxyCodeLine{01186\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Timer\ Functions\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{01187\ \textcolor{comment}{/*\ ===========================================================================\ */}}
+\DoxyCodeLine{01188\ }
+\DoxyCodeLine{01195\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga168bc9c1fae3ea97199c6b89a203864a}{DL\_Timer\_enablePower}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01196\ \{}
+\DoxyCodeLine{01197\ \ \ \ \ gptimer-\/>GPRCM.PWREN\ =\ (GPTIMER\_PWREN\_KEY\_UNLOCK\_W\ |\ GPTIMER\_PWREN\_ENABLE\_ENABLE);}
+\DoxyCodeLine{01198\ \}}
+\DoxyCodeLine{01199\ }
+\DoxyCodeLine{01206\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga99cd02e4f3daafd7a01a948b9055d325}{DL\_Timer\_disablePower}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01207\ \{}
+\DoxyCodeLine{01208\ \ \ \ \ gptimer-\/>GPRCM.PWREN\ =\ (GPTIMER\_PWREN\_KEY\_UNLOCK\_W\ |\ GPTIMER\_PWREN\_ENABLE\_DISABLE);}
+\DoxyCodeLine{01209\ \}}
+\DoxyCodeLine{01210\ }
+\DoxyCodeLine{01220\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga59b9083ae7e27c2993cde423acea7959}{DL\_Timer\_isPowerEnabled}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01221\ \{}
+\DoxyCodeLine{01222\ \ \ \ \ \textcolor{keywordflow}{return}\ ((gptimer-\/>GPRCM.PWREN\ \&\ GPTIMER\_PWREN\_ENABLE\_MASK)\ ==\ GPTIMER\_PWREN\_ENABLE\_ENABLE);}
+\DoxyCodeLine{01223\ \}}
+\DoxyCodeLine{01224\ }
+\DoxyCodeLine{01231\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gae2cfb69c4bbf68bfdefe449d50c497cc}{DL\_Timer\_reset}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01232\ \{}
+\DoxyCodeLine{01233\ \ \ \ \ gptimer-\/>GPRCM.RSTCTL\ =}
+\DoxyCodeLine{01234\ \ \ \ \ \ \ \ \ (GPTIMER\_RSTCTL\_KEY\_UNLOCK\_W\ |\ GPTIMER\_RSTCTL\_RESETSTKYCLR\_CLR\ |\ GPTIMER\_RSTCTL\_RESETASSERT\_ASSERT);}
+\DoxyCodeLine{01235\ \}}
+\DoxyCodeLine{01236\ }
+\DoxyCodeLine{01246\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga495477ec5dd1ad9377bf8db3c09d0af1}{DL\_Timer\_isReset}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01247\ \{}
+\DoxyCodeLine{01248\ \ \ \ \ \textcolor{keywordflow}{return}\ ((gptimer-\/>GPRCM.STAT\ \&\ GPTIMER\_STAT\_RESETSTKY\_MASK)\ ==\ GPTIMER\_STAT\_RESETSTKY\_RESET);}
+\DoxyCodeLine{01249\ \}}
+\DoxyCodeLine{01250\ }
+\DoxyCodeLine{01259\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gace8c6d9c291e56f6a9d089a5b3333640}{DL\_Timer\_setCCPDirection}}(GPTIMER\_Regs\ *gptimer,\ uint32\_t\ ccpConfig)}
+\DoxyCodeLine{01260\ \{}
+\DoxyCodeLine{01261\ \ \ \ \ gptimer-\/>COMMONREGS.CCPD\ =\ (ccpConfig);}
+\DoxyCodeLine{01262\ \}}
+\DoxyCodeLine{01263\ }
+\DoxyCodeLine{01272\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga3d9c8000b61efdcf94acaf6c1f122974}{DL\_Timer\_getCCPDirection}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01273\ \{}
+\DoxyCodeLine{01274\ \ \ \ \ \textcolor{keywordflow}{return}\ (gptimer-\/>COMMONREGS.CCPD);}
+\DoxyCodeLine{01275\ \}}
+\DoxyCodeLine{01276\ }
+\DoxyCodeLine{01294\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaa4fc37e8fa593a5ac69a3d7b5e309e77}{DL\_Timer\_setCCPOutputDisabled}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga90ea6d4b0c69f1be5386a4f3307837cd}{DL\_TIMER\_CCP\_DIS\_OUT}}\ ccp0Config,}
+\DoxyCodeLine{01295\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga90ea6d4b0c69f1be5386a4f3307837cd}{DL\_TIMER\_CCP\_DIS\_OUT}}\ ccp1Config)}
+\DoxyCodeLine{01296\ \{}
+\DoxyCodeLine{01297\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&gptimer-\/>COMMONREGS.ODIS,}
+\DoxyCodeLine{01298\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)ccp0Config)\ |\ ((uint32\_t)ccp1Config\ <<\ GPTIMER\_ODIS\_C0CCP1\_OFS)),}
+\DoxyCodeLine{01299\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (GPTIMER\_ODIS\_C0CCP0\_MASK\ |\ GPTIMER\_ODIS\_C0CCP1\_MASK));}
+\DoxyCodeLine{01300\ \}}
+\DoxyCodeLine{01301\ }
+\DoxyCodeLine{01309\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga48b98b18c015eb190ed4f67550cd8add}{DL\_Timer\_setClockConfig}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{structDL__Timer__ClockConfig}{DL\_Timer\_ClockConfig}}\ *config);}
+\DoxyCodeLine{01310\ }
+\DoxyCodeLine{01318\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga1c29d51126eca093db35f668ff0eab3d}{DL\_Timer\_getClockConfig}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{structDL__Timer__ClockConfig}{DL\_Timer\_ClockConfig}}\ *config);}
+\DoxyCodeLine{01319\ }
+\DoxyCodeLine{01326\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaaf4ed956017811fabc954757d9130879}{DL\_Timer\_enableClock}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01327\ \{}
+\DoxyCodeLine{01328\ \ \ \ \ gptimer-\/>COMMONREGS.CCLKCTL\ =\ (GPTIMER\_CCLKCTL\_CLKEN\_ENABLED);}
+\DoxyCodeLine{01329\ \}}
+\DoxyCodeLine{01330\ }
+\DoxyCodeLine{01337\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga0356ce80f76b6ed9ff3e01e5cd56e264}{DL\_Timer\_disableClock}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01338\ \{}
+\DoxyCodeLine{01339\ \ \ \ \ gptimer-\/>COMMONREGS.CCLKCTL\ =\ (GPTIMER\_CCLKCTL\_CLKEN\_DISABLED);}
+\DoxyCodeLine{01340\ \}}
+\DoxyCodeLine{01341\ }
+\DoxyCodeLine{01350\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga6b3263fe191dc32b3208956c5627b62c}{DL\_Timer\_isClockEnabled}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01351\ \{}
+\DoxyCodeLine{01352\ \ \ \ \ \textcolor{keywordflow}{return}\ ((gptimer-\/>COMMONREGS.CCLKCTL\ \&\ GPTIMER\_CCLKCTL\_CLKEN\_MASK)\ ==\ GPTIMER\_CCLKCTL\_CLKEN\_ENABLED);}
+\DoxyCodeLine{01353\ \}}
+\DoxyCodeLine{01354\ }
+\DoxyCodeLine{01365\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga1b2554109279c3a6a6149c457e754275}{DL\_Timer\_enableShadowFeatures}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01366\ \{}
+\DoxyCodeLine{01367\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga28301f76c53b643912da7c538f74e2c6}{ASSERT}}(gptimer\ ==\ TIMG4);}
+\DoxyCodeLine{01368\ \ \ \ \ gptimer-\/>COMMONREGS.GCTL\ |=\ GPTIMER\_GCTL\_SHDWLDEN\_ENABLE;}
+\DoxyCodeLine{01369\ \}}
+\DoxyCodeLine{01370\ }
+\DoxyCodeLine{01381\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga981154ec4693d7c45b1cbaa1b73adb99}{DL\_Timer\_disableShadowFeatures}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01382\ \{}
+\DoxyCodeLine{01383\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga28301f76c53b643912da7c538f74e2c6}{ASSERT}}(gptimer\ ==\ TIMG4);}
+\DoxyCodeLine{01384\ \ \ \ \ gptimer-\/>COMMONREGS.GCTL\ \&=\ \string~(GPTIMER\_GCTL\_SHDWLDEN\_ENABLE);}
+\DoxyCodeLine{01385\ \}}
+\DoxyCodeLine{01386\ }
+\DoxyCodeLine{01398\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga6c949f949d06ebe0087ee10cbfa414a2}{DL\_Timer\_setLoadValue}}(GPTIMER\_Regs\ *gptimer,\ uint32\_t\ value)}
+\DoxyCodeLine{01399\ \{}
+\DoxyCodeLine{01400\ \ \ \ \ gptimer-\/>COUNTERREGS.LOAD\ =\ value;}
+\DoxyCodeLine{01401\ \}}
+\DoxyCodeLine{01402\ }
+\DoxyCodeLine{01412\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga09e983b10b264b1f0425ae88b458c86b}{DL\_Timer\_getLoadValue}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01413\ \{}
+\DoxyCodeLine{01414\ \ \ \ \ \textcolor{keywordflow}{return}\ (gptimer-\/>COUNTERREGS.LOAD\ \&\ GPTIMER\_LOAD\_LD\_MASK);}
+\DoxyCodeLine{01415\ \}}
+\DoxyCodeLine{01416\ }
+\DoxyCodeLine{01425\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga3722f574ae552cde1f9310ad6aafc5ed}{DL\_Timer\_getTimerCount}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01426\ \{}
+\DoxyCodeLine{01427\ \ \ \ \ \textcolor{keywordflow}{return}\ (gptimer-\/>COUNTERREGS.CTR\ \&\ GPTIMER\_CTR\_CCTR\_MASK);}
+\DoxyCodeLine{01428\ \}}
+\DoxyCodeLine{01429\ }
+\DoxyCodeLine{01447\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaaa27397db87785bfd41c17e44e11fee3}{DL\_Timer\_setTimerCount}}(GPTIMER\_Regs\ *gptimer,\ uint32\_t\ value)}
+\DoxyCodeLine{01448\ \{}
+\DoxyCodeLine{01449\ \ \ \ \ gptimer-\/>COUNTERREGS.CTR\ =\ value;}
+\DoxyCodeLine{01450\ \}}
+\DoxyCodeLine{01451\ }
+\DoxyCodeLine{01463\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga334d68385ed4a90da0efebb75db6f662}{DL\_Timer\_setDebugReleaseBehavior}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga5da657764876e22c06126aec453bd103}{DL\_TIMER\_DEBUG\_RES}}\ debResB)}
+\DoxyCodeLine{01464\ \{}
+\DoxyCodeLine{01465\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&gptimer-\/>COUNTERREGS.CTRCTL,\ (uint32\_t)debResB,\ GPTIMER\_CTRCTL\_DRB\_MASK);}
+\DoxyCodeLine{01466\ \}}
+\DoxyCodeLine{01467\ }
+\DoxyCodeLine{01476\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga5da657764876e22c06126aec453bd103}{DL\_TIMER\_DEBUG\_RES}}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gab1389df57c4485ee6d803a21d5b895a7}{DL\_Timer\_getDebugReleaseBehavior}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01477\ \{}
+\DoxyCodeLine{01478\ \ \ \ \ uint32\_t\ debResB\ =\ gptimer-\/>COUNTERREGS.CTRCTL\ \&\ GPTIMER\_CTRCTL\_DRB\_MASK;}
+\DoxyCodeLine{01479\ }
+\DoxyCodeLine{01480\ \ \ \ \ \textcolor{keywordflow}{return}\ ((\mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga5da657764876e22c06126aec453bd103}{DL\_TIMER\_DEBUG\_RES}})(debResB));}
+\DoxyCodeLine{01481\ \}}
+\DoxyCodeLine{01482\ }
+\DoxyCodeLine{01497\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga0e72c0fc8ba72851646663d0c94d2078}{DL\_Timer\_setCounterControl}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga0db09c6220277273b7b16e3e9f2ea26a}{DL\_TIMER\_CZC}}\ zeroCtl,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga0fd16b8a35c96c43590b91676c206d2b}{DL\_TIMER\_CAC}}\ advCtl,}
+\DoxyCodeLine{01498\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga9eda8ceca2510928f79364577b0a5664}{DL\_TIMER\_CLC}}\ loadCtl)}
+\DoxyCodeLine{01499\ \{}
+\DoxyCodeLine{01500\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&gptimer-\/>COUNTERREGS.CTRCTL,\ ((uint32\_t)zeroCtl\ |\ (uint32\_t)advCtl\ |\ (uint32\_t)loadCtl),}
+\DoxyCodeLine{01501\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (GPTIMER\_CTRCTL\_CZC\_MASK\ |\ GPTIMER\_CTRCTL\_CAC\_MASK\ |\ GPTIMER\_CTRCTL\_CLC\_MASK));}
+\DoxyCodeLine{01502\ \}}
+\DoxyCodeLine{01503\ }
+\DoxyCodeLine{01511\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga0db09c6220277273b7b16e3e9f2ea26a}{DL\_TIMER\_CZC}}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gae34a6d6ee2ccbb06eeb9793897e68cb4}{DL\_Timer\_getCounterZeroControl}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01512\ \{}
+\DoxyCodeLine{01513\ \ \ \ \ uint32\_t\ zeroCtl\ =\ gptimer-\/>COUNTERREGS.CTRCTL\ \&\ GPTIMER\_CTRCTL\_CZC\_MASK;}
+\DoxyCodeLine{01514\ }
+\DoxyCodeLine{01515\ \ \ \ \ \textcolor{keywordflow}{return}\ ((\mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga0db09c6220277273b7b16e3e9f2ea26a}{DL\_TIMER\_CZC}})(zeroCtl));}
+\DoxyCodeLine{01516\ \}}
+\DoxyCodeLine{01517\ }
+\DoxyCodeLine{01525\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga0fd16b8a35c96c43590b91676c206d2b}{DL\_TIMER\_CAC}}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga72612bcbede950dcf52161378a326091}{DL\_Timer\_getCounterAdvanceControl}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01526\ \{}
+\DoxyCodeLine{01527\ \ \ \ \ uint32\_t\ advCtl\ =\ gptimer-\/>COUNTERREGS.CTRCTL\ \&\ GPTIMER\_CTRCTL\_CAC\_MASK;}
+\DoxyCodeLine{01528\ }
+\DoxyCodeLine{01529\ \ \ \ \ \textcolor{keywordflow}{return}\ ((\mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga0fd16b8a35c96c43590b91676c206d2b}{DL\_TIMER\_CAC}})(advCtl));}
+\DoxyCodeLine{01530\ \}}
+\DoxyCodeLine{01531\ }
+\DoxyCodeLine{01539\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga9eda8ceca2510928f79364577b0a5664}{DL\_TIMER\_CLC}}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gae5db6374e630d3d5a5ff4ad15ec241e3}{DL\_Timer\_getCounterLoadControl}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01540\ \{}
+\DoxyCodeLine{01541\ \ \ \ \ uint32\_t\ loadCtl\ =\ gptimer-\/>COUNTERREGS.CTRCTL\ \&\ GPTIMER\_CTRCTL\_CLC\_MASK;}
+\DoxyCodeLine{01542\ }
+\DoxyCodeLine{01543\ \ \ \ \ \textcolor{keywordflow}{return}\ ((\mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga9eda8ceca2510928f79364577b0a5664}{DL\_TIMER\_CLC}})(loadCtl));}
+\DoxyCodeLine{01544\ \}}
+\DoxyCodeLine{01545\ }
+\DoxyCodeLine{01554\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaebf2f8769c76abb8f1f1c4b90b12c91e}{DL\_Timer\_setCounterMode}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga5dd454d5500cc27fce31ef913a518ac6}{DL\_TIMER\_COUNT\_MODE}}\ countMode)}
+\DoxyCodeLine{01555\ \{}
+\DoxyCodeLine{01556\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&gptimer-\/>COUNTERREGS.CTRCTL,\ ((uint32\_t)countMode),\ (GPTIMER\_CTRCTL\_CM\_MASK));}
+\DoxyCodeLine{01557\ \}}
+\DoxyCodeLine{01558\ }
+\DoxyCodeLine{01567\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga5dd454d5500cc27fce31ef913a518ac6}{DL\_TIMER\_COUNT\_MODE}}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gad1bbe2a7cc64946ab14ec3e01c06f0d1}{DL\_Timer\_getCounterMode}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01568\ \{}
+\DoxyCodeLine{01569\ \ \ \ \ uint32\_t\ cmMode\ =\ (gptimer-\/>COUNTERREGS.CTRCTL\ \&\ GPTIMER\_CTRCTL\_CM\_MASK);}
+\DoxyCodeLine{01570\ \ \ \ \ \textcolor{keywordflow}{return}\ ((\mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga5dd454d5500cc27fce31ef913a518ac6}{DL\_TIMER\_COUNT\_MODE}})cmMode);}
+\DoxyCodeLine{01571\ \}}
+\DoxyCodeLine{01572\ }
+\DoxyCodeLine{01582\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga40f2fbc0b5b7e3aea77068846b0ab0ec}{DL\_Timer\_setCounterValueAfterEnable}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga96b5061de43bd9fa536215c1a4660535}{DL\_TIMER\_COUNT\_AFTER\_EN}}\ cvae)}
+\DoxyCodeLine{01583\ \{}
+\DoxyCodeLine{01584\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&gptimer-\/>COUNTERREGS.CTRCTL,\ (uint32\_t)cvae,\ GPTIMER\_CTRCTL\_CVAE\_MASK);}
+\DoxyCodeLine{01585\ \}}
+\DoxyCodeLine{01586\ }
+\DoxyCodeLine{01595\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga96b5061de43bd9fa536215c1a4660535}{DL\_TIMER\_COUNT\_AFTER\_EN}}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga8fc3d0905978a9e8ff2ef8d32b012de9}{DL\_Timer\_getCounterValueAfterEnable}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01596\ \{}
+\DoxyCodeLine{01597\ \ \ \ \ uint32\_t\ cvae\ =\ gptimer-\/>COUNTERREGS.CTRCTL\ \&\ GPTIMER\_CTRCTL\_CVAE\_MASK;}
+\DoxyCodeLine{01598\ }
+\DoxyCodeLine{01599\ \ \ \ \ \textcolor{keywordflow}{return}\ ((\mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga96b5061de43bd9fa536215c1a4660535}{DL\_TIMER\_COUNT\_AFTER\_EN}})(cvae));}
+\DoxyCodeLine{01600\ \}}
+\DoxyCodeLine{01601\ }
+\DoxyCodeLine{01614\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga0266ae676a5188542d0310d0a96cf959}{DL\_Timer\_setCounterRepeatMode}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga63049c8b6cee8d89faa6e8904798029d}{DL\_TIMER\_REPEAT\_MODE}}\ repeatMode)}
+\DoxyCodeLine{01615\ \{}
+\DoxyCodeLine{01616\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&gptimer-\/>COUNTERREGS.CTRCTL,\ (uint32\_t)repeatMode,\ GPTIMER\_CTRCTL\_REPEAT\_MASK);}
+\DoxyCodeLine{01617\ \}}
+\DoxyCodeLine{01618\ }
+\DoxyCodeLine{01626\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga63049c8b6cee8d89faa6e8904798029d}{DL\_TIMER\_REPEAT\_MODE}}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga0520dc5ec1cd9fcadf3cd834d0d03828}{DL\_Timer\_getCounterRepeatMode}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01627\ \{}
+\DoxyCodeLine{01628\ \ \ \ \ uint32\_t\ repeatMode\ =\ gptimer-\/>COUNTERREGS.CTRCTL\ \&\ GPTIMER\_CTRCTL\_REPEAT\_MASK;}
+\DoxyCodeLine{01629\ }
+\DoxyCodeLine{01630\ \ \ \ \ \textcolor{keywordflow}{return}\ ((\mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga63049c8b6cee8d89faa6e8904798029d}{DL\_TIMER\_REPEAT\_MODE}})(repeatMode));}
+\DoxyCodeLine{01631\ \}}
+\DoxyCodeLine{01632\ }
+\DoxyCodeLine{01645\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga68272d2f890b1e0b8e69a446dad41df5}{DL\_Timer\_initTimerMode}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{structDL__Timer__TimerConfig}{DL\_Timer\_TimerConfig}}\ *config);}
+\DoxyCodeLine{01646\ }
+\DoxyCodeLine{01660\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gab48db4e870d6a9a9ab8f8297c600aac7}{DL\_Timer\_initCaptureMode}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{structDL__Timer__CaptureConfig}{DL\_Timer\_CaptureConfig}}\ *config);}
+\DoxyCodeLine{01661\ }
+\DoxyCodeLine{01674\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga1183cc42f090a5064b097e8378001f53}{DL\_Timer\_initCaptureCombinedMode}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{structDL__Timer__CaptureCombinedConfig}{DL\_Timer\_CaptureCombinedConfig}}\ *config);}
+\DoxyCodeLine{01675\ }
+\DoxyCodeLine{01688\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga019e82f5dc3db42649fd51869237ff06}{DL\_Timer\_initCompareMode}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{structDL__Timer__CompareConfig}{DL\_Timer\_CompareConfig}}\ *config);}
+\DoxyCodeLine{01689\ }
+\DoxyCodeLine{01701\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga07fc25cff6e716f607af8b6276e73036}{DL\_Timer\_initPWMMode}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{structDL__Timer__PWMConfig}{DL\_Timer\_PWMConfig}}\ *config);}
+\DoxyCodeLine{01702\ }
+\DoxyCodeLine{01710\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gafa6d8f3917f340dc4bdb4e9692c0b29e}{DL\_Timer\_resetCounterMode}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{01711\ \{}
+\DoxyCodeLine{01712\ \ \ \ \ gptimer-\/>COUNTERREGS.CTRCTL\ =\ GPTIMER\_CTRCTL\_EN\_DISABLED;}
+\DoxyCodeLine{01713\ \}}
+\DoxyCodeLine{01714\ }
+\DoxyCodeLine{01725\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga7dfcc39fcb45e035275c3be5f281cc75}{DL\_Timer\_setCaptureCompareValue}}(GPTIMER\_Regs\ *gptimer,\ uint32\_t\ value,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01726\ }
+\DoxyCodeLine{01740\ uint32\_t\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gafd824de3b860e45eda8d1cdc583304a1}{DL\_Timer\_getCaptureCompareValue}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01741\ }
+\DoxyCodeLine{01758\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaffa898f0c0977b6f900e009b380ca34a}{DL\_Timer\_setCaptureCompareCtl}}(GPTIMER\_Regs\ *gptimer,\ uint32\_t\ ccMode,\ uint32\_t\ ccCondMask,}
+\DoxyCodeLine{01759\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01760\ }
+\DoxyCodeLine{01774\ uint32\_t\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaf7d6b8790dd234f02ad165a59772fb4b}{DL\_Timer\_getCaptureCompareCtl}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01775\ }
+\DoxyCodeLine{01787\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga64e4fc703a7d39f23212534e467780a0}{DL\_Timer\_setSecondCompSrcDn}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga1894fe71cea0b71826d3e41976112931}{DL\_TIMER\_SEC\_COMP\_DOWN\_EVT}}\ secCompDn,}
+\DoxyCodeLine{01788\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01789\ }
+\DoxyCodeLine{01799\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga1894fe71cea0b71826d3e41976112931}{DL\_TIMER\_SEC\_COMP\_DOWN\_EVT}}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaf35b6111ef7ee6046d052e116fbc275a}{DL\_Timer\_getSecondCompSrcDn}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01800\ }
+\DoxyCodeLine{01812\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga6d7e1504f593c38921e7d7c14bad71dc}{DL\_Timer\_setSecondCompSrcUp}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga800d536aa23a73321e3770b30ebe42d0}{DL\_TIMER\_SEC\_COMP\_UP\_EVT}}\ secCompUp,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01813\ }
+\DoxyCodeLine{01823\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga800d536aa23a73321e3770b30ebe42d0}{DL\_TIMER\_SEC\_COMP\_UP\_EVT}}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga1d8379a736df750d20399e43896dbe04}{DL\_Timer\_getSecondCompSrcUp}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01824\ }
+\DoxyCodeLine{01834\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaf2b3e8b7ce3ef0bd71ee7c9b8ae5de9f}{DL\_Timer\_enableSuppressionOfCompEvent}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01835\ }
+\DoxyCodeLine{01845\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaa64faafd07868c4dcfb28f08967c9628}{DL\_Timer\_disableSuppressionOfCompEvent}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01846\ }
+\DoxyCodeLine{01858\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaa95e72dd038916e7f804ae7eb33a5b88}{DL\_Timer\_setCaptCompUpdateMethod}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga3c5241acef0cec52c2ab68760fd56e70}{DL\_TIMER\_CC\_UPDATE\_METHOD}}\ ccUpdtMode,}
+\DoxyCodeLine{01859\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01860\ }
+\DoxyCodeLine{01870\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga3c5241acef0cec52c2ab68760fd56e70}{DL\_TIMER\_CC\_UPDATE\_METHOD}}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga55806fe24e9a87c3b941af217cf79292}{DL\_Timer\_getCaptCompUpdateMethod}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01871\ }
+\DoxyCodeLine{01887\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaa26258439bb1197b22b3472c7770951a}{DL\_Timer\_setCaptureCompareOutCtl}}(GPTIMER\_Regs\ *gptimer,\ uint32\_t\ ccpIV,\ uint32\_t\ ccpOInv,\ uint32\_t\ ccpO,}
+\DoxyCodeLine{01888\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01889\ }
+\DoxyCodeLine{01902\ uint32\_t\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga83dcd39dc40067424ff76e65f082dd1a}{DL\_Timer\_getCaptureCompareOutCtl}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01903\ }
+\DoxyCodeLine{01916\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga394430db977bdd71bf6c8be0a0611ab0}{DL\_Timer\_setCaptureCompareAction}}(GPTIMER\_Regs\ *gptimer,\ uint32\_t\ actionsMask,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01917\ }
+\DoxyCodeLine{01930\ uint32\_t\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gab7fdc0262a8d29cbbc1d672267ed6a72}{DL\_Timer\_getCaptureCompareAction}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01931\ }
+\DoxyCodeLine{01947\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gab5df0d922c119d7f69012550f0f2cd0a}{DL\_Timer\_setSecondCompActionDn}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaf993ef5885d592d03b276e5f6f34e98b}{DL\_TIMER\_SEC\_COMP\_DOWN\_ACT\_SEL}}\ secCompDnAct,}
+\DoxyCodeLine{01948\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01960\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaf993ef5885d592d03b276e5f6f34e98b}{DL\_TIMER\_SEC\_COMP\_DOWN\_ACT\_SEL}}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gafecefd77241993a9dee5fa4ffec5b32b}{DL\_Timer\_getSecondCompActionDn}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01961\ }
+\DoxyCodeLine{01977\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga7621e10a0edb9ccb7aed4f3b4e0a6aff}{DL\_Timer\_setSecondCompActionUp}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga270cb10573b8c4974bd0bf53c2caf087}{DL\_TIMER\_SEC\_COMP\_UP\_ACT\_SEL}}\ secCompUpAct,}
+\DoxyCodeLine{01978\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01979\ }
+\DoxyCodeLine{01991\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga270cb10573b8c4974bd0bf53c2caf087}{DL\_TIMER\_SEC\_COMP\_UP\_ACT\_SEL}}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gace7a0d7f925c52ba41fbac7096b01edf}{DL\_Timer\_getSecondCompActionUp}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{01992\ }
+\DoxyCodeLine{02006\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga3b72bb399d483f0f05a66362c1cfff63}{DL\_Timer\_setCaptureCompareInput}}(GPTIMER\_Regs\ *gptimer,\ uint32\_t\ inv,\ uint32\_t\ isel,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{02007\ }
+\DoxyCodeLine{02020\ uint32\_t\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga99b3f3c38bb3a659d8d113ce77b20bac}{DL\_Timer\_getCaptureCompareInput}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{02021\ }
+\DoxyCodeLine{02035\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga692b9ca0f147b67f664e4018185487b3}{DL\_Timer\_setCaptureCompareInputFilter}}(GPTIMER\_Regs\ *gptimer,\ uint32\_t\ cpv,\ uint32\_t\ fp,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{02036\ }
+\DoxyCodeLine{02049\ uint32\_t\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga7bd8b86733d6b5aa017e057e480dcfa4}{DL\_Timer\_getCaptureCompareInputFilter}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{02050\ }
+\DoxyCodeLine{02059\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaaf1dbfecb1cf0d91d192d7335c46a361}{DL\_Timer\_enableCaptureCompareInputFilter}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{02060\ }
+\DoxyCodeLine{02069\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga4516c84043248450feec402ca114a53b}{DL\_Timer\_disableCaptureCompareInputFilter}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{02070\ }
+\DoxyCodeLine{02083\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga8684e05eadb70eb179f539347d7f6c64}{DL\_Timer\_isCaptureCompareInputFilterEnabled}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbf745cd89582e044de7aac0b46aa620}{DL\_TIMER\_CC\_INDEX}}\ ccIndex);}
+\DoxyCodeLine{02084\ }
+\DoxyCodeLine{02094\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaa8886259be30d35df6c27c73bc1b782a}{DL\_Timer\_setExternalTriggerEvent}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga91bf1df358568005c9acc9d39aadfe1c}{DL\_TIMER\_EXT\_TRIG\_SEL}}\ trigSel)}
+\DoxyCodeLine{02095\ \{}
+\DoxyCodeLine{02096\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&gptimer-\/>COUNTERREGS.TSEL,\ (uint32\_t)trigSel,\ GPTIMER\_TSEL\_ETSEL\_MASK);}
+\DoxyCodeLine{02097\ \}}
+\DoxyCodeLine{02098\ }
+\DoxyCodeLine{02108\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga91bf1df358568005c9acc9d39aadfe1c}{DL\_TIMER\_EXT\_TRIG\_SEL}}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga072ba2017c58a87c67b9bd701c64ca72}{DL\_Timer\_getExternalTriggerEvent}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{02109\ \{}
+\DoxyCodeLine{02110\ \ \ \ \ uint32\_t\ trigSel\ =\ gptimer-\/>COUNTERREGS.TSEL\ \&\ GPTIMER\_TSEL\_ETSEL\_MASK;}
+\DoxyCodeLine{02111\ }
+\DoxyCodeLine{02112\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga91bf1df358568005c9acc9d39aadfe1c}{DL\_TIMER\_EXT\_TRIG\_SEL}})(trigSel);}
+\DoxyCodeLine{02113\ \}}
+\DoxyCodeLine{02114\ }
+\DoxyCodeLine{02122\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaca4adccc7200679f7d724561cfc98483}{DL\_Timer\_enableExternalTrigger}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{02123\ \{}
+\DoxyCodeLine{02124\ \ \ \ \ gptimer-\/>COUNTERREGS.TSEL\ |=\ (GPTIMER\_TSEL\_TE\_ENABLED);}
+\DoxyCodeLine{02125\ \}}
+\DoxyCodeLine{02126\ }
+\DoxyCodeLine{02134\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga598c5c9eea66fd99f8dd795190f3206a}{DL\_Timer\_disableExternalTrigger}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{02135\ \{}
+\DoxyCodeLine{02136\ \ \ \ \ gptimer-\/>COUNTERREGS.TSEL\ \&=\ \string~(GPTIMER\_TSEL\_TE\_ENABLED);}
+\DoxyCodeLine{02137\ \}}
+\DoxyCodeLine{02138\ }
+\DoxyCodeLine{02150\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga26947be64700dcc9c0b59ba734f95619}{DL\_Timer\_isExternalTriggerEnabled}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{02151\ \{}
+\DoxyCodeLine{02152\ \ \ \ \ \textcolor{keywordflow}{return}\ ((gptimer-\/>COUNTERREGS.TSEL\ \&\ GPTIMER\_TSEL\_TE\_MASK)\ ==\ GPTIMER\_TSEL\_TE\_ENABLED);}
+\DoxyCodeLine{02153\ \}}
+\DoxyCodeLine{02154\ }
+\DoxyCodeLine{02162\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gabce458b8549f86878a22a964f5634b09}{DL\_Timer\_startCounter}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{02163\ \{}
+\DoxyCodeLine{02164\ \ \ \ \ gptimer-\/>COUNTERREGS.CTRCTL\ |=\ (GPTIMER\_CTRCTL\_EN\_ENABLED);}
+\DoxyCodeLine{02165\ \}}
+\DoxyCodeLine{02166\ }
+\DoxyCodeLine{02174\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga530c569e5dfa455192837eb73cf21b83}{DL\_Timer\_stopCounter}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{02175\ \{}
+\DoxyCodeLine{02176\ \ \ \ \ gptimer-\/>COUNTERREGS.CTRCTL\ \&=\ \string~(GPTIMER\_CTRCTL\_EN\_ENABLED);}
+\DoxyCodeLine{02177\ \}}
+\DoxyCodeLine{02178\ }
+\DoxyCodeLine{02190\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga91ecfbb99fd514300320e4c8855754f9}{DL\_Timer\_isRunning}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{02191\ \{}
+\DoxyCodeLine{02192\ \ \ \ \ \textcolor{keywordflow}{return}\ ((gptimer-\/>COUNTERREGS.CTRCTL\ \&\ GPTIMER\_CTRCTL\_EN\_MASK)\ ==\ GPTIMER\_CTRCTL\_EN\_ENABLED);}
+\DoxyCodeLine{02193\ \}}
+\DoxyCodeLine{02194\ }
+\DoxyCodeLine{02203\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga3723c6019af1c1cc74fabc037051c219}{DL\_Timer\_enableInterrupt}}(GPTIMER\_Regs\ *gptimer,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02204\ \{}
+\DoxyCodeLine{02205\ \ \ \ \ gptimer-\/>CPU\_INT.IMASK\ |=\ interruptMask;}
+\DoxyCodeLine{02206\ \}}
+\DoxyCodeLine{02207\ }
+\DoxyCodeLine{02216\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gab050945cbbaca1c2f346fbbc4bcfdb08}{DL\_Timer\_disableInterrupt}}(GPTIMER\_Regs\ *gptimer,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02217\ \{}
+\DoxyCodeLine{02218\ \ \ \ \ gptimer-\/>CPU\_INT.IMASK\ \&=\ \string~(interruptMask);}
+\DoxyCodeLine{02219\ \}}
+\DoxyCodeLine{02220\ }
+\DoxyCodeLine{02233\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga97245b730276c6ec94cf1dabf80ad3d0}{DL\_Timer\_getEnabledInterrupts}}(GPTIMER\_Regs\ *gptimer,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02234\ \{}
+\DoxyCodeLine{02235\ \ \ \ \ \textcolor{keywordflow}{return}\ (gptimer-\/>CPU\_INT.IMASK\ \&\ interruptMask);}
+\DoxyCodeLine{02236\ \}}
+\DoxyCodeLine{02237\ }
+\DoxyCodeLine{02255\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga63256132a14af86b7532903c51d879ec}{DL\_Timer\_getEnabledInterruptStatus}}(GPTIMER\_Regs\ *gptimer,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02256\ \{}
+\DoxyCodeLine{02257\ \ \ \ \ \textcolor{keywordflow}{return}\ (gptimer-\/>CPU\_INT.MIS\ \&\ interruptMask);}
+\DoxyCodeLine{02258\ \}}
+\DoxyCodeLine{02259\ }
+\DoxyCodeLine{02275\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga3c7a85f338f9fd9b5c3419edfe6d3253}{DL\_Timer\_getRawInterruptStatus}}(GPTIMER\_Regs\ *gptimer,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02276\ \{}
+\DoxyCodeLine{02277\ \ \ \ \ \textcolor{keywordflow}{return}\ (gptimer-\/>CPU\_INT.RIS\ \&\ interruptMask);}
+\DoxyCodeLine{02278\ \}}
+\DoxyCodeLine{02279\ }
+\DoxyCodeLine{02292\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gac2fe50d5692d7b1a6c419a4d3f185a4a}{DL\_TIMER\_IIDX}}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga605a2267dcd8695932938c655926fd1b}{DL\_Timer\_getPendingInterrupt}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{02293\ \{}
+\DoxyCodeLine{02294\ \ \ \ \ \textcolor{keywordflow}{return}\ ((\mbox{\hyperlink{group__DL__TIMER__AM13E230X_gac2fe50d5692d7b1a6c419a4d3f185a4a}{DL\_TIMER\_IIDX}})gptimer-\/>CPU\_INT.IIDX);}
+\DoxyCodeLine{02295\ \}}
+\DoxyCodeLine{02296\ }
+\DoxyCodeLine{02305\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga6d1c5f5a18fc421240f8dd9d31a2348a}{DL\_Timer\_clearInterruptStatus}}(GPTIMER\_Regs\ *gptimer,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{02306\ \{}
+\DoxyCodeLine{02307\ \ \ \ \ gptimer-\/>CPU\_INT.ICLR\ =\ interruptMask;}
+\DoxyCodeLine{02308\ \}}
+\DoxyCodeLine{02309\ }
+\DoxyCodeLine{02320\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gabe8ac3a94d7facd105ad68009aee6ee7}{DL\_Timer\_enableEvent}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gad85823491310f3188509107794811185}{DL\_TIMER\_EVENT\_ROUTE}}\ index,\ uint32\_t\ eventMask)}
+\DoxyCodeLine{02321\ \{}
+\DoxyCodeLine{02322\ \ \ \ \ \textcolor{keywordflow}{switch}\ (index)}
+\DoxyCodeLine{02323\ \ \ \ \ \{}
+\DoxyCodeLine{02324\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggad85823491310f3188509107794811185a23d7e02c7b9c6d43ad9d8dfad7bf93ce}{DL\_TIMER\_GEN\_EVENT0}}:}
+\DoxyCodeLine{02325\ \ \ \ \ \ \ \ \ \ \ \ \ gptimer-\/>GEN\_EVENT0.IMASK\ |=\ eventMask;}
+\DoxyCodeLine{02326\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02327\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggad85823491310f3188509107794811185ad446e4df527d1fea713f9d4fabecfa05}{DL\_TIMER\_GEN\_EVENT1}}:}
+\DoxyCodeLine{02328\ \ \ \ \ \ \ \ \ \ \ \ \ gptimer-\/>GEN\_EVENT1.IMASK\ |=\ eventMask;}
+\DoxyCodeLine{02329\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02330\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{02331\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02332\ \ \ \ \ \}}
+\DoxyCodeLine{02333\ \}}
+\DoxyCodeLine{02334\ }
+\DoxyCodeLine{02345\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gaebdcc7fdb984e4a5912a4f9eb0ca4f2d}{DL\_Timer\_disableEvent}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gad85823491310f3188509107794811185}{DL\_TIMER\_EVENT\_ROUTE}}\ index,\ uint32\_t\ eventMask)}
+\DoxyCodeLine{02346\ \{}
+\DoxyCodeLine{02347\ \ \ \ \ \textcolor{keywordflow}{switch}\ (index)}
+\DoxyCodeLine{02348\ \ \ \ \ \{}
+\DoxyCodeLine{02349\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggad85823491310f3188509107794811185a23d7e02c7b9c6d43ad9d8dfad7bf93ce}{DL\_TIMER\_GEN\_EVENT0}}:}
+\DoxyCodeLine{02350\ \ \ \ \ \ \ \ \ \ \ \ \ gptimer-\/>GEN\_EVENT0.IMASK\ \&=\ \string~(eventMask);}
+\DoxyCodeLine{02351\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02352\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggad85823491310f3188509107794811185ad446e4df527d1fea713f9d4fabecfa05}{DL\_TIMER\_GEN\_EVENT1}}:}
+\DoxyCodeLine{02353\ \ \ \ \ \ \ \ \ \ \ \ \ gptimer-\/>GEN\_EVENT1.IMASK\ \&=\ \string~(eventMask);}
+\DoxyCodeLine{02354\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02355\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{02356\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02357\ \ \ \ \ \}}
+\DoxyCodeLine{02358\ \}}
+\DoxyCodeLine{02359\ }
+\DoxyCodeLine{02374\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga412bd9d7622344d3f68b0eecd0803b6d}{DL\_Timer\_getEnabledEvents}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gad85823491310f3188509107794811185}{DL\_TIMER\_EVENT\_ROUTE}}\ index,}
+\DoxyCodeLine{02375\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ eventMask)}
+\DoxyCodeLine{02376\ \{}
+\DoxyCodeLine{02377\ \ \ \ \ \textcolor{keyword}{volatile}\ uint32\_t\ *pReg;}
+\DoxyCodeLine{02378\ }
+\DoxyCodeLine{02379\ \ \ \ \ \textcolor{keywordflow}{switch}\ (index)}
+\DoxyCodeLine{02380\ \ \ \ \ \{}
+\DoxyCodeLine{02381\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggad85823491310f3188509107794811185a23d7e02c7b9c6d43ad9d8dfad7bf93ce}{DL\_TIMER\_GEN\_EVENT0}}:}
+\DoxyCodeLine{02382\ \ \ \ \ \ \ \ \ \ \ \ \ pReg\ =\ \&gptimer-\/>GEN\_EVENT0.IMASK;}
+\DoxyCodeLine{02383\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02384\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggad85823491310f3188509107794811185ad446e4df527d1fea713f9d4fabecfa05}{DL\_TIMER\_GEN\_EVENT1}}:}
+\DoxyCodeLine{02385\ \ \ \ \ \ \ \ \ \ \ \ \ pReg\ =\ \&gptimer-\/>GEN\_EVENT1.IMASK;}
+\DoxyCodeLine{02386\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02387\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{02388\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02389\ \ \ \ \ \}}
+\DoxyCodeLine{02390\ }
+\DoxyCodeLine{02391\ \ \ \ \ \textcolor{keywordflow}{return}\ ((*pReg)\ \&\ eventMask);}
+\DoxyCodeLine{02392\ \}}
+\DoxyCodeLine{02393\ }
+\DoxyCodeLine{02413\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gacbcc7cc4d3e976411da112ed884436d8}{DL\_Timer\_getEnabledEventStatus}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gad85823491310f3188509107794811185}{DL\_TIMER\_EVENT\_ROUTE}}\ index,}
+\DoxyCodeLine{02414\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ eventMask)}
+\DoxyCodeLine{02415\ \{}
+\DoxyCodeLine{02416\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint32\_t\ *pReg;}
+\DoxyCodeLine{02417\ }
+\DoxyCodeLine{02418\ \ \ \ \ \textcolor{keywordflow}{switch}\ (index)}
+\DoxyCodeLine{02419\ \ \ \ \ \{}
+\DoxyCodeLine{02420\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggad85823491310f3188509107794811185a23d7e02c7b9c6d43ad9d8dfad7bf93ce}{DL\_TIMER\_GEN\_EVENT0}}:}
+\DoxyCodeLine{02421\ \ \ \ \ \ \ \ \ \ \ \ \ pReg\ =\ \&gptimer-\/>GEN\_EVENT0.MIS;}
+\DoxyCodeLine{02422\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02423\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggad85823491310f3188509107794811185ad446e4df527d1fea713f9d4fabecfa05}{DL\_TIMER\_GEN\_EVENT1}}:}
+\DoxyCodeLine{02424\ \ \ \ \ \ \ \ \ \ \ \ \ pReg\ =\ \&gptimer-\/>GEN\_EVENT1.MIS;}
+\DoxyCodeLine{02425\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02426\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{02427\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02428\ \ \ \ \ \}}
+\DoxyCodeLine{02429\ }
+\DoxyCodeLine{02430\ \ \ \ \ \textcolor{keywordflow}{return}\ ((*pReg)\ \&\ eventMask);}
+\DoxyCodeLine{02431\ \}}
+\DoxyCodeLine{02432\ }
+\DoxyCodeLine{02450\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga3fed5fde2f420f83f47dd3c06520fe7c}{DL\_Timer\_getRawEventsStatus}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gad85823491310f3188509107794811185}{DL\_TIMER\_EVENT\_ROUTE}}\ index,}
+\DoxyCodeLine{02451\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ eventMask)}
+\DoxyCodeLine{02452\ \{}
+\DoxyCodeLine{02453\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint32\_t\ *pReg;}
+\DoxyCodeLine{02454\ }
+\DoxyCodeLine{02455\ \ \ \ \ \textcolor{keywordflow}{switch}\ (index)}
+\DoxyCodeLine{02456\ \ \ \ \ \{}
+\DoxyCodeLine{02457\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggad85823491310f3188509107794811185a23d7e02c7b9c6d43ad9d8dfad7bf93ce}{DL\_TIMER\_GEN\_EVENT0}}:}
+\DoxyCodeLine{02458\ \ \ \ \ \ \ \ \ \ \ \ \ pReg\ =\ \&gptimer-\/>GEN\_EVENT0.RIS;}
+\DoxyCodeLine{02459\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02460\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggad85823491310f3188509107794811185ad446e4df527d1fea713f9d4fabecfa05}{DL\_TIMER\_GEN\_EVENT1}}:}
+\DoxyCodeLine{02461\ \ \ \ \ \ \ \ \ \ \ \ \ pReg\ =\ \&gptimer-\/>GEN\_EVENT1.RIS;}
+\DoxyCodeLine{02462\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02463\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{02464\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02465\ \ \ \ \ \}}
+\DoxyCodeLine{02466\ }
+\DoxyCodeLine{02467\ \ \ \ \ \textcolor{keywordflow}{return}\ ((*pReg)\ \&\ eventMask);}
+\DoxyCodeLine{02468\ \}}
+\DoxyCodeLine{02469\ }
+\DoxyCodeLine{02480\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga692c450dff43b7a2215868783314676a}{DL\_Timer\_clearEventsStatus}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gad85823491310f3188509107794811185}{DL\_TIMER\_EVENT\_ROUTE}}\ index,\ uint32\_t\ eventMask)}
+\DoxyCodeLine{02481\ \{}
+\DoxyCodeLine{02482\ \ \ \ \ \textcolor{keywordflow}{switch}\ (index)}
+\DoxyCodeLine{02483\ \ \ \ \ \{}
+\DoxyCodeLine{02484\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggad85823491310f3188509107794811185a23d7e02c7b9c6d43ad9d8dfad7bf93ce}{DL\_TIMER\_GEN\_EVENT0}}:}
+\DoxyCodeLine{02485\ \ \ \ \ \ \ \ \ \ \ \ \ gptimer-\/>GEN\_EVENT0.ICLR\ =\ eventMask;}
+\DoxyCodeLine{02486\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02487\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ggad85823491310f3188509107794811185ad446e4df527d1fea713f9d4fabecfa05}{DL\_TIMER\_GEN\_EVENT1}}:}
+\DoxyCodeLine{02488\ \ \ \ \ \ \ \ \ \ \ \ \ gptimer-\/>GEN\_EVENT1.ICLR\ =\ eventMask;}
+\DoxyCodeLine{02489\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02490\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{02491\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{02492\ \ \ \ \ \}}
+\DoxyCodeLine{02493\ \}}
+\DoxyCodeLine{02494\ }
+\DoxyCodeLine{02503\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga69cbc2715f58ebf4f648f2e45a4fae37}{DL\_Timer\_setCoreHaltBehavior}}(GPTIMER\_Regs\ *gptimer,\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gafcd01d47536a9e84bda01d0d35346526}{DL\_TIMER\_CORE\_HALT}}\ haltMode)}
+\DoxyCodeLine{02504\ \{}
+\DoxyCodeLine{02505\ \ \ \ \ gptimer-\/>PDBGCTL\ =\ ((uint32\_t)haltMode\ \&\ (GPTIMER\_PDBGCTL\_FREE\_MASK\ |\ GPTIMER\_PDBGCTL\_SOFT\_MASK));}
+\DoxyCodeLine{02506\ \}}
+\DoxyCodeLine{02507\ }
+\DoxyCodeLine{02517\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_gafcd01d47536a9e84bda01d0d35346526}{DL\_TIMER\_CORE\_HALT}}\ \mbox{\hyperlink{group__DL__TIMER__AM13E230X_ga53105b387aeefc751d098437e07aae56}{DL\_Timer\_getCoreHaltBehavior}}(GPTIMER\_Regs\ *gptimer)}
+\DoxyCodeLine{02518\ \{}
+\DoxyCodeLine{02519\ \ \ \ \ uint32\_t\ haltMode\ =\ (gptimer-\/>PDBGCTL\ \&\ (GPTIMER\_PDBGCTL\_FREE\_MASK\ |\ GPTIMER\_PDBGCTL\_SOFT\_MASK));}
+\DoxyCodeLine{02520\ }
+\DoxyCodeLine{02521\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__TIMER__AM13E230X_gafcd01d47536a9e84bda01d0d35346526}{DL\_TIMER\_CORE\_HALT}})(haltMode);}
+\DoxyCodeLine{02522\ \}}
+\DoxyCodeLine{02523\ }
+\DoxyCodeLine{02524\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{02525\ \}}
+\DoxyCodeLine{02526\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{02527\ }
+\DoxyCodeLine{02528\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DL\_TIMER\_H\ */}\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

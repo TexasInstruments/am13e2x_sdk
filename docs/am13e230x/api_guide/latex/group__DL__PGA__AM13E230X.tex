@@ -1,0 +1,751 @@
+\doxysubsection{Driverlib PGA API}
+\hypertarget{group__DL__PGA__AM13E230X}{}\label{group__DL__PGA__AM13E230X}\index{Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structDL__PGA__FilterConfig}{DL\+\_\+\+PGA\+\_\+\+Filter\+Config}}
+\begin{DoxyCompactList}\small\item\em Filter configuration structure. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structDL__PGA__ChopperConfig}{DL\+\_\+\+PGA\+\_\+\+Chopper\+Config}}
+\begin{DoxyCompactList}\small\item\em Chopper configuration structure. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structDL__PGA__Config}{DL\+\_\+\+PGA\+\_\+\+Config}}
+\begin{DoxyCompactList}\small\item\em Main configuration structure for the PGA. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{group__DL__PGA__AM13E230X_gafda7b118d2b35188b171b06c539d950e}{DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+\+VALUE}} \{ \newline
+\mbox{\hyperlink{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950ea8c29c9c1b9cb18b9f81e9c9574e37cff}{DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+1}} = 0x0U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950eae01f039458a4032721db56d2d4c869e0}{DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+2}} = 0x20U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950eab7e91381a196c92b4c9fea54f1550793}{DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+4}} = 0x40U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950ea4a97cf46f4d599c29ccca3174e68f903}{DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+8}} = 0x60U
+, \newline
+\mbox{\hyperlink{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950ea29671814bddc342b73c30d66e88f1494}{DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+16}} = 0x80U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950ea439a32ba0124205b44a4d280e07776e2}{DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+32}} = 0x\+A0U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950ea14e4010b33e798109e8d2ef506fce260}{DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+64}} = 0x\+C0U
+ \}
+\begin{DoxyCompactList}\small\item\em PGA Gain Values. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga97306100fc492c10370a632b80eac71f}{DL\+\_\+\+PGA\+\_\+\+LOW\+\_\+\+PASS\+\_\+\+RESISTOR\+\_\+\+VALUE}} \{ \newline
+\mbox{\hyperlink{group__DL__PGA__AM13E230X_gga97306100fc492c10370a632b80eac71fadd59350acd4efb4d3992f7ea61efda2f}{DL\+\_\+\+PGA\+\_\+\+LOW\+\_\+\+PASS\+\_\+\+FILTER\+\_\+\+DISABLED}} = 0U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_gga97306100fc492c10370a632b80eac71fabf81dbaf7882abc53d2f5252f27a5cb6}{DL\+\_\+\+PGA\+\_\+\+LOW\+\_\+\+PASS\+\_\+\+FILTER\+\_\+\+RESISTOR\+\_\+50\+\_\+\+OHM}} = 2U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_gga97306100fc492c10370a632b80eac71fa8b4a55c38fdbc59314c579539cff47eb}{DL\+\_\+\+PGA\+\_\+\+LOW\+\_\+\+PASS\+\_\+\+FILTER\+\_\+\+RESISTOR\+\_\+100\+\_\+\+OHM}} = 4U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_gga97306100fc492c10370a632b80eac71fa3b06f3cb8cf70f05b48b21416ce687bc}{DL\+\_\+\+PGA\+\_\+\+LOW\+\_\+\+PASS\+\_\+\+FILTER\+\_\+\+RESISTOR\+\_\+200\+\_\+\+OHM}} = 6U
+, \newline
+\mbox{\hyperlink{group__DL__PGA__AM13E230X_gga97306100fc492c10370a632b80eac71fa4e4f3fc091601b9c5f76d0ce9485e0d1}{DL\+\_\+\+PGA\+\_\+\+LOW\+\_\+\+PASS\+\_\+\+FILTER\+\_\+\+RESISTOR\+\_\+400\+\_\+\+OHM}} = 8U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_gga97306100fc492c10370a632b80eac71faff88a61067dcd398d5c07202db918702}{DL\+\_\+\+PGA\+\_\+\+LOW\+\_\+\+PASS\+\_\+\+FILTER\+\_\+\+RESISTOR\+\_\+800\+\_\+\+OHM}} = 10U
+ \}
+\begin{DoxyCompactList}\small\item\em PGA Low Pass Filter Resistor Values. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__DL__PGA__AM13E230X_gaa3890f67bbe26ace8ee8857f61ea11f7}{DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INPUT}} \{ \newline
+\mbox{\hyperlink{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7a63471f75d2c2531ddab91ed9d706fb4e}{DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INP0}} = 0x00U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7ac8654b5a9d2c905c527cec68aef567e6}{DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INP1}} = 0x01U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7a4952b239a74e1b069ffe8b8f4656e0b1}{DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INP2}} = 0x02U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7ac2df7fbe3ff00bf5df67e3632aaa4b5b}{DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INP3}} = 0x03U
+, \newline
+\mbox{\hyperlink{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7a9a149c73e89a76c41216c5d01d20bd73}{DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INP4}} = 0x04U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7ac9c468f7b1b33f18cb552cb63d6fe06c}{DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INP5}} = 0x05U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7a2cc40c276a6e4d6b8c5d82396749613f}{DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INP6}} = 0x06U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7a72e35d598d9e67440518683c387ff5f5}{DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INP7}} = 0x07U
+, \newline
+\mbox{\hyperlink{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7abd02758ec5d483839517b055f2654fce}{DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INP8}} = 0x08U
+ \}
+\begin{DoxyCompactList}\small\item\em PGA PMUX Input Selection. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga5e178ed1776140a97ee15e6f223ffb3b}{DL\+\_\+\+PGA\+\_\+\+NMUX\+\_\+\+INPUT}} \{ \newline
+\mbox{\hyperlink{group__DL__PGA__AM13E230X_gga5e178ed1776140a97ee15e6f223ffb3ba7fadf85693c7566146adc9c300072131}{DL\+\_\+\+PGA\+\_\+\+NMUX\+\_\+\+RTOP}} = 0x00U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_gga5e178ed1776140a97ee15e6f223ffb3baadbd66cae14c2cd6887b1e779c4ef9f1}{DL\+\_\+\+PGA\+\_\+\+NMUX\+\_\+\+RTAP}} = 0x01U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_gga5e178ed1776140a97ee15e6f223ffb3baf60cfc63e6582a23f67a1800a995e9ee}{DL\+\_\+\+PGA\+\_\+\+NMUX\+\_\+\+INM0}} = 0x02U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_gga5e178ed1776140a97ee15e6f223ffb3ba3cf19c18ade26e76fa9e7b324348d085}{DL\+\_\+\+PGA\+\_\+\+NMUX\+\_\+\+INM1}} = 0x03U
+, \newline
+\mbox{\hyperlink{group__DL__PGA__AM13E230X_gga5e178ed1776140a97ee15e6f223ffb3baba87850d12e6fa9a14d3ef901161f47e}{DL\+\_\+\+PGA\+\_\+\+NMUX\+\_\+\+INM2}} = 0x04U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_gga5e178ed1776140a97ee15e6f223ffb3ba141fbf536d9443fe27746fb0b74a875c}{DL\+\_\+\+PGA\+\_\+\+NMUX\+\_\+\+INM3}} = 0x05U
+ \}
+\begin{DoxyCompactList}\small\item\em PGA NMUX Input Selection. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__DL__PGA__AM13E230X_gae0699f4783b96821a2c3a37b495c47fd}{DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INPUT}} \{ \newline
+\mbox{\hyperlink{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fda612332e1485f9e6a48adeb4aa7118378}{DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+NAKED\+\_\+\+OPAMP}} = 0x00U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fdabd0e547d6129366fdec80923fbb422eb}{DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+NON\+\_\+\+INVERTING\+\_\+\+GAIN\+\_\+\+VSSA}} = 0x01U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fdacdede797b56119ba11130a6df594a794}{DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INM0}} = 0x02U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fdaff80dfebd7564734216c4dc412441e0c}{DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INM1}} = 0x03U
+, \newline
+\mbox{\hyperlink{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fdadc6b6268fa9c6facec73c73fbb915ee8}{DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INM2}} = 0x04U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fda117a44c6ec2d3821ea2264f710d3399f}{DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INM3}} = 0x05U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fda8b244d2cf0ba54999cb9ac7d7a139631}{DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INM4}} = 0x06U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fdaf9ab7d75dc741e8c37565582268d9e63}{DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INM5}} = 0x07U
+ \}
+\begin{DoxyCompactList}\small\item\em PGA MMUX Input Selection. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__DL__PGA__AM13E230X_gad04da03acde259385cb481eb53241334}{DL\+\_\+\+PGA\+\_\+\+CHOP}} \{ \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggad04da03acde259385cb481eb53241334afc03d72c2c48bbba48ce637817ad0b0b}{DL\+\_\+\+PGA\+\_\+\+CHOP\+\_\+\+DISABLED}} = 0x00U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggad04da03acde259385cb481eb53241334ac9267e7703ec6d245db32e319971d4e4}{DL\+\_\+\+PGA\+\_\+\+CHOP\+\_\+\+ADC\+\_\+\+ASSISTED\+\_\+\+ADCSOC}} = 0x02U
+, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ggad04da03acde259385cb481eb53241334a83f1bd910a685ee9ac8e19f0f5ca780a}{DL\+\_\+\+PGA\+\_\+\+CHOP\+\_\+\+ADC\+\_\+\+ASSISTED\+\_\+\+EXTCTRL}} = 0x03U
+ \}
+\begin{DoxyCompactList}\small\item\em PGA Chopping Mode Selection. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__PGA__AM13E230X_gac7600b2f4a2c3e148cf5ce39247231b0}{DL\+\_\+\+PGA\+\_\+enable}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga)
+\begin{DoxyCompactList}\small\item\em Enables the Programmable Gain Amplifier (PGA) \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__PGA__AM13E230X_gabfb44e4d3348724f1f03bda8f26fd876}{DL\+\_\+\+PGA\+\_\+disable}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga)
+\begin{DoxyCompactList}\small\item\em Disables the Programmable Gain Amplifier (PGA) \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga66145b3de684ce6b0f49b0a9fc885f6e}{DL\+\_\+\+PGA\+\_\+set\+Gain}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga, \mbox{\hyperlink{group__DL__PGA__AM13E230X_gafda7b118d2b35188b171b06c539d950e}{DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+\+VALUE}} gain\+Value)
+\begin{DoxyCompactList}\small\item\em Sets the Programmable Gain Amplifier (PGA) gain value. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga905250a78e417d475f2c5639bb3c52c1}{DL\+\_\+\+PGA\+\_\+set\+Filter\+Resistor}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga97306100fc492c10370a632b80eac71f}{DL\+\_\+\+PGA\+\_\+\+LOW\+\_\+\+PASS\+\_\+\+RESISTOR\+\_\+\+VALUE}} resistor\+Value)
+\begin{DoxyCompactList}\small\item\em Sets the PGA output filter resistor value. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga01bd814e37632e9d91bbc5549487e149}{DL\+\_\+\+PGA\+\_\+enable\+Output}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga)
+\begin{DoxyCompactList}\small\item\em Enables the PGA output on the pin. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__PGA__AM13E230X_gae819beb9cf2b6dd799c8bf6df858085e}{DL\+\_\+\+PGA\+\_\+disable\+Output}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga)
+\begin{DoxyCompactList}\small\item\em Disables the PGA output on the pin. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__PGA__AM13E230X_gada7fdb4ea60ab77cb149ff18d55dbb61}{DL\+\_\+\+PGA\+\_\+enable\+Internal\+Gain\+Output}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga)
+\begin{DoxyCompactList}\small\item\em Enables PGA internal gain output on the pin. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga6f2f0c90e610f271bf06e21fa4edc567}{DL\+\_\+\+PGA\+\_\+disable\+Internal\+Gain\+Output}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga)
+\begin{DoxyCompactList}\small\item\em Disables PGA internal gain output on the pin. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga88e32d230b1f1c72459f08ff7cd85dd8}{DL\+\_\+\+PGA\+\_\+enable\+External\+Chop}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga)
+\begin{DoxyCompactList}\small\item\em Enables the external chopping signal for the PGA. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga704af0b6cf132b403f9c7c3ffbffa582}{DL\+\_\+\+PGA\+\_\+disable\+External\+Chop}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga)
+\begin{DoxyCompactList}\small\item\em Disables the external chopping signal for the PGA. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga1f88f6e066987b68c37fa95372a97899}{DL\+\_\+\+PGA\+\_\+select\+PMUXInput}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga, \mbox{\hyperlink{group__DL__PGA__AM13E230X_gaa3890f67bbe26ace8ee8857f61ea11f7}{DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INPUT}} pmux\+Input)
+\begin{DoxyCompactList}\small\item\em Selects PGA positive input mux source. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga39d5ddbca155926ecc27a01622361c9b}{DL\+\_\+\+PGA\+\_\+select\+NMUXInput}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga, \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga5e178ed1776140a97ee15e6f223ffb3b}{DL\+\_\+\+PGA\+\_\+\+NMUX\+\_\+\+INPUT}} nmux\+Input)
+\begin{DoxyCompactList}\small\item\em Selects PGA negative input multiplexer (NMUX) source. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__PGA__AM13E230X_gac650af91df934e2fb8bfdaa16804a82a}{DL\+\_\+\+PGA\+\_\+select\+MMUXInput}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga, \mbox{\hyperlink{group__DL__PGA__AM13E230X_gae0699f4783b96821a2c3a37b495c47fd}{DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INPUT}} mmux\+Input)
+\begin{DoxyCompactList}\small\item\em Selects the input source for the M-\/\+Mux. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga0704dbf996733a38c41bef799d6dafd9}{DL\+\_\+\+PGA\+\_\+enable\+Feedback\+On\+Pin}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga)
+\begin{DoxyCompactList}\small\item\em Enable feedback to PGA negative input pin. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__PGA__AM13E230X_gaed012f474871da1345cb8754511ff2e5}{DL\+\_\+\+PGA\+\_\+disable\+Feedback\+On\+Pin}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga)
+\begin{DoxyCompactList}\small\item\em Disable feedback to PGA negative input pin. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga946ff021cb4c7a0e1de826623e7d8913}{DL\+\_\+\+PGA\+\_\+chop}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga, \mbox{\hyperlink{group__DL__PGA__AM13E230X_gad04da03acde259385cb481eb53241334}{DL\+\_\+\+PGA\+\_\+\+CHOP}} chop)
+\begin{DoxyCompactList}\small\item\em Selects PGA chop mode. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE uint16\+\_\+t \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga9a01cfafa80a8ba38fa617dc9fd5f7b9}{DL\+\_\+\+PGA\+\_\+get\+Revision}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga)
+\begin{DoxyCompactList}\small\item\em Returns the PGA revision number. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE uint16\+\_\+t \mbox{\hyperlink{group__DL__PGA__AM13E230X_gaa028550a8838abc19b189a8d37bbbc40}{DL\+\_\+\+PGA\+\_\+get\+Type}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga)
+\begin{DoxyCompactList}\small\item\em Returns the PGA type number. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga1892317f5d01fd40c6fe1de3ac721b8a}{DL\+\_\+\+PGA\+\_\+lock\+Registers}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga, uint16\+\_\+t register\+Type)
+\begin{DoxyCompactList}\small\item\em Locks PGA registers. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga060c7bbdd803912c57ccb5eb7e293226}{DL\+\_\+\+PGA\+\_\+init\+Params\+Set\+Default}} (\mbox{\hyperlink{structDL__PGA__Config}{DL\+\_\+\+PGA\+\_\+\+Config}} \texorpdfstring{$\ast$}{*}config)
+\begin{DoxyCompactList}\small\item\em Initializes the PGA configuration parameters. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__DL__PGA__AM13E230X_gae117cfca2f0f83266416d1490b86a006}{DL\+\_\+\+PGA\+\_\+init}} (PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}pga, \mbox{\hyperlink{structDL__PGA__Config}{DL\+\_\+\+PGA\+\_\+\+Config}} \texorpdfstring{$\ast$}{*}config)
+\begin{DoxyCompactList}\small\item\em Initializes the PGA module. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{DL\+\_\+\+PGA\+\_\+\+REG\+\_\+\+LOCK}
+\label{group__DL__PGA__AM13E230X_DL_PGA_REG_LOCK}%
+\Hypertarget{group__DL__PGA__AM13E230X_DL_PGA_REG_LOCK}%
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__DL__PGA__AM13E230X_ga000d982f1814c3efe7990b52cd923ee9}\label{group__DL__PGA__AM13E230X_ga000d982f1814c3efe7990b52cd923ee9} 
+\#define {\bfseries DL\+\_\+\+PGA\+\_\+\+REG\+\_\+\+LOCK\+\_\+\+PGACTL}~PGA\+\_\+\+PGALOCK\+\_\+\+PGACTL\+\_\+\+MASK
+\begin{DoxyCompactList}\small\item\em PGA Control Register Lock. \end{DoxyCompactList}\item 
+\Hypertarget{group__DL__PGA__AM13E230X_ga8e6f70b05b8d1e3c913e63e7bb40de1d}\label{group__DL__PGA__AM13E230X_ga8e6f70b05b8d1e3c913e63e7bb40de1d} 
+\#define {\bfseries DL\+\_\+\+PGA\+\_\+\+REG\+\_\+\+LOCK\+\_\+\+MUXSEL}~PGA\+\_\+\+PGALOCK\+\_\+\+MUXSEL\+\_\+\+MASK
+\begin{DoxyCompactList}\small\item\em PGA Multiplexer Selection Register Lock. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+
+
+\doxysubsubsection{Enumeration Type Documentation}
+\Hypertarget{group__DL__PGA__AM13E230X_gad04da03acde259385cb481eb53241334}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_CHOP@{DL\_PGA\_CHOP}}
+\index{DL\_PGA\_CHOP@{DL\_PGA\_CHOP}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_CHOP}{DL\_PGA\_CHOP}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_gad04da03acde259385cb481eb53241334} 
+enum \mbox{\hyperlink{group__DL__PGA__AM13E230X_gad04da03acde259385cb481eb53241334}{DL\+\_\+\+PGA\+\_\+\+CHOP}}}
+
+
+
+PGA Chopping Mode Selection. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_CHOP\_DISABLED@{DL\_PGA\_CHOP\_DISABLED}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_CHOP\_DISABLED@{DL\_PGA\_CHOP\_DISABLED}}}\Hypertarget{group__DL__PGA__AM13E230X_ggad04da03acde259385cb481eb53241334afc03d72c2c48bbba48ce637817ad0b0b}\label{group__DL__PGA__AM13E230X_ggad04da03acde259385cb481eb53241334afc03d72c2c48bbba48ce637817ad0b0b} 
+DL\+\_\+\+PGA\+\_\+\+CHOP\+\_\+\+DISABLED&Chopping is disabled \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_CHOP\_ADC\_ASSISTED\_ADCSOC@{DL\_PGA\_CHOP\_ADC\_ASSISTED\_ADCSOC}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_CHOP\_ADC\_ASSISTED\_ADCSOC@{DL\_PGA\_CHOP\_ADC\_ASSISTED\_ADCSOC}}}\Hypertarget{group__DL__PGA__AM13E230X_ggad04da03acde259385cb481eb53241334ac9267e7703ec6d245db32e319971d4e4}\label{group__DL__PGA__AM13E230X_ggad04da03acde259385cb481eb53241334ac9267e7703ec6d245db32e319971d4e4} 
+DL\+\_\+\+PGA\+\_\+\+CHOP\+\_\+\+ADC\+\_\+\+ASSISTED\+\_\+\+ADCSOC&ADC assisted chop using ADC Start of Conversion (SOC) \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_CHOP\_ADC\_ASSISTED\_EXTCTRL@{DL\_PGA\_CHOP\_ADC\_ASSISTED\_EXTCTRL}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_CHOP\_ADC\_ASSISTED\_EXTCTRL@{DL\_PGA\_CHOP\_ADC\_ASSISTED\_EXTCTRL}}}\Hypertarget{group__DL__PGA__AM13E230X_ggad04da03acde259385cb481eb53241334a83f1bd910a685ee9ac8e19f0f5ca780a}\label{group__DL__PGA__AM13E230X_ggad04da03acde259385cb481eb53241334a83f1bd910a685ee9ac8e19f0f5ca780a} 
+DL\+\_\+\+PGA\+\_\+\+CHOP\+\_\+\+ADC\+\_\+\+ASSISTED\+\_\+\+EXTCTRL&ADC assisted chop using External PGA Chop Control Signal \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__DL__PGA__AM13E230X_gafda7b118d2b35188b171b06c539d950e}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_GAIN\_VALUE@{DL\_PGA\_GAIN\_VALUE}}
+\index{DL\_PGA\_GAIN\_VALUE@{DL\_PGA\_GAIN\_VALUE}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_GAIN\_VALUE}{DL\_PGA\_GAIN\_VALUE}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_gafda7b118d2b35188b171b06c539d950e} 
+enum \mbox{\hyperlink{group__DL__PGA__AM13E230X_gafda7b118d2b35188b171b06c539d950e}{DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+\+VALUE}}}
+
+
+
+PGA Gain Values. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_GAIN\_1@{DL\_PGA\_GAIN\_1}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_GAIN\_1@{DL\_PGA\_GAIN\_1}}}\Hypertarget{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950ea8c29c9c1b9cb18b9f81e9c9574e37cff}\label{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950ea8c29c9c1b9cb18b9f81e9c9574e37cff} 
+DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+1&PGA gain value of 1 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_GAIN\_2@{DL\_PGA\_GAIN\_2}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_GAIN\_2@{DL\_PGA\_GAIN\_2}}}\Hypertarget{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950eae01f039458a4032721db56d2d4c869e0}\label{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950eae01f039458a4032721db56d2d4c869e0} 
+DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+2&PGA gain value of 2 or -\/1 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_GAIN\_4@{DL\_PGA\_GAIN\_4}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_GAIN\_4@{DL\_PGA\_GAIN\_4}}}\Hypertarget{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950eab7e91381a196c92b4c9fea54f1550793}\label{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950eab7e91381a196c92b4c9fea54f1550793} 
+DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+4&PGA gain value of 4 or -\/3 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_GAIN\_8@{DL\_PGA\_GAIN\_8}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_GAIN\_8@{DL\_PGA\_GAIN\_8}}}\Hypertarget{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950ea4a97cf46f4d599c29ccca3174e68f903}\label{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950ea4a97cf46f4d599c29ccca3174e68f903} 
+DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+8&PGA gain value of 8 or -\/7 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_GAIN\_16@{DL\_PGA\_GAIN\_16}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_GAIN\_16@{DL\_PGA\_GAIN\_16}}}\Hypertarget{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950ea29671814bddc342b73c30d66e88f1494}\label{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950ea29671814bddc342b73c30d66e88f1494} 
+DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+16&PGA gain value of 16 or -\/15 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_GAIN\_32@{DL\_PGA\_GAIN\_32}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_GAIN\_32@{DL\_PGA\_GAIN\_32}}}\Hypertarget{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950ea439a32ba0124205b44a4d280e07776e2}\label{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950ea439a32ba0124205b44a4d280e07776e2} 
+DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+32&PGA gain value of 32 or -\/31 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_GAIN\_64@{DL\_PGA\_GAIN\_64}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_GAIN\_64@{DL\_PGA\_GAIN\_64}}}\Hypertarget{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950ea14e4010b33e798109e8d2ef506fce260}\label{group__DL__PGA__AM13E230X_ggafda7b118d2b35188b171b06c539d950ea14e4010b33e798109e8d2ef506fce260} 
+DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+64&PGA gain value of 64 or -\/63 \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__DL__PGA__AM13E230X_ga97306100fc492c10370a632b80eac71f}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_LOW\_PASS\_RESISTOR\_VALUE@{DL\_PGA\_LOW\_PASS\_RESISTOR\_VALUE}}
+\index{DL\_PGA\_LOW\_PASS\_RESISTOR\_VALUE@{DL\_PGA\_LOW\_PASS\_RESISTOR\_VALUE}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_LOW\_PASS\_RESISTOR\_VALUE}{DL\_PGA\_LOW\_PASS\_RESISTOR\_VALUE}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_ga97306100fc492c10370a632b80eac71f} 
+enum \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga97306100fc492c10370a632b80eac71f}{DL\+\_\+\+PGA\+\_\+\+LOW\+\_\+\+PASS\+\_\+\+RESISTOR\+\_\+\+VALUE}}}
+
+
+
+PGA Low Pass Filter Resistor Values. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_LOW\_PASS\_FILTER\_DISABLED@{DL\_PGA\_LOW\_PASS\_FILTER\_DISABLED}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_LOW\_PASS\_FILTER\_DISABLED@{DL\_PGA\_LOW\_PASS\_FILTER\_DISABLED}}}\Hypertarget{group__DL__PGA__AM13E230X_gga97306100fc492c10370a632b80eac71fadd59350acd4efb4d3992f7ea61efda2f}\label{group__DL__PGA__AM13E230X_gga97306100fc492c10370a632b80eac71fadd59350acd4efb4d3992f7ea61efda2f} 
+DL\+\_\+\+PGA\+\_\+\+LOW\+\_\+\+PASS\+\_\+\+FILTER\+\_\+\+DISABLED&Low pass filter disabled (open circuit) \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_50\_OHM@{DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_50\_OHM}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_50\_OHM@{DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_50\_OHM}}}\Hypertarget{group__DL__PGA__AM13E230X_gga97306100fc492c10370a632b80eac71fabf81dbaf7882abc53d2f5252f27a5cb6}\label{group__DL__PGA__AM13E230X_gga97306100fc492c10370a632b80eac71fabf81dbaf7882abc53d2f5252f27a5cb6} 
+DL\+\_\+\+PGA\+\_\+\+LOW\+\_\+\+PASS\+\_\+\+FILTER\+\_\+\+RESISTOR\+\_\+50\+\_\+\+OHM&Resistor value of 50 Ohm \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_100\_OHM@{DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_100\_OHM}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_100\_OHM@{DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_100\_OHM}}}\Hypertarget{group__DL__PGA__AM13E230X_gga97306100fc492c10370a632b80eac71fa8b4a55c38fdbc59314c579539cff47eb}\label{group__DL__PGA__AM13E230X_gga97306100fc492c10370a632b80eac71fa8b4a55c38fdbc59314c579539cff47eb} 
+DL\+\_\+\+PGA\+\_\+\+LOW\+\_\+\+PASS\+\_\+\+FILTER\+\_\+\+RESISTOR\+\_\+100\+\_\+\+OHM&Resistor value of 100 Ohm \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_200\_OHM@{DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_200\_OHM}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_200\_OHM@{DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_200\_OHM}}}\Hypertarget{group__DL__PGA__AM13E230X_gga97306100fc492c10370a632b80eac71fa3b06f3cb8cf70f05b48b21416ce687bc}\label{group__DL__PGA__AM13E230X_gga97306100fc492c10370a632b80eac71fa3b06f3cb8cf70f05b48b21416ce687bc} 
+DL\+\_\+\+PGA\+\_\+\+LOW\+\_\+\+PASS\+\_\+\+FILTER\+\_\+\+RESISTOR\+\_\+200\+\_\+\+OHM&Resistor value of 200 Ohm \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_400\_OHM@{DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_400\_OHM}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_400\_OHM@{DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_400\_OHM}}}\Hypertarget{group__DL__PGA__AM13E230X_gga97306100fc492c10370a632b80eac71fa4e4f3fc091601b9c5f76d0ce9485e0d1}\label{group__DL__PGA__AM13E230X_gga97306100fc492c10370a632b80eac71fa4e4f3fc091601b9c5f76d0ce9485e0d1} 
+DL\+\_\+\+PGA\+\_\+\+LOW\+\_\+\+PASS\+\_\+\+FILTER\+\_\+\+RESISTOR\+\_\+400\+\_\+\+OHM&Resistor value of 400 Ohm \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_800\_OHM@{DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_800\_OHM}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_800\_OHM@{DL\_PGA\_LOW\_PASS\_FILTER\_RESISTOR\_800\_OHM}}}\Hypertarget{group__DL__PGA__AM13E230X_gga97306100fc492c10370a632b80eac71faff88a61067dcd398d5c07202db918702}\label{group__DL__PGA__AM13E230X_gga97306100fc492c10370a632b80eac71faff88a61067dcd398d5c07202db918702} 
+DL\+\_\+\+PGA\+\_\+\+LOW\+\_\+\+PASS\+\_\+\+FILTER\+\_\+\+RESISTOR\+\_\+800\+\_\+\+OHM&Resistor value of 800 Ohm \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__DL__PGA__AM13E230X_gae0699f4783b96821a2c3a37b495c47fd}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_MMUX\_INPUT@{DL\_PGA\_MMUX\_INPUT}}
+\index{DL\_PGA\_MMUX\_INPUT@{DL\_PGA\_MMUX\_INPUT}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_MMUX\_INPUT}{DL\_PGA\_MMUX\_INPUT}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_gae0699f4783b96821a2c3a37b495c47fd} 
+enum \mbox{\hyperlink{group__DL__PGA__AM13E230X_gae0699f4783b96821a2c3a37b495c47fd}{DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INPUT}}}
+
+
+
+PGA MMUX Input Selection. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_MMUX\_NAKED\_OPAMP@{DL\_PGA\_MMUX\_NAKED\_OPAMP}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_MMUX\_NAKED\_OPAMP@{DL\_PGA\_MMUX\_NAKED\_OPAMP}}}\Hypertarget{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fda612332e1485f9e6a48adeb4aa7118378}\label{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fda612332e1485f9e6a48adeb4aa7118378} 
+DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+NAKED\+\_\+\+OPAMP&Stand alone op-\/amp or G=1 mode select \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_MMUX\_NON\_INVERTING\_GAIN\_VSSA@{DL\_PGA\_MMUX\_NON\_INVERTING\_GAIN\_VSSA}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_MMUX\_NON\_INVERTING\_GAIN\_VSSA@{DL\_PGA\_MMUX\_NON\_INVERTING\_GAIN\_VSSA}}}\Hypertarget{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fdabd0e547d6129366fdec80923fbb422eb}\label{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fdabd0e547d6129366fdec80923fbb422eb} 
+DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+NON\+\_\+\+INVERTING\+\_\+\+GAIN\+\_\+\+VSSA&Non-\/\+Inverting gain mode select, feeback resistors have path to VSSA \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_MMUX\_INM0@{DL\_PGA\_MMUX\_INM0}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_MMUX\_INM0@{DL\_PGA\_MMUX\_INM0}}}\Hypertarget{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fdacdede797b56119ba11130a6df594a794}\label{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fdacdede797b56119ba11130a6df594a794} 
+DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INM0&Inverting gain mode select, feedback resistors have path to local PGA\+\_\+\+INM0 pin \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_MMUX\_INM1@{DL\_PGA\_MMUX\_INM1}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_MMUX\_INM1@{DL\_PGA\_MMUX\_INM1}}}\Hypertarget{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fdaff80dfebd7564734216c4dc412441e0c}\label{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fdaff80dfebd7564734216c4dc412441e0c} 
+DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INM1&Inverting gain mode select, feedback resistors have path to local PGA\+\_\+\+INM1 pin \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_MMUX\_INM2@{DL\_PGA\_MMUX\_INM2}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_MMUX\_INM2@{DL\_PGA\_MMUX\_INM2}}}\Hypertarget{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fdadc6b6268fa9c6facec73c73fbb915ee8}\label{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fdadc6b6268fa9c6facec73c73fbb915ee8} 
+DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INM2&Inverting gain mode select, feedback resistors have path to local PGA\+\_\+\+INM2 pin \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_MMUX\_INM3@{DL\_PGA\_MMUX\_INM3}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_MMUX\_INM3@{DL\_PGA\_MMUX\_INM3}}}\Hypertarget{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fda117a44c6ec2d3821ea2264f710d3399f}\label{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fda117a44c6ec2d3821ea2264f710d3399f} 
+DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INM3&Inverting gain mode select, feedback resistors have path to local PGA\+\_\+\+INM3 pin \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_MMUX\_INM4@{DL\_PGA\_MMUX\_INM4}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_MMUX\_INM4@{DL\_PGA\_MMUX\_INM4}}}\Hypertarget{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fda8b244d2cf0ba54999cb9ac7d7a139631}\label{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fda8b244d2cf0ba54999cb9ac7d7a139631} 
+DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INM4&Inverting gain mode select, feedback resistors have path to global PGA\+\_\+\+INMx pin \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_MMUX\_INM5@{DL\_PGA\_MMUX\_INM5}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_MMUX\_INM5@{DL\_PGA\_MMUX\_INM5}}}\Hypertarget{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fdaf9ab7d75dc741e8c37565582268d9e63}\label{group__DL__PGA__AM13E230X_ggae0699f4783b96821a2c3a37b495c47fdaf9ab7d75dc741e8c37565582268d9e63} 
+DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INM5&Inverting gain mode select, feedback resistors have path to global PGA\+\_\+\+INMx pin \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__DL__PGA__AM13E230X_ga5e178ed1776140a97ee15e6f223ffb3b}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_NMUX\_INPUT@{DL\_PGA\_NMUX\_INPUT}}
+\index{DL\_PGA\_NMUX\_INPUT@{DL\_PGA\_NMUX\_INPUT}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_NMUX\_INPUT}{DL\_PGA\_NMUX\_INPUT}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_ga5e178ed1776140a97ee15e6f223ffb3b} 
+enum \mbox{\hyperlink{group__DL__PGA__AM13E230X_ga5e178ed1776140a97ee15e6f223ffb3b}{DL\+\_\+\+PGA\+\_\+\+NMUX\+\_\+\+INPUT}}}
+
+
+
+PGA NMUX Input Selection. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_NMUX\_RTOP@{DL\_PGA\_NMUX\_RTOP}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_NMUX\_RTOP@{DL\_PGA\_NMUX\_RTOP}}}\Hypertarget{group__DL__PGA__AM13E230X_gga5e178ed1776140a97ee15e6f223ffb3ba7fadf85693c7566146adc9c300072131}\label{group__DL__PGA__AM13E230X_gga5e178ed1776140a97ee15e6f223ffb3ba7fadf85693c7566146adc9c300072131} 
+DL\+\_\+\+PGA\+\_\+\+NMUX\+\_\+\+RTOP&RTOP (Inter Gain Resistor Tap Point) as inverting input \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_NMUX\_RTAP@{DL\_PGA\_NMUX\_RTAP}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_NMUX\_RTAP@{DL\_PGA\_NMUX\_RTAP}}}\Hypertarget{group__DL__PGA__AM13E230X_gga5e178ed1776140a97ee15e6f223ffb3baadbd66cae14c2cd6887b1e779c4ef9f1}\label{group__DL__PGA__AM13E230X_gga5e178ed1776140a97ee15e6f223ffb3baadbd66cae14c2cd6887b1e779c4ef9f1} 
+DL\+\_\+\+PGA\+\_\+\+NMUX\+\_\+\+RTAP&RTAP (Pre Gain Resistor Tap Point) as inverting input \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_NMUX\_INM0@{DL\_PGA\_NMUX\_INM0}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_NMUX\_INM0@{DL\_PGA\_NMUX\_INM0}}}\Hypertarget{group__DL__PGA__AM13E230X_gga5e178ed1776140a97ee15e6f223ffb3baf60cfc63e6582a23f67a1800a995e9ee}\label{group__DL__PGA__AM13E230X_gga5e178ed1776140a97ee15e6f223ffb3baf60cfc63e6582a23f67a1800a995e9ee} 
+DL\+\_\+\+PGA\+\_\+\+NMUX\+\_\+\+INM0&PGA\+\_\+\+INM0 as inverting input \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_NMUX\_INM1@{DL\_PGA\_NMUX\_INM1}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_NMUX\_INM1@{DL\_PGA\_NMUX\_INM1}}}\Hypertarget{group__DL__PGA__AM13E230X_gga5e178ed1776140a97ee15e6f223ffb3ba3cf19c18ade26e76fa9e7b324348d085}\label{group__DL__PGA__AM13E230X_gga5e178ed1776140a97ee15e6f223ffb3ba3cf19c18ade26e76fa9e7b324348d085} 
+DL\+\_\+\+PGA\+\_\+\+NMUX\+\_\+\+INM1&PGA\+\_\+\+INM1 as inverting input \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_NMUX\_INM2@{DL\_PGA\_NMUX\_INM2}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_NMUX\_INM2@{DL\_PGA\_NMUX\_INM2}}}\Hypertarget{group__DL__PGA__AM13E230X_gga5e178ed1776140a97ee15e6f223ffb3baba87850d12e6fa9a14d3ef901161f47e}\label{group__DL__PGA__AM13E230X_gga5e178ed1776140a97ee15e6f223ffb3baba87850d12e6fa9a14d3ef901161f47e} 
+DL\+\_\+\+PGA\+\_\+\+NMUX\+\_\+\+INM2&PGA\+\_\+\+INM2 as inverting input \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_NMUX\_INM3@{DL\_PGA\_NMUX\_INM3}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_NMUX\_INM3@{DL\_PGA\_NMUX\_INM3}}}\Hypertarget{group__DL__PGA__AM13E230X_gga5e178ed1776140a97ee15e6f223ffb3ba141fbf536d9443fe27746fb0b74a875c}\label{group__DL__PGA__AM13E230X_gga5e178ed1776140a97ee15e6f223ffb3ba141fbf536d9443fe27746fb0b74a875c} 
+DL\+\_\+\+PGA\+\_\+\+NMUX\+\_\+\+INM3&PGA\+\_\+\+INM3 as inverting input \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__DL__PGA__AM13E230X_gaa3890f67bbe26ace8ee8857f61ea11f7}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_PMUX\_INPUT@{DL\_PGA\_PMUX\_INPUT}}
+\index{DL\_PGA\_PMUX\_INPUT@{DL\_PGA\_PMUX\_INPUT}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_PMUX\_INPUT}{DL\_PGA\_PMUX\_INPUT}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_gaa3890f67bbe26ace8ee8857f61ea11f7} 
+enum \mbox{\hyperlink{group__DL__PGA__AM13E230X_gaa3890f67bbe26ace8ee8857f61ea11f7}{DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INPUT}}}
+
+
+
+PGA PMUX Input Selection. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_PMUX\_INP0@{DL\_PGA\_PMUX\_INP0}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_PMUX\_INP0@{DL\_PGA\_PMUX\_INP0}}}\Hypertarget{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7a63471f75d2c2531ddab91ed9d706fb4e}\label{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7a63471f75d2c2531ddab91ed9d706fb4e} 
+DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INP0&PGA\+\_\+\+INP0 as non-\/inverting input \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_PMUX\_INP1@{DL\_PGA\_PMUX\_INP1}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_PMUX\_INP1@{DL\_PGA\_PMUX\_INP1}}}\Hypertarget{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7ac8654b5a9d2c905c527cec68aef567e6}\label{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7ac8654b5a9d2c905c527cec68aef567e6} 
+DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INP1&PGA\+\_\+\+INP1 as non-\/inverting input \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_PMUX\_INP2@{DL\_PGA\_PMUX\_INP2}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_PMUX\_INP2@{DL\_PGA\_PMUX\_INP2}}}\Hypertarget{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7a4952b239a74e1b069ffe8b8f4656e0b1}\label{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7a4952b239a74e1b069ffe8b8f4656e0b1} 
+DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INP2&PGA\+\_\+\+INP2 as non-\/inverting input \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_PMUX\_INP3@{DL\_PGA\_PMUX\_INP3}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_PMUX\_INP3@{DL\_PGA\_PMUX\_INP3}}}\Hypertarget{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7ac2df7fbe3ff00bf5df67e3632aaa4b5b}\label{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7ac2df7fbe3ff00bf5df67e3632aaa4b5b} 
+DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INP3&PGA\+\_\+\+INP3 as non-\/inverting input \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_PMUX\_INP4@{DL\_PGA\_PMUX\_INP4}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_PMUX\_INP4@{DL\_PGA\_PMUX\_INP4}}}\Hypertarget{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7a9a149c73e89a76c41216c5d01d20bd73}\label{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7a9a149c73e89a76c41216c5d01d20bd73} 
+DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INP4&PGA\+\_\+\+INP4 as non-\/inverting input \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_PMUX\_INP5@{DL\_PGA\_PMUX\_INP5}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_PMUX\_INP5@{DL\_PGA\_PMUX\_INP5}}}\Hypertarget{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7ac9c468f7b1b33f18cb552cb63d6fe06c}\label{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7ac9c468f7b1b33f18cb552cb63d6fe06c} 
+DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INP5&PGA\+\_\+\+INP5 as non-\/inverting input \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_PMUX\_INP6@{DL\_PGA\_PMUX\_INP6}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_PMUX\_INP6@{DL\_PGA\_PMUX\_INP6}}}\Hypertarget{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7a2cc40c276a6e4d6b8c5d82396749613f}\label{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7a2cc40c276a6e4d6b8c5d82396749613f} 
+DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INP6&PGA\+\_\+\+INP6 as non-\/inverting input \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_PMUX\_INP7@{DL\_PGA\_PMUX\_INP7}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_PMUX\_INP7@{DL\_PGA\_PMUX\_INP7}}}\Hypertarget{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7a72e35d598d9e67440518683c387ff5f5}\label{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7a72e35d598d9e67440518683c387ff5f5} 
+DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INP7&PGA\+\_\+\+INP7 as non-\/inverting input \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_PGA\_PMUX\_INP8@{DL\_PGA\_PMUX\_INP8}!Driverlib PGA API@{Driverlib PGA API}}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_PMUX\_INP8@{DL\_PGA\_PMUX\_INP8}}}\Hypertarget{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7abd02758ec5d483839517b055f2654fce}\label{group__DL__PGA__AM13E230X_ggaa3890f67bbe26ace8ee8857f61ea11f7abd02758ec5d483839517b055f2654fce} 
+DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INP8&PGA\+\_\+\+INP8 as non-\/inverting input \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__DL__PGA__AM13E230X_ga946ff021cb4c7a0e1de826623e7d8913}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_chop@{DL\_PGA\_chop}}
+\index{DL\_PGA\_chop@{DL\_PGA\_chop}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_chop()}{DL\_PGA\_chop()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_ga946ff021cb4c7a0e1de826623e7d8913} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+PGA\+\_\+chop (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{, }\item[{\mbox{\hyperlink{group__DL__PGA__AM13E230X_gad04da03acde259385cb481eb53241334}{DL\+\_\+\+PGA\+\_\+\+CHOP}}}]{chop}{}\end{DoxyParamCaption})}
+
+
+
+Selects PGA chop mode. 
+
+This API selects the chopping mode to reduce the input offset to a very small number (\texorpdfstring{$\sim$}{\string~}uV level).
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the PGA peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em chop} & The chop mode to be selected, \doxylink{group__DL__PGA__AM13E230X_gad04da03acde259385cb481eb53241334}{DL\+\_\+\+PGA\+\_\+\+CHOP} \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__PGA__AM13E230X_gabfb44e4d3348724f1f03bda8f26fd876}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_disable@{DL\_PGA\_disable}}
+\index{DL\_PGA\_disable@{DL\_PGA\_disable}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_disable()}{DL\_PGA\_disable()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_gabfb44e4d3348724f1f03bda8f26fd876} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+PGA\+\_\+disable (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{}\end{DoxyParamCaption})}
+
+
+
+Disables the Programmable Gain Amplifier (PGA) 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__PGA__AM13E230X_ga704af0b6cf132b403f9c7c3ffbffa582}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_disableExternalChop@{DL\_PGA\_disableExternalChop}}
+\index{DL\_PGA\_disableExternalChop@{DL\_PGA\_disableExternalChop}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_disableExternalChop()}{DL\_PGA\_disableExternalChop()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_ga704af0b6cf132b403f9c7c3ffbffa582} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+PGA\+\_\+disable\+External\+Chop (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{}\end{DoxyParamCaption})}
+
+
+
+Disables the external chopping signal for the PGA. 
+
+This API disables the external chopping signal control for PGA.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the PGA peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__PGA__AM13E230X_gaed012f474871da1345cb8754511ff2e5}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_disableFeedbackOnPin@{DL\_PGA\_disableFeedbackOnPin}}
+\index{DL\_PGA\_disableFeedbackOnPin@{DL\_PGA\_disableFeedbackOnPin}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_disableFeedbackOnPin()}{DL\_PGA\_disableFeedbackOnPin()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_gaed012f474871da1345cb8754511ff2e5} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+PGA\+\_\+disable\+Feedback\+On\+Pin (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{}\end{DoxyParamCaption})}
+
+
+
+Disable feedback to PGA negative input pin. 
+
+This API disables feedback to the PGA negative input pin and connects PGA\+\_\+\+INM to the PGA inverting input.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__PGA__AM13E230X_ga6f2f0c90e610f271bf06e21fa4edc567}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_disableInternalGainOutput@{DL\_PGA\_disableInternalGainOutput}}
+\index{DL\_PGA\_disableInternalGainOutput@{DL\_PGA\_disableInternalGainOutput}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_disableInternalGainOutput()}{DL\_PGA\_disableInternalGainOutput()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_ga6f2f0c90e610f271bf06e21fa4edc567} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+PGA\+\_\+disable\+Internal\+Gain\+Output (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{}\end{DoxyParamCaption})}
+
+
+
+Disables PGA internal gain output on the pin. 
+
+This API prevents the PGA internal gain output from being sent to the pin.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__PGA__AM13E230X_gae819beb9cf2b6dd799c8bf6df858085e}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_disableOutput@{DL\_PGA\_disableOutput}}
+\index{DL\_PGA\_disableOutput@{DL\_PGA\_disableOutput}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_disableOutput()}{DL\_PGA\_disableOutput()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_gae819beb9cf2b6dd799c8bf6df858085e} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+PGA\+\_\+disable\+Output (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{}\end{DoxyParamCaption})}
+
+
+
+Disables the PGA output on the pin. 
+
+This API prevents the PGA output to the pin.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__PGA__AM13E230X_gac7600b2f4a2c3e148cf5ce39247231b0}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_enable@{DL\_PGA\_enable}}
+\index{DL\_PGA\_enable@{DL\_PGA\_enable}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_enable()}{DL\_PGA\_enable()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_gac7600b2f4a2c3e148cf5ce39247231b0} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+PGA\+\_\+enable (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{}\end{DoxyParamCaption})}
+
+
+
+Enables the Programmable Gain Amplifier (PGA) 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__PGA__AM13E230X_ga88e32d230b1f1c72459f08ff7cd85dd8}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_enableExternalChop@{DL\_PGA\_enableExternalChop}}
+\index{DL\_PGA\_enableExternalChop@{DL\_PGA\_enableExternalChop}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_enableExternalChop()}{DL\_PGA\_enableExternalChop()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_ga88e32d230b1f1c72459f08ff7cd85dd8} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+PGA\+\_\+enable\+External\+Chop (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{}\end{DoxyParamCaption})}
+
+
+
+Enables the external chopping signal for the PGA. 
+
+This API enables the external chopping signal control for PGA.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__PGA__AM13E230X_ga0704dbf996733a38c41bef799d6dafd9}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_enableFeedbackOnPin@{DL\_PGA\_enableFeedbackOnPin}}
+\index{DL\_PGA\_enableFeedbackOnPin@{DL\_PGA\_enableFeedbackOnPin}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_enableFeedbackOnPin()}{DL\_PGA\_enableFeedbackOnPin()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_ga0704dbf996733a38c41bef799d6dafd9} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+PGA\+\_\+enable\+Feedback\+On\+Pin (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{}\end{DoxyParamCaption})}
+
+
+
+Enable feedback to PGA negative input pin. 
+
+This API enables feedback to the PGA negative input pin and connects PGA\+\_\+\+INM to the PGA inverting input.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__PGA__AM13E230X_gada7fdb4ea60ab77cb149ff18d55dbb61}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_enableInternalGainOutput@{DL\_PGA\_enableInternalGainOutput}}
+\index{DL\_PGA\_enableInternalGainOutput@{DL\_PGA\_enableInternalGainOutput}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_enableInternalGainOutput()}{DL\_PGA\_enableInternalGainOutput()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_gada7fdb4ea60ab77cb149ff18d55dbb61} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+PGA\+\_\+enable\+Internal\+Gain\+Output (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{}\end{DoxyParamCaption})}
+
+
+
+Enables PGA internal gain output on the pin. 
+
+This API sends the PGA internal gain output to the pin.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__PGA__AM13E230X_ga01bd814e37632e9d91bbc5549487e149}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_enableOutput@{DL\_PGA\_enableOutput}}
+\index{DL\_PGA\_enableOutput@{DL\_PGA\_enableOutput}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_enableOutput()}{DL\_PGA\_enableOutput()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_ga01bd814e37632e9d91bbc5549487e149} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+PGA\+\_\+enable\+Output (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{}\end{DoxyParamCaption})}
+
+
+
+Enables the PGA output on the pin. 
+
+This API send the PGA output to the pin.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__PGA__AM13E230X_ga9a01cfafa80a8ba38fa617dc9fd5f7b9}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_getRevision@{DL\_PGA\_getRevision}}
+\index{DL\_PGA\_getRevision@{DL\_PGA\_getRevision}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_getRevision()}{DL\_PGA\_getRevision()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_ga9a01cfafa80a8ba38fa617dc9fd5f7b9} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE uint16\+\_\+t DL\+\_\+\+PGA\+\_\+get\+Revision (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{}\end{DoxyParamCaption})}
+
+
+
+Returns the PGA revision number. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the peripheral\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+PGA revision number (8-\/bit value) 
+\end{DoxyReturn}
+\Hypertarget{group__DL__PGA__AM13E230X_gaa028550a8838abc19b189a8d37bbbc40}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_getType@{DL\_PGA\_getType}}
+\index{DL\_PGA\_getType@{DL\_PGA\_getType}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_getType()}{DL\_PGA\_getType()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_gaa028550a8838abc19b189a8d37bbbc40} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE uint16\+\_\+t DL\+\_\+\+PGA\+\_\+get\+Type (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{}\end{DoxyParamCaption})}
+
+
+
+Returns the PGA type number. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the peripheral\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+PGA type number (8-\/bit value) 
+\end{DoxyReturn}
+\Hypertarget{group__DL__PGA__AM13E230X_gae117cfca2f0f83266416d1490b86a006}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_init@{DL\_PGA\_init}}
+\index{DL\_PGA\_init@{DL\_PGA\_init}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_init()}{DL\_PGA\_init()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_gae117cfca2f0f83266416d1490b86a006} 
+void DL\+\_\+\+PGA\+\_\+init (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{, }\item[{\mbox{\hyperlink{structDL__PGA__Config}{DL\+\_\+\+PGA\+\_\+\+Config}} \texorpdfstring{$\ast$}{*}}]{config}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the PGA module. 
+
+This function configures the PGA module according to the provided configuration.
+
+
+\begin{DoxyParams}{Parameters}
+{\em pga} & Pointer to the PGA register overlay \\
+\hline
+{\em config} & Pointer to the PGA configuration structure \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__PGA__AM13E230X_ga060c7bbdd803912c57ccb5eb7e293226}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_initParamsSetDefault@{DL\_PGA\_initParamsSetDefault}}
+\index{DL\_PGA\_initParamsSetDefault@{DL\_PGA\_initParamsSetDefault}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_initParamsSetDefault()}{DL\_PGA\_initParamsSetDefault()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_ga060c7bbdd803912c57ccb5eb7e293226} 
+void DL\+\_\+\+PGA\+\_\+init\+Params\+Set\+Default (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structDL__PGA__Config}{DL\+\_\+\+PGA\+\_\+\+Config}} \texorpdfstring{$\ast$}{*}}]{config}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the PGA configuration parameters. 
+
+This function initializes all the parameters of the PGA configuration structure to their default values.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em config} & Pointer to the PGA configuration structure. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__PGA__AM13E230X_ga1892317f5d01fd40c6fe1de3ac721b8a}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_lockRegisters@{DL\_PGA\_lockRegisters}}
+\index{DL\_PGA\_lockRegisters@{DL\_PGA\_lockRegisters}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_lockRegisters()}{DL\_PGA\_lockRegisters()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_ga1892317f5d01fd40c6fe1de3ac721b8a} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+PGA\+\_\+lock\+Registers (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{, }\item[{uint16\+\_\+t}]{register\+Type}{}\end{DoxyParamCaption})}
+
+
+
+Locks PGA registers. 
+
+This API locks the PGA registers specified by register\+Type.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em register\+Type} & The PGA register(s) to be locked, \doxylink{group__DL__PGA__AM13E230X_DL_PGA_REG_LOCK}{DL\+\_\+\+PGA\+\_\+\+REG\+\_\+\+LOCK} \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__PGA__AM13E230X_gac650af91df934e2fb8bfdaa16804a82a}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_selectMMUXInput@{DL\_PGA\_selectMMUXInput}}
+\index{DL\_PGA\_selectMMUXInput@{DL\_PGA\_selectMMUXInput}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_selectMMUXInput()}{DL\_PGA\_selectMMUXInput()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_gac650af91df934e2fb8bfdaa16804a82a} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+PGA\+\_\+select\+MMUXInput (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{, }\item[{\mbox{\hyperlink{group__DL__PGA__AM13E230X_gae0699f4783b96821a2c3a37b495c47fd}{DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INPUT}}}]{mmux\+Input}{}\end{DoxyParamCaption})}
+
+
+
+Selects the input source for the M-\/\+Mux. 
+
+This function configures the M-\/\+Mux input source. Valid values are as following\+:
+
+
+\begin{DoxyItemize}
+\item {\bfseries{DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+NAKED\+\_\+\+OPAMP}} -\/ Stand alone op-\/amp or G=1 mode select
+\item {\bfseries{DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+NON\+\_\+\+INVERTING\+\_\+\+GAIN\+\_\+\+VSSA}} -\/ VSSA\+\_\+\+RESARRAY connected to M-\/\+Mux input for non-\/inverting gain settings
+\item {\bfseries{DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INVERTING\+\_\+\+GAIN\+\_\+\+NEG}} -\/ PGA\+\_\+\+NEG pin connected as M-\/\+Mux input source for inverting gain settings
+\item {\bfseries{DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INVERTING\+\_\+\+GAIN\+\_\+\+NEG\+\_\+\+SHARED}} -\/ PGA\+\_\+\+NEG\+\_\+\+SHARED connected as M-\/\+Mux input source for inverting gain settings
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em mmux\+Input} & The M-\/\+Mux input mux source, \doxylink{group__DL__PGA__AM13E230X_gae0699f4783b96821a2c3a37b495c47fd}{DL\+\_\+\+PGA\+\_\+\+MMUX\+\_\+\+INPUT} \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__PGA__AM13E230X_ga39d5ddbca155926ecc27a01622361c9b}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_selectNMUXInput@{DL\_PGA\_selectNMUXInput}}
+\index{DL\_PGA\_selectNMUXInput@{DL\_PGA\_selectNMUXInput}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_selectNMUXInput()}{DL\_PGA\_selectNMUXInput()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_ga39d5ddbca155926ecc27a01622361c9b} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+PGA\+\_\+select\+NMUXInput (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{, }\item[{\mbox{\hyperlink{group__DL__PGA__AM13E230X_ga5e178ed1776140a97ee15e6f223ffb3b}{DL\+\_\+\+PGA\+\_\+\+NMUX\+\_\+\+INPUT}}}]{nmux\+Input}{}\end{DoxyParamCaption})}
+
+
+
+Selects PGA negative input multiplexer (NMUX) source. 
+
+This API selects the negative input mux source.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em nmux\+Input} & The negative input mux source, \doxylink{group__DL__PGA__AM13E230X_ga5e178ed1776140a97ee15e6f223ffb3b}{DL\+\_\+\+PGA\+\_\+\+NMUX\+\_\+\+INPUT} \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__PGA__AM13E230X_ga1f88f6e066987b68c37fa95372a97899}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_selectPMUXInput@{DL\_PGA\_selectPMUXInput}}
+\index{DL\_PGA\_selectPMUXInput@{DL\_PGA\_selectPMUXInput}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_selectPMUXInput()}{DL\_PGA\_selectPMUXInput()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_ga1f88f6e066987b68c37fa95372a97899} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+PGA\+\_\+select\+PMUXInput (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{, }\item[{\mbox{\hyperlink{group__DL__PGA__AM13E230X_gaa3890f67bbe26ace8ee8857f61ea11f7}{DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INPUT}}}]{pmux\+Input}{}\end{DoxyParamCaption})}
+
+
+
+Selects PGA positive input mux source. 
+
+This API selects the positive input mux source.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em pmux\+Input} & The positive input mux source, \doxylink{group__DL__PGA__AM13E230X_gaa3890f67bbe26ace8ee8857f61ea11f7}{DL\+\_\+\+PGA\+\_\+\+PMUX\+\_\+\+INPUT} \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__PGA__AM13E230X_ga905250a78e417d475f2c5639bb3c52c1}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_setFilterResistor@{DL\_PGA\_setFilterResistor}}
+\index{DL\_PGA\_setFilterResistor@{DL\_PGA\_setFilterResistor}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_setFilterResistor()}{DL\_PGA\_setFilterResistor()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_ga905250a78e417d475f2c5639bb3c52c1} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+PGA\+\_\+set\+Filter\+Resistor (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{, }\item[{\mbox{\hyperlink{group__DL__PGA__AM13E230X_ga97306100fc492c10370a632b80eac71f}{DL\+\_\+\+PGA\+\_\+\+LOW\+\_\+\+PASS\+\_\+\+RESISTOR\+\_\+\+VALUE}}}]{resistor\+Value}{}\end{DoxyParamCaption})}
+
+
+
+Sets the PGA output filter resistor value. 
+
+This API configures the resistor value for the PGA output low pass RC filter. The resistance for the RC low pass filter is provided within the microprocessor and is determined by the resistor\+Value. The capacitor must be connected outside the microprocessor.
+
+\begin{DoxyNote}{Note}
+Setting {\bfseries{DL\+\_\+\+PGA\+\_\+\+LOW\+\_\+\+PASS\+\_\+\+FILTER\+\_\+\+DISABLED}} will disable the internal resistance
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the PGA peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em resistor\+Value} & The resistor value to set, from the \doxylink{group__DL__PGA__AM13E230X_ga97306100fc492c10370a632b80eac71f}{DL\+\_\+\+PGA\+\_\+\+LOW\+\_\+\+PASS\+\_\+\+RESISTOR\+\_\+\+VALUE} \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__PGA__AM13E230X_ga66145b3de684ce6b0f49b0a9fc885f6e}\index{Driverlib PGA API@{Driverlib PGA API}!DL\_PGA\_setGain@{DL\_PGA\_setGain}}
+\index{DL\_PGA\_setGain@{DL\_PGA\_setGain}!Driverlib PGA API@{Driverlib PGA API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_PGA\_setGain()}{DL\_PGA\_setGain()}}
+{\footnotesize\ttfamily \label{group__DL__PGA__AM13E230X_ga66145b3de684ce6b0f49b0a9fc885f6e} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+PGA\+\_\+set\+Gain (\begin{DoxyParamCaption}\item[{PGA\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{pga}{, }\item[{\mbox{\hyperlink{group__DL__PGA__AM13E230X_gafda7b118d2b35188b171b06c539d950e}{DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+\+VALUE}}}]{gain\+Value}{}\end{DoxyParamCaption})}
+
+
+
+Sets the Programmable Gain Amplifier (PGA) gain value. 
+
+This API sets the gain value for the PGA.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pga} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em gain\+Value} & The gain value to be set, from the \doxylink{group__DL__PGA__AM13E230X_gafda7b118d2b35188b171b06c539d950e}{DL\+\_\+\+PGA\+\_\+\+GAIN\+\_\+\+VALUE} \\
+\hline
+\end{DoxyParams}

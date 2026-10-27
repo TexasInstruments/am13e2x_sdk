@@ -1,0 +1,149 @@
+---
+myst:
+  substitutions:
+    _SDK_CONTENTS:
+      am13e230x: "examples, libraries and tools"
+      am13e232x: "examples, libraries and tools"
+      am2cx    : "tests, examples, libraries and tools"
+      am2gx    : "tests, examples, libraries and tools"
+    _SDK_MANIFEST_FILE:
+      am13e230x: "[SDK Manifest](../../../../docs/am13e230x/am13e230x_sdk_manifest.html)"
+      am13e232x: "[SDK Manifest](../../../../docs/am13e232x/am13e232x_sdk_manifest.html)"
+      am2cx    : "[SDK Manifest](../../../../docs/am2cx/am2cx_sdk_manifest.html)"
+      am2gx    : "[SDK Manifest](../../../../docs/am2gx/am2gx_sdk_manifest.html)"
+    _SDK_DIR_STRUCTURE_TEST_FOLDER:
+      am13e230x: ""
+      am13e232x: ""
+      am2cx    : "test/"
+      am2gx    : "test/"
+    _SDK_DIR_STRUCTURE_TEST_DESCRIPTION:
+      am13e230x: ""
+      am13e232x: ""
+      am2cx    : "SDK unit tests"
+      am2gx    : "SDK unit tests"
+---
+
+# Introduction
+
+Welcome to **{{TI_SDK_NAME}} v{{TI_SDK_VERSION}}**. This SDK contains {{_SDK_CONTENTS.get(TI_SDK_DEVICE)}} to
+develop RTOS and non-RTOS based applications for {{TI_SDK_DEVICE_UPPERCASE}} device peripherals and CPU(s).
+
+## Getting Started
+
+See [](./chapters/getting_started/getting_started.md)
+
+## Block Diagram
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+
+```{figure} ./block_diagram/am13e230x_sdk_block_diagram.png
+:alt: AM13E230X SDK block diagram
+:align: center
+
+AM13E230X SDK block diagram
+```
+
+````
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e232x")
+
+```{figure} ./block_diagram/am13e232x_sdk_block_diagram.png
+:alt: AM13E232X SDK block diagram
+:align: center
+
+AM13E232X SDK block diagram
+```
+
+````
+
+## Directory Structure
+
+Files / Folder      | Description
+--------------------|--------------------------------------------------------------------------------------------------
+build/              | CMake generated output files (libs and executables), pre-built libraries
+cmake/              | Common CMake variables and CMake functions for command line builds
+docs/               | User guide and API guide
+examples/           | SDK examples
+make/               | Common make targets and makefiles for command line builds
+solutions/          | domain specific solutions, e.g motor control
+source/             | SDK source code for libraries, includes RTOS, drivers
+{{_SDK_DIR_STRUCTURE_TEST_FOLDER.get(TI_SDK_DEVICE)}} | {{_SDK_DIR_STRUCTURE_TEST_DESCRIPTION.get(TI_SDK_DEVICE)}}
+ti_sdk_config/      | .h and .c files to customize SDK features. Customers can modify and own changes in these files
+tools/              | Host side utility tools and IDE config files
+.metadata/          | TIREX, CCS IDE and SysConfig tool metadata information
+CMakeGraphVizOptions.cmake | config options for generating CMake target dependency graphs with Graphviz
+CMakeLists.txt      | CMake entry point for command line builds
+developer_config.mk | Command line build options that a developer would frequently modify
+gmake.exe           | gmake executable for Windows
+imports_{{TI_SDK_DEVICE}}.mk | Command line build options to specify toolchain and IDE paths
+install_dependencies_{linux_x64.sh/macos.sh/win11.ps1} | Utility script to install command line build tools in Linux/MacOS/Windows
+license             | TI SDK License file
+makefile            | Command line build (Make+CMake) entry point, do `make help` to get started
+TI_{{TI_SDK_DEVICE_UPPERCASE}}_USER_GUIDE.html | User guide entry point, **Double click** this file to get started with the SDK
+
+## Licenses
+
+The licensing information of this SDK, as well as any third-party components included which are made available under a
+number of other open-source licenses are enumerated as part of the manifest.
+
+A complete manifest along with export control information is detailed in {{_SDK_MANIFEST_FILE.get(TI_SDK_DEVICE)}}.
+
+## Help and Support
+
+Contact TI local field support engineers (FAE) for help
+
+## Versioning Convention
+
+Each package version is composed of 4 period-delimited numbers - represented here by the letters
+M, m, p and b [MM.mm.pp.bb].
+The table below provides a descriptive reference regarding package version numbering.
+
+```{list-table}
+:widths: 10 20 70
+:header-rows: 1
+
+*   - Digit
+    - Meaning
+    - Description
+*   - MM
+    - Major Revision
+    - This represent the two digit year of the release
+*   - mm
+    - Minor Revision
+    - Incremented when the new version has changed but not in a major way.
+      For example, some minor changes in the API or feature set or bug fixes.
+      Resets to 00 for any change to MM revisions.
+*   - pp
+    - Patch Revision
+    - Incremented for patch/bug fix releases from any Major or Minor releases.
+      Resets to 00 for any change to MM or mm revisions.
+*   - bb
+    - Build Revision
+    - Incremented for each release delivery build.
+      Resets to 01 for any change to MM, mm or pp revisions.
+```
+
+## Documentation Credits
+
+- [Sphinx](https://www.sphinx-doc.org/en/master/index.html) is used to generate this documentation
+- [Dark theme for Sphinx](https://github.com/MrDogeBro/sphinx_rtd_dark_mode) is used for dark mode.
+  Click on the icon at the bottom right of the window to toggle light/dark mode.
+- [Doxygen](https://doxygen.nl/) is used to extract APIs from source code
+- [Doxybook2](https://github.com/matusnovak/doxybook2) is used to convert Doxygen XML to markdown for sphinx
+
+```{toctree}
+:hidden:
+chapters/getting_started/getting_started.md
+chapters/release_notes/release_notes.md
+chapters/sbom/sbom.md
+chapters/driverlib/driverlib.md
+chapters/mcal/mcal.md
+chapters/kernel/kernel.md
+chapters/security/security.md
+chapters/benchmarks/benchmarks.md
+chapters/tools_and_utilities/tools_and_utilities.md
+chapters/developer_guides/developer_guides.md
+chapters/examples/examples.md
+chapters/solutions/solutions.md
+doxybook2-md-files/index_groups.md
+```

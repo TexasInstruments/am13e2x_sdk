@@ -1,0 +1,181 @@
+%%{
+    let common = system.getScript("/common");
+
+    let dataBase = {
+        signalNames            : [],
+        gpioNames              : [],
+        xbarNames              : [],
+        miscSignalNames        : [], // syncout, adcsoc etc
+        analogComps            : [], // comparator, pga etc (triangle shape)
+        interruptNames         : [],
+        connections            : [],
+        peripheralNames        : {},
+        peripheralDescription  : {},
+        peripheralExtraOptions : {},
+
+        // Notes for future addition:
+        //  - Add the signalNames in the format Peripheral_Signal (Eg:PWM0_SOCA). PeripheralNames are derived
+        //    based on this format and is used to group all signals from a peripheral (using clusters)
+        //  - Make sure consistent names are used for Signals across peripherals. This helps in avoiding
+        //    duplicate blocks in the graph (Eg: Avoid XBAR_INPUT1, and use INPUTXBAR1)
+
+        addSignal(signalName, description="") {
+            if(description)
+                this.signalNames.push(signalName + ' [label="' + signalName + '\\n(' + description + ')"]')
+            else
+                this.signalNames.push(signalName)
+        },
+
+        addGPIO(gpioName) {
+            this.gpioNames.push(gpioName)
+        },
+
+        addXBAR(xbarName, sysCfgName){
+            this.xbarNames.push(xbarName + ' [label="' + xbarName + '\\n(' + sysCfgName + ')"]')
+        },
+
+        addMiscSignal(signalName) {
+            this.miscSignalNames.push(signalName)
+        },
+
+        addAnalogComp(compName, displayName, pIn, nIn) {
+            this.analogComps.push(compName + ' [label="' + displayName + '" margin="0.1"]')
+            this.signalNames.push(compName)
+            if(pIn != "" && pIn != "None")
+                this.connections.push(pIn + " -> " + compName + ' [headlabel="P"]')
+            if(nIn != "" && nIn != "None")
+                this.connections.push(nIn + " -> " + compName + ' [headlabel="N"]')
+        },
+
+        addInterrupt(intName, description="") {
+            if(description)
+                this.interruptNames.push(intName + ' [label="' + intName + '\\n(' + description + ')"]')
+            else
+                this.interruptNames.push(intName)
+            this.signalNames.push(intName) // Adding to signalName to include inside peripheral group
+        },
+
+        // Multi source can be passed as list. Eg: {S1 S2 S3}
+        addConnection(src, dest, description="") {
+            if(description)
+                this.connections.push(src + ' -> ' + dest + ' [label="' + description + '"]')
+            else
+                this.connections.push(src + ' -> ' + dest)
+        },
+
+        addConnectionNonDirectional(src, dest, description="") {
+            if(description)
+                this.connections.push(src + ' -> ' + dest + ' [dir=none label="' + description + '"]')
+            else
+                this.connections.push(src + ' -> ' + dest + ' [dir=none]')
+        },
+
+        addPeripheralName(name, syscfgName, description="") {
+            this.peripheralNames[name] = syscfgName
+            if(description)
+                this.peripheralDescription[name] = description
+        },
+
+        forceSignalsToSameRank(peripheralName, signalList) {
+            if(!(peripheralName in this.peripheralExtraOptions)) {
+                this.peripheralExtraOptions[peripheralName] = ""
+            this.peripheralExtraOptions[peripheralName] += "{ rank=same; "  + signalList.join("; ") + "}\n" }
+        }
+    }
+
+    // Parse through all modules
+    for (let i in system.modules) {
+        let mod = system.modules[i]
+
+        // Get info from modules if available
+        if(mod.updateDotDataBase) {
+            mod.updateDotDataBase(mod, dataBase)
+        }
+
+        // Get syscfg names for pinmux peripherals
+        for(let inst of mod.$instances) {
+            if(inst.peripheral) {
+                let peripheral = inst.peripheral.$solution.peripheralName.replace("MCPWM","PWM")
+                dataBase.peripheralNames[peripheral] = inst.$name
+            }
+        }
+    }
+
+    // Get peripheral List from signal names
+    let peripheralList = []
+    for (let i of dataBase.signalNames) {
+        if(i.includes("_"))
+            if(i.startsWith("TIM")) // Special case fo TIM instances since it has _ in the instance name. Eg: TIMG4_0
+                peripheralList.push(i.split("_")[0] + "_" + i.split("_")[1])
+            else
+                peripheralList.push(i.split("_")[0])
+    }
+
+    // Remove duplicates
+    dataBase.gpioNames   = [...new Set(dataBase.gpioNames)]
+    dataBase.signalNames = [...new Set(dataBase.signalNames)]
+    peripheralList       = [...new Set(peripheralList)]
+
+%%}
+digraph {
+    graph [fontname = "helvetica"];
+    node  [fontname = "helvetica" margin="0.2"];
+    edge  [fontname = "helvetica" fontsize=10 labeldistance="1.5"];
+    graph [mclimit=50 rankdir=LR];
+
+        node [shape=cds style=filled fillcolor="#A0FFA0"];
+%   for (let i of dataBase.gpioNames) {
+            `i`
+%   }
+
+        node [shape=rectangle style=filled fillcolor="#FFA0A0"];
+%   for (let i of dataBase.xbarNames) {
+            `i`
+%   }
+
+        node [shape=oval style=filled fillcolor="#FFA0A0"];
+%   for (let i of dataBase.miscSignalNames) {
+            `i`
+%   }
+
+        node [shape=triangle style=filled orientation=-90 fillcolor="#A0A0FF"];
+%   for (let i of dataBase.analogComps) {
+            `i`
+%   }
+
+        node [shape=rectangle style=filled orientation=-90 fillcolor="#FFFFA0"];
+%   for (let i of dataBase.interruptNames) {
+            `i`
+%   }
+
+        node [shape=rectangle style=filled fillcolor="#A0A0FF"];
+%   for (let i of dataBase.signalNames) {
+            `i`
+%   }
+
+%   for(let i of dataBase.connections) {
+        `i`
+%   }
+
+%   // group all the signals from the same peripheral
+%   // the outer cluster (kept invisible) is used to add some space between adjacent clusters using margin
+%   for (let i of peripheralList) {
+%       let signals = dataBase.signalNames.filter(x => x.startsWith(i + "_"))
+%       // remove label if any
+%       signals = signals.map(x=>x.split(" [")[0])
+%       let label = i;
+%       let extraOptions = ""
+%       if(i in dataBase.peripheralNames) label += '\\n(' + dataBase.peripheralNames[i] + ')'
+%       if(i in dataBase.peripheralDescription) label += '\\n' + dataBase.peripheralDescription[i]
+%       if(i in dataBase.peripheralExtraOptions) extraOptions = dataBase.peripheralExtraOptions[i]
+        subgraph cluster_`i`_ {
+            margin=10 style=invis
+            subgraph cluster_`i` {
+                label = "`label`"
+                style=filled
+                `extraOptions`
+                `signals.join(" ")`
+            }
+        }
+%   }
+}

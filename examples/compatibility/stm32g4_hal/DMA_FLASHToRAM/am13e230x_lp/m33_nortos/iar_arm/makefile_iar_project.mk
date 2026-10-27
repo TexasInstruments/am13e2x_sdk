@@ -1,0 +1,20 @@
+
+export: stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm-export
+build: stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm-build
+clean: stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm-clean
+
+stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm-export: ## export
+	@echo exporting stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm
+	@$(MKDIR) $(IAR_WORKSPACE)/stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm
+	@$(COPY) examples/compatibility/stm32g4_hal/DMA_FLASHToRAM/am13e230x_lp/m33_nortos/iar_arm/stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm.ewd $(IAR_WORKSPACE)/stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm
+	@$(COPY) examples/compatibility/stm32g4_hal/DMA_FLASHToRAM/am13e230x_lp/m33_nortos/iar_arm/stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm.ewp $(IAR_WORKSPACE)/stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm
+	@$(COPY) examples/compatibility/stm32g4_hal/DMA_FLASHToRAM/am13e230x_lp/m33_nortos/iar_arm/stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm.ipcf $(IAR_WORKSPACE)/stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm
+	@$(COPY) examples/compatibility/stm32g4_hal/DMA_FLASHToRAM/am13e230x_lp/m33_nortos/iar_arm/SysConfig_Generated_Files.ipcf $(IAR_WORKSPACE)/stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm
+
+stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm-build: ## build
+	@$(IAR_CLI) $(IAR_WORKSPACE)/stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm/stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm.ewp -build Debug -varfile tools/iar/TI_AM13E230X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
+	@$(IAR_CLI) $(IAR_WORKSPACE)/stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm/stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm.ewp -build Release -varfile tools/iar/TI_AM13E230X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
+
+stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm-clean: ## clean
+	@$(IAR_CLI) $(IAR_WORKSPACE)/stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm/stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm.ewp -clean Debug -varfile tools/iar/TI_AM13E230X_SDK_IAR_VARS_$(OS_NAME).custom_argvars
+	@$(IAR_CLI) $(IAR_WORKSPACE)/stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm/stm32g4_hal_DMA_FLASHToRAM_am13e230x_lp_m33_nortos_iar_arm.ewp -clean Release -varfile tools/iar/TI_AM13E230X_SDK_IAR_VARS_$(OS_NAME).custom_argvars

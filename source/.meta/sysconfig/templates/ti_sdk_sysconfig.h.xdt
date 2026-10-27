@@ -1,0 +1,44 @@
+% let common = system.getScript("/common")
+% let socName = common.getSocName();
+% let hasDlConfig = false;
+% try {
+%     system.getScript(`/soc/${socName}/drivers`);
+%     hasDlConfig = true;
+% } catch (e) {
+%     hasDlConfig = false;
+% }
+%
+/* `common.getTag("AUTO_GENERATED_FILE_HEADER")` */
+%
+`common.getTag("LICENSE_TAG", "2026")`
+
+#ifndef TI_SDK_SYSCONFIG_H
+#define TI_SDK_SYSCONFIG_H
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#include "Std_Types.h"
+
+% if (hasDlConfig) {
+#include "ti_sdk_dl_config.h"
+% }
+#include "ti_sdk_hal_config.h"
+
+/* ========================================================================== */
+/*                 Public Functions                                           */
+/* ========================================================================== */
+
+/**
+ * \brief Initialize the SysConfig-generated board configuration.
+ *
+ * \return 0 on success, otherwise returns the first error code encountered
+ */
+sint32 SYSCFG_Init(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* TI_SDK_SYSCONFIG_H */

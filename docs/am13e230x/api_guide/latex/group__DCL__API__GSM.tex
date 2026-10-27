@@ -1,0 +1,199 @@
+\doxysubsection{DCL Gain Scheduler Module (GSM) Functions}
+\hypertarget{group__DCL__API__GSM}{}\label{group__DCL__API__GSM}\index{DCL Gain Scheduler Module (GSM) Functions@{DCL Gain Scheduler Module (GSM) Functions}}
+\doxysubsubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structDCL__GSM__SPS}{DCL\+\_\+\+GSM\+\_\+\+SPS}}
+\begin{DoxyCompactList}\small\item\em Defines \doxylink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM} shadow parameter set used for updating parameters. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__DCL__API__GSM_gaf220f6d190fef1898da2b3ad139fb3b2}\label{group__DCL__API__GSM_gaf220f6d190fef1898da2b3ad139fb3b2} 
+\#define {\bfseries GSM\+\_\+N}~8
+\begin{DoxyCompactList}\small\item\em Number of piecewise linear sections. \end{DoxyCompactList}\item 
+\Hypertarget{group__DCL__API__GSM_ga90e5466e02ac767e9f7795e5092c97ac}\label{group__DCL__API__GSM_ga90e5466e02ac767e9f7795e5092c97ac} 
+\#define {\bfseries GSM\+\_\+\+SPS\+\_\+\+DEFAULTS}~    \{\{1.\+0f, 1.\+0f, 1.\+0f, 1.\+0f, 1.\+0f, 1.\+0f, 1.\+0f, 1.\+0f\}, \{0.\+0f, 0.\+125f, 0.\+25f, 0.\+375f, 0.\+5f, 0.\+625f, 0.\+75f, 0.\+875f, 1.\+0f\}\}
+\begin{DoxyCompactList}\small\item\em Defines default values to initialize the \doxylink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM} shadow structure (GSM\+\_\+N=8) \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__DCL__API__GSM_ga189047256272c742f60a29e4f674e505}{GSM\+\_\+\+DEFAULTS}}
+\begin{DoxyCompactList}\small\item\em Defines default values for the GSM structure (GSM\+\_\+N=8) \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}\label{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9} 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+struct \{\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries m} \mbox{[}\mbox{\hyperlink{group__DCL__API__GSM_gaf220f6d190fef1898da2b3ad139fb3b2}{GSM\_N}}\mbox{]}\\
+\>\>{\em sector gain array }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries c} \mbox{[}\mbox{\hyperlink{group__DCL__API__GSM_gaf220f6d190fef1898da2b3ad139fb3b2}{GSM\_N}}+1\mbox{]}\\
+\>\>{\em sector offset array }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries h}\\
+\>\>{\em interval size }\\
+\>\mbox{\hyperlink{structDCL__GSM__SPS}{DCL\_GSM\_SPS}} \texorpdfstring{$\ast$}{*} {\bfseries sps}\\
+\>\>{\em Pointer to the shadow parameter set. }\\
+\>\mbox{\hyperlink{structDCL__CSS}{DCL\_CSS}} \texorpdfstring{$\ast$}{*} {\bfseries css}\\
+\>\>{\em Pointer to the common support structure. }\\
+\} {\bfseries DCL\_GSM}\\
+
+\end{tabbing}\begin{DoxyCompactList}\small\item\em Defines the TCM structure. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__GSM_ga0d90c22e7002c48b8adef1da788933b1}{DCL\+\_\+reset\+GSM}} (\mbox{\hyperlink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM}} \texorpdfstring{$\ast$}{*}gsm)
+\begin{DoxyCompactList}\small\item\em Resets the active GSM parameters to unity gain. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__GSM_ga4cc3e6abd14838c8b648a20ddef27127}{DCL\+\_\+force\+Update\+GSM}} (\mbox{\hyperlink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM}} \texorpdfstring{$\ast$}{*}gsm)
+\begin{DoxyCompactList}\small\item\em Loads the active GSM parameters from its SPS parameter without interrupt protection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__GSM_ga3789eba4134ff9093721b0d7a4a6880f}{DCL\+\_\+update\+GSMNo\+Check}} (\mbox{\hyperlink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM}} \texorpdfstring{$\ast$}{*}gsm)
+\begin{DoxyCompactList}\small\item\em Loads the active GSM parameters from its SPS parameter with interrupt protection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} bool \mbox{\hyperlink{group__DCL__API__GSM_ga9aec1e0f4c5d234c11a00e7a1419b090}{DCL\+\_\+update\+GSM}} (\mbox{\hyperlink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM}} \texorpdfstring{$\ast$}{*}gsm)
+\begin{DoxyCompactList}\small\item\em A conditional update based on the update flag. If the update status is set, the function will update PID parameter from its SPS parameter and clear the status flag on completion. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__GSM_gab542dacdb954dca8d7ce354a983d48f8}{DCL\+\_\+load\+GSMgains}} (\mbox{\hyperlink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM}} \texorpdfstring{$\ast$}{*}gsm)
+\begin{DoxyCompactList}\small\item\em Computes the shadow scheduler gains from the offset selection Active gains are unaffected until \doxylink{group__DCL__API__GSM_ga9aec1e0f4c5d234c11a00e7a1419b090}{DCL\+\_\+update\+GSM()} is called. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__GSM_ga11f193e9df31c7d3c49265c4953e7b52}{DCL\+\_\+load\+GSMoffsets}} (\mbox{\hyperlink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM}} \texorpdfstring{$\ast$}{*}gsm)
+\begin{DoxyCompactList}\small\item\em Computes the shadow scheduler offsets from the gain selection Active offsets are unaffected until \doxylink{group__DCL__API__GSM_ga9aec1e0f4c5d234c11a00e7a1419b090}{DCL\+\_\+update\+GSM()} is called. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga9423e77e1f4d74a5bf8a317ad62eaa6a}{\+\_\+\+DCL\+\_\+\+CRIT\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} \mbox{\hyperlink{group__DCL__API__GSM_gaafa59a5474736839d5498cce3fb5e969}{DCL\+\_\+run\+GSM}} (\mbox{\hyperlink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM}} \texorpdfstring{$\ast$}{*}gsm, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} x)
+\begin{DoxyCompactList}\small\item\em Runs the Gain Scheduler Module. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Defines the interface to the Gain Scheduler Module (GSM) 
+
+\doxysubsubsection{Macro Definition Documentation}
+\Hypertarget{group__DCL__API__GSM_ga189047256272c742f60a29e4f674e505}\index{DCL Gain Scheduler Module (GSM) Functions@{DCL Gain Scheduler Module (GSM) Functions}!GSM\_DEFAULTS@{GSM\_DEFAULTS}}
+\index{GSM\_DEFAULTS@{GSM\_DEFAULTS}!DCL Gain Scheduler Module (GSM) Functions@{DCL Gain Scheduler Module (GSM) Functions}}
+\doxysubsubsubsection{\texorpdfstring{GSM\_DEFAULTS}{GSM\_DEFAULTS}}
+{\footnotesize\ttfamily \label{group__DCL__API__GSM_ga189047256272c742f60a29e4f674e505} 
+\#define GSM\+\_\+\+DEFAULTS}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \{\{1.0f,\ 1.0f,\ 1.0f,\ 1.0f,\ 1.0f,\ 1.0f,\ 1.0f,\ 1.0f\},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \{0.0f,\ 0.125f,\ 0.25f,\ 0.375f,\ 0.5f,\ 0.625f,\ 0.75f,\ 0.875f,\ 1.0f\},\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 1.0f\ /\ \mbox{\hyperlink{group__DCL__API__GSM_gaf220f6d190fef1898da2b3ad139fb3b2}{GSM\_N}},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \&(DCL\_GSM\_SPS)\mbox{\hyperlink{group__DCL__API__GSM_ga90e5466e02ac767e9f7795e5092c97ac}{GSM\_SPS\_DEFAULTS}},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \&(DCL\_CSS)\mbox{\hyperlink{group__DCL__API__CSS_ga8cc8e449a418e8de122e088efce42306}{DCL\_CSS\_DEFAULTS}}\}}
+
+\end{DoxyCode}
+
+
+Defines default values for the GSM structure (GSM\+\_\+N=8) 
+
+
+
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__DCL__API__GSM_ga4cc3e6abd14838c8b648a20ddef27127}\index{DCL Gain Scheduler Module (GSM) Functions@{DCL Gain Scheduler Module (GSM) Functions}!DCL\_forceUpdateGSM@{DCL\_forceUpdateGSM}}
+\index{DCL\_forceUpdateGSM@{DCL\_forceUpdateGSM}!DCL Gain Scheduler Module (GSM) Functions@{DCL Gain Scheduler Module (GSM) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_forceUpdateGSM()}{DCL\_forceUpdateGSM()}}
+{\footnotesize\ttfamily \label{group__DCL__API__GSM_ga4cc3e6abd14838c8b648a20ddef27127} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+force\+Update\+GSM (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM}} \texorpdfstring{$\ast$}{*}}]{gsm}{}\end{DoxyParamCaption})}
+
+
+
+Loads the active GSM parameters from its SPS parameter without interrupt protection. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em gsm} & Pointer to the active \doxylink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM} controller structure \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__GSM_gab542dacdb954dca8d7ce354a983d48f8}\index{DCL Gain Scheduler Module (GSM) Functions@{DCL Gain Scheduler Module (GSM) Functions}!DCL\_loadGSMgains@{DCL\_loadGSMgains}}
+\index{DCL\_loadGSMgains@{DCL\_loadGSMgains}!DCL Gain Scheduler Module (GSM) Functions@{DCL Gain Scheduler Module (GSM) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_loadGSMgains()}{DCL\_loadGSMgains()}}
+{\footnotesize\ttfamily \label{group__DCL__API__GSM_gab542dacdb954dca8d7ce354a983d48f8} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+load\+GSMgains (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM}} \texorpdfstring{$\ast$}{*}}]{gsm}{}\end{DoxyParamCaption})}
+
+
+
+Computes the shadow scheduler gains from the offset selection Active gains are unaffected until \doxylink{group__DCL__API__GSM_ga9aec1e0f4c5d234c11a00e7a1419b090}{DCL\+\_\+update\+GSM()} is called. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em gsm} & Pointer to \doxylink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM} structure \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__GSM_ga11f193e9df31c7d3c49265c4953e7b52}\index{DCL Gain Scheduler Module (GSM) Functions@{DCL Gain Scheduler Module (GSM) Functions}!DCL\_loadGSMoffsets@{DCL\_loadGSMoffsets}}
+\index{DCL\_loadGSMoffsets@{DCL\_loadGSMoffsets}!DCL Gain Scheduler Module (GSM) Functions@{DCL Gain Scheduler Module (GSM) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_loadGSMoffsets()}{DCL\_loadGSMoffsets()}}
+{\footnotesize\ttfamily \label{group__DCL__API__GSM_ga11f193e9df31c7d3c49265c4953e7b52} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+load\+GSMoffsets (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM}} \texorpdfstring{$\ast$}{*}}]{gsm}{}\end{DoxyParamCaption})}
+
+
+
+Computes the shadow scheduler offsets from the gain selection Active offsets are unaffected until \doxylink{group__DCL__API__GSM_ga9aec1e0f4c5d234c11a00e7a1419b090}{DCL\+\_\+update\+GSM()} is called. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em gsm} & Pointer to \doxylink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM} structure \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__GSM_ga0d90c22e7002c48b8adef1da788933b1}\index{DCL Gain Scheduler Module (GSM) Functions@{DCL Gain Scheduler Module (GSM) Functions}!DCL\_resetGSM@{DCL\_resetGSM}}
+\index{DCL\_resetGSM@{DCL\_resetGSM}!DCL Gain Scheduler Module (GSM) Functions@{DCL Gain Scheduler Module (GSM) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_resetGSM()}{DCL\_resetGSM()}}
+{\footnotesize\ttfamily \label{group__DCL__API__GSM_ga0d90c22e7002c48b8adef1da788933b1} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+reset\+GSM (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM}} \texorpdfstring{$\ast$}{*}}]{gsm}{}\end{DoxyParamCaption})}
+
+
+
+Resets the active GSM parameters to unity gain. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em gsm} & Pointer to the active \doxylink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM} controller structure \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__GSM_gaafa59a5474736839d5498cce3fb5e969}\index{DCL Gain Scheduler Module (GSM) Functions@{DCL Gain Scheduler Module (GSM) Functions}!DCL\_runGSM@{DCL\_runGSM}}
+\index{DCL\_runGSM@{DCL\_runGSM}!DCL Gain Scheduler Module (GSM) Functions@{DCL Gain Scheduler Module (GSM) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_runGSM()}{DCL\_runGSM()}}
+{\footnotesize\ttfamily \label{group__DCL__API__GSM_gaafa59a5474736839d5498cce3fb5e969} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga9423e77e1f4d74a5bf8a317ad62eaa6a}{\+\_\+\+DCL\+\_\+\+CRIT\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} DCL\+\_\+run\+GSM (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM}} \texorpdfstring{$\ast$}{*}}]{gsm}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{x}{}\end{DoxyParamCaption})}
+
+
+
+Runs the Gain Scheduler Module. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em gsm} & Pointer to \doxylink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM} structure \\
+\hline
+\mbox{\texttt{ in}}  & {\em x} & Input \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Control effort 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__GSM_ga9aec1e0f4c5d234c11a00e7a1419b090}\index{DCL Gain Scheduler Module (GSM) Functions@{DCL Gain Scheduler Module (GSM) Functions}!DCL\_updateGSM@{DCL\_updateGSM}}
+\index{DCL\_updateGSM@{DCL\_updateGSM}!DCL Gain Scheduler Module (GSM) Functions@{DCL Gain Scheduler Module (GSM) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_updateGSM()}{DCL\_updateGSM()}}
+{\footnotesize\ttfamily \label{group__DCL__API__GSM_ga9aec1e0f4c5d234c11a00e7a1419b090} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} bool DCL\+\_\+update\+GSM (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM}} \texorpdfstring{$\ast$}{*}}]{gsm}{}\end{DoxyParamCaption})}
+
+
+
+A conditional update based on the update flag. If the update status is set, the function will update PID parameter from its SPS parameter and clear the status flag on completion. 
+
+\begin{DoxyNote}{Note}
+Note\+: Use \doxylink{group__DCL__API__CSS_ga967fb129e49b997769198570cc430744}{DCL\+\_\+set\+Update\+Status(gsm)} to set the update status.
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em gsm} & Pointer to the active \doxylink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM} controller structure \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\textquotesingle{}true\textquotesingle{} if an update is applied, otherwise \textquotesingle{}false\textquotesingle{} 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__GSM_ga3789eba4134ff9093721b0d7a4a6880f}\index{DCL Gain Scheduler Module (GSM) Functions@{DCL Gain Scheduler Module (GSM) Functions}!DCL\_updateGSMNoCheck@{DCL\_updateGSMNoCheck}}
+\index{DCL\_updateGSMNoCheck@{DCL\_updateGSMNoCheck}!DCL Gain Scheduler Module (GSM) Functions@{DCL Gain Scheduler Module (GSM) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_updateGSMNoCheck()}{DCL\_updateGSMNoCheck()}}
+{\footnotesize\ttfamily \label{group__DCL__API__GSM_ga3789eba4134ff9093721b0d7a4a6880f} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+update\+GSMNo\+Check (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM}} \texorpdfstring{$\ast$}{*}}]{gsm}{}\end{DoxyParamCaption})}
+
+
+
+Loads the active GSM parameters from its SPS parameter with interrupt protection. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em gsm} & Pointer to the active \doxylink{group__DCL__API__GSM_ga471bcf237443517456e8f87629bfaab9}{DCL\+\_\+\+GSM} controller structure \\
+\hline
+\end{DoxyParams}

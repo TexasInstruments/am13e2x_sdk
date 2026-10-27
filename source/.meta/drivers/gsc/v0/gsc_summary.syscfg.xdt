@@ -1,0 +1,184 @@
+%%{
+/*
+ * Copyright (c) 2026 Texas Instruments Incorporated - http://www.ti.com
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ *
+ * *  Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ * *  Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * *  Neither the name of Texas Instruments Incorporated nor the names of
+ *    its contributors may be used to endorse or promote products derived
+ *    from this software without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+ * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+ * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+ * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+/*
+ *  ======== gsc_summary.xdt ========
+ *  GSC Security Summary View
+ *  Shows privilege access state for all peripherals, SRAM pages, and flash.
+ */
+
+    let gscMod = system.modules["/drivers/gsc"];
+    if (!gscMod || !gscMod.$instances || gscMod.$instances.length == 0) return "";
+    let inst = gscMod.$instances[0];
+
+    /* Default-privileged peripherals (hardware reset = privileged) */
+    const defaultPrivileged = {
+        'DMA': true, 'SYSCTL': true, 'GSC': true, 'CRC': true, 'DEBUGSS': true
+    };
+
+    /* All peripheral instances with display names */
+    const peripherals = [
+        /* ANALOG */
+        { prop: 'privileged_adc0',        display: 'ADC 0',              group: 'Analog' },
+        { prop: 'privileged_adc1',        display: 'ADC 1',              group: 'Analog' },
+        { prop: 'privileged_adc2',        display: 'ADC 2',              group: 'Analog' },
+        { prop: 'privileged_pga0',        display: 'PGA 0',              group: 'Analog' },
+        { prop: 'privileged_pga1',        display: 'PGA 1',              group: 'Analog' },
+        { prop: 'privileged_pga2',        display: 'PGA 2',              group: 'Analog' },
+        { prop: 'privileged_cmpss0',      display: 'CMPSS 0',            group: 'Analog' },
+        { prop: 'privileged_cmpss1',      display: 'CMPSS 1',            group: 'Analog' },
+        { prop: 'privileged_cmpss2',      display: 'CMPSS 2',            group: 'Analog' },
+        { prop: 'privileged_cmpss3',      display: 'CMPSS 3',            group: 'Analog' },
+        /* COMMUNICATION */
+        { prop: 'privileged_s0u0',        display: 'UniComm S0U0',       group: 'Communication' },
+        { prop: 'privileged_s0u1',        display: 'UniComm S0U1',       group: 'Communication' },
+        { prop: 'privileged_s0u2',        display: 'UniComm S0U2',       group: 'Communication' },
+        { prop: 'privileged_s1u3',        display: 'UniComm S1U3',       group: 'Communication' },
+        { prop: 'privileged_s1u4',        display: 'UniComm S1U4',       group: 'Communication' },
+        { prop: 'privileged_s1u5',        display: 'UniComm S1U5',       group: 'Communication' },
+        { prop: 'privileged_s0_common',   display: 'UniComm S0 Common',  group: 'Communication' },
+        { prop: 'privileged_s1_common',   display: 'UniComm S1 Common',  group: 'Communication' },
+        { prop: 'privileged_mcan',        display: 'MCAN',               group: 'Communication' },
+        /* SYSTEM */
+        { prop: 'privileged_gpio0',       display: 'GPIO 0',             group: 'System' },
+        { prop: 'privileged_gpio1',       display: 'GPIO 1',             group: 'System' },
+        { prop: 'privileged_gpio2',       display: 'GPIO 2',             group: 'System' },
+        { prop: 'privileged_gpio3',       display: 'GPIO 3',             group: 'System' },
+        { prop: 'privileged_dma',         display: 'DMA',                group: 'System' },
+        { prop: 'privileged_sysctl',      display: 'System Control',     group: 'System' },
+        { prop: 'privileged_iomux',       display: 'IOMUX',              group: 'System' },
+        { prop: 'privileged_wuc',         display: 'WUC',                group: 'System' },
+        { prop: 'privileged_friregs',     display: 'FRI Registers',      group: 'System' },
+        { prop: 'privileged_memcfg',      display: 'Memory Config',      group: 'System' },
+        { prop: 'privileged_eam',         display: 'EAM',                group: 'System' },
+        { prop: 'privileged_epi',         display: 'EPI',                group: 'System' },
+        { prop: 'privileged_xbar',        display: 'XBAR',               group: 'System' },
+        /* TIMERS */
+        { prop: 'privileged_pwm0',        display: 'PWM 0',              group: 'Timers' },
+        { prop: 'privileged_pwm1',        display: 'PWM 1',              group: 'Timers' },
+        { prop: 'privileged_pwm2',        display: 'PWM 2',              group: 'Timers' },
+        { prop: 'privileged_pwm3',        display: 'PWM 3',              group: 'Timers' },
+        { prop: 'privileged_pwm4',        display: 'PWM 4',              group: 'Timers' },
+        { prop: 'privileged_ecap0',       display: 'ECAP 0',             group: 'Timers' },
+        { prop: 'privileged_ecap1',       display: 'ECAP 1',             group: 'Timers' },
+        { prop: 'privileged_eqep0',       display: 'EQEP 0',             group: 'Timers' },
+        { prop: 'privileged_eqep1',       display: 'EQEP 1',             group: 'Timers' },
+        { prop: 'privileged_eqep2',       display: 'EQEP 2',             group: 'Timers' },
+        { prop: 'privileged_timg4_0',     display: 'Timer G4_0',         group: 'Timers' },
+        { prop: 'privileged_timg12_0',    display: 'Timer G12_0',        group: 'Timers' },
+        { prop: 'privileged_wwdt',        display: 'Windowed Watchdog',  group: 'Timers' },
+        /* SECURITY */
+        { prop: 'privileged_crc',         display: 'CRC',                group: 'Security' },
+        { prop: 'privileged_aes',         display: 'AES',                group: 'Security' },
+        { prop: 'privileged_debugss',     display: 'Debug Subsystem',    group: 'Security' },
+        { prop: 'privileged_keystorectl', display: 'Keystore Control',   group: 'Security' },
+        { prop: 'privileged_gsc',         display: 'GSC',                group: 'Security' },
+        { prop: 'privileged_tinie',       display: 'TinyEngine NPU',     group: 'Security' },
+    ];
+
+    /* SRAM chunk names */
+    const sramChunks = ['512b0', '512b1', '1kb', '2kb', '4kb0', '4kb1', '4kb2'];
+    const sramChunkDisplay = ['512B (0x000-0x1FF)', '512B (0x200-0x3FF)', '1KB (0x400-0x7FF)',
+                              '2KB (0x800-0xFFF)', '4KB (0x1000-0x1FFF)', '4KB (0x2000-0x2FFF)', '4KB (0x3000-0x3FFF)'];
+%%}
+
+## GSC Security Summary
+
+### Peripheral Access Control (PPC)
+
+| Peripheral | Group | Access |
+| --- | --- | --- |
+% for (let p of peripherals) {
+%     let val = inst[p.prop];
+%     let status = val ? '🔒 Privileged' : '✅ Non-Privileged';
+| `p.display` | `p.group` | `status` |
+% }
+
+---
+
+### SRAM Privilege Control (SPC)
+
+| Page | Address Range | Chunk | Access |
+| --- | --- | --- | --- |
+% for (let page = 0; page < 8; page++) {
+%     let baseAddr = 0x20000000 + page * 0x4000;
+%     let endAddr  = baseAddr + 0x3FFF;
+%     let baseStr  = '0x' + baseAddr.toString(16).toUpperCase().padStart(8, '0');
+%     let endStr   = '0x' + endAddr.toString(16).toUpperCase().padStart(8, '0');
+%     for (let ci = 0; ci < sramChunks.length; ci++) {
+%         let chunkProp = 'p' + page + '_' + sramChunks[ci] + '_priv';
+%         let chunkVal  = inst[chunkProp];
+%         let chunkStatus = chunkVal ? '🔒 Privileged' : '✅ Non-Privileged';
+%         let pageLabel = (ci === 0) ? 'Page ' + page : '';
+%         let addrRange = (ci === 0) ? baseStr + ' - ' + endStr : '';
+| `pageLabel` | `addrRange` | `sramChunkDisplay[ci]` | `chunkStatus` |
+%     }
+% }
+
+---
+
+### Flash Write Protection (FPC)
+
+> Flash write protection registers are **R/W1S** (write-1-to-set, cleared only by reset).
+> The table below shows the **configured** protection state for this session.
+
+| Bank | Sector | Write-Erase Protection | Privileged Access |
+| --- | --- | --- | --- |
+% for (let s = 0; s < 32; s++) {
+%     let b0wep  = inst['bank_0_s' + s + '_wep']  ? '🔒 Protected' : '✅ Writable';
+%     let b1wep  = inst['bank_1_s' + s + '_wep']  ? '🔒 Protected' : '✅ Writable';
+%     let b0priv = inst['bank_0_s' + s + '_priv'] ? '🔒 Privileged' : '✅ Non-Privileged';
+%     let b1priv = inst['bank_1_s' + s + '_priv'] ? '🔒 Privileged' : '✅ Non-Privileged';
+| Bank 0 | Sector `s` (2KB) | `b0wep` | `b0priv` |
+| Bank 1 | Sector `s` (2KB) | `b1wep` | `b1priv` |
+% }
+
+---
+
+### Configuration Lock Status
+
+| Lock Item | Status |
+| --- | --- |
+% let lockItems = [
+%     { prop: 'lock_attribviol', display: 'Attribute Violation Config' },
+%     { prop: 'lock_ppc_attrib',        display: 'PPC Privilege Attributes' },
+%     { prop: 'lock_spc_attrib',        display: 'SPC Privilege Attributes' },
+%     { prop: 'lock_fpc_attrib',       display: 'FPC Privilege/WEP Attributes' },
+%     { prop: 'lock_vtor',             display: 'VTOR Register' },
+%     { prop: 'lock_dtb_muxsel',        display: 'DTB MUX Selection' },
+% ];
+% for (let item of lockItems) {
+%     let val = inst[item.prop] || false;
+%     let status = val ? '🔒 Locked' : '✅ Unlocked';
+| `item.display` | `status` |
+% }

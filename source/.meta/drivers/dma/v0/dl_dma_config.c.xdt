@@ -1,0 +1,201 @@
+%%{
+/*
+ * Copyright (c) 2018-2019, Texas Instruments Incorporated - http://www.ti.com
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ *
+ * *  Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ * *  Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * *  Neither the name of Texas Instruments Incorporated nor the names of
+ *    its contributors may be used to endorse or promote products derived
+ *    from this software without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+ * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+ * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+ * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ *
+ */
+
+/*
+ *  ======== DMA.Board.c.xdt ========
+ */
+
+    let DMA = args[0];
+    let content = args[1];
+
+    let ch_instances  = DMA.$instances;
+    let dma_instances = DMA.$static.dmaInstances.split(",")
+    let stat          = DMA.$static
+
+switch(content){
+    case "Call":
+        printCall();
+        break;
+    case "Reset":
+        printReset();
+        break;
+    case "Power":
+        printPower();
+        break;
+    case "GPIO":
+        printGPIO();
+        break;
+    case "Function":
+        printFunction();
+        break;
+    default:
+        /* do nothing */
+        return;
+        break;
+}
+%%}
+
+% function printCall(){
+%   for (let dma_inst of dma_instances) {
+    SYSCFG_DL_`dma_inst`_init();
+%   }
+% }
+%
+%
+% function printReset(){
+%   // Reset not needed for DMA
+% }
+% function printPower(){
+%   // Enable Power not needed for DMA
+% }
+%
+% function printGPIO(){
+%   // No need to initialize GPIOs
+% }
+%
+% /* Main Function */
+% function printFunction(){
+%   let ownedCollection = {};
+%   for (let inst of ch_instances) {
+%       let instName = inst.$name
+%       let extendedMode;
+%       let destIncrement;
+%       let srcIncrement;
+%       let srcWidth = inst.srcLength;
+%       let destWidth = inst.dstLength;
+%       switch(inst.addressMode){
+%           case "f2f":
+%               /* no change from defaults */
+%               extendedMode = "NORMAL";
+%               destIncrement = "UNCHANGED";
+%               srcIncrement = "UNCHANGED";
+%               break;
+%            case "f2b":
+%               extendedMode = "NORMAL";
+%               destIncrement = inst.dstIncDec;
+%               srcIncrement = "UNCHANGED";
+%               break;
+%            case "b2f":
+%               extendedMode = "NORMAL";
+%               destIncrement = "UNCHANGED";
+%               srcIncrement = inst.srcIncDec;
+%               break;
+%            case "b2b":
+%               extendedMode = "NORMAL";
+%               srcIncrement = inst.srcIncDec;
+%               destIncrement = inst.dstIncDec;
+%               break;
+%            case "gather":
+%               extendedMode = "FULL_CH_GATHER";
+%               srcIncrement = inst.srcIncDec;
+%               destIncrement = "UNCHANGED";
+%               break;
+%            case "fill":
+%               extendedMode = "FULL_CH_FILL";
+%               if(inst.fillIncrement !== "UNCHANGED"){
+%                   srcWidth = inst.fillIncAmount; // special case
+%               }
+%               srcIncrement = inst.fillIncrement;
+%               destIncrement = inst.dstIncDec;
+%               break;
+%            case "table":
+%                extendedMode = "FULL_CH_TABLE";
+%                srcIncrement = "INCREMENT";
+%                destIncrement = "INCREMENT"; // defined for completion but ignored in the mode
+%                break;
+%            default:
+%                throw "unrecognized address mode in template";
+%       }
+%       if(!srcIncrement.startsWith("DL_DMA_ADDR_"))  srcIncrement  = "DL_DMA_ADDR_" + srcIncrement
+%       if(!destIncrement.startsWith("DL_DMA_ADDR_")) destIncrement = "DL_DMA_ADDR_" + destIncrement
+%
+%       let trigger = ""
+%       if(inst.triggerType == "DL_DMA_TRIGGER_TYPE_EXTERNAL"){
+%           trigger = inst.triggerSelect
+%       } else {
+%           trigger = inst.triggerSelectInternal
+%       }
+%
+static const DL_DMA_Config g`instName`Config = {
+    .transferMode   = DL_DMA_`inst.transferMode`_TRANSFER_MODE,
+    .extendedMode   = DL_DMA_`extendedMode`_MODE,
+    .destIncrement  = `destIncrement`,
+    .srcIncrement   = `srcIncrement`,
+    .destWidth      = `destWidth`,
+    .srcWidth       = `srcWidth`,
+    .trigger        = `trigger`,
+    .triggerType    = `inst.triggerType`,
+};
+
+SYSCONFIG_WEAK void SYSCFG_DL_`instName`_init(void)
+{
+%       let dma_name = inst.dmaInstance
+%       if(inst.enableInterrupt) {
+    DL_DMA_clearInterruptStatus(`dma_name`, DL_DMA_INTERRUPT_CHANNEL`inst.channelID`);
+    DL_DMA_enableInterrupt(`dma_name`, DL_DMA_INTERRUPT_CHANNEL`inst.channelID`);
+%       }
+%       if(inst.configureTransferSize){
+    DL_DMA_setTransferSize(`dma_name`, `inst.channelID`, `inst.transferSize`);
+%       }
+%       if(inst.enableEarlyInterrupt) {
+    DL_DMA_clearInterruptStatus(`dma_name`, DL_DMA_FULL_CH_INTERRUPT_EARLY_CHANNEL`inst.channelID`);
+%       }
+    DL_DMA_initChannel(`dma_name`, `inst.channelID` , (DL_DMA_Config *) &g`instName`Config);
+%      if(inst.automaticEnable != "AUTOEN_DISABLE") {
+    DL_DMA_enableAutoEnable(`dma_name`, `inst.automaticEnable`, `inst.channelID`);
+%      }
+%       if(inst.enableEarlyInterrupt) {
+    DL_DMA_Full_Ch_setEarlyInterruptThreshold(`dma_name`, `inst.channelID`, DL_DMA_EARLY_INTERRUPT_THRESHOLD_`inst.earlyIntThresh`);
+    DL_DMA_enableInterrupt(`dma_name`, DL_DMA_FULL_CH_INTERRUPT_EARLY_CHANNEL`inst.channelID`);
+%       }
+}
+%   } //for (let i in ch_instances)
+%
+%   for (let dma_inst of dma_instances) {
+SYSCONFIG_WEAK void SYSCFG_DL_`dma_inst`_init(void){
+%       if(stat["enableBurst" + dma_inst]){
+    DL_DMA_setBurstSize(`dma_inst`, `stat["burstSize" + dma_inst]`);
+%       }
+%       if(stat["enableRoundRobin" + dma_inst]){
+    DL_DMA_enableRoundRobinPriority(`dma_inst`);
+%       }
+%
+%       for (let ch of ch_instances) {
+%           if (ch.dmaInstance == dma_inst) {
+    SYSCFG_DL_`ch.$name`_init();
+%           }
+%       }
+}
+%   }
+% } // printFunction()

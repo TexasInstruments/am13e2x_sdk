@@ -1,0 +1,82 @@
+% let common = system.getScript("/common")
+% let soc = system.getScript(`/soc/${common.getSocName()}/hal_drivers`);
+% let useGpioHal = soc.getHalPinmuxBackend() === "GPIO_HAL";
+% let keys = soc.getSysCfgModulesList();
+% let genUtils = system.getScript("/hal_drivers/templates/hal_config_gen_utils");
+% let genSection = (contentType, ...extraArgs) => genUtils.genSection(keys, "confighalc", contentType, ...extraArgs);
+% let genInitSection = (contentType, retValName) => genUtils.genInitSection(keys, "confighalc", contentType, retValName);
+%
+/* `common.getTag("AUTO_GENERATED_FILE_HEADER")` */
+%
+`common.getTag("LICENSE_TAG", "2026")`
+
+#include "ti_sdk_hal_config.h"
+
+/* ========================================================================== */
+/*                 Private Definitions and Macros                             */
+/* ========================================================================== */
+
+`genSection("HalCPrvMacro")`
+
+/* ========================================================================== */
+/*                 Private Typedefs                                           */
+/* ========================================================================== */
+
+`genSection("HalCPrvTypedef")`
+
+/* ========================================================================== */
+/*                 Private Function Prototype                                 */
+/* ========================================================================== */
+
+`genSection("HalCPrvFnxProto")`
+
+/* ========================================================================== */
+/*                 Public Variables                                           */
+/* ========================================================================== */
+
+% if (useGpioHal) {
+Gpio_Hal_InstanceType SYSCFG_HAL_Gpio_Instance;
+% }
+`genSection("HalCVarDecl")`
+
+/* ========================================================================== */
+/*                 Public Functions                                           */
+/* ========================================================================== */
+
+SYSCONFIG_WEAK sint32 SYSCFG_HAL_Init(void)
+{
+    /** Initialize all HAL modules */
+    sint32 retVal = 0;
+
+% if (useGpioHal) {
+    (void)Gpio_Hal_Init(&SYSCFG_HAL_Gpio_Instance, GPIO_BASE);
+
+% }
+    SYSCFG_HAL_PinMux_Init();
+
+`genInitSection("HalCInitFxnCall", "retVal")`
+
+    return retVal;
+}
+
+SYSCONFIG_WEAK void SYSCFG_HAL_PinMux_Init(void)
+{
+% if (useGpioHal) {
+    Gpio_Hal_PinConfigType pinConfig;
+% }
+`genSection("HalCPinmuxConfig")`
+}
+
+`genSection("HalCPubFxnDef")`
+
+/* ========================================================================== */
+/*                 Private Functions                                          */
+/* ========================================================================== */
+
+`genSection("HalCPrivFxnDef")`
+
+/* ========================================================================== */
+/*                 Private Callback Handlers                                  */
+/* ========================================================================== */
+
+`genSection("HalCPrivCallback")`

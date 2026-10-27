@@ -1,0 +1,579 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HDC3020 HAL API &mdash; AM13E230X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../_static/ti-logo.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Compiler specific types" href="group__COMPILER.html" />
+    <link rel="prev" title="BMI270 HAL API" href="group__BMI270__HAL.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            AM13E230X SDK User Guide v26.02.00
+              <img src="../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="group__BOARD__COMPONENTS.html">Board Components</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="group__TIDA010997.html">TIDA-010997</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="group__BMI270__HAL.html">BMI270 HAL API</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">HDC3020 HAL API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group__TIDA010997.html#detailed-description">Detailed Description</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="group__BOARD__COMPONENTS.html#detailed-description">Detailed Description</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="group__COMPILER.html">Compiler specific types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__DCL__API__MODULE.html">Digital Control Library (DCL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__DL__AM13E230X.html">Driverlib (AM13E230X) APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__HAL__AM13E230X.html">HAL (AM13E230X) API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__MATHLIB.html">MATHLIB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__UTILS.html">Utils API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_classes.html">Structures</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">AM13E230X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index_groups.html">API Guide</a></li>
+          <li class="breadcrumb-item"><a href="group__BOARD__COMPONENTS.html">Board Components</a></li>
+          <li class="breadcrumb-item"><a href="group__TIDA010997.html">TIDA-010997</a></li>
+      <li class="breadcrumb-item active">HDC3020 HAL API</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="hdc3020-hal-api">
+<h1>HDC3020 HAL API<a class="headerlink" href="#hdc3020-hal-api" title="Link to this heading"></a></h1>
+<p><strong>Module:</strong> <strong><a class="reference internal" href="group__BOARD__COMPONENTS.html"><span class="std std-doc">Board Components</span></a></strong> <strong>/</strong> <strong><a class="reference internal" href="group__TIDA010997.html"><span class="std std-doc">TIDA-010997</span></a></strong></p>
+<p>HDC3020 Temperature/Humidity sensor driver.  <a class="reference internal" href="#detailed-description"><span class="xref myst">More…</span></a></p>
+<section id="structures">
+<h2>Structures<a class="headerlink" href="#structures" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>struct</p></td>
+<td><p><strong><a class="reference internal" href="structHdc3020__Hal__InitParamsType.html"><span class="std std-doc">Hdc3020_Hal_InitParamsType</span></a></strong> <br>HDC3020 initialization parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p>struct</p></td>
+<td><p><strong><a class="reference internal" href="structHdc3020__Hal__DataType.html"><span class="std std-doc">Hdc3020_Hal_DataType</span></a></strong> <br>HDC3020 measurement data structure.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="types">
+<h2>Types<a class="headerlink" href="#types" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-hdc3020-hal-lowpowermodetype"><span class="std std-ref">Hdc3020_Hal_LowPowerModeType</span></a></strong> { HDC3020_HAL_LPM_0 = 0U, HDC3020_HAL_LPM_1, HDC3020_HAL_LPM_2, HDC3020_HAL_LPM_3, HDC3020_HAL_LPM_MAX}<br>HDC3020 low power modes.</p></td>
+</tr>
+<tr class="row-odd"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-hdc3020-hal-measurementratetype"><span class="std std-ref">Hdc3020_Hal_MeasurementRateType</span></a></strong> { HDC3020_HAL_RATE_0_5HZ = 0U, HDC3020_HAL_RATE_1HZ, HDC3020_HAL_RATE_2HZ, HDC3020_HAL_RATE_4HZ, HDC3020_HAL_RATE_10HZ, HDC3020_HAL_RATE_MAX}<br>HDC3020 measurement rates for auto measurement mode.</p></td>
+</tr>
+<tr class="row-even"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-hdc3020-hal-measurementmodetype"><span class="std std-ref">Hdc3020_Hal_MeasurementModeType</span></a></strong> { HDC3020_HAL_MODE_TRIGGER_ON_DEMAND = 0U, HDC3020_HAL_MODE_AUTO_MEASUREMENT}<br>HDC3020 measurement modes.</p></td>
+</tr>
+<tr class="row-odd"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-hdc3020-hal-sensortype"><span class="std std-ref">Hdc3020_Hal_SensorType</span></a></strong> { HDC3020_HAL_SENSOR_BOTH = 0U, HDC3020_HAL_SENSOR_TEMPERATURE, HDC3020_HAL_SENSOR_HUMIDITY}<br>HDC3020 sensor type selection.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-hdc3020-hal-init"><span class="std std-ref">Hdc3020_Hal_Init</span></a></strong>(const <a class="reference internal" href="structHdc3020__Hal__InitParamsType.html"><span class="std std-doc">Hdc3020_Hal_InitParamsType</span></a> * paramsPtr)<br>Initialize the HDC3020 sensor.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-hdc3020-hal-reset"><span class="std std-ref">Hdc3020_Hal_Reset</span></a></strong>(void )<br>Perform a soft reset of the HDC3020 sensor.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-hdc3020-hal-getdata"><span class="std std-ref">Hdc3020_Hal_GetData</span></a></strong>(<a class="reference internal" href="structHdc3020__Hal__DataType.html"><span class="std std-doc">Hdc3020_Hal_DataType</span></a> * dataPtr, <a class="reference internal" href="#enum-hdc3020-hal-sensortype"><span class="std std-ref">Hdc3020_Hal_SensorType</span></a> sensorType)<br>Get data from the selected sensor(s)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-hdc3020-hal-triggermeasurement"><span class="std std-ref">Hdc3020_Hal_TriggerMeasurement</span></a></strong>(<a class="reference internal" href="#enum-hdc3020-hal-lowpowermodetype"><span class="std std-ref">Hdc3020_Hal_LowPowerModeType</span></a> lowPowerMode)<br>Trigger a single measurement.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-hdc3020-hal-awaitdataready"><span class="std std-ref">Hdc3020_Hal_AwaitDataReady</span></a></strong>(void )<br>Wait for measurement conversion to complete.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-hdc3020-hal-setmode"><span class="std std-ref">Hdc3020_Hal_SetMode</span></a></strong>(<a class="reference internal" href="#enum-hdc3020-hal-measurementmodetype"><span class="std std-ref">Hdc3020_Hal_MeasurementModeType</span></a> mode, <a class="reference internal" href="#enum-hdc3020-hal-lowpowermodetype"><span class="std std-ref">Hdc3020_Hal_LowPowerModeType</span></a> lowPowerMode, <a class="reference internal" href="#enum-hdc3020-hal-measurementratetype"><span class="std std-ref">Hdc3020_Hal_MeasurementRateType</span></a> rate)<br>Set measurement mode for HDC3020.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-hdc3020-hal-calculatecrc"><span class="std std-ref">Hdc3020_Hal_CalculateCrc</span></a></strong>(const <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a> * dataPtr, <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a> length)<br>Calculate CRC-8 checksum for HDC3020 communication.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-hdc3020-hal-waitfortransfercomplete"><span class="std std-ref">Hdc3020_Hal_WaitForTransferComplete</span></a></strong>(<a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a> timeoutMs)<br>Wait for I2C transfer to complete.</p></td>
+</tr>
+<tr class="row-even"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-hdc3020-hal-signaltransfercomplete"><span class="std std-ref">Hdc3020_Hal_SignalTransferComplete</span></a></strong>(<a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a> errorMask)<br>Signal that an I2C transfer has completed.</p></td>
+</tr>
+<tr class="row-odd"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-hdc3020-hal-delayms"><span class="std std-ref">Hdc3020_Hal_DelayMs</span></a></strong>(<a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a> delayMs)<br>Millisecond delay.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="defines">
+<h2>Defines<a class="headerlink" href="#defines" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-hdc3020-hal-error-none"><span class="std std-ref">HDC3020_HAL_ERROR_NONE</span></a></strong> <br>No error - operation successful.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-hdc3020-hal-error-i2c"><span class="std std-ref">HDC3020_HAL_ERROR_I2C</span></a></strong> <br>I2C communication error.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-hdc3020-hal-error-crc"><span class="std std-ref">HDC3020_HAL_ERROR_CRC</span></a></strong> <br>CRC verification failed.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-hdc3020-hal-error-invalid-data"><span class="std std-ref">HDC3020_HAL_ERROR_INVALID_DATA</span></a></strong> <br>Invalid measurement data.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-hdc3020-hal-error-invalid-params"><span class="std std-ref">HDC3020_HAL_ERROR_INVALID_PARAMS</span></a></strong> <br>Invalid parameters passed to function.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="detailed-description">
+<h2>Detailed Description<a class="headerlink" href="#detailed-description" title="Link to this heading"></a></h2>
+<p>HDC3020 Temperature/Humidity sensor driver.</p>
+<p>This module provides drivers for the HDC3020 sensor, connected via I2C.</p>
+</section>
+<section id="types-documentation">
+<h2>Types Documentation<a class="headerlink" href="#types-documentation" title="Link to this heading"></a></h2>
+<section id="enum-hdc3020-hal-lowpowermodetype">
+<h3>enum Hdc3020_Hal_LowPowerModeType<a class="headerlink" href="#enum-hdc3020-hal-lowpowermodetype" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HDC3020_HAL_LPM_0</p></td>
+<td><p>0U</p></td>
+<td><p>Lowest noise, ~12.5ms conversion</p></td>
+</tr>
+<tr class="row-odd"><td><p>HDC3020_HAL_LPM_1</p></td>
+<td><p></p></td>
+<td><p>~7.5ms conversion</p></td>
+</tr>
+<tr class="row-even"><td><p>HDC3020_HAL_LPM_2</p></td>
+<td><p></p></td>
+<td><p>~5.0ms conversion</p></td>
+</tr>
+<tr class="row-odd"><td><p>HDC3020_HAL_LPM_3</p></td>
+<td><p></p></td>
+<td><p>Lowest power, ~3.7ms conversion</p></td>
+</tr>
+<tr class="row-even"><td><p>HDC3020_HAL_LPM_MAX</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p>HDC3020 low power modes.</p>
+<p>Lower power modes reduce accuracy but decrease conversion time.</p>
+</section>
+<section id="enum-hdc3020-hal-measurementratetype">
+<h3>enum Hdc3020_Hal_MeasurementRateType<a class="headerlink" href="#enum-hdc3020-hal-measurementratetype" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HDC3020_HAL_RATE_0_5HZ</p></td>
+<td><p>0U</p></td>
+<td><p>0.5 measurements per second</p></td>
+</tr>
+<tr class="row-odd"><td><p>HDC3020_HAL_RATE_1HZ</p></td>
+<td><p></p></td>
+<td><p>1 measurement per second</p></td>
+</tr>
+<tr class="row-even"><td><p>HDC3020_HAL_RATE_2HZ</p></td>
+<td><p></p></td>
+<td><p>2 measurements per second</p></td>
+</tr>
+<tr class="row-odd"><td><p>HDC3020_HAL_RATE_4HZ</p></td>
+<td><p></p></td>
+<td><p>4 measurements per second</p></td>
+</tr>
+<tr class="row-even"><td><p>HDC3020_HAL_RATE_10HZ</p></td>
+<td><p></p></td>
+<td><p>10 measurements per second</p></td>
+</tr>
+<tr class="row-odd"><td><p>HDC3020_HAL_RATE_MAX</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p>HDC3020 measurement rates for auto measurement mode.</p>
+</section>
+<section id="enum-hdc3020-hal-measurementmodetype">
+<h3>enum Hdc3020_Hal_MeasurementModeType<a class="headerlink" href="#enum-hdc3020-hal-measurementmodetype" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HDC3020_HAL_MODE_TRIGGER_ON_DEMAND</p></td>
+<td><p>0U</p></td>
+<td><p>Single measurement on command</p></td>
+</tr>
+<tr class="row-odd"><td><p>HDC3020_HAL_MODE_AUTO_MEASUREMENT</p></td>
+<td><p></p></td>
+<td><p>Continuous measurements at specified rate</p></td>
+</tr>
+</tbody>
+</table>
+<p>HDC3020 measurement modes.</p>
+</section>
+<section id="enum-hdc3020-hal-sensortype">
+<h3>enum Hdc3020_Hal_SensorType<a class="headerlink" href="#enum-hdc3020-hal-sensortype" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HDC3020_HAL_SENSOR_BOTH</p></td>
+<td><p>0U</p></td>
+<td><p>Both temperature and humidity sensors</p></td>
+</tr>
+<tr class="row-odd"><td><p>HDC3020_HAL_SENSOR_TEMPERATURE</p></td>
+<td><p></p></td>
+<td><p>Temperature sensor only</p></td>
+</tr>
+<tr class="row-even"><td><p>HDC3020_HAL_SENSOR_HUMIDITY</p></td>
+<td><p></p></td>
+<td><p>Humidity sensor only</p></td>
+</tr>
+</tbody>
+</table>
+<p>HDC3020 sensor type selection.</p>
+<p>Specifies which sensor(s) to read data from.</p>
+</section>
+</section>
+<section id="functions-documentation">
+<h2>Functions Documentation<a class="headerlink" href="#functions-documentation" title="Link to this heading"></a></h2>
+<section id="function-hdc3020-hal-init">
+<h3>function Hdc3020_Hal_Init<a class="headerlink" href="#function-hdc3020-hal-init" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Hdc3020_Hal_Init</span><span class="p">(</span>
+    <span class="n">const</span> <span class="n">Hdc3020_Hal_InitParamsType</span> <span class="o">*</span> <span class="n">paramsPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Initialize the HDC3020 sensor.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>paramsPtr</strong> Pointer to initialization parameters</p></li>
+</ul>
+<p><strong>Return</strong>: HDC3020_HAL_ERROR_NONE on success, non-zero error code on failure</p>
+<p>Stores the configuration, performs a soft reset, and sets the measurement mode.</p>
+</section>
+<section id="function-hdc3020-hal-reset">
+<h3>function Hdc3020_Hal_Reset<a class="headerlink" href="#function-hdc3020-hal-reset" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Hdc3020_Hal_Reset</span><span class="p">(</span>
+    <span class="n">void</span> 
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Perform a soft reset of the HDC3020 sensor.</p>
+<p><strong>Return</strong>: HDC3020_HAL_ERROR_NONE on success, non-zero error code on failure</p>
+</section>
+<section id="function-hdc3020-hal-getdata">
+<h3>function Hdc3020_Hal_GetData<a class="headerlink" href="#function-hdc3020-hal-getdata" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Hdc3020_Hal_GetData</span><span class="p">(</span>
+    <span class="n">Hdc3020_Hal_DataType</span> <span class="o">*</span> <span class="n">dataPtr</span><span class="p">,</span>
+    <span class="n">Hdc3020_Hal_SensorType</span> <span class="n">sensorType</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Get data from the selected sensor(s)</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>dataPtr</strong> Pointer to data structure to store the readings</p></li>
+<li><p><strong>sensorType</strong> Which sensor to read (temperature, humidity, or both)</p></li>
+</ul>
+<p><strong>Return</strong>: HDC3020_HAL_ERROR_NONE on success, non-zero error code on failure</p>
+<p>In trigger-on-demand mode, this function will trigger a measurement and wait for conversion before reading data. In auto measurement mode, it reads the latest available measurement.</p>
+</section>
+<section id="function-hdc3020-hal-triggermeasurement">
+<h3>function Hdc3020_Hal_TriggerMeasurement<a class="headerlink" href="#function-hdc3020-hal-triggermeasurement" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Hdc3020_Hal_TriggerMeasurement</span><span class="p">(</span>
+    <span class="n">Hdc3020_Hal_LowPowerModeType</span> <span class="n">lowPowerMode</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Trigger a single measurement.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>lowPowerMode</strong> Low power mode to use for the measurement</p></li>
+</ul>
+<p><strong>Return</strong>: HDC3020_HAL_ERROR_NONE on success, non-zero error code on failure</p>
+<p>If in auto measurement mode, this function will exit auto mode first. After triggering, the caller should wait for conversion to complete before reading data.</p>
+</section>
+<section id="function-hdc3020-hal-awaitdataready">
+<h3>function Hdc3020_Hal_AwaitDataReady<a class="headerlink" href="#function-hdc3020-hal-awaitdataready" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Hdc3020_Hal_AwaitDataReady</span><span class="p">(</span>
+    <span class="n">void</span> 
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Wait for measurement conversion to complete.</p>
+<p><strong>Return</strong>: HDC3020_HAL_ERROR_NONE on success</p>
+<p>Delays for the conversion time corresponding to the currently configured low power mode.</p>
+</section>
+<section id="function-hdc3020-hal-setmode">
+<h3>function Hdc3020_Hal_SetMode<a class="headerlink" href="#function-hdc3020-hal-setmode" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Hdc3020_Hal_SetMode</span><span class="p">(</span>
+    <span class="n">Hdc3020_Hal_MeasurementModeType</span> <span class="n">mode</span><span class="p">,</span>
+    <span class="n">Hdc3020_Hal_LowPowerModeType</span> <span class="n">lowPowerMode</span><span class="p">,</span>
+    <span class="n">Hdc3020_Hal_MeasurementRateType</span> <span class="n">rate</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Set measurement mode for HDC3020.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>mode</strong> Measurement mode (trigger-on-demand or auto)</p></li>
+<li><p><strong>lowPowerMode</strong> Low power mode setting</p></li>
+<li><p><strong>rate</strong> Measurement rate (only used in auto mode)</p></li>
+</ul>
+<p><strong>Return</strong>: HDC3020_HAL_ERROR_NONE on success, non-zero error code on failure</p>
+</section>
+<section id="function-hdc3020-hal-calculatecrc">
+<h3>function Hdc3020_Hal_CalculateCrc<a class="headerlink" href="#function-hdc3020-hal-calculatecrc" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">uint8</span> <span class="n">Hdc3020_Hal_CalculateCrc</span><span class="p">(</span>
+    <span class="n">const</span> <span class="n">uint8</span> <span class="o">*</span> <span class="n">dataPtr</span><span class="p">,</span>
+    <span class="n">uint8</span> <span class="n">length</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Calculate CRC-8 checksum for HDC3020 communication.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>dataPtr</strong> Pointer to data bytes</p></li>
+<li><p><strong>length</strong> Number of bytes</p></li>
+</ul>
+<p><strong>Return</strong>: Calculated CRC value</p>
+</section>
+<section id="function-hdc3020-hal-waitfortransfercomplete">
+<h3>function Hdc3020_Hal_WaitForTransferComplete<a class="headerlink" href="#function-hdc3020-hal-waitfortransfercomplete" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Hdc3020_Hal_WaitForTransferComplete</span><span class="p">(</span>
+    <span class="n">uint32</span> <span class="n">timeoutMs</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Wait for I2C transfer to complete.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>timeoutMs</strong> Timeout in milliseconds</p></li>
+</ul>
+<p><strong>Return</strong>: HDC3020_HAL_ERROR_NONE on success, non-zero error code on failure</p>
+<p>Weak function that can be overridden for RTOS integration. Default implementation busy-waits with 1ms polling interval.</p>
+</section>
+<section id="function-hdc3020-hal-signaltransfercomplete">
+<h3>function Hdc3020_Hal_SignalTransferComplete<a class="headerlink" href="#function-hdc3020-hal-signaltransfercomplete" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">Hdc3020_Hal_SignalTransferComplete</span><span class="p">(</span>
+    <span class="n">uint32</span> <span class="n">errorMask</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Signal that an I2C transfer has completed.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>errorMask</strong> Error bit mask (0 = no error)</p></li>
+</ul>
+<p>Weak function that can be overridden for RTOS integration. Called from the I2C transfer complete or error callback.</p>
+</section>
+<section id="function-hdc3020-hal-delayms">
+<h3>function Hdc3020_Hal_DelayMs<a class="headerlink" href="#function-hdc3020-hal-delayms" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">Hdc3020_Hal_DelayMs</span><span class="p">(</span>
+    <span class="n">uint32</span> <span class="n">delayMs</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Millisecond delay.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>delayMs</strong> Delay duration in milliseconds</p></li>
+</ul>
+<p>Weak function that can be overridden for RTOS integration. Default implementation uses TIDA010997_HAL_CFG_DELAY_MS().</p>
+</section>
+</section>
+<section id="macros-documentation">
+<h2>Macros Documentation<a class="headerlink" href="#macros-documentation" title="Link to this heading"></a></h2>
+<section id="define-hdc3020-hal-error-none">
+<h3>define HDC3020_HAL_ERROR_NONE<a class="headerlink" href="#define-hdc3020-hal-error-none" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define HDC3020_HAL_ERROR_NONE (0)</span>
+</pre></div>
+</div>
+<p>No error - operation successful.</p>
+</section>
+<section id="define-hdc3020-hal-error-i2c">
+<h3>define HDC3020_HAL_ERROR_I2C<a class="headerlink" href="#define-hdc3020-hal-error-i2c" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define HDC3020_HAL_ERROR_I2C (1)</span>
+</pre></div>
+</div>
+<p>I2C communication error.</p>
+</section>
+<section id="define-hdc3020-hal-error-crc">
+<h3>define HDC3020_HAL_ERROR_CRC<a class="headerlink" href="#define-hdc3020-hal-error-crc" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define HDC3020_HAL_ERROR_CRC (2)</span>
+</pre></div>
+</div>
+<p>CRC verification failed.</p>
+</section>
+<section id="define-hdc3020-hal-error-invalid-data">
+<h3>define HDC3020_HAL_ERROR_INVALID_DATA<a class="headerlink" href="#define-hdc3020-hal-error-invalid-data" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define HDC3020_HAL_ERROR_INVALID_DATA (3)</span>
+</pre></div>
+</div>
+<p>Invalid measurement data.</p>
+</section>
+<section id="define-hdc3020-hal-error-invalid-params">
+<h3>define HDC3020_HAL_ERROR_INVALID_PARAMS<a class="headerlink" href="#define-hdc3020-hal-error-invalid-params" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define HDC3020_HAL_ERROR_INVALID_PARAMS (4)</span>
+</pre></div>
+</div>
+<p>Invalid parameters passed to function.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="group__BMI270__HAL.html" class="btn btn-neutral float-left" title="BMI270 HAL API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="group__COMPILER.html" class="btn btn-neutral float-right" title="Compiler specific types" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

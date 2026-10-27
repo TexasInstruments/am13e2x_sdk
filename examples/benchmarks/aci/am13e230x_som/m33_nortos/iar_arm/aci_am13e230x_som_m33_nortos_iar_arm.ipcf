@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- IAR Project Connection File -->
+
+<iarProjectConnection version="1.2" name="aci_am13e230x_som_m33_nortos_iar_arm" oneShot="true"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="IarProjectConnection_1.2.xsd">
+
+    <device>
+        <name>AM13E23019</name>
+    </device>
+
+    <asmIncludePath>
+        <path>$PROJ_DIR$</path>
+    </asmIncludePath>
+
+    <includePath>
+        <path>$PROJ_DIR$</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/compiler/m33_iar_arm</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/device/am13e230x/include</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/device/am13e230x/include/hw</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/device_support/include</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/arch/include</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/arch/m33/include</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/arch_cfg</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/arch_cfg/m33</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/cmsis/Core/Include</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/cmsis/DSP/Include</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/driverlib/am13e230x</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/utils/log/include</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/utils_cfg</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/source/mathlib/fastrts</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/am13e230x_som/m33_nortos</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/am13e230x_som</path>
+        <path>$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/</path>
+    </includePath>
+
+    <defines>
+    </defines>
+
+    <extraOptions>
+        <args>
+            <arg>--debug</arg>
+            <arg>--warnings_are_errors</arg>
+            <arg>--thumb</arg>
+            <arg>--aapcs=vfp</arg>
+            <arg>--diag_warning=Pe186</arg>
+            <arg>--diag_suppress=Pe111</arg>
+            <arg>--cdecp 0</arg>
+        </args>
+    </extraOptions>
+
+    <linkerFile>
+        <override>true</override>
+        <path>$PROJ_DIR$/linker_m33_iar_arm.icf</path>
+    </linkerFile>
+
+    <linkerExtraOptions>
+        <args>
+            <arg>--redirect __write=__write_buffered</arg>
+            <arg>-L$PROJ_DIR$</arg>
+            <arg>-L$TI_AM13E230X_SDK_INSTALL_DIR$</arg>
+            <arg>-L$TI_AM13E230X_SDK_INSTALL_DIR$/build/am13e230x/lib/$CONFIG_NAME$</arg>
+            <arg>libti_sdk_cfg_default_m33_iar_arm.a</arg>
+            <arg>libarch_ti_sdk_cfg_default_m33_iar_arm.a</arg>
+            <arg>libCMSISDSP_m33_iar_arm.a</arg>
+            <arg>libdriverlib_ti_sdk_cfg_default_m33_iar_arm.a</arg>
+            <arg>libutils_nortos_ti_sdk_cfg_default_m33_iar_arm.a</arg>
+            <arg>libam13e230x_m33_iar_arm.a</arg>
+        </args>
+    </linkerExtraOptions>
+
+    <heaps>
+        <heap> <!-- If omitted, id="0" -->
+            <size>0</size>
+        </heap>
+        <heap id="1">
+            <size>0</size>
+        </heap>
+    </heaps>
+
+    <stacks>
+        <stack> <!-- If omitted, id="0" -->
+            <size>512</size>
+        </stack>
+    </stacks>
+
+    <customBuildTools>
+        <customBuildTool atRoot="true" name="SysConfig"> <!-- Custom build tool for entire project-->
+            <fileExtensions>.syscfg</fileExtensions>
+            <command>$TI_AM13E230X_SYSCONFIG_CLI_CMD$ -o $PROJ_DIR$ -s "$TI_AM13E230X_SDK_INSTALL_DIR$/.metadata/product.json" --compiler iar $FILE_PATH$</command>
+            <output>
+                <path>SysConfig_Generated_Files.ipcf</path>
+            </output>
+            <hasPrio>true</hasPrio> <!-- true: run this tool before all other tools-->
+        </customBuildTool>
+    </customBuildTools>
+
+    <files>
+        <path copyTo="$PROJ_DIR$/aci_main.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/aci_main.c</path>
+        <path copyTo="$PROJ_DIR$/aci_const.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/aci_const.c</path>
+        <path copyTo="$PROJ_DIR$/aci_fe_const.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/aci_fe_const.c</path>
+        <path copyTo="$PROJ_DIR$/aci_se_const.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/aci_se_const.c</path>
+        <path copyTo="$PROJ_DIR$/aci_main.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/aci_main.h</path>
+        <path copyTo="$PROJ_DIR$/aci.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/aci.h</path>
+        <path copyTo="$PROJ_DIR$/aci_const.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/aci_const.h</path>
+        <path copyTo="$PROJ_DIR$/aci_fe.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/aci_fe.h</path>
+        <path copyTo="$PROJ_DIR$/aci_fe_const.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/aci_fe_const.h</path>
+        <path copyTo="$PROJ_DIR$/aci_se.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/aci_se.h</path>
+        <path copyTo="$PROJ_DIR$/aci_se_const.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/aci_se_const.h</path>
+        <path copyTo="$PROJ_DIR$/clarke.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/clarke.h</path>
+        <path copyTo="$PROJ_DIR$/iclarke.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/iclarke.h</path>
+        <path copyTo="$PROJ_DIR$/park.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/park.h</path>
+        <path copyTo="$PROJ_DIR$/ipark.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/ipark.h</path>
+        <path copyTo="$PROJ_DIR$/pid_reg3.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/pid_reg3.h</path>
+        <path copyTo="$PROJ_DIR$/svgen.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/svgen.h</path>
+        <path copyTo="$PROJ_DIR$/parameter.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/parameter.h</path>
+        <path copyTo="$PROJ_DIR$/IQmathLib.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/IQmathLib.h</path>
+
+
+        <path copyTo="$PROJ_DIR$/example.syscfg">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/benchmarks/aci/am13e230x_som/m33_nortos/example.syscfg</path>
+
+        <path copyTo="$PROJ_DIR$/linker_m33_iar_arm.icf">$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/linker_m33_iar_arm.icf</path>
+    </files>
+</iarProjectConnection>

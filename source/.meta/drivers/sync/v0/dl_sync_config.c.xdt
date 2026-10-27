@@ -1,0 +1,56 @@
+%%{
+    let SYNC = args[0];
+    let content = args[1];
+
+    let stat = SYNC.$static;
+
+    switch(content){
+        case "Call":
+            printCall();
+            break;
+        case "Reset":
+            printReset();
+            break;
+        case "Power":
+            printPower();
+            break;
+        case "Pinmux":
+            printPinmux();
+            break;
+        case "Function":
+            printFunction();
+            break;
+        default:
+            /* do nothing */
+            return;
+            break;
+    }
+%%}
+% function printCall(){
+	SYSCFG_DL_SYNC_init();
+% }
+% function printReset(){
+% }
+% function printPower(){
+% }
+% function printPinmux(){
+% }
+% function printFunction(){
+SYSCONFIG_WEAK void	SYSCFG_DL_SYNC_init()
+{
+    DL_XBAR_setExtSyncOutSource(`stat.extSyncOutsource`);
+%   if(stat.adcSocASources.length > 0) {
+    DL_XBAR_setExtADCSOCASource(`stat.adcSocASources.join(" | ")`);
+%   }
+%   if(stat.adcSocBSources.length > 0) {
+    DL_XBAR_setExtADCSOCBSource(`stat.adcSocBSources.join(" | ")`);
+%   }
+
+%   if(stat.extSyncOutLock) {
+        DL_XBAR_lockExtSyncOut();
+%   }
+%   if(stat.adcSocLock) {
+        DL_XBAR_lockExtADCSOCx();
+%   }
+}
+% }

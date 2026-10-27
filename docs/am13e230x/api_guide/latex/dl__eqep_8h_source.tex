@@ -1,0 +1,566 @@
+\doxysection{dl\+\_\+eqep.\+h}
+\hypertarget{dl__eqep_8h_source}{}\label{dl__eqep_8h_source}\index{dl\_eqep.h@{dl\_eqep.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ This\ file\ is\ AUTO\ GENERATED,\ DO\ NOT\ EDIT\ manually}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ Copyright\ (c)\ 2024,\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ All\ rights\ reserved.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ are\ met:}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ *\ \ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ *\ \ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the\ distribution.}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *\ *\ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ \ \ its\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ *\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00034\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#ifndef\ DL\_EQEP\_H}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_H}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#include\ "{}soc.h"{}}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#include\ "{}dl\_common.h"{}}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#include\ "{}hw\_eqep.h"{}}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00054\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00058\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Macros\ \&\ Typedefs\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00059\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_CONFIG\_QUADRATURE\ EQEP\_QDECCTL\_QSRC\_QUAD\_COUNT\_MODE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_CONFIG\_CLOCK\_DIR\ \ EQEP\_QDECCTL\_QSRC\_DIRECT\_COUNT\_MODE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_CONFIG\_UP\_COUNT\ \ \ EQEP\_QDECCTL\_QSRC\_UP\_COUNT\_MODE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_CONFIG\_DOWN\_COUNT\ EQEP\_QDECCTL\_QSRC\_DOWN\_COUNT\_MODE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_CONFIG\_2X\_RESOLUTION\ EQEP\_QDECCTL\_XCR\_XCR\_2XRESOL}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_CONFIG\_1X\_RESOLUTION\ EQEP\_QDECCTL\_XCR\_XCR\_1XRESOL}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_CONFIG\_NO\_SWAP\ EQEP\_QDECCTL\_SWAP\_SWAP\_DISABLE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_CONFIG\_SWAP\ \ \ \ EQEP\_QDECCTL\_SWAP\_SWAP\_ENABLE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_CONFIG\_IGATE\_DISABLE\ EQEP\_QDECCTL\_IGATE\_IGATE\_DISABLE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_CONFIG\_IGATE\_ENABLE\ \ EQEP\_QDECCTL\_IGATE\_IGATE\_ENABLE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_COMPARE\_NO\_SYNC\_OUT\ \ \ \ \ EQEP\_QDECCTL\_SOEN\_SYNC\_DISABLE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_COMPARE\_IDX\_SYNC\_OUT\ \ \ \ (EQEP\_QDECCTL\_SOEN\_SYNC\_ENABLE\ |\ EQEP\_QDECCTL\_SPSEL\_INDEX\_PIN)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_COMPARE\_STROBE\_SYNC\_OUT\ (EQEP\_QDECCTL\_SOEN\_SYNC\_ENABLE\ |\ EQEP\_QDECCTL\_SPSEL\_STROBE\_PIN)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_COMPARE\_NO\_SHADOW\ \ \ \ \ EQEP\_QPOSCTL\_PCSHDW\_PCSHDW\_DISABLE}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_COMPARE\_LOAD\_ON\_ZERO\ \ (EQEP\_QPOSCTL\_PCSHDW\_PCSHDW\_ENABLE\ |\ EQEP\_QPOSCTL\_PCLOAD\_PCLOAD\_0)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00164\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_COMPARE\_LOAD\_ON\_MATCH\ (EQEP\_QPOSCTL\_PCSHDW\_PCSHDW\_ENABLE\ |\ EQEP\_QPOSCTL\_PCLOAD\_PCLOAD\_QPOSCMP)}}
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00174\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_INT\_GLOBAL\ \ \ \ \ \ \ \ \ \ \ \ 0x0001U}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_INT\_POS\_CNT\_ERROR\ \ \ \ \ 0x0002U}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_INT\_PHASE\_ERROR\ \ \ \ \ \ \ 0x0004U}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_INT\_DIR\_CHANGE\ \ \ \ \ \ \ \ 0x0008U}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_INT\_WATCHDOG\ \ \ \ \ \ \ \ \ \ 0x0010U}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00194\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_INT\_UNDERFLOW\ \ \ \ \ \ \ \ \ 0x0020U}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00198\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_INT\_OVERFLOW\ \ \ \ \ \ \ \ \ \ 0x0040U}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00202\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_INT\_POS\_COMP\_READY\ \ \ \ 0x0080U}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00206\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_INT\_POS\_COMP\_MATCH\ \ \ \ 0x0100U}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00210\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_INT\_STROBE\_EVNT\_LATCH\ 0x0200U}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_INT\_INDEX\_EVNT\_LATCH\ \ 0x0400U}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_INT\_UNIT\_TIME\_OUT\ \ \ \ \ 0x0800U}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00222\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_INT\_QMA\_ERROR\ \ \ \ \ \ \ \ \ 0x1000U}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00233\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_STS\_UNIT\_POS\_EVNT\ \ \ \ EQEP\_QEPSTS\_UPEVNT\_UPEVNT\_DETCT}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00237\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_STS\_DIR\_ON\_1ST\_IDX\ \ \ EQEP\_QEPSTS\_FIDF\_FIDF\_CLK}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00241\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_STS\_DIR\_FLAG\ \ \ \ \ \ \ \ \ EQEP\_QEPSTS\_QDF\_QDF\_CLK}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00245\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_STS\_DIR\_LATCH\ \ \ \ \ \ \ \ EQEP\_QEPSTS\_QDLF\_QDLF\_CLK}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00249\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_STS\_CAP\_OVRFLW\_ERROR\ EQEP\_QEPSTS\_COEF\_COEF\_OVF}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00253\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_STS\_CAP\_DIR\_ERROR\ \ \ \ EQEP\_QEPSTS\_CDEF\_CDEF\_DIRECT}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00257\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_STS\_1ST\_IDX\_FLAG\ \ \ \ \ EQEP\_QEPSTS\_FIMF\_FIMF\_SETINDEX}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00261\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_STS\_POS\_CNT\_ERROR\ \ \ \ EQEP\_QEPSTS\_PCEF\_PCEF\_ERROR}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00263\ }
+\DoxyCodeLine{00270\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_LATCH\_CNT\_READ\_BY\_CPU\ EQEP\_QEPCTL\_QCLM\_QCLM\_CPU}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00272\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_LATCH\_UNIT\_TIME\_OUT\ \ \ EQEP\_QEPCTL\_QCLM\_QCLM\_TIMEOUT}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00274\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_LATCH\_RISING\_STROBE\ \ \ EQEP\_QEPCTL\_SEL\_SEL\_QEPSRISING}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00276\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_LATCH\_EDGE\_DIR\_STROBE\ EQEP\_QEPCTL\_SEL\_SEL\_QEPSCLOCK}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00278\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_LATCH\_RISING\_INDEX\ \ \ \ EQEP\_QEPCTL\_IEL\_IEL\_POSRISING}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00280\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_LATCH\_FALLING\_INDEX\ \ \ EQEP\_QEPCTL\_IEL\_IEL\_POSFALLING}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00282\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_LATCH\_SW\_INDEX\_MARKER\ EQEP\_QEPCTL\_IEL\_IEL\_SIM}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00284\ }
+\DoxyCodeLine{00291\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_INIT\_DO\_NOTHING\ \ \ \ \ \ 0x0000U}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00293\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_INIT\_RISING\_STROBE\ \ \ EQEP\_QEPCTL\_SEI\_SEI\_INITQEPSRISING}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00295\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_INIT\_EDGE\_DIR\_STROBE\ EQEP\_QEPCTL\_SEI\_SEI\_INITQEPSCLOCK}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00297\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_INIT\_RISING\_INDEX\ \ \ \ EQEP\_QEPCTL\_IEI\_IEI\_INITRISING}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00299\ \textcolor{preprocessor}{\#define\ DL\_EQEP\_INIT\_FALLING\_INDEX\ \ \ EQEP\_QEPCTL\_IEI\_IEI\_INITFALLING}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00301\ }
+\DoxyCodeLine{00305\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00306\ \{}
+\DoxyCodeLine{00308\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga5725994bbbda0952f953d5e5dd4511d4af17f854ea5bc7151b0bba77c44e03175}{DL\_EQEP\_POSITION\_RESET\_IDX}}\ \ \ \ \ \ \ \ \ \ \ =\ EQEP\_QEPCTL\_PCRM\_PCRM\_INDEX,}
+\DoxyCodeLine{00310\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga5725994bbbda0952f953d5e5dd4511d4af0bfbf24dc3944de1edd914aa0da9264}{DL\_EQEP\_POSITION\_RESET\_MAX\_POS}}\ \ \ \ \ \ \ =\ EQEP\_QEPCTL\_PCRM\_PCRM\_MAXPOS,}
+\DoxyCodeLine{00312\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga5725994bbbda0952f953d5e5dd4511d4aa39c727f2f4d3c5cb75e19d54e5c7956}{DL\_EQEP\_POSITION\_RESET\_1ST\_INDEX}}\ \ \ \ \ =\ EQEP\_QEPCTL\_PCRM\_PCRM\_FIRSTINDEX,}
+\DoxyCodeLine{00314\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga5725994bbbda0952f953d5e5dd4511d4acfd6c2a34dd3d374dd0e6d475d436a4d}{DL\_EQEP\_POSITION\_RESET\_UNIT\_TIME\_OUT}}\ =\ EQEP\_QEPCTL\_PCRM\_PCRM\_TIMEEVENT}
+\DoxyCodeLine{00315\ \}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga5725994bbbda0952f953d5e5dd4511d4}{DL\_EQEP\_POSITION\_RESET\_MODE}};}
+\DoxyCodeLine{00316\ }
+\DoxyCodeLine{00320\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00321\ \{}
+\DoxyCodeLine{00323\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggafb0623af5a6c90dfcc8ed2a8851e0a37a497992dfdacbe6d4f530f4a975f14f4c}{DL\_EQEP\_CAPTURE\_CLK\_DIV\_1}}\ \ \ =\ EQEP\_QCAPCTL\_CCPS\_SYSCLKOUT1,}
+\DoxyCodeLine{00325\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggafb0623af5a6c90dfcc8ed2a8851e0a37ab3b431448daf4284e816c2db1c91c5bc}{DL\_EQEP\_CAPTURE\_CLK\_DIV\_2}}\ \ \ =\ EQEP\_QCAPCTL\_CCPS\_SYSCLKOUT2,}
+\DoxyCodeLine{00327\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggafb0623af5a6c90dfcc8ed2a8851e0a37af3d67805ad7462696a6e208357fc7922}{DL\_EQEP\_CAPTURE\_CLK\_DIV\_4}}\ \ \ =\ EQEP\_QCAPCTL\_CCPS\_SYSCLKOUT4,}
+\DoxyCodeLine{00329\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggafb0623af5a6c90dfcc8ed2a8851e0a37a7446cb264e470a9843437b8b3bd9a033}{DL\_EQEP\_CAPTURE\_CLK\_DIV\_8}}\ \ \ =\ EQEP\_QCAPCTL\_CCPS\_SYSCLKOUT8,}
+\DoxyCodeLine{00331\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggafb0623af5a6c90dfcc8ed2a8851e0a37a3f1c5361ed281c27c962dc8fb5a0a12e}{DL\_EQEP\_CAPTURE\_CLK\_DIV\_16}}\ \ =\ EQEP\_QCAPCTL\_CCPS\_SYSCLKOUT16,}
+\DoxyCodeLine{00333\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggafb0623af5a6c90dfcc8ed2a8851e0a37aa96c312a5aa5a8ac6d03639bfd194b05}{DL\_EQEP\_CAPTURE\_CLK\_DIV\_32}}\ \ =\ EQEP\_QCAPCTL\_CCPS\_SYSCLKOUT32,}
+\DoxyCodeLine{00335\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggafb0623af5a6c90dfcc8ed2a8851e0a37a1e78266c4c0be185aeff4d2155df1818}{DL\_EQEP\_CAPTURE\_CLK\_DIV\_64}}\ \ =\ EQEP\_QCAPCTL\_CCPS\_SYSCLKOUT64,}
+\DoxyCodeLine{00337\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggafb0623af5a6c90dfcc8ed2a8851e0a37a8c1cba29b01b8a05ddece91534f58a64}{DL\_EQEP\_CAPTURE\_CLK\_DIV\_128}}\ =\ EQEP\_QCAPCTL\_CCPS\_SYSCLKOUT128}
+\DoxyCodeLine{00338\ \}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gafb0623af5a6c90dfcc8ed2a8851e0a37}{DL\_EQEP\_CAP\_CLK\_PRESCALE}};}
+\DoxyCodeLine{00339\ }
+\DoxyCodeLine{00343\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00344\ \{}
+\DoxyCodeLine{00346\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga3da0311117a92e7157b83ef6599f2b30ae4d1b3388552b15e31221ac4ac94816e}{DL\_EQEP\_UNIT\_POS\_EVNT\_DIV\_1}}\ \ \ \ =\ EQEP\_QCAPCTL\_UPPS\_QCLK1,}
+\DoxyCodeLine{00348\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga3da0311117a92e7157b83ef6599f2b30ac038764f552ba120447da339d620b628}{DL\_EQEP\_UNIT\_POS\_EVNT\_DIV\_2}}\ \ \ \ =\ EQEP\_QCAPCTL\_UPPS\_QCLK2,}
+\DoxyCodeLine{00350\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga3da0311117a92e7157b83ef6599f2b30a1707932a35bf530daaa4bd67f23788ce}{DL\_EQEP\_UNIT\_POS\_EVNT\_DIV\_4}}\ \ \ \ =\ EQEP\_QCAPCTL\_UPPS\_QCLK4,}
+\DoxyCodeLine{00352\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga3da0311117a92e7157b83ef6599f2b30ab134e5bbcb79f865b0c521d9af4be4ee}{DL\_EQEP\_UNIT\_POS\_EVNT\_DIV\_8}}\ \ \ \ =\ EQEP\_QCAPCTL\_UPPS\_QCLK8,}
+\DoxyCodeLine{00354\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga3da0311117a92e7157b83ef6599f2b30aefd4a171b403fafaa7841b05101d2e32}{DL\_EQEP\_UNIT\_POS\_EVNT\_DIV\_16}}\ \ \ =\ EQEP\_QCAPCTL\_UPPS\_QCLK16,}
+\DoxyCodeLine{00356\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga3da0311117a92e7157b83ef6599f2b30a33ead45cbe55acc142cc8726aaf6daf7}{DL\_EQEP\_UNIT\_POS\_EVNT\_DIV\_32}}\ \ \ =\ EQEP\_QCAPCTL\_UPPS\_QCLK32,}
+\DoxyCodeLine{00358\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga3da0311117a92e7157b83ef6599f2b30a6b593291a25c4ad446ee2a97f552680d}{DL\_EQEP\_UNIT\_POS\_EVNT\_DIV\_64}}\ \ \ =\ EQEP\_QCAPCTL\_UPPS\_QCLK64,}
+\DoxyCodeLine{00360\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga3da0311117a92e7157b83ef6599f2b30aeb971744c7b39fd1e4725c1982d5a570}{DL\_EQEP\_UNIT\_POS\_EVNT\_DIV\_128}}\ \ =\ EQEP\_QCAPCTL\_UPPS\_QCLK128,}
+\DoxyCodeLine{00362\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga3da0311117a92e7157b83ef6599f2b30a9f789ecd319a9ad769ad87bd0cab8a81}{DL\_EQEP\_UNIT\_POS\_EVNT\_DIV\_256}}\ \ =\ EQEP\_QCAPCTL\_UPPS\_QCLK256,}
+\DoxyCodeLine{00364\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga3da0311117a92e7157b83ef6599f2b30a87632ae5b00be5cde1dbc73e5969b05b}{DL\_EQEP\_UNIT\_POS\_EVNT\_DIV\_512}}\ \ =\ EQEP\_QCAPCTL\_UPPS\_QCLK512,}
+\DoxyCodeLine{00366\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga3da0311117a92e7157b83ef6599f2b30aaa465d655c2a67a368e403d0b6d56651}{DL\_EQEP\_UNIT\_POS\_EVNT\_DIV\_1024}}\ =\ EQEP\_QCAPCTL\_UPPS\_QCLK1024,}
+\DoxyCodeLine{00368\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga3da0311117a92e7157b83ef6599f2b30a497c5cc234b1ff7526b4b8a14006e268}{DL\_EQEP\_UNIT\_POS\_EVNT\_DIV\_2048}}\ =\ EQEP\_QCAPCTL\_UPPS\_QCLK2048}
+\DoxyCodeLine{00369\ \}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga3da0311117a92e7157b83ef6599f2b30}{DL\_EQEP\_UPEVNT\_PRESCALE}};}
+\DoxyCodeLine{00370\ }
+\DoxyCodeLine{00374\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00375\ \{}
+\DoxyCodeLine{00377\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga35d080e0a355de93a7cd45b6249d2d99a25a18d898a304ade920b34fad9e9f8cd}{DL\_EQEP\_STROBE\_FROM\_GPIO}}\ \ =\ EQEP\_QEPSTROBESEL\_STROBESEL\_QS\_AFTER\_POL\_MUX,}
+\DoxyCodeLine{00379\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga35d080e0a355de93a7cd45b6249d2d99ac407b4e0bafdf2d03fb8f3bbf4906ba3}{DL\_EQEP\_STROBE\_OR\_ADCSOCA}}\ =\ EQEP\_QEPSTROBESEL\_STROBESEL\_ADCSOCA\_AS\_QS,}
+\DoxyCodeLine{00381\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga35d080e0a355de93a7cd45b6249d2d99a5e2d13cad759439319d42ca354e75ab9}{DL\_EQEP\_STROBE\_OR\_ADCSOCB}}\ =\ EQEP\_QEPSTROBESEL\_STROBESEL\_ADCSOCB\_AS\_QS}
+\DoxyCodeLine{00382\ \}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga35d080e0a355de93a7cd45b6249d2d99}{DL\_EQEP\_STROBE\_SOURCE}};}
+\DoxyCodeLine{00383\ }
+\DoxyCodeLine{00387\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00388\ \{}
+\DoxyCodeLine{00390\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga79b4e81c20c73309d0975fbc48240d7caabb14a7e9062b2fd8367bc1b63f8604f}{DL\_EQEP\_QMA\_MODE\_BYPASS}}\ =\ 0U,}
+\DoxyCodeLine{00392\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga79b4e81c20c73309d0975fbc48240d7cae0dec762639c3edb15c0d449b6022e9c}{DL\_EQEP\_QMA\_MODE\_1}}\ \ \ \ \ \ =\ 1U,}
+\DoxyCodeLine{00394\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gga79b4e81c20c73309d0975fbc48240d7ca6a26ff47260e76a1ef3c2a833dcb2da9}{DL\_EQEP\_QMA\_MODE\_2}}\ \ \ \ \ \ =\ 2U}
+\DoxyCodeLine{00395\ \}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga79b4e81c20c73309d0975fbc48240d7c}{DL\_EQEP\_QMA\_MODE}};}
+\DoxyCodeLine{00396\ }
+\DoxyCodeLine{00400\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00401\ \{}
+\DoxyCodeLine{00403\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggaffc1ba4929cef06e7691aeea3347b429a3dabbea6150ba29137741d65fd4a312c}{DL\_EQEP\_EMULATIONMODE\_STOPIMMEDIATELY}}\ =\ EQEP\_QEPCTL\_FREE\_SOFT\_FREE\_SOFT\_0,}
+\DoxyCodeLine{00405\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggaffc1ba4929cef06e7691aeea3347b429a8f42413384aa131df723f0a63f163456}{DL\_EQEP\_EMULATIONMODE\_STOPATROLLOVER}}\ \ =\ EQEP\_QEPCTL\_FREE\_SOFT\_FREE\_SOFT\_1,}
+\DoxyCodeLine{00407\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggaffc1ba4929cef06e7691aeea3347b429a834969a124d69532bff26741fd01e31a}{DL\_EQEP\_EMULATIONMODE\_RUNFREE}}\ \ \ \ \ \ \ \ \ =\ EQEP\_QEPCTL\_FREE\_SOFT\_FREE\_SOFT\_2}
+\DoxyCodeLine{00408\ \}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gaffc1ba4929cef06e7691aeea3347b429}{DL\_EQEP\_EMULATION\_MODE}};}
+\DoxyCodeLine{00409\ }
+\DoxyCodeLine{00413\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00414\ \{}
+\DoxyCodeLine{00416\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggad549de2bdebe46cd2ae09d888d6b8cffa4280dd9877bd619967933cea4e73374c}{DL\_EQEP\_SOURCE\_INPUTXBAR}}\ \ \ \ \ =\ 0,}
+\DoxyCodeLine{00418\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggad549de2bdebe46cd2ae09d888d6b8cffaf5159388ec47389b225207876013a907}{DL\_EQEP\_SOURCE\_CMPSS0\_CTRIPH}}\ =\ 1,}
+\DoxyCodeLine{00420\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggad549de2bdebe46cd2ae09d888d6b8cffa0875e4f1b09f6d1b8eedab6787d12ea2}{DL\_EQEP\_SOURCE\_CMPSS1\_CTRIPH}}\ =\ 2,}
+\DoxyCodeLine{00422\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggad549de2bdebe46cd2ae09d888d6b8cffacfb938fe6d0b363b83b79584ace6217e}{DL\_EQEP\_SOURCE\_CMPSS2\_CTRIPH}}\ =\ 3,}
+\DoxyCodeLine{00424\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggad549de2bdebe46cd2ae09d888d6b8cffa3c546276306761e85bdbb851bda14185}{DL\_EQEP\_SOURCE\_CMPSS3\_CTRIPH}}\ =\ 4,}
+\DoxyCodeLine{00426\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggad549de2bdebe46cd2ae09d888d6b8cffa8d3dab19bb9223d3eb12b3b210fefe08}{DL\_EQEP\_SOURCE\_PWMXBAR1}}\ \ \ \ \ \ =\ 5,}
+\DoxyCodeLine{00428\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggad549de2bdebe46cd2ae09d888d6b8cffa418bf94a90aa48d5a031bb28a31c66a4}{DL\_EQEP\_SOURCE\_PWMXBAR2}}\ \ \ \ \ \ =\ 6,}
+\DoxyCodeLine{00430\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggad549de2bdebe46cd2ae09d888d6b8cffaed9e4b60cea5c5fb14ff62b7a741932e}{DL\_EQEP\_SOURCE\_PWMXBAR3}}\ \ \ \ \ \ =\ 7,}
+\DoxyCodeLine{00432\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggad549de2bdebe46cd2ae09d888d6b8cffaed1833bcfc029a79bdafd2297ebc9b77}{DL\_EQEP\_SOURCE\_PWMXBAR4}}\ \ \ \ \ \ =\ 8,}
+\DoxyCodeLine{00434\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggad549de2bdebe46cd2ae09d888d6b8cffa6e8e06e5043c26db5dba1a8c6fda6776}{DL\_EQEP\_SOURCE\_PWMXBAR5}}\ \ \ \ \ \ =\ 9,}
+\DoxyCodeLine{00436\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggad549de2bdebe46cd2ae09d888d6b8cffab29a29a71559a8d1d69a09244d82db5d}{DL\_EQEP\_SOURCE\_PWMXBAR6}}\ \ \ \ \ \ =\ 10,}
+\DoxyCodeLine{00438\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggad549de2bdebe46cd2ae09d888d6b8cffa46f1665e74af7f370caa30950bd6c10c}{DL\_EQEP\_SOURCE\_PWMXBAR7}}\ \ \ \ \ \ =\ 11,}
+\DoxyCodeLine{00440\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ggad549de2bdebe46cd2ae09d888d6b8cffa891a9f1e47d32c61ecdd6a92c02e48f4}{DL\_EQEP\_SOURCE\_PWMXBAR8}}\ \ \ \ \ \ =\ 12,}
+\DoxyCodeLine{00441\ \}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gad549de2bdebe46cd2ae09d888d6b8cff}{DL\_EQEP\_SOURCE}};}
+\DoxyCodeLine{00442\ }
+\DoxyCodeLine{00446\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00447\ \{}
+\DoxyCodeLine{00449\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gad549de2bdebe46cd2ae09d888d6b8cff}{DL\_EQEP\_SOURCE}}\ \mbox{\hyperlink{structDL__EQEP__SOURCE__SELECT_a72d4263a03bd6496e39223af2209a8f4}{sourceA}};}
+\DoxyCodeLine{00451\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gad549de2bdebe46cd2ae09d888d6b8cff}{DL\_EQEP\_SOURCE}}\ \mbox{\hyperlink{structDL__EQEP__SOURCE__SELECT_a61cd04a797e2dd5ef5988528d3d642d6}{sourceB}};}
+\DoxyCodeLine{00453\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gad549de2bdebe46cd2ae09d888d6b8cff}{DL\_EQEP\_SOURCE}}\ \mbox{\hyperlink{structDL__EQEP__SOURCE__SELECT_a73bdd9952d3d5cd5978a59af924a19ed}{sourceIndex}};}
+\DoxyCodeLine{00454\ \}\ \mbox{\hyperlink{structDL__EQEP__SOURCE__SELECT}{DL\_EQEP\_SOURCE\_SELECT}};}
+\DoxyCodeLine{00455\ }
+\DoxyCodeLine{00459\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00460\ \{}
+\DoxyCodeLine{00465\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gad549de2bdebe46cd2ae09d888d6b8cff}{DL\_EQEP\_SOURCE}}\ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__InputConfig_a3c6bbf94f0ee52836a457db2ee376e48}{qepASrc}};}
+\DoxyCodeLine{00470\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gad549de2bdebe46cd2ae09d888d6b8cff}{DL\_EQEP\_SOURCE}}\ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__InputConfig_aab9f2d6c211accedbb54fad47245ff57}{qepBSrc}};}
+\DoxyCodeLine{00475\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gad549de2bdebe46cd2ae09d888d6b8cff}{DL\_EQEP\_SOURCE}}\ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__InputConfig_a342474ce0f659daf5ff97904d23f7263}{qepIndexSrc}};}
+\DoxyCodeLine{00480\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga35d080e0a355de93a7cd45b6249d2d99}{DL\_EQEP\_STROBE\_SOURCE}}\ \mbox{\hyperlink{structDL__EQEP__InputConfig_ad1a3a0376cc9fb490ec5b26b6ae11814}{qepStrobeSrc}};}
+\DoxyCodeLine{00481\ \}\ \mbox{\hyperlink{structDL__EQEP__InputConfig}{DL\_EQEP\_InputConfig}};}
+\DoxyCodeLine{00482\ }
+\DoxyCodeLine{00486\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00487\ \{}
+\DoxyCodeLine{00491\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga79b4e81c20c73309d0975fbc48240d7c}{DL\_EQEP\_QMA\_MODE}}\ \mbox{\hyperlink{structDL__EQEP__QmaConfig_aab30252885888127e6a0c6aa9d2d90be}{qmaMode}};}
+\DoxyCodeLine{00492\ \}\ \mbox{\hyperlink{structDL__EQEP__QmaConfig}{DL\_EQEP\_QmaConfig}};}
+\DoxyCodeLine{00493\ }
+\DoxyCodeLine{00497\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00498\ \{}
+\DoxyCodeLine{00500\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__QduConfig_a9340cd6d7f78475c43c7c970c1d5fe27}{enableDirectionChangeDuringIndex}};}
+\DoxyCodeLine{00505\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__QduConfig_ac88f276e0769a896e87ed9fb596ed27c}{invertQEPA}};}
+\DoxyCodeLine{00510\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__QduConfig_adfa233b36a3c38ef99ef83f43142c089}{invertQEPB}};}
+\DoxyCodeLine{00515\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__QduConfig_a7fec225717dc113c5447fb54fd2d395d}{invertIndex}};}
+\DoxyCodeLine{00520\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__QduConfig_af95a0a4b4493347592c6b3051968b936}{invertStrobe}};}
+\DoxyCodeLine{00528\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structDL__EQEP__QduConfig_a3a7b0aea89d9838fab27a58e2648361a}{positionCounterSource}};}
+\DoxyCodeLine{00533\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structDL__EQEP__QduConfig_a24bc5034be25418b17f33ab0ce3ed5fa}{externalClockRate}};}
+\DoxyCodeLine{00538\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structDL__EQEP__QduConfig_acda8582282d078c29a48067f321e2057}{swap}};}
+\DoxyCodeLine{00543\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structDL__EQEP__QduConfig_a53a8610d862e525f491d9dbea16b7f91}{indexGate}};}
+\DoxyCodeLine{00544\ \}\ \mbox{\hyperlink{structDL__EQEP__QduConfig}{DL\_EQEP\_QduConfig}};}
+\DoxyCodeLine{00545\ }
+\DoxyCodeLine{00549\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00550\ \{}
+\DoxyCodeLine{00555\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__EQEP__PositionLatchConfig_a94f28c6f5f423b9567407e04af7cf1c1}{latchModeConfig}};}
+\DoxyCodeLine{00561\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__EQEP__PositionLatchConfig_ab99361e09be7a182b4858b6ceb8fe675}{strobeEventLatchConfig}};}
+\DoxyCodeLine{00567\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__EQEP__PositionLatchConfig_acf5e58f601ff88e1847a7861f90a7d60}{indexEventLatchConfig}};}
+\DoxyCodeLine{00568\ \}\ \mbox{\hyperlink{structDL__EQEP__PositionLatchConfig}{DL\_EQEP\_PositionLatchConfig}};}
+\DoxyCodeLine{00569\ }
+\DoxyCodeLine{00573\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00574\ \{}
+\DoxyCodeLine{00580\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structDL__EQEP__PositionInitializationConfig_a398050b0c8c262c2e5dc376f50ec1699}{initMode}};}
+\DoxyCodeLine{00584\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__EQEP__PositionInitializationConfig_a84e0e887b4d86cae7a5b2d032ddf36ff}{initialPositionCount}};}
+\DoxyCodeLine{00590\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__PositionInitializationConfig_a29b08a673a5bc891124af9b20b69a0dd}{swInitializePositionCounter}};}
+\DoxyCodeLine{00591\ \}\ \mbox{\hyperlink{structDL__EQEP__PositionInitializationConfig}{DL\_EQEP\_PositionInitializationConfig}};}
+\DoxyCodeLine{00592\ }
+\DoxyCodeLine{00596\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00597\ \{}
+\DoxyCodeLine{00601\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__EQEP__PositionCompareConfig_ab700d76b4f2c75103b5b46fd9ca30780}{positionCompareValue}};}
+\DoxyCodeLine{00603\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__PositionCompareConfig_a09cc2a64eca39493210f169e7aaeaef8}{enablePositionCompare}};}
+\DoxyCodeLine{00608\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structDL__EQEP__PositionCompareConfig_a10afba8718dc8d398fb9301cd24a0d73}{shadowLoadConfig}};}
+\DoxyCodeLine{00613\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structDL__EQEP__PositionCompareConfig_a1a0c0cfcfff8ba4861a90e6f3dd6b1a1}{syncOutConfig}};}
+\DoxyCodeLine{00619\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__PositionCompareConfig_a81b13fa459f8e6676f24f89288041faf}{syncOutPolarity}};}
+\DoxyCodeLine{00624\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structDL__EQEP__PositionCompareConfig_a89f17466d4bce75571c131dbade99763}{syncOutPulseWidthcycles}};}
+\DoxyCodeLine{00625\ \}\ \mbox{\hyperlink{structDL__EQEP__PositionCompareConfig}{DL\_EQEP\_PositionCompareConfig}};}
+\DoxyCodeLine{00626\ }
+\DoxyCodeLine{00630\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00631\ \{}
+\DoxyCodeLine{00637\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga5725994bbbda0952f953d5e5dd4511d4}{DL\_EQEP\_POSITION\_RESET\_MODE}}\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__PccuConfig_ab29c65a53a63e3d0a79d53d4c754c71f}{positionCounterResetMode}};}
+\DoxyCodeLine{00641\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__PccuConfig_a3db16280979c9994d35418268e9c6cc4}{maxPositionCount}};}
+\DoxyCodeLine{00645\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__PccuConfig_a8ad30fde21c8c33be3cca26de3e69a6a}{positionCount}};}
+\DoxyCodeLine{00647\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__PositionLatchConfig}{DL\_EQEP\_PositionLatchConfig}}\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__PccuConfig_afaba283f55e977f31b50499e235efe75}{positionLatchConfig}};}
+\DoxyCodeLine{00649\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__PositionInitializationConfig}{DL\_EQEP\_PositionInitializationConfig}}\ \mbox{\hyperlink{structDL__EQEP__PccuConfig_aea599919471307ab333539566130e2d7}{positionInitializationConfig}};}
+\DoxyCodeLine{00658\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__PccuConfig_aa5d6c1b9c09295697056ed87930cac80}{enablePositionCounterOrReset}};}
+\DoxyCodeLine{00660\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__PositionCompareConfig}{DL\_EQEP\_PositionCompareConfig}}\ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__PccuConfig_aeccc6604e0ae6b8695823da67973d6f8}{positionCompareConfig}};}
+\DoxyCodeLine{00661\ \}\ \mbox{\hyperlink{structDL__EQEP__PccuConfig}{DL\_EQEP\_PccuConfig}};}
+\DoxyCodeLine{00662\ }
+\DoxyCodeLine{00666\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00667\ \{}
+\DoxyCodeLine{00672\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__UtimeConfig_a46a224bc184fabf41d5e44b80a30a625}{enable}};}
+\DoxyCodeLine{00674\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__EQEP__UtimeConfig_af7ddc02327f1523d72576087731b7b1b}{unitPeriod}};}
+\DoxyCodeLine{00675\ \}\ \mbox{\hyperlink{structDL__EQEP__UtimeConfig}{DL\_EQEP\_UtimeConfig}};}
+\DoxyCodeLine{00676\ }
+\DoxyCodeLine{00680\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00681\ \{}
+\DoxyCodeLine{00683\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__QcapConfig_af973da5e2db08c543b0350c6b0580811}{enableCapture}};}
+\DoxyCodeLine{00687\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gafb0623af5a6c90dfcc8ed2a8851e0a37}{DL\_EQEP\_CAP\_CLK\_PRESCALE}}\ \mbox{\hyperlink{structDL__EQEP__QcapConfig_ad187e256832996c0dfb0f5a6b80b4d9b}{capPrescale}};}
+\DoxyCodeLine{00691\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga3da0311117a92e7157b83ef6599f2b30}{DL\_EQEP\_UPEVNT\_PRESCALE}}\ \ \mbox{\hyperlink{structDL__EQEP__QcapConfig_ab9ff732341b5ed8cf31e268c63c029e0}{evntPrescale}};}
+\DoxyCodeLine{00693\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__UtimeConfig}{DL\_EQEP\_UtimeConfig}}\ \ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__QcapConfig_a192d19b613acdac099b28175db5d5085}{utimeConfig}};}
+\DoxyCodeLine{00694\ \}\ \mbox{\hyperlink{structDL__EQEP__QcapConfig}{DL\_EQEP\_QcapConfig}};}
+\DoxyCodeLine{00695\ }
+\DoxyCodeLine{00699\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00700\ \{}
+\DoxyCodeLine{00705\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__QwdogConfig_a6801de3efed6d7606cb1cefbea00eaa1}{enable}};}
+\DoxyCodeLine{00707\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structDL__EQEP__QwdogConfig_abd48f88e852895016327907b5c68bc6d}{initialTimerValue}};}
+\DoxyCodeLine{00709\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structDL__EQEP__QwdogConfig_a19645df47f97c7793c827d21d055d223}{period}};}
+\DoxyCodeLine{00710\ \}\ \mbox{\hyperlink{structDL__EQEP__QwdogConfig}{DL\_EQEP\_QwdogConfig}};}
+\DoxyCodeLine{00711\ }
+\DoxyCodeLine{00715\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00716\ \{}
+\DoxyCodeLine{00721\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structDL__EQEP__InterruptConfig_a3cadfba4645541859376899730a51f23}{intFlags}};}
+\DoxyCodeLine{00722\ \}\ \mbox{\hyperlink{structDL__EQEP__InterruptConfig}{DL\_EQEP\_InterruptConfig}};}
+\DoxyCodeLine{00723\ }
+\DoxyCodeLine{00727\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00728\ \{}
+\DoxyCodeLine{00732\ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gaffc1ba4929cef06e7691aeea3347b429}{DL\_EQEP\_EMULATION\_MODE}}\ \ \mbox{\hyperlink{structDL__EQEP__Config_a454ada72eb881248bd15754f002af84e}{emulationMode}};}
+\DoxyCodeLine{00734\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__InputConfig}{DL\_EQEP\_InputConfig}}\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__Config_a1ee6169a9f274bbd2f753757b5317a47}{inputConfig}};}
+\DoxyCodeLine{00736\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__QmaConfig}{DL\_EQEP\_QmaConfig}}\ \ \ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__Config_aa3eae8a567b94a08c5cf10b21f053d1a}{qmaConfig}};}
+\DoxyCodeLine{00738\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__QduConfig}{DL\_EQEP\_QduConfig}}\ \ \ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__Config_a5ea614e3aa48dcb5c39d85cccef825e0}{qduConfig}};}
+\DoxyCodeLine{00740\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__PccuConfig}{DL\_EQEP\_PccuConfig}}\ \ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__Config_a335a610c786105f22453b55aa9ff3b39}{pccuConfig}};}
+\DoxyCodeLine{00742\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__QcapConfig}{DL\_EQEP\_QcapConfig}}\ \ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__Config_ac922e154fc678cb5c20cc4bbebde1f5f}{qcapConfig}};}
+\DoxyCodeLine{00744\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__QwdogConfig}{DL\_EQEP\_QwdogConfig}}\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__Config_a4ef4a39fd2be1eb71ac4a939cb57f428}{qwdogConfig}};}
+\DoxyCodeLine{00746\ \ \ \ \ \mbox{\hyperlink{structDL__EQEP__InterruptConfig}{DL\_EQEP\_InterruptConfig}}\ \mbox{\hyperlink{structDL__EQEP__Config_a6c959737cd118aaa60fe86f1773f55ad}{interruptConfig}};}
+\DoxyCodeLine{00747\ \}\ \mbox{\hyperlink{structDL__EQEP__Config}{DL\_EQEP\_Config}};}
+\DoxyCodeLine{00748\ }
+\DoxyCodeLine{00757\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gaf0543042cb5dccac87daa0c6607cbcc8}{DL\_EQEP\_enableModule}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{00758\ \{}
+\DoxyCodeLine{00759\ \ \ \ \ eqep-\/>QEPCTL\ |=\ EQEP\_QEPCTL\_QPEN\_MASK;}
+\DoxyCodeLine{00760\ \}}
+\DoxyCodeLine{00761\ }
+\DoxyCodeLine{00770\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gae86db51e88a50f2ef8f520892d4f4645}{DL\_EQEP\_disableModule}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{00771\ \{}
+\DoxyCodeLine{00772\ \ \ \ \ eqep-\/>QEPCTL\ \&=\ \string~EQEP\_QEPCTL\_QPEN\_MASK;}
+\DoxyCodeLine{00773\ \}}
+\DoxyCodeLine{00774\ }
+\DoxyCodeLine{00799\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga359a75e9fb6d9fae6edf48a126681a5f}{DL\_EQEP\_setDecoderConfig}}(EQEP\_Regs\ *eqep,\ uint16\_t\ config)}
+\DoxyCodeLine{00800\ \{}
+\DoxyCodeLine{00801\ \ \ \ \ eqep-\/>QDECCTL\ =\ (eqep-\/>QDECCTL\ \&\ \string~(EQEP\_QDECCTL\_SWAP\_MASK\ |\ EQEP\_QDECCTL\_XCR\_MASK\ |\ EQEP\_QDECCTL\_QSRC\_MASK\ |}
+\DoxyCodeLine{00802\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ EQEP\_QDECCTL\_IGATE\_MASK))\ |}
+\DoxyCodeLine{00803\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ config;}
+\DoxyCodeLine{00804\ \}}
+\DoxyCodeLine{00805\ }
+\DoxyCodeLine{00818\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gaca5d5215f0d5652cccb2936e8a2d8394}{DL\_EQEP\_setPositionCounterConfig}}(EQEP\_Regs\ *eqep,\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga5725994bbbda0952f953d5e5dd4511d4}{DL\_EQEP\_POSITION\_RESET\_MODE}}\ mode,}
+\DoxyCodeLine{00819\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ maxPosition)}
+\DoxyCodeLine{00820\ \{}
+\DoxyCodeLine{00821\ \ \ \ \ eqep-\/>QEPCTL\ \ =\ (eqep-\/>QEPCTL\ \&\ \string~(EQEP\_QEPCTL\_PCRM\_MASK))\ |\ mode;}
+\DoxyCodeLine{00822\ \ \ \ \ eqep-\/>QPOSMAX\ =\ maxPosition;}
+\DoxyCodeLine{00823\ \}}
+\DoxyCodeLine{00824\ }
+\DoxyCodeLine{00838\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga7ffc6de76ccd388baf39e9836d8dcd0b}{DL\_EQEP\_getPosition}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{00839\ \{}
+\DoxyCodeLine{00840\ \ \ \ \ \textcolor{keywordflow}{return}\ eqep-\/>QPOSCNT;}
+\DoxyCodeLine{00841\ \}}
+\DoxyCodeLine{00842\ }
+\DoxyCodeLine{00852\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga031fadf2bbd163736d5d718d834c9a3a}{DL\_EQEP\_setPosition}}(EQEP\_Regs\ *eqep,\ uint32\_t\ position)}
+\DoxyCodeLine{00853\ \{}
+\DoxyCodeLine{00854\ \ \ \ \ eqep-\/>QPOSCNT\ =\ position;}
+\DoxyCodeLine{00855\ \}}
+\DoxyCodeLine{00856\ }
+\DoxyCodeLine{00870\ \_\_STATIC\_INLINE\ int16\_t\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga31bae6194109f42e83988cf31b9cb242}{DL\_EQEP\_getDirection}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{00871\ \{}
+\DoxyCodeLine{00872\ \ \ \ \ \textcolor{keywordflow}{if}\ ((eqep-\/>QEPSTS\ \&\ EQEP\_QEPSTS\_QDF\_MASK)\ !=\ 0U)}
+\DoxyCodeLine{00873\ \ \ \ \ \{}
+\DoxyCodeLine{00874\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{00875\ \ \ \ \ \}}
+\DoxyCodeLine{00876\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00877\ \ \ \ \ \{}
+\DoxyCodeLine{00878\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ -\/1;}
+\DoxyCodeLine{00879\ \ \ \ \ \}}
+\DoxyCodeLine{00880\ \}}
+\DoxyCodeLine{00881\ }
+\DoxyCodeLine{00892\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gae1553a8cbdf00d05da2331511ba9fbd2}{DL\_EQEP\_enableInterrupt}}(EQEP\_Regs\ *eqep,\ uint16\_t\ intFlags)}
+\DoxyCodeLine{00893\ \{}
+\DoxyCodeLine{00894\ \ \ \ \ eqep-\/>QEINT\ |=\ intFlags;}
+\DoxyCodeLine{00895\ \}}
+\DoxyCodeLine{00896\ }
+\DoxyCodeLine{00907\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gaf176015fac92130f35d877dee52cb24e}{DL\_EQEP\_disableInterrupt}}(EQEP\_Regs\ *eqep,\ uint16\_t\ intFlags)}
+\DoxyCodeLine{00908\ \{}
+\DoxyCodeLine{00909\ \ \ \ \ eqep-\/>QEINT\ \&=\ \string~intFlags;}
+\DoxyCodeLine{00910\ \}}
+\DoxyCodeLine{00911\ }
+\DoxyCodeLine{00922\ \_\_STATIC\_INLINE\ uint16\_t\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gaeea211abfb514582607f1d96f879577c}{DL\_EQEP\_getInterruptStatus}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{00923\ \{}
+\DoxyCodeLine{00924\ \ \ \ \ \textcolor{keywordflow}{return}\ eqep-\/>QFLG;}
+\DoxyCodeLine{00925\ \}}
+\DoxyCodeLine{00926\ }
+\DoxyCodeLine{00940\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga8088f488cc5436fc0e5603aa44b76c02}{DL\_EQEP\_clearInterruptStatus}}(EQEP\_Regs\ *eqep,\ uint16\_t\ intFlags)}
+\DoxyCodeLine{00941\ \{}
+\DoxyCodeLine{00942\ \ \ \ \ eqep-\/>QCLR\ =\ intFlags;}
+\DoxyCodeLine{00943\ \}}
+\DoxyCodeLine{00944\ }
+\DoxyCodeLine{00955\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga78d030c95c7ec6662e720efacd1160f0}{DL\_EQEP\_forceInterrupt}}(EQEP\_Regs\ *eqep,\ uint16\_t\ intFlags)}
+\DoxyCodeLine{00956\ \{}
+\DoxyCodeLine{00957\ \ \ \ \ eqep-\/>QFRC\ =\ intFlags;}
+\DoxyCodeLine{00958\ \}}
+\DoxyCodeLine{00959\ }
+\DoxyCodeLine{00970\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga63c5d11156b128dbb82fca35d298420d}{DL\_EQEP\_getError}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{00971\ \{}
+\DoxyCodeLine{00972\ \ \ \ \ \textcolor{keywordflow}{return}\ ((eqep-\/>QFLG\ \&\ EQEP\_QFLG\_PHE\_MASK)\ ==\ EQEP\_QFLG\_PHE\_PHE\_FLAG);}
+\DoxyCodeLine{00973\ \}}
+\DoxyCodeLine{00974\ }
+\DoxyCodeLine{00982\ \_\_STATIC\_INLINE\ uint16\_t\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gad922c9ad8adfb721cc8ac3377341946f}{DL\_EQEP\_getStatus}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{00983\ \{}
+\DoxyCodeLine{00984\ \ \ \ \ \textcolor{keywordflow}{return}\ (eqep-\/>QEPSTS\ \&\ 0x00FFU);}
+\DoxyCodeLine{00985\ \}}
+\DoxyCodeLine{00986\ }
+\DoxyCodeLine{01002\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gac84e484e519812ff3d64d46910593299}{DL\_EQEP\_clearStatus}}(EQEP\_Regs\ *eqep,\ uint16\_t\ statusFlags)}
+\DoxyCodeLine{01003\ \{}
+\DoxyCodeLine{01004\ \ \ \ \ eqep-\/>QEPSTS\ =\ statusFlags;}
+\DoxyCodeLine{01005\ \}}
+\DoxyCodeLine{01006\ }
+\DoxyCodeLine{01016\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gaaec1c84055c5cb8f02d5dfc04e461f25}{DL\_EQEP\_setCaptureConfig}}(EQEP\_Regs\ *eqep,\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gafb0623af5a6c90dfcc8ed2a8851e0a37}{DL\_EQEP\_CAP\_CLK\_PRESCALE}}\ capPrescale,}
+\DoxyCodeLine{01017\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga3da0311117a92e7157b83ef6599f2b30}{DL\_EQEP\_UPEVNT\_PRESCALE}}\ evntPrescale)}
+\DoxyCodeLine{01018\ \{}
+\DoxyCodeLine{01019\ \ \ \ \ eqep-\/>QCAPCTL\ =\ (eqep-\/>QCAPCTL\ \&\ \string~(EQEP\_QCAPCTL\_UPPS\_MASK\ |\ EQEP\_QCAPCTL\_CCPS\_MASK))\ |}
+\DoxyCodeLine{01020\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((uint16\_t)evntPrescale\ |\ (uint16\_t)capPrescale);}
+\DoxyCodeLine{01021\ \}}
+\DoxyCodeLine{01022\ }
+\DoxyCodeLine{01030\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gacc6275a61bdecae3140b2acdb4d55f0b}{DL\_EQEP\_enableCapture}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{01031\ \{}
+\DoxyCodeLine{01032\ \ \ \ \ eqep-\/>QCAPCTL\ |=\ EQEP\_QCAPCTL\_CEN\_MASK;}
+\DoxyCodeLine{01033\ \}}
+\DoxyCodeLine{01034\ }
+\DoxyCodeLine{01042\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gae9ed38b544f2e1a7e9130a6f8262e3d3}{DL\_EQEP\_disableCapture}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{01043\ \{}
+\DoxyCodeLine{01044\ \ \ \ \ eqep-\/>QCAPCTL\ \&=\ \string~EQEP\_QCAPCTL\_CEN\_MASK;}
+\DoxyCodeLine{01045\ \}}
+\DoxyCodeLine{01046\ }
+\DoxyCodeLine{01054\ \_\_STATIC\_INLINE\ uint16\_t\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga30cf4e94b39d9633a3a153fbcf46cd37}{DL\_EQEP\_getCapturePeriod}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{01055\ \{}
+\DoxyCodeLine{01056\ \ \ \ \ \textcolor{keywordflow}{return}\ eqep-\/>QCPRD;}
+\DoxyCodeLine{01057\ \}}
+\DoxyCodeLine{01058\ }
+\DoxyCodeLine{01066\ \_\_STATIC\_INLINE\ uint16\_t\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gadac2dec59e0f5a66349611e661cad207}{DL\_EQEP\_getCaptureTimer}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{01067\ \{}
+\DoxyCodeLine{01068\ \ \ \ \ \textcolor{keywordflow}{return}\ eqep-\/>QCTMR;}
+\DoxyCodeLine{01069\ \}}
+\DoxyCodeLine{01070\ }
+\DoxyCodeLine{01078\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga086e793b29684ae8e0f60e7a24ce9701}{DL\_EQEP\_enableCompare}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{01079\ \{}
+\DoxyCodeLine{01080\ \ \ \ \ eqep-\/>QPOSCTL\ |=\ EQEP\_QPOSCTL\_PCE\_MASK;}
+\DoxyCodeLine{01081\ \}}
+\DoxyCodeLine{01082\ }
+\DoxyCodeLine{01090\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gadc2498f27c48441a2549ed39066cf3e6}{DL\_EQEP\_disableCompare}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{01091\ \{}
+\DoxyCodeLine{01092\ \ \ \ \ eqep-\/>QPOSCTL\ \&=\ \string~EQEP\_QPOSCTL\_PCE\_MASK;}
+\DoxyCodeLine{01093\ \}}
+\DoxyCodeLine{01094\ }
+\DoxyCodeLine{01106\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gae7a243746cc9fdce5216f174129a39f6}{DL\_EQEP\_setComparePulseWidth}}(EQEP\_Regs\ *eqep,\ uint16\_t\ cycles)}
+\DoxyCodeLine{01107\ \{}
+\DoxyCodeLine{01108\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga28301f76c53b643912da7c538f74e2c6}{ASSERT}}(cycles\ <=\ (EQEP\_QPOSCTL\_PCSPW\_MASK\ +\ 1U));}
+\DoxyCodeLine{01109\ }
+\DoxyCodeLine{01110\ \ \ \ \ eqep-\/>QPOSCTL\ =\ (eqep-\/>QPOSCTL\ \&\ \string~EQEP\_QPOSCTL\_PCSPW\_MASK)\ |\ (cycles\ -\/\ 1U);}
+\DoxyCodeLine{01111\ \}}
+\DoxyCodeLine{01112\ }
+\DoxyCodeLine{01122\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga35072a16e41b73108bd6a52f48c4c64f}{DL\_EQEP\_loadUnitTimer}}(EQEP\_Regs\ *eqep,\ uint32\_t\ period)}
+\DoxyCodeLine{01123\ \{}
+\DoxyCodeLine{01124\ \ \ \ \ eqep-\/>QUPRD\ =\ period;}
+\DoxyCodeLine{01125\ \}}
+\DoxyCodeLine{01126\ }
+\DoxyCodeLine{01137\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga64cfd0fa7222d7d4905f3813b4c5ad32}{DL\_EQEP\_enableUnitTimer}}(EQEP\_Regs\ *eqep,\ uint32\_t\ period)}
+\DoxyCodeLine{01138\ \{}
+\DoxyCodeLine{01139\ \ \ \ \ eqep-\/>QUPRD\ \ \ =\ period;}
+\DoxyCodeLine{01140\ \ \ \ \ eqep-\/>QEPCTL\ |=\ EQEP\_QEPCTL\_UTE\_MASK;}
+\DoxyCodeLine{01141\ \}}
+\DoxyCodeLine{01142\ }
+\DoxyCodeLine{01151\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga818d4f785b50d9b3cb73d75e9daac61e}{DL\_EQEP\_disableUnitTimer}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{01152\ \{}
+\DoxyCodeLine{01153\ \ \ \ \ eqep-\/>QEPCTL\ \&=\ \string~EQEP\_QEPCTL\_UTE\_MASK;}
+\DoxyCodeLine{01154\ \}}
+\DoxyCodeLine{01155\ }
+\DoxyCodeLine{01169\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gadc94ab7872bdd18316201ac1988295d0}{DL\_EQEP\_enableWatchdog}}(EQEP\_Regs\ *eqep,\ uint16\_t\ period)}
+\DoxyCodeLine{01170\ \{}
+\DoxyCodeLine{01171\ \ \ \ \ eqep-\/>QWDPRD\ \ =\ period;}
+\DoxyCodeLine{01172\ \ \ \ \ eqep-\/>QEPCTL\ |=\ EQEP\_QEPCTL\_WDE\_MASK;}
+\DoxyCodeLine{01173\ \}}
+\DoxyCodeLine{01174\ }
+\DoxyCodeLine{01183\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gac02a22cde89803d84e2f8cd0c0b03bc3}{DL\_EQEP\_disableWatchdog}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{01184\ \{}
+\DoxyCodeLine{01185\ \ \ \ \ eqep-\/>QEPCTL\ \&=\ \string~EQEP\_QEPCTL\_WDE\_MASK;}
+\DoxyCodeLine{01186\ \}}
+\DoxyCodeLine{01187\ }
+\DoxyCodeLine{01194\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga3da4c6af566b20674964f9eafeebbdfc}{DL\_EQEP\_setWatchdogTimerValue}}(EQEP\_Regs\ *eqep,\ uint16\_t\ value)}
+\DoxyCodeLine{01195\ \{}
+\DoxyCodeLine{01196\ \ \ \ \ eqep-\/>QWDTMR\ =\ value;}
+\DoxyCodeLine{01197\ \}}
+\DoxyCodeLine{01198\ }
+\DoxyCodeLine{01206\ \_\_STATIC\_INLINE\ uint16\_t\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga0c7358b172d4bdacdc68af7756f7b8da}{DL\_EQEP\_getWatchdogTimerValue}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{01207\ \{}
+\DoxyCodeLine{01208\ \ \ \ \ \textcolor{keywordflow}{return}\ eqep-\/>QWDTMR;}
+\DoxyCodeLine{01209\ \}}
+\DoxyCodeLine{01210\ }
+\DoxyCodeLine{01242\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gacf88cbe7bb1aa12cb491016190ed7cf3}{DL\_EQEP\_setPositionInitMode}}(EQEP\_Regs\ *eqep,\ uint16\_t\ initMode)}
+\DoxyCodeLine{01243\ \{}
+\DoxyCodeLine{01244\ \ \ \ \ eqep-\/>QEPCTL\ =\ (eqep-\/>QEPCTL\ \&\ \string~(EQEP\_QEPCTL\_IEI\_MASK\ |\ EQEP\_QEPCTL\_SEI\_MASK))\ |\ initMode;}
+\DoxyCodeLine{01245\ \}}
+\DoxyCodeLine{01246\ }
+\DoxyCodeLine{01264\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gac89fb050ad77a729b0e3ceb9b79dff5d}{DL\_EQEP\_setSWPositionInit}}(EQEP\_Regs\ *eqep,\ \textcolor{keywordtype}{bool}\ initialize)}
+\DoxyCodeLine{01265\ \{}
+\DoxyCodeLine{01266\ \ \ \ \ \textcolor{keywordflow}{if}\ (initialize)}
+\DoxyCodeLine{01267\ \ \ \ \ \{}
+\DoxyCodeLine{01268\ \ \ \ \ \ \ \ \ eqep-\/>QEPCTL\ |=\ EQEP\_QEPCTL\_SWI\_MASK;}
+\DoxyCodeLine{01269\ \ \ \ \ \}}
+\DoxyCodeLine{01270\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{01271\ \ \ \ \ \{}
+\DoxyCodeLine{01272\ \ \ \ \ \ \ \ \ eqep-\/>QEPCTL\ \&=\ \string~EQEP\_QEPCTL\_SWI\_MASK;}
+\DoxyCodeLine{01273\ \ \ \ \ \}}
+\DoxyCodeLine{01274\ \}}
+\DoxyCodeLine{01275\ }
+\DoxyCodeLine{01287\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gacb75274f4550ccd15c18bc22c64217c0}{DL\_EQEP\_setInitialPosition}}(EQEP\_Regs\ *eqep,\ uint32\_t\ position)}
+\DoxyCodeLine{01288\ \{}
+\DoxyCodeLine{01289\ \ \ \ \ eqep-\/>QPOSINIT\ =\ position;}
+\DoxyCodeLine{01290\ \}}
+\DoxyCodeLine{01291\ }
+\DoxyCodeLine{01324\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gafa4a8e1a4a0f31b9a9b14bd1060178d2}{DL\_EQEP\_setLatchMode}}(EQEP\_Regs\ *eqep,\ uint32\_t\ latchMode)}
+\DoxyCodeLine{01325\ \{}
+\DoxyCodeLine{01326\ \ \ \ \ eqep-\/>QEPCTL\ =\ (eqep-\/>QEPCTL\ \&\ \string~(EQEP\_QEPCTL\_QCLM\_MASK\ |\ EQEP\_QEPCTL\_IEL\_MASK\ |\ EQEP\_QEPCTL\_SEL\_MASK))\ |\ latchMode;}
+\DoxyCodeLine{01327\ \}}
+\DoxyCodeLine{01328\ }
+\DoxyCodeLine{01343\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gabab95d1d237e8019820dacf8fd73cbd3}{DL\_EQEP\_getIndexPositionLatch}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{01344\ \{}
+\DoxyCodeLine{01345\ \ \ \ \ \textcolor{keywordflow}{return}\ eqep-\/>QPOSILAT;}
+\DoxyCodeLine{01346\ \}}
+\DoxyCodeLine{01347\ }
+\DoxyCodeLine{01362\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gadb079d6032aac69bf30945ca646e866b}{DL\_EQEP\_getStrobePositionLatch}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{01363\ \{}
+\DoxyCodeLine{01364\ \ \ \ \ \textcolor{keywordflow}{return}\ eqep-\/>QPOSSLAT;}
+\DoxyCodeLine{01365\ \}}
+\DoxyCodeLine{01366\ }
+\DoxyCodeLine{01378\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga570d8dd2e514fe460d14778d2f0c6a93}{DL\_EQEP\_getPositionLatch}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{01379\ \{}
+\DoxyCodeLine{01380\ \ \ \ \ \textcolor{keywordflow}{return}\ eqep-\/>QPOSLAT;}
+\DoxyCodeLine{01381\ \}}
+\DoxyCodeLine{01382\ }
+\DoxyCodeLine{01396\ \_\_STATIC\_INLINE\ uint16\_t\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gaf4772b174cb128e41bd8dd36f587b780}{DL\_EQEP\_getCaptureTimerLatch}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{01397\ \{}
+\DoxyCodeLine{01398\ \ \ \ \ \textcolor{keywordflow}{return}\ eqep-\/>QCTMRLAT;}
+\DoxyCodeLine{01399\ \}}
+\DoxyCodeLine{01400\ }
+\DoxyCodeLine{01414\ \_\_STATIC\_INLINE\ uint16\_t\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga8d2bc13edd143f490211bd04061d97c1}{DL\_EQEP\_getCapturePeriodLatch}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{01415\ \{}
+\DoxyCodeLine{01416\ \ \ \ \ \textcolor{keywordflow}{return}\ eqep-\/>QCPRDLAT;}
+\DoxyCodeLine{01417\ \}}
+\DoxyCodeLine{01418\ }
+\DoxyCodeLine{01431\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gaa0e52767cb8dadaa22b84b41373ef06e}{DL\_EQEP\_setQMAModuleMode}}(EQEP\_Regs\ *eqep,\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga79b4e81c20c73309d0975fbc48240d7c}{DL\_EQEP\_QMA\_MODE}}\ qmaMode)}
+\DoxyCodeLine{01432\ \{}
+\DoxyCodeLine{01433\ \ \ \ \ eqep-\/>QMACTRL\ =\ (eqep-\/>QMACTRL\ \&\ \string~EQEP\_QMACTRL\_MODE\_MASK)\ |\ ((uint32\_t)qmaMode\ \&\ EQEP\_QMACTRL\_MODE\_MASK);}
+\DoxyCodeLine{01434\ \}}
+\DoxyCodeLine{01435\ }
+\DoxyCodeLine{01451\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga6e2ec0d1e5c822268b1ca821c48cab27}{DL\_EQEP\_setStrobeSource}}(EQEP\_Regs\ *eqep,\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga35d080e0a355de93a7cd45b6249d2d99}{DL\_EQEP\_STROBE\_SOURCE}}\ strobeSrc)}
+\DoxyCodeLine{01452\ \{}
+\DoxyCodeLine{01453\ \ \ \ \ eqep-\/>QEPSTROBESEL\ =\ (eqep-\/>QEPSTROBESEL\ \&\ \string~EQEP\_QEPSTROBESEL\_STROBESEL\_MASK)\ |\ ((uint32\_t)strobeSrc);}
+\DoxyCodeLine{01454\ \}}
+\DoxyCodeLine{01455\ }
+\DoxyCodeLine{01461\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga1a8e09947c4beaa400e2af770491088d}{DL\_EQEP\_enableDirectionChangeDuringIndex}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{01462\ \{}
+\DoxyCodeLine{01463\ \ \ \ \ eqep-\/>QDECCTL\ |=\ EQEP\_QDECCTL\_QIDIRE\_MASK;}
+\DoxyCodeLine{01464\ \}}
+\DoxyCodeLine{01465\ }
+\DoxyCodeLine{01471\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga314a06cb21a731acc8bf84827023396b}{DL\_EQEP\_disableDirectionChangeDuringIndex}}(EQEP\_Regs\ *eqep)}
+\DoxyCodeLine{01472\ \{}
+\DoxyCodeLine{01473\ \ \ \ \ eqep-\/>QDECCTL\ \&=\ \string~EQEP\_QDECCTL\_QIDIRE\_MASK;}
+\DoxyCodeLine{01474\ \}}
+\DoxyCodeLine{01475\ }
+\DoxyCodeLine{01486\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga4d62b6360a01910e1d7a8e35cae875a4}{DL\_EQEP\_selectSource}}(EQEP\_Regs\ *eqep,\ \mbox{\hyperlink{structDL__EQEP__SOURCE__SELECT}{DL\_EQEP\_SOURCE\_SELECT}}\ sourceConfig)}
+\DoxyCodeLine{01487\ \{}
+\DoxyCodeLine{01488\ \ \ \ \ eqep-\/>QEPSRCSEL\ =}
+\DoxyCodeLine{01489\ \ \ \ \ \ \ \ \ (eqep-\/>QEPSRCSEL\ \&\ \string~(EQEP\_QEPSRCSEL\_QEPASEL\_MASK\ |\ EQEP\_QEPSRCSEL\_QEPBSEL\_MASK\ |\ EQEP\_QEPSRCSEL\_QEPISEL\_MASK))\ |}
+\DoxyCodeLine{01490\ \ \ \ \ \ \ \ \ ((uint32\_t)((uint32\_t)(sourceConfig.\mbox{\hyperlink{structDL__EQEP__SOURCE__SELECT_a72d4263a03bd6496e39223af2209a8f4}{sourceA}})\ <<\ EQEP\_QEPSRCSEL\_QEPASEL\_OFS)\ |}
+\DoxyCodeLine{01491\ \ \ \ \ \ \ \ \ \ (uint32\_t)((uint32\_t)(sourceConfig.\mbox{\hyperlink{structDL__EQEP__SOURCE__SELECT_a61cd04a797e2dd5ef5988528d3d642d6}{sourceB}})\ <<\ EQEP\_QEPSRCSEL\_QEPBSEL\_OFS)\ |}
+\DoxyCodeLine{01492\ \ \ \ \ \ \ \ \ \ (uint32\_t)((uint32\_t)(sourceConfig.\mbox{\hyperlink{structDL__EQEP__SOURCE__SELECT_a73bdd9952d3d5cd5978a59af924a19ed}{sourceIndex}})\ <<\ EQEP\_QEPSRCSEL\_QEPISEL\_OFS));}
+\DoxyCodeLine{01493\ \}}
+\DoxyCodeLine{01494\ }
+\DoxyCodeLine{01513\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gad7e82b2180e82cb9d0a4fdce3824af40}{DL\_EQEP\_setEmulationMode}}(EQEP\_Regs\ *eqep,\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gaffc1ba4929cef06e7691aeea3347b429}{DL\_EQEP\_EMULATION\_MODE}}\ emuMode)}
+\DoxyCodeLine{01514\ \{}
+\DoxyCodeLine{01515\ \ \ \ \ eqep-\/>QEPCTL\ =\ (eqep-\/>QEPCTL\ \&\ \string~EQEP\_QEPCTL\_FREE\_SOFT\_MASK)\ |\ ((uint16\_t)emuMode);}
+\DoxyCodeLine{01516\ \}}
+\DoxyCodeLine{01517\ }
+\DoxyCodeLine{01545\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga3ff54a259580d8d6eb3bf9962400454f}{DL\_EQEP\_setCompareConfig}}(EQEP\_Regs\ *eqep,\ uint16\_t\ config,\ uint32\_t\ compareValue,\ uint16\_t\ cycles);}
+\DoxyCodeLine{01546\ }
+\DoxyCodeLine{01568\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_ga294da3a9eb587e828bba941907c13092}{DL\_EQEP\_setInputPolarity}}(EQEP\_Regs\ *eqep,\ \textcolor{keywordtype}{bool}\ invertQEPA,\ \textcolor{keywordtype}{bool}\ invertQEPB,\ \textcolor{keywordtype}{bool}\ invertIndex,\ \textcolor{keywordtype}{bool}\ invertStrobe);}
+\DoxyCodeLine{01569\ }
+\DoxyCodeLine{01578\ }
+\DoxyCodeLine{01579\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gaaa68bb5dbd0ce5a33c2041cd908d5598}{DL\_EQEP\_initParamsSetDefault}}(\mbox{\hyperlink{structDL__EQEP__Config}{DL\_EQEP\_Config}}\ *config);}
+\DoxyCodeLine{01580\ }
+\DoxyCodeLine{01589\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__EQEP__AM13E230X_gae43c4b2461656bf41224b96eb02f8f2c}{DL\_EQEP\_init}}(EQEP\_Regs\ *eqep,\ \mbox{\hyperlink{structDL__EQEP__Config}{DL\_EQEP\_Config}}\ *config);}
+\DoxyCodeLine{01590\ }
+\DoxyCodeLine{01591\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{01592\ \}}
+\DoxyCodeLine{01593\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01594\ }
+\DoxyCodeLine{01595\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DL\_EQEP\_H\ */}\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

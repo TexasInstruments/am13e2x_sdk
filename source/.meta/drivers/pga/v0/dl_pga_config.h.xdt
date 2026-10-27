@@ -1,0 +1,73 @@
+% let common = system.getScript("/common");
+%%{
+    let PGA = args[0];
+    let content = args[1];
+
+    let instances = PGA.$instances;
+    if (instances.length == 0) return;
+
+    switch(content) {
+        case "Define":
+            printDefine();
+            break;
+        case "Declare":
+            printDeclare();
+            break;
+        default:
+            /* do nothing */
+            return;
+    }
+%%}
+
+% function printDefine() {
+%   for (let i in instances) {
+%       let inst = instances[i];
+%       let name = inst.$name;
+%       let base = inst.pgaBase;
+#define `(name + "_INST").padEnd(32, ' ')` `base.padStart(40, ' ')`
+#define `(name + "_BASE").padEnd(32, ' ')` `(base + "_BASE").padStart(40, ' ')`
+#define `(name+ "_GAIN").padEnd(32, ' ')` `(inst.pgaConfig.gain ? inst.pgaConfig.gain : "DL_PGA_GAIN_1").padStart(40, ' ')`
+#define `(name + "_FILTER").padEnd(32, ' ')` `(inst.enableFilter ? inst.filterMode : "DL_PGA_LOW_PASS_FILTER_DISABLED").padStart(40, ' ')`
+%       if(inst.modeSelection == "BufferMode") {
+#define `(name + "_PMUX_INPUT").padEnd(32, ' ')` `("DL_PGA_PMUX_INP" + inst.pMuxSelValue).padStart(40, ' ')`
+#define `(name + "_NMUX_INPUT").padEnd(32, ' ')` `("DL_PGA_NMUX_RTOP").padStart(40, ' ')`
+#define `(name + "_MMUX_INPUT").padEnd(32, ' ')` `("DL_PGA_MMUX_NAKED_OPAMP").padStart(40, ' ')`
+%       }
+%       else if (inst.modeSelection == "StandaloneMode") {
+#define `(name + "_PMUX_INPUT").padEnd(32, ' ')` `("DL_PGA_PMUX_INP" + inst.pMuxSelValue).padStart(40, ' ')`
+#define `(name + "_NMUX_INPUT").padEnd(32, ' ')` `("DL_PGA_NMUX_INM" + inst.nMuxSelValue).padStart(40, ' ')`
+#define `(name + "_MMUX_INPUT").padEnd(32, ' ')` `("DL_PGA_MMUX_NAKED_OPAMP").padStart(40, ' ')`
+%       }
+%       else if (inst.modeSelection == "NonInvertingMode") {
+#define `(name + "_PMUX_INPUT").padEnd(32, ' ')` `("DL_PGA_PMUX_INP" + inst.pMuxSelValue).padStart(40, ' ')`
+#define `(name + "_NMUX_INPUT").padEnd(32, ' ')` `("DL_PGA_NMUX_RTAP").padStart(40, ' ')`
+#define `(name + "_MMUX_INPUT").padEnd(32, ' ')` `("DL_PGA_MMUX_NON_INVERTING_GAIN_VSSA").padStart(40, ' ')`
+%       }
+%       else if (inst.modeSelection == "NonInvertingFilterMode") {
+#define `(name + "_PMUX_INPUT").padEnd(32, ' ')` `("DL_PGA_PMUX_INP" + inst.pMuxSelValue).padStart(40, ' ')`
+#define `(name + "_NMUX_INPUT").padEnd(32, ' ')` `("DL_PGA_NMUX_RTAP").padStart(40, ' ')`
+#define `(name + "_MMUX_INPUT").padEnd(32, ' ')` `("DL_PGA_MMUX_NON_INVERTING_GAIN_VSSA").padStart(40, ' ')`
+%       }
+%       else if (inst.modeSelection == "SubtractorMode") {
+#define `(name + "_PMUX_INPUT").padEnd(32, ' ')` `("DL_PGA_PMUX_INP" + inst.pMuxSelValue).padStart(40, ' ')`
+#define `(name + "_NMUX_INPUT").padEnd(32, ' ')` `("DL_PGA_NMUX_RTAP").padStart(40, ' ')`
+#define `(name + "_MMUX_INPUT").padEnd(32, ' ')` `("DL_PGA_MMUX_INM" + inst.nMuxSelValue).padStart(40, ' ')`
+%       }
+%       if(inst.enableFilter == true) {
+#define `(name + "_CUTOFFFREQ").padEnd(32, ' ')` `(String(inst.calculatedCutoffFreq)).padStart(40, ' ')`
+%       }
+%       if(inst.useSignalConditionCalculator == true) {
+#define `(name + "_CONDITIONEDPGAINMIN").padEnd(32, ' ')` `(String(inst.calculatedInputSignalConditionMin)).padStart(40, ' ')`
+#define `(name + "_CONDITIONEDPGAINMAX").padEnd(32, ' ')` `(String(inst.calculatedInputSignalConditionMax)).padStart(40, ' ')`
+#define `(name + "_CONDITIONEDPGAOUTMIN").padEnd(32, ' ')` `(String(inst.calculatedOutputSignalConditionMin)).padStart(40, ' ')`
+#define `(name + "_CONDITIONEDPGAOUTMAX").padEnd(32, ' ')` `(String(inst.calculatedOutputSignalConditionMax)).padStart(40, ' ')`
+%       }
+%   }
+%}
+% function printDeclare() {
+%   for (let i in instances) {
+%       let inst = instances[i];
+%       let name = inst.$name
+void SYSCFG_DL_`name`_init(void);
+%   }
+%}

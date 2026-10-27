@@ -1,0 +1,670 @@
+\doxysection{dl\+\_\+gpio.\+h}
+\hypertarget{dl__gpio_8h_source}{}\label{dl__gpio_8h_source}\index{dl\_gpio.h@{dl\_gpio.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*This\ file\ is\ AUTO\ GENERATED,\ DO\ NOT\ EDIT\ manually*/}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ Copyright\ (c)\ 2024,\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ All\ rights\ reserved.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ are\ met:}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ *\ \ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ *\ \ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the\ distribution.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ *\ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *\ \ \ \ its\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#ifndef\ DL\_GPIO\_H}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#define\ DL\_GPIO\_H}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00052\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Include\ Files\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00053\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#include\ <soc.h>}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#include\ <dl\_common.h>}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00059\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00063\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Macros\ \&\ Typedefs\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00064\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ DL\_GPIO\_PIN(pinNum)\ \ \ \ \ \ \ \ (((uint32\_t)1U)\ <<\ pinNum)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#define\ DL\_GPIO\_BIT\_MASK(pinNum)\ \ \ (((uint64\_t)0x3U)\ <<\ (pinNum\ *\ 2U))}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#define\ DL\_GPIO\_LOWER\_REGVAL(val)\ \ ((uint32\_t)(val\ \&\ 0xFFFFFFFFU))}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#define\ DL\_GPIO\_HIGHER\_REGVAL(val)\ ((uint32\_t)((val\ \&\ 0xFFFFFFFF00000000U)\ >>\ 32U))}}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#define\ DL\_GPIO\_PIN\_EDGE\_DISABLE(pinNum)\ \ \ (((uint64\_t)0U)\ <<\ (pinNum\ *\ 2U))}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#define\ DL\_GPIO\_PIN\_EDGE\_RISE(pinNum)\ \ \ \ \ \ (((uint64\_t)1U)\ <<\ (pinNum\ *\ 2U))}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#define\ DL\_GPIO\_PIN\_EDGE\_FALL(pinNum)\ \ \ \ \ \ (((uint64\_t)2U)\ <<\ (pinNum\ *\ 2U))}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#define\ DL\_GPIO\_PIN\_EDGE\_RISE\_FALL(pinNum)\ (((uint64\_t)3U)\ <<\ (pinNum\ *\ 2U))}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#define\ DL\_GPIO\_PIN\_INPUT\_FILTER\_DISABLE(pinNum)\ \ (((uint64\_t)0U)\ <<\ (pinNum\ *\ 2U))}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#define\ DL\_GPIO\_PIN\_INPUT\_FILTER\_1\_CYCLE(pinNum)\ \ (((uint64\_t)1U)\ <<\ (pinNum\ *\ 2U))}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#define\ DL\_GPIO\_PIN\_INPUT\_FILTER\_3\_CYCLES(pinNum)\ (((uint64\_t)2U)\ <<\ (pinNum\ *\ 2U))}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#define\ DL\_GPIO\_PIN\_INPUT\_FILTER\_8\_CYCLES(pinNum)\ (((uint64\_t)3U)\ <<\ (pinNum\ *\ 2U))}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00130\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00131\ \{}
+\DoxyCodeLine{00133\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaa1fff704ca7e5a5fe949190a548fbf6da2427e86fe9101ebef531726f9a95c5f7}{DL\_GPIO\_INVERSION\_ENABLE}}\ \ =\ IOMUX\_PINCM\_INV\_ENABLE,}
+\DoxyCodeLine{00135\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaa1fff704ca7e5a5fe949190a548fbf6da310ea637da74614fd33dcb2e902a6b45}{DL\_GPIO\_INVERSION\_DISABLE}}\ =\ IOMUX\_PINCM\_INV\_DISABLE,}
+\DoxyCodeLine{00136\ \}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaa1fff704ca7e5a5fe949190a548fbf6d}{DL\_GPIO\_INVERSION}};}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00139\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00140\ \{}
+\DoxyCodeLine{00142\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaa98eae7a331c6af67d870b255952d649a71a459f3e04778df400fbb1787df5e75}{DL\_GPIO\_DRIVE\_STRENGTH\_LOW}}\ \ =\ IOMUX\_PINCM\_DRV\_DRVVAL0,}
+\DoxyCodeLine{00144\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaa98eae7a331c6af67d870b255952d649a8bd927b6959de83a418ea8f40717f5d8}{DL\_GPIO\_DRIVE\_STRENGTH\_HIGH}}\ =\ IOMUX\_PINCM\_DRV\_DRVVAL1,}
+\DoxyCodeLine{00145\ \}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaa98eae7a331c6af67d870b255952d649}{DL\_GPIO\_DRIVE\_STRENGTH}};}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00148\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00149\ \{}
+\DoxyCodeLine{00151\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaa0326a7dfd9b1bf2f5b8ece648766572afb09748d50d39a4c1eff6c005cdbc35f}{DL\_GPIO\_RESISTOR\_NONE}}\ =\ (IOMUX\_PINCM\_PIPU\_DISABLE\ |\ IOMUX\_PINCM\_PIPD\_DISABLE),}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00154\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaa0326a7dfd9b1bf2f5b8ece648766572aec40f91b00973791d87887006ebef5fb}{DL\_GPIO\_RESISTOR\_PULL\_UP}}\ =\ (IOMUX\_PINCM\_PIPU\_ENABLE\ |\ IOMUX\_PINCM\_PIPD\_DISABLE),}
+\DoxyCodeLine{00155\ }
+\DoxyCodeLine{00157\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaa0326a7dfd9b1bf2f5b8ece648766572a3c2dd40f8a0aac9f47b18bb93e8572e5}{DL\_GPIO\_RESISTOR\_PULL\_DOWN}}\ =\ (IOMUX\_PINCM\_PIPU\_DISABLE\ |\ IOMUX\_PINCM\_PIPD\_ENABLE)}
+\DoxyCodeLine{00158\ \}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaa0326a7dfd9b1bf2f5b8ece648766572}{DL\_GPIO\_RESISTOR}};}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00161\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00162\ \{}
+\DoxyCodeLine{00164\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga268c4b49b42575c0b17fe47be39b5f4fa43aa28afc0a68c6a99e7685ad8561503}{DL\_GPIO\_INPUT\_ENABLE}}\ \ =\ IOMUX\_PINCM\_INENA\_ENABLE,}
+\DoxyCodeLine{00166\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga268c4b49b42575c0b17fe47be39b5f4fad48acae4bb4b27b9013d31c66fabaf51}{DL\_GPIO\_INPUT\_DISABLE}}\ =\ IOMUX\_PINCM\_INENA\_DISABLE,}
+\DoxyCodeLine{00167\ \}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga268c4b49b42575c0b17fe47be39b5f4f}{DL\_GPIO\_INPUTENABLE}};}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00170\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00171\ \{}
+\DoxyCodeLine{00173\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga9103dc3316c3493251bc46cf4d139dcdaaf215f9396c747952be2fcf58ca14d3e}{DL\_GPIO\_WAKEUP\_ENABLE}}\ \ =\ IOMUX\_PINCM\_WUEN\_ENABLE,}
+\DoxyCodeLine{00175\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga9103dc3316c3493251bc46cf4d139dcdabbdd1aad2c351d10ede26747fe3b8501}{DL\_GPIO\_WAKEUP\_DISABLE}}\ =\ IOMUX\_PINCM\_WUEN\_DISABLE,}
+\DoxyCodeLine{00177\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga9103dc3316c3493251bc46cf4d139dcda4ba335adea57d1f0f632a57f94e33a4e}{DL\_GPIO\_WAKEUP\_ON\_0}}\ \ \ \ =\ (IOMUX\_PINCM\_WUEN\_ENABLE\ |\ IOMUX\_PINCM\_WCOMP\_MATCH0),}
+\DoxyCodeLine{00179\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga9103dc3316c3493251bc46cf4d139dcdabc64d807fa28b6719f5ca6cafbd568d6}{DL\_GPIO\_WAKEUP\_ON\_1}}\ \ \ \ =\ (IOMUX\_PINCM\_WUEN\_ENABLE\ |\ IOMUX\_PINCM\_WCOMP\_MATCH1),}
+\DoxyCodeLine{00180\ \}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga9103dc3316c3493251bc46cf4d139dcd}{DL\_GPIO\_WAKEUP}};}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00183\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00184\ \{}
+\DoxyCodeLine{00186\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggab17bed7cfb26f57135d1e49e1434b37faed7732ff66845eed63597bcb69cf79f0}{DL\_GPIO\_WAKEUP\_COMPARE\_VALUE\_0}}\ =\ IOMUX\_PINCM\_WCOMP\_MATCH0,}
+\DoxyCodeLine{00188\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggab17bed7cfb26f57135d1e49e1434b37fa81504cef5b10f80db47c798771afa2e8}{DL\_GPIO\_WAKEUP\_COMPARE\_VALUE\_1}}\ =\ IOMUX\_PINCM\_WCOMP\_MATCH1,}
+\DoxyCodeLine{00189\ \}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gab17bed7cfb26f57135d1e49e1434b37f}{DL\_GPIO\_WAKEUP\_COMPARE\_VALUE}};}
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00192\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00193\ \{}
+\DoxyCodeLine{00195\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga52f1c39bc3eb6f6d3fbf2dfad325c4a2a4345a233ef1661b2d1c06adb217dfff9}{DL\_GPIO\_HIZ\_ENABLE}}\ \ =\ IOMUX\_PINCM\_HIZ1\_ENABLE,}
+\DoxyCodeLine{00197\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga52f1c39bc3eb6f6d3fbf2dfad325c4a2a4725018242974e8b6c11be7ff5f7c649}{DL\_GPIO\_HIZ\_DISABLE}}\ =\ IOMUX\_PINCM\_HIZ1\_DISABLE,}
+\DoxyCodeLine{00198\ \}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga52f1c39bc3eb6f6d3fbf2dfad325c4a2}{DL\_GPIO\_HIZ}};}
+\DoxyCodeLine{00199\ }
+\DoxyCodeLine{00201\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00202\ \{}
+\DoxyCodeLine{00204\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga7e06eea4b755c1880770c8044b232ae0a9f36d35470e4a92a8da0e7af86fff002}{DL\_GPIO\_GEN\_EVENT0}}\ =\ 0,}
+\DoxyCodeLine{00206\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga7e06eea4b755c1880770c8044b232ae0a033400812fc127df5bda413736f50a1e}{DL\_GPIO\_GEN\_EVENT1}}\ =\ 1}
+\DoxyCodeLine{00207\ \}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga7e06eea4b755c1880770c8044b232ae0}{DL\_GPIO\_EVENT\_ROUTE}};}
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00210\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00211\ \{}
+\DoxyCodeLine{00213\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa5e70c65451590a4dbba445a4a145adac}{DL\_GPIO\_IIDX\_NO\_INTR}}\ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_NO\_INTR,}
+\DoxyCodeLine{00215\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62faa68d484272a3990cdf7b8fcb971e318d}{DL\_GPIO\_IIDX\_DIO0}}\ \ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO0,}
+\DoxyCodeLine{00217\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa0df2826b080c63d28dc01260bb566ff5}{DL\_GPIO\_IIDX\_DIO1}}\ \ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO1,}
+\DoxyCodeLine{00219\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa3b83093586853c73f850957e9a596d83}{DL\_GPIO\_IIDX\_DIO2}}\ \ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO2,}
+\DoxyCodeLine{00221\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa2614035a8c2ab6ec0427ceb8df993b45}{DL\_GPIO\_IIDX\_DIO3}}\ \ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO3,}
+\DoxyCodeLine{00223\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62faf0a35020fc80b8161d075603791029be}{DL\_GPIO\_IIDX\_DIO4}}\ \ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO4,}
+\DoxyCodeLine{00225\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fab204cfcd195427153ea27788e02990ee}{DL\_GPIO\_IIDX\_DIO5}}\ \ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO5,}
+\DoxyCodeLine{00227\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa5e5337d048324ce110d085cfb51b1b33}{DL\_GPIO\_IIDX\_DIO6}}\ \ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO6,}
+\DoxyCodeLine{00229\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa20941bbb33b9a61c2476214e0987ac63}{DL\_GPIO\_IIDX\_DIO7}}\ \ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO7,}
+\DoxyCodeLine{00231\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fae20bf14d843aa5492c3a0342011fe699}{DL\_GPIO\_IIDX\_DIO8}}\ \ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO8,}
+\DoxyCodeLine{00233\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62faba2ba01d0da50cc4575b71d81d372af7}{DL\_GPIO\_IIDX\_DIO9}}\ \ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO9,}
+\DoxyCodeLine{00235\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa138d69bb1e8fd93edf8728fd2447e74d}{DL\_GPIO\_IIDX\_DIO10}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO10,}
+\DoxyCodeLine{00237\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fabe38d4fb95c44f758587ad2b0024cb36}{DL\_GPIO\_IIDX\_DIO11}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO11,}
+\DoxyCodeLine{00239\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62faf015f47a8455b4d32a77b7eaa6c889f4}{DL\_GPIO\_IIDX\_DIO12}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO12,}
+\DoxyCodeLine{00241\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa9a2a01b77f451fa9599ce85f6a7e9e9a}{DL\_GPIO\_IIDX\_DIO13}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO13,}
+\DoxyCodeLine{00243\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa935cb8af59dd88a862f82838645bbfea}{DL\_GPIO\_IIDX\_DIO14}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO14,}
+\DoxyCodeLine{00245\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa9d1ec32854c7f37858a96b8ac2b90908}{DL\_GPIO\_IIDX\_DIO15}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO15,}
+\DoxyCodeLine{00247\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fae9b560585c707a6155c4053ea1add0f9}{DL\_GPIO\_IIDX\_DIO16}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO16,}
+\DoxyCodeLine{00249\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa6028e3a9652929768038714cee5c8885}{DL\_GPIO\_IIDX\_DIO17}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO17,}
+\DoxyCodeLine{00251\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fabb3caa8e35e8f66d55b4731722384d4c}{DL\_GPIO\_IIDX\_DIO18}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO18,}
+\DoxyCodeLine{00253\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa282d47bf3ff9d44cf2b9bed536823a09}{DL\_GPIO\_IIDX\_DIO19}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO19,}
+\DoxyCodeLine{00255\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa998fc93f9c7f315914b60516fa1baabf}{DL\_GPIO\_IIDX\_DIO20}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO20,}
+\DoxyCodeLine{00257\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa9aec6f669f69ce37f34b68dbe9c64ab8}{DL\_GPIO\_IIDX\_DIO21}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO21,}
+\DoxyCodeLine{00259\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fadb9db8a3d016618a1e4072428bd5b00e}{DL\_GPIO\_IIDX\_DIO22}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO22,}
+\DoxyCodeLine{00261\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa3bd64f3ed500819849c9f58a24578e26}{DL\_GPIO\_IIDX\_DIO23}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO23,}
+\DoxyCodeLine{00263\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fae67779e305402f1f5f2d1cdaca681bb9}{DL\_GPIO\_IIDX\_DIO24}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO24,}
+\DoxyCodeLine{00265\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa6d81fdf94b465a8467985b2e1dca2c7d}{DL\_GPIO\_IIDX\_DIO25}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO25,}
+\DoxyCodeLine{00267\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62faa10c3cc01bd7f64fab192a8bb0e51cd3}{DL\_GPIO\_IIDX\_DIO26}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO26,}
+\DoxyCodeLine{00269\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62faf4a576717bf223289e3ca453d12f5661}{DL\_GPIO\_IIDX\_DIO27}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO27,}
+\DoxyCodeLine{00271\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa7a5d3fab955964c3174a5d2e467b8a56}{DL\_GPIO\_IIDX\_DIO28}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO28,}
+\DoxyCodeLine{00273\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa935f18535d936c52e0404c470e145529}{DL\_GPIO\_IIDX\_DIO29}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO29,}
+\DoxyCodeLine{00275\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa04035950c9a73244260586e92d0d9854}{DL\_GPIO\_IIDX\_DIO30}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO30,}
+\DoxyCodeLine{00277\ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ggaae0fa4ddc593efbd9f80f4332932e62fa108d87c57fce6e99e3e4de4bc530538d}{DL\_GPIO\_IIDX\_DIO31}}\ \ \ =\ GPIO\_CPU\_INT\_IIDX\_STAT\_DIO31}
+\DoxyCodeLine{00278\ \}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaae0fa4ddc593efbd9f80f4332932e62f}{DL\_GPIO\_IIDX}};}
+\DoxyCodeLine{00279\ }
+\DoxyCodeLine{00281\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00282\ \{}
+\DoxyCodeLine{00283\ \ \ \ \ \textcolor{comment}{/*\ Connect\ peripheral\ from\ the\ IOCELL\ */}}
+\DoxyCodeLine{00284\ \ \ \ \ DL\_GPIO\_PERIPHERAL\_CONNECTED\ \ \ =\ IOMUX\_PINCM\_PC\_CONNECTED,}
+\DoxyCodeLine{00285\ \ \ \ \ \textcolor{comment}{/*\ Disconnect\ peripheral\ from\ the\ IOCELL\ */}}
+\DoxyCodeLine{00286\ \ \ \ \ DL\_GPIO\_PERIPHERAL\_UNCONNECTED\ =\ IOMUX\_PINCM\_PC\_UNCONNECTED,}
+\DoxyCodeLine{00287\ \}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga3dee811e132890441c24d9ee0804d7b3}{DL\_GPIO\_PERIPHERAL\_CONNECTION\_VALUE}};}
+\DoxyCodeLine{00288\ }
+\DoxyCodeLine{00290\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00291\ \{}
+\DoxyCodeLine{00292\ \ \ \ \ \textcolor{comment}{/*\ Enable\ pullup\ */}}
+\DoxyCodeLine{00293\ \ \ \ \ DL\_GPIO\_PULLUP\_ENABLE\ \ =\ IOMUX\_PINCM\_PIPU\_ENABLE,}
+\DoxyCodeLine{00294\ \ \ \ \ \textcolor{comment}{/*\ Disable\ pullup\ */}}
+\DoxyCodeLine{00295\ \ \ \ \ DL\_GPIO\_PULLUP\_DISABLE\ =\ IOMUX\_PINCM\_PIPU\_DISABLE,}
+\DoxyCodeLine{00296\ \}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gabfc2e9cea81d49ce7ed9fa495079f23c}{DL\_GPIO\_PULLUP\_VALUE}};}
+\DoxyCodeLine{00297\ }
+\DoxyCodeLine{00299\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00300\ \{}
+\DoxyCodeLine{00301\ \ \ \ \ \textcolor{comment}{/*\ Enable\ pulldown\ */}}
+\DoxyCodeLine{00302\ \ \ \ \ DL\_GPIO\_PULLDOWN\_ENABLE\ \ =\ IOMUX\_PINCM\_PIPD\_ENABLE,}
+\DoxyCodeLine{00303\ \ \ \ \ \textcolor{comment}{/*\ Disable\ pulldown\ */}}
+\DoxyCodeLine{00304\ \ \ \ \ DL\_GPIO\_PULLDOWN\_DISABLE\ =\ IOMUX\_PINCM\_PIPD\_DISABLE,}
+\DoxyCodeLine{00305\ \}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga69f9917f4890cf07febead6e52339f65}{DL\_GPIO\_PULLDOWN\_VALUE}};}
+\DoxyCodeLine{00306\ }
+\DoxyCodeLine{00307\ \textcolor{comment}{/*\ ===========================================================================\ */}}
+\DoxyCodeLine{00308\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ IOMUX\ Functions\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00309\ \textcolor{comment}{/*\ ===========================================================================\ */}}
+\DoxyCodeLine{00310\ }
+\DoxyCodeLine{00317\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaff009eff6cef7b51f60e4d01309d0392}{DL\_GPIO\_initDigitalOutput}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{00318\ \{}
+\DoxyCodeLine{00319\ \ \ \ \ \textcolor{comment}{/*\ GPIO\ functionality\ is\ always\ a\ pin\ function\ of\ 0x00000001\ */}}
+\DoxyCodeLine{00320\ \ \ \ \ IOMUX-\/>SECCFG.PINCM[pincmIndex]\ =\ (IOMUX\_PINCM\_PC\_CONNECTED\ |\ ((uint32\_t)0x00000001));}
+\DoxyCodeLine{00321\ \}}
+\DoxyCodeLine{00322\ }
+\DoxyCodeLine{00337\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga999113a3fafde84fceacfc1c60161d3c}{DL\_GPIO\_initDigitalOutputFeatures}}(uint32\_t\ pincmIndex,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaa1fff704ca7e5a5fe949190a548fbf6d}{DL\_GPIO\_INVERSION}}\ inversion,}
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaa0326a7dfd9b1bf2f5b8ece648766572}{DL\_GPIO\_RESISTOR}}\ \ \ \ \ \ \ internalResistor,}
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaa98eae7a331c6af67d870b255952d649}{DL\_GPIO\_DRIVE\_STRENGTH}}\ driveStrength,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga52f1c39bc3eb6f6d3fbf2dfad325c4a2}{DL\_GPIO\_HIZ}}\ hiZ)}
+\DoxyCodeLine{00340\ \{}
+\DoxyCodeLine{00341\ \ \ \ \ \textcolor{comment}{/*\ GPIO\ functionality\ is\ always\ a\ pin\ function\ of\ 0x00000001\ */}}
+\DoxyCodeLine{00342\ \ \ \ \ IOMUX-\/>SECCFG.PINCM[pincmIndex]\ =\ IOMUX\_PINCM\_PC\_CONNECTED\ |\ ((uint32\_t)0x00000001)\ |\ (uint32\_t)inversion\ |}
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint32\_t)internalResistor\ |\ (uint32\_t)driveStrength\ |\ (uint32\_t)hiZ;}
+\DoxyCodeLine{00344\ \}}
+\DoxyCodeLine{00345\ }
+\DoxyCodeLine{00355\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga241095830bf24a67353393e93e6ffe41}{DL\_GPIO\_initDigitalInput}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{00356\ \{}
+\DoxyCodeLine{00357\ \ \ \ \ \textcolor{comment}{/*\ GPIO\ functionality\ is\ always\ a\ pin\ function\ of\ 0x00000001\ */}}
+\DoxyCodeLine{00358\ \ \ \ \ IOMUX-\/>SECCFG.PINCM[pincmIndex]\ =\ IOMUX\_PINCM\_INENA\_ENABLE\ |\ IOMUX\_PINCM\_PC\_CONNECTED\ |\ ((uint32\_t)0x00000001);}
+\DoxyCodeLine{00359\ \}}
+\DoxyCodeLine{00360\ }
+\DoxyCodeLine{00373\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gac99debd0f7eab1d1dc821b7530022cd7}{DL\_GPIO\_initDigitalInputFeatures}}(uint32\_t\ pincmIndex,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaa1fff704ca7e5a5fe949190a548fbf6d}{DL\_GPIO\_INVERSION}}\ inversion,}
+\DoxyCodeLine{00374\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaa0326a7dfd9b1bf2f5b8ece648766572}{DL\_GPIO\_RESISTOR}}\ internalResistor,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga9103dc3316c3493251bc46cf4d139dcd}{DL\_GPIO\_WAKEUP}}\ wakeup)}
+\DoxyCodeLine{00375\ \{}
+\DoxyCodeLine{00376\ \ \ \ \ \textcolor{comment}{/*\ GPIO\ functionality\ is\ always\ a\ pin\ function\ of\ 0x00000001\ */}}
+\DoxyCodeLine{00377\ \ \ \ \ IOMUX-\/>SECCFG.PINCM[pincmIndex]\ =\ IOMUX\_PINCM\_INENA\_ENABLE\ |\ IOMUX\_PINCM\_PC\_CONNECTED\ |\ ((uint32\_t)0x00000001)\ |}
+\DoxyCodeLine{00378\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint32\_t)inversion\ |\ (uint32\_t)internalResistor\ |\ (uint32\_t)wakeup;}
+\DoxyCodeLine{00379\ \}}
+\DoxyCodeLine{00380\ }
+\DoxyCodeLine{00389\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gadf5e403c486bc29ff9fe0600ca761b6a}{DL\_GPIO\_initPeripheralOutputFunction}}(uint32\_t\ pincmIndex,\ uint32\_t\ function)}
+\DoxyCodeLine{00390\ \{}
+\DoxyCodeLine{00391\ \ \ \ \ IOMUX-\/>SECCFG.PINCM[pincmIndex]\ =\ function\ |\ IOMUX\_PINCM\_PC\_CONNECTED;}
+\DoxyCodeLine{00392\ \}}
+\DoxyCodeLine{00393\ }
+\DoxyCodeLine{00411\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gac100478d12ab127b783e71676a03ddda}{DL\_GPIO\_initPeripheralOutputFunctionFeatures}}(uint32\_t\ pincmIndex,\ uint32\_t\ function,}
+\DoxyCodeLine{00412\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaa1fff704ca7e5a5fe949190a548fbf6d}{DL\_GPIO\_INVERSION}}\ \ \ \ \ \ inversion,}
+\DoxyCodeLine{00413\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaa0326a7dfd9b1bf2f5b8ece648766572}{DL\_GPIO\_RESISTOR}}\ \ \ \ \ \ \ internalResistor,}
+\DoxyCodeLine{00414\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaa98eae7a331c6af67d870b255952d649}{DL\_GPIO\_DRIVE\_STRENGTH}}\ driveStrength,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga52f1c39bc3eb6f6d3fbf2dfad325c4a2}{DL\_GPIO\_HIZ}}\ hiZ)}
+\DoxyCodeLine{00415\ \{}
+\DoxyCodeLine{00416\ \ \ \ \ IOMUX-\/>SECCFG.PINCM[pincmIndex]\ =\ function\ |\ IOMUX\_PINCM\_PC\_CONNECTED\ |\ (uint32\_t)inversion\ |}
+\DoxyCodeLine{00417\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint32\_t)internalResistor\ |\ (uint32\_t)driveStrength\ |\ (uint32\_t)hiZ;}
+\DoxyCodeLine{00418\ \}}
+\DoxyCodeLine{00419\ }
+\DoxyCodeLine{00428\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga1793b2e4e8e3bae6b90848d7f8214ad7}{DL\_GPIO\_initPeripheralInputFunction}}(uint32\_t\ pincmIndex,\ uint32\_t\ function)}
+\DoxyCodeLine{00429\ \{}
+\DoxyCodeLine{00430\ \ \ \ \ IOMUX-\/>SECCFG.PINCM[pincmIndex]\ =\ function\ |\ IOMUX\_PINCM\_PC\_CONNECTED\ |\ IOMUX\_PINCM\_INENA\_ENABLE;}
+\DoxyCodeLine{00431\ \}}
+\DoxyCodeLine{00432\ }
+\DoxyCodeLine{00447\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga28fa5fed42216e0eea640d556f7130aa}{DL\_GPIO\_initPeripheralInputFunctionFeatures}}(uint32\_t\ pincmIndex,\ uint32\_t\ function,}
+\DoxyCodeLine{00448\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaa1fff704ca7e5a5fe949190a548fbf6d}{DL\_GPIO\_INVERSION}}\ inversion,}
+\DoxyCodeLine{00449\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaa0326a7dfd9b1bf2f5b8ece648766572}{DL\_GPIO\_RESISTOR}}\ \ internalResistor,}
+\DoxyCodeLine{00450\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga9103dc3316c3493251bc46cf4d139dcd}{DL\_GPIO\_WAKEUP}}\ \ \ \ wakeup)}
+\DoxyCodeLine{00451\ \{}
+\DoxyCodeLine{00452\ \ \ \ \ IOMUX-\/>SECCFG.PINCM[pincmIndex]\ =\ function\ |\ IOMUX\_PINCM\_PC\_CONNECTED\ |\ IOMUX\_PINCM\_INENA\_ENABLE\ |}
+\DoxyCodeLine{00453\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint32\_t)inversion\ |\ (uint32\_t)internalResistor\ |\ (uint32\_t)wakeup;}
+\DoxyCodeLine{00454\ \}}
+\DoxyCodeLine{00455\ }
+\DoxyCodeLine{00463\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaf378ff9ec04b2dc905566a5d501a846a}{DL\_GPIO\_initPeripheralAnalogFunction}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{00464\ \{}
+\DoxyCodeLine{00465\ \ \ \ \ IOMUX-\/>SECCFG.PINCM[pincmIndex]\ =\ IOMUX\_PINCM\_PC\_UNCONNECTED;}
+\DoxyCodeLine{00466\ \}}
+\DoxyCodeLine{00467\ }
+\DoxyCodeLine{00475\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga4ab03ae91b211b32979d54484baae9ba}{DL\_GPIO\_enableWakeUp}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{00476\ \{}
+\DoxyCodeLine{00477\ \ \ \ \ IOMUX-\/>SECCFG.PINCM[pincmIndex]\ |=\ IOMUX\_PINCM\_WUEN\_MASK;}
+\DoxyCodeLine{00478\ \}}
+\DoxyCodeLine{00479\ }
+\DoxyCodeLine{00487\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga921dda4b641c7842f1c835c7291cd6a4}{DL\_GPIO\_disableWakeUp}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{00488\ \{}
+\DoxyCodeLine{00489\ \ \ \ \ IOMUX-\/>SECCFG.PINCM[pincmIndex]\ \&=\ \string~(IOMUX\_PINCM\_WUEN\_MASK);}
+\DoxyCodeLine{00490\ \}}
+\DoxyCodeLine{00491\ }
+\DoxyCodeLine{00500\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gade1271ea61c36332516ac3e7b41a3612}{DL\_GPIO\_isWakeUpEnabled}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{00501\ \{}
+\DoxyCodeLine{00502\ \ \ \ \ \textcolor{keywordflow}{return}\ ((IOMUX-\/>SECCFG.PINCM[pincmIndex]\ \&\ IOMUX\_PINCM\_WUEN\_MASK)\ ==\ IOMUX\_PINCM\_WUEN\_ENABLE);}
+\DoxyCodeLine{00503\ \}}
+\DoxyCodeLine{00504\ }
+\DoxyCodeLine{00513\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga0f2d6988b06b367efc4e1e4f7caca9f5}{DL\_GPIO\_setWakeupCompareValue}}(uint32\_t\ pincmIndex,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gab17bed7cfb26f57135d1e49e1434b37f}{DL\_GPIO\_WAKEUP\_COMPARE\_VALUE}}\ value)}
+\DoxyCodeLine{00514\ \{}
+\DoxyCodeLine{00515\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&IOMUX-\/>SECCFG.PINCM[pincmIndex],\ (uint32\_t)value,\ IOMUX\_PINCM\_WCOMP\_MASK);}
+\DoxyCodeLine{00516\ \}}
+\DoxyCodeLine{00517\ }
+\DoxyCodeLine{00526\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga36b74dc3dff078c50f0367886b98b110}{DL\_GPIO\_setInputEnableBit}}(uint32\_t\ pincmIndex,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga268c4b49b42575c0b17fe47be39b5f4f}{DL\_GPIO\_INPUTENABLE}}\ value)}
+\DoxyCodeLine{00527\ \{}
+\DoxyCodeLine{00528\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&IOMUX-\/>SECCFG.PINCM[pincmIndex],\ (uint32\_t)value,\ IOMUX\_PINCM\_INENA\_MASK);}
+\DoxyCodeLine{00529\ \}}
+\DoxyCodeLine{00530\ }
+\DoxyCodeLine{00541\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gab17bed7cfb26f57135d1e49e1434b37f}{DL\_GPIO\_WAKEUP\_COMPARE\_VALUE}}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga942fdaf873949a7a7c63386a1f71fc5a}{DL\_GPIO\_getWakeupCompareValue}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{00542\ \{}
+\DoxyCodeLine{00543\ \ \ \ \ uint32\_t\ value\ =\ IOMUX-\/>SECCFG.PINCM[pincmIndex]\ \&\ IOMUX\_PINCM\_WCOMP\_MASK;}
+\DoxyCodeLine{00544\ }
+\DoxyCodeLine{00545\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__GPIO__AM13E230X_gab17bed7cfb26f57135d1e49e1434b37f}{DL\_GPIO\_WAKEUP\_COMPARE\_VALUE}})(value);}
+\DoxyCodeLine{00546\ \}}
+\DoxyCodeLine{00547\ }
+\DoxyCodeLine{00556\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga8652b9ce42f455802831043096041526}{DL\_GPIO\_isWakeStateGenerated}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{00557\ \{}
+\DoxyCodeLine{00558\ \ \ \ \ \textcolor{keywordflow}{return}\ ((IOMUX-\/>SECCFG.PINCM[pincmIndex]\ \&\ IOMUX\_PINCM\_WAKESTAT\_MASK)\ ==\ IOMUX\_PINCM\_WAKESTAT\_ENABLE);}
+\DoxyCodeLine{00559\ \}}
+\DoxyCodeLine{00560\ }
+\DoxyCodeLine{00567\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga619a72604d884940361b37b609c4e49f}{DL\_GPIO\_enableHiZ}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{00568\ \{}
+\DoxyCodeLine{00569\ \ \ \ \ IOMUX-\/>SECCFG.PINCM[pincmIndex]\ |=\ IOMUX\_PINCM\_HIZ1\_ENABLE;}
+\DoxyCodeLine{00570\ \}}
+\DoxyCodeLine{00571\ }
+\DoxyCodeLine{00578\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gacd2dbe1e7b5081b44bfacf45197cb122}{DL\_GPIO\_disableHiZ}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{00579\ \{}
+\DoxyCodeLine{00580\ \ \ \ \ IOMUX-\/>SECCFG.PINCM[pincmIndex]\ \&=\ \string~(IOMUX\_PINCM\_HIZ1\_ENABLE);}
+\DoxyCodeLine{00581\ \}}
+\DoxyCodeLine{00582\ }
+\DoxyCodeLine{00589\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gad1a6c7371731709a90b90925e8757b17}{DL\_GPIO\_readPincmReg}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{00590\ \{}
+\DoxyCodeLine{00591\ \ \ \ \ \textcolor{keywordflow}{return}\ (IOMUX-\/>SECCFG.PINCM[pincmIndex]);}
+\DoxyCodeLine{00592\ \}}
+\DoxyCodeLine{00593\ }
+\DoxyCodeLine{00594\ \textcolor{comment}{/*\ =============================================================================\ */}}
+\DoxyCodeLine{00595\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ GPIO\ Functions\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00596\ \textcolor{comment}{/*\ =============================================================================\ */}}
+\DoxyCodeLine{00597\ }
+\DoxyCodeLine{00607\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga2ebc5d7047ed15cecdf0b47388827cae}{DL\_GPIO\_enablePower}}(GPIO\_Regs*\ gpio)}
+\DoxyCodeLine{00608\ \{}
+\DoxyCodeLine{00609\ \ \ \ \ gpio-\/>GPRCM.PWREN\ =\ (GPIO\_PWREN\_KEY\_UNLOCK\_W\ |\ GPIO\_PWREN\_ENABLE\_ENABLE);}
+\DoxyCodeLine{00610\ \}}
+\DoxyCodeLine{00611\ }
+\DoxyCodeLine{00622\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga238314f8acad06095c1b4faa8824c441}{DL\_GPIO\_disablePower}}(GPIO\_Regs*\ gpio)}
+\DoxyCodeLine{00623\ \{}
+\DoxyCodeLine{00624\ \ \ \ \ gpio-\/>GPRCM.PWREN\ =\ (GPIO\_PWREN\_KEY\_UNLOCK\_W\ |\ GPIO\_PWREN\_ENABLE\_DISABLE);}
+\DoxyCodeLine{00625\ \}}
+\DoxyCodeLine{00626\ }
+\DoxyCodeLine{00643\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga0c8baa7edf96cd4cac360177a8afd113}{DL\_GPIO\_isPowerEnabled}}(GPIO\_Regs*\ gpio)}
+\DoxyCodeLine{00644\ \{}
+\DoxyCodeLine{00645\ \ \ \ \ \textcolor{keywordflow}{return}\ ((gpio-\/>GPRCM.PWREN\ \&\ GPIO\_PWREN\_ENABLE\_MASK)\ ==\ GPIO\_PWREN\_ENABLE\_ENABLE);}
+\DoxyCodeLine{00646\ \}}
+\DoxyCodeLine{00647\ }
+\DoxyCodeLine{00653\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga451a119acb2eba5bfead03432b1d740b}{DL\_GPIO\_reset}}(GPIO\_Regs*\ gpio)}
+\DoxyCodeLine{00654\ \{}
+\DoxyCodeLine{00655\ \ \ \ \ gpio-\/>GPRCM.RSTCTL\ =\ (GPIO\_RSTCTL\_KEY\_UNLOCK\_W\ |\ GPIO\_RSTCTL\_RESETSTKYCLR\_CLR\ |\ GPIO\_RSTCTL\_RESETASSERT\_ASSERT);}
+\DoxyCodeLine{00656\ \}}
+\DoxyCodeLine{00657\ }
+\DoxyCodeLine{00667\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gab971ea3867e67ccdcf3deff6c073715f}{DL\_GPIO\_isReset}}(GPIO\_Regs*\ gpio)}
+\DoxyCodeLine{00668\ \{}
+\DoxyCodeLine{00669\ \ \ \ \ \textcolor{keywordflow}{return}\ ((gpio-\/>GPRCM.STAT\ \&\ GPIO\_STAT\_RESETSTKY\_MASK)\ ==\ GPIO\_STAT\_RESETSTKY\_RESET);}
+\DoxyCodeLine{00670\ \}}
+\DoxyCodeLine{00671\ }
+\DoxyCodeLine{00683\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga42aa9cb95e25e2b52ff12c20f0b9ca1f}{DL\_GPIO\_readPins}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{00684\ \{}
+\DoxyCodeLine{00685\ \ \ \ \ \textcolor{keywordflow}{return}\ (gpio-\/>DIN31\_0\ \&\ pins);}
+\DoxyCodeLine{00686\ \}}
+\DoxyCodeLine{00687\ }
+\DoxyCodeLine{00695\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gac202acd64d045a84efc15cc80cdefa34}{DL\_GPIO\_writePins}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{00696\ \{}
+\DoxyCodeLine{00697\ \ \ \ \ gpio-\/>DOUT31\_0\ =\ pins;}
+\DoxyCodeLine{00698\ \}}
+\DoxyCodeLine{00699\ }
+\DoxyCodeLine{00710\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga1f1c1e1eebac77bc9a52a69541d338df}{DL\_GPIO\_writePinsVal}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pinsMask,\ uint32\_t\ pinsVal)}
+\DoxyCodeLine{00711\ \{}
+\DoxyCodeLine{00712\ \ \ \ \ uint32\_t\ doutVal\ \ =\ gpio-\/>DOUT31\_0;}
+\DoxyCodeLine{00713\ \ \ \ \ doutVal\ \ \ \ \ \ \ \ \ \ \&=\ \string~pinsMask;}
+\DoxyCodeLine{00714\ \ \ \ \ doutVal\ \ \ \ \ \ \ \ \ \ |=\ (pinsVal\ \&\ pinsMask);}
+\DoxyCodeLine{00715\ \ \ \ \ gpio-\/>DOUT31\_0\ \ \ \ =\ doutVal;}
+\DoxyCodeLine{00716\ \}}
+\DoxyCodeLine{00717\ }
+\DoxyCodeLine{00724\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga07e81fd73d684b9cc9eda0ed75a04334}{DL\_GPIO\_setPins}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{00725\ \{}
+\DoxyCodeLine{00726\ \ \ \ \ gpio-\/>DOUTSET31\_0\ =\ pins;}
+\DoxyCodeLine{00727\ \}}
+\DoxyCodeLine{00728\ }
+\DoxyCodeLine{00735\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga8504658362295a52c08d29e51fa4c3f1}{DL\_GPIO\_clearPins}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{00736\ \{}
+\DoxyCodeLine{00737\ \ \ \ \ gpio-\/>DOUTCLR31\_0\ =\ pins;}
+\DoxyCodeLine{00738\ \}}
+\DoxyCodeLine{00739\ }
+\DoxyCodeLine{00746\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaec85fce9eb0019c7beb9774dde55e5c7}{DL\_GPIO\_togglePins}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{00747\ \{}
+\DoxyCodeLine{00748\ \ \ \ \ gpio-\/>DOUTTGL31\_0\ =\ pins;}
+\DoxyCodeLine{00749\ \}}
+\DoxyCodeLine{00750\ }
+\DoxyCodeLine{00757\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga3e9f1c6eb1bcef30e379484ae922a76b}{DL\_GPIO\_enableOutput}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{00758\ \{}
+\DoxyCodeLine{00759\ \ \ \ \ gpio-\/>DOESET31\_0\ =\ pins;}
+\DoxyCodeLine{00760\ \}}
+\DoxyCodeLine{00761\ }
+\DoxyCodeLine{00768\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga5724f009db27e5daaa2e961e0291f56d}{DL\_GPIO\_disableOutput}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{00769\ \{}
+\DoxyCodeLine{00770\ \ \ \ \ gpio-\/>DOECLR31\_0\ =\ pins;}
+\DoxyCodeLine{00771\ \}}
+\DoxyCodeLine{00772\ }
+\DoxyCodeLine{00779\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaf5d6f88504762396ddb77e7db6868e34}{DL\_GPIO\_enableDMAAccess}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{00780\ \{}
+\DoxyCodeLine{00781\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&gpio-\/>DMAMASK,\ pins,\ pins);}
+\DoxyCodeLine{00782\ \}}
+\DoxyCodeLine{00783\ }
+\DoxyCodeLine{00791\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga75420989d304fb617435f803d03edb1e}{DL\_GPIO\_disableDMAAccess}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{00792\ \{}
+\DoxyCodeLine{00793\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&gpio-\/>DMAMASK,\ 0x00000000,\ pins);}
+\DoxyCodeLine{00794\ \}}
+\DoxyCodeLine{00795\ }
+\DoxyCodeLine{00807\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga393be7b4ec91964fc6b85e4bb023f783}{DL\_GPIO\_isDMAccessEnabled}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{00808\ \{}
+\DoxyCodeLine{00809\ \ \ \ \ \textcolor{keywordflow}{return}\ (gpio-\/>DMAMASK\ \&\ pins);}
+\DoxyCodeLine{00810\ \}}
+\DoxyCodeLine{00811\ }
+\DoxyCodeLine{00821\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaba4b8fc5ea011101266530fa67ba979f}{DL\_GPIO\_setPinsPolarity}}(GPIO\_Regs*\ gpio,\ uint64\_t\ polarity,\ uint64\_t\ polarityMask)}
+\DoxyCodeLine{00822\ \{}
+\DoxyCodeLine{00823\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&gpio-\/>POLARITY15\_0,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga00b0e3c9d515e216ff44ef15c45b7e38}{DL\_GPIO\_LOWER\_REGVAL}}(polarity),\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga00b0e3c9d515e216ff44ef15c45b7e38}{DL\_GPIO\_LOWER\_REGVAL}}(polarityMask));}
+\DoxyCodeLine{00824\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&gpio-\/>POLARITY31\_16,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gad71602e2183d85d1a73a317533d8afed}{DL\_GPIO\_HIGHER\_REGVAL}}(polarity),\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gad71602e2183d85d1a73a317533d8afed}{DL\_GPIO\_HIGHER\_REGVAL}}(polarityMask));}
+\DoxyCodeLine{00825\ \}}
+\DoxyCodeLine{00826\ }
+\DoxyCodeLine{00836\ \_\_STATIC\_INLINE\ uint64\_t\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga476f80a223911be0e006d133e621966d}{DL\_GPIO\_getPinsPolarity}}(GPIO\_Regs*\ gpio)}
+\DoxyCodeLine{00837\ \{}
+\DoxyCodeLine{00838\ \ \ \ \ uint64\_t\ lowerRegVal\ \ =\ (uint64\_t)(gpio-\/>POLARITY15\_0);}
+\DoxyCodeLine{00839\ \ \ \ \ uint64\_t\ higherRegVal\ =\ (uint64\_t)(gpio-\/>POLARITY31\_16);}
+\DoxyCodeLine{00840\ }
+\DoxyCodeLine{00841\ \ \ \ \ \textcolor{keywordflow}{return}\ (lowerRegVal\ |\ (higherRegVal\ <<\ 32U));}
+\DoxyCodeLine{00842\ \}}
+\DoxyCodeLine{00843\ }
+\DoxyCodeLine{00853\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga8385e02270d7abcd17f8bb9e85df1622}{DL\_GPIO\_setPinsInputFilter}}(GPIO\_Regs*\ gpio,\ uint64\_t\ filter,\ uint64\_t\ filterMask)}
+\DoxyCodeLine{00854\ \{}
+\DoxyCodeLine{00855\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&gpio-\/>FILTEREN15\_0,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga00b0e3c9d515e216ff44ef15c45b7e38}{DL\_GPIO\_LOWER\_REGVAL}}(filter),\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga00b0e3c9d515e216ff44ef15c45b7e38}{DL\_GPIO\_LOWER\_REGVAL}}(filterMask));}
+\DoxyCodeLine{00856\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&gpio-\/>FILTEREN31\_16,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gad71602e2183d85d1a73a317533d8afed}{DL\_GPIO\_HIGHER\_REGVAL}}(filter),\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gad71602e2183d85d1a73a317533d8afed}{DL\_GPIO\_HIGHER\_REGVAL}}(filterMask));}
+\DoxyCodeLine{00857\ \}}
+\DoxyCodeLine{00858\ }
+\DoxyCodeLine{00868\ \_\_STATIC\_INLINE\ uint64\_t\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga5be10acc874e61001e5e7b34d50b9eee}{DL\_GPIO\_getPinsInputFilter}}(GPIO\_Regs*\ gpio)}
+\DoxyCodeLine{00869\ \{}
+\DoxyCodeLine{00870\ \ \ \ \ uint64\_t\ lowerRegVal\ \ =\ (uint64\_t)(gpio-\/>FILTEREN15\_0);}
+\DoxyCodeLine{00871\ \ \ \ \ uint64\_t\ higherRegVal\ =\ (uint64\_t)(gpio-\/>FILTEREN31\_16);}
+\DoxyCodeLine{00872\ }
+\DoxyCodeLine{00873\ \ \ \ \ \textcolor{keywordflow}{return}\ (lowerRegVal\ |\ (higherRegVal\ <<\ 32U));}
+\DoxyCodeLine{00874\ \}}
+\DoxyCodeLine{00875\ }
+\DoxyCodeLine{00881\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga6ea88c14c5c1131fb2e51b41dc93330f}{DL\_GPIO\_enableGlobalFastWake}}(GPIO\_Regs*\ gpio)}
+\DoxyCodeLine{00882\ \{}
+\DoxyCodeLine{00883\ \ \ \ \ gpio-\/>CTL\ |=\ GPIO\_CTL\_FASTWAKEONLY\_GLOBAL\_EN;}
+\DoxyCodeLine{00884\ \}}
+\DoxyCodeLine{00885\ }
+\DoxyCodeLine{00891\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gadb23a9dd594a306c9ba7e899aba58d88}{DL\_GPIO\_disableGlobalFastWake}}(GPIO\_Regs*\ gpio)}
+\DoxyCodeLine{00892\ \{}
+\DoxyCodeLine{00893\ \ \ \ \ gpio-\/>CTL\ \&=\ \string~GPIO\_CTL\_FASTWAKEONLY\_GLOBAL\_EN;}
+\DoxyCodeLine{00894\ \}}
+\DoxyCodeLine{00895\ }
+\DoxyCodeLine{00903\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gad393f7c2285d04741b7ccbb53da67fcf}{DL\_GPIO\_enableFastWakePins}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{00904\ \{}
+\DoxyCodeLine{00905\ \ \ \ \ gpio-\/>FASTWAKE\ |=\ pins;}
+\DoxyCodeLine{00906\ \}}
+\DoxyCodeLine{00907\ }
+\DoxyCodeLine{00915\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga7296ff57b3d12dcc813712ad7f838f5c}{DL\_GPIO\_disableFastWakePins}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{00916\ \{}
+\DoxyCodeLine{00917\ \ \ \ \ gpio-\/>FASTWAKE\ \&=\ \string~(pins);}
+\DoxyCodeLine{00918\ \}}
+\DoxyCodeLine{00919\ }
+\DoxyCodeLine{00930\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga56386738e02447ed35b95b6b9c1d93bc}{DL\_GPIO\_getEnabledFastWakePins}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{00931\ \{}
+\DoxyCodeLine{00932\ \ \ \ \ \textcolor{keywordflow}{return}\ (gpio-\/>FASTWAKE\ \&\ pins);}
+\DoxyCodeLine{00933\ \}}
+\DoxyCodeLine{00934\ }
+\DoxyCodeLine{00942\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga77a5f12e5b31258b858186aababdd2bf}{DL\_GPIO\_enableInterrupt}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{00943\ \{}
+\DoxyCodeLine{00944\ \ \ \ \ gpio-\/>CPU\_INT.IMASK\ |=\ pins;}
+\DoxyCodeLine{00945\ \}}
+\DoxyCodeLine{00946\ }
+\DoxyCodeLine{00954\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga1b029c7edbab6d8b1338f19ab1aeb35d}{DL\_GPIO\_disableInterrupt}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{00955\ \{}
+\DoxyCodeLine{00956\ \ \ \ \ gpio-\/>CPU\_INT.IMASK\ \&=\ \string~(pins);}
+\DoxyCodeLine{00957\ \}}
+\DoxyCodeLine{00958\ }
+\DoxyCodeLine{00970\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaa44726964854a6d8cb3102ac43b3d213}{DL\_GPIO\_getEnabledInterrupts}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{00971\ \{}
+\DoxyCodeLine{00972\ \ \ \ \ \textcolor{keywordflow}{return}\ (gpio-\/>CPU\_INT.IMASK\ \&\ pins);}
+\DoxyCodeLine{00973\ \}}
+\DoxyCodeLine{00974\ }
+\DoxyCodeLine{00991\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga5c6260395073ee22139ba7413ee3aa8e}{DL\_GPIO\_getEnabledInterruptStatus}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{00992\ \{}
+\DoxyCodeLine{00993\ \ \ \ \ \textcolor{keywordflow}{return}\ (gpio-\/>CPU\_INT.MIS\ \&\ pins);}
+\DoxyCodeLine{00994\ \}}
+\DoxyCodeLine{00995\ }
+\DoxyCodeLine{01007\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga2c7c2101d27f3fee2137bed9b949a405}{DL\_GPIO\_setInterrupt}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{01008\ \{}
+\DoxyCodeLine{01009\ \ \ \ \ gpio-\/>CPU\_INT.ISET\ =\ pins;}
+\DoxyCodeLine{01010\ \}}
+\DoxyCodeLine{01011\ }
+\DoxyCodeLine{01027\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga419e36f7e23497230a34b13c2c420a70}{DL\_GPIO\_getRawInterruptStatus}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{01028\ \{}
+\DoxyCodeLine{01029\ \ \ \ \ \textcolor{keywordflow}{return}\ (gpio-\/>CPU\_INT.RIS\ \&\ pins);}
+\DoxyCodeLine{01030\ \}}
+\DoxyCodeLine{01031\ }
+\DoxyCodeLine{01044\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaae0fa4ddc593efbd9f80f4332932e62f}{DL\_GPIO\_IIDX}}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga7f4c528b1717d0e1ae927aded65c971f}{DL\_GPIO\_getPendingInterrupt}}(GPIO\_Regs*\ gpio)}
+\DoxyCodeLine{01045\ \{}
+\DoxyCodeLine{01046\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaae0fa4ddc593efbd9f80f4332932e62f}{DL\_GPIO\_IIDX}})(gpio-\/>CPU\_INT.IIDX);}
+\DoxyCodeLine{01047\ \}}
+\DoxyCodeLine{01048\ }
+\DoxyCodeLine{01057\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga9d501968a4c27be7bd74b46b12e8631b}{DL\_GPIO\_clearInterruptStatus}}(GPIO\_Regs*\ gpio,\ uint32\_t\ pins)}
+\DoxyCodeLine{01058\ \{}
+\DoxyCodeLine{01059\ \ \ \ \ gpio-\/>CPU\_INT.ICLR\ =\ pins;}
+\DoxyCodeLine{01060\ \}}
+\DoxyCodeLine{01061\ }
+\DoxyCodeLine{01074\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga3df8e5f75f715749525c3ef060ef79d4}{DL\_GPIO\_enableEvents}}(GPIO\_Regs*\ gpio,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga7e06eea4b755c1880770c8044b232ae0}{DL\_GPIO\_EVENT\_ROUTE}}\ index,\ uint32\_t\ pins)}
+\DoxyCodeLine{01075\ \{}
+\DoxyCodeLine{01076\ \ \ \ \ \textcolor{keywordflow}{switch}\ (index)}
+\DoxyCodeLine{01077\ \ \ \ \ \{}
+\DoxyCodeLine{01078\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga7e06eea4b755c1880770c8044b232ae0a9f36d35470e4a92a8da0e7af86fff002}{DL\_GPIO\_GEN\_EVENT0}}:}
+\DoxyCodeLine{01079\ \ \ \ \ \ \ \ \ \ \ \ \ gpio-\/>GEN\_EVENT0.IMASK\ |=\ (pins\ \&\ 0x0000FFFFU);}
+\DoxyCodeLine{01080\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01081\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga7e06eea4b755c1880770c8044b232ae0a033400812fc127df5bda413736f50a1e}{DL\_GPIO\_GEN\_EVENT1}}:}
+\DoxyCodeLine{01082\ \ \ \ \ \ \ \ \ \ \ \ \ gpio-\/>GEN\_EVENT1.IMASK\ |=\ (pins\ \&\ 0xFFFF0000U);}
+\DoxyCodeLine{01083\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01084\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{01085\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01086\ \ \ \ \ \}}
+\DoxyCodeLine{01087\ \}}
+\DoxyCodeLine{01088\ }
+\DoxyCodeLine{01101\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gac007b7ff8c10abe32c0ee02bbf8a14ad}{DL\_GPIO\_disableEvents}}(GPIO\_Regs*\ gpio,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga7e06eea4b755c1880770c8044b232ae0}{DL\_GPIO\_EVENT\_ROUTE}}\ index,\ uint32\_t\ pins)}
+\DoxyCodeLine{01102\ \{}
+\DoxyCodeLine{01103\ \ \ \ \ \textcolor{keywordflow}{switch}\ (index)}
+\DoxyCodeLine{01104\ \ \ \ \ \{}
+\DoxyCodeLine{01105\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga7e06eea4b755c1880770c8044b232ae0a9f36d35470e4a92a8da0e7af86fff002}{DL\_GPIO\_GEN\_EVENT0}}:}
+\DoxyCodeLine{01106\ \ \ \ \ \ \ \ \ \ \ \ \ gpio-\/>GEN\_EVENT0.IMASK\ \&=\ \string~(pins\ \&\ 0x0000FFFFU);}
+\DoxyCodeLine{01107\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01108\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga7e06eea4b755c1880770c8044b232ae0a033400812fc127df5bda413736f50a1e}{DL\_GPIO\_GEN\_EVENT1}}:}
+\DoxyCodeLine{01109\ \ \ \ \ \ \ \ \ \ \ \ \ gpio-\/>GEN\_EVENT1.IMASK\ \&=\ \string~(pins\ \&\ 0xFFFF0000U);}
+\DoxyCodeLine{01110\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01111\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{01112\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01113\ \ \ \ \ \}}
+\DoxyCodeLine{01114\ \}}
+\DoxyCodeLine{01115\ }
+\DoxyCodeLine{01132\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga3bb8969a8375465702d4eeac1a67fc65}{DL\_GPIO\_getEnabledEvents}}(GPIO\_Regs*\ gpio,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga7e06eea4b755c1880770c8044b232ae0}{DL\_GPIO\_EVENT\_ROUTE}}\ index,\ uint32\_t\ pins)}
+\DoxyCodeLine{01133\ \{}
+\DoxyCodeLine{01134\ \ \ \ \ \textcolor{keyword}{volatile}\ uint32\_t*\ pReg;}
+\DoxyCodeLine{01135\ }
+\DoxyCodeLine{01136\ \ \ \ \ \textcolor{keywordflow}{switch}\ (index)}
+\DoxyCodeLine{01137\ \ \ \ \ \{}
+\DoxyCodeLine{01138\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga7e06eea4b755c1880770c8044b232ae0a9f36d35470e4a92a8da0e7af86fff002}{DL\_GPIO\_GEN\_EVENT0}}:}
+\DoxyCodeLine{01139\ \ \ \ \ \ \ \ \ \ \ \ \ pReg\ =\ \&gpio-\/>GEN\_EVENT0.IMASK;}
+\DoxyCodeLine{01140\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01141\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga7e06eea4b755c1880770c8044b232ae0a033400812fc127df5bda413736f50a1e}{DL\_GPIO\_GEN\_EVENT1}}:}
+\DoxyCodeLine{01142\ \ \ \ \ \ \ \ \ \ \ \ \ pReg\ =\ \&gpio-\/>GEN\_EVENT1.IMASK;}
+\DoxyCodeLine{01143\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01144\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{01145\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01146\ \ \ \ \ \}}
+\DoxyCodeLine{01147\ }
+\DoxyCodeLine{01148\ \ \ \ \ \textcolor{keywordflow}{return}\ ((*pReg)\ \&\ pins);}
+\DoxyCodeLine{01149\ \}}
+\DoxyCodeLine{01150\ }
+\DoxyCodeLine{01169\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga8183651e4996ea569b94e008aeb0e92b}{DL\_GPIO\_getEnabledEventStatus}}(GPIO\_Regs*\ gpio,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga7e06eea4b755c1880770c8044b232ae0}{DL\_GPIO\_EVENT\_ROUTE}}\ index,\ uint32\_t\ pins)}
+\DoxyCodeLine{01170\ \{}
+\DoxyCodeLine{01171\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint32\_t*\ pReg;}
+\DoxyCodeLine{01172\ }
+\DoxyCodeLine{01173\ \ \ \ \ \textcolor{keywordflow}{switch}\ (index)}
+\DoxyCodeLine{01174\ \ \ \ \ \{}
+\DoxyCodeLine{01175\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga7e06eea4b755c1880770c8044b232ae0a9f36d35470e4a92a8da0e7af86fff002}{DL\_GPIO\_GEN\_EVENT0}}:}
+\DoxyCodeLine{01176\ \ \ \ \ \ \ \ \ \ \ \ \ pReg\ =\ \&gpio-\/>GEN\_EVENT0.MIS;}
+\DoxyCodeLine{01177\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01178\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga7e06eea4b755c1880770c8044b232ae0a033400812fc127df5bda413736f50a1e}{DL\_GPIO\_GEN\_EVENT1}}:}
+\DoxyCodeLine{01179\ \ \ \ \ \ \ \ \ \ \ \ \ pReg\ =\ \&gpio-\/>GEN\_EVENT1.MIS;}
+\DoxyCodeLine{01180\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01181\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{01182\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01183\ \ \ \ \ \}}
+\DoxyCodeLine{01184\ }
+\DoxyCodeLine{01185\ \ \ \ \ \textcolor{keywordflow}{return}\ ((*pReg)\ \&\ pins);}
+\DoxyCodeLine{01186\ \}}
+\DoxyCodeLine{01187\ }
+\DoxyCodeLine{01200\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gae6eb3c83f0c09039960be967012bef6b}{DL\_GPIO\_clearEventStatus}}(GPIO\_Regs*\ gpio,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga7e06eea4b755c1880770c8044b232ae0}{DL\_GPIO\_EVENT\_ROUTE}}\ index,\ uint32\_t\ pins)}
+\DoxyCodeLine{01201\ \{}
+\DoxyCodeLine{01202\ \ \ \ \ \textcolor{keywordflow}{switch}\ (index)}
+\DoxyCodeLine{01203\ \ \ \ \ \{}
+\DoxyCodeLine{01204\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga7e06eea4b755c1880770c8044b232ae0a9f36d35470e4a92a8da0e7af86fff002}{DL\_GPIO\_GEN\_EVENT0}}:}
+\DoxyCodeLine{01205\ \ \ \ \ \ \ \ \ \ \ \ \ gpio-\/>GEN\_EVENT0.ICLR\ =\ (pins\ \&\ 0x0000FFFFU);}
+\DoxyCodeLine{01206\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01207\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{case}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gga7e06eea4b755c1880770c8044b232ae0a033400812fc127df5bda413736f50a1e}{DL\_GPIO\_GEN\_EVENT1}}:}
+\DoxyCodeLine{01208\ \ \ \ \ \ \ \ \ \ \ \ \ gpio-\/>GEN\_EVENT1.ICLR\ =\ (pins\ \&\ 0xFFFF0000U);}
+\DoxyCodeLine{01209\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01210\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{01211\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01212\ \ \ \ \ \}}
+\DoxyCodeLine{01213\ \}}
+\DoxyCodeLine{01214\ }
+\DoxyCodeLine{01224\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga8d2204d173345626de5ff3cf28701a18}{DL\_GPIO\_getPeripheralFunctionBits}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{01225\ \{}
+\DoxyCodeLine{01226\ \ \ \ \ uint32\_t\ value\ =\ IOMUX-\/>SECCFG.PINCM[pincmIndex]\ \&\ IOMUX\_PINCM\_PF\_MASK;}
+\DoxyCodeLine{01227\ }
+\DoxyCodeLine{01228\ \ \ \ \ \textcolor{keywordflow}{return}\ (uint32\_t)(value);}
+\DoxyCodeLine{01229\ \}}
+\DoxyCodeLine{01230\ }
+\DoxyCodeLine{01239\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga0e8c016b6ad1f6b6c955928b785ed964}{DL\_GPIO\_setPeripheralFunctionBits}}(uint32\_t\ pincmIndex,\ uint32\_t\ value)}
+\DoxyCodeLine{01240\ \{}
+\DoxyCodeLine{01241\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&IOMUX-\/>SECCFG.PINCM[pincmIndex],\ (uint32\_t)value,\ IOMUX\_PINCM\_PF\_MASK);}
+\DoxyCodeLine{01242\ \}}
+\DoxyCodeLine{01243\ }
+\DoxyCodeLine{01253\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gae722252d0b7b22e01dc0605def6de49d}{DL\_GPIO\_isPeripheralConnected}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{01254\ \{}
+\DoxyCodeLine{01255\ \ \ \ \ \textcolor{keywordtype}{bool}\ value\ =\ (IOMUX-\/>SECCFG.PINCM[pincmIndex]\ \&\ IOMUX\_PINCM\_PC\_MASK)\ !=\ 0;}
+\DoxyCodeLine{01256\ }
+\DoxyCodeLine{01257\ \ \ \ \ \textcolor{keywordflow}{return}\ value;}
+\DoxyCodeLine{01258\ \}}
+\DoxyCodeLine{01259\ }
+\DoxyCodeLine{01269\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga05b22873e452618bc930fb26eb3258c5}{DL\_GPIO\_connectPeripheral}}(uint32\_t\ pincmIndex,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga3dee811e132890441c24d9ee0804d7b3}{DL\_GPIO\_PERIPHERAL\_CONNECTION\_VALUE}}\ value)}
+\DoxyCodeLine{01270\ \{}
+\DoxyCodeLine{01271\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&IOMUX-\/>SECCFG.PINCM[pincmIndex],\ (uint32\_t)value,\ IOMUX\_PINCM\_PC\_MASK);}
+\DoxyCodeLine{01272\ \}}
+\DoxyCodeLine{01273\ }
+\DoxyCodeLine{01283\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaf7c705b85946571bfaa6cd7eddd1cea2}{DL\_GPIO\_isPullUp}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{01284\ \{}
+\DoxyCodeLine{01285\ \ \ \ \ \textcolor{keywordtype}{bool}\ value\ =\ (IOMUX-\/>SECCFG.PINCM[pincmIndex]\ \&\ IOMUX\_PINCM\_PIPU\_MASK)\ !=\ 0;}
+\DoxyCodeLine{01286\ }
+\DoxyCodeLine{01287\ \ \ \ \ \textcolor{keywordflow}{return}\ value;}
+\DoxyCodeLine{01288\ \}}
+\DoxyCodeLine{01289\ }
+\DoxyCodeLine{01299\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga5f53dd05de6a238d3d36827f8cb6232f}{DL\_GPIO\_setPullUpBit}}(uint32\_t\ pincmIndex,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gabfc2e9cea81d49ce7ed9fa495079f23c}{DL\_GPIO\_PULLUP\_VALUE}}\ value)}
+\DoxyCodeLine{01300\ \{}
+\DoxyCodeLine{01301\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&IOMUX-\/>SECCFG.PINCM[pincmIndex],\ (uint32\_t)value,\ IOMUX\_PINCM\_PIPU\_MASK);}
+\DoxyCodeLine{01302\ \}}
+\DoxyCodeLine{01303\ }
+\DoxyCodeLine{01313\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga5f8f570b13dd2599101fae37b141173e}{DL\_GPIO\_isPullDown}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{01314\ \{}
+\DoxyCodeLine{01315\ \ \ \ \ \textcolor{keywordtype}{bool}\ value\ =\ (IOMUX-\/>SECCFG.PINCM[pincmIndex]\ \&\ IOMUX\_PINCM\_PIPD\_MASK)\ !=\ 0;}
+\DoxyCodeLine{01316\ }
+\DoxyCodeLine{01317\ \ \ \ \ \textcolor{keywordflow}{return}\ value;}
+\DoxyCodeLine{01318\ \}}
+\DoxyCodeLine{01319\ }
+\DoxyCodeLine{01329\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaeb3138e1aa1a8330cab77c81b197554d}{DL\_GPIO\_setPullDownBit}}(uint32\_t\ pincmIndex,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga69f9917f4890cf07febead6e52339f65}{DL\_GPIO\_PULLDOWN\_VALUE}}\ value)}
+\DoxyCodeLine{01330\ \{}
+\DoxyCodeLine{01331\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&IOMUX-\/>SECCFG.PINCM[pincmIndex],\ (uint32\_t)value,\ IOMUX\_PINCM\_PIPD\_MASK);}
+\DoxyCodeLine{01332\ \}}
+\DoxyCodeLine{01333\ }
+\DoxyCodeLine{01343\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga76ec049581597a607f5d820c7fcc1df0}{DL\_GPIO\_isInputEnabled}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{01344\ \{}
+\DoxyCodeLine{01345\ \ \ \ \ \textcolor{keywordtype}{bool}\ value\ =\ (IOMUX-\/>SECCFG.PINCM[pincmIndex]\ \&\ IOMUX\_PINCM\_INENA\_MASK)\ !=\ 0;}
+\DoxyCodeLine{01346\ }
+\DoxyCodeLine{01347\ \ \ \ \ \textcolor{keywordflow}{return}\ value;}
+\DoxyCodeLine{01348\ \}}
+\DoxyCodeLine{01349\ }
+\DoxyCodeLine{01359\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga764550609277d7ecbe6bb8de2f993811}{DL\_GPIO\_isHighDriveEnabled}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{01360\ \{}
+\DoxyCodeLine{01361\ \ \ \ \ \textcolor{keywordtype}{bool}\ value\ =\ (IOMUX-\/>SECCFG.PINCM[pincmIndex]\ \&\ IOMUX\_PINCM\_DRV\_MASK)\ !=\ 0;}
+\DoxyCodeLine{01362\ }
+\DoxyCodeLine{01363\ \ \ \ \ \textcolor{keywordflow}{return}\ value;}
+\DoxyCodeLine{01364\ \}}
+\DoxyCodeLine{01365\ }
+\DoxyCodeLine{01375\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gac2ecdc00b67683f39cd013a854b87bff}{DL\_GPIO\_setDriveStrength}}(uint32\_t\ pincmIndex,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaa98eae7a331c6af67d870b255952d649}{DL\_GPIO\_DRIVE\_STRENGTH}}\ value)}
+\DoxyCodeLine{01376\ \{}
+\DoxyCodeLine{01377\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&IOMUX-\/>SECCFG.PINCM[pincmIndex],\ (uint32\_t)value,\ IOMUX\_PINCM\_DRV\_MASK);}
+\DoxyCodeLine{01378\ \}}
+\DoxyCodeLine{01379\ }
+\DoxyCodeLine{01389\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga9afb9da9dd8b7252531c05cce301a819}{DL\_GPIO\_isdataInverted}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{01390\ \{}
+\DoxyCodeLine{01391\ \ \ \ \ \textcolor{keywordtype}{bool}\ value\ =\ (IOMUX-\/>SECCFG.PINCM[pincmIndex]\ \&\ IOMUX\_PINCM\_INV\_MASK)\ !=\ 0;}
+\DoxyCodeLine{01392\ }
+\DoxyCodeLine{01393\ \ \ \ \ \textcolor{keywordflow}{return}\ value;}
+\DoxyCodeLine{01394\ \}}
+\DoxyCodeLine{01395\ }
+\DoxyCodeLine{01405\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga2492f318e2080635ef5888e3379401b8}{DL\_GPIO\_setDataInversion}}(uint32\_t\ pincmIndex,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_gaa1fff704ca7e5a5fe949190a548fbf6d}{DL\_GPIO\_INVERSION}}\ value)}
+\DoxyCodeLine{01406\ \{}
+\DoxyCodeLine{01407\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&IOMUX-\/>SECCFG.PINCM[pincmIndex],\ (uint32\_t)value,\ IOMUX\_PINCM\_INV\_MASK);}
+\DoxyCodeLine{01408\ \}}
+\DoxyCodeLine{01409\ }
+\DoxyCodeLine{01419\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga188d5bcb116fef96767c6b2fc96122eb}{DL\_GPIO\_isOpenDrainEnabled}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{01420\ \{}
+\DoxyCodeLine{01421\ \ \ \ \ \textcolor{keywordtype}{bool}\ value\ =\ (IOMUX-\/>SECCFG.PINCM[pincmIndex]\ \&\ IOMUX\_PINCM\_HIZ1\_MASK)\ !=\ 0;}
+\DoxyCodeLine{01422\ }
+\DoxyCodeLine{01423\ \ \ \ \ \textcolor{keywordflow}{return}\ value;}
+\DoxyCodeLine{01424\ \}}
+\DoxyCodeLine{01425\ }
+\DoxyCodeLine{01435\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga645e8fe0f4726410289560e31ee8491a}{DL\_GPIO\_setOpenDrain}}(uint32\_t\ pincmIndex,\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga52f1c39bc3eb6f6d3fbf2dfad325c4a2}{DL\_GPIO\_HIZ}}\ value)}
+\DoxyCodeLine{01436\ \{}
+\DoxyCodeLine{01437\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&IOMUX-\/>SECCFG.PINCM[pincmIndex],\ (uint32\_t)value,\ IOMUX\_PINCM\_HIZ1\_MASK);}
+\DoxyCodeLine{01438\ \}}
+\DoxyCodeLine{01439\ }
+\DoxyCodeLine{01447\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__GPIO__AM13E230X_ga3414e5cb738b0057a526ab685597b6dc}{DL\_GPIO\_resetPincmRegister}}(uint32\_t\ pincmIndex)}
+\DoxyCodeLine{01448\ \{}
+\DoxyCodeLine{01449\ \ \ \ \ IOMUX-\/>SECCFG.PINCM[pincmIndex]\ =\ 0;}
+\DoxyCodeLine{01450\ \}}
+\DoxyCodeLine{01451\ }
+\DoxyCodeLine{01452\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{01453\ \}}
+\DoxyCodeLine{01454\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01455\ }
+\DoxyCodeLine{01456\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DL\_GPIO\_H\ */}\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

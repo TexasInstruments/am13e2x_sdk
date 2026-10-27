@@ -1,0 +1,2918 @@
+# Driverlib FLASHCTL API
+
+**Module:** **[Driverlib (AM13E230X) APIs](group__DL__AM13E230X.md)**
+
+ [More...](#detailed-description)
+
+## Types
+
+|                | Name           |
+| -------------- | -------------- |
+| enum| **[DL_FLASHCTL_COMMAND_SIZE](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-size)** { DL_FLASHCTL_COMMAND_SIZE_ONE_WORD = NVMNW_CMDTYPE_SIZE_ONEWORD, DL_FLASHCTL_COMMAND_SIZE_TWO_WORDS = NVMNW_CMDTYPE_SIZE_TWOWORD, DL_FLASHCTL_COMMAND_SIZE_FOUR_WORDS = NVMNW_CMDTYPE_SIZE_FOURWORD, DL_FLASHCTL_COMMAND_SIZE_EIGHT_WORDS = NVMNW_CMDTYPE_SIZE_EIGHTWORD, DL_FLASHCTL_COMMAND_SIZE_SECTOR = NVMNW_CMDTYPE_SIZE_SECTOR, DL_FLASHCTL_COMMAND_SIZE_BANK = NVMNW_CMDTYPE_SIZE_BANK}<br>Size of command in flash words.  |
+| enum| **[DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select)** { DL_FLASHCTL_REGION_SELECT_MAIN = NVMNW_CMDCTL_REGIONSEL_MAIN, DL_FLASHCTL_REGION_SELECT_NONMAIN = NVMNW_CMDCTL_REGIONSEL_NONMAIN}<br>Available flash regions for programming.  |
+| enum| **[DL_FLASHCTL_BANK_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-bank-select)** { DL_FLASHCTL_BANK_SELECT_0 = NVMNW_CMDCTL_BANKSEL_BANK0, DL_FLASHCTL_BANK_SELECT_1 = NVMNW_CMDCTL_BANKSEL_BANK1}<br>Enumeration for flash bank selection.  |
+| enum| **[DL_FLASHCTL_FAIL_TYPE](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-fail-type)** { DL_FLASHCTL_FAIL_TYPE_NO_FAILURE = 0x0, DL_FLASHCTL_FAIL_TYPE_WRITE_ERASE_PROTECT = (NVMNW_STATCMD_FAILWEPROT_STATFAIL), DL_FLASHCTL_FAIL_TYPE_VERIFY_ERROR = NVMNW_STATCMD_FAILVERIFY_STATFAIL, DL_FLASHCTL_FAIL_TYPE_ILLEGAL_ADDRESS = NVMNW_STATCMD_FAILILLADDR_STATFAIL, DL_FLASHCTL_FAIL_TYPE_WRONG_BANK_MODE = NVMNW_STATCMD_FAILMODE_STATFAIL, DL_FLASHCTL_FAIL_TYPE_MISCELLANEOUS = NVMNW_STATCMD_FAILMISC_STATFAIL}<br>Enumeration of flash failure operation types.  |
+| enum| **[DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status)** { DL_FLASHCTL_COMMAND_STATUS_PASSED = (NVMNW_STATCMD_CMDDONE_STATDONE | NVMNW_STATCMD_CMDPASS_STATPASS), DL_FLASHCTL_COMMAND_STATUS_FAILED = (NVMNW_STATCMD_CMDDONE_STATDONE | NVMNW_STATCMD_CMDPASS_STATFAIL), DL_FLASHCTL_COMMAND_STATUS_IN_PROGRESS = (NVMNW_STATCMD_CMDINPROGRESS_STATINPROGRESS)}<br>Enumeration of flash command statuses.  |
+| enum| **[DL_FLASHCTL_IIDX](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-iidx)** { DL_FLASHCTL_IIDX_DONE = NVMNW_IIDX_STAT_DONE}<br>Enumeration of flash interrupt statuses.  |
+
+## Functions
+
+|                | Name           |
+| -------------- | -------------- |
+| __STATIC_INLINE void | **[DL_FlashCTL_enableInterrupt](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableinterrupt)**(NVMNW_Regs * flashctl)<br>Enable flash interrupt.  |
+| __STATIC_INLINE void | **[DL_FlashCTL_disableInterrupt](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-disableinterrupt)**(NVMNW_Regs * flashctl)<br>Disable flash interrupt.  |
+| __STATIC_INLINE bool | **[DL_FlashCTL_isInterruptEnabled](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-isinterruptenabled)**(const NVMNW_Regs * flashctl)<br>Check if the flash interrupt is enabled.  |
+| __STATIC_INLINE uint32_t | **[DL_FlashCTL_getEnabledInterruptStatus](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-getenabledinterruptstatus)**(const NVMNW_Regs * flashctl)<br>Check interrupt flag of enabled flash interrupt.  |
+| __STATIC_INLINE uint32_t | **[DL_FlashCTL_getRawInterruptStatus](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-getrawinterruptstatus)**(const NVMNW_Regs * flashctl)<br>Check interrupt flag of the flash interrupt.  |
+| __STATIC_INLINE uint32_t | **[DL_FlashCTL_getPendingInterrupt](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-getpendinginterrupt)**(const NVMNW_Regs * flashctl)<br>Get highest priority pending flash interrupt.  |
+| __STATIC_INLINE void | **[DL_FlashCTL_clearInterruptStatus](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-clearinterruptstatus)**(NVMNW_Regs * flashctl)<br>Clear pending flash interrupt.  |
+| __STATIC_INLINE bool | **[DL_FlashCTL_isCommandExecuted](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-iscommandexecuted)**(const NVMNW_Regs * flashctl)<br>Checks if a command execution has been initiated.  |
+| __STATIC_INLINE void | **[DL_FlashCTL_setCommandExecute](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-setcommandexecute)**(NVMNW_Regs * flashctl)<br>Initiates a command execution.  |
+| __STATIC_INLINE void | **[DL_FlashCTL_disbleStairStepErase](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-disblestairsteperase)**(NVMNW_Regs * flashctl)<br>Disable Stair-Step Erase.  |
+| __STATIC_INLINE bool | **[DL_FlashCTL_isStairStepEraseDisabled](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-isstairsteperasedisabled)**(const NVMNW_Regs * flashctl)<br>Checks if stair-step erase is disabled.  |
+| __STATIC_INLINE void | **[DL_FlashCTL_enableStairStepErase](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enablestairsteperase)**(NVMNW_Regs * flashctl)<br>Enable Stair-Step Erase.  |
+| __STATIC_INLINE void | **[DL_FlashCTL_enableAddressOverrideMode](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableaddressoverridemode)**(NVMNW_Regs * flashctl)<br>Enable address override mode.  |
+| __STATIC_INLINE bool | **[DL_FlashCTL_isAddressOverrideModeEnabled](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-isaddressoverridemodeenabled)**(const NVMNW_Regs * flashctl)<br>Checks if address override mode is enabled.  |
+| __STATIC_INLINE void | **[DL_FlashCTL_disableAddressOverrideMode](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-disableaddressoverridemode)**(NVMNW_Regs * flashctl)<br>Disable address override mode.  |
+| __STATIC_INLINE void | **[DL_FlashCTL_enableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableoverridehardwaregeneratedecc)**(NVMNW_Regs * flashctl)<br>Enable overriding hardware generation of ECC code.  |
+| __STATIC_INLINE bool | **[DL_FlashCTL_isOverrideHardwareGeneratedECCEnabled](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-isoverridehardwaregeneratedeccenabled)**(const NVMNW_Regs * flashctl)<br>Checks if overriding hardware generation of ECC code is enabled.  |
+| __STATIC_INLINE void | **[DL_FlashCTL_disableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-disableoverridehardwaregeneratedecc)**(NVMNW_Regs * flashctl)<br>Disable overriding hardware generation of ECC code.  |
+| __STATIC_INLINE void | **[DL_FlashCTL_setRegionSelect](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-setregionselect)**(NVMNW_Regs * flashctl, [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select) region)<br>Set the region select.  |
+| __STATIC_INLINE [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select) | **[DL_FlashCTL_getRegionSelect](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-getregionselect)**(const NVMNW_Regs * flashctl)<br>Get the region select.  |
+| __STATIC_INLINE void | **[DL_FlashCTL_setBankSelect](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-setbankselect)**(NVMNW_Regs * flashctl, [DL_FLASHCTL_BANK_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-bank-select) bank)<br>Set the bank select.  |
+| __STATIC_INLINE [DL_FLASHCTL_BANK_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-bank-select) | **[DL_FlashCTL_getBankSelect](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-getbankselect)**(const NVMNW_Regs * flashctl)<br>Get the bank select.  |
+| __STATIC_INLINE void | **[DL_FlashCTL_setCommandByteEnable](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-setcommandbyteenable)**(NVMNW_Regs * flashctl, uint32_t byteMask)<br>Set the bytes to enable for programming data.  |
+| __STATIC_INLINE uint32_t | **[DL_FlashCTL_getCommandByteEnable](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-getcommandbyteenable)**(const NVMNW_Regs * flashctl)<br>Get the bytes that are enabled for programming data.  |
+| __STATIC_INLINE void | **[DL_FlashCTL_setCommandData](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-setcommanddata)**(NVMNW_Regs * flashctl, uint8_t index, const uint32_t * data)<br>Set the data for a command data register.  |
+| __STATIC_INLINE uint32_t | **[DL_FlashCTL_getCommandData](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-getcommanddata)**(NVMNW_Regs * flashctl, uint8_t index)<br>Get the data from a command data register.  |
+| __STATIC_INLINE void | **[DL_FlashCTL_setCommandDataECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-setcommanddataecc)**(NVMNW_Regs * flashctl, uint8_t index, const uint8_t * data)<br>Set the ECC code in the command data ECC register.  |
+| __STATIC_INLINE uint8_t | **[DL_FlashCTL_getCommandDataECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-getcommanddataecc)**(NVMNW_Regs * flashctl, uint8_t index)<br>Get the ECC code in the command data ECC register.  |
+| __STATIC_INLINE void | **[DL_FlashCTL_setCommandAddress](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-setcommandaddress)**(NVMNW_Regs * flashctl, uint32_t address)<br>Sets the target address for a command.  |
+| __STATIC_INLINE [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_getCommandStatus](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-getcommandstatus)**(const NVMNW_Regs * flashctl)<br>Returns the status of the current command.  |
+| __STATIC_INLINE [DL_FLASHCTL_FAIL_TYPE](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-fail-type) | **[DL_FlashCTL_getFailureStatus](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-getfailurestatus)**(const NVMNW_Regs * flashctl)<br>Returns the reason a command failed.  |
+| __STATIC_INLINE bool | **[DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone)**(const NVMNW_Regs * flashctl)<br>Blocking function that waits for a command execution to finish.  |
+| __STATIC_INLINE void | **[DL_FlashCTL_executeClearStatus](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-executeclearstatus)**(NVMNW_Regs * flashctl)<br>Sets clear status bit and executes command.  |
+| __STATIC_INLINE uint32_t | **[DL_FlashCTL_getFlashSectorNumber](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-getflashsectornumber)**(NVMNW_Regs * flashctl, uint32_t addr)<br>Gets the sector number of the input address over the whole memory map.  |
+| __STATIC_INLINE uint32_t | **[DL_FlashCTL_getFlashSectorNumberInBank](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-getflashsectornumberinbank)**(NVMNW_Regs * flashctl, uint32_t addr)<br>Gets the sector number of the input address relative to the bank of the address.  |
+| __STATIC_INLINE uint32_t | **[DL_FlashCTL_acquireFlashSemaphore](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-acquireflashsemaphore)**(void )<br>Acquire the flash semaphore.  |
+| __STATIC_INLINE uint32_t | **[DL_FlashCTL_releaseFlashSemaphore](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-releaseflashsemaphore)**(void )<br>Release the flash semaphore.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_eraseMemory](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-erasememory)**(NVMNW_Regs * flashctl, uint32_t address, [DL_FLASHCTL_COMMAND_SIZE](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-size) memorySize)<br>Performs an erase on unprotected memory.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_massErase](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-masserase)**(NVMNW_Regs * flashctl)<br>Performs a mass erase on main memory on one bank.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_massEraseMultiBank](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-masserasemultibank)**(NVMNW_Regs * flashctl)<br>Performs a mass erase on main memory, and erases all flash banks.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_factoryReset](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-factoryreset)**(NVMNW_Regs * flashctl)<br>Performs a factory reset erase on main and non-main memory.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_factoryResetMultiBank](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-factoryresetmultibank)**(NVMNW_Regs * flashctl)<br>Performs a factory reset erase on main and non-main memory.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemory8](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory8)**(NVMNW_Regs * flashctl, uint32_t address, const uint8_t * data)<br>Programs 8 bit data to unprotected memory at the given address.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemory16](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory16)**(NVMNW_Regs * flashctl, uint32_t address, const uint16_t * data)<br>Programs 16 bit data to unprotected memory at the given address.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemory32](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory32)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data)<br>Programs 32 bit data to unprotected memory at the given address.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemory64](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory64)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data)<br>Programs 64 bit data to unprotected memory at the given address.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemory96](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory96)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data)<br>Programs 96 bit data to unprotected memory at the given address.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemory128](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory128)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data)<br>Programs 128 bit data to unprotected memory at the given address.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemory8WithECCGenerated](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory8witheccgenerated)**(NVMNW_Regs * flashctl, uint32_t address, const uint8_t * data)<br>Programs 8 bit data with hardware generated ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemory16WithECCGenerated](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory16witheccgenerated)**(NVMNW_Regs * flashctl, uint32_t address, const uint16_t * data)<br>Programs 16 bit data with hardware generated ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemory32WithECCGenerated](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory32witheccgenerated)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data)<br>Programs 32 bit data with hardware generated ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemory64WithECCGenerated](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory64witheccgenerated)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data)<br>Programs 64 bit data with hardware generated ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemory96WithECCGenerated](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory96witheccgenerated)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data)<br>Programs 96 bit data with hardware generated ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemory128WithECCGenerated](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory128witheccgenerated)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data)<br>Programs 128 bit data with hardware generated ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemory8WithECCManual](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory8witheccmanual)**(NVMNW_Regs * flashctl, uint32_t address, const uint8_t * data, const uint8_t * eccCode)<br>Programs 8 bit data with user provided ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemory16WithECCManual](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory16witheccmanual)**(NVMNW_Regs * flashctl, uint32_t address, const uint16_t * data, const uint8_t * eccCode)<br>Programs 16 bit data with user provided ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemory32WithECCManual](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory32witheccmanual)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data, const uint8_t * eccCode)<br>Programs 32 bit data with user provided ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemory64WithECCManual](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory64witheccmanual)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data, const uint8_t * eccCode)<br>Programs 64 bit data with user provided ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemory96WithECCManual](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory96witheccmanual)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data, const uint8_t * eccCode)<br>Programs 96 bit data with user provided ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemory128WithECCManual](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory128witheccmanual)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data, const uint8_t * eccCode)<br>Programs 128 bit data with user provided ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemoryBlocking64WithECCGenerated](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemoryblocking64witheccgenerated)**(NVMNW_Regs * flashctl, uint32_t address, uint32_t * data, uint32_t dataSize, [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select) regionSelect)<br>Programs provided data with hardware generated ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemoryBlocking128WithECCGenerated](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemoryblocking128witheccgenerated)**(NVMNW_Regs * flashctl, uint32_t address, uint32_t * data, uint32_t dataSize, [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select) regionSelect)<br>Programs provided data with hardware generated ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemoryBlocking64WithECCManual](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemoryblocking64witheccmanual)**(NVMNW_Regs * flashctl, uint32_t address, uint32_t * data, uint8_t * eccCode, uint32_t dataSize, [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select) regionSelect)<br>Programs provided data with user provided ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemoryBlocking128WithECCManual](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemoryblocking128witheccmanual)**(NVMNW_Regs * flashctl, uint32_t address, uint32_t * data, uint8_t * eccCode, uint32_t dataSize, [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select) regionSelect)<br>Programs provided data with user provided ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_programMemoryBlocking](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemoryblocking)**(NVMNW_Regs * flashctl, uint32_t address, uint32_t * data, uint32_t dataSize, [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select) regionSelect)<br>Programs provided data to unprotected memory at a given address.  |
+| void | **[DL_FlashCTL_unprotectMainMemory](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectmainmemory)**(NVMNW_Regs * flashctl)<br>Unprotects all main memory from erase/program.  |
+| void | **[DL_FlashCTL_protectMainMemory](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-protectmainmemory)**(NVMNW_Regs * flashctl)<br>Protects all main memory from erase/program.  |
+| void | **[DL_FlashCTL_unprotectNonMainMemory](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectnonmainmemory)**(NVMNW_Regs * flashctl)<br>Unprotects all non-main memory from erase/program.  |
+| void | **[DL_FlashCTL_protectNonMainMemory](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-protectnonmainmemory)**(NVMNW_Regs * flashctl)<br>Protects all non-main memory from erase/program.  |
+| void | **[DL_FlashCTL_unprotectAllMemory](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectallmemory)**(NVMNW_Regs * flashctl)<br>Unprotects all user memory from erase/program.  |
+| void | **[DL_FlashCTL_protectAllMemory](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-protectallmemory)**(NVMNW_Regs * flashctl)<br>Protects all user memory from erase/program.  |
+| void | **[DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)**(NVMNW_Regs * flashctl, uint32_t addr, [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select) regionSelect)<br>Sets a given sector to unprotected from erase/program.  |
+| void | **[DL_FlashCTL_protectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-protectsector)**(NVMNW_Regs * flashctl, uint32_t addr, [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select) regionSelect)<br>Sets a given sector to protected from erase/program.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_readVerify8](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-readverify8)**(NVMNW_Regs * flashctl, uint32_t address, const uint8_t * data)<br>Verifies 8-bit data in specified address.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_readVerify16](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-readverify16)**(NVMNW_Regs * flashctl, uint32_t address, const uint16_t * data)<br>Verifies 16-bit data in specified address.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_readVerify32](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-readverify32)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data)<br>Verifies 32-bit data in specified address.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_readVerify64](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-readverify64)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data)<br>Verifies 64-bit data in specified address.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_readVerify96](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-readverify96)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data)<br>Verifies 96-bit data in specified address.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_readVerify128](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-readverify128)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data)<br>Verifies 128-bit data in specified address.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_readVerify8WithECCGenerated](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-readverify8witheccgenerated)**(NVMNW_Regs * flashctl, uint32_t address, const uint8_t * data)<br>Verifies 8-bit data in specified address with hardware generated ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_readVerify16WithECCGenerated](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-readverify16witheccgenerated)**(NVMNW_Regs * flashctl, uint32_t address, const uint16_t * data)<br>Verifies 16-bit data in specified address with hardware generated ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_readVerify32WithECCGenerated](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-readverify32witheccgenerated)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data)<br>Verifies 32-bit data in specified address with hardware generated ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_readVerify64WithECCGenerated](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-readverify64witheccgenerated)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data)<br>Verifies 64-bit data in specified address with hardware generated ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_readVerify96WithECCGenerated](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-readverify96witheccgenerated)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data)<br>Verifies 96-bit data in specified address with hardware generated ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_readVerify128WithECCGenerated](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-readverify128witheccgenerated)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data)<br>Verifies 128-bit data in specified address with hardware generated ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_readVerify8WithECCManual](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-readverify8witheccmanual)**(NVMNW_Regs * flashctl, uint32_t address, const uint8_t * data, const uint8_t * eccCode)<br>Verifies 8-bit data in specified address with user provided ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_readVerify16WithECCManual](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-readverify16witheccmanual)**(NVMNW_Regs * flashctl, uint32_t address, const uint16_t * data, const uint8_t * eccCode)<br>Verifies 16-bit data in specified address with user provided ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_readVerify32WithECCManual](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-readverify32witheccmanual)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data, const uint8_t * eccCode)<br>Verifies 32-bit data in specified address with user provided ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_readVerify64WithECCManual](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-readverify64witheccmanual)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data, const uint8_t * eccCode)<br>Verifies 64-bit data in specified address with user provided ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_readVerify96WithECCManual](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-readverify96witheccmanual)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data, const uint8_t * eccCode)<br>Verifies 96-bit data in specified address with user provided ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_readVerify128WithECCManual](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-readverify128witheccmanual)**(NVMNW_Regs * flashctl, uint32_t address, const uint32_t * data, const uint8_t * eccCode)<br>Verifies 128-bit data in specified address with user provided ECC code.  |
+| [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) | **[DL_FlashCTL_blankVerify](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-blankverify)**(NVMNW_Regs * flashctl, uint32_t address, [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select) region)<br>Verifies that a flash word is blank.  |
+| uint8_t | **[DL_FlashCTL_calculateECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-calculateecc)**(uint32_t u32Address, uint64_t u64Data)<br>Manually calculates the ECC value of given data at an address.  |
+
+## Defines
+
+|                | Name           |
+| -------------- | -------------- |
+|  | **[DL_FLASHCTL_INTERRUPT_DONE](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-interrupt-done)** <br>Flash Command execution has completed.  |
+|  | **[DL_FLASHCTL_COMMAND_TYPE_NO_OPERATION](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-command-type-no-operation)** <br>No Operation Flash Command.  |
+|  | **[DL_FLASHCTL_COMMAND_TYPE_PROGRAM](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-command-type-program)** <br>Program Command Type.  |
+|  | **[DL_FLASHCTL_COMMAND_TYPE_ERASE](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-command-type-erase)** <br>Erase Command Type.  |
+|  | **[DL_FLASHCTL_COMMAND_TYPE_READ_VERIFY](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-command-type-read-verify)** <br>Read-Verify Command Type.  |
+|  | **[DL_FLASHCTL_COMMAND_TYPE_BLANK_VERIFY](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-command-type-blank-verify)** <br>Blank Verify Command Type.  |
+|  | **[DL_FLASHCTL_COMMAND_TYPE_MODE_CHANGE](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-command-type-mode-change)** <br>Mode Change Command Type.  |
+|  | **[DL_FLASHCTL_COMMAND_TYPE_CLEAR_STATUS](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-command-type-clear-status)** <br>Clear Status Command Type.  |
+|  | **[NVMNW_BANK0_MAIN_ADDRESS](group__DL__FLASHCTL__AM13E230X.md#define-nvmnw-bank0-main-address)** <br>Address for Bank 0 Main.  |
+|  | **[NVMNW_BANK1_MAIN_ADDRESS](group__DL__FLASHCTL__AM13E230X.md#define-nvmnw-bank1-main-address)** <br>Address for Bank 1 Main.  |
+|  | **[NVMNW_BANK0_NONMAIN_ADDRESS](group__DL__FLASHCTL__AM13E230X.md#define-nvmnw-bank0-nonmain-address)** <br>Address for Bank 0 Nonmain.  |
+|  | **[NVMNW_BANK1_NONMAIN_ADDRESS](group__DL__FLASHCTL__AM13E230X.md#define-nvmnw-bank1-nonmain-address)** <br>Address for Bank 1 Nonmain.  |
+|  | **[NVMNW_MAIN_ECC_ADDRESS](group__DL__FLASHCTL__AM13E230X.md#define-nvmnw-main-ecc-address)** <br>Address for ECC Main.  |
+|  | **[NVMNW_NONMAIN_ECC_ADDRESS](group__DL__FLASHCTL__AM13E230X.md#define-nvmnw-nonmain-ecc-address)** <br>Address for ECC Nonmain.  |
+|  | **[DL_FLASHCTL_PROGRAM_8_WITHOUT_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-program-8-without-ecc)** <br>Enable programming 8 bits without ECC enabled.  |
+|  | **[DL_FLASHCTL_PROGRAM_16_WITHOUT_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-program-16-without-ecc)** <br>Enable programming 16 bits without ECC enabled.  |
+|  | **[DL_FLASHCTL_PROGRAM_32_WITHOUT_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-program-32-without-ecc)** <br>Enable programming 32 bits without ECC enabled.  |
+|  | **[DL_FLASHCTL_PROGRAM_64_WITHOUT_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-program-64-without-ecc)** <br>Enable programming 64 bits without ECC enabled.  |
+|  | **[DL_FLASHCTL_PROGRAM_96_WITHOUT_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-program-96-without-ecc)** <br>Enable programming 96 bits without ECC enabled.  |
+|  | **[DL_FLASHCTL_PROGRAM_128_WITHOUT_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-program-128-without-ecc)** <br>Enable programming 128 bits without ECC enabled.  |
+|  | **[DL_FLASHCTL_PROGRAM_8_WITH_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-program-8-with-ecc)** <br>Enable programming 8 bits with ECC enabled.  |
+|  | **[DL_FLASHCTL_PROGRAM_16_WITH_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-program-16-with-ecc)** <br>Enable programming 16 bits with ECC enabled.  |
+|  | **[DL_FLASHCTL_PROGRAM_32_WITH_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-program-32-with-ecc)** <br>Enable programming 32 bits with ECC enabled.  |
+|  | **[DL_FLASHCTL_PROGRAM_64_WITH_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-program-64-with-ecc)** <br>Enable programming 64 bits with ECC enabled.  |
+|  | **[DL_FLASHCTL_PROGRAM_96_WITH_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-program-96-with-ecc)** <br>Enable programming 96 bits with ECC enabled.  |
+|  | **[DL_FLASHCTL_PROGRAM_128_WITH_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-program-128-with-ecc)** <br>Enable programming 128 bits with ECC enabled.  |
+|  | **[DL_FLASHCTL_READ_VERIFY_8_WITHOUT_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-read-verify-8-without-ecc)** <br>Enable programming 8 bits without ECC enabled.  |
+|  | **[DL_FLASHCTL_READ_VERIFY_16_WITHOUT_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-read-verify-16-without-ecc)** <br>Enable programming 16 bits without ECC enabled.  |
+|  | **[DL_FLASHCTL_READ_VERIFY_32_WITHOUT_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-read-verify-32-without-ecc)** <br>Enable programming 32 bits without ECC enabled.  |
+|  | **[DL_FLASHCTL_READ_VERIFY_64_WITHOUT_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-read-verify-64-without-ecc)** <br>Enable programming 64 bits without ECC enabled.  |
+|  | **[DL_FLASHCTL_READ_VERIFY_96_WITHOUT_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-read-verify-96-without-ecc)** <br>Enable programming 96 bits without ECC enabled.  |
+|  | **[DL_FLASHCTL_READ_VERIFY_128_WITHOUT_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-read-verify-128-without-ecc)** <br>Enable programming 128 bits without ECC enabled.  |
+|  | **[DL_FLASHCTL_READ_VERIFY_8_WITH_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-read-verify-8-with-ecc)** <br>Enable programming 8 bits with ECC enabled.  |
+|  | **[DL_FLASHCTL_READ_VERIFY_16_WITH_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-read-verify-16-with-ecc)** <br>Enable programming 16 bits with ECC enabled.  |
+|  | **[DL_FLASHCTL_READ_VERIFY_32_WITH_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-read-verify-32-with-ecc)** <br>Enable programming 32 bits with ECC enabled.  |
+|  | **[DL_FLASHCTL_READ_VERIFY_64_WITH_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-read-verify-64-with-ecc)** <br>Enable programming 64 bits with ECC enabled.  |
+|  | **[DL_FLASHCTL_READ_VERIFY_96_WITH_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-read-verify-96-with-ecc)** <br>Enable programming 96 bits with ECC enabled.  |
+|  | **[DL_FLASHCTL_READ_VERIFY_128_WITH_ECC](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-read-verify-128-with-ecc)** <br>Enable programming 128 bits with ECC enabled.  |
+|  | **[DL_FLASHCTL_SECTOR_SIZE](group__DL__FLASHCTL__AM13E230X.md#define-dl-flashctl-sector-size)** <br>Size of one flash sector.  |
+
+## Detailed Description
+
+
+**Note**: Recommend users to use [Driverlib FLASH API](group__DL__FLASH__AM13E230X.md) instead of this API
+
+
+The Flash Controller Driver Library allows full configuration of the AM13E230X Non-Volatile memory system. The non-volatile memory (NVM) system provides nonvolatile flash memory for storing executable code and data. 
+
+## Types Documentation
+
+### enum DL_FLASHCTL_COMMAND_SIZE
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_FLASHCTL_COMMAND_SIZE_ONE_WORD | NVMNW_CMDTYPE_SIZE_ONEWORD|  Flash Command size is one word  |
+| DL_FLASHCTL_COMMAND_SIZE_TWO_WORDS | NVMNW_CMDTYPE_SIZE_TWOWORD|  Flash Command size is two words  |
+| DL_FLASHCTL_COMMAND_SIZE_FOUR_WORDS | NVMNW_CMDTYPE_SIZE_FOURWORD|  Flash Command size is four words  |
+| DL_FLASHCTL_COMMAND_SIZE_EIGHT_WORDS | NVMNW_CMDTYPE_SIZE_EIGHTWORD|  Flash Command size is eight words  |
+| DL_FLASHCTL_COMMAND_SIZE_SECTOR | NVMNW_CMDTYPE_SIZE_SECTOR|  Flash Command size is a sector  |
+| DL_FLASHCTL_COMMAND_SIZE_BANK | NVMNW_CMDTYPE_SIZE_BANK|  Flash Command size is a bank  |
+
+
+
+Size of command in flash words. 
+
+### enum DL_FLASHCTL_REGION_SELECT
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_FLASHCTL_REGION_SELECT_MAIN | NVMNW_CMDCTL_REGIONSEL_MAIN|  Flash Region Select Main  |
+| DL_FLASHCTL_REGION_SELECT_NONMAIN | NVMNW_CMDCTL_REGIONSEL_NONMAIN|  Flash Region Select Non-Main  |
+
+
+
+Available flash regions for programming. 
+
+### enum DL_FLASHCTL_BANK_SELECT
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_FLASHCTL_BANK_SELECT_0 | NVMNW_CMDCTL_BANKSEL_BANK0|  Bank 0  |
+| DL_FLASHCTL_BANK_SELECT_1 | NVMNW_CMDCTL_BANKSEL_BANK1|  Bank 1  |
+
+
+
+Enumeration for flash bank selection. 
+
+### enum DL_FLASHCTL_FAIL_TYPE
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_FLASHCTL_FAIL_TYPE_NO_FAILURE | 0x0|  Flash Command did not fail during execution  |
+| DL_FLASHCTL_FAIL_TYPE_WRITE_ERASE_PROTECT | (NVMNW_STATCMD_FAILWEPROT_STATFAIL)|  Flash Command failed due to write/erase protect sector violation  |
+| DL_FLASHCTL_FAIL_TYPE_VERIFY_ERROR | NVMNW_STATCMD_FAILVERIFY_STATFAIL|  Flash Command failed due to verify error  |
+| DL_FLASHCTL_FAIL_TYPE_ILLEGAL_ADDRESS | NVMNW_STATCMD_FAILILLADDR_STATFAIL|  Flash Command failed due to the use of an illegal address  |
+| DL_FLASHCTL_FAIL_TYPE_WRONG_BANK_MODE | NVMNW_STATCMD_FAILMODE_STATFAIL|  Flash Command failed because a bank has been set to a mode other than READ  |
+| DL_FLASHCTL_FAIL_TYPE_MISCELLANEOUS | NVMNW_STATCMD_FAILMISC_STATFAIL|  Flash Command failed due to an undefined error  |
+
+
+
+Enumeration of flash failure operation types. 
+
+### enum DL_FLASHCTL_COMMAND_STATUS
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_FLASHCTL_COMMAND_STATUS_PASSED | (NVMNW_STATCMD_CMDDONE_STATDONE \| NVMNW_STATCMD_CMDPASS_STATPASS)|  Flash Command passed  |
+| DL_FLASHCTL_COMMAND_STATUS_FAILED | (NVMNW_STATCMD_CMDDONE_STATDONE \| NVMNW_STATCMD_CMDPASS_STATFAIL)|  Flash Command failed  |
+| DL_FLASHCTL_COMMAND_STATUS_IN_PROGRESS | (NVMNW_STATCMD_CMDINPROGRESS_STATINPROGRESS)|  Flash Command is still in progress  |
+
+
+
+Enumeration of flash command statuses. 
+
+### enum DL_FLASHCTL_IIDX
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_FLASHCTL_IIDX_DONE | NVMNW_IIDX_STAT_DONE|  DONE Interrupt Pending  |
+
+
+
+Enumeration of flash interrupt statuses. 
+
+
+## Functions Documentation
+
+### function DL_FlashCTL_enableInterrupt
+
+```
+__STATIC_INLINE void DL_FlashCTL_enableInterrupt(
+    NVMNW_Regs * flashctl
+)
+```
+
+Enable flash interrupt. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+
+
+### function DL_FlashCTL_disableInterrupt
+
+```
+__STATIC_INLINE void DL_FlashCTL_disableInterrupt(
+    NVMNW_Regs * flashctl
+)
+```
+
+Disable flash interrupt. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+
+
+### function DL_FlashCTL_isInterruptEnabled
+
+```
+__STATIC_INLINE bool DL_FlashCTL_isInterruptEnabled(
+    const NVMNW_Regs * flashctl
+)
+```
+
+Check if the flash interrupt is enabled. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **false** if interrupt is disabled 
+  * **true** if interrupt is enabled 
+
+
+**Return**: If the flash interrupt is enabled
+
+### function DL_FlashCTL_getEnabledInterruptStatus
+
+```
+__STATIC_INLINE uint32_t DL_FlashCTL_getEnabledInterruptStatus(
+    const NVMNW_Regs * flashctl
+)
+```
+
+Check interrupt flag of enabled flash interrupt. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **0** if no interrupt is enabled 
+  * **The** value of [DL_FLASHCTL_INTERRUPT]
+
+
+**Return**: If the flash interrupt is pending
+
+Checks if the flash interrupt that was previously enabled is pending.
+
+
+### function DL_FlashCTL_getRawInterruptStatus
+
+```
+__STATIC_INLINE uint32_t DL_FlashCTL_getRawInterruptStatus(
+    const NVMNW_Regs * flashctl
+)
+```
+
+Check interrupt flag of the flash interrupt. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **0** if no interrupt is enabled 
+  * **The** value of [DL_FLASHCTL_INTERRUPT]
+
+
+**Return**: If the flash interrupt is pending
+
+Checks if the flash interrupt is pending. Interrupts do not have to be previously enabled.
+
+
+### function DL_FlashCTL_getPendingInterrupt
+
+```
+__STATIC_INLINE uint32_t DL_FlashCTL_getPendingInterrupt(
+    const NVMNW_Regs * flashctl
+)
+```
+
+Get highest priority pending flash interrupt. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**Return**: The highest priority pending FLASH interrupt 
+
+Checks if the flash interrupt is pending. Interrupts do not have to be previously enabled.
+
+
+### function DL_FlashCTL_clearInterruptStatus
+
+```
+__STATIC_INLINE void DL_FlashCTL_clearInterruptStatus(
+    NVMNW_Regs * flashctl
+)
+```
+
+Clear pending flash interrupt. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+
+
+### function DL_FlashCTL_isCommandExecuted
+
+```
+__STATIC_INLINE bool DL_FlashCTL_isCommandExecuted(
+    const NVMNW_Regs * flashctl
+)
+```
+
+Checks if a command execution has been initiated. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**Return**: If a command has been set to execute 
+
+### function DL_FlashCTL_setCommandExecute
+
+```
+__STATIC_INLINE void DL_FlashCTL_setCommandExecute(
+    NVMNW_Regs * flashctl
+)
+```
+
+Initiates a command execution. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+
+
+### function DL_FlashCTL_disbleStairStepErase
+
+```
+__STATIC_INLINE void DL_FlashCTL_disbleStairStepErase(
+    NVMNW_Regs * flashctl
+)
+```
+
+Disable Stair-Step Erase. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+
+
+The default VHV trim voltage setting will be used for all erase pulses.
+
+
+### function DL_FlashCTL_isStairStepEraseDisabled
+
+```
+__STATIC_INLINE bool DL_FlashCTL_isStairStepEraseDisabled(
+    const NVMNW_Regs * flashctl
+)
+```
+
+Checks if stair-step erase is disabled. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**Return**: If stair-step erase is disabled 
+
+### function DL_FlashCTL_enableStairStepErase
+
+```
+__STATIC_INLINE void DL_FlashCTL_enableStairStepErase(
+    NVMNW_Regs * flashctl
+)
+```
+
+Enable Stair-Step Erase. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+
+
+The VHV voltage will be stepped during successive erase pulses. The step count, step voltage, begin and end voltages are all hard-wired. This is enabled by default.
+
+
+### function DL_FlashCTL_enableAddressOverrideMode
+
+```
+__STATIC_INLINE void DL_FlashCTL_enableAddressOverrideMode(
+    NVMNW_Regs * flashctl
+)
+```
+
+Enable address override mode. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**See**: 
+
+  * [DL_FlashCTL_setCommandAddress](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-setcommandaddress)
+  * [DL_FlashCTL_setBankSelect](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-setbankselect)
+  * [DL_FlashCTL_setRegionSelect](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-setregionselect)
+
+
+This overrides hardware address translation in CMDADDR from a system address to a bank address and bank ID. Use data written to CMDADDR directly as the bank address. Use the value written to CMDCTL.BANKSEL directly as the bank ID. Use the value written to CMDCTL.REGIONSEL directly as the region ID.
+
+
+### function DL_FlashCTL_isAddressOverrideModeEnabled
+
+```
+__STATIC_INLINE bool DL_FlashCTL_isAddressOverrideModeEnabled(
+    const NVMNW_Regs * flashctl
+)
+```
+
+Checks if address override mode is enabled. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**Return**: If address override mode is enabled 
+
+### function DL_FlashCTL_disableAddressOverrideMode
+
+```
+__STATIC_INLINE void DL_FlashCTL_disableAddressOverrideMode(
+    NVMNW_Regs * flashctl
+)
+```
+
+Disable address override mode. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+
+
+Disable address override mode and return to system addressed mode.
+
+
+### function DL_FlashCTL_enableOverrideHardwareGeneratedECC
+
+```
+__STATIC_INLINE void DL_FlashCTL_enableOverrideHardwareGeneratedECC(
+    NVMNW_Regs * flashctl
+)
+```
+
+Enable overriding hardware generation of ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**See**: [DL_FlashCTL_setCommandDataECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-setcommanddataecc)
+
+Override hardware ECC code generation by the flash controller. When enabled, the user can then manually set the ECC code to be programmed by calling [DL_FlashCTL_setCommandDataECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-setcommanddataecc).
+
+
+### function DL_FlashCTL_isOverrideHardwareGeneratedECCEnabled
+
+```
+__STATIC_INLINE bool DL_FlashCTL_isOverrideHardwareGeneratedECCEnabled(
+    const NVMNW_Regs * flashctl
+)
+```
+
+Checks if overriding hardware generation of ECC code is enabled. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**Return**: If overriding hardware generation of ECC code is enabled 
+
+### function DL_FlashCTL_disableOverrideHardwareGeneratedECC
+
+```
+__STATIC_INLINE void DL_FlashCTL_disableOverrideHardwareGeneratedECC(
+    NVMNW_Regs * flashctl
+)
+```
+
+Disable overriding hardware generation of ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+
+
+Disable overriding hardware generation of ECC code, so the flash controller will handle generating the needed ECC bits from the data
+
+
+### function DL_FlashCTL_setRegionSelect
+
+```
+__STATIC_INLINE void DL_FlashCTL_setRegionSelect(
+    NVMNW_Regs * flashctl,
+    DL_FLASHCTL_REGION_SELECT region
+)
+```
+
+Set the region select. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **region** Region to select. One of [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select)
+
+
+**See**: [DL_FlashCTL_enableAddressOverrideMode](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableaddressoverridemode)
+
+A specific region ID can be written to this field to indicate to which region an operation should be applied if CMDCTL.ADDRXLATEOVR is set.
+
+
+### function DL_FlashCTL_getRegionSelect
+
+```
+__STATIC_INLINE DL_FLASHCTL_REGION_SELECT DL_FlashCTL_getRegionSelect(
+    const NVMNW_Regs * flashctl
+)
+```
+
+Get the region select. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **One** of [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select)
+
+
+**Return**: The region selected
+
+### function DL_FlashCTL_setBankSelect
+
+```
+__STATIC_INLINE void DL_FlashCTL_setBankSelect(
+    NVMNW_Regs * flashctl,
+    DL_FLASHCTL_BANK_SELECT bank
+)
+```
+
+Set the bank select. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **bank** Bank to select. One of [DL_FLASHCTL_BANK_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-bank-select)
+
+
+**See**: [DL_FlashCTL_enableAddressOverrideMode](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableaddressoverridemode)
+
+**Note**: Refer to the device datasheet for the number of banks that are available on your device.
+
+A specific bank ID can be written to this field to indicate which bank an operation should be applied if CMDCTL.ADDRXLATEOVR is set.
+
+
+### function DL_FlashCTL_getBankSelect
+
+```
+__STATIC_INLINE DL_FLASHCTL_BANK_SELECT DL_FlashCTL_getBankSelect(
+    const NVMNW_Regs * flashctl
+)
+```
+
+Get the bank select. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **One** of [DL_FLASHCTL_BANK_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-bank-select)
+
+
+**Return**: The bank selected
+
+**Note**: Refer to the device datasheet for the number of banks that are available on your device.
+
+### function DL_FlashCTL_setCommandByteEnable
+
+```
+__STATIC_INLINE void DL_FlashCTL_setCommandByteEnable(
+    NVMNW_Regs * flashctl,
+    uint32_t byteMask
+)
+```
+
+Set the bytes to enable for programming data. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **byteMask** Mask of bytes to enable. Between [0,0x3FFFF]. For example:
+
+* byteMask = 0x0, Disable all bytes for programming
+* byteMask = 0x1, Enable 8-bit programming
+* byteMask = 0x3, Enable 16-bit programming
+* byteMask = 0xF, Enable 32-bit programming
+* byteMask = 0xFF, Enable 64-bit programming
+* byteMask = 0xFFFF, Enable 128-bit programming
+* byteMask = 0x3FFFF, Enable 128-bit programming with ECC enabled 
+
+
+This register forms a per-byte enable for programming data. Each bit in CMDBYTEN corresponds to a byte in the addressed flash word to be programmed, including the ECC byte. This allows sub-word programming (programming of less than the full 128 or 144 bit flash word) if desired.
+
+ECC data bytes are protected by the MSB bits in this register, depending on the presence of ECC and the flash word data width. Note: Refer to the TRM on how to correctly handle ECC for sub-word programs. You cannot correctly program the ECC bits if the whole 128 bits of the data word is not programmed, so the ECC byte should not be enabled until all 128 bits of the flash word are programmed.
+
+This register is written to all 0 after the completion of all FLASHCTL commands.
+
+
+### function DL_FlashCTL_getCommandByteEnable
+
+```
+__STATIC_INLINE uint32_t DL_FlashCTL_getCommandByteEnable(
+    const NVMNW_Regs * flashctl
+)
+```
+
+Get the bytes that are enabled for programming data. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **Value** between [0,0x3FFFF]. 
+
+
+**Return**: The enabled bytes
+
+This register forms a per-byte enable for programming data. Each bit in CMDBYTEN corresponds to a byte in the addressed flash word to be programmed, including the ECC byte. This allows sub-word programming (programming of less than the full 128 or 144 bit flash word) if desired.
+
+
+### function DL_FlashCTL_setCommandData
+
+```
+__STATIC_INLINE void DL_FlashCTL_setCommandData(
+    NVMNW_Regs * flashctl,
+    uint8_t index,
+    const uint32_t * data
+)
+```
+
+Set the data for a command data register. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **index** Select the command data register to write to. Please see the device TRM for the number of CMDDATA registers. For example:
+
+* index = 0, Select CMDDATA0
+* index = 1, Select CMDDATA1
+* index = 2, Select CMDDATA2
+* index = 3, Select CMDDATA3 
+  * **data** Data to write to the command data register. Value between [0,0xFFFFFFFF] 
+
+
+**Note**: Ensure that you have enabled the correct bytes for programming enabled with [DL_FlashCTL_setCommandByteEnable](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-setcommandbyteenable).
+
+The command data registers, CMDDATAx, are used to form the data for a command. For devices which only support single word programming, only the CMDDATA0 and CMDDATA1 registers are used to load data to be programmed to the flash memory. CMDDATA0 is always loaded with BIT31-BIT0 of the target data, CMDDATA1 is always loaded with BIT63-BIT32 of the target data, CMDDATA2 is always loaded with BIT95-BIT64 of the target data and CMDDATA3 is always loaded with BIT127-BIT96 of the target data. If fewer than 128 data bits are being programmed, see the special handling requirements section in the device TRM for programming less than one flash word.
+
+
+### function DL_FlashCTL_getCommandData
+
+```
+__STATIC_INLINE uint32_t DL_FlashCTL_getCommandData(
+    NVMNW_Regs * flashctl,
+    uint8_t index
+)
+```
+
+Get the data from a command data register. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **index** Select the command data register to write to. Please see the device TRM for the number of CMDDATA registers. For example:
+
+* index = 0, Select CMDDATA0
+* index = 1, Select CMDDATA1
+* index = 2, Select CMDDATA2
+* index = 3, Select CMDDATA3
+
+
+**Returns**: 
+
+  * **Value** between [0,0xFFFFFFFF]. 
+
+
+**Return**: The data in the command data register
+
+For devices which only support single word programming, only the CMDDATA0, CMDDATA1, CMDDATA2 and CMDDATA3 registers are used to load data to be programmed to the flash memory. CMDDATA0 is always loaded with BIT31-BIT0 of the target data, CMDDATA1 is always loaded with BIT63-BIT32 of the target data, CMDDATA2 is always loaded with BIT95-BIT64 of the target data and CMDDATA3 is always loaded with BIT127-BIT96 of the target data.
+
+
+### function DL_FlashCTL_setCommandDataECC
+
+```
+__STATIC_INLINE void DL_FlashCTL_setCommandDataECC(
+    NVMNW_Regs * flashctl,
+    uint8_t index,
+    const uint8_t * data
+)
+```
+
+Set the ECC code in the command data ECC register. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **index** Select the command data ECC register to write to. Please see the device TRM for the number of CMDDATAECC registers. For example:
+
+* index = 0, Select CMDDATAECC0
+* index = 1, Select CMDDATAECC1
+* index = 2, Select CMDDATAECC2
+* index = 3, Select CMDDATAECC3 
+  * **data** Data to write to the command data ECC register. Value between [0, 0xFF] 
+
+
+**Note**: 
+
+  * The ECC data can be manually set only when hardware ECC code generation is disabled with [DL_FlashCTL_enableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableoverridehardwaregeneratedecc)
+  * Ensure that you have enabled the correct bytes for programming ECC enabled with [DL_FlashCTL_setCommandByteEnable](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-setcommandbyteenable)
+
+
+This register forms the ECC portion of the data for a command.
+
+
+### function DL_FlashCTL_getCommandDataECC
+
+```
+__STATIC_INLINE uint8_t DL_FlashCTL_getCommandDataECC(
+    NVMNW_Regs * flashctl,
+    uint8_t index
+)
+```
+
+Get the ECC code in the command data ECC register. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **index** Select the command data register ECC to write to. Please see the device TRM for the number of CMDDATAECC registers. For example:
+
+* index = 0, Select CMDDATAECC0
+* index = 1, Select CMDDATAECC1
+* index = 2, Select CMDDATAECC2
+* index = 3, Select CMDDATAECC3
+
+
+**Returns**: 
+
+  * **Value** between [0,0xFF]. 
+
+
+**Return**: The data in the command data ECC register
+
+This register forms the ECC portion of the data for a command.
+
+
+### function DL_FlashCTL_setCommandAddress
+
+```
+__STATIC_INLINE void DL_FlashCTL_setCommandAddress(
+    NVMNW_Regs * flashctl,
+    uint32_t address
+)
+```
+
+Sets the target address for a command. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination address to program/erase/read 
+
+
+The target address for a command must be flash word (128-bit) aligned. This means that the target address must be aligned to a b0000 boundary (for example, the 4 LSBs in the address must be zero).
+
+1) For single-word program, this address indicates the flash bank word to be programmed. 2) For multi-word program, this address indicates the first flash bank address for the program. The address will be incremented 3) For sector and bank erase, this address indicates the sector or bank to be erased. 4) For read verify, this address forms the start address for the verify operation.
+
+
+### function DL_FlashCTL_getCommandStatus
+
+```
+__STATIC_INLINE DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_getCommandStatus(
+    const NVMNW_Regs * flashctl
+)
+```
+
+Returns the status of the current command. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **One** of [DL_FLASHCTL_COMMAND_STATUS](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-command-status) values 
+
+
+**Return**: The status of the current command
+
+Checks if the command is still in progress or finished and if it passed or failed
+
+
+### function DL_FlashCTL_getFailureStatus
+
+```
+__STATIC_INLINE DL_FLASHCTL_FAIL_TYPE DL_FlashCTL_getFailureStatus(
+    const NVMNW_Regs * flashctl
+)
+```
+
+Returns the reason a command failed. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **One** of [DL_FLASHCTL_FAIL_TYPE](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-fail-type) values 
+
+
+**Return**: The type of command failure
+
+### function DL_FlashCTL_waitForCmdDone
+
+```
+__STATIC_INLINE bool DL_FlashCTL_waitForCmdDone(
+    const NVMNW_Regs * flashctl
+)
+```
+
+Blocking function that waits for a command execution to finish. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **false** if command didn't succeed 
+  * **true** if command was successful 
+
+
+**Return**: Whether or not the command was successful
+
+### function DL_FlashCTL_executeClearStatus
+
+```
+__STATIC_INLINE void DL_FlashCTL_executeClearStatus(
+    NVMNW_Regs * flashctl
+)
+```
+
+Sets clear status bit and executes command. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+
+
+**Precondition**: This command should be called before [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector) to ensure that memory is not re-protected after unprotecting it.
+
+This will clear the STATCMD register and re-apply max protection to the CMDWEPROTx registers
+
+
+### function DL_FlashCTL_getFlashSectorNumber
+
+```
+__STATIC_INLINE uint32_t DL_FlashCTL_getFlashSectorNumber(
+    NVMNW_Regs * flashctl,
+    uint32_t addr
+)
+```
+
+Gets the sector number of the input address over the whole memory map. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **addr** Memory address within the desired sector
+
+
+**Return**: The sector number that contains the input address 
+
+If the device has two 512KB banks, and the input address is 0x00080000, then this API will return the sector number as 256. To get the sector number over the whole memory map of the device, refer to [DL_FlashCTL_getFlashSectorNumberInBank](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-getflashsectornumberinbank).
+
+
+### function DL_FlashCTL_getFlashSectorNumberInBank
+
+```
+__STATIC_INLINE uint32_t DL_FlashCTL_getFlashSectorNumberInBank(
+    NVMNW_Regs * flashctl,
+    uint32_t addr
+)
+```
+
+Gets the sector number of the input address relative to the bank of the address. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **addr** Memory address within the desired sector
+
+
+**Return**: The sector number in the current bank that contains the address 
+
+If the device has two 512KB banks, and the input address is 0x00080000, then this API will return the sector number as 0. This is because 0x00080000 is in Sector 0 of Bank 1. To get the sector number over the whole memory map of the device, refer to [DL_FlashCTL_getFlashSectorNumber](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-getflashsectornumber).
+
+
+### function DL_FlashCTL_acquireFlashSemaphore
+
+```
+__STATIC_INLINE uint32_t DL_FlashCTL_acquireFlashSemaphore(
+    void 
+)
+```
+
+Acquire the flash semaphore. 
+
+**Returns**: 
+
+  * **0x0U** Semaphore acquired successfully (DL_FLASH_SUCCESS) 
+  * **0xCU** Semaphore acquisition failed (DL_FLASH_SEM_ACQ_FAIL) 
+
+
+**Return**: Status of the semaphore acquisition
+
+Requests the flash semaphore to ensure exclusive access to flash operations. This function performs a single non-blocking attempt to acquire the semaphore.
+
+
+### function DL_FlashCTL_releaseFlashSemaphore
+
+```
+__STATIC_INLINE uint32_t DL_FlashCTL_releaseFlashSemaphore(
+    void 
+)
+```
+
+Release the flash semaphore. 
+
+**Returns**: 
+
+  * **0x0U** Semaphore released successfully (DL_FLASH_SUCCESS) 
+  * **0xDU** Semaphore release failed (DL_FLASH_SEM_REL_FAIL) 
+
+
+**Return**: Status of the semaphore release
+
+Releases the flash semaphore after flash operations are complete and verifies that the semaphore was successfully released.
+
+
+### function DL_FlashCTL_eraseMemory
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_eraseMemory(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    DL_FLASHCTL_COMMAND_SIZE memorySize
+)
+```
+
+Performs an erase on unprotected memory. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address within desired sector or bank to erase 
+  * **memorySize** The size of the memory block to erase. One of: 
+
+* DL_FLASHCTL_COMMAND_SIZE_BANK 
+* DL_FLASHCTL_COMMAND_SIZE_SECTOR
+
+
+**Postcondition**: This API just starts the erase process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+Performs an erase on unprotected memory within a sector or bank of memory containing the input memory address.
+
+NOTE: The user is responsible for unprotecting the regions of memory prior to calling this API. Memory will be automatically protected following the command execution.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. 
+
+
+### function DL_FlashCTL_massErase
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_massErase(
+    NVMNW_Regs * flashctl
+)
+```
+
+Performs a mass erase on main memory on one bank. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **false** if erase didn't succeed 
+  * **true** if erase was successful
+
+
+**Return**: Whether or not the erase succeeded
+
+Performs a mass erase on main memory on Bank 0 only. This API should be used on single bank devices.
+
+NOTE: This API sets all main memory to unprotected from erase/program
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. 
+
+
+### function DL_FlashCTL_massEraseMultiBank
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_massEraseMultiBank(
+    NVMNW_Regs * flashctl
+)
+```
+
+Performs a mass erase on main memory, and erases all flash banks. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **false** if erase didn't succeed 
+  * **true** if erase was successful
+
+
+**Return**: Whether or not the erase succeeded
+
+Performs a mass erase on main memory within each flash bank.
+
+NOTE: This API sets all main memory to unprotected from erase/program
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. 
+
+
+### function DL_FlashCTL_factoryReset
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_factoryReset(
+    NVMNW_Regs * flashctl
+)
+```
+
+Performs a factory reset erase on main and non-main memory. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **false** if erase didn't succeed 
+  * **true** if erase was successful
+
+
+**Return**: Whether or not the erase succeeded
+
+Performs an erase on Bank 0 of main memory and non-main memory on the device. This API should be used on single bank devices.
+
+NOTE: This API sets all main memory to protected from erase/program if successful. If unsuccessful, all memory will be unprotected
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. 
+
+
+### function DL_FlashCTL_factoryResetMultiBank
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_factoryResetMultiBank(
+    NVMNW_Regs * flashctl
+)
+```
+
+Performs a factory reset erase on main and non-main memory. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **false** if erase didn't succeed 
+  * **true** if erase was successful
+
+
+**Return**: Whether or not the erase succeeded
+
+Performs an erase on all flash banks of main memory and non-main memory on the device.
+
+NOTE: This API sets all main memory to protected from erase/program if successful. If unsuccessful, all memory will be unprotected
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. 
+
+
+### function DL_FlashCTL_programMemory8
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemory8(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint8_t * data
+)
+```
+
+Programs 8 bit data to unprotected memory at the given address. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **data** Pointer to the 8-bit source data
+
+
+**Precondition**: Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+The device datasheet specifies a maximum limit on program operations per word line before erasure of the sector containing the word line is required. Exceeding this maximum may result in data corruption within the word line. If 8-bit (byte) program operations are performed, or the same memory locations are programmed more than once, the max program limit per word line must be considered and not exceeded. Because of that, it is better to buffer data and use the [DL_FlashCTL_programMemory16](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory16), [DL_FlashCTL_programMemory32](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory32) or [DL_FlashCTL_programMemory64](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory64) or [DL_FlashCTL_programMemory96](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory96) or [DL_FlashCTL_programMemory128](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-programmemory128) APIs to program memory to reduce in the number of program operations in a wordline.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: This API does not enable programming the ECC code. 
+
+
+### function DL_FlashCTL_programMemory16
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemory16(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint16_t * data
+)
+```
+
+Programs 16 bit data to unprotected memory at the given address. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **data** Pointer to the 16-bit source data
+
+
+**Precondition**: Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: This API does not enable programming the ECC code. 
+
+
+### function DL_FlashCTL_programMemory32
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemory32(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data
+)
+```
+
+Programs 32 bit data to unprotected memory at the given address. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **data** Pointer to the 32-bit source data
+
+
+**Precondition**: Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: This API does not enable programming the ECC code. 
+
+
+### function DL_FlashCTL_programMemory64
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemory64(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data
+)
+```
+
+Programs 64 bit data to unprotected memory at the given address. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **data** Pointer to the 32-bit source data
+
+
+**Precondition**: Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: This API does not enable programming the ECC code. 
+
+
+### function DL_FlashCTL_programMemory96
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemory96(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data
+)
+```
+
+Programs 96 bit data to unprotected memory at the given address. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **data** Pointer to the 32-bit source data
+
+
+**Precondition**: Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: This API does not enable programming the ECC code. 
+
+
+### function DL_FlashCTL_programMemory128
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemory128(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data
+)
+```
+
+Programs 128 bit data to unprotected memory at the given address. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **data** Pointer to the 32-bit source data
+
+
+**Precondition**: Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: This API does not enable programming the ECC code. 
+
+
+### function DL_FlashCTL_programMemory8WithECCGenerated
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemory8WithECCGenerated(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint8_t * data
+)
+```
+
+Programs 8 bit data with hardware generated ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **data** Pointer to the 8-bit source data
+
+
+**Precondition**: Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+Programs 8 bit data, along with the 8 ECC bits which correspond to the 8-bit data word, to unprotected memory at the given address. This API assumes that hardware generation of the ECC code has NOT been disabled, and so the flash controller will generate the ECC bits.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_programMemory16WithECCGenerated
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemory16WithECCGenerated(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint16_t * data
+)
+```
+
+Programs 16 bit data with hardware generated ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **data** Pointer to the 16-bit source data
+
+
+**Precondition**: Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+Programs 16 bit data, along with the 8 ECC bits which correspond to the 16-bit data word, to unprotected memory at the given address. This API assumes that hardware generation of the ECC code has NOT been disabled, and so the flash controller will generate the ECC bits.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_programMemory32WithECCGenerated
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemory32WithECCGenerated(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data
+)
+```
+
+Programs 32 bit data with hardware generated ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **data** Pointer to the 32-bit source data
+
+
+**Precondition**: Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+Programs 32 bit data, along with the 8 ECC bits which correspond to the 32-bit data word, to unprotected memory at the given address. This API assumes that hardware generation of the ECC code has NOT been disabled, and so the flash controller will generate the ECC bits.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_programMemory64WithECCGenerated
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemory64WithECCGenerated(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data
+)
+```
+
+Programs 64 bit data with hardware generated ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **data** Pointer to the 32-bit source data
+
+
+**Precondition**: Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+Programs 64 bit data, along with the 8 ECC bits which correspond to the 64-bit data word, to unprotected memory at the given address. This API assumes that hardware generation of the ECC code has NOT been disabled, and so the flash controller will generate the ECC bits.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_programMemory96WithECCGenerated
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemory96WithECCGenerated(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data
+)
+```
+
+Programs 96 bit data with hardware generated ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **data** Pointer to the 32-bit source data
+
+
+**Precondition**: Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+Programs 96 bit data, along with the 16 ECC bits which correspond to the 96-bit data word, to unprotected memory at the given address. This API assumes that hardware generation of the ECC code has NOT been disabled, and so the flash controller will generate the ECC bits.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_programMemory128WithECCGenerated
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemory128WithECCGenerated(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data
+)
+```
+
+Programs 128 bit data with hardware generated ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **data** Pointer to the 32-bit source data
+
+
+**Precondition**: Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+Programs 128 bit data, along with the 16 ECC bits which correspond to the 128-bit data word, to unprotected memory at the given address. This API assumes that hardware generation of the ECC code has NOT been disabled, and so the flash controller will generate the ECC bits.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_programMemory8WithECCManual
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemory8WithECCManual(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint8_t * data,
+    const uint8_t * eccCode
+)
+```
+
+Programs 8 bit data with user provided ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **data** Pointer to the 8-bit source data 
+  * **eccCode** Pointer to the ECC code to program
+
+
+**Precondition**: 
+
+  * User must call [DL_FlashCTL_enableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableoverridehardwaregeneratedecc) to disable hardware generation of the ECC code, so the ECC code can be manually provided for programming. This override setting will persist through multiple programs, until [DL_FlashCTL_disableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-disableoverridehardwaregeneratedecc) is called 
+  * Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+Programs 8 bit data, along with the 8 ECC bits which correspond to the 8-bit data word, to unprotected memory at the given address. This API assumes that hardware generation of the ECC code HAS been disabled, and so the user must provide the ECC code to program.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_programMemory16WithECCManual
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemory16WithECCManual(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint16_t * data,
+    const uint8_t * eccCode
+)
+```
+
+Programs 16 bit data with user provided ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **data** Pointer to the 16-bit source data 
+  * **eccCode** Pointer to the ECC code to program
+
+
+**Precondition**: 
+
+  * User must call [DL_FlashCTL_enableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableoverridehardwaregeneratedecc) to disable hardware generation of the ECC code, so the ECC code can be manually provided for programming. This override setting will persist through multiple programs, until [DL_FlashCTL_disableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-disableoverridehardwaregeneratedecc) is called 
+  * Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+Programs 16 bit data, along with the 8 ECC bits which correspond to the 16-bit data word, to unprotected memory at the given address. This API assumes that hardware generation of the ECC code HAS been disabled, and so the user must provide the ECC code to program.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_programMemory32WithECCManual
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemory32WithECCManual(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data,
+    const uint8_t * eccCode
+)
+```
+
+Programs 32 bit data with user provided ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **data** Pointer to the 32-bit source data 
+  * **eccCode** Pointer to the ECC code to program
+
+
+**Precondition**: 
+
+  * User must call [DL_FlashCTL_enableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableoverridehardwaregeneratedecc) to disable hardware generation of the ECC code, so the ECC code can be manually provided for programming. This override setting will persist through multiple programs, until [DL_FlashCTL_disableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-disableoverridehardwaregeneratedecc) is called 
+  * Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+Programs 32 bit data, along with the 8 ECC bits which correspond to the 32-bit data word, to unprotected memory at the given address. This API assumes that hardware generation of the ECC code HAS been disabled, and so the user must provide the ECC code to program.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_programMemory64WithECCManual
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemory64WithECCManual(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data,
+    const uint8_t * eccCode
+)
+```
+
+Programs 64 bit data with user provided ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **data** Pointer to the 32-bit source data 
+  * **eccCode** Pointer to the ECC code to program
+
+
+**Precondition**: 
+
+  * User must call [DL_FlashCTL_enableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableoverridehardwaregeneratedecc) to disable hardware generation of the ECC code, so the ECC code can be manually provided for programming. This override setting will persist through multiple programs, until [DL_FlashCTL_disableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-disableoverridehardwaregeneratedecc) is called 
+  * Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+Programs 64 bit data, along with the 8 ECC bits which correspond to the 64-bit data word, to unprotected memory at the given address. This API assumes that hardware generation of the ECC code HAS been disabled, and so the user must provide the ECC code to program.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_programMemory96WithECCManual
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemory96WithECCManual(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data,
+    const uint8_t * eccCode
+)
+```
+
+Programs 96 bit data with user provided ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **data** Pointer to the 32-bit source data 
+  * **eccCode** Pointer to the ECC code to program
+
+
+**Precondition**: 
+
+  * User must call [DL_FlashCTL_enableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableoverridehardwaregeneratedecc) to disable hardware generation of the ECC code, so the ECC code can be manually provided for programming. This override setting will persist through multiple programs, until [DL_FlashCTL_disableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-disableoverridehardwaregeneratedecc) is called 
+  * Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+Programs 96 bit data, along with the 16 ECC bits which correspond to the 96-bit data word, to unprotected memory at the given address. This API assumes that hardware generation of the ECC code HAS been disabled, and so the user must provide the ECC code to program.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_programMemory128WithECCManual
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemory128WithECCManual(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data,
+    const uint8_t * eccCode
+)
+```
+
+Programs 128 bit data with user provided ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **data** Pointer to the 32-bit source data 
+  * **eccCode** Pointer to the ECC code to program
+
+
+**Precondition**: 
+
+  * User must call [DL_FlashCTL_enableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableoverridehardwaregeneratedecc) to disable hardware generation of the ECC code, so the ECC code can be manually provided for programming. This override setting will persist through multiple programs, until [DL_FlashCTL_disableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-disableoverridehardwaregeneratedecc) is called 
+  * Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+Programs 128 bit data, along with the 16 ECC bits which correspond to the 128-bit data word, to unprotected memory at the given address. This API assumes that hardware generation of the ECC code HAS been disabled, and so the user must provide the ECC code to program.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_programMemoryBlocking64WithECCGenerated
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemoryBlocking64WithECCGenerated(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    uint32_t * data,
+    uint32_t dataSize,
+    DL_FLASHCTL_REGION_SELECT regionSelect
+)
+```
+
+Programs provided data with hardware generated ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **dataSize** The number of 32-bit words to program. Value should be an even number, to ensure data is programmed 64-bits at a time. 
+  * **data** Pointer to the data source to program into flash 
+  * **regionSelect** The region of memory to erase. One of [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select)
+
+
+**Returns**: 
+
+  * **false** Program didn't succeed, or invalid dataSize 
+  * **true** Program was successful
+
+
+**Return**: Whether or not the program succeeded
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+Blocking function that programs a set of data, along with the 8 ECC bits which correspond to the data at the given address. This API assumes that hardware generation of the ECC code has NOT been disabled, and so the flash controller will generate the ECC bits.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_programMemoryBlocking128WithECCGenerated
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemoryBlocking128WithECCGenerated(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    uint32_t * data,
+    uint32_t dataSize,
+    DL_FLASHCTL_REGION_SELECT regionSelect
+)
+```
+
+Programs provided data with hardware generated ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **dataSize** The number of 32-bit words to program. Value should be divisible by 4, to ensure data is programmed 128-bits at a time. 
+  * **data** Pointer to the data source to program into flash 
+  * **regionSelect** The region of memory to erase. One of [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select)
+
+
+**Returns**: 
+
+  * **false** Program didn't succeed, or invalid dataSize 
+  * **true** Program was successful
+
+
+**Return**: Whether or not the program succeeded
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+Blocking function that programs a set of data, along with the 16 ECC bits which correspond to the data at the given address. This API assumes that hardware generation of the ECC code has NOT been disabled, and so the flash controller will generate the ECC bits.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_programMemoryBlocking64WithECCManual
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemoryBlocking64WithECCManual(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    uint32_t * data,
+    uint8_t * eccCode,
+    uint32_t dataSize,
+    DL_FLASHCTL_REGION_SELECT regionSelect
+)
+```
+
+Programs provided data with user provided ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **dataSize** The number of 32-bit words to program. Value should be an even number, to ensure data is programmed 128-bits at a time. 
+  * **data** Pointer to the data source to program into flash 
+  * **eccCode** Pointer to ECC code to program corresponding to data 
+  * **regionSelect** The region of memory to erase. One of [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select)
+
+
+**Returns**: 
+
+  * **false** Program didn't succeed, or invalid dataSize 
+  * **true** Program was successful
+
+
+**Return**: Whether or not the program succeeded
+
+**Precondition**: User must call [DL_FlashCTL_enableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableoverridehardwaregeneratedecc) to disable hardware generation of the ECC code, so the ECC code can be manually provided for programming. This override setting will persist through multiple programs, until [DL_FlashCTL_disableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-disableoverridehardwaregeneratedecc) is called 
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+Blocking function that programs a set of data, along with the 8 ECC bits which correspond to the data at the given address. This API assumes that hardware generation of the ECC code HAS been disabled, and so the user must provide the ECC code to program.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_programMemoryBlocking128WithECCManual
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemoryBlocking128WithECCManual(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    uint32_t * data,
+    uint8_t * eccCode,
+    uint32_t dataSize,
+    DL_FLASHCTL_REGION_SELECT regionSelect
+)
+```
+
+Programs provided data with user provided ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **dataSize** The number of 32-bit words to program. Value should be divisible by 4, to ensure data is programmed 128-bits at a time. 
+  * **data** Pointer to the data source to program into flash 
+  * **eccCode** Pointer to ECC code to program corresponding to data 
+  * **regionSelect** The region of memory to erase. One of [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select)
+
+
+**Returns**: 
+
+  * **false** Program didn't succeed, or invalid dataSize 
+  * **true** Program was successful
+
+
+**Return**: Whether or not the program succeeded
+
+**Precondition**: User must call [DL_FlashCTL_enableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableoverridehardwaregeneratedecc) to disable hardware generation of the ECC code, so the ECC code can be manually provided for programming. This override setting will persist through multiple programs, until [DL_FlashCTL_disableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-disableoverridehardwaregeneratedecc) is called 
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+Blocking function that programs a set of data, along with the 16 ECC bits which correspond to the data at the given address. This API assumes that hardware generation of the ECC code HAS been disabled, and so the user must provide the ECC code to program.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_programMemoryBlocking
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_programMemoryBlocking(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    uint32_t * data,
+    uint32_t dataSize,
+    DL_FLASHCTL_REGION_SELECT regionSelect
+)
+```
+
+Programs provided data to unprotected memory at a given address. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Destination memory address to program data. The address must be flash word (128-bit) aligned i.e. aligned to a b0000 boundary. 
+  * **dataSize** The number of 32-bit words to program 
+  * **data** Pointer to the data source to program into flash 
+  * **regionSelect** The region of memory to erase. One of [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select)
+
+
+**Returns**: 
+
+  * **false** Program didn't succeed 
+  * **true** Program was successful
+
+
+**Return**: Whether or not the program succeeded
+
+**Precondition**: Before programming memory, the user must unprotect the region of memory to program. Refer to [DL_FlashCTL_unprotectSector](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-unprotectsector)
+
+**Postcondition**: This API just starts the program process. Check the result of it using an interrupt or the [DL_FlashCTL_waitForCmdDone](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-waitforcmddone) API
+
+Blocking function that programs a set of data. Data will be programmed as flash words (128-bits), 96-bits, 64-bits. If dataSize is an odd number, then the last word will be programmed as 32-bit data.
+
+
+NOTE: After completion of a program operation, the flash controller will configure all memory to a protected state. NOTE: This API does not enable programming the ECC code. 
+
+
+### function DL_FlashCTL_unprotectMainMemory
+
+```
+void DL_FlashCTL_unprotectMainMemory(
+    NVMNW_Regs * flashctl
+)
+```
+
+Unprotects all main memory from erase/program. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+
+
+### function DL_FlashCTL_protectMainMemory
+
+```
+void DL_FlashCTL_protectMainMemory(
+    NVMNW_Regs * flashctl
+)
+```
+
+Protects all main memory from erase/program. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+
+
+### function DL_FlashCTL_unprotectNonMainMemory
+
+```
+void DL_FlashCTL_unprotectNonMainMemory(
+    NVMNW_Regs * flashctl
+)
+```
+
+Unprotects all non-main memory from erase/program. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+
+
+### function DL_FlashCTL_protectNonMainMemory
+
+```
+void DL_FlashCTL_protectNonMainMemory(
+    NVMNW_Regs * flashctl
+)
+```
+
+Protects all non-main memory from erase/program. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+
+
+### function DL_FlashCTL_unprotectAllMemory
+
+```
+void DL_FlashCTL_unprotectAllMemory(
+    NVMNW_Regs * flashctl
+)
+```
+
+Unprotects all user memory from erase/program. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+
+
+### function DL_FlashCTL_protectAllMemory
+
+```
+void DL_FlashCTL_protectAllMemory(
+    NVMNW_Regs * flashctl
+)
+```
+
+Protects all user memory from erase/program. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+
+
+### function DL_FlashCTL_unprotectSector
+
+```
+void DL_FlashCTL_unprotectSector(
+    NVMNW_Regs * flashctl,
+    uint32_t addr,
+    DL_FLASHCTL_REGION_SELECT regionSelect
+)
+```
+
+Sets a given sector to unprotected from erase/program. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **addr** Address of sector to unprotect 
+  * **regionSelect** The region of memory to unprotect. One of [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select)
+
+
+### function DL_FlashCTL_protectSector
+
+```
+void DL_FlashCTL_protectSector(
+    NVMNW_Regs * flashctl,
+    uint32_t addr,
+    DL_FLASHCTL_REGION_SELECT regionSelect
+)
+```
+
+Sets a given sector to protected from erase/program. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **addr** Address of sector to protect 
+  * **regionSelect** The region of memory to protect. One of [DL_FLASHCTL_REGION_SELECT](group__DL__FLASHCTL__AM13E230X.md#enum-dl-flashctl-region-select)
+
+
+### function DL_FlashCTL_readVerify8
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_readVerify8(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint8_t * data
+)
+```
+
+Verifies 8-bit data in specified address. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify 
+  * **data** Pointer to the data source to verify 
+
+
+The READVERIFY command may be used to read a flash location and compare it to data to be verified.
+
+
+### function DL_FlashCTL_readVerify16
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_readVerify16(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint16_t * data
+)
+```
+
+Verifies 16-bit data in specified address. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify 
+  * **data** Pointer to the data source to verify 
+
+
+The READVERIFY command may be used to read a flash location and compare it to data to be verified.
+
+
+### function DL_FlashCTL_readVerify32
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_readVerify32(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data
+)
+```
+
+Verifies 32-bit data in specified address. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify 
+  * **data** Pointer to the data source to verify 
+
+
+The READVERIFY command may be used to read a flash location and compare it to data to be verified.
+
+
+### function DL_FlashCTL_readVerify64
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_readVerify64(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data
+)
+```
+
+Verifies 64-bit data in specified address. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify. 
+  * **data** Pointer to the data source to verify 
+
+
+The READVERIFY command may be used to read a flash location and compare it to data to be verified.
+
+
+### function DL_FlashCTL_readVerify96
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_readVerify96(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data
+)
+```
+
+Verifies 96-bit data in specified address. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify. 
+  * **data** Pointer to the data source to verify 
+
+
+The READVERIFY command may be used to read a flash location and compare it to data to be verified.
+
+
+### function DL_FlashCTL_readVerify128
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_readVerify128(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data
+)
+```
+
+Verifies 128-bit data in specified address. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify. 
+  * **data** Pointer to the data source to verify 
+
+
+The READVERIFY command may be used to read a flash location and compare it to data to be verified.
+
+
+### function DL_FlashCTL_readVerify8WithECCGenerated
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_readVerify8WithECCGenerated(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint8_t * data
+)
+```
+
+Verifies 8-bit data in specified address with hardware generated ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify 
+  * **data** Pointer to the data source to verify
+
+
+The READVERIFY command may be used to read a flash location and compare it to data to be verified along with the 8 ECC bits which correspond to the data. This API assumes that hardware generation of the ECC code has NOT been disabled, and so the flash controller will generate the ECC bits.
+
+
+NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_readVerify16WithECCGenerated
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_readVerify16WithECCGenerated(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint16_t * data
+)
+```
+
+Verifies 16-bit data in specified address with hardware generated ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify 
+  * **data** Pointer to the data source to verify
+
+
+The READVERIFY command may be used to read a flash location and compare it to data to be verified along with the 8 ECC bits which correspond to the data. This API assumes that hardware generation of the ECC code has NOT been disabled, and so the flash controller will generate the ECC bits.
+
+
+NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_readVerify32WithECCGenerated
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_readVerify32WithECCGenerated(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data
+)
+```
+
+Verifies 32-bit data in specified address with hardware generated ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify 
+  * **data** Pointer to the data source to verify
+
+
+The READVERIFY command may be used to read a flash location and compare it to data to be verified along with the 8 ECC bits which correspond to the data. This API assumes that hardware generation of the ECC code has NOT been disabled, and so the flash controller will generate the ECC bits.
+
+
+NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_readVerify64WithECCGenerated
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_readVerify64WithECCGenerated(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data
+)
+```
+
+Verifies 64-bit data in specified address with hardware generated ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify 
+  * **data** Pointer to the data source to verify
+
+
+The READVERIFY command may be used to read a flash location and compare it to data to be verified along with the 8 ECC bits which correspond to the data. This API assumes that hardware generation of the ECC code has NOT been disabled, and so the flash controller will generate the ECC bits.
+
+
+NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_readVerify96WithECCGenerated
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_readVerify96WithECCGenerated(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data
+)
+```
+
+Verifies 96-bit data in specified address with hardware generated ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify 
+  * **data** Pointer to the data source to verify
+
+
+The READVERIFY command may be used to read a flash location and compare it to data to be verified along with the 16 ECC bits which correspond to the data. This API assumes that hardware generation of the ECC code has NOT been disabled, and so the flash controller will generate the ECC bits.
+
+
+NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_readVerify128WithECCGenerated
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_readVerify128WithECCGenerated(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data
+)
+```
+
+Verifies 128-bit data in specified address with hardware generated ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify 
+  * **data** Pointer to the data source to verify
+
+
+The READVERIFY command may be used to read a flash location and compare it to data to be verified along with the 16 ECC bits which correspond to the data. This API assumes that hardware generation of the ECC code has NOT been disabled, and so the flash controller will generate the ECC bits.
+
+
+NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_readVerify8WithECCManual
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_readVerify8WithECCManual(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint8_t * data,
+    const uint8_t * eccCode
+)
+```
+
+Verifies 8-bit data in specified address with user provided ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify 
+  * **data** Pointer to the data source to verify 
+  * **eccCode** Pointer to ECC code to program corresponding to data
+
+
+**Precondition**: User must call [DL_FlashCTL_enableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableoverridehardwaregeneratedecc) to disable hardware generation of the ECC code, so the ECC code can be manually provided for programming. This override setting will persist through multiple programs, until [DL_FlashCTL_disableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-disableoverridehardwaregeneratedecc) is called
+
+The READVERIFY command may be used to read a flash location and compare it to data to be verified along with the 8 ECC bits which correspond to the data. This API assumes that hardware generation of the ECC code HAS been disabled, so the user must provide the ECC code to program.
+
+
+NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_readVerify16WithECCManual
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_readVerify16WithECCManual(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint16_t * data,
+    const uint8_t * eccCode
+)
+```
+
+Verifies 16-bit data in specified address with user provided ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify 
+  * **data** Pointer to the data source to verify 
+  * **eccCode** Pointer to ECC code to program corresponding to data
+
+
+**Precondition**: User must call [DL_FlashCTL_enableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableoverridehardwaregeneratedecc) to disable hardware generation of the ECC code, so the ECC code can be manually provided for programming. This override setting will persist through multiple programs, until [DL_FlashCTL_disableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-disableoverridehardwaregeneratedecc) is called
+
+The READVERIFY command may be used to read a flash location and compare it to data to be verified along with the 8 ECC bits which correspond to the data. This API assumes that hardware generation of the ECC code HAS been disabled, so the user must provide the ECC code to program.
+
+
+NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_readVerify32WithECCManual
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_readVerify32WithECCManual(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data,
+    const uint8_t * eccCode
+)
+```
+
+Verifies 32-bit data in specified address with user provided ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify 
+  * **data** Pointer to the data source to verify 
+  * **eccCode** Pointer to ECC code to program corresponding to data
+
+
+**Precondition**: User must call [DL_FlashCTL_enableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableoverridehardwaregeneratedecc) to disable hardware generation of the ECC code, so the ECC code can be manually provided for programming. This override setting will persist through multiple programs, until [DL_FlashCTL_disableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-disableoverridehardwaregeneratedecc) is called
+
+The READVERIFY command may be used to read a flash location and compare it to data to be verified along with the 8 ECC bits which correspond to the data. This API assumes that hardware generation of the ECC code HAS been disabled, so the user must provide the ECC code to program.
+
+
+NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_readVerify64WithECCManual
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_readVerify64WithECCManual(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data,
+    const uint8_t * eccCode
+)
+```
+
+Verifies 64-bit data in specified address with user provided ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify 
+  * **data** Pointer to the data source to verify 
+  * **eccCode** Pointer to ECC code to program corresponding to data
+
+
+**Precondition**: User must call [DL_FlashCTL_enableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableoverridehardwaregeneratedecc) to disable hardware generation of the ECC code, so the ECC code can be manually provided for programming. This override setting will persist through multiple programs, until [DL_FlashCTL_disableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-disableoverridehardwaregeneratedecc) is called
+
+The READVERIFY command may be used to read a flash location and compare it to data to be verified along with the 8 ECC bits which correspond to the data. This API assumes that hardware generation of the ECC code HAS been disabled, so the user must provide the ECC code to program.
+
+
+NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_readVerify96WithECCManual
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_readVerify96WithECCManual(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data,
+    const uint8_t * eccCode
+)
+```
+
+Verifies 96-bit data in specified address with user provided ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify 
+  * **data** Pointer to the data source to verify 
+  * **eccCode** Pointer to ECC code to program corresponding to data
+
+
+**Precondition**: User must call [DL_FlashCTL_enableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableoverridehardwaregeneratedecc) to disable hardware generation of the ECC code, so the ECC code can be manually provided for programming. This override setting will persist through multiple programs, until [DL_FlashCTL_disableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-disableoverridehardwaregeneratedecc) is called
+
+The READVERIFY command may be used to read a flash location and compare it to data to be verified along with the 16 ECC bits which correspond to the data. This API assumes that hardware generation of the ECC code HAS been disabled, so the user must provide the ECC code to program.
+
+
+NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_readVerify128WithECCManual
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_readVerify128WithECCManual(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    const uint32_t * data,
+    const uint8_t * eccCode
+)
+```
+
+Verifies 128-bit data in specified address with user provided ECC code. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify 
+  * **data** Pointer to the data source to verify 
+  * **eccCode** Pointer to ECC code to program corresponding to data
+
+
+**Precondition**: User must call [DL_FlashCTL_enableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-enableoverridehardwaregeneratedecc) to disable hardware generation of the ECC code, so the ECC code can be manually provided for programming. This override setting will persist through multiple programs, until [DL_FlashCTL_disableOverrideHardwareGeneratedECC](group__DL__FLASHCTL__AM13E230X.md#function-dl-flashctl-disableoverridehardwaregeneratedecc) is called
+
+The READVERIFY command may be used to read a flash location and compare it to data to be verified along with the 16 ECC bits which correspond to the data. This API assumes that hardware generation of the ECC code HAS been disabled, so the user must provide the ECC code to program.
+
+
+NOTE: After completion of a program operation, the flash controller will disable programming of the ECC code (regardless of whether ECC code is hardware generated or manually provided). 
+
+
+### function DL_FlashCTL_blankVerify
+
+```
+DL_FLASHCTL_COMMAND_STATUS DL_FlashCTL_blankVerify(
+    NVMNW_Regs * flashctl,
+    uint32_t address,
+    DL_FLASHCTL_REGION_SELECT region
+)
+```
+
+Verifies that a flash word is blank. 
+
+**Parameters**: 
+
+  * **flashctl** Pointer to the register overlay for the peripheral 
+  * **address** Memory address of flash to verify 
+  * **region** Region of flash in which the address lies 
+
+
+**Postcondition**: This API performs a blank check through a CPU read and does not use the FSM.
+
+A blank flash word is defined as a flash word which has been successfully erased with the ERASE command and not yet programmed away from that non-erased state with the PROGRAM command. The BLANKVERIFY command may be used to test if a flash word is in a blank state, indicating it has not yet been programmed away from an erased state. The BLANKVERIFY command may only be applied to a single flash word at a time.
+
+
+NOTE: After this command is executed, the flash controller will configure all memory to a protected state.
+
+
+### function DL_FlashCTL_calculateECC
+
+```
+uint8_t DL_FlashCTL_calculateECC(
+    uint32_t u32Address,
+    uint64_t u64Data
+)
+```
+
+Manually calculates the ECC value of given data at an address. 
+
+**Parameters**: 
+
+  * **u32Address** The address to be used in the ECC calculation 
+  * **u64Data** The data to be used in the ECC calculation
+
+
+**Return**: The calculated ECC value 
+
+Calculates the ECC value for a 64-bit data and an address. Most useful when manually programming or verifying ECC values.
+
+
+
+
+## Macros Documentation
+
+### define DL_FLASHCTL_INTERRUPT_DONE
+
+```
+#define DL_FLASHCTL_INTERRUPT_DONE (NVMNW_MIS_DONE_SET)
+```
+
+Flash Command execution has completed. 
+
+### define DL_FLASHCTL_COMMAND_TYPE_NO_OPERATION
+
+```
+#define DL_FLASHCTL_COMMAND_TYPE_NO_OPERATION (NVMNW_CMDTYPE_COMMAND_NOOP)
+```
+
+No Operation Flash Command. 
+
+### define DL_FLASHCTL_COMMAND_TYPE_PROGRAM
+
+```
+#define DL_FLASHCTL_COMMAND_TYPE_PROGRAM (NVMNW_CMDTYPE_COMMAND_PROGRAM)
+```
+
+Program Command Type. 
+
+### define DL_FLASHCTL_COMMAND_TYPE_ERASE
+
+```
+#define DL_FLASHCTL_COMMAND_TYPE_ERASE (NVMNW_CMDTYPE_COMMAND_ERASE)
+```
+
+Erase Command Type. 
+
+### define DL_FLASHCTL_COMMAND_TYPE_READ_VERIFY
+
+```
+#define DL_FLASHCTL_COMMAND_TYPE_READ_VERIFY (NVMNW_CMDTYPE_COMMAND_READVERIFY__SECRET_ENUM)
+```
+
+Read-Verify Command Type. 
+
+### define DL_FLASHCTL_COMMAND_TYPE_BLANK_VERIFY
+
+```
+#define DL_FLASHCTL_COMMAND_TYPE_BLANK_VERIFY (NVMNW_CMDTYPE_COMMAND_BLANKVERIFY)
+```
+
+Blank Verify Command Type. 
+
+### define DL_FLASHCTL_COMMAND_TYPE_MODE_CHANGE
+
+```
+#define DL_FLASHCTL_COMMAND_TYPE_MODE_CHANGE (NVMNW_CMDTYPE_COMMAND_MODECHANGE)
+```
+
+Mode Change Command Type. 
+
+### define DL_FLASHCTL_COMMAND_TYPE_CLEAR_STATUS
+
+```
+#define DL_FLASHCTL_COMMAND_TYPE_CLEAR_STATUS (NVMNW_CMDTYPE_COMMAND_CLEARSTATUS)
+```
+
+Clear Status Command Type. 
+
+### define NVMNW_BANK0_MAIN_ADDRESS
+
+```
+#define NVMNW_BANK0_MAIN_ADDRESS (0x00000000U)
+```
+
+Address for Bank 0 Main. 
+
+### define NVMNW_BANK1_MAIN_ADDRESS
+
+```
+#define NVMNW_BANK1_MAIN_ADDRESS (0x00040000U)
+```
+
+Address for Bank 1 Main. 
+
+### define NVMNW_BANK0_NONMAIN_ADDRESS
+
+```
+#define NVMNW_BANK0_NONMAIN_ADDRESS (0x60100000U)
+```
+
+Address for Bank 0 Nonmain. 
+
+### define NVMNW_BANK1_NONMAIN_ADDRESS
+
+```
+#define NVMNW_BANK1_NONMAIN_ADDRESS (0x60101000U)
+```
+
+Address for Bank 1 Nonmain. 
+
+### define NVMNW_MAIN_ECC_ADDRESS
+
+```
+#define NVMNW_MAIN_ECC_ADDRESS (0x60200000U)
+```
+
+Address for ECC Main. 
+
+### define NVMNW_NONMAIN_ECC_ADDRESS
+
+```
+#define NVMNW_NONMAIN_ECC_ADDRESS (0x60260000U)
+```
+
+Address for ECC Nonmain. 
+
+### define DL_FLASHCTL_PROGRAM_8_WITHOUT_ECC
+
+```
+#define DL_FLASHCTL_PROGRAM_8_WITHOUT_ECC (0x00000001U)
+```
+
+Enable programming 8 bits without ECC enabled. 
+
+### define DL_FLASHCTL_PROGRAM_16_WITHOUT_ECC
+
+```
+#define DL_FLASHCTL_PROGRAM_16_WITHOUT_ECC (0x00000003U)
+```
+
+Enable programming 16 bits without ECC enabled. 
+
+### define DL_FLASHCTL_PROGRAM_32_WITHOUT_ECC
+
+```
+#define DL_FLASHCTL_PROGRAM_32_WITHOUT_ECC (0x0000000FU)
+```
+
+Enable programming 32 bits without ECC enabled. 
+
+### define DL_FLASHCTL_PROGRAM_64_WITHOUT_ECC
+
+```
+#define DL_FLASHCTL_PROGRAM_64_WITHOUT_ECC (0x000000FFU)
+```
+
+Enable programming 64 bits without ECC enabled. 
+
+### define DL_FLASHCTL_PROGRAM_96_WITHOUT_ECC
+
+```
+#define DL_FLASHCTL_PROGRAM_96_WITHOUT_ECC (0x00000FFFU)
+```
+
+Enable programming 96 bits without ECC enabled. 
+
+### define DL_FLASHCTL_PROGRAM_128_WITHOUT_ECC
+
+```
+#define DL_FLASHCTL_PROGRAM_128_WITHOUT_ECC (0x0000FFFFU)
+```
+
+Enable programming 128 bits without ECC enabled. 
+
+### define DL_FLASHCTL_PROGRAM_8_WITH_ECC
+
+```
+#define DL_FLASHCTL_PROGRAM_8_WITH_ECC (0x00010001U)
+```
+
+Enable programming 8 bits with ECC enabled. 
+
+### define DL_FLASHCTL_PROGRAM_16_WITH_ECC
+
+```
+#define DL_FLASHCTL_PROGRAM_16_WITH_ECC (0x00010003U)
+```
+
+Enable programming 16 bits with ECC enabled. 
+
+### define DL_FLASHCTL_PROGRAM_32_WITH_ECC
+
+```
+#define DL_FLASHCTL_PROGRAM_32_WITH_ECC (0x0001000FU)
+```
+
+Enable programming 32 bits with ECC enabled. 
+
+### define DL_FLASHCTL_PROGRAM_64_WITH_ECC
+
+```
+#define DL_FLASHCTL_PROGRAM_64_WITH_ECC (0x000100FFU)
+```
+
+Enable programming 64 bits with ECC enabled. 
+
+### define DL_FLASHCTL_PROGRAM_96_WITH_ECC
+
+```
+#define DL_FLASHCTL_PROGRAM_96_WITH_ECC (0x00030FFFU)
+```
+
+Enable programming 96 bits with ECC enabled. 
+
+### define DL_FLASHCTL_PROGRAM_128_WITH_ECC
+
+```
+#define DL_FLASHCTL_PROGRAM_128_WITH_ECC (0x0003FFFFU)
+```
+
+Enable programming 128 bits with ECC enabled. 
+
+### define DL_FLASHCTL_READ_VERIFY_8_WITHOUT_ECC
+
+```
+#define DL_FLASHCTL_READ_VERIFY_8_WITHOUT_ECC (0x00000001U)
+```
+
+Enable programming 8 bits without ECC enabled. 
+
+### define DL_FLASHCTL_READ_VERIFY_16_WITHOUT_ECC
+
+```
+#define DL_FLASHCTL_READ_VERIFY_16_WITHOUT_ECC (0x00000003U)
+```
+
+Enable programming 16 bits without ECC enabled. 
+
+### define DL_FLASHCTL_READ_VERIFY_32_WITHOUT_ECC
+
+```
+#define DL_FLASHCTL_READ_VERIFY_32_WITHOUT_ECC (0x0000000FU)
+```
+
+Enable programming 32 bits without ECC enabled. 
+
+### define DL_FLASHCTL_READ_VERIFY_64_WITHOUT_ECC
+
+```
+#define DL_FLASHCTL_READ_VERIFY_64_WITHOUT_ECC (0x000000FFU)
+```
+
+Enable programming 64 bits without ECC enabled. 
+
+### define DL_FLASHCTL_READ_VERIFY_96_WITHOUT_ECC
+
+```
+#define DL_FLASHCTL_READ_VERIFY_96_WITHOUT_ECC (0x00000FFFU)
+```
+
+Enable programming 96 bits without ECC enabled. 
+
+### define DL_FLASHCTL_READ_VERIFY_128_WITHOUT_ECC
+
+```
+#define DL_FLASHCTL_READ_VERIFY_128_WITHOUT_ECC (0x0000FFFFU)
+```
+
+Enable programming 128 bits without ECC enabled. 
+
+### define DL_FLASHCTL_READ_VERIFY_8_WITH_ECC
+
+```
+#define DL_FLASHCTL_READ_VERIFY_8_WITH_ECC (0x00010001U)
+```
+
+Enable programming 8 bits with ECC enabled. 
+
+### define DL_FLASHCTL_READ_VERIFY_16_WITH_ECC
+
+```
+#define DL_FLASHCTL_READ_VERIFY_16_WITH_ECC (0x00010003U)
+```
+
+Enable programming 16 bits with ECC enabled. 
+
+### define DL_FLASHCTL_READ_VERIFY_32_WITH_ECC
+
+```
+#define DL_FLASHCTL_READ_VERIFY_32_WITH_ECC (0x0001000FU)
+```
+
+Enable programming 32 bits with ECC enabled. 
+
+### define DL_FLASHCTL_READ_VERIFY_64_WITH_ECC
+
+```
+#define DL_FLASHCTL_READ_VERIFY_64_WITH_ECC (0x000100FFU)
+```
+
+Enable programming 64 bits with ECC enabled. 
+
+### define DL_FLASHCTL_READ_VERIFY_96_WITH_ECC
+
+```
+#define DL_FLASHCTL_READ_VERIFY_96_WITH_ECC (0x00030FFFU)
+```
+
+Enable programming 96 bits with ECC enabled. 
+
+### define DL_FLASHCTL_READ_VERIFY_128_WITH_ECC
+
+```
+#define DL_FLASHCTL_READ_VERIFY_128_WITH_ECC (0x0003FFFFU)
+```
+
+Enable programming 128 bits with ECC enabled. 
+
+### define DL_FLASHCTL_SECTOR_SIZE
+
+```
+#define DL_FLASHCTL_SECTOR_SIZE (2048U)
+```
+
+Size of one flash sector. 
+
+

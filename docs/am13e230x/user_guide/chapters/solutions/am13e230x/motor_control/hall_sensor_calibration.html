@@ -1,0 +1,793 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hall Sensor Calibration &mdash; AM13E230X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/ti-logo.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../../../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Advanced Features" href="control_advance_features.html" />
+    <link rel="prev" title="Sensorless Drive Startup Sequence" href="control_start_sequence.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            AM13E230X SDK User Guide v26.02.00
+              <img src="../../../../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../solutions.html">Solutions</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../solutions.html#overview">Overview</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="solutions_motor_control.html">Solutions - Motor Control</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="control_algorithms.html">Control Algorithms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="motor_control_architecture.html">Motor Control Architecture</a></li>
+<li class="toctree-l4"><a class="reference internal" href="solutions_motor_control.html#examples">Examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../doxybook2-md-files/index_groups.html">API Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">AM13E230X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../solutions.html">Solutions</a></li>
+          <li class="breadcrumb-item"><a href="solutions_motor_control.html">Solutions - Motor Control</a></li>
+          <li class="breadcrumb-item"><a href="control_algorithms.html">Control Algorithms</a></li>
+      <li class="breadcrumb-item active">Hall Sensor Calibration</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="hall-sensor-calibration">
+<h1>Hall Sensor Calibration<a class="headerlink" href="#hall-sensor-calibration" title="Link to this heading"></a></h1>
+<p>Hall sensors provide discrete rotor position feedback at six fixed electrical angles (60°
+apart). However, due to manufacturing tolerances and magnetic asymmetries, the actual
+transition angles deviate from the ideal 60° spacing. Additionally, Hall sensors fire at
+different edges depending on rotation direction — leading edge during forward rotation,
+trailing edge during reverse.</p>
+<p>This creates a systematic 60° error if a single angle table is used for both directions.
+Hall Sensor Auto Calibration automatically measures and corrects these errors by sweeping
+the rotor through a full mechanical cycle in both forward and reverse directions, recording
+the actual transition angles for each Hall state, and producing separate calibration tables
+for bidirectional operation.</p>
+<section id="why-two-calibration-tables-are-required">
+<h2>Why Two Calibration Tables Are Required<a class="headerlink" href="#why-two-calibration-tables-are-required" title="Link to this heading"></a></h2>
+<p>A Hall sensor fires when the rotor’s magnetic pole crosses the sensor threshold:</p>
+<ul class="simple">
+<li><p><strong>Forward rotation</strong>: Sensor fires at the <strong>leading edge</strong> of the pole (entering the
+sensor zone).</p></li>
+<li><p><strong>Reverse rotation</strong>: Same sensor fires at the <strong>trailing edge</strong> of the pole (leaving
+the sensor zone).</p></li>
+</ul>
+<p>The difference between leading and trailing edges is approximately one full 60° sector.
+Using a single table for both directions introduces a systematic 60° error in one
+direction, causing:</p>
+<ul class="simple">
+<li><p>Severe torque loss or reversal</p></li>
+<li><p>Unstable current control</p></li>
+<li><p>Potential motor stall or runaway</p></li>
+</ul>
+<p><strong>Solution</strong>: Maintain separate <code class="docutils literal notranslate"><span class="pre">calAngleFwd_rad[8]</span></code> and <code class="docutils literal notranslate"><span class="pre">calAngleRev_rad[8]</span></code> tables,
+selected at runtime based on the direction of rotation.</p>
+</section>
+<section id="calibration-sequence-overview">
+<h2>Calibration Sequence Overview<a class="headerlink" href="#calibration-sequence-overview" title="Link to this heading"></a></h2>
+<p>The Hall calibration state machine executes the following steps:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>State</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HALL_CAL_ALIGN</span></code></p></td>
+<td><p>Lock rotor at 0° with d-axis current to establish reference</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HALL_CAL_FWD_DITHER_*</span></code> / <code class="docutils literal notranslate"><span class="pre">HALL_CAL_FWD_SAMPLE</span></code></p></td>
+<td><p>Sweep angle 0° → 360°×polePairs×mechCycles, accumulate transition angles</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HALL_CAL_REV_ALIGN</span></code></p></td>
+<td><p>Re-lock rotor at 0° before reversing</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HALL_CAL_REV_DITHER_*</span></code> / <code class="docutils literal notranslate"><span class="pre">HALL_CAL_REV_SAMPLE</span></code></p></td>
+<td><p>Sweep angle backward, accumulate reverse transition angles</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HALL_CAL_AVERAGE</span></code></p></td>
+<td><p>Divide accumulated sums by (numMechCycles × numPolePairs) to compute mean angles</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HALL_CAL_DONE</span></code></p></td>
+<td><p>Validate tables and signal completion</p></td>
+</tr>
+</tbody>
+</table>
+<section id="key-design-features">
+<h3>Key Design Features<a class="headerlink" href="#key-design-features" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Direct Accumulation</strong>: No raw sample buffer. Angles are accumulated directly into
+per-state sums during the sweep. Total RAM footprint: ~160 bytes.</p></li>
+<li><p><strong>State-Triggered Optimization</strong>: On each Hall state transition, the sweep angle jumps
+45° ahead (or backward in reverse), reducing calibration time by ~85% while maintaining
+a safe 15° margin before the next 60° transition.</p></li>
+<li><p><strong>Deterministic Completion</strong>: The number of transitions per state is known at init time
+(<code class="docutils literal notranslate"><span class="pre">numMechCycles</span> <span class="pre">×</span> <span class="pre">numPolePairs</span></code>), enabling integer-based completion detection.</p></li>
+<li><p><strong>Dither Settling</strong>: Before sampling, the rotor is dithered ±90° around the sweep angle
+to allow mechanical settling and ensure stable Hall state detection.</p></li>
+</ul>
+</section>
+</section>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h2>
+<p>Hall calibration parameters are defined in the motor configuration files and passed to
+the calibration engine at runtime.</p>
+<section id="configuration-structure">
+<h3>Configuration Structure<a class="headerlink" href="#configuration-structure" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">_HallCal_Config_t_</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">float32_t</span><span class="w"> </span><span class="n">alignCurrent_A</span><span class="p">;</span><span class="w">     </span><span class="cm">/* D-axis align current (A) */</span>
+<span class="w">    </span><span class="n">float32_t</span><span class="w"> </span><span class="n">calCurrent_A</span><span class="p">;</span><span class="w">       </span><span class="cm">/* D-axis current during sweep (A) */</span>
+<span class="w">    </span><span class="n">float32_t</span><span class="w"> </span><span class="n">stepSize_rad</span><span class="p">;</span><span class="w">       </span><span class="cm">/* Angle increment per step (rad), e.g. π/180 = 1° */</span>
+<span class="w">    </span><span class="n">float32_t</span><span class="w"> </span><span class="n">ditherFwdAngle_rad</span><span class="p">;</span><span class="w"> </span><span class="cm">/* Forward dither offset (rad), e.g. 91° */</span>
+<span class="w">    </span><span class="n">float32_t</span><span class="w"> </span><span class="n">ditherRevAngle_rad</span><span class="p">;</span><span class="w"> </span><span class="cm">/* Reverse dither offset (rad), e.g. 90° */</span>
+<span class="w">    </span><span class="n">float32_t</span><span class="w"> </span><span class="n">alignHoldTime_ms</span><span class="p">;</span><span class="w">   </span><span class="cm">/* Align hold duration (ms), e.g. 50.0 */</span>
+<span class="w">    </span><span class="n">float32_t</span><span class="w"> </span><span class="n">ditherHoldTime_ms</span><span class="p">;</span><span class="w">  </span><span class="cm">/* Dither half-cycle hold (ms), e.g. 5.0 */</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w">  </span><span class="n">numMechCycles</span><span class="p">;</span><span class="w">      </span><span class="cm">/* Full mechanical cycles per sweep direction */</span>
+<span class="p">}</span><span class="w"> </span><span class="n">HallCal_Config_t</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="configuration-location">
+<h3>Configuration Location<a class="headerlink" href="#configuration-location" title="Link to this heading"></a></h3>
+<p>Hall calibration parameters are typically defined in:</p>
+<ul class="simple">
+<li><p><strong>Motor-specific macros</strong>: <code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code> — per-motor calibration settings</p></li>
+<li><p><strong>Motor parameter struct</strong>: <code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code> — <code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code> initializer</p></li>
+<li><p><strong>Application initialization</strong>: <code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code> — consumed by the motor control
+initialization</p></li>
+</ul>
+</section>
+<section id="example-configuration">
+<h3>Example Configuration<a class="headerlink" href="#example-configuration" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In motor_params.h — define per-motor Hall calibration macros */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_HALL_CAL_ALIGN_CURRENT_A    (1.0f)</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_HALL_CAL_CURRENT_A          (0.5f)</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_HALL_CAL_STEP_SIZE_DEG      (1.0f)</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_HALL_CAL_DITHER_FWD_DEG     (91.0f)</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_HALL_CAL_DITHER_REV_DEG     (90.0f)</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_HALL_CAL_ALIGN_HOLD_MS      (50.0f)</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_HALL_CAL_DITHER_HOLD_MS     (5.0f)</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_HALL_CAL_MECH_CYCLES        (2U)</span>
+
+<span class="cm">/* In motor_params.c — populate the Motor_ParamsType struct */</span>
+<span class="p">.</span><span class="n">HallCalAlignCurrent_A</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_HALL_CAL_ALIGN_CURRENT_A</span><span class="p">,</span>
+<span class="p">.</span><span class="n">HallCalCurrent_A</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_HALL_CAL_CURRENT_A</span><span class="p">,</span>
+<span class="p">.</span><span class="n">HallCalStepSize_rad</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_HALL_CAL_STEP_SIZE_DEG</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">MATH_PI</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">180.0f</span><span class="p">,</span>
+<span class="p">.</span><span class="n">HallCalDitherFwdAngle_rad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_HALL_CAL_DITHER_FWD_DEG</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">MATH_PI</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">180.0f</span><span class="p">,</span>
+<span class="p">.</span><span class="n">HallCalDitherRevAngle_rad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_HALL_CAL_DITHER_REV_DEG</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">MATH_PI</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">180.0f</span><span class="p">,</span>
+<span class="p">.</span><span class="n">HallCalAlignHoldTime_ms</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_HALL_CAL_ALIGN_HOLD_MS</span><span class="p">,</span>
+<span class="p">.</span><span class="n">HallCalDitherHoldTime_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_HALL_CAL_DITHER_HOLD_MS</span><span class="p">,</span>
+<span class="p">.</span><span class="n">HallCalMechCycles</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_HALL_CAL_MECH_CYCLES</span><span class="p">,</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="key-parameters">
+<h2>Key Parameters<a class="headerlink" href="#key-parameters" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Typical Value</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">alignCurrent_A</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float32_t</span></code></p></td>
+<td><p>D-axis current during alignment phase</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code> A</p></td>
+<td><p>Must be sufficient to hold rotor against load</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">calCurrent_A</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float32_t</span></code></p></td>
+<td><p>D-axis current during sweep phase</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code> A</p></td>
+<td><p>Lower than align current to reduce heating</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stepSize_rad</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float32_t</span></code></p></td>
+<td><p>Angle increment per ISR tick (no state transition)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">π/180</span></code> (1°)</p></td>
+<td><p>Smaller steps = higher resolution, longer calibration</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ditherFwdAngle_rad</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float32_t</span></code></p></td>
+<td><p>Forward dither offset from sweep angle</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">91°</span></code> (π/2 + π/180)</p></td>
+<td><p>Asymmetric to bracket the transition</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ditherRevAngle_rad</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float32_t</span></code></p></td>
+<td><p>Reverse dither offset from sweep angle</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">90°</span></code> (π/2)</p></td>
+<td><p>Symmetric backward offset</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alignHoldTime_ms</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float32_t</span></code></p></td>
+<td><p>Duration to hold alignment current</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">50.0</span></code> ms</p></td>
+<td><p>Allow rotor to settle; increase for high-inertia loads</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ditherHoldTime_ms</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float32_t</span></code></p></td>
+<td><p>Duration to hold each dither position</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5.0</span></code> ms</p></td>
+<td><p>Allow mechanical settling before sampling Hall state</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">numMechCycles</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint16_t</span></code></p></td>
+<td><p>Number of full mechanical cycles per sweep direction</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+<td><p>More cycles = higher accuracy, longer calibration</p></td>
+</tr>
+</tbody>
+</table>
+<section id="parameter-tuning-guidelines">
+<h3>Parameter Tuning Guidelines<a class="headerlink" href="#parameter-tuning-guidelines" title="Link to this heading"></a></h3>
+<p><strong><code class="docutils literal notranslate"><span class="pre">alignCurrent_A</span></code> and <code class="docutils literal notranslate"><span class="pre">calCurrent_A</span></code>:</strong></p>
+<ul class="simple">
+<li><p>Must be high enough to overcome friction and load torque</p></li>
+<li><p>Too high → excessive heating, potential demagnetization</p></li>
+<li><p>Typical range: 0.5–2.0 A depending on motor size</p></li>
+</ul>
+<p><strong><code class="docutils literal notranslate"><span class="pre">stepSize_rad</span></code>:</strong></p>
+<ul class="simple">
+<li><p>Default 1° (π/180 rad) is a good compromise</p></li>
+<li><p>Smaller steps (0.5°) improve resolution but extend calibration time</p></li>
+<li><p>Larger steps (2°) reduce time but may miss transitions</p></li>
+</ul>
+<p><strong><code class="docutils literal notranslate"><span class="pre">ditherFwdAngle_rad</span></code> and <code class="docutils literal notranslate"><span class="pre">ditherRevAngle_rad</span></code>:</strong></p>
+<ul class="simple">
+<li><p>Asymmetric dither (91° forward, 90° reverse) brackets the transition zone</p></li>
+<li><p>Ensures rotor settles on both sides of the transition before sampling</p></li>
+<li><p>Typical range: 85°–95°</p></li>
+</ul>
+<p><strong><code class="docutils literal notranslate"><span class="pre">alignHoldTime_ms</span></code> and <code class="docutils literal notranslate"><span class="pre">ditherHoldTime_ms</span></code>:</strong></p>
+<ul class="simple">
+<li><p>Must be long enough for mechanical settling</p></li>
+<li><p>Too short → Hall state may not stabilize, causing missed transitions</p></li>
+<li><p>Typical: 50 ms for align, 5 ms for dither</p></li>
+</ul>
+<p><strong><code class="docutils literal notranslate"><span class="pre">numMechCycles</span></code>:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">1</span></code> cycle: Fast but lower accuracy (6 transitions per state)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">2</span></code> cycles: Good balance (12 transitions per state, averaged)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">3+</span></code> cycles: Higher accuracy but longer calibration time</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Calibration Time Estimate:</strong></p>
+<p>With state-triggered optimization (45° jumps on transitions):</p>
+<ul class="simple">
+<li><p>6 states × numMechCycles transitions per state</p></li>
+<li><p>~85% time reduction vs. continuous 1° stepping</p></li>
+<li><p>Typical total time: 30–60 seconds for 2 mechanical cycles</p></li>
+</ul>
+<p>Without optimization (continuous stepping):</p>
+<ul class="simple">
+<li><p>Would require ~360° × numPolePairs × numMechCycles / stepSize_rad steps</p></li>
+<li><p>Example: 360° × 4 poles × 2 cycles / 1° = 2880 steps</p></li>
+<li><p>At 5 ms dither hold per step: ~14 seconds per direction</p></li>
+</ul>
+</div>
+</section>
+</section>
+<section id="watch-window-runtime-monitoring-and-control">
+<h2>Watch Window — Runtime Monitoring and Control<a class="headerlink" href="#watch-window-runtime-monitoring-and-control" title="Link to this heading"></a></h2>
+<p>In CCS or IAR, add the following expressions to the watch window to monitor calibration
+progress and control the state machine at runtime without rebuilding:</p>
+<section id="calibration-state-and-progress">
+<h3>Calibration State and Progress<a class="headerlink" href="#calibration-state-and-progress" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Watch Window Expression</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.inputCtrl.flagStartHallCal</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">true</span></code> to trigger Hall calibration sequence</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hallCalData.state</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HallCal_State_e</span></code></p></td>
+<td><p>Current calibration state (0=IDLE, 1=ALIGN, …, 10=DONE)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hallCalData.statesFound</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>Number of Hall states detected so far (0–6 per direction)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hallCalData.statesRequired</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint8_t</span></code></p></td>
+<td><p>Number of states still required (countdown from 6 to 0)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hallCalData.sweepAngle_rad</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float32_t</span></code></p></td>
+<td><p>Current sweep angle in radians</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hallCalData.flagCalDone</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>TRUE when averaging is complete</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hallCalData.flagCalValid</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>TRUE if calibration tables pass sanity checks</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="calibrated-angle-tables">
+<h3>Calibrated Angle Tables<a class="headerlink" href="#calibrated-angle-tables" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Watch Window Expression</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hallCalData.calAngleFwd_rad[1]</span></code> through <code class="docutils literal notranslate"><span class="pre">[6]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float32_t</span></code></p></td>
+<td><p>Forward calibration table (indexed by Hall state 1–6)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hallCalData.calAngleRev_rad[1]</span></code> through <code class="docutils literal notranslate"><span class="pre">[6]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float32_t</span></code></p></td>
+<td><p>Reverse calibration table (indexed by Hall state 1–6)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="accumulated-sums-diagnostic">
+<h3>Accumulated Sums (Diagnostic)<a class="headerlink" href="#accumulated-sums-diagnostic" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Watch Window Expression</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hallCalData.calAngleFwdSum_rad[1]</span></code> through <code class="docutils literal notranslate"><span class="pre">[6]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float32_t</span></code></p></td>
+<td><p>Running sum of angles for forward direction (before averaging)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hallCalData.calAngleRevSum_rad[1]</span></code> through <code class="docutils literal notranslate"><span class="pre">[6]</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float32_t</span></code></p></td>
+<td><p>Running sum of angles for reverse direction (before averaging)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="example-watch-window-session">
+<h3>Example Watch Window Session<a class="headerlink" href="#example-watch-window-session" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p><strong>Start calibration</strong>: Set <code class="docutils literal notranslate"><span class="pre">motorVars_M1.inputCtrl.flagStartHallCal</span> <span class="pre">=</span> <span class="pre">true</span></code></p></li>
+<li><p><strong>Monitor progress</strong>: Watch <code class="docutils literal notranslate"><span class="pre">hallCalData.statesFound</span></code> increment from 0 to 6 (forward),
+then 0 to 6 (reverse)</p></li>
+<li><p><strong>Check completion</strong>: Wait for <code class="docutils literal notranslate"><span class="pre">hallCalData.flagCalDone</span> <span class="pre">==</span> <span class="pre">true</span></code> and
+<code class="docutils literal notranslate"><span class="pre">hallCalData.flagCalValid</span> <span class="pre">==</span> <span class="pre">true</span></code></p></li>
+<li><p><strong>Inspect results</strong>: View <code class="docutils literal notranslate"><span class="pre">hallCalData.calAngleFwd_rad[1..6]</span></code> and
+<code class="docutils literal notranslate"><span class="pre">hallCalData.calAngleRev_rad[1..6]</span></code></p></li>
+<li><p><strong>Verify spacing</strong>: Adjacent angles should differ by ~60° (pi/3 rad ≈ 1.047 rad)</p></li>
+<li><p><strong>Update permanent tables</strong>: Copy the calibrated values into
+<code class="docutils literal notranslate"><span class="pre">HAL_Hall_AngleTable_rad_fwd</span></code> and <code class="docutils literal notranslate"><span class="pre">HAL_Hall_AngleTable_rad_rev</span></code> in
+<a class="reference download internal" download="" href="../../../../_downloads/b83a9b26bae1f165945ddb670fc48976/hal_hall_sen_interface.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">hal_hall_sen_interface.h</span></code></span></a>
+— see note below.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Calibration is a one-time setup step.</strong> The runtime calibration engine stores
+results in RAM (<code class="docutils literal notranslate"><span class="pre">hallCalData.calAngleFwd_rad</span></code> / <code class="docutils literal notranslate"><span class="pre">hallCalData.calAngleRev_rad</span></code>).
+These values are lost on power cycle.</p>
+<p>For production use, once you have verified the calibrated angles produce correct
+motor operation, manually copy the calibrated values into the static lookup tables
+<code class="docutils literal notranslate"><span class="pre">HAL_Hall_AngleTable_rad_fwd</span></code> and <code class="docutils literal notranslate"><span class="pre">HAL_Hall_AngleTable_rad_rev</span></code> in
+<code class="docutils literal notranslate"><span class="pre">hal_hall_sen_interface.h</span></code> (see code block below), then rebuild and flash.
+The motor will use the permanent calibrated tables on every power cycle without
+needing to re-run calibration.</p>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">float32_t</span><span class="w"> </span><span class="n">HAL_Hall_AngleTable_rad_fwd</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mf">0.0f</span><span class="p">,</span><span class="w">                  </span><span class="cm">/* 0b000 = INVALID */</span>
+<span class="w">    </span><span class="o">&lt;</span><span class="n">calAngleFwd_rad</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">&gt;</span><span class="p">,</span><span class="w">  </span><span class="cm">/* state 1 */</span>
+<span class="w">    </span><span class="o">&lt;</span><span class="n">calAngleFwd_rad</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">&gt;</span><span class="p">,</span><span class="w">  </span><span class="cm">/* state 2 */</span>
+<span class="w">    </span><span class="o">&lt;</span><span class="n">calAngleFwd_rad</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">&gt;</span><span class="p">,</span><span class="w">  </span><span class="cm">/* state 3 */</span>
+<span class="w">    </span><span class="o">&lt;</span><span class="n">calAngleFwd_rad</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="o">&gt;</span><span class="p">,</span><span class="w">  </span><span class="cm">/* state 4 */</span>
+<span class="w">    </span><span class="o">&lt;</span><span class="n">calAngleFwd_rad</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="o">&gt;</span><span class="p">,</span><span class="w">  </span><span class="cm">/* state 5 */</span>
+<span class="w">    </span><span class="o">&lt;</span><span class="n">calAngleFwd_rad</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="o">&gt;</span><span class="p">,</span><span class="w">  </span><span class="cm">/* state 6 */</span>
+<span class="w">    </span><span class="mf">0.0f</span><span class="w">                   </span><span class="cm">/* 0b111 = INVALID */</span>
+<span class="p">};</span>
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">float32_t</span><span class="w"> </span><span class="n">HAL_Hall_AngleTable_rad_rev</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mf">0.0f</span><span class="p">,</span><span class="w">                  </span><span class="cm">/* 0b000 = INVALID */</span>
+<span class="w">    </span><span class="o">&lt;</span><span class="n">calAngleRev_rad</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">&gt;</span><span class="p">,</span><span class="w">  </span><span class="cm">/* state 1 */</span>
+<span class="w">    </span><span class="o">&lt;</span><span class="n">calAngleRev_rad</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">&gt;</span><span class="p">,</span><span class="w">  </span><span class="cm">/* state 2 */</span>
+<span class="w">    </span><span class="o">&lt;</span><span class="n">calAngleRev_rad</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">&gt;</span><span class="p">,</span><span class="w">  </span><span class="cm">/* state 3 */</span>
+<span class="w">    </span><span class="o">&lt;</span><span class="n">calAngleRev_rad</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="o">&gt;</span><span class="p">,</span><span class="w">  </span><span class="cm">/* state 4 */</span>
+<span class="w">    </span><span class="o">&lt;</span><span class="n">calAngleRev_rad</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="o">&gt;</span><span class="p">,</span><span class="w">  </span><span class="cm">/* state 5 */</span>
+<span class="w">    </span><span class="o">&lt;</span><span class="n">calAngleRev_rad</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="o">&gt;</span><span class="p">,</span><span class="w">  </span><span class="cm">/* state 6 */</span>
+<span class="w">    </span><span class="mf">0.0f</span><span class="w">                   </span><span class="cm">/* 0b111 = INVALID */</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="calibration-algorithm-details">
+<h2>Calibration Algorithm Details<a class="headerlink" href="#calibration-algorithm-details" title="Link to this heading"></a></h2>
+<section id="state-machine-flow">
+<h3>State Machine Flow<a class="headerlink" href="#state-machine-flow" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>IDLE
+  ↓
+ALIGN (hold d-axis current for alignHoldTime_ms)
+  ↓
+FWD_DITHER_FWD (apply +ditherFwdAngle_rad for ditherHoldTime_ms)
+  ↓
+FWD_DITHER_REV (apply -ditherRevAngle_rad for ditherHoldTime_ms)
+  ↓
+FWD_SAMPLE (sweep angle, detect Hall transitions, accumulate)
+  ├─ On transition: jump +45°, return to FWD_DITHER_FWD
+  ├─ No transition: increment by stepSize_rad, return to FWD_DITHER_FWD
+  └─ All 6 states found: proceed to REV_ALIGN
+  ↓
+REV_ALIGN (re-lock at 0° for alignHoldTime_ms)
+  ↓
+REV_DITHER_FWD (apply +ditherFwdAngle_rad for ditherHoldTime_ms)
+  ↓
+REV_DITHER_REV (apply -ditherRevAngle_rad for ditherHoldTime_ms)
+  ↓
+REV_SAMPLE (sweep angle backward, detect Hall transitions, accumulate)
+  ├─ On transition: jump -45°, return to REV_DITHER_FWD
+  ├─ No transition: decrement by stepSize_rad, return to REV_DITHER_FWD
+  └─ All 6 states found: proceed to AVERAGE
+  ↓
+AVERAGE (background: divide sums by numMechCycles × numPolePairs)
+  ↓
+VALIDATE (check sector spacing: 60° ± 20°)
+  ↓
+DONE (tables ready for use)
+</pre></div>
+</div>
+</section>
+<section id="angle-accumulation-direct-accumulation-design">
+<h3>Angle Accumulation (Direct Accumulation Design)<a class="headerlink" href="#angle-accumulation-direct-accumulation-design" title="Link to this heading"></a></h3>
+<p>During <code class="docutils literal notranslate"><span class="pre">FWD_SAMPLE</span></code> and <code class="docutils literal notranslate"><span class="pre">REV_SAMPLE</span></code>, whenever a Hall state transition is detected:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Forward sweep */</span>
+<span class="n">calAngleFwdSum_rad</span><span class="p">[</span><span class="n">hallState</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">sweepAngle_rad</span><span class="p">;</span>
+
+<span class="cm">/* Reverse sweep */</span>
+<span class="n">calAngleRevSum_rad</span><span class="p">[</span><span class="n">hallState</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">sweepAngle_rad</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>After all transitions are detected, the background loop calls <code class="docutils literal notranslate"><span class="pre">HallCal_average()</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Compute mean angle for each state */</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">stateIdx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">stateIdx</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span><span class="w"> </span><span class="n">stateIdx</span><span class="o">++</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">calAngleFwd_rad</span><span class="p">[</span><span class="n">stateIdx</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">calAngleFwdSum_rad</span><span class="p">[</span><span class="n">stateIdx</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">statesRequired</span><span class="p">;</span>
+<span class="w">    </span><span class="n">calAngleRev_rad</span><span class="p">[</span><span class="n">stateIdx</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">calAngleRevSum_rad</span><span class="p">[</span><span class="n">stateIdx</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">statesRequired</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The divisor <code class="docutils literal notranslate"><span class="pre">statesRequired</span> <span class="pre">=</span> <span class="pre">numMechCycles</span> <span class="pre">×</span> <span class="pre">numPolePairs</span></code> is computed at init time.</p>
+</section>
+<section id="validation">
+<h3>Validation<a class="headerlink" href="#validation" title="Link to this heading"></a></h3>
+<p>After averaging, <code class="docutils literal notranslate"><span class="pre">HallCal_validate()</span></code> checks that adjacent transition angles (in forward
+sequence order 1→3→2→6→4→5→1) are within the expected 60° ± 20° range:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>/* For each adjacent pair in forward sequence */
+angleDiff_rad = angleTable_rad[stateB] - angleTable_rad[stateA];
+
+/* Wrap to (-pi, pi] to handle 330 deg -&gt; 30 deg wrap-around */
+if (angleDiff_rad &gt; MATH_PI)
+    angleDiff_rad -= MATH_TWO_PI;
+else if (angleDiff_rad &lt; -MATH_PI)
+    angleDiff_rad += MATH_TWO_PI;
+
+/* Check if within tolerance: |angleDiff_rad| must be in [40 deg, 80 deg] */
+if (fabsf(angleDiff_rad) &lt; SECTOR_MIN_RAD || fabsf(angleDiff_rad) &gt; SECTOR_MAX_RAD)
+    flagCalValid = false;
+</pre></div>
+</div>
+<p>If both forward and reverse tables pass, <code class="docutils literal notranslate"><span class="pre">flagCalValid</span> <span class="pre">=</span> <span class="pre">true</span></code>.</p>
+</section>
+</section>
+<section id="integration-with-motor-control">
+<h2>Integration with Motor Control<a class="headerlink" href="#integration-with-motor-control" title="Link to this heading"></a></h2>
+<section id="initialization">
+<h3>Initialization<a class="headerlink" href="#initialization" title="Link to this heading"></a></h3>
+<p>In <code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code>, the Hall calibration is initialized with motor parameters:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Initialize Hall calibration configuration */</span>
+<span class="n">HallCal_Config_t</span><span class="w"> </span><span class="n">hallCalConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">alignCurrent_A</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">HallCalAlignCurrent_A</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">calCurrent_A</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">HallCalCurrent_A</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">stepSize_rad</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">HallCalStepSize_rad</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">ditherFwdAngle_rad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">HallCalDitherFwdAngle_rad</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">ditherRevAngle_rad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">HallCalDitherRevAngle_rad</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">alignHoldTime_ms</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">HallCalAlignHoldTime_ms</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">ditherHoldTime_ms</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">HallCalDitherHoldTime_ms</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">numMechCycles</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">HallCalMechCycles</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="cm">/* Initialize calibration data */</span>
+<span class="n">HallCal_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hallCalConfig</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">hallCalData</span><span class="p">,</span><span class="w"> </span><span class="n">isrPeriod_usec</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="isr-integration">
+<h3>ISR Integration<a class="headerlink" href="#isr-integration" title="Link to this heading"></a></h3>
+<p>In the FOC ISR, when <code class="docutils literal notranslate"><span class="pre">motorState</span> <span class="pre">==</span> <span class="pre">MOTOR_HALL_CAL</span></code>, call the calibration state machine
+instead of the normal FOC path:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In FOC ISR */</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">motorState</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MOTOR_HALL_CAL</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="cm">/* Run Hall calibration state machine */</span>
+<span class="w">    </span><span class="n">HallCal_run_inline</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hallCalConfig</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">hallCalData</span><span class="p">,</span><span class="w"> </span><span class="n">hallState</span><span class="p">,</span>
+<span class="w">                       </span><span class="o">&amp;</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">outVars</span><span class="p">.</span><span class="n">angleFOC_rad</span><span class="p">,</span>
+<span class="w">                       </span><span class="o">&amp;</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">outVars</span><span class="p">.</span><span class="n">Idq_out_A</span><span class="p">.</span><span class="n">value</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w">  </span><span class="cm">/* d-axis */</span>
+<span class="w">                       </span><span class="o">&amp;</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">outVars</span><span class="p">.</span><span class="n">Idq_out_A</span><span class="p">.</span><span class="n">value</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span><span class="w"> </span><span class="cm">/* q-axis */</span>
+<span class="p">}</span>
+<span class="k">else</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="cm">/* Normal FOC control path */</span>
+<span class="w">    </span><span class="n">FOC_run</span><span class="p">(...);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="background-loop-integration">
+<h3>Background Loop Integration<a class="headerlink" href="#background-loop-integration" title="Link to this heading"></a></h3>
+<p>In the main application loop, when <code class="docutils literal notranslate"><span class="pre">hallCalData.state</span> <span class="pre">==</span> <span class="pre">HALL_CAL_AVERAGE</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In background loop */</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hallCalData</span><span class="p">.</span><span class="n">state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HALL_CAL_AVERAGE</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="cm">/* Compute averaged tables */</span>
+<span class="w">    </span><span class="n">HallCal_average</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hallCalData</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">hallCalConfig</span><span class="p">);</span>
+
+<span class="w">    </span><span class="cm">/* Validate tables */</span>
+<span class="w">    </span><span class="n">HallCal_validate</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hallCalData</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hallCalData</span><span class="p">.</span><span class="n">flagCalValid</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="cm">/* Copy calibrated tables to FOC controller */</span>
+<span class="w">        </span><span class="n">memcpy</span><span class="p">(</span><span class="n">hallAngleTable_Fwd</span><span class="p">,</span><span class="w"> </span><span class="n">hallCalData</span><span class="p">.</span><span class="n">calAngleFwd_rad</span><span class="p">,</span>
+<span class="w">               </span><span class="k">sizeof</span><span class="p">(</span><span class="n">hallAngleTable_Fwd</span><span class="p">));</span>
+<span class="w">        </span><span class="n">memcpy</span><span class="p">(</span><span class="n">hallAngleTable_Rev</span><span class="p">,</span><span class="w"> </span><span class="n">hallCalData</span><span class="p">.</span><span class="n">calAngleRev_rad</span><span class="p">,</span>
+<span class="w">               </span><span class="k">sizeof</span><span class="p">(</span><span class="n">hallAngleTable_Rev</span><span class="p">));</span>
+
+<span class="w">        </span><span class="cm">/* Signal completion */</span>
+<span class="w">        </span><span class="n">motorState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_READY</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="cm">/* Calibration failed — log error and retry */</span>
+<span class="w">        </span><span class="n">motorState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_FAULT</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<section id="calibration-does-not-complete">
+<h3>Calibration Does Not Complete<a class="headerlink" href="#calibration-does-not-complete" title="Link to this heading"></a></h3>
+<p><strong>Symptom</strong>: <code class="docutils literal notranslate"><span class="pre">hallCalData.statesFound</span></code> does not reach 6 for one or both directions.</p>
+<p><strong>Causes</strong>:</p>
+<ul class="simple">
+<li><p>Hall sensor not connected or faulty</p></li>
+<li><p>Hall state not changing during sweep</p></li>
+<li><p>Rotor mechanically stuck or excessive friction</p></li>
+</ul>
+<p><strong>Solutions</strong>:</p>
+<ul class="simple">
+<li><p>Verify Hall sensor wiring and signal levels</p></li>
+<li><p>Check rotor can rotate freely</p></li>
+<li><p>Increase <code class="docutils literal notranslate"><span class="pre">alignCurrent_A</span></code> and <code class="docutils literal notranslate"><span class="pre">calCurrent_A</span></code> to overcome friction</p></li>
+<li><p>Increase <code class="docutils literal notranslate"><span class="pre">alignHoldTime_ms</span></code> and <code class="docutils literal notranslate"><span class="pre">ditherHoldTime_ms</span></code> for settling</p></li>
+</ul>
+</section>
+<section id="calibration-completes-but-flagcalvalid-false">
+<h3>Calibration Completes but <code class="docutils literal notranslate"><span class="pre">flagCalValid</span> <span class="pre">==</span> <span class="pre">false</span></code><a class="headerlink" href="#calibration-completes-but-flagcalvalid-false" title="Link to this heading"></a></h3>
+<p><strong>Symptom</strong>: <code class="docutils literal notranslate"><span class="pre">hallCalData.flagCalDone</span> <span class="pre">==</span> <span class="pre">true</span></code> but <code class="docutils literal notranslate"><span class="pre">hallCalData.flagCalValid</span> <span class="pre">==</span> <span class="pre">false</span></code>.</p>
+<p><strong>Causes</strong>:</p>
+<ul class="simple">
+<li><p>Adjacent transition angles deviate more than ±20° from 60°</p></li>
+<li><p>Hall sensor mounting misaligned</p></li>
+<li><p>Magnetic field asymmetry in motor</p></li>
+</ul>
+<p><strong>Solutions</strong>:</p>
+<ul class="simple">
+<li><p>Physically inspect Hall sensor alignment</p></li>
+<li><p>Check for magnetic asymmetries (e.g., uneven magnet magnetization)</p></li>
+<li><p>Increase <code class="docutils literal notranslate"><span class="pre">numMechCycles</span></code> to average out transient errors</p></li>
+<li><p>Increase <code class="docutils literal notranslate"><span class="pre">ditherHoldTime_ms</span></code> to allow better settling</p></li>
+</ul>
+</section>
+<section id="calibration-tables-show-large-variations">
+<h3>Calibration Tables Show Large Variations<a class="headerlink" href="#calibration-tables-show-large-variations" title="Link to this heading"></a></h3>
+<p><strong>Symptom</strong>: <code class="docutils literal notranslate"><span class="pre">calAngleFwd_rad[1..6]</span></code> or <code class="docutils literal notranslate"><span class="pre">calAngleRev_rad[1..6]</span></code> have large scatter.</p>
+<p><strong>Causes</strong>:</p>
+<ul class="simple">
+<li><p>Insufficient dither settling time</p></li>
+<li><p>Rotor oscillating during sampling</p></li>
+<li><p>Electrical noise on Hall signals</p></li>
+</ul>
+<p><strong>Solutions</strong>:</p>
+<ul class="simple">
+<li><p>Increase <code class="docutils literal notranslate"><span class="pre">ditherHoldTime_ms</span></code> (e.g., 5 ms → 10 ms)</p></li>
+<li><p>Add RC filtering to Hall signal inputs</p></li>
+<li><p>Increase <code class="docutils literal notranslate"><span class="pre">numMechCycles</span></code> to average out noise</p></li>
+</ul>
+</section>
+<section id="forward-and-reverse-tables-are-identical">
+<h3>Forward and Reverse Tables Are Identical<a class="headerlink" href="#forward-and-reverse-tables-are-identical" title="Link to this heading"></a></h3>
+<p><strong>Symptom</strong>: <code class="docutils literal notranslate"><span class="pre">calAngleFwd_rad[s]</span> <span class="pre">≈</span> <span class="pre">calAngleRev_rad[s]</span></code> for all states.</p>
+<p><strong>Causes</strong>:</p>
+<ul class="simple">
+<li><p>Hall sensor not actually reversing (mechanical issue)</p></li>
+<li><p>Reverse sweep not executing (state machine stuck)</p></li>
+</ul>
+<p><strong>Solutions</strong>:</p>
+<ul class="simple">
+<li><p>Verify motor can rotate in both directions</p></li>
+<li><p>Check <code class="docutils literal notranslate"><span class="pre">hallCalData.state</span></code> transitions to <code class="docutils literal notranslate"><span class="pre">HALL_CAL_REV_ALIGN</span></code></p></li>
+<li><p>Increase <code class="docutils literal notranslate"><span class="pre">alignHoldTime_ms</span></code> before reverse sweep</p></li>
+</ul>
+</section>
+</section>
+<section id="related-algorithms">
+<h2>Related Algorithms<a class="headerlink" href="#related-algorithms" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="control_start_sequence.html#motor-align"><span class="std std-ref">Motor Align</span></a> — establishes initial rotor
+position before calibration begins</p></li>
+<li><p><a class="reference internal" href="control_start_sequence.html#open-loop-ramp-forced-angle"><span class="std std-ref">Open-Loop Ramp</span></a> — uses
+calibrated Hall tables for angle feedback during startup</p></li>
+<li><p><a class="reference internal" href="control_advance_features.html#fast-observer-flux-angle-speed-torque"><span class="std std-ref">FAST Observer</span></a> —
+provides backup angle estimation if Hall sensors fail</p></li>
+<li><p><a class="reference internal" href="control_advance_features.html#esmo-extended-sliding-mode-observer"><span class="std std-ref">ESMO</span></a> — alternative
+observer for sensorless operation</p></li>
+</ul>
+</section>
+<section id="implementation-files">
+<h2>Implementation Files<a class="headerlink" href="#implementation-files" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="../../../../_downloads/8b7a163a94a420239eeea616d156ab62/hall_cal.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">hall_cal.h</span></code></span></a></p></td>
+<td><p>Hall calibration API and inline ISR function</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="../../../../_downloads/48b0a598c65b71a8543e6a9eeac75269/hall_cal.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">hall_cal.c</span></code></span></a></p></td>
+<td><p>Background functions: <code class="docutils literal notranslate"><span class="pre">HallCal_init()</span></code>, <code class="docutils literal notranslate"><span class="pre">HallCal_average()</span></code>, <code class="docutils literal notranslate"><span class="pre">HallCal_validate()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a></p></td>
+<td><p>Motor-specific calibration macros</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference download internal" download="" href="../../../../_downloads/3e7b63b9425b8539822d7d586a0973bd/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a></p></td>
+<td><p>Motor parameter struct initializer</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></p></td>
+<td><p>Motor initialization and calibration setup</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#../../../../../../../../solutions/motor_control/common_files/app_lib/source/application.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a></p></td>
+<td><p>State machine integration and background loop</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="control_start_sequence.html" class="btn btn-neutral float-left" title="Sensorless Drive Startup Sequence" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="control_advance_features.html" class="btn btn-neutral float-right" title="Advanced Features" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+%%{
+
+/*
+ *  ======== dl_crcp_config.h.xdt ========
+ */
+
+    /* args[] passed by templates */
+    let CRCP = args[0];
+    let content = args[1];
+
+    /* get Common utility functions */
+    let common = system.getScript("/common");
+    common.getTag("LICENSE_TAG", "2024")
+
+
+    let instances = CRCP.$instances;
+    if (instances.length == 0) return;
+    let stat = instances[0];
+
+    switch(content) {
+        case "Define":
+            printDefine();
+            break;
+        case "Declare":
+            printDeclare();
+            break;
+        default:
+            /* do nothing */
+            return;
+    }
+%%}
+%
+%
+% function printDefine() {
+%       let seed = stat.seed.toString(16).toUpperCase();
+%       let seedStr = "#define CRCP_SEED"
+%       let seedStr2 = "(0x" + seed + ")"
+/* Defines for CRCP */
+`seedStr.padEnd(40," ")+seedStr2.padStart(40," ")`
+
+% if(stat.polynomial.slice(14) == "CUSTOM"){
+%       let customPoly = stat.polynomialTypeIn.toString(16).toUpperCase();
+%       let customPolyStr = "#define CUSTOM_POLY"
+%       let customPolyStr2 = "(0x" + customPoly + ")"
+/* Defines for CRCP */
+`customPolyStr.padEnd(40," ")+customPolyStr2.padStart(40," ")`
+% }
+
+
+
+
+% } // function printDefine
+%
+% function printDeclare() {
+void SYSCFG_DL_CRCP_init(void);
+% }// function printDeclare

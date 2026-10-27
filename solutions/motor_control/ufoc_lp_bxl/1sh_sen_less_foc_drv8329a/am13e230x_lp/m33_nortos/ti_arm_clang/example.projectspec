@@ -1,0 +1,256 @@
+<projectSpec>
+  <project
+        name="1sh_sen_less_foc_drv8329a_am13e230x_lp_m33_nortos_ti_arm_clang"
+        device="AM13E23019"
+        deviceCore="CORTEX_M33"
+        cgtVersion="5.1.1.LTS"
+        toolChain="TICLANG"
+        products="sysconfig;AM13E2X-SDK"
+        connection="TIXDS110_Connection.xml"
+        endianness="little"
+        outputFormat="ELF"
+        outputType="executable"
+        enableSysConfigTool="true"
+        compilerBuildOptions="
+            -mcpu=cortex-m33
+            -march=armv8.1-m.main+cdecp0
+            -mthumb
+            -mfpu=fpv5-sp-d16
+            -mfloat-abi=hard
+            -g
+            -Wall
+            -Wextra
+            -Werror
+            -Wno-gnu-variable-sized-type-not-at-end
+            -Wno-unused-function
+            -Wno-unused-command-line-argument
+            -Wno-unused-parameter
+            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/compiler/m33_ti_arm_clang
+            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/device/am13e230x/include
+            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/device/am13e230x/include/hw
+            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/device_support/include
+            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/arch/include
+            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/arch/m33/include
+            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/arch_cfg
+            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/arch_cfg/m33
+            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/cmsis/Core/Include
+            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/cmsis/DSP/Include
+            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/driverlib/am13e230x
+            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/mathlib/fastrts
+            -I${PROJECT_LOC}/source/realtimelib/utilities/motorvision/include
+            -I${PROJECT_LOC}/solutions/motor_control/common_files/hal/foc_interface/include
+            -I${PROJECT_LOC}/solutions/motor_control/common_files/hal/controller_interface/include
+            -I${PROJECT_LOC}/solutions/motor_control/common_files/hal/communication_interface/include
+            -I${PROJECT_LOC}/solutions/motor_control/common_files/hal/gate_driver_interface/include
+            -I${PROJECT_LOC}/solutions/motor_control/common_files/app_lib/include
+            -I${PROJECT_LOC}/solutions/motor_control/common_files/hal/gate_driver_interface/drv8329a/
+            -I${PROJECT_LOC}/source/realtimelib/transforms/svgen/include
+            -I${PROJECT_LOC}/source/realtimelib/transforms/clarke/include
+            -I${PROJECT_LOC}/source/realtimelib/transforms/park/include
+            -I${PROJECT_LOC}/source/realtimelib/transforms/ipark/include
+            -I${PROJECT_LOC}/source/realtimelib/transforms/volts/include
+            -I${PROJECT_LOC}/source/realtimelib/math/include
+            -I${PROJECT_LOC}/source/realtimelib/filter/offset/include
+            -I${PROJECT_LOC}/source/realtimelib/filter/notch/include
+            -I${PROJECT_LOC}/source/realtimelib/filter/filter_fo/include
+            -I${PROJECT_LOC}/source/realtimelib/filter/filter_so/include
+            -I${PROJECT_LOC}/source/realtimelib/control/dead_time_comp/include
+            -I${PROJECT_LOC}/source/realtimelib/control/vib_comp/include
+            -I${PROJECT_LOC}/source/realtimelib/control/vsf/include
+            -I${PROJECT_LOC}/source/realtimelib/control/pi/include
+            -I${PROJECT_LOC}/source/realtimelib/control/fwc/include
+            -I${PROJECT_LOC}/source/realtimelib/control/vs_freq/include
+            -I${PROJECT_LOC}/source/realtimelib/control/ti_tune/include
+            -I${PROJECT_LOC}/source/realtimelib/control/pid/include
+            -I${PROJECT_LOC}/source/realtimelib/control/dclink_ss/include
+            -I${PROJECT_LOC}/source/realtimelib/control/ipd/include
+            -I${PROJECT_LOC}/source/realtimelib/control/mtpa/include
+            -I${PROJECT_LOC}/source/realtimelib/control/pr/include
+            -I${PROJECT_LOC}/source/realtimelib/observers/esmo/include
+            -I${PROJECT_LOC}/source/realtimelib/observers/est_lib/include
+            -I${PROJECT_LOC}/source/realtimelib/observers/flux_obs/include
+            -I${PROJECT_LOC}/source/realtimelib/observers/speedfr/include
+            -I${PROJECT_LOC}/source/realtimelib/utilities/types/include
+            -I${PROJECT_LOC}/source/realtimelib/utilities/angle_gen/include
+            -I${PROJECT_LOC}/source/realtimelib/utilities/datalog/include
+            -I${PROJECT_LOC}/source/realtimelib/utilities/rampgen/include
+            -I${PROJECT_LOC}/source/realtimelib/utilities/traj/include
+            -I${PROJECT_LOC}/source/realtimelib/utilities/cpu_time/include
+            -I${PROJECT_LOC}/source/realtimelib/utilities/motorvision/include
+            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/utils/log/include
+            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/utils_cfg
+            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/ufoc_lp_bxl/1sh_sen_less_foc_drv8329a/system_config
+            -I${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/ufoc_lp_bxl/1sh_sen_less_foc_drv8329a/motorvision_config
+            -I${PROJECT_LOC}/am13e230x_lp/m33_nortos
+            -I${PROJECT_LOC}/am13e230x_lp
+            -I${PROJECT_LOC}/
+            -DDRV8329AEVM_REVA
+            -DMOTOR_SINGLE_SHUNT
+            -DDATALOGF2_EN
+            -D_FULL_FAST_LIB
+        "
+        linkerBuildOptions="
+            -Wl,--diag_suppress=10063
+            -Wl,--rom_model
+            -Wl,--reread_libs
+            -i${COM_TI_AM13E230X_SDK_INSTALL_DIR}/build/am13e230x/lib/${ConfigName}
+            -i${COM_TI_AM13E230X_SDK_INSTALL_DIR}
+            -llibti_sdk_cfg_default_m33_ti_arm_clang.a
+            -llibarch_ti_sdk_cfg_default_m33_ti_arm_clang.a
+            -llibCMSISDSP_m33_ti_arm_clang.a
+            -llibdriverlib_ti_sdk_cfg_default_m33_ti_arm_clang.a
+            -lsource/realtimelib/control/dead_time_comp/lib/dead_time_comp_lib_am13e230x_m33_ti_arm_clang.a
+            -lsource/realtimelib/control/ti_tune/lib/titune_lib_am13e230x_m33_ti_arm_clang.a
+            -lsource/realtimelib/control/ipd/lib/ipd_lib_am13e230x_m33_ti_arm_clang.a
+            -lsource/realtimelib/observers/est_lib/lib/fast_full_lib_am13e230x_m33_ti_arm_clang.a
+            -lsource/realtimelib/observers/flux_obs/lib/flux_obs_lib_am13e230x_m33_ti_arm_clang.a
+            -llibutils_nortos_ti_sdk_cfg_default_m33_ti_arm_clang.a
+            -llibam13e230x_m33_ti_arm_clang.a
+        "
+        >
+    <configuration name="Debug"
+        compilerBuildOptions="
+            -D_DEBUG
+        "
+        linkerBuildOptions="
+        "
+    />
+    <configuration name="Release"
+        compilerBuildOptions="
+            -O3
+            -ffast-math
+            -finline-functions
+        "
+        linkerBuildOptions="
+        "
+    />
+
+    <file path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/ti_sdk_config/am13e230x/default/linker_m33_ti_arm_clang.cmd"/>
+
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/ufoc_lp_bxl/1sh_sen_less_foc_drv8329a/isr.c" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/ufoc_lp_bxl/1sh_sen_less_foc_drv8329a/main.c" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/ufoc_lp_bxl/1sh_sen_less_foc_drv8329a/main.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/ufoc_lp_bxl/1sh_sen_less_foc_drv8329a/system_config/system_config.h" targetDirectory="system_config"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/ufoc_lp_bxl/1sh_sen_less_foc_drv8329a/system_config/system_config.c" targetDirectory="system_config"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/ufoc_lp_bxl/1sh_sen_less_foc_drv8329a/system_config/mtr1_init.c" targetDirectory="system_config"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/ufoc_lp_bxl/1sh_sen_less_foc_drv8329a/system_config/mtr1_init.h" targetDirectory="system_config"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/ufoc_lp_bxl/1sh_sen_less_foc_drv8329a/system_config/user_motor.h" targetDirectory="system_config"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/ufoc_lp_bxl/1sh_sen_less_foc_drv8329a/system_config/mtr_config.h" targetDirectory="system_config"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/ufoc_lp_bxl/1sh_sen_less_foc_drv8329a/motorvision_config/motorvision_hash.c" targetDirectory="motorvision_config"/>
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/ufoc_lp_bxl/1sh_sen_less_foc_drv8329a/motorvision_config/motorvision_hash_variables.json" targetDirectory="motorvision_config"/>
+
+
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/motorvision/include/motorvision.h" targetDirectory="source/realtimelib/utilities/motorvision/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/motorvision/include/motorvision_hash.h" targetDirectory="source/realtimelib/utilities/motorvision/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/motorvision/include/export.h" targetDirectory="source/realtimelib/utilities/motorvision/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/motorvision/include/export_package.h" targetDirectory="source/realtimelib/utilities/motorvision/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/motorvision/source/motorvision.c" targetDirectory="source/realtimelib/utilities/motorvision/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/motorvision/source/export.c" targetDirectory="source/realtimelib/utilities/motorvision/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/motorvision/source/export_package.c" targetDirectory="source/realtimelib/utilities/motorvision/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/hal/controller_interface/source/hal.c" targetDirectory="solutions/motor_control/common_files/hal/controller_interface/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/app_lib/source/motor_common.c" targetDirectory="solutions/motor_control/common_files/app_lib/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/app_lib/source/ti_tune.c" targetDirectory="solutions/motor_control/common_files/app_lib/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/app_lib/source/sensorless_foc_app.c" targetDirectory="solutions/motor_control/common_files/app_lib/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/app_lib/source/motor_params.c" targetDirectory="solutions/motor_control/common_files/app_lib/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/hal/communication_interface/source/motorvision_uart_hal.c" targetDirectory="solutions/motor_control/common_files/hal/communication_interface/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/hal/foc_interface/include/hal_foc_interface.h" targetDirectory="solutions/motor_control/common_files/hal/foc_interface/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/hal/controller_interface/include/hal.h" targetDirectory="solutions/motor_control/common_files/hal/controller_interface/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/hal/controller_interface/include/hal_data.h" targetDirectory="solutions/motor_control/common_files/hal/controller_interface/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/hal/controller_interface/include/hal_obj.h" targetDirectory="solutions/motor_control/common_files/hal/controller_interface/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/hal/controller_interface/include/hal_sensor_interface.h" targetDirectory="solutions/motor_control/common_files/hal/controller_interface/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/hal/communication_interface/include/hal_communication.h" targetDirectory="solutions/motor_control/common_files/hal/communication_interface/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/hal/communication_interface/include/hal_debug_interface.h" targetDirectory="solutions/motor_control/common_files/hal/communication_interface/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/hal/communication_interface/include/motorvision_uart_hal.h" targetDirectory="solutions/motor_control/common_files/hal/communication_interface/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/hal/gate_driver_interface/include/hal_gate_driver.h" targetDirectory="solutions/motor_control/common_files/hal/gate_driver_interface/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/app_lib/include/foc.h" targetDirectory="solutions/motor_control/common_files/app_lib/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/app_lib/include/motor_common.h" targetDirectory="solutions/motor_control/common_files/app_lib/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/app_lib/include/motor_params.h" targetDirectory="solutions/motor_control/common_files/app_lib/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/app_lib/include/application.h" targetDirectory="solutions/motor_control/common_files/app_lib/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/app_lib/include/app_sensor_interface.h" targetDirectory="solutions/motor_control/common_files/app_lib/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/app_lib/include/ti_tune.h" targetDirectory="solutions/motor_control/common_files/app_lib/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/hal/foc_interface/source/hal_1sh_foc_interface.c" targetDirectory="solutions/motor_control/common_files/hal/foc_interface/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/hal/foc_interface/include/hal_1sh_foc_interface.h" targetDirectory="solutions/motor_control/common_files/hal/foc_interface/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/hal/gate_driver_interface/drv8329a/drv8329a_interface.c" targetDirectory="solutions/motor_control/common_files/hal/gate_driver_interface/drv8329a" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/solutions/motor_control/common_files/hal/gate_driver_interface/drv8329a/drv8329a_interface.h" targetDirectory="solutions/motor_control/common_files/hal/gate_driver_interface/drv8329a" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/transforms/svgen/source/svgen_current.c" targetDirectory="source/realtimelib/transforms/svgen/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/transforms/park/source/park.c" targetDirectory="source/realtimelib/transforms/park/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/transforms/ipark/source/ipark.c" targetDirectory="source/realtimelib/transforms/ipark/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/transforms/volts/source/volt_recons.c" targetDirectory="source/realtimelib/transforms/volts/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/transforms/volts/source/volt_calc.c" targetDirectory="source/realtimelib/transforms/volts/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/filter/offset/source/offset.c" targetDirectory="source/realtimelib/filter/offset/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/filter/notch/source/filter_notch.c" targetDirectory="source/realtimelib/filter/notch/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/filter/filter_fo/source/filter_fo.c" targetDirectory="source/realtimelib/filter/filter_fo/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/filter/filter_so/source/filter_so.c" targetDirectory="source/realtimelib/filter/filter_so/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/vib_comp/source/vib_comp.c" targetDirectory="source/realtimelib/control/vib_comp/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/vsf/source/vsf.c" targetDirectory="source/realtimelib/control/vsf/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/pi/source/pi.c" targetDirectory="source/realtimelib/control/pi/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/fwc/source/fwc.c" targetDirectory="source/realtimelib/control/fwc/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/vs_freq/source/vs_freq.c" targetDirectory="source/realtimelib/control/vs_freq/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/pid/source/pid.c" targetDirectory="source/realtimelib/control/pid/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/dclink_ss/source/dclink_ss.c" targetDirectory="source/realtimelib/control/dclink_ss/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/ipd/source/ipd.c" targetDirectory="source/realtimelib/control/ipd/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/mtpa/source/mtpa.c" targetDirectory="source/realtimelib/control/mtpa/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/pr/source/pr.c" targetDirectory="source/realtimelib/control/pr/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/observers/esmo/source/esmo.c" targetDirectory="source/realtimelib/observers/esmo/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/observers/speedfr/source/speedfr.c" targetDirectory="source/realtimelib/observers/speedfr/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/angle_gen/source/angle_gen.c" targetDirectory="source/realtimelib/utilities/angle_gen/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/traj/source/traj.c" targetDirectory="source/realtimelib/utilities/traj/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/cpu_time/source/cpu_time.c" targetDirectory="source/realtimelib/utilities/cpu_time/source" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/transforms/svgen/include/svgen_current.h" targetDirectory="source/realtimelib/transforms/svgen/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/transforms/svgen/include/svgen.h" targetDirectory="source/realtimelib/transforms/svgen/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/transforms/clarke/include/clarke.h" targetDirectory="source/realtimelib/transforms/clarke/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/transforms/park/include/park.h" targetDirectory="source/realtimelib/transforms/park/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/transforms/ipark/include/ipark.h" targetDirectory="source/realtimelib/transforms/ipark/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/transforms/volts/include/volt_recons.h" targetDirectory="source/realtimelib/transforms/volts/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/transforms/volts/include/volt_calc.h" targetDirectory="source/realtimelib/transforms/volts/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/math/include/math_types.h" targetDirectory="source/realtimelib/math/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/filter/offset/include/offset.h" targetDirectory="source/realtimelib/filter/offset/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/filter/notch/include/filter_notch.h" targetDirectory="source/realtimelib/filter/notch/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/filter/filter_fo/include/filter_fo.h" targetDirectory="source/realtimelib/filter/filter_fo/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/filter/filter_so/include/filter_so.h" targetDirectory="source/realtimelib/filter/filter_so/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/dead_time_comp/include/dead_time_comp.h" targetDirectory="source/realtimelib/control/dead_time_comp/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/vib_comp/include/vib_comp.h" targetDirectory="source/realtimelib/control/vib_comp/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/vsf/include/vsf.h" targetDirectory="source/realtimelib/control/vsf/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/pi/include/pi.h" targetDirectory="source/realtimelib/control/pi/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/fwc/include/fwc.h" targetDirectory="source/realtimelib/control/fwc/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/vs_freq/include/vs_freq.h" targetDirectory="source/realtimelib/control/vs_freq/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/ti_tune/include/ti_tune_rs.h" targetDirectory="source/realtimelib/control/ti_tune/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/ti_tune/include/ti_tune_ldq.h" targetDirectory="source/realtimelib/control/ti_tune/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/ti_tune/include/ti_tune_j_coast.h" targetDirectory="source/realtimelib/control/ti_tune/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/ti_tune/include/ti_tune_ol.h" targetDirectory="source/realtimelib/control/ti_tune/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/pid/include/pid.h" targetDirectory="source/realtimelib/control/pid/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/dclink_ss/include/dclink_ss.h" targetDirectory="source/realtimelib/control/dclink_ss/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/ipd/include/ipd.h" targetDirectory="source/realtimelib/control/ipd/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/ipd/include/ipd_lib.h" targetDirectory="source/realtimelib/control/ipd/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/mtpa/include/mtpa.h" targetDirectory="source/realtimelib/control/mtpa/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/control/pr/include/pr.h" targetDirectory="source/realtimelib/control/pr/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/observers/esmo/include/esmo.h" targetDirectory="source/realtimelib/observers/esmo/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/observers/flux_obs/include/flux_obs.h" targetDirectory="source/realtimelib/observers/flux_obs/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/observers/est_lib/include/userParams.h" targetDirectory="source/realtimelib/observers/est_lib/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/observers/est_lib/include/est_Rr_states.h" targetDirectory="source/realtimelib/observers/est_lib/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/observers/est_lib/include/motor.h" targetDirectory="source/realtimelib/observers/est_lib/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/observers/est_lib/include/est_Rs_states.h" targetDirectory="source/realtimelib/observers/est_lib/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/observers/est_lib/include/est_Ls_states.h" targetDirectory="source/realtimelib/observers/est_lib/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/observers/est_lib/include/est.h" targetDirectory="source/realtimelib/observers/est_lib/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/observers/est_lib/include/est_trajState.h" targetDirectory="source/realtimelib/observers/est_lib/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/observers/est_lib/include/est_Traj_states.h" targetDirectory="source/realtimelib/observers/est_lib/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/observers/est_lib/include/cal_states.h" targetDirectory="source/realtimelib/observers/est_lib/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/observers/est_lib/include/est_states.h" targetDirectory="source/realtimelib/observers/est_lib/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/observers/est_lib/include/est_Flux_states.h" targetDirectory="source/realtimelib/observers/est_lib/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/observers/speedfr/include/speedfr.h" targetDirectory="source/realtimelib/observers/speedfr/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/types/include/types.h" targetDirectory="source/realtimelib/utilities/types/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/angle_gen/include/angle_gen.h" targetDirectory="source/realtimelib/utilities/angle_gen/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/datalog/include/dlog_2ch_f.h" targetDirectory="source/realtimelib/utilities/datalog/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/datalog/include/dlog_4ch_f.h" targetDirectory="source/realtimelib/utilities/datalog/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/datalog/include/datalogIF.h" targetDirectory="source/realtimelib/utilities/datalog/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/datalog/include/dlog_6ch_f.h" targetDirectory="source/realtimelib/utilities/datalog/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/datalog/include/datalog.h" targetDirectory="source/realtimelib/utilities/datalog/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/rampgen/include/rampgen.h" targetDirectory="source/realtimelib/utilities/rampgen/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/traj/include/traj.h" targetDirectory="source/realtimelib/utilities/traj/include" />
+    <file action="copy" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/source/realtimelib/utilities/cpu_time/include/cpu_time.h" targetDirectory="source/realtimelib/utilities/cpu_time/include" />
+
+    <file action="copy" path="../1sh_sen_less_foc_drv8329a.syscfg" openOnCreation="false" excludeFromBuild="false"/>
+
+    <file action="link" path="${COM_TI_AM13E230X_SDK_INSTALL_DIR}/docs/am13e230x/user_guide/chapters/examples/am13e230x/generated_files/1sh_sen_less_foc_drv8329a/README.html" openOnCreation="false" excludeFromBuild="false"/>
+  </project>
+</projectSpec>

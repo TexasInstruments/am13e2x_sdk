@@ -1,0 +1,178 @@
+---
+myst:
+  substitutions:
+    _TEST_FOLDER:
+      am13e230x: ""
+      am13e232x: ""
+      am2cx    : "`test/kernel/freertos`"
+      am2gx    : "`test/kernel/freertos`"
+    _TEST_DESCRIPTION:
+      am13e230x: ""
+      am13e232x: ""
+      am2cx    : "FreeRTOS SDK unit tests"
+      am2gx    : "FreeRTOS SDK unit tests"
+---
+
+
+# FreeRTOS
+
+## Introduction
+
+FreeRTOS is a real-time operating system for microcontrollers and small microprocessors, distributed under the
+MIT license. The SDK integrates the FreeRTOS kernel with CPU-specific ports and application-owned configuration.
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x", "am13e232x")
+
+FreeRTOS is supported on the Arm Cortex-M33 CPU. The SDK uses the Cortex-M33 port without TrustZone task support.
+
+| CPU | Compiler | Port |
+| --- | --- | --- |
+| M33 | TI Arm Clang | Upstream GCC Cortex-M33 NTZ port (Directly compatible with TI Arm Clang) |
+| M33 | IAR Embedded Workbench | Upstream IAR Cortex-M33 NTZ port |
+
+````
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE == "am2gx"
+
+| CPU | Compiler | Port |
+| --- | --- | --- |
+| R52 | TI Arm Clang | TI Cortex-R52 port |
+
+````
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE == "am2cx"
+
+| CPU | Compiler | Port |
+| --- | --- | --- |
+| R52 | TI Arm Clang | TI Cortex-R52 port |
+| C29 | TI C29 Clang | TI C29 port |
+
+FreeRTOS is not currently supported on the AM2Cx M33 CPU.
+
+````
+
+## Features Supported
+
+- FreeRTOS Kernel v11.2.0.
+- Preemptive, priority-based scheduling, with time slicing enabled in the SDK default configuration.
+- Tasks, direct-to-task notifications, queues, queue sets, binary and counting semaphores, mutexes,
+  recursive mutexes, software timers, and event groups.
+- Stream and message buffers.
+- Static and dynamic allocation; the SDK builds the `heap_4.c` allocator.
+- Configurable kernel tick, interrupt-safe APIs, and nested interrupt handling through the CPU port.
+- Optional run-time statistics, trace support, assertions, and stack-overflow checks.
+
+## CPU Port Information
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x", "am13e232x")
+
+```{rubric} M33
+```
+
+| Feature | M33 |
+| --- | --- |
+| Tick | Cortex-M SysTick |
+| Yield | PendSV exception; SVC starts the first task |
+| Critical section | NVIC priority masking using BASEPRI |
+| Floating-point context | Enabled by `configENABLE_FPU` in FreeRTOS configuration |
+
+````
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am2cx", "am2gx")
+
+```{rubric} R52
+```
+
+| Feature | R52 |
+| --- | --- |
+| Tick | Armv8-R Generic Timer (virtual timer) |
+| Yield | SVC instruction |
+| Critical section | GIC priority mask |
+| Floating-point context on task switch | Controlled by `configENABLE_FPU` in FreeRTOS configuration* |
+
+- **See [R52 Floating-Point Context](freertos_guidelines.md#r52-configuration) for details.*
+
+````
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE == "am2cx"
+
+```{rubric} C29
+```
+
+| Feature | C29 |
+| --- | --- |
+| Tick | C29 RTI timer |
+| Yield | PIPE software interrupt |
+| Critical section | Global DISINT/ENINT |
+| Floating-point context on task switch | Always saved |
+
+````
+
+## Features Not Supported
+
+- Co-routines are disabled in the default configuration.
+- Tickless idle is disabled in the SDK configuration
+  - Note: The tick timer and statistics integration must be reviewed before enabling tickless mode.
+- SMP scheduling is not supported. Each supported CPU core runs an independent FreeRTOS kernel instance.
+- FreeRTOS+POSIX and other FreeRTOS companion libraries are not included by the kernel build.
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x", "am13e232x")
+
+- TrustZone-aware task execution is not enabled by the NTZ integration.
+- Task-level MPU protection is disabled in the `default` configuration.
+
+````
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE in ("am2cx", "am2gx")
+
+- FreeRTOS task-level MPU is not supported on the R52 port.
+
+````
+
+````{ifconfig} SPHINX_TI_SDK_DEVICE == "am2cx"
+
+- FreeRTOS task-level MPU is not supported on the C29 port.
+- C29 critical sections do not use interrupt priority masking.
+
+````
+
+## Important Files and Directory Structure
+
+- Paths below are relative to `${SDK_INSTALL_PATH}`.
+- `<cpu>` denotes a CPU supported by the selected device.
+- `<config>` denotes a specific SDK configuration for the selected device. (e.g., `default`)
+
+| Folder / File | Description |
+| --- | --- |
+| `source/kernel/freertos/FreeRTOS_Kernel/` | Upstream FreeRTOS kernel, headers, and memory allocators (TI fork*) |
+| `source/kernel/freertos/portable/` | SDK CPU/compiler port integration |
+| `source/kernel/freertos/freertos.cmake` | Kernel source selection and CPU/compiler port selection |
+| `source/kernel/freertos/freertos_api.cmake` | Kernel and port include paths |
+| `ti_sdk_config/{{TI_SDK_DEVICE}}/<config>/freertos_cfg/<cpu>/FreeRTOSConfig.h` | Default kernel and port settings |
+| `ti_sdk_config/{{TI_SDK_DEVICE}}/<config>/freertos_cfg/<cpu>/port_cfg.c` | Customizable hooks and device integration |
+| `ti_sdk_config/{{TI_SDK_DEVICE}}/<config>/cfg_freertos.cmake` | Configuration source and include-path wiring |
+| `examples/kernel/` | FreeRTOS example applications |
+| {{_TEST_FOLDER.get(TI_SDK_DEVICE)}} | {{_TEST_DESCRIPTION.get(TI_SDK_DEVICE)}} |
+
+- **For details on fork-specific changes and features, see `source/kernel/freertos/FreeRTOS_Kernel/README.md`.*
+
+## FreeRTOS Usage Guidelines
+
+See [FreeRTOS usage guidelines](freertos_guidelines.md) for SDK configuration, port integration,
+application startup, memory, interrupts, and diagnostic customization.
+
+```{toctree}
+:hidden:
+
+freertos_guidelines.md
+```
+
+## Additional References
+
+| Document Description | Web Link |
+| --- | --- |
+| FreeRTOS book | <https://www.freertos.org/Documentation/RTOS_book.html> |
+| FreeRTOS user documentation | <https://www.freertos.org/features.html> |
+| FreeRTOS User API reference | <https://www.freertos.org/a00106.html> |
+| FreeRTOS kernel source code | <https://github.com/FreeRTOS/FreeRTOS-Kernel> |
+| FreeRTOS kernel example source code | <https://github.com/FreeRTOS/FreeRTOS/tree/main/FreeRTOS> |

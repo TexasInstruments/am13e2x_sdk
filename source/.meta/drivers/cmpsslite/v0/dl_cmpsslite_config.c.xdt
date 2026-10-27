@@ -1,0 +1,162 @@
+%%{
+    let CMPSSLITE = args[0];
+    let content = args[1];
+
+    let Common = system.getScript("/common");
+
+    let instances = CMPSSLITE.$instances;
+    if (instances.length == 0) return;
+
+    switch(content){
+        case "Call":
+            printCall();
+            break;
+        case "Reset":
+            printReset();
+            break;
+        case "Power":
+            printPower();
+            break;
+        case "Pinmux":
+            printPinmux();
+            break;
+        case "Function":
+            printFunction();
+            break;
+        default:
+            /* do nothing */
+            return;
+            break;
+    }
+%%}
+%
+% function printCall(){
+%   for (let inst of instances) {
+    SYSCFG_DL_`inst.$name`_init();
+%   }
+% }
+% function printReset(){
+%   for (let inst of instances) {
+    DL_SYSCTL_resetPeripheral(DL_SYSCTL_RESET_`inst.cmpssliteBase`);
+%   }
+% }
+% function printPower(){
+%   for (let inst of instances) {
+    DL_SYSCTL_enablePower(DL_SYSCTL_PWREN_`inst.cmpssliteBase`);
+%   }
+% }
+%
+% function printPinmux(){
+% // Handled in main template
+% } // printPinmux
+%
+% /* Main Function */
+% function printFunction(){
+%   for (let inst of instances) {
+%       let instName = inst.$name;
+
+static const DL_CMPSSLITE_Config g`instName`Config = {
+    .enableModule      = `inst.enableModule`,
+    .hysteresis        = `inst.hysteresis`,
+    .dacSwLoadSelect   = `inst.dacSwLoadSelect`,
+    .highCompSSConfig  =
+    {
+        .useComp       = `inst.useHighComparator`,
+        .useDac        = `inst.useDACHigh`,
+        .useFilter     = `inst.useFilterHigh`,
+        .syncSource    = `inst.syncSourceH`,
+%   if(inst.useHighComparator) {
+        .compConfig =
+        {
+            .sourceSelect         = `inst.highComp.nMuxSel=="DAC"?"DL_CMPSSLITE_INSRC_DAC":"DL_CMPSSLITE_INSRC_PIN"`,
+            .invert               = `inst.highComp.invert`,
+            .tripSourceSelect     = `inst.highComp.tripSourceSelect`,
+            .tripOutSourceSelect  = `inst.highComp.tripOutSourceSelect`,
+        },
+%   }
+%   if(inst.useDACHigh) {
+        .dacConfig =
+        {
+            .initialDacValue = `inst.highDAC.initialDacValue`,
+        },
+%   }
+%   if(inst.useFilterHigh) {
+        .filterConfig  =
+        {
+            .initFilter                = `inst.highFilter.initFilter`,
+            .filtInput                 = `inst.highFilter.filtInput`,
+            .samplePrescale            = `inst.highFilter.samplePrescale`,
+            .sampleWindow              = `inst.highFilter.sampleWindow`,
+            .threshold                 = `inst.highFilter.threshold`,
+            .asyncORLatch              = `inst.highFilter.asyncEnable`,
+            .enableLatchResetOnPWMSYNC = `inst.highFilter.latchReset`,
+        },
+%   }
+    },
+    .lowCompSSConfig =
+    {
+        .useComp     = `inst.useLowComparator`,
+        .useDac      = `inst.useDACLow`,
+        .useFilter   = `inst.useFilterLow`,
+        .syncSource  = `inst.syncSourceL`,
+%   if(inst.useLowComparator) {
+        .compConfig =
+        {
+            .sourceSelect        = `inst.lowComp.nMuxSel=="DAC"?"DL_CMPSSLITE_INSRC_DAC":"DL_CMPSSLITE_INSRC_PIN"`,
+            .invert              = `inst.lowComp.invert`,
+            .tripSourceSelect    = `inst.lowComp.tripSourceSelect`,
+            .tripOutSourceSelect = `inst.lowComp.tripOutSourceSelect`,
+        },
+%   }
+%   if(inst.useDACLow) {
+        .dacConfig =
+        {
+            .initialDacValue = `inst.lowDAC.initialDacValue`,
+        },
+%   }
+%   if(inst.useFilterLow) {
+        .filterConfig =
+        {
+            .initFilter                = `inst.lowFilter.initFilter`,
+            .filtInput                 = `inst.lowFilter.filtInput`,
+            .samplePrescale            = `inst.lowFilter.samplePrescale`,
+            .sampleWindow              = `inst.lowFilter.sampleWindow`,
+            .threshold                 = `inst.lowFilter.threshold`,
+            .asyncORLatch              = `inst.lowFilter.asyncEnable`,
+            .enableLatchResetOnPWMSYNC = `inst.lowFilter.latchReset`,
+        },
+%   }
+    }
+};
+
+SYSCONFIG_WEAK void SYSCFG_DL_`instName`_init(void){
+%   let muxName = "DL_SYSCTL_" + inst.cmpssliteBase + "_MUX"
+%   if(inst.highComp) {
+%       if(inst.highComp.pMuxSelValue != "") {
+    DL_SYSCTL_setCompartorHPMux(`muxName`, DL_SYSCTL_CMP_HP`inst.highComp.pMuxSelValue`);
+%       }
+%       if(inst.highComp.nMuxSelValue != "") {
+    DL_SYSCTL_setCompartorHNMux(`muxName`, DL_SYSCTL_CMP_HN`inst.highComp.nMuxSelValue`);
+%       }
+%   }
+%   if(inst.lowComp) {
+%       if(inst.lowComp.pMuxSelValue != "") {
+    DL_SYSCTL_setCompartorLPMux(`muxName`, DL_SYSCTL_CMP_LP`inst.lowComp.pMuxSelValue`);
+%       }
+%       if(inst.lowComp.nMuxSelValue != "") {
+    DL_SYSCTL_setCompartorLNMux(`muxName`, DL_SYSCTL_CMP_LN`inst.lowComp.nMuxSelValue`);
+%       }
+%   }
+%   if(inst.highDAC && inst.highDAC.enableDACOUT) {
+    DL_SYSCTL_enableDACOUT(DL_SYSCTL_DACOUTEN_`inst.cmpssliteBase`_DACH);
+%   }
+%   if(inst.lowDAC && inst.lowDAC.enableDACOUT) {
+    DL_SYSCTL_enableDACOUT(DL_SYSCTL_DACOUTEN_`inst.cmpssliteBase`_DACL);
+%   }
+    DL_CMPSSLITE_init(`instName`_INST, (DL_CMPSSLITE_Config *)&g`instName`Config);
+}
+
+% } // for i < instances.length
+%
+%
+% } // printFunction()

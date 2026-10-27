@@ -1,0 +1,188 @@
+---
+myst:
+  substitutions:
+    _IMPORTS_MK_CONTENTS:
+      am13e230x: "CCS, TI and non-TI toolchain, SysConfig"
+      am13e232x: "CCS, TI and non-TI toolchain, SysConfig"
+      am2cx    : "CCS, TI and non-TI toolchain, SysConfig, EB Tresos & AutoSAR"
+      am2gx    : "CCS, TI and non-TI toolchain"
+---
+
+# Setup SDK for command line build
+
+[CMake](https://cmake.org/) with [Ninja build tool](https://ninja-build.org/) is
+used to build the SDK libraries and examples from the command line.
+
+[GNU Make](https://www.gnu.org/software/make/) is used to trigger `CMake` build
+
+## Specify paths to IDE and compiler tools
+
+Edit the file **imports_{{TI_SDK_DEVICE}}.mk** file and adjust path values
+to match the {{_IMPORTS_MK_CONTENTS.get(TI_SDK_DEVICE)}} installed directories and version.
+
+## Install Standalone SysConfig
+
+See [](#install-sysconfig)
+
+(install-make)=
+
+## Install GNU Make
+
+::::{tabs}
+:::{group-tab} Windows
+
+- gmake for windows is already packaged within SDK root. Installation is not needed.
+- If powershell is being used, gmake will need to be invoked with ./
+
+  ```powershell
+  ./gmake
+  ```
+
+:::
+:::{group-tab} Linux
+
+GNU Make is typically available by default, however you can install it by doing below on a bash shell
+
+```bash
+sudo apt-get install build-essential
+```
+
+:::
+::::
+
+## Install command line build tools using a script file
+
+A convenient script for Windows powershell, Linux bash shell and MacOS zsh shell is provided to install the tools with
+a single command. If you face problems with these scripts then proceed to install manually one by one
+using the steps documented in next section
+
+After running this script successfully, [](#confirm-cli-tools)
+
+::::{tabs}
+:::{group-tab} Windows
+
+Run below script in a Windows powershell command prompt to install required tools.
+Note, this uses [winget](https://learn.microsoft.com/en-us/windows/package-manager/winget/)
+to download and install the required tools
+
+  ```powershell
+  install_dependencies_win11.ps1
+  ```
+
+:::
+:::{group-tab} Linux
+
+Run below script in a Linux bash command prompt to install required tools.
+Note, this uses [aptget](https://manpages.ubuntu.com/manpages/focal/man8/apt-get.8.html)
+to download and install the required tools
+
+  ```bash
+  chmod +x ./install_dependencies_linux_x64.sh
+  ./install_dependencies_linux_x64.sh
+  ```
+
+:::
+:::{group-tab} MacOS
+
+Run below script in a MacOS zsh command prompt to install required tools.
+Note, this uses [brew](https://brew.sh/)
+to download and install the required tools
+
+  ```bash
+  chmod +x ./install_dependencies_macos.sh
+  ./install_dependencies_macos.sh
+  ```
+
+:::
+::::
+
+## Install command line build tools manually
+
+### Install Cmake
+
+::::{tabs}
+:::{group-tab} Windows
+
+Download and install cmake from <https://cmake.org/download/>
+
+:::
+:::{group-tab} Linux
+
+Do below to install `cmake` on Linux
+
+  ```bash
+  sudo apt install cmake
+  ```
+
+:::
+:::{group-tab} MacOS
+
+Do below to install `cmake` on MacOS
+
+  ```bash
+  brew install cmake
+  ```
+
+:::
+::::
+
+### Install Ninja build
+
+`ninja` is used as the backend build system by `cmake`
+
+::::{tabs}
+:::{group-tab} Windows
+
+- Ninja for windows is already packaged within SDK. Installation is not needed.
+
+:::
+:::{group-tab} Linux
+
+Do below to install `ninja` on Linux
+
+  ```bash
+  sudo apt install ninja-build
+  ```
+
+:::
+:::{group-tab} MacOS
+
+Do below to install `ninja` on MacOS
+
+  ```bash
+  brew install ninja
+  ```
+
+:::
+::::
+
+(confirm-cli-tools)=
+
+## Confirm tools are installed correctly
+
+Confirm tools are installed by doing below on a command prompt
+
+::::{tabs}
+:::{group-tab} Windows
+
+  ```powershell
+  cmake --version
+  ./gmake --version
+  ./tools/ninja --version
+  ```
+
+:::
+:::{group-tab} Linux/Mac
+
+```bash
+cmake --version
+ninja --version
+make --version
+```
+
+:::
+::::
+
+If the system is not able to find these tools, check your environment `PATH` variable to make
+sure path to these tools are specified correctly. Sometimes you need to open a new
+command prompt after installation for the `PATH` changes to take effect.

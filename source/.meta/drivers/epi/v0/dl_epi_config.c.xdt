@@ -1,0 +1,188 @@
+%%{
+    let EPI     = args[0];
+    let content = args[1];
+
+    let Common    = system.getScript("/common");
+    let instances = EPI.$instances;
+
+    /*
+     * Auto-derive the EPISDRAMCFG.FREQ enum from the actual EPI external clock.
+     * FREQ is a hardware timing-mode selector (not a clock config), so it must
+     * match the actual EPI clock range — never exposed as a manual user field.
+     *
+     * MCLK/4 is the EPI base clock (QtrMCLK_Peripherals).
+     * EPI external clock = (MCLK/4) / (COUNT0 + 1).
+     *
+     * Ranges :
+     *   0 – 15 MHz  → DL_EPI_SDRAM_FREQ_15M
+     *  15 – 30 MHz  → DL_EPI_SDRAM_FREQ_30M
+     *  30 – 50 MHz  → DL_EPI_SDRAM_FREQ_50M
+     *  50 – 60 MHz  → DL_EPI_SDRAM_FREQ_100M  (SDRAM max is 60 MHz; field covers 50–100)
+     */
+    function getSDRAMFreqEnum(inst) {
+        try {
+            const mclkDiv4 = Common.getBUSCLKFreq("EPI");
+            const epiClkHz = mclkDiv4 / ((inst.SDRAMBaudCount0 | 0) + 1);
+            const mhz      = epiClkHz / 1e6;
+            if (mhz <= 15) return "DL_EPI_SDRAM_FREQ_15M";
+            if (mhz <= 30) return "DL_EPI_SDRAM_FREQ_30M";
+            if (mhz < 50) return "DL_EPI_SDRAM_FREQ_50M";
+            return "DL_EPI_SDRAM_FREQ_100M";
+        } catch (_) {
+            /* Clock tree unavailable — fall back to the broadest supported range */
+            return "DL_EPI_SDRAM_FREQ_100M";
+        }
+    }
+
+    /*
+     * Direction is encoded in the resource key suffix set by pinmuxRequirements():
+     *   key.endsWith("InPin")  → initPeripheralInputFunction
+     *   key.endsWith("OutPin") → initPeripheralOutputFunction
+     *   key.endsWith("ClkPin") → initPeripheralOutputFunctionFeatures + HIGH drive
+     * No hardcoded signal arrays are needed here — the solver populates
+     * inst.peripheral with exactly the signals required for the active mode.
+     */
+
+    if (instances.length == 0) return;
+
+    switch (content) {
+        case "Call":     printCall();     break;
+        case "Reset":    printReset();    break;
+        case "Power":    printPower();    break;
+        case "Pinmux":   printPinmux();   break;
+        case "Function": printFunction(); break;
+        default:         return;
+    }
+
+%%}
+% /* ------------------------------------------------------------------ */
+% function printCall() {
+%   for (let i in instances) {
+%       let inst     = instances[i];
+%       let instName = inst.$name;
+    SYSCFG_DL_`instName`_init();
+%   }
+% } /* printCall */
+
+% /* ------------------------------------------------------------------ */
+% function printReset() {
+%   for (let i in instances) {
+%       let inst     = instances[i];
+%       let instName = inst.$name;
+    DL_SYSCTL_resetPeripheral(DL_SYSCTL_RESET_EPI);
+%   }
+% } /* printReset */
+
+% /* ------------------------------------------------------------------ */
+% function printPower() {
+%   for (let i in instances) {
+%       let inst     = instances[i];
+%       let instName = inst.$name;
+    DL_SYSCTL_enablePower(DL_SYSCTL_PWREN_EPI);
+%   }
+% } /* printPower */
+
+% /* ------------------------------------------------------------------ */
+% function printPinmux() {
+%   for (let i in instances) {
+%       let inst = instances[i];
+%       let name = inst.$name;
+    /* EPI0 Pin Mux — direction encoded in resource key suffix:
+     *   InPin  → initPeripheralInputFunction  (bidirectional data)
+     *   OutPin → initPeripheralOutputFunction (address, control, DQM)
+     *   ClkPin → initPeripheralOutputFunctionFeatures, HIGH drive
+     *            (do NOT enable INENA — it blocks CLK output)
+     * IOMUX defines are generated in ti_sdk_dl_config.h from the solver. */
+%       for (const key of Object.keys(inst.peripheral)) {
+%           /* Extract direction from key suffix */
+%           let isClk = key.endsWith("ClkPin");
+%           let isIn  = key.endsWith("InPin");
+%           let isOut = key.endsWith("OutPin");
+%           if (!isClk && !isIn && !isOut) { continue; }
+%           try {
+%               const pinCM     = inst.peripheral[key].$solution.devicePinName;
+%               const periphPin = inst.peripheral[key].$solution.peripheralPinName;
+%               const iomuxVal  = "IOMUX_PINCM_" + pinCM;
+%               const funcVal   = "IOMUX_" + pinCM + "_" + periphPin;
+%           if (isClk) {
+    DL_GPIO_initPeripheralOutputFunctionFeatures(`iomuxVal`,
+        `funcVal`, DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_NONE,
+        DL_GPIO_DRIVE_STRENGTH_HIGH, DL_GPIO_HIZ_DISABLE);
+%           } else if (isIn) {
+    DL_GPIO_initPeripheralInputFunction(`iomuxVal`, `funcVal`);
+%           } else {
+    DL_GPIO_initPeripheralOutputFunction(`iomuxVal`, `funcVal`);
+%           }
+%           } catch (_) { /* pin not yet assigned by solver — skip */ }
+%       }
+%   }
+% } /* printPinmux */
+
+% /* ------------------------------------------------------------------ */
+% function printFunction() {
+%   for (let i in instances) {
+%       let inst     = instances[i];
+%       let instName = inst.$name;
+%       let mode     = inst.operatingMode;
+%       let base     = inst.epiInstance;          /* "EPI0"      */
+%       let sdramPtr = base + "SDRAM";            /* "EPI0SDRAM" */
+
+/*
+ * EPI SysConfig generated initialization for `instName`
+ * Instance     : `base`
+ * Operating Mode: `mode`
+ */
+%       if (mode === "DL_EPI_MODE_SDRAM") {
+static const DL_EPI_SDRAM_Config `instName`_SDRAMConfig = {
+    .size         = `inst.SDRAMSize`,
+    .freq         = `getSDRAMFreqEnum(inst)`,
+    .refreshCount = `inst.SDRAMRefreshCount`U,
+    .baudCount0   = `inst.SDRAMBaudCount0`U,
+    .addrMap = {
+        .ramAddr  = `inst.SDRAM_ramAddr`,
+        .ramSize  = `inst.SDRAM_ramSize`,
+        .perAddr  = `inst.SDRAM_perAddr`,
+        .perSize  = `inst.SDRAM_perSize`,
+    },
+};
+%       } else if (mode === "DL_EPI_MODE_GENERAL_PURPOSE") {
+static const DL_EPI_GPConfig `instName`_gpConfig = {
+    .dataSize         = `inst.gpDataSize`,
+    .addrSize         = `inst.gpAddrSize`,
+    .enableRd2Cyc     = `inst.gpEnableRd2Cyc ? "true" : "false"`,
+    .enableWr2Cyc     = `inst.gpEnableWr2Cyc ? "true" : "false"`,
+    .enableClkPin     = `inst.gpEnableClkPin ? "true" : "false"`,
+    .enableClkGate    = `inst.gpEnableClkGate ? "true" : "false"`,
+    .enableReadyInput = `inst.gpEnableReadyInput ? "true" : "false"`,
+    .frm50            = `inst.gpFrm50 ? "true" : "false"`,
+    .frmCnt           = `inst.gpFrmCnt`U,
+    .baudCount0       = `inst.gpBaudCount0`U,
+};
+%       }
+
+SYSCONFIG_WEAK void SYSCFG_DL_`instName`_init(void)
+{
+%       if (mode === "DL_EPI_MODE_SDRAM") {
+    (void) DL_EPI_SDRAM_initAndWait(&`instName`_SDRAMConfig);
+%       } else if (mode === "DL_EPI_MODE_GENERAL_PURPOSE") {
+    DL_EPI_gpInit(&`instName`_gpConfig);
+%       }
+
+    DL_EPI_setFIFOTriggerLevels(`inst.rdFIFOTrigger`, `inst.wrFIFOTrigger`);
+%       if (inst.enableReadStallError || inst.enableWriteFullError) {
+    DL_EPI_setErrorInterruptConfig(`inst.enableWriteFullError ? "true" : "false"`, `inst.enableReadStallError ? "true" : "false"`);
+%       }
+%       let intMask = [];
+%       if (inst.enableInterruptError)  { intMask.push("DL_EPI_INTERRUPT_ERROR"); }
+%       if (inst.enableInterruptRdFIFO) { intMask.push("DL_EPI_INTERRUPT_RD_FIFO"); }
+%       if (inst.enableInterruptWrFIFO) { intMask.push("DL_EPI_INTERRUPT_WR_FIFO"); }
+%       if (inst.enableInterruptDmaRd)  { intMask.push("DL_EPI_INTERRUPT_DMA_RD"); }
+%       if (inst.enableInterruptDmaWr)  { intMask.push("DL_EPI_INTERRUPT_DMA_WR"); }
+%       if (intMask.length > 0) {
+    DL_EPI_enableInterrupt(
+        `intMask.join(" |\n        ")`);
+%       }
+}
+
+%   } /* for i in instances */
+% } /* printFunction */

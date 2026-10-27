@@ -1,0 +1,542 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adding Custom Control Functions &mdash; AM13E230X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/ti-logo.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../../../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="1-Shunt Sensorless FOC — DRV8329" href="../../../examples/am13e230x/1sh_sen_less_foc_drv8329a_index.html" />
+    <link rel="prev" title="Migration to a New Board" href="mca_board_migration.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            AM13E230X SDK User Guide v26.02.00
+              <img src="../../../../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../solutions.html">Solutions</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../solutions.html#overview">Overview</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="solutions_motor_control.html">Solutions - Motor Control</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="control_algorithms.html">Control Algorithms</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="motor_control_architecture.html">Motor Control Architecture</a></li>
+<li class="toctree-l4"><a class="reference internal" href="solutions_motor_control.html#examples">Examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../doxybook2-md-files/index_groups.html">API Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">AM13E230X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../solutions.html">Solutions</a></li>
+          <li class="breadcrumb-item"><a href="solutions_motor_control.html">Solutions - Motor Control</a></li>
+          <li class="breadcrumb-item"><a href="motor_control_architecture.html">Motor Control Architecture</a></li>
+      <li class="breadcrumb-item active">Adding Custom Control Functions</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="adding-custom-control-functions">
+<h1>Adding Custom Control Functions<a class="headerlink" href="#adding-custom-control-functions" title="Link to this heading"></a></h1>
+<p>The motor control application is structured to make it straightforward to add custom
+control logic at three different execution rates:</p>
+<ol class="arabic simple">
+<li><p><strong>Interrupt-based routines</strong> — triggered by a new hardware event (timer, GPIO, etc.)</p></li>
+<li><p><strong>Synchronous routines</strong> — execute at the same rate as the FOC ISR (every PWM cycle)</p></li>
+<li><p><strong>Asynchronous routines</strong> — execute in the low-priority background loop (~1 ms)</p></li>
+</ol>
+<hr class="docutils" />
+<section id="execution-context-summary">
+<h2>Execution Context Summary<a class="headerlink" href="#execution-context-summary" title="Link to this heading"></a></h2>
+<div class="graphviz"><object data="../../../../_images/graphviz-5ac37b7fd258f609a2bd3420499c6ee91262695a.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph execution_contexts {
+    rankdir=TB;
+    node [shape=box, style=&quot;filled,rounded&quot;, fontname=&quot;Helvetica&quot;, fontsize=10, margin=&quot;0.2,0.08&quot;];
+    edge [color=&quot;#555555&quot;];
+
+    subgraph cluster_high {
+        label=&quot;High Priority — ISR rate (= PWM freq, e.g. 66 µs at 15 kHz)&quot;;
+        style=filled;
+        fillcolor=&quot;#fff8f8&quot;;
+        color=&quot;#e74c3c&quot;;
+        A [label=&quot;ADC0_INT1_IRQHandler\nisr.c&quot;, fillcolor=&quot;#f9ebea&quot;, color=&quot;#e74c3c&quot;];
+        B [label=&quot;application_run()\nFOC Feedback → Observers → State Machine → Feedforward&quot;, fillcolor=&quot;#f9ebea&quot;, color=&quot;#e74c3c&quot;];
+        C [label=&quot;Custom synchronous code here\nAfter FOC_runFeedforward()&quot;, fillcolor=&quot;#d5f5e3&quot;, color=&quot;#27ae60&quot;];
+        A -&gt; B -&gt; C;
+    }
+
+    subgraph cluster_medium {
+        label=&quot;Medium Priority — Custom rate&quot;;
+        style=filled;
+        fillcolor=&quot;#fffdf5&quot;;
+        color=&quot;#e67e22&quot;;
+        D [label=&quot;Custom ISR here\nNew timer / GPIO / peripheral ISR\nNVIC priority LOWER than ADC ISR&quot;, fillcolor=&quot;#fdebd0&quot;, color=&quot;#e67e22&quot;];
+    }
+
+    subgraph cluster_low {
+        label=&quot;Low Priority — ~1 ms&quot;;
+        style=filled;
+        fillcolor=&quot;#f5f9ff&quot;;
+        color=&quot;#2980b9&quot;;
+        E [label=&quot;main() background loop&quot;, fillcolor=&quot;#d4e6f1&quot;, color=&quot;#2980b9&quot;];
+        F [label=&quot;FOC_runLowPriorityStateMachine()\nFault check, monitor, trajectory&quot;, fillcolor=&quot;#d4e6f1&quot;, color=&quot;#2980b9&quot;];
+        G [label=&quot;Custom async code here\nUART, LED, logging, host comms&quot;, fillcolor=&quot;#d4e6f1&quot;, color=&quot;#2980b9&quot;];
+        E -&gt; F -&gt; G;
+    }
+}</p></object></div>
+</section>
+<hr class="docutils" />
+<section id="adding-an-interrupt-based-routine">
+<h2>1. Adding an Interrupt-Based Routine<a class="headerlink" href="#adding-an-interrupt-based-routine" title="Link to this heading"></a></h2>
+<p>Use this approach when you need to respond to a hardware event (timer overflow, GPIO
+edge, SPI completion, etc.) at a rate independent of the FOC ISR.</p>
+<section id="step-1-add-the-peripheral-in-sysconfig">
+<h3>Step 1 — Add the Peripheral in SysConfig<a class="headerlink" href="#step-1-add-the-peripheral-in-sysconfig" title="Link to this heading"></a></h3>
+<p>Open the <code class="docutils literal notranslate"><span class="pre">.syscfg</span></code> file and add the new peripheral. For example, to add a 1 kHz timer:</p>
+<ol class="arabic simple">
+<li><p>Add a <code class="docutils literal notranslate"><span class="pre">timer</span></code> module instance</p></li>
+<li><p>Set the period to 1 ms</p></li>
+<li><p>Enable the interrupt</p></li>
+<li><p>Note the generated instance name (e.g., <code class="docutils literal notranslate"><span class="pre">TIMER_0</span></code>)</p></li>
+</ol>
+<p>SysConfig generates the IRQ handler name in <code class="docutils literal notranslate"><span class="pre">ti_sdk_dl_config.h</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Generated by SysConfig */</span>
+<span class="cp">#define TIMER_0_INST                    TIMA0</span>
+<span class="cp">#define TIMER_0_INST_IRQHandler         TIMA0_IRQHandler</span>
+<span class="cp">#define TIMER_0_INST_INT_IRQN           TIMA0_INT_IRQn</span>
+</pre></div>
+</div>
+</section>
+<section id="step-2-add-the-isr-handler-in-isr-c">
+<h3>Step 2 — Add the ISR Handler in <code class="docutils literal notranslate"><span class="pre">isr.c</span></code><a class="headerlink" href="#step-2-add-the-isr-handler-in-isr-c" title="Link to this heading"></a></h3>
+<p>Add the new ISR handler in <a class="reference download internal" download="" href="../../../../_downloads/22142dd8095a810e99776d31b9cae810/isr.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">isr.c</span></code></span></a>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* isr.c */</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;application.h&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;mtr_config.h&quot;</span>
+
+<span class="cm">/* Existing FOC ISR — DO NOT MODIFY */</span>
+<span class="n">MOTOR_CTRL_RAMFUNC</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">ADC0_INT1_IRQHandler</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">HAL_ackMtrADCInt</span><span class="p">(</span><span class="o">&amp;</span><span class="n">motorVars_M1</span><span class="p">.</span><span class="n">halInterface</span><span class="o">-&gt;</span><span class="n">halFOCConfigHandle</span><span class="o">-&gt;</span><span class="n">intCfg</span><span class="p">);</span>
+<span class="w">    </span><span class="n">HAL_setGPIOHigh</span><span class="p">((</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">MTR1_FOC_CTRL_ISR_TIMING_PORT</span><span class="p">,</span><span class="w"> </span><span class="n">MTR1_FOC_CTRL_ISR_TIMING_PIN</span><span class="p">);</span>
+<span class="w">    </span><span class="n">application_run</span><span class="p">((</span><span class="n">MOTOR_Handle</span><span class="p">)</span><span class="o">&amp;</span><span class="n">motorVars_M1</span><span class="p">);</span>
+<span class="w">    </span><span class="n">HAL_setGPIOLow</span><span class="p">((</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">MTR1_FOC_CTRL_ISR_TIMING_PORT</span><span class="p">,</span><span class="w"> </span><span class="n">MTR1_FOC_CTRL_ISR_TIMING_PIN</span><span class="p">);</span>
+<span class="w">    </span><span class="n">systemVars</span><span class="p">.</span><span class="n">timerCntFOCCtrlISR</span><span class="o">++</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="cm">/* Custom 1 kHz timer ISR */</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">TIMA0_IRQHandler</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="cm">/* Acknowledge interrupt */</span>
+<span class="w">    </span><span class="n">DL_TimerA_clearInterruptStatus</span><span class="p">(</span><span class="n">TIMER_0_INST</span><span class="p">,</span><span class="w"> </span><span class="n">DL_TIMER_INTERRUPT_ZERO_EVENT</span><span class="p">);</span>
+
+<span class="w">    </span><span class="cm">/* Custom logic here — e.g., update a communication protocol,</span>
+<span class="cm">     * read a sensor, or update a slow control loop */</span>
+<span class="w">    </span><span class="n">myCustom1kHzTask</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="step-3-set-nvic-priority">
+<h3>Step 3 — Set NVIC Priority<a class="headerlink" href="#step-3-set-nvic-priority" title="Link to this heading"></a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The FOC ADC ISR (<code class="docutils literal notranslate"><span class="pre">ADC0_INT1_IRQHandler</span></code>) must always have the <strong>highest</strong> NVIC priority
+among motor control interrupts. Any custom ISR must be assigned a <strong>lower</strong> priority
+(higher numeric value) to prevent it from preempting the FOC loop.</p>
+<p>Preempting the FOC ISR can cause:</p>
+<ul class="simple">
+<li><p>PWM duty cycle update missed → current distortion</p></li>
+<li><p>Observer state corruption → loss of angle tracking</p></li>
+<li><p>Timing violations → motor instability or fault</p></li>
+</ul>
+</div>
+<p>Set the NVIC priority in <code class="docutils literal notranslate"><span class="pre">main.c</span></code> after <code class="docutils literal notranslate"><span class="pre">SYSCFG_DL_init()</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* main.c — after SYSCFG_DL_init() */</span>
+
+<span class="cm">/* FOC ADC ISR — highest priority (lowest numeric value) */</span>
+<span class="n">NVIC_SetPriority</span><span class="p">(</span><span class="n">ADC0_INT_IRQn</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+
+<span class="cm">/* Custom timer ISR — lower priority than FOC */</span>
+<span class="n">NVIC_SetPriority</span><span class="p">(</span><span class="n">TIMA0_INT_IRQn</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+
+<span class="cm">/* Enable custom timer interrupt */</span>
+<span class="n">NVIC_EnableIRQ</span><span class="p">(</span><span class="n">TIMA0_INT_IRQn</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="nvic-priority-guidelines">
+<h3>NVIC Priority Guidelines<a class="headerlink" href="#nvic-priority-guidelines" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>ISR</p></th>
+<th class="head"><p>Recommended Priority</p></th>
+<th class="head"><p>Rationale</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ADC0_INT1_IRQHandler</span></code> (FOC)</p></td>
+<td><p>0 (highest)</p></td>
+<td><p>Must never be preempted</p></td>
+</tr>
+<tr class="row-odd"><td><p>Gate driver nFAULT GPIO ISR</p></td>
+<td><p>1</p></td>
+<td><p>Fast fault response</p></td>
+</tr>
+<tr class="row-even"><td><p>Custom timer / sensor ISR</p></td>
+<td><p>2–3</p></td>
+<td><p>Non-critical, can be delayed</p></td>
+</tr>
+<tr class="row-odd"><td><p>UART / SPI communication ISR</p></td>
+<td><p>4–7</p></td>
+<td><p>Tolerates latency</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="adding-synchronous-routines-same-rate-as-foc-isr">
+<h2>2. Adding Synchronous Routines (Same Rate as FOC ISR)<a class="headerlink" href="#adding-synchronous-routines-same-rate-as-foc-isr" title="Link to this heading"></a></h2>
+<p>Use this approach when your custom algorithm must execute every PWM cycle — for example,
+a custom current feedforward, a custom observer, or a data capture buffer.</p>
+<section id="where-to-add-code">
+<h3>Where to Add Code<a class="headerlink" href="#where-to-add-code" title="Link to this heading"></a></h3>
+<p>Add custom code in <a class="reference internal" href="#../../../../../../../../solutions/motor_control/common_files/app_lib/source/application.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a>
+inside <code class="docutils literal notranslate"><span class="pre">application_run()</span></code>, <strong>after</strong> <code class="docutils literal notranslate"><span class="pre">FOC_runFeedforward()</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* application.c */</span>
+<span class="n">MOTOR_CTRL_RAMFUNC</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">application_run</span><span class="p">(</span><span class="n">MOTOR_Handle</span><span class="w"> </span><span class="n">motorHandle</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">MOTOR_Vars_t</span><span class="w"> </span><span class="o">*</span><span class="n">obj</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">MOTOR_Vars_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">motorHandle</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">ISRCount</span><span class="o">++</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/* Section 1: FOC Feedback */</span>
+<span class="w">    </span><span class="n">FOC_runFeedback</span><span class="p">(</span><span class="n">obj</span><span class="p">);</span>
+
+<span class="w">    </span><span class="cm">/* Section 2: Observers */</span>
+<span class="w">    </span><span class="n">FOC_runObservers</span><span class="p">(</span><span class="n">obj</span><span class="p">);</span>
+
+<span class="w">    </span><span class="cm">/* Section 3: State Machine */</span>
+<span class="w">    </span><span class="n">FOC_runStateMachine</span><span class="p">(</span><span class="n">obj</span><span class="p">);</span>
+
+<span class="w">    </span><span class="cm">/* Section 4: FOC Feedforward */</span>
+<span class="w">    </span><span class="n">FOC_runFeedforward</span><span class="p">(</span><span class="n">obj</span><span class="p">);</span>
+
+<span class="w">    </span><span class="cm">/* ================================================================</span>
+<span class="cm">     * Section 5: CUSTOM SYNCHRONOUS CODE</span>
+<span class="cm">     * Executes every PWM cycle (at USER_M1_PWM_FREQ_kHz rate).</span>
+<span class="cm">     * All FOC outputs (Idq, Vdq, angleFOC, speed) are available here.</span>
+<span class="cm">     * ================================================================ */</span>
+<span class="w">    </span><span class="n">myCustomSynchronousTask</span><span class="p">(</span><span class="n">obj</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="accessing-foc-data">
+<h3>Accessing FOC Data<a class="headerlink" href="#accessing-foc-data" title="Link to this heading"></a></h3>
+<p>Inside your custom function, all FOC data is available through the <code class="docutils literal notranslate"><span class="pre">MOTOR_Vars_t</span></code> pointer:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Custom synchronous function example */</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">myCustomSynchronousTask</span><span class="p">(</span><span class="n">MOTOR_Vars_t</span><span class="w"> </span><span class="o">*</span><span class="n">obj</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="cm">/* Read FOC outputs */</span>
+<span class="w">    </span><span class="n">float32_t</span><span class="w"> </span><span class="n">speedHz</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">outVars</span><span class="p">.</span><span class="n">speed_Hz</span><span class="p">;</span>
+<span class="w">    </span><span class="n">float32_t</span><span class="w"> </span><span class="n">iqCurrent</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">outVars</span><span class="p">.</span><span class="n">Idq_in_A</span><span class="p">.</span><span class="n">value</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
+<span class="w">    </span><span class="n">float32_t</span><span class="w"> </span><span class="n">angleFOC</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">outVars</span><span class="p">.</span><span class="n">angleFOC_rad</span><span class="p">;</span>
+<span class="w">    </span><span class="n">float32_t</span><span class="w"> </span><span class="n">vdcBus</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">adcData</span><span class="o">-&gt;</span><span class="n">VdcBus_V</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/* Read current references */</span>
+<span class="w">    </span><span class="n">float32_t</span><span class="w"> </span><span class="n">idRef</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">outVars</span><span class="p">.</span><span class="n">Idq_out_A</span><span class="p">.</span><span class="n">value</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+<span class="w">    </span><span class="n">float32_t</span><span class="w"> </span><span class="n">iqRef</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">outVars</span><span class="p">.</span><span class="n">Idq_out_A</span><span class="p">.</span><span class="n">value</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
+
+<span class="w">    </span><span class="cm">/* Custom computation */</span>
+<span class="w">    </span><span class="cm">/* ... */</span>
+
+<span class="w">    </span><span class="cm">/* Optionally modify current references (use with care) */</span>
+<span class="w">    </span><span class="cm">/* obj-&gt;outVars.Idq_out_A.value[0] += myIdFeedforward; */</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="execution-budget">
+<h3>Execution Budget<a class="headerlink" href="#execution-budget" title="Link to this heading"></a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The total ISR execution time (all 5 sections + custom code) must fit within the PWM
+period: <strong>1000 / USER_M1_PWM_FREQ_kHz µs</strong> (e.g. 66 µs at 15 kHz, 10 µs at 100 kHz).
+The motor control algorithm itself consumes approximately <strong>6–10 µs</strong>; the remaining
+budget is available for custom code. Use <code class="docutils literal notranslate"><span class="pre">CPU_TIME_Obj</span></code> to measure:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* main.h already declares: */</span>
+<span class="k">extern</span><span class="w"> </span><span class="n">CPU_TIME_Obj</span><span class="w">    </span><span class="n">cpuTime</span><span class="p">;</span>
+<span class="k">extern</span><span class="w"> </span><span class="n">CPU_TIME_Handle</span><span class="w"> </span><span class="n">cpuTimeHandle</span><span class="p">;</span>
+
+<span class="cm">/* In main.c, after init: */</span>
+<span class="n">CPU_TIME_run</span><span class="p">(</span><span class="n">cpuTimeHandle</span><span class="p">);</span><span class="w">  </span><span class="cm">/* Start measurement */</span>
+<span class="cm">/* Check cpuTime.deltaTimeUsec in watch window */</span>
+</pre></div>
+</div>
+<p>If the ISR overruns, reduce PWM frequency in <code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code> or move non-critical
+computation to the low-priority background loop.</p>
+</div>
+</section>
+<section id="ram-placement">
+<h3>RAM Placement<a class="headerlink" href="#ram-placement" title="Link to this heading"></a></h3>
+<p>Custom synchronous functions that are called from the ISR should be placed in RAM
+to avoid flash wait-state latency:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Place custom ISR-rate function in RAM */</span>
+<span class="n">MOTOR_CTRL_RAMFUNC</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">myCustomSynchronousTask</span><span class="p">(</span><span class="n">MOTOR_Vars_t</span><span class="w"> </span><span class="o">*</span><span class="n">obj</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="cm">/* ... */</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="adding-asynchronous-low-priority-routines">
+<h2>3. Adding Asynchronous Low-Priority Routines<a class="headerlink" href="#adding-asynchronous-low-priority-routines" title="Link to this heading"></a></h2>
+<p>Use this approach for tasks that do not need to run every PWM cycle — communication
+protocols, LED control, fault logging, host interface updates, or slow outer-loop control.</p>
+<section id="option-a-add-to-the-background-loop-in-main-c">
+<h3>Option A — Add to the Background Loop in <code class="docutils literal notranslate"><span class="pre">main.c</span></code><a class="headerlink" href="#option-a-add-to-the-background-loop-in-main-c" title="Link to this heading"></a></h3>
+<p>The simplest approach: add code directly in the <code class="docutils literal notranslate"><span class="pre">main()</span></code> while-loop, gated by the
+1 ms timer:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* main.c */</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">systemVars</span><span class="p">.</span><span class="n">flagEnableSystem</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">true</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">systemVars</span><span class="p">.</span><span class="n">timerCntFOCCtrlISR</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">LOW_PRIORITY_WAIT_TIME_1ms</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">systemVars</span><span class="p">.</span><span class="n">timerCntFOCCtrlISR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">        </span><span class="cm">/* Existing low-priority state machine */</span>
+<span class="w">        </span><span class="n">FOC_runLowPriorityStateMachine</span><span class="p">(</span><span class="o">&amp;</span><span class="n">motorVars_M1</span><span class="p">);</span>
+
+<span class="w">        </span><span class="cm">/* Custom 1 ms task */</span>
+<span class="w">        </span><span class="n">myCustom1msTask</span><span class="p">(</span><span class="o">&amp;</span><span class="n">motorVars_M1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">systemVars</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="option-b-add-inside-foc-runlowprioritystatemachine">
+<h3>Option B — Add Inside <code class="docutils literal notranslate"><span class="pre">FOC_runLowPriorityStateMachine()</span></code><a class="headerlink" href="#option-b-add-inside-foc-runlowprioritystatemachine" title="Link to this heading"></a></h3>
+<p>For tasks that need access to the motor state machine context, add them inside
+<code class="docutils literal notranslate"><span class="pre">FOC_runLowPriorityStateMachine()</span></code> in
+<a class="reference internal" href="#../../../../../../../../solutions/motor_control/common_files/app_lib/source/application.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* application.c */</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">FOC_runLowPriorityStateMachine</span><span class="p">(</span><span class="n">MOTOR_Handle</span><span class="w"> </span><span class="n">motorHandle</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">MOTOR_Vars_t</span><span class="w"> </span><span class="o">*</span><span class="n">obj</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">MOTOR_Vars_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">motorHandle</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">LowPriority_handleMotorCheckFaults</span><span class="p">(</span><span class="n">motorHandle</span><span class="p">);</span>
+<span class="w">    </span><span class="n">LowPriority_handleMotorCheckStop</span><span class="p">(</span><span class="n">motorHandle</span><span class="p">);</span>
+<span class="w">    </span><span class="n">LowPriority_handleCheckInstaSpinEstimatorErrors</span><span class="p">(</span><span class="n">motorHandle</span><span class="p">);</span>
+<span class="w">    </span><span class="n">LowPriority_handleMotorIDAndTrajectory</span><span class="p">(</span><span class="n">motorHandle</span><span class="p">);</span>
+<span class="w">    </span><span class="n">runMotorMonitor</span><span class="p">(</span><span class="n">motorHandle</span><span class="p">);</span>
+
+<span class="w">    </span><span class="cm">/* State-specific tasks */</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">outVars</span><span class="p">.</span><span class="n">motorState</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="cm">/* ... existing cases ... */</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cm">/* Custom low-priority task — runs every ~1 ms */</span>
+<span class="w">    </span><span class="n">myCustomLowPriorityTask</span><span class="p">(</span><span class="n">motorHandle</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="example-custom-uart-status-report">
+<h3>Example: Custom UART Status Report<a class="headerlink" href="#example-custom-uart-status-report" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Custom 1 ms task — send motor status over UART */</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">myCustom1msTask</span><span class="p">(</span><span class="n">MOTOR_Vars_t</span><span class="w"> </span><span class="o">*</span><span class="n">motor</span><span class="p">,</span><span class="w"> </span><span class="n">SYSTEM_Vars_t</span><span class="w"> </span><span class="o">*</span><span class="n">sys</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">reportCounter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">reportCounter</span><span class="o">++</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cm">/* Send status every 100 ms (every 100 calls at 1 ms rate) */</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">reportCounter</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">100U</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">reportCounter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span>
+
+<span class="w">        </span><span class="cm">/* Read motor status */</span>
+<span class="w">        </span><span class="n">float32_t</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">motor</span><span class="o">-&gt;</span><span class="n">outVars</span><span class="p">.</span><span class="n">speed_Hz</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">uint16_t</span><span class="w">  </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint16_t</span><span class="p">)</span><span class="n">motor</span><span class="o">-&gt;</span><span class="n">outVars</span><span class="p">.</span><span class="n">motorState</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">uint16_t</span><span class="w">  </span><span class="n">fault</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">motor</span><span class="o">-&gt;</span><span class="n">outVars</span><span class="p">.</span><span class="n">faultMtrNow</span><span class="p">.</span><span class="n">all</span><span class="p">;</span>
+
+<span class="w">        </span><span class="cm">/* Format and send (non-blocking) */</span>
+<span class="w">        </span><span class="cm">/* myUART_sendStatus(speed, state, fault); */</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="example-custom-slow-outer-loop-control">
+<h3>Example: Custom Slow Outer-Loop Control<a class="headerlink" href="#example-custom-slow-outer-loop-control" title="Link to this heading"></a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Custom 10 ms outer-loop (runs every 10 calls at 1 ms rate) */</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">myCustomOuterLoop</span><span class="p">(</span><span class="n">MOTOR_Vars_t</span><span class="w"> </span><span class="o">*</span><span class="n">motor</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">outerLoopCounter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">outerLoopCounter</span><span class="o">++</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">outerLoopCounter</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">10U</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">outerLoopCounter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span>
+
+<span class="w">        </span><span class="cm">/* Read sensor or host command */</span>
+<span class="w">        </span><span class="n">float32_t</span><span class="w"> </span><span class="n">targetSpeed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">myReadSpeedCommand</span><span class="p">();</span>
+
+<span class="w">        </span><span class="cm">/* Update speed reference — ISR reads this next cycle */</span>
+<span class="w">        </span><span class="n">motor</span><span class="o">-&gt;</span><span class="n">inputCtrl</span><span class="p">.</span><span class="n">speedRef_Hz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">targetSpeed</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Writing to <code class="docutils literal notranslate"><span class="pre">motor-&gt;inputCtrl.speedRef_Hz</span></code> from the background loop is safe because
+the speed controller runs at a decimated rate (<code class="docutils literal notranslate"><span class="pre">numCtrlTicksPerSpeedTick</span></code> = 10 ISR
+ticks). The background loop runs every <code class="docutils literal notranslate"><span class="pre">LOW_PRIORITY_WAIT_TIME_1ms</span></code> ISR ticks
+(= 1000 / <code class="docutils literal notranslate"><span class="pre">USER_M1_PWM_FREQ_kHz</span></code>), which is much slower than the FOC ISR, so
+there is no race condition on this float variable on a single-core M33.</p>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Approach</p></th>
+<th class="head"><p>Rate</p></th>
+<th class="head"><p>Where to Add</p></th>
+<th class="head"><p>Use Case</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>New ISR</p></td>
+<td><p>Custom (hardware event)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">isr.c</span></code> + SysConfig</p></td>
+<td><p>Sensor read, protocol response</p></td>
+</tr>
+<tr class="row-odd"><td><p>Synchronous</p></td>
+<td><p>Every PWM cycle (<code class="docutils literal notranslate"><span class="pre">USER_M1_PWM_FREQ_kHz</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">application_run()</span></code> in <code class="docutils literal notranslate"><span class="pre">application.c</span></code></p></td>
+<td><p>Custom observer, feedforward, data capture</p></td>
+</tr>
+<tr class="row-even"><td><p>Asynchronous (background)</p></td>
+<td><p>Every <code class="docutils literal notranslate"><span class="pre">LOW_PRIORITY_WAIT_TIME_1ms</span></code> ISR ticks (~1 ms)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">main()</span></code> while-loop or <code class="docutils literal notranslate"><span class="pre">FOC_runLowPriorityStateMachine()</span></code></p></td>
+<td><p>UART, LED, host interface, slow outer loop</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Never</strong> add blocking delays (<code class="docutils literal notranslate"><span class="pre">while</span></code>, <code class="docutils literal notranslate"><span class="pre">for</span></code> loops waiting on hardware) inside the
+FOC ISR or <code class="docutils literal notranslate"><span class="pre">application_run()</span></code>. Any blocking code will cause the ISR to overrun its
+execution budget (1000 / <code class="docutils literal notranslate"><span class="pre">USER_M1_PWM_FREQ_kHz</span></code> µs) and corrupt the FOC execution.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mca_board_migration.html" class="btn btn-neutral float-left" title="Migration to a New Board" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../../examples/am13e230x/1sh_sen_less_foc_drv8329a_index.html" class="btn btn-neutral float-right" title="1-Shunt Sensorless FOC — DRV8329" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

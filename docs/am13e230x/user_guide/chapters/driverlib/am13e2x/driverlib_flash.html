@@ -1,0 +1,363 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flash &mdash; AM13E230X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/ti-logo.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Kernel" href="../../kernel/kernel.html" />
+    <link rel="prev" title="Driverlib" href="../driverlib.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            AM13E230X SDK User Guide v26.02.00
+              <img src="../../../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../driverlib.html">Driverlib</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Flash</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#dl-flash-flash-recommended">dl_flash — Flash (Recommended)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#when-to-use">When to use</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#dl-flashctl-flash-controller">dl_flashctl — Flash Controller</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id1">When to use</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#dl-fri-flash-read-interface-fri">dl_fri — Flash Read Interface (FRI)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#wait-state-recommendations">Wait state recommendations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id2">When to use</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#choosing-the-right-module">Choosing the right module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../doxybook2-md-files/index_groups.html">API Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">AM13E230X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../driverlib.html">Driverlib</a></li>
+      <li class="breadcrumb-item active">Flash</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="flash">
+<h1>Flash<a class="headerlink" href="#flash" title="Link to this heading"></a></h1>
+<p>The AM13E2X flash driverlib is split across three header files, each serving a distinct purpose.
+Together they provide complete access to the non-volatile memory (NVM) system — from high-level
+erase/program operations, through low-level flash controller register manipulation, to flash read
+interface configuration.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head"><p>Header</p></th>
+<th class="head"><p>Purpose</p></th>
+<th class="head"><p>API Reference</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Flash</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code></p></td>
+<td><p>High-level flash erase and program operations (recommended)</p></td>
+<td><p><strong><a class="reference internal" href="../../../doxybook2-md-files/group__DL__FLASH__AM13E230X.html"><span class="std std-doc">FLASH API Guide</span></a></strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>FlashCTL</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code></p></td>
+<td><p>Low-level flash controller register APIs</p></td>
+<td><p><strong><a class="reference internal" href="../../../doxybook2-md-files/group__DL__FLASHCTL__AM13E230X.html"><span class="std std-doc">FLASHCTL API Guide</span></a></strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>FRI</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dl_fri.h</span></code></p></td>
+<td><p>Flash Read Interface — cache, data line buffer, ECC, and wait state configuration</p></td>
+<td><p><strong><a class="reference internal" href="../../../doxybook2-md-files/group__DL__FRI__AM13E230X.html"><span class="std std-doc">FRI API Guide</span></a></strong></p></td>
+</tr>
+</tbody>
+</table>
+<hr class="docutils" />
+<section id="dl-flash-flash-recommended">
+<h2>dl_flash — Flash (Recommended)<a class="headerlink" href="#dl-flash-flash-recommended" title="Link to this heading"></a></h2>
+<p>The Flash module is the <strong>recommended high-level</strong> interface for flash erase and program
+operations. It wraps the FlashCTL APIs and handles address validation, semaphore
+acquisition/release, sector unprotection, ECC generation, and post-operation verification
+automatically.</p>
+<section id="when-to-use">
+<h3>When to use<a class="headerlink" href="#when-to-use" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>For <strong>most application-level flash operations</strong> — this is the recommended starting point.</p></li>
+<li><p>When you want a <strong>simple erase-then-program workflow</strong> without managing low-level details.</p></li>
+<li><p>When you want <strong>automatic address validation</strong> and meaningful error codes.</p></li>
+<li><p>When you want <strong>automatic ECC generation</strong> and post-operation verification.</p></li>
+<li><p>When you want <strong>automatic semaphore handling</strong> for safe flash access.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> only supports programming the <strong>MAIN flash bank</strong>. To program the non-main flash
+bank, use the lower-level <code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code> APIs directly.</p>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="dl-flashctl-flash-controller">
+<h2>dl_flashctl — Flash Controller<a class="headerlink" href="#dl-flashctl-flash-controller" title="Link to this heading"></a></h2>
+<p>The FlashCTL module is the <strong>low-level</strong> interface to the NVM controller hardware registers.
+It exposes every command type the flash controller supports (program, erase, read-verify,
+blank-verify, mode-change, clear-status) and gives the caller full control over command
+parameters such as address, byte-enable masks, data registers, ECC overrides, and
+sector/bank protection.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>TI recommends using the higher-level <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> APIs for most use cases.
+Use <code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code> only when you need fine-grained control that the high-level
+APIs do not provide.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Flash semaphore must be managed explicitly when using FlashCTL APIs.</strong></p>
+<ul class="simple">
+<li><p>The flash semaphore <strong>must be acquired</strong> before the first FlashCTL API call and
+<strong>released</strong> at the end of the flash code sequence.</p></li>
+<li><p>The higher-level <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> APIs <strong>internally acquire and release</strong> the flash
+semaphore on every call.</p></li>
+<li><p><strong>FlashCTL only:</strong> When exclusively using <code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code> APIs, acquire the flash
+semaphore once at the start of the flash code sequence and release it at the end of
+the flash code sequence.</p></li>
+<li><p><strong>Intermixing <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> and <code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code>:</strong> Each <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> API call
+internally releases the flash semaphore upon return. When a <code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code> call
+follows a <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> call, the flash semaphore <strong>must be re-acquired</strong> before the
+<code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code> call. This rule applies at every point in the code sequence where a
+<code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code> call is preceded by a <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> call.</p></li>
+</ul>
+</div>
+<hr class="docutils" />
+<section id="id1">
+<h3>When to use<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>When you need <strong>sub-word programming</strong> (e.g. 8-bit or 16-bit writes) with precise byte-enable
+control.</p></li>
+<li><p>When you need to <strong>manually supply ECC codes</strong> instead of relying on hardware ECC generation.</p></li>
+<li><p>When you need to <strong>directly manipulate sector protection</strong> before issuing commands.</p></li>
+<li><p>When you need <strong>explicit semaphore control</strong> for flash operations.</p></li>
+<li><p>When you need to <strong>program the NON-MAIN flash bank</strong>.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="dl-fri-flash-read-interface-fri">
+<h2>dl_fri — Flash Read Interface (FRI)<a class="headerlink" href="#dl-fri-flash-read-interface-fri" title="Link to this heading"></a></h2>
+<p>The FRI module manages the <strong>flash read interface</strong>, controlling how the CPU and DMA access
+flash memory. It provides APIs to configure the flash cache, data line buffer (DLB), ECC
+(Error Correcting Code), and read wait states. These settings directly affect flash read
+performance and data integrity.</p>
+<section id="wait-state-recommendations">
+<h3>Wait state recommendations<a class="headerlink" href="#wait-state-recommendations" title="Link to this heading"></a></h3>
+<p>The number of flash read wait states should be configured based on the system clock (SYSCLK)
+frequency:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>SYSCLK Frequency</p></th>
+<th class="head"><p>Recommended Wait States</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>&lt; 50 MHz</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>50 MHz – 100 MHz</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>100 MHz – 150 MHz</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>150 MHz – 200 MHz</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>200 MHz – 250 MHz</p></td>
+<td><p>4</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">DL_FRI_setReadWaitStates()</span></code> is declared with the <code class="docutils literal notranslate"><span class="pre">RAMFUNC</span></code> attribute, meaning it executes
+from RAM. This is required because changing flash wait states while executing from flash
+could cause unpredictable behavior.</p>
+</div>
+</section>
+<section id="id2">
+<h3>When to use<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>After <strong>changing the system clock frequency</strong> to update flash read wait states accordingly.</p></li>
+<li><p>To <strong>enable or disable flash cache</strong> for performance tuning or debugging.</p></li>
+<li><p>To <strong>enable or disable the data line buffer</strong> for DMA flash read optimization.</p></li>
+<li><p>To <strong>configure flash ECC</strong> for data integrity checking.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="choosing-the-right-module">
+<h2>Choosing the right module<a class="headerlink" href="#choosing-the-right-module" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-text">Module selection guide</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 45.5%" />
+<col style="width: 18.2%" />
+<col style="width: 18.2%" />
+<col style="width: 18.2%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Use case</p></th>
+<th class="head"><p>Flash</p></th>
+<th class="head"><p>FlashCTL</p></th>
+<th class="head"><p>FRI</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Simple erase + program with error checking</p></td>
+<td><p>✅</p></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Sub-word programming (8/16-bit)</p></td>
+<td></td>
+<td><p>✅</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Manual ECC code injection (write path)</p></td>
+<td></td>
+<td><p>✅</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Non-blocking flash operations with interrupt</p></td>
+<td></td>
+<td><p>✅</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Fine-grained sector protection control</p></td>
+<td></td>
+<td><p>✅</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Semaphore management</p></td>
+<td><p>✅ (automatic)</p></td>
+<td><p>✅</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Configure flash read wait states</p></td>
+<td></td>
+<td></td>
+<td><p>✅</p></td>
+</tr>
+<tr class="row-odd"><td><p>Enable/disable flash cache or data line buffer</p></td>
+<td></td>
+<td></td>
+<td><p>✅</p></td>
+</tr>
+<tr class="row-even"><td><p>Configure flash ECC (read path)</p></td>
+<td></td>
+<td></td>
+<td><p>✅</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../driverlib.html" class="btn btn-neutral float-left" title="Driverlib" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../kernel/kernel.html" class="btn btn-neutral float-right" title="Kernel" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

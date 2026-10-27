@@ -1,0 +1,180 @@
+
+
+
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "AM13E230x" --part "AM13E230x" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ * @v2CliArgs --device "AM13E23019" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ */
+
+
+/**
+ * Import the modules used in this configuration.
+ */
+const config = scripting.addModule("/drivers/config");
+const mcpwm  = scripting.addModule("/drivers/mcpwm", {}, false);
+const mcpwm1 = mcpwm.addInstance();
+const mcpwm2 = mcpwm.addInstance();
+const mcpwm3 = mcpwm.addInstance();
+const mcpwm4 = mcpwm.addInstance();
+const mcpwm5 = mcpwm.addInstance();
+const sysctl = scripting.addModule("/drivers/sysctl");
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+mcpwm1.mcpwmBase                                   = "MCPWM0";
+mcpwm1.pinList                                     = ["1A","1B"];
+mcpwm1.$name                                       = "MCPWM_NO_DB";
+mcpwm1.enablePWM2A                                 = false;
+mcpwm1.enablePWM2B                                 = false;
+mcpwm1.enablePWM3A                                 = false;
+mcpwm1.enablePWM3B                                 = false;
+mcpwm1.timeBase.$name                              = "drivers_mcpwm_v0_mcpwm_timeBase0";
+mcpwm1.timeBase.counterMode                        = "DL_MCPWM_COUNTER_MODE_UP_DOWN";
+mcpwm1.timeBase.enablePhaseShift                   = true;
+mcpwm1.timeBase.periodValue                        = 4000;
+mcpwm1.counterCompare.$name                        = "drivers_mcpwm_v0_mcpwm_counterCompare0";
+mcpwm1.counterCompare.PWM1_CMPA                    = 1000;
+mcpwm1.counterCompare.PWM1_CMPB                    = 3000;
+mcpwm1.actionQualifier.$name                       = "drivers_mcpwm_v0_mcpwm_actionQualifier0";
+mcpwm1.actionQualifier.PWM1A.$name                 = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents0";
+mcpwm1.actionQualifier.PWM1A.actionAtCountUpCmpA   = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm1.actionQualifier.PWM1A.actionAtCountDownCmpA = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm1.actionQualifier.PWM1B.$name                 = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents1";
+mcpwm1.actionQualifier.PWM1B.actionAtCountUpCmpB   = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm1.actionQualifier.PWM1B.actionAtCountDownCmpB = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm1.loadMode.$name                              = "drivers_mcpwm_v0_mcpwm_loadMode0";
+mcpwm1.peripheral["1A"].$assign                    = "PA11";
+mcpwm1.peripheral["1B"].$assign                    = "PA12";
+
+mcpwm2.mcpwmBase                                   = "MCPWM1";
+mcpwm2.pinList                                     = ["3A","3B"];
+mcpwm2.$name                                       = "MCPWM_AH";
+mcpwm2.enablePWM1B                                 = false;
+mcpwm2.enablePWM2A                                 = false;
+mcpwm2.enablePWM1A                                 = false;
+mcpwm2.enablePWM2B                                 = false;
+mcpwm2.enableDeadBand                              = true;
+mcpwm2.timeBase.$name                              = "drivers_mcpwm_v0_mcpwm_timeBase1";
+mcpwm2.timeBase.counterMode                        = "DL_MCPWM_COUNTER_MODE_UP_DOWN";
+mcpwm2.timeBase.periodValue                        = 4000;
+mcpwm2.counterCompare.$name                        = "drivers_mcpwm_v0_mcpwm_counterCompare1";
+mcpwm2.counterCompare.PWM3_CMPA                    = 1000;
+mcpwm2.actionQualifier.$name                       = "drivers_mcpwm_v0_mcpwm_actionQualifier1";
+mcpwm2.actionQualifier.PWM3A.$name                 = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents10";
+mcpwm2.actionQualifier.PWM3A.actionAtCountUpCmpA   = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm2.actionQualifier.PWM3A.actionAtCountDownCmpA = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm2.actionQualifier.PWM3B.$name                 = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents11";
+mcpwm2.actionQualifier.PWM3B.actionAtCountUpCmpB   = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm2.actionQualifier.PWM3B.actionAtCountDownCmpB = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm2.loadMode.$name                              = "drivers_mcpwm_v0_mcpwm_loadMode1";
+mcpwm2.peripheral["3A"].$assign                    = "PA25";
+mcpwm2.peripheral["3B"].$assign                    = "PA17";
+mcpwm2.deadBand.$name                              = "drivers_mcpwm_v0_mcpwm_deadBand1";
+mcpwm2.deadBand.enableRED                          = true;
+mcpwm2.deadBand.enableFED                          = true;
+mcpwm2.deadBand.delayRED                           = 1000;
+mcpwm2.deadBand.delayFED                           = 1000;
+
+mcpwm3.mcpwmBase                                   = "MCPWM2";
+mcpwm3.pinList                                     = ["2A","2B"];
+mcpwm3.$name                                       = "MCPWM_AHC";
+mcpwm3.enablePWM1A                                 = false;
+mcpwm3.enablePWM1B                                 = false;
+mcpwm3.enablePWM3A                                 = false;
+mcpwm3.enablePWM3B                                 = false;
+mcpwm3.enableDeadBand                              = true;
+mcpwm3.timeBase.$name                              = "drivers_mcpwm_v0_mcpwm_timeBase2";
+mcpwm3.timeBase.counterMode                        = "DL_MCPWM_COUNTER_MODE_UP_DOWN";
+mcpwm3.timeBase.periodValue                        = 4000;
+mcpwm3.counterCompare.$name                        = "drivers_mcpwm_v0_mcpwm_counterCompare2";
+mcpwm3.counterCompare.PWM2_CMPA                    = 1000;
+mcpwm3.actionQualifier.$name                       = "drivers_mcpwm_v0_mcpwm_actionQualifier2";
+mcpwm3.actionQualifier.PWM2A.$name                 = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents14";
+mcpwm3.actionQualifier.PWM2A.actionAtCountUpCmpA   = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm3.actionQualifier.PWM2A.actionAtCountDownCmpA = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm3.actionQualifier.PWM2B.$name                 = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents15";
+mcpwm3.actionQualifier.PWM2B.actionAtCountUpCmpB   = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm3.actionQualifier.PWM2B.actionAtCountDownCmpB = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm3.loadMode.$name                              = "drivers_mcpwm_v0_mcpwm_loadMode2";
+mcpwm3.peripheral["2A"].$assign                    = "PA22";
+mcpwm3.peripheral["2B"].$assign                    = "PA23";
+mcpwm3.deadBand.$name                              = "drivers_mcpwm_v0_mcpwm_deadBand2";
+mcpwm3.deadBand.polarityFED                        = "DL_MCPWM_DB_POLARITY_ACTIVE_LOW";
+mcpwm3.deadBand.enableRED                          = true;
+mcpwm3.deadBand.enableFED                          = true;
+mcpwm3.deadBand.delayRED                           = 1000;
+mcpwm3.deadBand.delayFED                           = 1000;
+
+mcpwm4.$name                                       = "MCPWM_AL";
+mcpwm4.mcpwmBase                                   = "MCPWM3";
+mcpwm4.pinList                                     = ["3A","3B"];
+mcpwm4.enablePWM1B                                 = false;
+mcpwm4.enablePWM1A                                 = false;
+mcpwm4.enablePWM2A                                 = false;
+mcpwm4.enablePWM2B                                 = false;
+mcpwm4.enableDeadBand                              = true;
+mcpwm4.timeBase.$name                              = "drivers_mcpwm_v0_mcpwm_timeBase3";
+mcpwm4.timeBase.counterMode                        = "DL_MCPWM_COUNTER_MODE_UP_DOWN";
+mcpwm4.timeBase.periodValue                        = 4000;
+mcpwm4.counterCompare.$name                        = "drivers_mcpwm_v0_mcpwm_counterCompare3";
+mcpwm4.counterCompare.PWM3_CMPA                    = 1000;
+mcpwm4.actionQualifier.$name                       = "drivers_mcpwm_v0_mcpwm_actionQualifier3";
+mcpwm4.actionQualifier.PWM3A.$name                 = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents7";
+mcpwm4.actionQualifier.PWM3A.actionAtCountUpCmpA   = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm4.actionQualifier.PWM3A.actionAtCountDownCmpA = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm4.actionQualifier.PWM3B.$name                 = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents8";
+mcpwm4.actionQualifier.PWM3B.actionAtCountUpCmpB   = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm4.actionQualifier.PWM3B.actionAtCountDownCmpB = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm4.loadMode.$name                              = "drivers_mcpwm_v0_mcpwm_loadMode3";
+mcpwm4.peripheral.$assign                          = "MCPWM3";
+mcpwm4.peripheral["3A"].$assign                    = "PA9";
+mcpwm4.peripheral["3B"].$assign                    = "PA3";
+mcpwm4.deadBand.$name                              = "drivers_mcpwm_v0_mcpwm_deadBand0";
+mcpwm4.deadBand.polarityRED                        = "DL_MCPWM_DB_POLARITY_ACTIVE_LOW";
+mcpwm4.deadBand.polarityFED                        = "DL_MCPWM_DB_POLARITY_ACTIVE_LOW";
+mcpwm4.deadBand.enableRED                          = true;
+mcpwm4.deadBand.enableFED                          = true;
+mcpwm4.deadBand.delayRED                           = 1000;
+mcpwm4.deadBand.delayFED                           = 1000;
+
+mcpwm5.mcpwmBase                                   = "MCPWM4";
+mcpwm5.pinList                                     = ["1A","1B"];
+mcpwm5.$name                                       = "MCPWM_ALC";
+mcpwm5.enablePWM2A                                 = false;
+mcpwm5.enablePWM2B                                 = false;
+mcpwm5.enablePWM3A                                 = false;
+mcpwm5.enablePWM3B                                 = false;
+mcpwm5.enableDeadBand                              = true;
+mcpwm5.timeBase.$name                              = "drivers_mcpwm_v0_mcpwm_timeBase4";
+mcpwm5.timeBase.counterMode                        = "DL_MCPWM_COUNTER_MODE_UP_DOWN";
+mcpwm5.timeBase.periodValue                        = 4000;
+mcpwm5.counterCompare.$name                        = "drivers_mcpwm_v0_mcpwm_counterCompare4";
+mcpwm5.counterCompare.PWM1_CMPA                    = 1000;
+mcpwm5.actionQualifier.$name                       = "drivers_mcpwm_v0_mcpwm_actionQualifier4";
+mcpwm5.actionQualifier.PWM1A.$name                 = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents2";
+mcpwm5.actionQualifier.PWM1A.actionAtCountUpCmpA   = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm5.actionQualifier.PWM1A.actionAtCountDownCmpA = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm5.actionQualifier.PWM1B.$name                 = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents25";
+mcpwm5.actionQualifier.PWM1B.actionAtCountUpCmpB   = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm5.actionQualifier.PWM1B.actionAtCountDownCmpB = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm5.loadMode.$name                              = "drivers_mcpwm_v0_mcpwm_loadMode4";
+mcpwm5.peripheral["1A"].$assign                    = "PB3";
+mcpwm5.peripheral["1B"].$assign                    = "PA7";
+mcpwm5.deadBand.$name                              = "drivers_mcpwm_v0_mcpwm_deadBand4";
+mcpwm5.deadBand.polarityRED                        = "DL_MCPWM_DB_POLARITY_ACTIVE_LOW";
+mcpwm5.deadBand.enableRED                          = true;
+mcpwm5.deadBand.enableFED                          = true;
+mcpwm5.deadBand.delayRED                           = 1000;
+mcpwm5.deadBand.delayFED                           = 1000;
+
+sysctl.peripheral.$assign = "SYSCTL";
+
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */

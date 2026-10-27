@@ -1,0 +1,33 @@
+
+
+
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "AM13E230x" --part "AM13E230x" --package "LQFP64_G" --product "AM13E2X SDK@26.02.00"
+ * @v2CliArgs --device "AM13E23019" --package "LQFP64_G" --product "AM13E2X SDK@26.02.00"
+ */
+
+
+
+/**
+ * Import the modules used in this configuration.
+ */
+const timerPwm  = scripting.addModule("/drivers/timerPwm", {}, false);
+const timerPwm1 = timerPwm.addInstance();
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+timerPwm1.$name                      = "APP_TIMER_PWM_0";
+timerPwm1.registerInterrupt          = true;
+timerPwm1.timerCount                 = 100000;
+timerPwm1.pwmMode                    = "CENTER_ALIGN";
+timerPwm1.ccIndex                    = [0];
+timerPwm1.dutyArgs                   = "[50,0]";
+timerPwm1.interrupts                 = ["DL_TIMER_INTERRUPT_ZERO_EVENT"];
+timerPwm1.PWM_CHANNEL_0.$name        = "drivers_timer_v0_timerPwmCC0";
+timerPwm1.ccp0PinConfig.$name        = "drivers_gpio_v0_gpioPinConfig0";
+timerPwm1.peripheral.ccp0Pin.$assign = "PA3";
+
+const sysctl = scripting.addModule("/drivers/sysctl", {}, false);

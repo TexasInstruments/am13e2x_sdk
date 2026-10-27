@@ -1,0 +1,69 @@
+
+
+
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "AM13E230x" --part "AM13E230x" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ * @v2CliArgs --device "AM13E23019" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ */
+
+
+/**
+ * Import the modules used in this configuration.
+ */
+const adc    = scripting.addModule("/drivers/adc", {}, false);
+const adc1   = adc.addInstance();
+const dma    = scripting.addModule("/drivers/dma");
+const dma1   = dma.addInstance();
+const gpio   = scripting.addModule("/drivers/gpio", {}, false);
+const gpio1  = gpio.addInstance();
+const gpio2  = gpio.addInstance();
+const sysctl = scripting.addModule("/drivers/sysctl");
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+adc1.numberOfSOCs            = 2;
+adc1.enableSEQs              = true;
+adc1.interruptPulseMode      = "DL_ADC_PULSE_END_OF_CONV";
+adc1.adcClockPrescaler    = "DL_ADC_CLOCK_DIVIDE_2_5";
+adc1.$name                   = "APP_ADC";
+adc1.numberOfSEQs            = 1;
+adc1.enabledDMAInts          = ["DMAINT1"];
+adc1.SOC0.channel            = "PA16";
+adc1.SOC1.channel            = "PA16";
+adc1.SEQ1.numberOfSOCs       = 2;
+adc1.SEQ1.sampleWindow    = 19;
+adc1.DMAINT1.enableInterrupt = true;
+adc1.DMAINT1.continuousMode  = true;
+adc1.DMAINT1.SOCSource       = "SOC1";
+
+dma.registerIntDMA0 = true;
+
+dma1.enableInterrupt       = true;
+dma1.$name                 = "APP";
+dma1.triggerSelectInternal = 1;
+dma1.addressMode           = "f2b";
+dma1.configureTransferSize = true;
+dma1.transferSize          = 512;
+dma1.triggerSelect         = "DL_DMA_TRIGGER_SOURCE_ADC0_DMA_TRIG1";
+dma1.transferMode          = "FULL_CH_REPEAT_SINGLE";
+
+gpio1.$name                          = "GPIO_GRP_0";
+gpio1.associatedPins[0].$name        = "PASS_LED";
+gpio1.associatedPins[0].initialValue = "SET";
+gpio1.associatedPins[0].pin.$assign  = "PD6";
+
+gpio2.$name                          = "GPIO_GRP_1";
+gpio2.associatedPins[0].$name        = "FAIL_LED";
+gpio2.associatedPins[0].initialValue = "SET";
+gpio2.associatedPins[0].pin.$assign  = "PD5";
+
+sysctl.VREFSource = "DL_SYSCTL_VREF_INTERNAL_3_3_V";
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */

@@ -1,0 +1,617 @@
+\doxysection{dl\+\_\+flashctl.\+h}
+\hypertarget{dl__flashctl_8h_source}{}\label{dl__flashctl_8h_source}\index{dl\_flashctl.h@{dl\_flashctl.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*This\ file\ is\ AUTO\ GENERATED,\ DO\ NOT\ EDIT\ manually*/}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ Copyright\ (c)\ 2024,\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ All\ rights\ reserved.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ are\ met:}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ *\ \ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ *\ \ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the\ distribution.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ *\ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *\ \ \ \ its\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#ifndef\ DL\_FLASHCTL\_H}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_H}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#include\ <soc.h>}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#include\ <dl\_common.h>}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#include\ <dl\_factoryregion.h>}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#include\ <dl\_sysctl.h>}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00062\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#define\ NVMNW\_BANK0\_MAIN\_ADDRESS\ (0x00000000U)}}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#define\ NVMNW\_BANK1\_MAIN\_ADDRESS\ (0x00040000U)}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#define\ NVMNW\_BANK0\_NONMAIN\_ADDRESS\ (0x60100000U)}}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\#define\ NVMNW\_BANK1\_NONMAIN\_ADDRESS\ (0x60101000U)}}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#define\ NVMNW\_MAIN\_ECC\_ADDRESS\ (0x60200000U)}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#define\ NVMNW\_NONMAIN\_ECC\_ADDRESS\ (0x60260000U)}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_PROGRAM\_8\_WITHOUT\_ECC\ (0x00000001U)}}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_PROGRAM\_16\_WITHOUT\_ECC\ (0x00000003U)}}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_PROGRAM\_32\_WITHOUT\_ECC\ (0x0000000FU)}}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_PROGRAM\_64\_WITHOUT\_ECC\ (0x000000FFU)}}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_PROGRAM\_96\_WITHOUT\_ECC\ (0x00000FFFU)}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_PROGRAM\_128\_WITHOUT\_ECC\ (0x0000FFFFU)}}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_PROGRAM\_8\_WITH\_ECC\ (0x00010001U)}}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_PROGRAM\_16\_WITH\_ECC\ (0x00010003U)}}
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_PROGRAM\_32\_WITH\_ECC\ (0x0001000FU)}}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_PROGRAM\_64\_WITH\_ECC\ (0x000100FFU)}}
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00148\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_PROGRAM\_96\_WITH\_ECC\ (0x00030FFFU)}}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_PROGRAM\_128\_WITH\_ECC\ (0x0003FFFFU)}}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_READ\_VERIFY\_8\_WITHOUT\_ECC\ (0x00000001U)}}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_READ\_VERIFY\_16\_WITHOUT\_ECC\ (0x00000003U)}}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_READ\_VERIFY\_32\_WITHOUT\_ECC\ (0x0000000FU)}}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_READ\_VERIFY\_64\_WITHOUT\_ECC\ (0x000000FFU)}}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_READ\_VERIFY\_96\_WITHOUT\_ECC\ (0x00000FFFU)}}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_READ\_VERIFY\_128\_WITHOUT\_ECC\ (0x0000FFFFU)}}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_READ\_VERIFY\_8\_WITH\_ECC\ (0x00010001U)}}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00193\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_READ\_VERIFY\_16\_WITH\_ECC\ (0x00010003U)}}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00198\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_READ\_VERIFY\_32\_WITH\_ECC\ (0x0001000FU)}}
+\DoxyCodeLine{00199\ }
+\DoxyCodeLine{00203\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_READ\_VERIFY\_64\_WITH\_ECC\ (0x000100FFU)}}
+\DoxyCodeLine{00204\ }
+\DoxyCodeLine{00208\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_READ\_VERIFY\_96\_WITH\_ECC\ (0x00030FFFU)}}
+\DoxyCodeLine{00209\ }
+\DoxyCodeLine{00213\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_READ\_VERIFY\_128\_WITH\_ECC\ (0x0003FFFFU)}}
+\DoxyCodeLine{00214\ }
+\DoxyCodeLine{00222\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_INTERRUPT\_DONE\ (NVMNW\_MIS\_DONE\_SET)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00232\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_COMMAND\_TYPE\_NO\_OPERATION\ (NVMNW\_CMDTYPE\_COMMAND\_NOOP)}}
+\DoxyCodeLine{00233\ }
+\DoxyCodeLine{00237\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_COMMAND\_TYPE\_PROGRAM\ (NVMNW\_CMDTYPE\_COMMAND\_PROGRAM)}}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00242\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_COMMAND\_TYPE\_ERASE\ (NVMNW\_CMDTYPE\_COMMAND\_ERASE)}}
+\DoxyCodeLine{00243\ }
+\DoxyCodeLine{00247\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_COMMAND\_TYPE\_READ\_VERIFY\ (NVMNW\_CMDTYPE\_COMMAND\_READVERIFY\_\_SECRET\_ENUM)}}
+\DoxyCodeLine{00248\ }
+\DoxyCodeLine{00252\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_COMMAND\_TYPE\_BLANK\_VERIFY\ (NVMNW\_CMDTYPE\_COMMAND\_BLANKVERIFY)}}
+\DoxyCodeLine{00253\ }
+\DoxyCodeLine{00257\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_COMMAND\_TYPE\_MODE\_CHANGE\ (NVMNW\_CMDTYPE\_COMMAND\_MODECHANGE)}}
+\DoxyCodeLine{00258\ }
+\DoxyCodeLine{00262\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_COMMAND\_TYPE\_CLEAR\_STATUS\ (NVMNW\_CMDTYPE\_COMMAND\_CLEARSTATUS)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00264\ }
+\DoxyCodeLine{00268\ \textcolor{preprocessor}{\#define\ DL\_FLASHCTL\_SECTOR\_SIZE\ (2048U)}}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00271\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00272\ \{}
+\DoxyCodeLine{00274\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gga987c2ff9232d4205c98af65ff7d7c2e2adf1053097cc9922b5182155e01255b15}{DL\_FLASHCTL\_COMMAND\_SIZE\_ONE\_WORD}}\ \ \ \ =\ NVMNW\_CMDTYPE\_SIZE\_ONEWORD,}
+\DoxyCodeLine{00276\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gga987c2ff9232d4205c98af65ff7d7c2e2abb50257fbb0d576fef26a5d2112b4e24}{DL\_FLASHCTL\_COMMAND\_SIZE\_TWO\_WORDS}}\ \ \ =\ NVMNW\_CMDTYPE\_SIZE\_TWOWORD,}
+\DoxyCodeLine{00278\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gga987c2ff9232d4205c98af65ff7d7c2e2a28b17ae7f6c070c932e5c535b0763cf5}{DL\_FLASHCTL\_COMMAND\_SIZE\_FOUR\_WORDS}}\ \ =\ NVMNW\_CMDTYPE\_SIZE\_FOURWORD,}
+\DoxyCodeLine{00280\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gga987c2ff9232d4205c98af65ff7d7c2e2a34f344faced02509aa3d2a03f402b193}{DL\_FLASHCTL\_COMMAND\_SIZE\_EIGHT\_WORDS}}\ =\ NVMNW\_CMDTYPE\_SIZE\_EIGHTWORD,}
+\DoxyCodeLine{00282\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gga987c2ff9232d4205c98af65ff7d7c2e2a93756d02007450e02e9745f92d139faa}{DL\_FLASHCTL\_COMMAND\_SIZE\_SECTOR}}\ \ \ \ \ \ =\ NVMNW\_CMDTYPE\_SIZE\_SECTOR,}
+\DoxyCodeLine{00284\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gga987c2ff9232d4205c98af65ff7d7c2e2a503c9f595f41a0efc5581cbf1c681a0e}{DL\_FLASHCTL\_COMMAND\_SIZE\_BANK}}\ \ \ \ \ \ \ \ =\ NVMNW\_CMDTYPE\_SIZE\_BANK}
+\DoxyCodeLine{00285\ }
+\DoxyCodeLine{00286\ \}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga987c2ff9232d4205c98af65ff7d7c2e2}{DL\_FLASHCTL\_COMMAND\_SIZE}};}
+\DoxyCodeLine{00287\ }
+\DoxyCodeLine{00289\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00290\ \{}
+\DoxyCodeLine{00292\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ggad8b5345481dd655cbd20dadc84e7621ba992837cf4fe4e551a02fdf985f83d977}{DL\_FLASHCTL\_REGION\_SELECT\_MAIN}}\ \ \ \ =\ NVMNW\_CMDCTL\_REGIONSEL\_MAIN,}
+\DoxyCodeLine{00294\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ggad8b5345481dd655cbd20dadc84e7621ba68ba353b3fa5fee3f6bac5da4ad66aa2}{DL\_FLASHCTL\_REGION\_SELECT\_NONMAIN}}\ =\ NVMNW\_CMDCTL\_REGIONSEL\_NONMAIN}
+\DoxyCodeLine{00295\ \}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gad8b5345481dd655cbd20dadc84e7621b}{DL\_FLASHCTL\_REGION\_SELECT}};}
+\DoxyCodeLine{00296\ }
+\DoxyCodeLine{00298\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00299\ \{}
+\DoxyCodeLine{00301\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ggab85614b8c0ccf0edbede3f8e67a805aba469d493dea13302d213e20befce7b94a}{DL\_FLASHCTL\_BANK\_SELECT\_0}}\ =\ NVMNW\_CMDCTL\_BANKSEL\_BANK0,}
+\DoxyCodeLine{00303\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ggab85614b8c0ccf0edbede3f8e67a805abaf267fa2c57968390c6449a6a2bc6107e}{DL\_FLASHCTL\_BANK\_SELECT\_1}}\ =\ NVMNW\_CMDCTL\_BANKSEL\_BANK1}
+\DoxyCodeLine{00304\ \}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gab85614b8c0ccf0edbede3f8e67a805ab}{DL\_FLASHCTL\_BANK\_SELECT}};}
+\DoxyCodeLine{00305\ }
+\DoxyCodeLine{00307\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00308\ \{}
+\DoxyCodeLine{00310\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gga148c247b2058dd33c0dba6912fe5786da7bcfa6d4196d07b0067781185e554222}{DL\_FLASHCTL\_FAIL\_TYPE\_NO\_FAILURE}}\ \ \ \ \ \ \ \ \ \ =\ 0x0,}
+\DoxyCodeLine{00312\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gga148c247b2058dd33c0dba6912fe5786da3693c465277bb8947a26833098c01a07}{DL\_FLASHCTL\_FAIL\_TYPE\_WRITE\_ERASE\_PROTECT}}\ =\ (NVMNW\_STATCMD\_FAILWEPROT\_STATFAIL),}
+\DoxyCodeLine{00314\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gga148c247b2058dd33c0dba6912fe5786dad7b8a08caa79cf5b5efed26bfd9017a7}{DL\_FLASHCTL\_FAIL\_TYPE\_VERIFY\_ERROR}}\ \ \ \ \ \ \ \ =\ NVMNW\_STATCMD\_FAILVERIFY\_STATFAIL,}
+\DoxyCodeLine{00316\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gga148c247b2058dd33c0dba6912fe5786daec821c206bcdc07e76ede93d67145cdb}{DL\_FLASHCTL\_FAIL\_TYPE\_ILLEGAL\_ADDRESS}}\ \ \ \ \ =\ NVMNW\_STATCMD\_FAILILLADDR\_STATFAIL,}
+\DoxyCodeLine{00318\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gga148c247b2058dd33c0dba6912fe5786da7c63943cf22c972a22388a1cfe5cc6f7}{DL\_FLASHCTL\_FAIL\_TYPE\_WRONG\_BANK\_MODE}}\ \ \ \ \ =\ NVMNW\_STATCMD\_FAILMODE\_STATFAIL,}
+\DoxyCodeLine{00320\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gga148c247b2058dd33c0dba6912fe5786da0342be3257c9488dc0e1da5472836d9d}{DL\_FLASHCTL\_FAIL\_TYPE\_MISCELLANEOUS}}\ \ \ \ \ \ \ =\ NVMNW\_STATCMD\_FAILMISC\_STATFAIL,}
+\DoxyCodeLine{00321\ \}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga148c247b2058dd33c0dba6912fe5786d}{DL\_FLASHCTL\_FAIL\_TYPE}};}
+\DoxyCodeLine{00322\ }
+\DoxyCodeLine{00324\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00325\ \{}
+\DoxyCodeLine{00327\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gga81a568bc9c0c10f386e22832683db339ab949d825efba5be4a2b2bae18e22d674}{DL\_FLASHCTL\_COMMAND\_STATUS\_PASSED}}\ \ \ \ \ \ =\ (NVMNW\_STATCMD\_CMDDONE\_STATDONE\ |\ NVMNW\_STATCMD\_CMDPASS\_STATPASS),}
+\DoxyCodeLine{00329\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gga81a568bc9c0c10f386e22832683db339ac935ccce01e97c83b69ce849da44597d}{DL\_FLASHCTL\_COMMAND\_STATUS\_FAILED}}\ \ \ \ \ \ =\ (NVMNW\_STATCMD\_CMDDONE\_STATDONE\ |\ NVMNW\_STATCMD\_CMDPASS\_STATFAIL),}
+\DoxyCodeLine{00331\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gga81a568bc9c0c10f386e22832683db339a8cfd0b0cd5b76a5ce243f3baf6bf07a0}{DL\_FLASHCTL\_COMMAND\_STATUS\_IN\_PROGRESS}}\ =\ (NVMNW\_STATCMD\_CMDINPROGRESS\_STATINPROGRESS)}
+\DoxyCodeLine{00332\ }
+\DoxyCodeLine{00333\ \}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}};}
+\DoxyCodeLine{00334\ }
+\DoxyCodeLine{00336\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00337\ \{}
+\DoxyCodeLine{00339\ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gga61f98ec6fb62e3ecfb573819e96147a8a833d62cb187f2ae4d9c5770eccecb8af}{DL\_FLASHCTL\_IIDX\_DONE}}\ =\ NVMNW\_IIDX\_STAT\_DONE}
+\DoxyCodeLine{00340\ \}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga61f98ec6fb62e3ecfb573819e96147a8}{DL\_FLASHCTL\_IIDX}};}
+\DoxyCodeLine{00341\ }
+\DoxyCodeLine{00348\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga5dae3470d2a5819a8923205003e848bc}{DL\_FlashCTL\_enableInterrupt}}(NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00349\ \{}
+\DoxyCodeLine{00350\ \ \ \ \ flashctl-\/>GEN.IMASK\ =\ NVMNW\_IMASK\_DONE\_ENABLED;}
+\DoxyCodeLine{00351\ \}}
+\DoxyCodeLine{00352\ }
+\DoxyCodeLine{00359\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gaf37b2f1b4baa161ca3f93c3c4551c1b7}{DL\_FlashCTL\_disableInterrupt}}(NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00360\ \{}
+\DoxyCodeLine{00361\ \ \ \ \ flashctl-\/>GEN.IMASK\ =\ NVMNW\_IMASK\_DONE\_DISABLED;}
+\DoxyCodeLine{00362\ \}}
+\DoxyCodeLine{00363\ }
+\DoxyCodeLine{00374\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga2125f843513b5448a63d05dd64688626}{DL\_FlashCTL\_isInterruptEnabled}}(\textcolor{keyword}{const}\ NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00375\ \{}
+\DoxyCodeLine{00376\ \ \ \ \ \textcolor{keywordflow}{return}\ (flashctl-\/>GEN.IMASK\ ==\ NVMNW\_IMASK\_DONE\_ENABLED);}
+\DoxyCodeLine{00377\ \}}
+\DoxyCodeLine{00378\ }
+\DoxyCodeLine{00391\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gadf9736a41d573c74638aef5cd15b59fa}{DL\_FlashCTL\_getEnabledInterruptStatus}}(\textcolor{keyword}{const}\ NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00392\ \{}
+\DoxyCodeLine{00393\ \ \ \ \ \textcolor{keywordflow}{return}\ (flashctl-\/>GEN.MIS);}
+\DoxyCodeLine{00394\ \}}
+\DoxyCodeLine{00395\ }
+\DoxyCodeLine{00409\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gae4ad5c4f9838522a46c5a29bd4eabbb2}{DL\_FlashCTL\_getRawInterruptStatus}}(\textcolor{keyword}{const}\ NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00410\ \{}
+\DoxyCodeLine{00411\ \ \ \ \ \textcolor{keywordflow}{return}\ (flashctl-\/>GEN.RIS);}
+\DoxyCodeLine{00412\ \}}
+\DoxyCodeLine{00413\ }
+\DoxyCodeLine{00425\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga77fdc2b23e920face0e514a4430c35e8}{DL\_FlashCTL\_getPendingInterrupt}}(\textcolor{keyword}{const}\ NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00426\ \{}
+\DoxyCodeLine{00427\ \ \ \ \ \textcolor{keywordflow}{return}\ (flashctl-\/>GEN.IIDX);}
+\DoxyCodeLine{00428\ \}}
+\DoxyCodeLine{00429\ }
+\DoxyCodeLine{00435\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga6984250211b4891f2d9ba02a1ca8aebb}{DL\_FlashCTL\_clearInterruptStatus}}(NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00436\ \{}
+\DoxyCodeLine{00437\ \ \ \ \ flashctl-\/>GEN.ICLR\ =\ NVMNW\_ICLR\_DONE\_CLR;}
+\DoxyCodeLine{00438\ \}}
+\DoxyCodeLine{00439\ }
+\DoxyCodeLine{00448\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga2cc8b5ae6fe920740d7ed03aca4a2606}{DL\_FlashCTL\_isCommandExecuted}}(\textcolor{keyword}{const}\ NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00449\ \{}
+\DoxyCodeLine{00450\ \ \ \ \ \textcolor{keywordflow}{return}\ (flashctl-\/>GEN.CMDEXEC\ ==\ NVMNW\_CMDEXEC\_VAL\_EXECUTE);}
+\DoxyCodeLine{00451\ \}}
+\DoxyCodeLine{00452\ }
+\DoxyCodeLine{00459\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gae0b3088f103d2f8cde3dbb112ee6f30d}{DL\_FlashCTL\_setCommandExecute}}(NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00460\ \{}
+\DoxyCodeLine{00461\ \ \ \ \ flashctl-\/>GEN.CMDEXEC\ =\ NVMNW\_CMDEXEC\_VAL\_EXECUTE;}
+\DoxyCodeLine{00462\ \}}
+\DoxyCodeLine{00463\ }
+\DoxyCodeLine{00471\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga7e0adea6387ac95f42e119a622863dd4}{DL\_FlashCTL\_disbleStairStepErase}}(NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00472\ \{}
+\DoxyCodeLine{00473\ \ \ \ \ flashctl-\/>GEN.CMDCTL\ |=\ NVMNW\_CMDCTL\_SSERASEDIS\_DISABLE;}
+\DoxyCodeLine{00474\ \}}
+\DoxyCodeLine{00475\ }
+\DoxyCodeLine{00484\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga2bedc92f6e19cd92cd13bf160cbbcbde}{DL\_FlashCTL\_isStairStepEraseDisabled}}(\textcolor{keyword}{const}\ NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00485\ \{}
+\DoxyCodeLine{00486\ \ \ \ \ \textcolor{keywordflow}{return}\ ((flashctl-\/>GEN.CMDCTL\ \&\ NVMNW\_CMDCTL\_SSERASEDIS\_MASK)\ ==\ NVMNW\_CMDCTL\_SSERASEDIS\_DISABLE);}
+\DoxyCodeLine{00487\ \}}
+\DoxyCodeLine{00488\ }
+\DoxyCodeLine{00498\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga3d02393eb4b69f9a3fa2a69e4f9898ee}{DL\_FlashCTL\_enableStairStepErase}}(NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00499\ \{}
+\DoxyCodeLine{00500\ \ \ \ \ flashctl-\/>GEN.CMDCTL\ \&=\ \string~(NVMNW\_CMDCTL\_SSERASEDIS\_MASK);}
+\DoxyCodeLine{00501\ \}}
+\DoxyCodeLine{00502\ }
+\DoxyCodeLine{00517\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga2171246adbe1a5dde6b0a7269a1477c5}{DL\_FlashCTL\_enableAddressOverrideMode}}(NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00518\ \{}
+\DoxyCodeLine{00519\ \ \ \ \ flashctl-\/>GEN.CMDCTL\ |=\ NVMNW\_CMDCTL\_ADDRXLATEOVR\_OVERRIDE;}
+\DoxyCodeLine{00520\ \}}
+\DoxyCodeLine{00521\ }
+\DoxyCodeLine{00529\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga20f93d4f951babdd71ea2505b941fcf4}{DL\_FlashCTL\_isAddressOverrideModeEnabled}}(\textcolor{keyword}{const}\ NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00530\ \{}
+\DoxyCodeLine{00531\ \ \ \ \ \textcolor{keywordflow}{return}\ ((flashctl-\/>GEN.CMDCTL\ \&\ NVMNW\_CMDCTL\_ADDRXLATEOVR\_MASK)\ ==\ NVMNW\_CMDCTL\_ADDRXLATEOVR\_OVERRIDE);}
+\DoxyCodeLine{00532\ \}}
+\DoxyCodeLine{00533\ }
+\DoxyCodeLine{00541\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga23b63e9970c095ef9fcb2f3002ca6275}{DL\_FlashCTL\_disableAddressOverrideMode}}(NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00542\ \{}
+\DoxyCodeLine{00543\ \ \ \ \ flashctl-\/>GEN.CMDCTL\ \&=\ \string~(NVMNW\_CMDCTL\_ADDRXLATEOVR\_MASK);}
+\DoxyCodeLine{00544\ \}}
+\DoxyCodeLine{00545\ }
+\DoxyCodeLine{00557\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gae68b51798e93662a82adf18a3efbcb5d}{DL\_FlashCTL\_enableOverrideHardwareGeneratedECC}}(NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00558\ \{}
+\DoxyCodeLine{00559\ \ \ \ \ flashctl-\/>GEN.CMDCTL\ |=\ NVMNW\_CMDCTL\_ECCGENOVR\_OVERRIDE;}
+\DoxyCodeLine{00560\ \}}
+\DoxyCodeLine{00561\ }
+\DoxyCodeLine{00569\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga00e2565217e6b8b4297cce09a257bab9}{DL\_FlashCTL\_isOverrideHardwareGeneratedECCEnabled}}(\textcolor{keyword}{const}\ NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00570\ \{}
+\DoxyCodeLine{00571\ \ \ \ \ \textcolor{keywordflow}{return}\ ((flashctl-\/>GEN.CMDCTL\ \&\ NVMNW\_CMDCTL\_ECCGENOVR\_MASK)\ ==\ NVMNW\_CMDCTL\_ECCGENOVR\_OVERRIDE);}
+\DoxyCodeLine{00572\ \}}
+\DoxyCodeLine{00573\ }
+\DoxyCodeLine{00582\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga57fd7d0c56431326f32e16a4e8755183}{DL\_FlashCTL\_disableOverrideHardwareGeneratedECC}}(NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00583\ \{}
+\DoxyCodeLine{00584\ \ \ \ \ flashctl-\/>GEN.CMDCTL\ \&=\ \string~(NVMNW\_CMDCTL\_ECCGENOVR\_MASK);}
+\DoxyCodeLine{00585\ \}}
+\DoxyCodeLine{00586\ }
+\DoxyCodeLine{00598\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga8196c11b7dc3bd70c4f3e82a461dcda3}{DL\_FlashCTL\_setRegionSelect}}(NVMNW\_Regs\ *flashctl,\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gad8b5345481dd655cbd20dadc84e7621b}{DL\_FLASHCTL\_REGION\_SELECT}}\ region)}
+\DoxyCodeLine{00599\ \{}
+\DoxyCodeLine{00600\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&flashctl-\/>GEN.CMDCTL,\ (uint32\_t)region,\ (uint32\_t)NVMNW\_CMDCTL\_REGIONSEL\_MASK);}
+\DoxyCodeLine{00601\ \}}
+\DoxyCodeLine{00602\ }
+\DoxyCodeLine{00612\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gad8b5345481dd655cbd20dadc84e7621b}{DL\_FLASHCTL\_REGION\_SELECT}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga86de94411018b972b17fe89ea8a8e3fb}{DL\_FlashCTL\_getRegionSelect}}(\textcolor{keyword}{const}\ NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00613\ \{}
+\DoxyCodeLine{00614\ \ \ \ \ uint32\_t\ region\ =\ flashctl-\/>GEN.CMDCTL\ \&\ NVMNW\_CMDCTL\_REGIONSEL\_MASK;}
+\DoxyCodeLine{00615\ }
+\DoxyCodeLine{00616\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gad8b5345481dd655cbd20dadc84e7621b}{DL\_FLASHCTL\_REGION\_SELECT}})(region);}
+\DoxyCodeLine{00617\ \}}
+\DoxyCodeLine{00618\ }
+\DoxyCodeLine{00633\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga0f4f5e86bde2a18bca31c6252100a874}{DL\_FlashCTL\_setBankSelect}}(NVMNW\_Regs\ *flashctl,\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gab85614b8c0ccf0edbede3f8e67a805ab}{DL\_FLASHCTL\_BANK\_SELECT}}\ bank)}
+\DoxyCodeLine{00634\ \{}
+\DoxyCodeLine{00635\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&flashctl-\/>GEN.CMDCTL,\ (uint32\_t)bank,\ (uint32\_t)NVMNW\_CMDCTL\_BANKSEL\_MASK);}
+\DoxyCodeLine{00636\ \}}
+\DoxyCodeLine{00637\ }
+\DoxyCodeLine{00650\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gab85614b8c0ccf0edbede3f8e67a805ab}{DL\_FLASHCTL\_BANK\_SELECT}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga877330c994ba7d2340f89c9f79fe6a41}{DL\_FlashCTL\_getBankSelect}}(\textcolor{keyword}{const}\ NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00651\ \{}
+\DoxyCodeLine{00652\ \ \ \ \ uint32\_t\ bank\ =\ flashctl-\/>GEN.CMDCTL\ \&\ NVMNW\_CMDCTL\_BANKSEL\_MASK;}
+\DoxyCodeLine{00653\ }
+\DoxyCodeLine{00654\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gab85614b8c0ccf0edbede3f8e67a805ab}{DL\_FLASHCTL\_BANK\_SELECT}})(bank);}
+\DoxyCodeLine{00655\ \}}
+\DoxyCodeLine{00656\ }
+\DoxyCodeLine{00687\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gab842ff1e7a834bc65789f5238686f391}{DL\_FlashCTL\_setCommandByteEnable}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ byteMask)}
+\DoxyCodeLine{00688\ \{}
+\DoxyCodeLine{00689\ \ \ \ \ flashctl-\/>GEN.CMDBYTEN\ =\ byteMask;}
+\DoxyCodeLine{00690\ \}}
+\DoxyCodeLine{00691\ }
+\DoxyCodeLine{00706\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gafb719fb6a18a1b007dc5868f5c64f0f7}{DL\_FlashCTL\_getCommandByteEnable}}(\textcolor{keyword}{const}\ NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00707\ \{}
+\DoxyCodeLine{00708\ \ \ \ \ \textcolor{keywordflow}{return}\ ((uint32\_t)flashctl-\/>GEN.CMDCTL\ \&\ (uint32\_t)(NVMNW\_CMDBYTEN\_VAL\_MASK));}
+\DoxyCodeLine{00709\ \}}
+\DoxyCodeLine{00710\ }
+\DoxyCodeLine{00739\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga869e38e416d26dd78e9deeed8880f7a7}{DL\_FlashCTL\_setCommandData}}(NVMNW\_Regs\ *flashctl,\ uint8\_t\ index,\ \textcolor{keyword}{const}\ uint32\_t\ *data)}
+\DoxyCodeLine{00740\ \{}
+\DoxyCodeLine{00741\ \ \ \ \ \textcolor{keyword}{volatile}\ uint32\_t\ *pReg\ =\ \&(flashctl-\/>GEN.CMDDATA0)\ +\ index;}
+\DoxyCodeLine{00742\ }
+\DoxyCodeLine{00743\ \ \ \ \ *pReg\ =\ *data;}
+\DoxyCodeLine{00744\ \}}
+\DoxyCodeLine{00745\ }
+\DoxyCodeLine{00769\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga2d7261f9438d6a329d83d3061ec03f5d}{DL\_FlashCTL\_getCommandData}}(NVMNW\_Regs\ *flashctl,\ uint8\_t\ index)}
+\DoxyCodeLine{00770\ \{}
+\DoxyCodeLine{00771\ \ \ \ \ \textcolor{keyword}{volatile}\ uint32\_t\ *pReg\ =\ \&(flashctl-\/>GEN.CMDDATA0);}
+\DoxyCodeLine{00772\ }
+\DoxyCodeLine{00773\ \ \ \ \ \textcolor{keywordflow}{return}\ ((uint32\_t)(*(pReg\ +\ index)\ \&\ (uint32\_t)NVMNW\_CMDDATA0\_VAL\_MASK));}
+\DoxyCodeLine{00774\ \}}
+\DoxyCodeLine{00775\ }
+\DoxyCodeLine{00799\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga3f7c2104c19e3c77db6aff2b6840f019}{DL\_FlashCTL\_setCommandDataECC}}(NVMNW\_Regs\ *flashctl,\ uint8\_t\ index,\ \textcolor{keyword}{const}\ uint8\_t\ *data)}
+\DoxyCodeLine{00800\ \{}
+\DoxyCodeLine{00801\ \ \ \ \ \textcolor{keyword}{volatile}\ uint32\_t\ *pReg\ =\ \&(flashctl-\/>GEN.CMDDATAECC0)\ +\ index;}
+\DoxyCodeLine{00802\ }
+\DoxyCodeLine{00803\ \ \ \ \ *pReg\ =\ *data;}
+\DoxyCodeLine{00804\ \}}
+\DoxyCodeLine{00805\ }
+\DoxyCodeLine{00824\ \_\_STATIC\_INLINE\ uint8\_t\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga039d63e4115588300b749dc17e941265}{DL\_FlashCTL\_getCommandDataECC}}(NVMNW\_Regs\ *flashctl,\ uint8\_t\ index)}
+\DoxyCodeLine{00825\ \{}
+\DoxyCodeLine{00826\ \ \ \ \ \textcolor{keyword}{volatile}\ uint32\_t\ *pReg\ =\ \&(flashctl-\/>GEN.CMDDATAECC0);}
+\DoxyCodeLine{00827\ }
+\DoxyCodeLine{00828\ \ \ \ \ \textcolor{keywordflow}{return}\ ((uint8\_t)(*(pReg\ +\ index)\ \&\ (uint32\_t)NVMNW\_CMDDATAECC0\_VAL0\_MASK));}
+\DoxyCodeLine{00829\ \}}
+\DoxyCodeLine{00830\ }
+\DoxyCodeLine{00851\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga0f7beef8a346c56fe5d94b8e41b9ff45}{DL\_FlashCTL\_setCommandAddress}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address)}
+\DoxyCodeLine{00852\ \{}
+\DoxyCodeLine{00853\ \ \ \ \ flashctl-\/>GEN.CMDADDR\ =\ address\ \&\ 0xFFFFFFF0U;}
+\DoxyCodeLine{00854\ \}}
+\DoxyCodeLine{00855\ }
+\DoxyCodeLine{00868\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga9eeb8afc56e68832dc1ce960aa319d68}{DL\_FlashCTL\_getCommandStatus}}(\textcolor{keyword}{const}\ NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00869\ \{}
+\DoxyCodeLine{00870\ \ \ \ \ uint32\_t\ commandStatus\ =}
+\DoxyCodeLine{00871\ \ \ \ \ \ \ \ \ flashctl-\/>GEN.STATCMD\ \&\ (NVMNW\_STATCMD\_CMDDONE\_MASK\ |\ NVMNW\_STATCMD\_CMDPASS\_MASK\ |}
+\DoxyCodeLine{00872\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ NVMNW\_STATCMD\_CMDINPROGRESS\_MASK\ |\ NVMNW\_STATCMD\_CMDPASS\_STATFAIL);}
+\DoxyCodeLine{00873\ }
+\DoxyCodeLine{00874\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}})(commandStatus);}
+\DoxyCodeLine{00875\ \}}
+\DoxyCodeLine{00876\ }
+\DoxyCodeLine{00886\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga148c247b2058dd33c0dba6912fe5786d}{DL\_FLASHCTL\_FAIL\_TYPE}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gab48d4a13e612cd2836f0582782fd69f2}{DL\_FlashCTL\_getFailureStatus}}(\textcolor{keyword}{const}\ NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00887\ \{}
+\DoxyCodeLine{00888\ \ \ \ \ uint32\_t\ commandFailureType\ =}
+\DoxyCodeLine{00889\ \ \ \ \ \ \ \ \ flashctl-\/>GEN.STATCMD\ \&}
+\DoxyCodeLine{00890\ \ \ \ \ \ \ \ \ (NVMNW\_STATCMD\_FAILWEPROT\_MASK\ |\ NVMNW\_STATCMD\_FAILVERIFY\_MASK\ |\ NVMNW\_STATCMD\_FAILILLADDR\_MASK\ |}
+\DoxyCodeLine{00891\ \ \ \ \ \ \ \ \ \ NVMNW\_STATCMD\_FAILMODE\_MASK\ |\ NVMNW\_STATCMD\_FAILMISC\_MASK);}
+\DoxyCodeLine{00892\ }
+\DoxyCodeLine{00893\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga148c247b2058dd33c0dba6912fe5786d}{DL\_FLASHCTL\_FAIL\_TYPE}})(commandFailureType);}
+\DoxyCodeLine{00894\ \}}
+\DoxyCodeLine{00895\ }
+\DoxyCodeLine{00906\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gaf27e4609bd713b3dede8805742481e6f}{DL\_FlashCTL\_waitForCmdDone}}(\textcolor{keyword}{const}\ NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00907\ \{}
+\DoxyCodeLine{00908\ \ \ \ \ \textcolor{comment}{/*\ Wait\ for\ command\ to\ complete\ */}}
+\DoxyCodeLine{00909\ \ \ \ \ \textcolor{keywordflow}{while}\ ((flashctl-\/>GEN.STATCMD\ \&\ NVMNW\_STATCMD\_CMDDONE\_MASK)\ !=\ NVMNW\_STATCMD\_CMDDONE\_STATDONE)}
+\DoxyCodeLine{00910\ \ \ \ \ \{}
+\DoxyCodeLine{00911\ \ \ \ \ \ \ \ \ ;}
+\DoxyCodeLine{00912\ \ \ \ \ \}}
+\DoxyCodeLine{00913\ }
+\DoxyCodeLine{00914\ \ \ \ \ \textcolor{keywordflow}{return}\ ((flashctl-\/>GEN.STATCMD\ \&\ NVMNW\_STATCMD\_CMDPASS\_MASK)\ ==\ NVMNW\_STATCMD\_CMDPASS\_STATPASS);}
+\DoxyCodeLine{00915\ \}}
+\DoxyCodeLine{00916\ }
+\DoxyCodeLine{00928\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gaa4923d1b7f7b6136360b6e3f6f94f79b}{DL\_FlashCTL\_executeClearStatus}}(NVMNW\_Regs\ *flashctl)}
+\DoxyCodeLine{00929\ \{}
+\DoxyCodeLine{00930\ \ \ \ \ \textcolor{comment}{/*\ Set\ COMMAND\ bit\ within\ CMDTYPE\ register\ to\ clear\ status*/}}
+\DoxyCodeLine{00931\ \ \ \ \ flashctl-\/>GEN.CMDTYPE\ =\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga0dc1855e5deb8366972d3b0ebc1842a1}{DL\_FLASHCTL\_COMMAND\_TYPE\_CLEAR\_STATUS}};}
+\DoxyCodeLine{00932\ }
+\DoxyCodeLine{00933\ \ \ \ \ \textcolor{comment}{//\ Ensure\ that\ all\ flash\ command\ config\ registers\ have\ been\ written\ to}}
+\DoxyCodeLine{00934\ \ \ \ \ \_\_DSB();}
+\DoxyCodeLine{00935\ \ \ \ \ \_\_ISB();}
+\DoxyCodeLine{00936\ }
+\DoxyCodeLine{00937\ \ \ \ \ \textcolor{comment}{/*\ Set\ bit\ to\ execute\ command\ */}}
+\DoxyCodeLine{00938\ \ \ \ \ flashctl-\/>GEN.CMDEXEC\ =\ NVMNW\_CMDEXEC\_VAL\_EXECUTE;}
+\DoxyCodeLine{00939\ }
+\DoxyCodeLine{00940\ \ \ \ \ \textcolor{comment}{//\ Ensure\ the\ execute\ bit\ was\ set\ before\ polling\ for\ command\ status}}
+\DoxyCodeLine{00941\ \ \ \ \ \_\_DSB();}
+\DoxyCodeLine{00942\ \ \ \ \ \_\_ISB();}
+\DoxyCodeLine{00943\ }
+\DoxyCodeLine{00944\ \ \ \ \ \textcolor{comment}{/*\ Wait\ for\ the\ clear\ status\ command\ to\ finish*/}}
+\DoxyCodeLine{00945\ \ \ \ \ \textcolor{keywordflow}{while}\ ((flashctl-\/>GEN.STATCMD\ \&\ NVMNW\_STATCMD\_CMDINPROGRESS\_MASK)\ ==\ NVMNW\_STATCMD\_CMDINPROGRESS\_STATINPROGRESS)}
+\DoxyCodeLine{00946\ \ \ \ \ \{}
+\DoxyCodeLine{00947\ \ \ \ \ \ \ \ \ ;}
+\DoxyCodeLine{00948\ \ \ \ \ \}}
+\DoxyCodeLine{00949\ \}}
+\DoxyCodeLine{00950\ }
+\DoxyCodeLine{00965\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga13f5ef46d79439755ed09f9382e4c664}{DL\_FlashCTL\_getFlashSectorNumber}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ addr)}
+\DoxyCodeLine{00966\ \{}
+\DoxyCodeLine{00967\ \ \ \ \ \textcolor{keywordflow}{return}\ (addr\ >>\ (uint32\_t)11);}
+\DoxyCodeLine{00968\ \}}
+\DoxyCodeLine{00969\ }
+\DoxyCodeLine{00985\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gadaab3c1dbbd196c3dc0fd038b03384fc}{DL\_FlashCTL\_getFlashSectorNumberInBank}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ addr)}
+\DoxyCodeLine{00986\ \{}
+\DoxyCodeLine{00987\ \ \ \ \ uint8\_t\ \ numBanks\ \ \ \ \ \ =\ \mbox{\hyperlink{group__DL__FACTORYREGION__AM13E230X_ga5ad34be0c975f04010e1b85e31a1cd5c}{DL\_FactoryRegion\_getNumBanks}}();}
+\DoxyCodeLine{00988\ \ \ \ \ uint32\_t\ mainFlashSize\ =\ \mbox{\hyperlink{group__DL__FACTORYREGION__AM13E230X_ga40ce96a6b6a3f1174104010cc8abc028}{DL\_FactoryRegion\_getMAINFlashSize}}();}
+\DoxyCodeLine{00989\ \ \ \ \ uint32\_t\ sector,\ bankSectors,\ sectorInBank;}
+\DoxyCodeLine{00990\ }
+\DoxyCodeLine{00991\ \ \ \ \ \textcolor{comment}{/*\ Current\ sector\ over\ the\ whole\ memory\ map\ */}}
+\DoxyCodeLine{00992\ \ \ \ \ sector\ =\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga13f5ef46d79439755ed09f9382e4c664}{DL\_FlashCTL\_getFlashSectorNumber}}(flashctl,\ addr);}
+\DoxyCodeLine{00993\ \ \ \ \ \textcolor{keywordflow}{if}\ (numBanks\ >\ 1U)}
+\DoxyCodeLine{00994\ \ \ \ \ \{}
+\DoxyCodeLine{00995\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Number\ of\ sectors\ per\ bank,\ considered\ max\ sector}}
+\DoxyCodeLine{00996\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ *\ count\ for\ a\ bank-\/adjusted\ sector.\ Assume\ banks\ are}}
+\DoxyCodeLine{00997\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ *\ evenly\ distributed\ */}}
+\DoxyCodeLine{00998\ \ \ \ \ \ \ \ \ bankSectors\ \ =\ (mainFlashSize\ /\ (2U\ *\ (uint32\_t)(numBanks)));}
+\DoxyCodeLine{00999\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ We\ will\ not\ assume\ that\ the\ maximum\ number\ of\ bank\ sectors\ is\ a}}
+\DoxyCodeLine{01000\ \textcolor{comment}{\ \ \ \ \ \ \ \ \ *\ multiple\ of\ 2.\ Which\ does\ mean\ incurring\ a\ modulo\ operation.\ */}}
+\DoxyCodeLine{01001\ \ \ \ \ \ \ \ \ sectorInBank\ =\ sector\ \%\ bankSectors;}
+\DoxyCodeLine{01002\ \ \ \ \ \}}
+\DoxyCodeLine{01003\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{01004\ \ \ \ \ \{}
+\DoxyCodeLine{01005\ \ \ \ \ \ \ \ \ sectorInBank\ =\ sector;}
+\DoxyCodeLine{01006\ \ \ \ \ \}}
+\DoxyCodeLine{01007\ }
+\DoxyCodeLine{01008\ \ \ \ \ \textcolor{keywordflow}{return}\ sectorInBank;}
+\DoxyCodeLine{01009\ \}}
+\DoxyCodeLine{01010\ }
+\DoxyCodeLine{01023\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gafa1ff0f234a3a7cea3285d6a64a11307}{DL\_FlashCTL\_acquireFlashSemaphore}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01024\ \{}
+\DoxyCodeLine{01025\ \ \ \ \ uint32\_t\ retVal;}
+\DoxyCodeLine{01026\ }
+\DoxyCodeLine{01027\ \ \ \ \ GSC-\/>FPC\_FLSEMREQ\ =\ GSC\_FPC\_FLSEMREQ\_REQ\_MASK;}
+\DoxyCodeLine{01028\ }
+\DoxyCodeLine{01029\ \ \ \ \ \textcolor{keywordflow}{if}\ (((GSC-\/>FPC\_FLSEMSTAT\ \&\ GSC\_FPC\_FLSEMSTAT\_ASSIGNED\_MASK)\ ==\ GSC\_FPC\_FLSEMSTAT\_ASSIGNED\_MASK)\ \&\&}
+\DoxyCodeLine{01030\ \ \ \ \ \ \ \ \ ((GSC-\/>FPC\_FLSEMSTAT\ \&\ GSC\_FPC\_FLSEMSTAT\_MATCH\_MASK)\ ==\ GSC\_FPC\_FLSEMSTAT\_MATCH\_MASK))}
+\DoxyCodeLine{01031\ \ \ \ \ \{}
+\DoxyCodeLine{01032\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Semaphore\ acquired\ successfully\ */}}
+\DoxyCodeLine{01033\ \ \ \ \ \ \ \ \ retVal\ =\ 0x0U;}
+\DoxyCodeLine{01034\ \ \ \ \ \}}
+\DoxyCodeLine{01035\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{01036\ \ \ \ \ \{}
+\DoxyCodeLine{01037\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Semaphore\ acquisition\ failed\ */}}
+\DoxyCodeLine{01038\ \ \ \ \ \ \ \ \ retVal\ =\ 0xCU;}
+\DoxyCodeLine{01039\ \ \ \ \ \}}
+\DoxyCodeLine{01040\ }
+\DoxyCodeLine{01041\ \ \ \ \ \textcolor{keywordflow}{return}\ retVal;}
+\DoxyCodeLine{01042\ \}}
+\DoxyCodeLine{01043\ }
+\DoxyCodeLine{01055\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga8afa60d66d9fd246a1a0b5a7666c5375}{DL\_FlashCTL\_releaseFlashSemaphore}}(\textcolor{keywordtype}{void})}
+\DoxyCodeLine{01056\ \{}
+\DoxyCodeLine{01057\ \ \ \ \ uint32\_t\ retVal;}
+\DoxyCodeLine{01058\ }
+\DoxyCodeLine{01059\ \ \ \ \ GSC-\/>FPC\_FLSEMCLR\ =\ GSC\_FPC\_FLSEMCLR\_CLR\_MASK;}
+\DoxyCodeLine{01060\ }
+\DoxyCodeLine{01061\ \ \ \ \ \textcolor{keywordflow}{if}\ ((GSC-\/>FPC\_FLSEMSTAT\ \&\ GSC\_FPC\_FLSEMSTAT\_ASSIGNED\_MASK)\ ==\ 0x0U)}
+\DoxyCodeLine{01062\ \ \ \ \ \{}
+\DoxyCodeLine{01063\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Semaphore\ released\ successfully\ */}}
+\DoxyCodeLine{01064\ \ \ \ \ \ \ \ \ retVal\ =\ 0x0U;}
+\DoxyCodeLine{01065\ \ \ \ \ \}}
+\DoxyCodeLine{01066\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{01067\ \ \ \ \ \{}
+\DoxyCodeLine{01068\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ Semaphore\ release\ failed\ */}}
+\DoxyCodeLine{01069\ \ \ \ \ \ \ \ \ retVal\ =\ 0xDU;}
+\DoxyCodeLine{01070\ \ \ \ \ \}}
+\DoxyCodeLine{01071\ }
+\DoxyCodeLine{01072\ \ \ \ \ \textcolor{keywordflow}{return}\ retVal;}
+\DoxyCodeLine{01073\ \}}
+\DoxyCodeLine{01074\ }
+\DoxyCodeLine{01098\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga098763e926582578aa2743ea2dc58cc3}{DL\_FlashCTL\_eraseMemory}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{01099\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga987c2ff9232d4205c98af65ff7d7c2e2}{DL\_FLASHCTL\_COMMAND\_SIZE}}\ memorySize);}
+\DoxyCodeLine{01100\ }
+\DoxyCodeLine{01119\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gaaf41e161fc7f160276366433d431e096}{DL\_FlashCTL\_massErase}}(NVMNW\_Regs\ *flashctl);}
+\DoxyCodeLine{01120\ }
+\DoxyCodeLine{01138\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga5eca1329aa47261090c6f480ebb3e1bf}{DL\_FlashCTL\_massEraseMultiBank}}(NVMNW\_Regs\ *flashctl);}
+\DoxyCodeLine{01139\ }
+\DoxyCodeLine{01159\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gad7c3d366fb7e6f8099576038f500eaa5}{DL\_FlashCTL\_factoryReset}}(NVMNW\_Regs\ *flashctl);}
+\DoxyCodeLine{01160\ }
+\DoxyCodeLine{01180\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gabdfc466c25dfd19229b08dad64c7a2f3}{DL\_FlashCTL\_factoryResetMultiBank}}(NVMNW\_Regs\ *flashctl);}
+\DoxyCodeLine{01181\ }
+\DoxyCodeLine{01211\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga7ff5fcb10d6d0305e5b41709483aad9b}{DL\_FlashCTL\_programMemory8}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,\ \textcolor{keyword}{const}\ uint8\_t\ *data);}
+\DoxyCodeLine{01212\ }
+\DoxyCodeLine{01231\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gafdf1b49d6d7912458105095bb394fb4a}{DL\_FlashCTL\_programMemory16}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,\ \textcolor{keyword}{const}\ uint16\_t\ *data);}
+\DoxyCodeLine{01232\ }
+\DoxyCodeLine{01251\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga44c5bf8d84b1d6f98a295df5245c5d56}{DL\_FlashCTL\_programMemory32}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,\ \textcolor{keyword}{const}\ uint32\_t\ *data);}
+\DoxyCodeLine{01252\ }
+\DoxyCodeLine{01271\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga420661a240d4df8df7c3c632e5904253}{DL\_FlashCTL\_programMemory64}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,\ \textcolor{keyword}{const}\ uint32\_t\ *data);}
+\DoxyCodeLine{01272\ }
+\DoxyCodeLine{01291\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gac17569ab5c5bf1e285b6e5e45ba427dd}{DL\_FlashCTL\_programMemory96}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,\ \textcolor{keyword}{const}\ uint32\_t\ *data);}
+\DoxyCodeLine{01292\ }
+\DoxyCodeLine{01311\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga33f2c177b12ebc99818016493a6caf8f}{DL\_FlashCTL\_programMemory128}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,\ \textcolor{keyword}{const}\ uint32\_t\ *data);}
+\DoxyCodeLine{01312\ }
+\DoxyCodeLine{01338\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gabbb7b2f23b66d7dcc98f9c7286abf48a}{DL\_FlashCTL\_programMemory8WithECCGenerated}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{01339\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ *data);}
+\DoxyCodeLine{01340\ }
+\DoxyCodeLine{01366\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga2578c7cb67fcecf62806f48df6b93413}{DL\_FlashCTL\_programMemory16WithECCGenerated}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{01367\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint16\_t\ *data);}
+\DoxyCodeLine{01368\ }
+\DoxyCodeLine{01394\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gafca359041cc85d45f0838d7e6fa15ab5}{DL\_FlashCTL\_programMemory32WithECCGenerated}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{01395\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint32\_t\ *data);}
+\DoxyCodeLine{01396\ }
+\DoxyCodeLine{01422\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga6aaf55d8c46c07b479607b4c3c919d0a}{DL\_FlashCTL\_programMemory64WithECCGenerated}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{01423\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint32\_t\ *data);}
+\DoxyCodeLine{01424\ }
+\DoxyCodeLine{01450\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gadc7902bcebb95298923b4647f41f03d8}{DL\_FlashCTL\_programMemory96WithECCGenerated}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{01451\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint32\_t\ *data);}
+\DoxyCodeLine{01452\ }
+\DoxyCodeLine{01478\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga29f0d61158e0225b6e82aad081aaa601}{DL\_FlashCTL\_programMemory128WithECCGenerated}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{01479\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint32\_t\ *data);}
+\DoxyCodeLine{01480\ }
+\DoxyCodeLine{01512\ }
+\DoxyCodeLine{01513\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga8742285131e03432c1947dda73d3dc32}{DL\_FlashCTL\_programMemory8WithECCManual}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{01514\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ *data,\ \textcolor{keyword}{const}\ uint8\_t\ *eccCode);}
+\DoxyCodeLine{01515\ }
+\DoxyCodeLine{01547\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gaa91f7454a4d93714cbd9d07ac24a7578}{DL\_FlashCTL\_programMemory16WithECCManual}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{01548\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint16\_t\ *data,\ \textcolor{keyword}{const}\ uint8\_t\ *eccCode);}
+\DoxyCodeLine{01549\ }
+\DoxyCodeLine{01581\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga0e0328cfbea4d77a6ffbd4370861850d}{DL\_FlashCTL\_programMemory32WithECCManual}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{01582\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint32\_t\ *data,\ \textcolor{keyword}{const}\ uint8\_t\ *eccCode);}
+\DoxyCodeLine{01583\ }
+\DoxyCodeLine{01615\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gae1b5d66c8e338b5d8cbd0710e0d8aec5}{DL\_FlashCTL\_programMemory64WithECCManual}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{01616\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint32\_t\ *data,\ \textcolor{keyword}{const}\ uint8\_t\ *eccCode);}
+\DoxyCodeLine{01617\ }
+\DoxyCodeLine{01649\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga47b49e089d4ebe63e6a37d4955d9a4f4}{DL\_FlashCTL\_programMemory96WithECCManual}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{01650\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint32\_t\ *data,\ \textcolor{keyword}{const}\ uint8\_t\ *eccCode);}
+\DoxyCodeLine{01651\ }
+\DoxyCodeLine{01683\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga73cf3c9002e0144305ab62a005a4bc6c}{DL\_FlashCTL\_programMemory128WithECCManual}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{01684\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint32\_t\ *data,\ \textcolor{keyword}{const}\ uint8\_t\ *eccCode);}
+\DoxyCodeLine{01685\ }
+\DoxyCodeLine{01719\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga85e8ae3a8d94d336e9c713e133bfa826}{DL\_FlashCTL\_programMemoryBlocking64WithECCGenerated}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{01720\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ *data,\ uint32\_t\ dataSize,}
+\DoxyCodeLine{01721\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gad8b5345481dd655cbd20dadc84e7621b}{DL\_FLASHCTL\_REGION\_SELECT}}\ regionSelect);}
+\DoxyCodeLine{01722\ }
+\DoxyCodeLine{01756\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gae89268a2a850b412faccbd89c28f0144}{DL\_FlashCTL\_programMemoryBlocking128WithECCGenerated}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{01757\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ *data,\ uint32\_t\ dataSize,}
+\DoxyCodeLine{01758\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gad8b5345481dd655cbd20dadc84e7621b}{DL\_FLASHCTL\_REGION\_SELECT}}\ regionSelect);}
+\DoxyCodeLine{01759\ }
+\DoxyCodeLine{01799\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga599902e293b90354a882178e7dfd13ea}{DL\_FlashCTL\_programMemoryBlocking64WithECCManual}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{01800\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ *data,\ uint8\_t\ *eccCode,}
+\DoxyCodeLine{01801\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ dataSize,}
+\DoxyCodeLine{01802\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gad8b5345481dd655cbd20dadc84e7621b}{DL\_FLASHCTL\_REGION\_SELECT}}\ regionSelect);}
+\DoxyCodeLine{01803\ }
+\DoxyCodeLine{01843\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gace39b46797bc32ca5935a2393e4dee5b}{DL\_FlashCTL\_programMemoryBlocking128WithECCManual}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{01844\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ *data,\ uint8\_t\ *eccCode,}
+\DoxyCodeLine{01845\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ dataSize,}
+\DoxyCodeLine{01846\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gad8b5345481dd655cbd20dadc84e7621b}{DL\_FLASHCTL\_REGION\_SELECT}}\ regionSelect);}
+\DoxyCodeLine{01847\ }
+\DoxyCodeLine{01878\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gaaffef649fa37d5e1d6c9fd6fa507f01f}{DL\_FlashCTL\_programMemoryBlocking}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,\ uint32\_t\ *data,}
+\DoxyCodeLine{01879\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ dataSize,\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gad8b5345481dd655cbd20dadc84e7621b}{DL\_FLASHCTL\_REGION\_SELECT}}\ regionSelect);}
+\DoxyCodeLine{01880\ }
+\DoxyCodeLine{01886\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga11e20394615c91a21eb66e31e180e7ab}{DL\_FlashCTL\_unprotectMainMemory}}(NVMNW\_Regs\ *flashctl);}
+\DoxyCodeLine{01887\ }
+\DoxyCodeLine{01893\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga652ff51fee177fa1e50e62520d2b5bf2}{DL\_FlashCTL\_protectMainMemory}}(NVMNW\_Regs\ *flashctl);}
+\DoxyCodeLine{01894\ }
+\DoxyCodeLine{01900\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga69ed75bbd3b3a0b578665114ced0118b}{DL\_FlashCTL\_unprotectNonMainMemory}}(NVMNW\_Regs\ *flashctl);}
+\DoxyCodeLine{01901\ }
+\DoxyCodeLine{01907\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga17f0dcf3b23648be54efe32510bbb1af}{DL\_FlashCTL\_protectNonMainMemory}}(NVMNW\_Regs\ *flashctl);}
+\DoxyCodeLine{01908\ }
+\DoxyCodeLine{01914\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gac6841bf4e851b01da3569b5ca5edf869}{DL\_FlashCTL\_unprotectAllMemory}}(NVMNW\_Regs\ *flashctl);}
+\DoxyCodeLine{01915\ }
+\DoxyCodeLine{01921\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga454f6f99d0c6a15ce1cad1139014adc5}{DL\_FlashCTL\_protectAllMemory}}(NVMNW\_Regs\ *flashctl);}
+\DoxyCodeLine{01922\ }
+\DoxyCodeLine{01931\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga85cb07938ec5ea3bb660d323187f67a7}{DL\_FlashCTL\_unprotectSector}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ addr,\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gad8b5345481dd655cbd20dadc84e7621b}{DL\_FLASHCTL\_REGION\_SELECT}}\ regionSelect);}
+\DoxyCodeLine{01932\ }
+\DoxyCodeLine{01941\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga6d503452ee09a57f77603ef27acee173}{DL\_FlashCTL\_protectSector}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ addr,\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gad8b5345481dd655cbd20dadc84e7621b}{DL\_FLASHCTL\_REGION\_SELECT}}\ regionSelect);}
+\DoxyCodeLine{01942\ }
+\DoxyCodeLine{01953\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga09e26f6c4efd27c776df1d65ee947b1b}{DL\_FlashCTL\_readVerify8}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,\ \textcolor{keyword}{const}\ uint8\_t\ *data);}
+\DoxyCodeLine{01954\ }
+\DoxyCodeLine{01965\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gafa99ddc0166b800290660943a4cc3f74}{DL\_FlashCTL\_readVerify16}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,\ \textcolor{keyword}{const}\ uint16\_t\ *data);}
+\DoxyCodeLine{01966\ }
+\DoxyCodeLine{01977\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga53a88832093e7202fb9459e5af177859}{DL\_FlashCTL\_readVerify32}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,\ \textcolor{keyword}{const}\ uint32\_t\ *data);}
+\DoxyCodeLine{01978\ }
+\DoxyCodeLine{01989\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga3a5096e509520749480453d1a3326841}{DL\_FlashCTL\_readVerify64}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,\ \textcolor{keyword}{const}\ uint32\_t\ *data);}
+\DoxyCodeLine{01990\ }
+\DoxyCodeLine{02001\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga23a52f09a0fa3e9058ede9e0704186ba}{DL\_FlashCTL\_readVerify96}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,\ \textcolor{keyword}{const}\ uint32\_t\ *data);}
+\DoxyCodeLine{02002\ }
+\DoxyCodeLine{02013\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gad5dd5e98b6e147a294e1774334cfc67e}{DL\_FlashCTL\_readVerify128}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,\ \textcolor{keyword}{const}\ uint32\_t\ *data);}
+\DoxyCodeLine{02014\ }
+\DoxyCodeLine{02032\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gac9ebe49791632fcefd977c01b7618c50}{DL\_FlashCTL\_readVerify8WithECCGenerated}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{02033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ *data);}
+\DoxyCodeLine{02034\ }
+\DoxyCodeLine{02052\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga6c965e3f0e71e5511c0450a240edfbc1}{DL\_FlashCTL\_readVerify16WithECCGenerated}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{02053\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint16\_t\ *data);}
+\DoxyCodeLine{02054\ }
+\DoxyCodeLine{02072\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gafb16073e1dbf57b38513797462373093}{DL\_FlashCTL\_readVerify32WithECCGenerated}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{02073\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint32\_t\ *data);}
+\DoxyCodeLine{02074\ }
+\DoxyCodeLine{02092\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga82810c10ed5a8e4c2dec7936d59a8b4d}{DL\_FlashCTL\_readVerify64WithECCGenerated}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{02093\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint32\_t\ *data);}
+\DoxyCodeLine{02094\ }
+\DoxyCodeLine{02112\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gaedd4f615effb83d87989cba8fdc9acef}{DL\_FlashCTL\_readVerify96WithECCGenerated}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{02113\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint32\_t\ *data);}
+\DoxyCodeLine{02114\ }
+\DoxyCodeLine{02132\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga65600dc8b93381fb1b6fb83848946557}{DL\_FlashCTL\_readVerify128WithECCGenerated}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{02133\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint32\_t\ *data);}
+\DoxyCodeLine{02134\ }
+\DoxyCodeLine{02159\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gac1a3b11b83a1381021687fb0ebd87f1b}{DL\_FlashCTL\_readVerify8WithECCManual}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{02160\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ *data,\ \textcolor{keyword}{const}\ uint8\_t\ *eccCode);}
+\DoxyCodeLine{02161\ }
+\DoxyCodeLine{02186\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga02fe9db275ca1e282d57cfa8571fb148}{DL\_FlashCTL\_readVerify16WithECCManual}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{02187\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint16\_t\ *data,\ \textcolor{keyword}{const}\ uint8\_t\ *eccCode);}
+\DoxyCodeLine{02188\ }
+\DoxyCodeLine{02213\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gad2cdad02f63ca17838827c0e89bebae3}{DL\_FlashCTL\_readVerify32WithECCManual}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{02214\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint32\_t\ *data,\ \textcolor{keyword}{const}\ uint8\_t\ *eccCode);}
+\DoxyCodeLine{02215\ }
+\DoxyCodeLine{02240\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga2fb844a0bb3b4e0becdddac211e3c0fe}{DL\_FlashCTL\_readVerify64WithECCManual}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{02241\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint32\_t\ *data,\ \textcolor{keyword}{const}\ uint8\_t\ *eccCode);}
+\DoxyCodeLine{02242\ }
+\DoxyCodeLine{02267\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga2cb887cd3e189efecc95f9980aa4283c}{DL\_FlashCTL\_readVerify96WithECCManual}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{02268\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint32\_t\ *data,\ \textcolor{keyword}{const}\ uint8\_t\ *eccCode);}
+\DoxyCodeLine{02269\ }
+\DoxyCodeLine{02294\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga3fd780293eec8fbaa7c2deb1b3980008}{DL\_FlashCTL\_readVerify128WithECCManual}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{02295\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint32\_t\ *data,\ \textcolor{keyword}{const}\ uint8\_t\ *eccCode);}
+\DoxyCodeLine{02296\ }
+\DoxyCodeLine{02317\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga81a568bc9c0c10f386e22832683db339}{DL\_FLASHCTL\_COMMAND\_STATUS}}\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gad08c20edef6ee473af7f9259fe37f449}{DL\_FlashCTL\_blankVerify}}(NVMNW\_Regs\ *flashctl,\ uint32\_t\ address,}
+\DoxyCodeLine{02318\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_gad8b5345481dd655cbd20dadc84e7621b}{DL\_FLASHCTL\_REGION\_SELECT}}\ region);}
+\DoxyCodeLine{02319\ }
+\DoxyCodeLine{02331\ uint8\_t\ \mbox{\hyperlink{group__DL__FLASHCTL__AM13E230X_ga3f23080a8b9412cfeb099bd76e0d6f7f}{DL\_FlashCTL\_calculateECC}}(uint32\_t\ u32Address,\ uint64\_t\ u64Data);}
+\DoxyCodeLine{02332\ }
+\DoxyCodeLine{02333\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{02334\ \}}
+\DoxyCodeLine{02335\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{02336\ }
+\DoxyCodeLine{02337\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DL\_FLASHCTL\_H\ */}\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

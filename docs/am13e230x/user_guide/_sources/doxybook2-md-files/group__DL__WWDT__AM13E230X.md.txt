@@ -1,0 +1,666 @@
+# Driverlib WWDT API
+
+**Module:** **[Driverlib (AM13E230X) APIs](group__DL__AM13E230X.md)**
+
+ [More...](#detailed-description)
+
+## Types
+
+|                | Name           |
+| -------------- | -------------- |
+| enum| **[DL_WWDT_CLOCK_DIVIDE](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-clock-divide)** { DL_WWDT_CLOCK_DIVIDE_1 = 0x00000000, DL_WWDT_CLOCK_DIVIDE_2 = 0x00000001, DL_WWDT_CLOCK_DIVIDE_3 = 0x00000002, DL_WWDT_CLOCK_DIVIDE_4 = 0x00000003, DL_WWDT_CLOCK_DIVIDE_5 = 0x00000004, DL_WWDT_CLOCK_DIVIDE_6 = 0x00000005, DL_WWDT_CLOCK_DIVIDE_7 = 0x00000006, DL_WWDT_CLOCK_DIVIDE_8 = 0x00000007}<br>[DL_WWDT_CLOCK_DIVIDE]().  |
+| enum| **[DL_WWDT_WINDOW](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-window)** { DL_WWDT_WINDOW0 = WWDT_WWDTCTL1_WINSEL_WIN0, DL_WWDT_WINDOW1 = WWDT_WWDTCTL1_WINSEL_WIN1}<br>[DL_WWDT_WINDOW]().  |
+| enum| **[DL_WWDT_WINDOW_PERIOD](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-window-period)** { DL_WWDT_WINDOW_PERIOD_0 = WWDT_WWDTCTL0_WINDOW0_SIZE_0, DL_WWDT_WINDOW_PERIOD_12 = WWDT_WWDTCTL0_WINDOW0_SIZE_12, DL_WWDT_WINDOW_PERIOD_18 = WWDT_WWDTCTL0_WINDOW0_SIZE_18, DL_WWDT_WINDOW_PERIOD_25 = WWDT_WWDTCTL0_WINDOW0_SIZE_25, DL_WWDT_WINDOW_PERIOD_50 = WWDT_WWDTCTL0_WINDOW0_SIZE_50, DL_WWDT_WINDOW_PERIOD_75 = WWDT_WWDTCTL0_WINDOW0_SIZE_75, DL_WWDT_WINDOW_PERIOD_81 = WWDT_WWDTCTL0_WINDOW0_SIZE_81, DL_WWDT_WINDOW_PERIOD_87 = WWDT_WWDTCTL0_WINDOW0_SIZE_87}<br>[DL_WWDT_WINDOW_PERIOD]().  |
+| enum| **[DL_WWDT_TIMER_PERIOD](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-timer-period)** { DL_WWDT_TIMER_PERIOD_6_BITS = WWDT_WWDTCTL0_PER_EN_6, DL_WWDT_TIMER_PERIOD_8_BITS = WWDT_WWDTCTL0_PER_EN_8, DL_WWDT_TIMER_PERIOD_10_BITS = WWDT_WWDTCTL0_PER_EN_10, DL_WWDT_TIMER_PERIOD_12_BITS = WWDT_WWDTCTL0_PER_EN_12, DL_WWDT_TIMER_PERIOD_15_BITS = WWDT_WWDTCTL0_PER_EN_15, DL_WWDT_TIMER_PERIOD_18_BITS = WWDT_WWDTCTL0_PER_EN_18, DL_WWDT_TIMER_PERIOD_21_BITS = WWDT_WWDTCTL0_PER_EN_21, DL_WWDT_TIMER_PERIOD_25_BITS = WWDT_WWDTCTL0_PER_EN_25}<br>[DL_WWDT_TIMER_PERIOD]().  |
+| enum| **[DL_WWDT_SLEEP_MODE](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-sleep-mode)** { DL_WWDT_STOP_IN_SLEEP = WWDT_WWDTCTL0_STISM_STOP, DL_WWDT_RUN_IN_SLEEP = WWDT_WWDTCTL0_STISM_CONT}<br>[DL_WWDT_SLEEP_MODE]().  |
+| enum| **[DL_WWDT_MODE](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-mode)** { DL_WWDT_WATCHDOG_MODE = WWDT_WWDTCTL0_MODE_WINDOW, DL_WWDT_INTERVAL_TIMER_MODE = WWDT_WWDTCTL0_MODE_INTERVAL}<br>[DL_WWDT_MODE]().  |
+| enum| **[DL_WWDT_IIDX](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-iidx)** { DL_WWDT_IIDX_NO_INT = WWDT_IIDX_STAT_NO_INTR, DL_WWDT_IIDX_INTERVAL_TIMER = WWDT_IIDX_STAT_INTTIM}<br>[DL_WWDT_IIDX]().  |
+
+## Functions
+
+|                | Name           |
+| -------------- | -------------- |
+| __STATIC_INLINE void | **[DL_WWDT_initWatchdogMode](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-initwatchdogmode)**(WWDT_Regs * wwdt, [DL_WWDT_CLOCK_DIVIDE](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-clock-divide) divider, [DL_WWDT_TIMER_PERIOD](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-timer-period) period, [DL_WWDT_SLEEP_MODE](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-sleep-mode) sleepMode, [DL_WWDT_WINDOW_PERIOD](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-window-period) window0ClosedPeriod, [DL_WWDT_WINDOW_PERIOD](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-window-period) window1ClosedPeriod)<br>Initializes the Window Watchdog Timer in watchdog mode.  |
+| __STATIC_INLINE void | **[DL_WWDT_initIntervalTimerMode](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-initintervaltimermode)**(WWDT_Regs * wwdt, [DL_WWDT_CLOCK_DIVIDE](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-clock-divide) divider, [DL_WWDT_TIMER_PERIOD](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-timer-period) period, [DL_WWDT_SLEEP_MODE](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-sleep-mode) sleepMode)<br>Initializes the Window Watchdog Timer in interval timer mode.  |
+| __STATIC_INLINE void | **[DL_WWDT_enablePower](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-enablepower)**(WWDT_Regs * wwdt)<br>Enables power on WWDT module.  |
+| __STATIC_INLINE void | **[DL_WWDT_disablePower](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-disablepower)**(WWDT_Regs * wwdt)<br>Disables power on wwdt module.  |
+| __STATIC_INLINE bool | **[DL_WWDT_isPowerEnabled](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-ispowerenabled)**(WWDT_Regs * wwdt)<br>Returns if power is enabled on wwdt module.  |
+| __STATIC_INLINE void | **[DL_WWDT_reset](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-reset)**(WWDT_Regs * wwdt)<br>Resets wwdt peripheral.  |
+| __STATIC_INLINE bool | **[DL_WWDT_isReset](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-isreset)**(WWDT_Regs * wwdt)<br>Returns if wwdt peripheral was reset.  |
+| __STATIC_INLINE void | **[DL_WWDT_restart](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-restart)**(WWDT_Regs * wwdt)<br>Restarts the Window Watchdog.  |
+| __STATIC_INLINE bool | **[DL_WWDT_isRunning](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-isrunning)**(WWDT_Regs * wwdt)<br>Checks if the Window Watchdog Timer is actively running.  |
+| __STATIC_INLINE void | **[DL_WWDT_setActiveWindow](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-setactivewindow)**(WWDT_Regs * wwdt, [DL_WWDT_WINDOW](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-window) window)<br>Set the active window being used.  |
+| __STATIC_INLINE [DL_WWDT_WINDOW](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-window) | **[DL_WWDT_getActiveWindow](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-getactivewindow)**(WWDT_Regs * wwdt)<br>Get the active window being used.  |
+| __STATIC_INLINE [DL_WWDT_SLEEP_MODE](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-sleep-mode) | **[DL_WWDT_getSleepMode](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-getsleepmode)**(WWDT_Regs * wwdt)<br>Get the sleep mode being used.  |
+| __STATIC_INLINE [DL_WWDT_MODE](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-mode) | **[DL_WWDT_getMode](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-getmode)**(WWDT_Regs * wwdt)<br>Get the mode the watchdog is running in.  |
+| __STATIC_INLINE [DL_WWDT_WINDOW_PERIOD](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-window-period) | **[DL_WWDT_getWindowPeriod](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-getwindowperiod)**(WWDT_Regs * wwdt, [DL_WWDT_WINDOW](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-window) window)<br>Get the window closed percentage for a watchdog window.  |
+| __STATIC_INLINE [DL_WWDT_TIMER_PERIOD](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-timer-period) | **[DL_WWDT_getTimerPeriod](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-gettimerperiod)**(WWDT_Regs * wwdt)<br>Get the timer period for the watchdog.  |
+| __STATIC_INLINE [DL_WWDT_CLOCK_DIVIDE](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-clock-divide) | **[DL_WWDT_getClockDivider](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-getclockdivider)**(WWDT_Regs * wwdt)<br>Get the clock divider for the watchdog.  |
+| __STATIC_INLINE void | **[DL_WWDT_enableInterrupt](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-enableinterrupt)**(WWDT_Regs * wwdt)<br>Enable WWDT interrupt.  |
+| __STATIC_INLINE void | **[DL_WWDT_disableInterrupt](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-disableinterrupt)**(WWDT_Regs * wwdt)<br>Disable WWDT interrupt.  |
+| __STATIC_INLINE bool | **[DL_WWDT_isInterruptEnabled](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-isinterruptenabled)**(WWDT_Regs * wwdt)<br>Check if WWDT interrupt is enabled.  |
+| __STATIC_INLINE bool | **[DL_WWDT_getEnabledInterruptStatus](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-getenabledinterruptstatus)**(WWDT_Regs * wwdt)<br>Check interrupt flag of enabled WWDT interrupt.  |
+| __STATIC_INLINE uint32_t | **[DL_WWDT_getRawInterruptStatus](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-getrawinterruptstatus)**(WWDT_Regs * wwdt)<br>Check interrupt flag of any WWDT interrupt.  |
+| __STATIC_INLINE [DL_WWDT_IIDX](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-iidx) | **[DL_WWDT_getPendingInterrupt](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-getpendinginterrupt)**(WWDT_Regs * wwdt)<br>Get highest priority pending WWDT interrupt.  |
+| __STATIC_INLINE void | **[DL_WWDT_clearInterruptStatus](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-clearinterruptstatus)**(WWDT_Regs * wwdt)<br>Clear pending WWDT interrupt.  |
+
+## Defines
+
+|                | Name           |
+| -------------- | -------------- |
+|  | **[DL_WWDT_CNTRST_VAL](group__DL__WWDT__AM13E230X.md#define-dl-wwdt-cntrst-val)** <br>Value written to counter reset register for restarting the counter.  |
+
+## Detailed Description
+
+
+The Window Watchdog Timer Driver Library allows full configuration of the WWDT module. The Window watchdog timer (WWDT) supervises code execution. If the application software does not successfully reset the window watchdog within the programmed open time window, the window watchdog generates a SYSRST. 
+
+## Types Documentation
+
+### enum DL_WWDT_CLOCK_DIVIDE
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_WWDT_CLOCK_DIVIDE_1 | 0x00000000|  Clock source divide by 1  |
+| DL_WWDT_CLOCK_DIVIDE_2 | 0x00000001|  Clock source divide by 2  |
+| DL_WWDT_CLOCK_DIVIDE_3 | 0x00000002|  Clock source divide by 3  |
+| DL_WWDT_CLOCK_DIVIDE_4 | 0x00000003|  Clock source divide by 4  |
+| DL_WWDT_CLOCK_DIVIDE_5 | 0x00000004|  Clock source divide by 5  |
+| DL_WWDT_CLOCK_DIVIDE_6 | 0x00000005|  Clock source divide by 6  |
+| DL_WWDT_CLOCK_DIVIDE_7 | 0x00000006|  Clock source divide by 7  |
+| DL_WWDT_CLOCK_DIVIDE_8 | 0x00000007|  Clock source divide by 8  |
+
+
+
+[DL_WWDT_CLOCK_DIVIDE](). 
+
+### enum DL_WWDT_WINDOW
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_WWDT_WINDOW0 | WWDT_WWDTCTL1_WINSEL_WIN0|  Window 0 active  |
+| DL_WWDT_WINDOW1 | WWDT_WWDTCTL1_WINSEL_WIN1|  Window 1 active  |
+
+
+
+[DL_WWDT_WINDOW](). 
+
+### enum DL_WWDT_WINDOW_PERIOD
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_WWDT_WINDOW_PERIOD_0 | WWDT_WWDTCTL0_WINDOW0_SIZE_0|  0% closed window period  |
+| DL_WWDT_WINDOW_PERIOD_12 | WWDT_WWDTCTL0_WINDOW0_SIZE_12|  12.5% closed window period  |
+| DL_WWDT_WINDOW_PERIOD_18 | WWDT_WWDTCTL0_WINDOW0_SIZE_18|  18.75% closed window period  |
+| DL_WWDT_WINDOW_PERIOD_25 | WWDT_WWDTCTL0_WINDOW0_SIZE_25|  25% closed window period  |
+| DL_WWDT_WINDOW_PERIOD_50 | WWDT_WWDTCTL0_WINDOW0_SIZE_50|  50% closed window period  |
+| DL_WWDT_WINDOW_PERIOD_75 | WWDT_WWDTCTL0_WINDOW0_SIZE_75|  75% closed window period  |
+| DL_WWDT_WINDOW_PERIOD_81 | WWDT_WWDTCTL0_WINDOW0_SIZE_81|  81.25% closed window period  |
+| DL_WWDT_WINDOW_PERIOD_87 | WWDT_WWDTCTL0_WINDOW0_SIZE_87|  87.50% closed window period  |
+
+
+
+[DL_WWDT_WINDOW_PERIOD](). 
+
+### enum DL_WWDT_TIMER_PERIOD
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_WWDT_TIMER_PERIOD_6_BITS | WWDT_WWDTCTL0_PER_EN_6|  2^6 timer period count  |
+| DL_WWDT_TIMER_PERIOD_8_BITS | WWDT_WWDTCTL0_PER_EN_8|  2^8 timer period count  |
+| DL_WWDT_TIMER_PERIOD_10_BITS | WWDT_WWDTCTL0_PER_EN_10|  2^10 timer period count  |
+| DL_WWDT_TIMER_PERIOD_12_BITS | WWDT_WWDTCTL0_PER_EN_12|  2^12 timer period count  |
+| DL_WWDT_TIMER_PERIOD_15_BITS | WWDT_WWDTCTL0_PER_EN_15|  2^15 timer period count  |
+| DL_WWDT_TIMER_PERIOD_18_BITS | WWDT_WWDTCTL0_PER_EN_18|  2^18 timer period count  |
+| DL_WWDT_TIMER_PERIOD_21_BITS | WWDT_WWDTCTL0_PER_EN_21|  2^21 timer period count  |
+| DL_WWDT_TIMER_PERIOD_25_BITS | WWDT_WWDTCTL0_PER_EN_25|  2^25 timer period count  |
+
+
+
+[DL_WWDT_TIMER_PERIOD](). 
+
+### enum DL_WWDT_SLEEP_MODE
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_WWDT_STOP_IN_SLEEP | WWDT_WWDTCTL0_STISM_STOP|  Stop the watchdog while in sleep  |
+| DL_WWDT_RUN_IN_SLEEP | WWDT_WWDTCTL0_STISM_CONT|  Keep the watchdog running in sleep  |
+
+
+
+[DL_WWDT_SLEEP_MODE](). 
+
+### enum DL_WWDT_MODE
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_WWDT_WATCHDOG_MODE | WWDT_WWDTCTL0_MODE_WINDOW|  The watchdog is in window mode  |
+| DL_WWDT_INTERVAL_TIMER_MODE | WWDT_WWDTCTL0_MODE_INTERVAL|  The watchdog is in interval timer mode  |
+
+
+
+[DL_WWDT_MODE](). 
+
+### enum DL_WWDT_IIDX
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_WWDT_IIDX_NO_INT | WWDT_IIDX_STAT_NO_INTR|  Interrupt index for WWDT if no interrupt is pending  |
+| DL_WWDT_IIDX_INTERVAL_TIMER | WWDT_IIDX_STAT_INTTIM|  WWDT interrupt index for interval timer  |
+
+
+
+[DL_WWDT_IIDX](). 
+
+
+## Functions Documentation
+
+### function DL_WWDT_initWatchdogMode
+
+```
+__STATIC_INLINE void DL_WWDT_initWatchdogMode(
+    WWDT_Regs * wwdt,
+    DL_WWDT_CLOCK_DIVIDE divider,
+    DL_WWDT_TIMER_PERIOD period,
+    DL_WWDT_SLEEP_MODE sleepMode,
+    DL_WWDT_WINDOW_PERIOD window0ClosedPeriod,
+    DL_WWDT_WINDOW_PERIOD window1ClosedPeriod
+)
+```
+
+Initializes the Window Watchdog Timer in watchdog mode. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for peripheral 
+  * **divider** Clock divider for the timer. One of [DL_WWDT_CLOCK_DIVIDE](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-clock-divide). 
+  * **period** Period for the timer. One of [DL_WWDT_TIMER_PERIOD](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-timer-period). 
+  * **sleepMode** Enable/disable the timer running in sleep mode. One of [DL_WWDT_SLEEP_MODE](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-sleep-mode). 
+  * **window0ClosedPeriod** The percentage of the total period that reset window 0 should be closed. One of [DL_WWDT_WINDOW_PERIOD](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-window-period). 
+  * **window1ClosedPeriod** The percentage of the total period that reset window 1 should be closed. One of [DL_WWDT_WINDOW_PERIOD](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-window-period).
+
+
+**See**: 
+
+  * [DL_WWDT_initIntervalTimerMode](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-initintervaltimermode)
+  * [DL_WWDT_setActiveWindow](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-setactivewindow)
+  * [DL_WWDT_restart](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-restart)
+
+
+While in watchdog mode, the Window Watchdog Timer must be serviced periodically or the device will be reset. After calling this initialization API the watchdog will automatically start running with whatever window is currently selected. See [DL_WWDT_setActiveWindow](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-setactivewindow) for setting the active window, this is typically window 0 upon startup.
+
+Once running, the watchdog will need to be restarted periodically with [DL_WWDT_restart](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-restart).
+
+The watchdog can only be initialized once, so this API can only be called once, and you may not later call [DL_WWDT_initIntervalTimerMode](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-initintervaltimermode).
+
+
+### function DL_WWDT_initIntervalTimerMode
+
+```
+__STATIC_INLINE void DL_WWDT_initIntervalTimerMode(
+    WWDT_Regs * wwdt,
+    DL_WWDT_CLOCK_DIVIDE divider,
+    DL_WWDT_TIMER_PERIOD period,
+    DL_WWDT_SLEEP_MODE sleepMode
+)
+```
+
+Initializes the Window Watchdog Timer in interval timer mode. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for peripheral 
+  * **divider** Clock divider for the timer. One of [DL_WWDT_CLOCK_DIVIDE](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-clock-divide). 
+  * **period** Period for the timer. One of [DL_WWDT_TIMER_PERIOD](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-timer-period). 
+  * **sleepMode** Enable/disable the timer running in sleep mode. One of [DL_WWDT_SLEEP_MODE](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-sleep-mode).
+
+
+**See**: [DL_WWDT_initWatchdogMode](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-initwatchdogmode)
+
+The Window Watchdog Timer can be used as a simple interval timer if you do not need watchdog/reset functionality. After calling this initialization API the timer will automatically start running and start interrupting periodically.
+
+The WWDT can only be initialized once, so this API can only be called once, and you may not later call [DL_WWDT_initWatchdogMode](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-initwatchdogmode).
+
+
+### function DL_WWDT_enablePower
+
+```
+__STATIC_INLINE void DL_WWDT_enablePower(
+    WWDT_Regs * wwdt
+)
+```
+
+Enables power on WWDT module. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for the peripheral 
+
+
+### function DL_WWDT_disablePower
+
+```
+__STATIC_INLINE void DL_WWDT_disablePower(
+    WWDT_Regs * wwdt
+)
+```
+
+Disables power on wwdt module. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for the peripheral 
+
+
+### function DL_WWDT_isPowerEnabled
+
+```
+__STATIC_INLINE bool DL_WWDT_isPowerEnabled(
+    WWDT_Regs * wwdt
+)
+```
+
+Returns if power is enabled on wwdt module. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for the peripheral
+
+
+**Return**: 
+
+  * true if power is enabled 
+  * false if power is disabled 
+
+
+### function DL_WWDT_reset
+
+```
+__STATIC_INLINE void DL_WWDT_reset(
+    WWDT_Regs * wwdt
+)
+```
+
+Resets wwdt peripheral. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for the peripheral 
+
+
+### function DL_WWDT_isReset
+
+```
+__STATIC_INLINE bool DL_WWDT_isReset(
+    WWDT_Regs * wwdt
+)
+```
+
+Returns if wwdt peripheral was reset. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for the peripheral
+
+
+**Return**: 
+
+  * true if peripheral was reset 
+  * false if peripheral wasn't reset 
+
+
+### function DL_WWDT_restart
+
+```
+__STATIC_INLINE void DL_WWDT_restart(
+    WWDT_Regs * wwdt
+)
+```
+
+Restarts the Window Watchdog. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for peripheral 
+
+
+When the Window Watchdog Timer is in watchdog mode it must be periodically serviced to avoid a hardware reset. This API must be called after the closed window of the watchdog has passed but before the watchdog resets the device.
+
+
+### function DL_WWDT_isRunning
+
+```
+__STATIC_INLINE bool DL_WWDT_isRunning(
+    WWDT_Regs * wwdt
+)
+```
+
+Checks if the Window Watchdog Timer is actively running. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for peripheral
+
+
+**Returns**: 
+
+  * **true** The Window Watchdog Timer is running 
+  * **false** The Window Watchdog Timer is not running 
+
+
+**Return**: Returns the running status of the Window Watchdog Timer
+
+### function DL_WWDT_setActiveWindow
+
+```
+__STATIC_INLINE void DL_WWDT_setActiveWindow(
+    WWDT_Regs * wwdt,
+    DL_WWDT_WINDOW window
+)
+```
+
+Set the active window being used. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for peripheral 
+  * **window** The window to set as active. One of [DL_WWDT_WINDOW](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-window). 
+
+
+The Window Watchdog Timer module allows you to switch between two different configured windows. This allows you to configure the watchdog with two different window sizes and switch between them during your application.
+
+
+### function DL_WWDT_getActiveWindow
+
+```
+__STATIC_INLINE DL_WWDT_WINDOW DL_WWDT_getActiveWindow(
+    WWDT_Regs * wwdt
+)
+```
+
+Get the active window being used. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for peripheral
+
+
+**Returns**: 
+
+  * **One** of [DL_WWDT_WINDOW](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-window)
+
+
+**Return**: The active window being used
+
+### function DL_WWDT_getSleepMode
+
+```
+__STATIC_INLINE DL_WWDT_SLEEP_MODE DL_WWDT_getSleepMode(
+    WWDT_Regs * wwdt
+)
+```
+
+Get the sleep mode being used. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for peripheral
+
+
+**Returns**: 
+
+  * **One** of [DL_WWDT_SLEEP_MODE](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-sleep-mode)
+
+
+**Return**: The current sleep mode
+
+### function DL_WWDT_getMode
+
+```
+__STATIC_INLINE DL_WWDT_MODE DL_WWDT_getMode(
+    WWDT_Regs * wwdt
+)
+```
+
+Get the mode the watchdog is running in. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for peripheral
+
+
+**Returns**: 
+
+  * **One** of [DL_WWDT_MODE](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-mode)
+
+
+**Return**: The current mode the watchdog is running in
+
+### function DL_WWDT_getWindowPeriod
+
+```
+__STATIC_INLINE DL_WWDT_WINDOW_PERIOD DL_WWDT_getWindowPeriod(
+    WWDT_Regs * wwdt,
+    DL_WWDT_WINDOW window
+)
+```
+
+Get the window closed percentage for a watchdog window. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for peripheral 
+  * **window** The window to get the closed window percentage of. One of [DL_WWDT_WINDOW](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-window).
+
+
+**Returns**: 
+
+  * **One** of [DL_WWDT_WINDOW_PERIOD](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-window-period)
+
+
+**Return**: The desired window's closed percentage
+
+### function DL_WWDT_getTimerPeriod
+
+```
+__STATIC_INLINE DL_WWDT_TIMER_PERIOD DL_WWDT_getTimerPeriod(
+    WWDT_Regs * wwdt
+)
+```
+
+Get the timer period for the watchdog. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for peripheral
+
+
+**Returns**: 
+
+  * **One** of [DL_WWDT_TIMER_PERIOD](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-timer-period)
+
+
+**Return**: The current timer period for the watchdog
+
+### function DL_WWDT_getClockDivider
+
+```
+__STATIC_INLINE DL_WWDT_CLOCK_DIVIDE DL_WWDT_getClockDivider(
+    WWDT_Regs * wwdt
+)
+```
+
+Get the clock divider for the watchdog. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for peripheral
+
+
+**Returns**: 
+
+  * **One** of [DL_WWDT_CLOCK_DIVIDE](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-clock-divide)
+
+
+**Return**: The current clock divider used
+
+### function DL_WWDT_enableInterrupt
+
+```
+__STATIC_INLINE void DL_WWDT_enableInterrupt(
+    WWDT_Regs * wwdt
+)
+```
+
+Enable WWDT interrupt. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for the peripheral 
+
+
+### function DL_WWDT_disableInterrupt
+
+```
+__STATIC_INLINE void DL_WWDT_disableInterrupt(
+    WWDT_Regs * wwdt
+)
+```
+
+Disable WWDT interrupt. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for the peripheral 
+
+
+### function DL_WWDT_isInterruptEnabled
+
+```
+__STATIC_INLINE bool DL_WWDT_isInterruptEnabled(
+    WWDT_Regs * wwdt
+)
+```
+
+Check if WWDT interrupt is enabled. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **true** The WWDT interrupt is enabled 
+  * **false** The WWDT interrupt is disabled 
+
+
+**Return**: If the WWDT interrupt is enabled
+
+### function DL_WWDT_getEnabledInterruptStatus
+
+```
+__STATIC_INLINE bool DL_WWDT_getEnabledInterruptStatus(
+    WWDT_Regs * wwdt
+)
+```
+
+Check interrupt flag of enabled WWDT interrupt. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **true** The WWDT interrupt is pending 
+  * **false** The WWDT interrupt is not pending
+
+
+**See**: [DL_WWDT_enableInterrupt](group__DL__WWDT__AM13E230X.md#function-dl-wwdt-enableinterrupt)
+
+**Return**: If the enabled WWDT interrupt is pending
+
+Checks if the WWDT interrupt that was previously enabled is pending.
+
+
+### function DL_WWDT_getRawInterruptStatus
+
+```
+__STATIC_INLINE uint32_t DL_WWDT_getRawInterruptStatus(
+    WWDT_Regs * wwdt
+)
+```
+
+Check interrupt flag of any WWDT interrupt. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **true** The WWDT interrupt is pending 
+  * **false** The WWDT interrupt is not pending 
+
+
+**Return**: If the WWDT interrupt is pending
+
+Checks if the WWDT interrupt is pending. Interrupt does not have to be previously enabled.
+
+
+### function DL_WWDT_getPendingInterrupt
+
+```
+__STATIC_INLINE DL_WWDT_IIDX DL_WWDT_getPendingInterrupt(
+    WWDT_Regs * wwdt
+)
+```
+
+Get highest priority pending WWDT interrupt. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **One** of [DL_WWDT_IIDX](group__DL__WWDT__AM13E230X.md#enum-dl-wwdt-iidx)
+
+
+**Return**: The highest priority pending WWDT interrupt
+
+Checks if any of the WWDT interrupts are pending. Interrupts do not have to be previously enabled.
+
+
+### function DL_WWDT_clearInterruptStatus
+
+```
+__STATIC_INLINE void DL_WWDT_clearInterruptStatus(
+    WWDT_Regs * wwdt
+)
+```
+
+Clear pending WWDT interrupt. 
+
+**Parameters**: 
+
+  * **wwdt** Pointer to the register overlay for the peripheral 
+
+
+
+
+## Macros Documentation
+
+### define DL_WWDT_CNTRST_VAL
+
+```
+#define DL_WWDT_CNTRST_VAL (0x00A7)
+```
+
+Value written to counter reset register for restarting the counter. 
+
+

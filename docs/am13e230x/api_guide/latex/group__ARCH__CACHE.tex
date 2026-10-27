@@ -1,0 +1,111 @@
+\doxysubsection{CPU Architecture Cache API}
+\hypertarget{group__ARCH__CACHE}{}\label{group__ARCH__CACHE}\index{CPU Architecture Cache API@{CPU Architecture Cache API}}
+\doxysubsubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{group__ARCH__CACHE_ga0f09333aae8f5f6fc0d385792b857e54}{ARCH\+\_\+\+CACHE\+\_\+\+CACHELINE\+\_\+\+ALIGNMENT\+\_\+\+BYTES}}~(64U)
+\begin{DoxyCompactList}\small\item\em Cache line size for alignment of buffers in bytes. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{group__ARCH__CACHE_ga41da32ab3e86711992b6fafcd78f83ba}{Arch\+\_\+\+Cache\+\_\+\+Wb}} (const void \texorpdfstring{$\ast$}{*}addr\+Ptr, uint32\+\_\+t size\+Bytes)
+\begin{DoxyCompactList}\small\item\em Writeback (clean) data cache lines for the specified address range. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__ARCH__CACHE_gae3df99ad8eb76721a9fd3de75c0062d1}{Arch\+\_\+\+Cache\+\_\+\+Inv}} (const void \texorpdfstring{$\ast$}{*}addr\+Ptr, uint32\+\_\+t size\+Bytes)
+\begin{DoxyCompactList}\small\item\em Invalidate data cache lines for the specified address range. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__ARCH__CACHE_ga584180985fefff415c35988f0e97cbf2}{Arch\+\_\+\+Cache\+\_\+\+Wb\+Inv}} (const void \texorpdfstring{$\ast$}{*}addr\+Ptr, uint32\+\_\+t size\+Bytes)
+\begin{DoxyCompactList}\small\item\em Writeback (clean) and invalidate data cache lines for the specified address range. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+This includes APIs for various data cache maintenance operations such as invalidation and writeback(cleaning).
+
+\begin{DoxyNote}{Note}
+These APIs are intended for data cache management only. Instruction cache management is typically not required in most applications, if necessary use CPU specific API.
+\end{DoxyNote}
+{\bfseries{CPU architecture specific notes,}}
+
+
+\begin{DoxyItemize}
+\item {\bfseries{C29}},
+\begin{DoxyItemize}
+\item Not Supported, All APIs will return gracefully without doing anything.
+\end{DoxyItemize}
+\item {\bfseries{R52}},
+\begin{DoxyItemize}
+\item All APIs should be used only from a privileged mode. This is due to access restrictions in User mode to read/modify various system registers.
+\item The write behavior for the data cache is always write-\/through whatever the region attribute is write-\/back or write-\/through
+\end{DoxyItemize}
+\item {\bfseries{M33}},
+\begin{DoxyItemize}
+\item Not Supported, All APIs will return gracefully without doing anything. 
+\end{DoxyItemize}
+\end{DoxyItemize}
+
+\doxysubsubsection{Macro Definition Documentation}
+\Hypertarget{group__ARCH__CACHE_ga0f09333aae8f5f6fc0d385792b857e54}\index{CPU Architecture Cache API@{CPU Architecture Cache API}!ARCH\_CACHE\_CACHELINE\_ALIGNMENT\_BYTES@{ARCH\_CACHE\_CACHELINE\_ALIGNMENT\_BYTES}}
+\index{ARCH\_CACHE\_CACHELINE\_ALIGNMENT\_BYTES@{ARCH\_CACHE\_CACHELINE\_ALIGNMENT\_BYTES}!CPU Architecture Cache API@{CPU Architecture Cache API}}
+\doxysubsubsubsection{\texorpdfstring{ARCH\_CACHE\_CACHELINE\_ALIGNMENT\_BYTES}{ARCH\_CACHE\_CACHELINE\_ALIGNMENT\_BYTES}}
+{\footnotesize\ttfamily \label{group__ARCH__CACHE_ga0f09333aae8f5f6fc0d385792b857e54} 
+\#define ARCH\+\_\+\+CACHE\+\_\+\+CACHELINE\+\_\+\+ALIGNMENT\+\_\+\+BYTES~(64U)}
+
+
+
+Cache line size for alignment of buffers in bytes. 
+
+\begin{DoxyNote}{Note}
+Actual CPU cache line can be smaller than this value, this define is a utility macro to keep application portable across different CPU\textquotesingle{}s. Refer CPU specific define (ARCH\+\_\+$<$cpu$>$\+\_\+\+CACHE\+\_\+\+LINE\+\_\+\+SIZE\+\_\+\+BYTES) for actual cache line size. 
+\end{DoxyNote}
+
+
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__ARCH__CACHE_gae3df99ad8eb76721a9fd3de75c0062d1}\index{CPU Architecture Cache API@{CPU Architecture Cache API}!Arch\_Cache\_Inv@{Arch\_Cache\_Inv}}
+\index{Arch\_Cache\_Inv@{Arch\_Cache\_Inv}!CPU Architecture Cache API@{CPU Architecture Cache API}}
+\doxysubsubsubsection{\texorpdfstring{Arch\_Cache\_Inv()}{Arch\_Cache\_Inv()}}
+{\footnotesize\ttfamily \label{group__ARCH__CACHE_gae3df99ad8eb76721a9fd3de75c0062d1} 
+void Arch\+\_\+\+Cache\+\_\+\+Inv (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{addr\+Ptr}{, }\item[{uint32\+\_\+t}]{size\+Bytes}{}\end{DoxyParamCaption})}
+
+
+
+Invalidate data cache lines for the specified address range. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em addr\+Ptr} & Start address of the memory region. Recommended to be cache line aligned. \\
+\hline
+\mbox{\texttt{ in}}  & {\em size\+Bytes} & Size of the memory region in bytes. Recommended to be a multiple of the cache line size. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__ARCH__CACHE_ga41da32ab3e86711992b6fafcd78f83ba}\index{CPU Architecture Cache API@{CPU Architecture Cache API}!Arch\_Cache\_Wb@{Arch\_Cache\_Wb}}
+\index{Arch\_Cache\_Wb@{Arch\_Cache\_Wb}!CPU Architecture Cache API@{CPU Architecture Cache API}}
+\doxysubsubsubsection{\texorpdfstring{Arch\_Cache\_Wb()}{Arch\_Cache\_Wb()}}
+{\footnotesize\ttfamily \label{group__ARCH__CACHE_ga41da32ab3e86711992b6fafcd78f83ba} 
+void Arch\+\_\+\+Cache\+\_\+\+Wb (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{addr\+Ptr}{, }\item[{uint32\+\_\+t}]{size\+Bytes}{}\end{DoxyParamCaption})}
+
+
+
+Writeback (clean) data cache lines for the specified address range. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em addr\+Ptr} & Start address of the memory region. Recommended to be cache line aligned. \\
+\hline
+\mbox{\texttt{ in}}  & {\em size\+Bytes} & Size of the memory region in bytes. Recommended to be a multiple of the cache line size. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__ARCH__CACHE_ga584180985fefff415c35988f0e97cbf2}\index{CPU Architecture Cache API@{CPU Architecture Cache API}!Arch\_Cache\_WbInv@{Arch\_Cache\_WbInv}}
+\index{Arch\_Cache\_WbInv@{Arch\_Cache\_WbInv}!CPU Architecture Cache API@{CPU Architecture Cache API}}
+\doxysubsubsubsection{\texorpdfstring{Arch\_Cache\_WbInv()}{Arch\_Cache\_WbInv()}}
+{\footnotesize\ttfamily \label{group__ARCH__CACHE_ga584180985fefff415c35988f0e97cbf2} 
+void Arch\+\_\+\+Cache\+\_\+\+Wb\+Inv (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{addr\+Ptr}{, }\item[{uint32\+\_\+t}]{size\+Bytes}{}\end{DoxyParamCaption})}
+
+
+
+Writeback (clean) and invalidate data cache lines for the specified address range. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em addr\+Ptr} & Start address of the memory region. Recommended to be cache line aligned. \\
+\hline
+\mbox{\texttt{ in}}  & {\em size\+Bytes} & Size of the memory region in bytes. Recommended to be a multiple of the cache line size. \\
+\hline
+\end{DoxyParams}

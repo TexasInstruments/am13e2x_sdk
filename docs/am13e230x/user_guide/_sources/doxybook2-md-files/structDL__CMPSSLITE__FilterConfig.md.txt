@@ -1,0 +1,111 @@
+# DL_CMPSSLITE_FilterConfig
+
+**Module:** **[Driverlib (AM13E230X) APIs](group__DL__AM13E230X.md)** **/** **[Driverlib CMPSSLITE API](group__DL__CMPSS__LITE__AM13E230X.md)**
+
+
+
+Filter configuration structure. 
+
+
+`#include <dl_cmpss_lite.h>`
+
+## Public Attributes
+
+|                | Name           |
+| -------------- | -------------- |
+| bool | **[initFilter](structDL__CMPSSLITE__FilterConfig.md#variable-initfilter)**  |
+| [DL_CMPSSLITE_FILTER_INPUT](group__DL__CMPSS__LITE__AM13E230X.md#enum-dl-cmpsslite-filter-input) | **[filtInput](structDL__CMPSSLITE__FilterConfig.md#variable-filtinput)**  |
+| uint32_t | **[samplePrescale](structDL__CMPSSLITE__FilterConfig.md#variable-sampleprescale)**  |
+| uint16_t | **[sampleWindow](structDL__CMPSSLITE__FilterConfig.md#variable-samplewindow)**  |
+| uint16_t | **[threshold](structDL__CMPSSLITE__FilterConfig.md#variable-threshold)**  |
+| bool | **[asyncORLatch](structDL__CMPSSLITE__FilterConfig.md#variable-asyncorlatch)**  |
+| bool | **[enableLatchResetOnPWMSYNC](structDL__CMPSSLITE__FilterConfig.md#variable-enablelatchresetonpwmsync)**  |
+
+## Public Attributes Documentation
+
+### variable initFilter
+
+```cpp
+bool initFilter;
+```
+
+
+Initialize the filter during CMPSSLITE init
+
+* true: Initialize all samples to the filter input value
+* false: no effect 
+
+
+### variable filtInput
+
+```cpp
+DL_CMPSSLITE_FILTER_INPUT filtInput;
+```
+
+
+Input configuration for the filter
+
+* Valid values: [DL_CMPSSLITE_FILTER_INPUT](group__DL__CMPSS__LITE__AM13E230X.md#enum-dl-cmpsslite-filter-input)
+
+
+### variable samplePrescale
+
+```cpp
+uint32_t samplePrescale;
+```
+
+
+Sample prescale value
+
+* Valid values: 24 bit unsigned integer 
+
+
+### variable sampleWindow
+
+```cpp
+uint16_t sampleWindow;
+```
+
+
+Sample window size
+
+* Valid values: 1 to 64 
+
+
+### variable threshold
+
+```cpp
+uint16_t threshold;
+```
+
+
+Threshold value for the filter
+
+* Valid values: 1 to 64. For proper operation, threshold value must be greater than sampleWindow / 2 
+
+
+### variable asyncORLatch
+
+```cpp
+bool asyncORLatch;
+```
+
+
+Allow asynchronous comparator output to feed into OR gate with latched digital filter signal
+
+* Relevant only when tripSourceSelect is DL_CMPSSLITE_TRIP_LATCH (CTRIPHSEL=3) or tripOutSourceSelect is DL_CMPSSLITE_TRIPOUT_LATCH (CTRIPOUTHSEL=3) 
+
+
+### variable enableLatchResetOnPWMSYNC
+
+```cpp
+bool enableLatchResetOnPWMSYNC;
+```
+
+
+Enable reset of comparator digital filter output latch based on PWM SYNCPER.
+
+* true: MCPWMSYNCPER will reset latch.
+* false: MCPWMSYNCPER will not reset latch. 
+
+

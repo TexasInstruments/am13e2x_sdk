@@ -1,0 +1,180 @@
+%%{
+    let TIMER_COMPARE = args[0];
+    let content = args[1];
+
+    let common = system.getScript("/common");
+    let soc = system.getScript(`/soc/${common.getSocName()}/drivers`);
+
+    let instances = TIMER_COMPARE.$instances;
+    if (instances.length == 0) return;
+
+    switch(content){
+        case "Call":
+            printCall();
+            break;
+        case "Reset":
+            printReset();
+            break;
+        case "Power":
+            printPower();
+            break;
+        case "Pinmux":
+            printPinmux();
+            break;
+        case "Function":
+            printFunction();
+            break;
+        default:
+            /* do nothing */
+            return;
+            break;
+    }
+%%}
+%
+% function printCall(){
+%   for (let i in instances) {
+%       let inst = instances[i];
+    SYSCFG_DL_`inst.$name`_init();
+%   }
+% }
+%
+% function printReset(){
+% for (let i in instances) {
+%       let inst = instances[i];
+%       let flavor = inst.peripheral.$solution.peripheralName;
+%       /* one way to get a context category, such as TIMERA */
+%       let flavorCat = "Timer"+(flavor.replace(/[0-9_]/g, '')).slice(3);
+    DL_`flavorCat`_reset(`inst.$name`_INST);
+%   }
+% }
+% function printPower(){
+% for (let i in instances) {
+%       let inst = instances[i];
+%       let flavor = inst.peripheral.$solution.peripheralName;
+%       let flavorCat = "Timer"+(flavor.replace(/[0-9_]/g, '')).slice(3);
+%       /* another possibility depending on the driver */
+    DL_`flavorCat`_enablePower(`inst.$name`_INST);
+%   }
+% }
+%
+% function printPinmux(){
+%   for (let i in instances) {
+%       let inst = instances[i];
+%       if (inst.triggerSelect != "Trigger"){
+%       /* Condition Check: avoid internal channels */
+%           let cc = inst.ccIndex
+%           /* all of these are defined in the header */
+%           let gpioStr = "GPIO_"+inst.$name+"_C"+cc;
+%           /* If Pin Configuration enabled, do not generate duplicate call */
+%           try {
+%               if(!inst["ccp"+cc+"PinConfig"].enableConfig){
+    DL_GPIO_initPeripheralInputFunction(`gpioStr`_IOMUX,`gpioStr`_IOMUX_FUNC);
+%               }
+%           } catch (x){/* ignore any exception */}
+%       }
+% let initIOMux = common.getGPIOConfigCode(inst);
+% /* Check if generating empty code */
+% if (/\S/.test(initIOMux)) {
+    `initIOMux`
+%}
+% } // for (let i in instances)
+% }
+%
+% /* Main Function */
+% function printFunction(){
+%   for (let i in instances) {
+%       let inst = instances[i];
+%       let flavor = inst.peripheral.$solution.peripheralName;
+%       let flavorCat = "Timer"+(flavor.replace(/[0-9_]/g, '')).slice(3);
+%
+
+/*
+ * Timer clock configuration to be sourced by `inst.timerClkSrc` / `inst.clockDivider` (`inst.timerClockSourceCalculated` Hz)
+ * timerClkFreq = (timerClkSrc / (timerClkDivRatio * (timerClkPrescale + 1)))
+ *   `inst.timerClockFreqNum` Hz = `inst.timerClockSourceCalculated` Hz / (`inst.timerClkDiv` * (`inst.timerClkPrescale-1` + 1))
+ */
+static const DL_`flavorCat`_ClockConfig g`inst.$name`ClockConfig = {
+    .clockSel    = DL_TIMER_CLOCK_`inst.timerClkSrc`,
+    .divideRatio = `inst.timerClkDiv`,
+% if(flavorCat !== "TimerH") {
+    .prescale = `inst.timerClkPrescale-1`U
+% }
+};
+
+% let configModifier = ((inst.triggerSelect=="base")?"":inst.triggerSelect);
+static const DL_`flavorCat`_Compare`configModifier`Config g`inst.$name`CompareConfig = {
+    .compareMode    = `inst.compareMode`,
+    .count          = `inst.timerPeriod`,
+%    let timerCommence = inst.timerStartTimer?"START":"STOP";
+    .startTimer     = DL_TIMER_`timerCommence`,
+% if (inst.triggerSelect == "base"){
+    .edgeDetectMode = `inst.edgeDetection`,
+% } else {
+    .edgeDetectMode = DL_TIMER_COMPARE_EDGE_DETECTION_MODE_RISING,
+% }
+% if (inst.triggerSelect != "Trigger"){
+    .inputChan      = DL_TIMER_INPUT_CHAN_`inst.ccIndex`,
+%   let invMode = (inst.inputInvMode)?"INVERT":"NOINVERT";
+    .inputInvMode   = DL_TIMER_CC_INPUT_INV_`invMode`,
+% }
+};
+
+SYSCONFIG_WEAK void SYSCFG_DL_`inst.$name`_init(void) {
+
+    DL_`flavorCat`_setClockConfig(`inst.$name`_INST,
+        (DL_`flavorCat`_ClockConfig *) &g`inst.$name`ClockConfig);
+%%{
+    /* COMPARE Configuration */
+    let configSelect = "";
+    let configParam = "";
+    if(inst.triggerSelect != "base"){
+        configSelect = inst.triggerSelect;
+    }
+%%}
+    DL_`flavorCat`_initCompare`configModifier`Mode(`inst.$name`_INST,
+        (DL_`flavorCat`_Compare`configModifier`Config *) &g`inst.$name`CompareConfig);
+%    /* Input Filter Configuration */
+%    if(inst.triggerSelect != "Trigger" && inst.inputFilter){
+    DL_`flavorCat`_setCaptureCompareInputFilter(`inst.$name`_INST,
+        DL_TIMER_CC_INPUT_FILT_CPV_`inst.filteringMode`, DL_TIMER_CC_INPUT_FILT_FP_`inst.filterPeriod`,
+        DL_TIMER_CC_`inst.ccIndex`_INDEX);
+    DL_`flavorCat`_enableCaptureCompareInputFilter(`inst.$name`_INST,
+        DL_TIMER_CC_`inst.ccIndex`_INDEX);
+%    }
+%
+%    if(inst.interrupts.length > 0){
+%        var eventsToEnableOR = "(" + inst.interrupts.join(" |\n\t\t ") + ")"
+    DL_`flavorCat`_enableInterrupt(`inst.$name`_INST, `eventsToEnableOR`);
+
+%    }
+%
+%    /* Repeat Counter */
+%   if(inst.enableRepeatCounter){
+%       let rpcArgs = inst.repeatCounter;
+%       let rpcFct = "DL_"+flavorCat+"_setRepeatCounter("+inst.$name+"_INST, " +inst.$name + "_REPEAT_COUNT_"+rpcArgs+");\n";
+    `rpcFct`
+%   }
+%
+
+    DL_`flavorCat`_enableClock(`inst.$name`_INST);
+
+%   /* Event Generation for GEN_EVENT0 */
+%
+%   if (inst.genEvent0.length > 0) {
+%       var eventsToEnableOR = "(" + inst.genEvent0.join(" |\n\t\t ") + ")"
+    DL_`flavorCat`_enableEvent(`inst.$name`_INST, DL_`flavorCat.toUpperCase()`_GEN_EVENT0, `eventsToEnableOR`);
+
+%   }
+%   /* Event Generation for GEN_EVENT1 */
+%
+%   if (inst.genEvent1.length > 0) {
+%       var eventsToEnableOR = "(" + inst.genEvent1.join(" |\n\t\t ") + ")"
+    DL_`flavorCat`_enableEvent(`inst.$name`_INST, DL_`flavorCat.toUpperCase()`_GEN_EVENT1, `eventsToEnableOR`);
+
+%   }
+}
+% } // for i < instances.length
+%
+
+%
+% } // printFunction()

@@ -1,0 +1,416 @@
+\doxysection{dl\+\_\+common.\+h}
+\hypertarget{dl__common_8h_source}{}\label{dl__common_8h_source}\index{dl\_common.h@{dl\_common.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ This\ file\ is\ AUTO\ GENERATED,\ DO\ NOT\ EDIT\ manually}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ Copyright\ (c)\ 2024,\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ All\ rights\ reserved.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ are\ met:}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ *\ \ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ *\ \ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the\ distribution.}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ *\ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *\ \ \ \ its\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#ifndef\ DL\_COMMON\_H}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#define\ DL\_COMMON\_H}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#include\ <soc.h>}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00050\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#define\ DL\_STATUS\_OK\ (0)}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#define\ DL\_STATUS\_FAIL\ (1)}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#define\ HWREG(x)\ \ (*((volatile\ uint32\_t\ *)(x)))}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#define\ HWREGH(x)\ (*((volatile\ uint16\_t\ *)(x)))}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ HWREGB(x)\ (*((volatile\ uint8\_t\ *)(x)))}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ ASSERT(expr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\ \ \ \ if\ (!(expr))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\ \ \ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \_\_error\_\_(\_\_FILE\_\_,\ \_\_LINE\_\_);\ \(\backslash\)}}
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\ \ \ \ \}}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#if\ defined(\_\_ti\_version\_\_)\ ||\ defined(\_\_TI\_COMPILER\_VERSION\_\_)}}
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#define\ RAMFUNC\ \_\_attribute\_\_((section("{}.TI.ramfunc"{})))\ \_\_attribute\_\_((noinline))}}
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\#elif\ defined(\_\_GNUC\_\_)}}
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#define\ RAMFUNC\ \_\_attribute\_\_((section("{}.TI.ramfunc"{})))\ \_\_attribute\_\_((noinline))}}
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#elif\ defined(\_\_IAR\_SYSTEMS\_ICC\_\_)}}
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#define\ RAMFUNC\ \_\_ramfunc\ \_\_attribute\_\_((noinline))}}
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\#elif\ defined(\_\_ARMCC\_VERSION)}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#define\ RAMFUNC\ \_\_attribute\_\_((section("{}.TI.ramfunc"{})))\ \_\_attribute\_\_((noinline))}}
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#error\ "{}Compiler\ not\ supported\ for\ this\ function"{}}}
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00099\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gad3489db107760a81e8a1382fe6ed6d61}{\_\_error\_\_}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *filename,\ uint32\_t\ line);}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00108\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\textcolor{keyword}{volatile}\ uint32\_t\ *reg,\ uint32\_t\ val,\ uint32\_t\ mask)}
+\DoxyCodeLine{00109\ \{}
+\DoxyCodeLine{00110\ \ \ \ \ uint32\_t\ tmp;}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \ \ \ \ tmp\ \ =\ *reg;}
+\DoxyCodeLine{00113\ \ \ \ \ tmp\ \ =\ tmp\ \&\ \string~mask;}
+\DoxyCodeLine{00114\ \ \ \ \ *reg\ =\ tmp\ |\ (val\ \&\ mask);}
+\DoxyCodeLine{00115\ \}}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00123\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gad466912b842be879d24be5cdb7244986}{DL\_Common\_regWr32}}(\textcolor{keyword}{volatile}\ uint32\_t\ *regPtr,\ uint32\_t\ val)}
+\DoxyCodeLine{00124\ \{}
+\DoxyCodeLine{00125\ \ \ \ \ *regPtr\ =\ val;}
+\DoxyCodeLine{00126\ \}}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00134\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gaba376b2b6a00b69ca88543ee9978560f}{DL\_Common\_regWr16}}(\textcolor{keyword}{volatile}\ uint16\_t\ *regPtr,\ uint16\_t\ val)}
+\DoxyCodeLine{00135\ \{}
+\DoxyCodeLine{00136\ \ \ \ \ *regPtr\ =\ val;}
+\DoxyCodeLine{00137\ \}}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00145\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gafc550936b9b8a826c3821aed07e96602}{DL\_Common\_regWr8}}(\textcolor{keyword}{volatile}\ uint8\_t\ *regPtr,\ uint8\_t\ val)}
+\DoxyCodeLine{00146\ \{}
+\DoxyCodeLine{00147\ \ \ \ \ *regPtr\ =\ val;}
+\DoxyCodeLine{00148\ \}}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00157\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga0a979d683450e5103b2b609136dad1a0}{DL\_Common\_regRd32}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint32\_t\ *regPtr)}
+\DoxyCodeLine{00158\ \{}
+\DoxyCodeLine{00159\ \ \ \ \ uint32\_t\ val\ =\ *regPtr;}
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keywordflow}{return}\ (val);}
+\DoxyCodeLine{00161\ \}}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00170\ \_\_STATIC\_INLINE\ uint16\_t\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gab9eb215a26e99c072b20e2f8b38d13ae}{DL\_Common\_regRd16}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint16\_t\ *regPtr)}
+\DoxyCodeLine{00171\ \{}
+\DoxyCodeLine{00172\ \ \ \ \ uint16\_t\ val\ =\ *regPtr;}
+\DoxyCodeLine{00173\ \ \ \ \ \textcolor{keywordflow}{return}\ (val);}
+\DoxyCodeLine{00174\ \}}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00183\ \_\_STATIC\_INLINE\ uint8\_t\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga2c0d3a10ce2e6519dac4ed767d083456}{DL\_Common\_regRd8}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint8\_t\ *regPtr)}
+\DoxyCodeLine{00184\ \{}
+\DoxyCodeLine{00185\ \ \ \ \ uint8\_t\ val\ =\ *regPtr;}
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{keywordflow}{return}\ (val);}
+\DoxyCodeLine{00187\ \}}
+\DoxyCodeLine{00188\ }
+\DoxyCodeLine{00196\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga8ecff3d160f67dddc7ac328befec966f}{DL\_Common\_regWr32WithOffset}}(\textcolor{keyword}{volatile}\ uint32\_t\ *regPtr,\ uint32\_t\ wordOffset,\ uint32\_t\ val)}
+\DoxyCodeLine{00197\ \{}
+\DoxyCodeLine{00198\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gad466912b842be879d24be5cdb7244986}{DL\_Common\_regWr32}}(regPtr\ +\ wordOffset,\ val);}
+\DoxyCodeLine{00199\ \}}
+\DoxyCodeLine{00200\ }
+\DoxyCodeLine{00208\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gaaa2919b8f2c5d80c15b7c21d25b16643}{DL\_Common\_regWr16WithOffset}}(\textcolor{keyword}{volatile}\ uint16\_t\ *regPtr,\ uint32\_t\ halfWordOffset,\ uint16\_t\ val)}
+\DoxyCodeLine{00209\ \{}
+\DoxyCodeLine{00210\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gaba376b2b6a00b69ca88543ee9978560f}{DL\_Common\_regWr16}}(regPtr\ +\ halfWordOffset,\ val);}
+\DoxyCodeLine{00211\ \}}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00220\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gaf380315d19a9ac13634ec6b8771a81cb}{DL\_Common\_regWr8WithOffset}}(\textcolor{keyword}{volatile}\ uint8\_t\ *regPtr,\ uint32\_t\ byteOffset,\ uint8\_t\ val)}
+\DoxyCodeLine{00221\ \{}
+\DoxyCodeLine{00222\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gafc550936b9b8a826c3821aed07e96602}{DL\_Common\_regWr8}}(regPtr\ +\ byteOffset,\ val);}
+\DoxyCodeLine{00223\ \}}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00233\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gafe3578bd87c022e73e636864848c2917}{DL\_Common\_regRd32WithOffset}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint32\_t\ *regPtr,\ uint32\_t\ wordOffset)}
+\DoxyCodeLine{00234\ \{}
+\DoxyCodeLine{00235\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga0a979d683450e5103b2b609136dad1a0}{DL\_Common\_regRd32}}(regPtr\ +\ wordOffset);}
+\DoxyCodeLine{00236\ \}}
+\DoxyCodeLine{00237\ }
+\DoxyCodeLine{00246\ \_\_STATIC\_INLINE\ uint16\_t\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gadb5f6fd8ad27f5303191d9abb525bd3a}{DL\_Common\_regRd16WithOffset}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint16\_t\ *regPtr,\ uint32\_t\ halfWordOffset)}
+\DoxyCodeLine{00247\ \{}
+\DoxyCodeLine{00248\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gab9eb215a26e99c072b20e2f8b38d13ae}{DL\_Common\_regRd16}}(regPtr\ +\ halfWordOffset);}
+\DoxyCodeLine{00249\ \}}
+\DoxyCodeLine{00250\ }
+\DoxyCodeLine{00259\ \_\_STATIC\_INLINE\ uint8\_t\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gabb48b817ce72c12afa9e0dca50b8fc29}{DL\_Common\_regRd8WithOffset}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint8\_t\ *regPtr,\ uint32\_t\ byteOffset)}
+\DoxyCodeLine{00260\ \{}
+\DoxyCodeLine{00261\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga2c0d3a10ce2e6519dac4ed767d083456}{DL\_Common\_regRd8}}(regPtr\ +\ byteOffset);}
+\DoxyCodeLine{00262\ \}}
+\DoxyCodeLine{00263\ }
+\DoxyCodeLine{00275\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga106f7d8f7fce39be2a9034cb401a9230}{DL\_Common\_reg32FldInsert}}(\textcolor{keyword}{volatile}\ uint32\_t\ *regPtr,\ uint32\_t\ val,\ uint32\_t\ shift,\ uint32\_t\ mask)}
+\DoxyCodeLine{00276\ \{}
+\DoxyCodeLine{00277\ \ \ \ \ uint32\_t\ regVal;}
+\DoxyCodeLine{00278\ }
+\DoxyCodeLine{00279\ \ \ \ \ regVal\ \ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga0a979d683450e5103b2b609136dad1a0}{DL\_Common\_regRd32}}(regPtr);}
+\DoxyCodeLine{00280\ \ \ \ \ regVal\ \&=\ \string~mask;}
+\DoxyCodeLine{00281\ \ \ \ \ regVal\ |=\ (val\ <<\ shift)\ \&\ mask;}
+\DoxyCodeLine{00282\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gad466912b842be879d24be5cdb7244986}{DL\_Common\_regWr32}}(regPtr,\ regVal);}
+\DoxyCodeLine{00283\ \}}
+\DoxyCodeLine{00284\ }
+\DoxyCodeLine{00296\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga6767c1cbcbec15ee77dfdc0a94d161bb}{DL\_Common\_reg16FldInsert}}(\textcolor{keyword}{volatile}\ uint16\_t\ *regPtr,\ uint16\_t\ val,\ uint32\_t\ shift,\ uint16\_t\ mask)}
+\DoxyCodeLine{00297\ \{}
+\DoxyCodeLine{00298\ \ \ \ \ uint16\_t\ regVal;}
+\DoxyCodeLine{00299\ }
+\DoxyCodeLine{00300\ \ \ \ \ regVal\ \ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gab9eb215a26e99c072b20e2f8b38d13ae}{DL\_Common\_regRd16}}(regPtr);}
+\DoxyCodeLine{00301\ \ \ \ \ regVal\ \&=\ \string~mask;}
+\DoxyCodeLine{00302\ \ \ \ \ regVal\ |=\ (val\ <<\ shift)\ \&\ mask;}
+\DoxyCodeLine{00303\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gaba376b2b6a00b69ca88543ee9978560f}{DL\_Common\_regWr16}}(regPtr,\ regVal);}
+\DoxyCodeLine{00304\ \}}
+\DoxyCodeLine{00305\ }
+\DoxyCodeLine{00317\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gaf014f5cdd3e279352abd0eaf299e673b}{DL\_Common\_reg8FldInsert}}(\textcolor{keyword}{volatile}\ uint8\_t\ *regPtr,\ uint8\_t\ val,\ uint32\_t\ shift,\ uint8\_t\ mask)}
+\DoxyCodeLine{00318\ \{}
+\DoxyCodeLine{00319\ \ \ \ \ uint8\_t\ regVal;}
+\DoxyCodeLine{00320\ }
+\DoxyCodeLine{00321\ \ \ \ \ regVal\ \ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga2c0d3a10ce2e6519dac4ed767d083456}{DL\_Common\_regRd8}}(regPtr);}
+\DoxyCodeLine{00322\ \ \ \ \ regVal\ \&=\ \string~mask;}
+\DoxyCodeLine{00323\ \ \ \ \ regVal\ |=\ (val\ <<\ shift)\ \&\ mask;}
+\DoxyCodeLine{00324\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gafc550936b9b8a826c3821aed07e96602}{DL\_Common\_regWr8}}(regPtr,\ regVal);}
+\DoxyCodeLine{00325\ \}}
+\DoxyCodeLine{00326\ }
+\DoxyCodeLine{00339\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gaf3ccc01b63903a0de0e43760341ac81c}{DL\_Common\_reg32FldExtract}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint32\_t\ *regPtr,\ uint32\_t\ shift,\ uint32\_t\ mask)}
+\DoxyCodeLine{00340\ \{}
+\DoxyCodeLine{00341\ \ \ \ \ uint32\_t\ regVal\ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga0a979d683450e5103b2b609136dad1a0}{DL\_Common\_regRd32}}(regPtr);}
+\DoxyCodeLine{00342\ \ \ \ \ regVal\ \ \ \ \ \ \ \ \ \ =\ (regVal\ \&\ mask)\ >>\ shift;}
+\DoxyCodeLine{00343\ \ \ \ \ \textcolor{keywordflow}{return}\ (regVal);}
+\DoxyCodeLine{00344\ \}}
+\DoxyCodeLine{00345\ }
+\DoxyCodeLine{00358\ \_\_STATIC\_INLINE\ uint16\_t\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga765ca5d9c573d5d552776c93da9af3b6}{DL\_Common\_reg16FldExtract}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint16\_t\ *regPtr,\ uint32\_t\ shift,\ uint16\_t\ mask)}
+\DoxyCodeLine{00359\ \{}
+\DoxyCodeLine{00360\ \ \ \ \ uint16\_t\ regVal\ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gab9eb215a26e99c072b20e2f8b38d13ae}{DL\_Common\_regRd16}}(regPtr);}
+\DoxyCodeLine{00361\ \ \ \ \ regVal\ \ \ \ \ \ \ \ \ \ =\ (regVal\ \&\ mask)\ >>\ shift;}
+\DoxyCodeLine{00362\ \ \ \ \ \textcolor{keywordflow}{return}\ (regVal);}
+\DoxyCodeLine{00363\ \}}
+\DoxyCodeLine{00364\ }
+\DoxyCodeLine{00377\ \_\_STATIC\_INLINE\ uint8\_t\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gaf763ea150dd9017f254fa03a25c8b37a}{DL\_Common\_reg8FldExtract}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint8\_t\ *regPtr,\ uint32\_t\ shift,\ uint8\_t\ mask)}
+\DoxyCodeLine{00378\ \{}
+\DoxyCodeLine{00379\ \ \ \ \ uint8\_t\ regVal\ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga2c0d3a10ce2e6519dac4ed767d083456}{DL\_Common\_regRd8}}(regPtr);}
+\DoxyCodeLine{00380\ \ \ \ \ regVal\ \ \ \ \ \ \ \ \ =\ (regVal\ \&\ mask)\ >>\ shift;}
+\DoxyCodeLine{00381\ \ \ \ \ \textcolor{keywordflow}{return}\ (regVal);}
+\DoxyCodeLine{00382\ \}}
+\DoxyCodeLine{00383\ }
+\DoxyCodeLine{00396\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga978c0cd3fed4fbacddbabdac238f1acb}{DL\_Common\_reg32FldInsertWithOffset}}(\textcolor{keyword}{volatile}\ uint32\_t\ *regPtr,\ uint32\_t\ wordOffset,\ uint32\_t\ val,}
+\DoxyCodeLine{00397\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ shift,\ uint32\_t\ mask)}
+\DoxyCodeLine{00398\ \{}
+\DoxyCodeLine{00399\ \ \ \ \ uint32\_t\ regVal;}
+\DoxyCodeLine{00400\ }
+\DoxyCodeLine{00401\ \ \ \ \ regVal\ \ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gafe3578bd87c022e73e636864848c2917}{DL\_Common\_regRd32WithOffset}}(regPtr,\ wordOffset);}
+\DoxyCodeLine{00402\ \ \ \ \ regVal\ \&=\ \string~mask;}
+\DoxyCodeLine{00403\ \ \ \ \ regVal\ |=\ (val\ <<\ shift)\ \&\ mask;}
+\DoxyCodeLine{00404\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga8ecff3d160f67dddc7ac328befec966f}{DL\_Common\_regWr32WithOffset}}(regPtr,\ wordOffset,\ regVal);}
+\DoxyCodeLine{00405\ \}}
+\DoxyCodeLine{00406\ }
+\DoxyCodeLine{00419\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(\textcolor{keyword}{volatile}\ uint16\_t\ *regPtr,\ uint32\_t\ halfWordOffset,}
+\DoxyCodeLine{00420\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ val,\ uint32\_t\ shift,\ uint16\_t\ mask)}
+\DoxyCodeLine{00421\ \{}
+\DoxyCodeLine{00422\ \ \ \ \ uint16\_t\ regVal;}
+\DoxyCodeLine{00423\ }
+\DoxyCodeLine{00424\ \ \ \ \ regVal\ \ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gadb5f6fd8ad27f5303191d9abb525bd3a}{DL\_Common\_regRd16WithOffset}}(regPtr,\ halfWordOffset);}
+\DoxyCodeLine{00425\ \ \ \ \ regVal\ \&=\ \string~mask;}
+\DoxyCodeLine{00426\ \ \ \ \ regVal\ |=\ (val\ <<\ shift)\ \&\ mask;}
+\DoxyCodeLine{00427\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gaaa2919b8f2c5d80c15b7c21d25b16643}{DL\_Common\_regWr16WithOffset}}(regPtr,\ halfWordOffset,\ regVal);}
+\DoxyCodeLine{00428\ \}}
+\DoxyCodeLine{00429\ }
+\DoxyCodeLine{00442\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga1b0a2fdc171d4d57beec3035ee3ff27f}{DL\_Common\_reg8FldInsertWithOffset}}(\textcolor{keyword}{volatile}\ uint8\_t\ *regPtr,\ uint32\_t\ byteOffset,\ uint8\_t\ val,}
+\DoxyCodeLine{00443\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ shift,\ uint8\_t\ mask)}
+\DoxyCodeLine{00444\ \{}
+\DoxyCodeLine{00445\ \ \ \ \ uint8\_t\ regVal;}
+\DoxyCodeLine{00446\ }
+\DoxyCodeLine{00447\ \ \ \ \ regVal\ \ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gabb48b817ce72c12afa9e0dca50b8fc29}{DL\_Common\_regRd8WithOffset}}(regPtr,\ byteOffset);}
+\DoxyCodeLine{00448\ \ \ \ \ regVal\ \&=\ \string~mask;}
+\DoxyCodeLine{00449\ \ \ \ \ regVal\ |=\ (val\ <<\ shift)\ \&\ mask;}
+\DoxyCodeLine{00450\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gaf380315d19a9ac13634ec6b8771a81cb}{DL\_Common\_regWr8WithOffset}}(regPtr,\ byteOffset,\ regVal);}
+\DoxyCodeLine{00451\ \}}
+\DoxyCodeLine{00452\ }
+\DoxyCodeLine{00466\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga8d212be1ba233ca18bebd98008d1a58f}{DL\_Common\_reg32FldExtractWithOffset}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint32\_t\ *regPtr,\ uint32\_t\ wordOffset,}
+\DoxyCodeLine{00467\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ shift,\ uint32\_t\ mask)}
+\DoxyCodeLine{00468\ \{}
+\DoxyCodeLine{00469\ \ \ \ \ uint32\_t\ regVal\ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gafe3578bd87c022e73e636864848c2917}{DL\_Common\_regRd32WithOffset}}(regPtr,\ wordOffset);}
+\DoxyCodeLine{00470\ \ \ \ \ regVal\ \ \ \ \ \ \ \ \ \ =\ (regVal\ \&\ mask)\ >>\ shift;}
+\DoxyCodeLine{00471\ \ \ \ \ \textcolor{keywordflow}{return}\ (regVal);}
+\DoxyCodeLine{00472\ \}}
+\DoxyCodeLine{00473\ }
+\DoxyCodeLine{00487\ \_\_STATIC\_INLINE\ uint16\_t\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga13df6675ac9fcd77fba45f003fd2b741}{DL\_Common\_reg16FldExtractWithOffset}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint16\_t\ *regPtr,\ uint32\_t\ halfWordOffset,}
+\DoxyCodeLine{00488\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ shift,\ uint16\_t\ mask)}
+\DoxyCodeLine{00489\ \{}
+\DoxyCodeLine{00490\ \ \ \ \ uint16\_t\ regVal\ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gadb5f6fd8ad27f5303191d9abb525bd3a}{DL\_Common\_regRd16WithOffset}}(regPtr,\ halfWordOffset);}
+\DoxyCodeLine{00491\ \ \ \ \ regVal\ \ \ \ \ \ \ \ \ \ =\ (regVal\ \&\ mask)\ >>\ shift;}
+\DoxyCodeLine{00492\ \ \ \ \ \textcolor{keywordflow}{return}\ (regVal);}
+\DoxyCodeLine{00493\ \}}
+\DoxyCodeLine{00494\ }
+\DoxyCodeLine{00508\ \_\_STATIC\_INLINE\ uint8\_t\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga9db106bff2907a5c393e23d51585280e}{DL\_Common\_reg8FldExtractWithOffset}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint8\_t\ *regPtr,\ uint32\_t\ byteOffset,}
+\DoxyCodeLine{00509\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ shift,\ uint8\_t\ mask)}
+\DoxyCodeLine{00510\ \{}
+\DoxyCodeLine{00511\ \ \ \ \ uint8\_t\ regVal\ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gabb48b817ce72c12afa9e0dca50b8fc29}{DL\_Common\_regRd8WithOffset}}(regPtr,\ byteOffset);}
+\DoxyCodeLine{00512\ \ \ \ \ regVal\ \ \ \ \ \ \ \ \ =\ (regVal\ \&\ mask)\ >>\ shift;}
+\DoxyCodeLine{00513\ \ \ \ \ \textcolor{keywordflow}{return}\ (regVal);}
+\DoxyCodeLine{00514\ \}}
+\DoxyCodeLine{00515\ }
+\DoxyCodeLine{00525\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga3ff2833217cdb4fabb8bdceec9ade074}{DL\_Common\_reg32SetBits}}(\textcolor{keyword}{volatile}\ uint32\_t\ *regPtr,\ uint32\_t\ mask)}
+\DoxyCodeLine{00526\ \{}
+\DoxyCodeLine{00527\ \ \ \ \ uint32\_t\ regVal;}
+\DoxyCodeLine{00528\ }
+\DoxyCodeLine{00529\ \ \ \ \ regVal\ \ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga0a979d683450e5103b2b609136dad1a0}{DL\_Common\_regRd32}}(regPtr);}
+\DoxyCodeLine{00530\ \ \ \ \ regVal\ |=\ mask;}
+\DoxyCodeLine{00531\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gad466912b842be879d24be5cdb7244986}{DL\_Common\_regWr32}}(regPtr,\ regVal);}
+\DoxyCodeLine{00532\ \}}
+\DoxyCodeLine{00533\ }
+\DoxyCodeLine{00543\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga6686f58e7588f288a03300b68c800956}{DL\_Common\_reg16SetBits}}(\textcolor{keyword}{volatile}\ uint16\_t\ *regPtr,\ uint16\_t\ mask)}
+\DoxyCodeLine{00544\ \{}
+\DoxyCodeLine{00545\ \ \ \ \ uint16\_t\ regVal;}
+\DoxyCodeLine{00546\ }
+\DoxyCodeLine{00547\ \ \ \ \ regVal\ \ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gab9eb215a26e99c072b20e2f8b38d13ae}{DL\_Common\_regRd16}}(regPtr);}
+\DoxyCodeLine{00548\ \ \ \ \ regVal\ |=\ mask;}
+\DoxyCodeLine{00549\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gaba376b2b6a00b69ca88543ee9978560f}{DL\_Common\_regWr16}}(regPtr,\ regVal);}
+\DoxyCodeLine{00550\ \}}
+\DoxyCodeLine{00551\ }
+\DoxyCodeLine{00561\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga8910dd1529760da6e88b71c597949173}{DL\_Common\_reg8SetBits}}(\textcolor{keyword}{volatile}\ uint8\_t\ *regPtr,\ uint8\_t\ mask)}
+\DoxyCodeLine{00562\ \{}
+\DoxyCodeLine{00563\ \ \ \ \ uint8\_t\ regVal;}
+\DoxyCodeLine{00564\ }
+\DoxyCodeLine{00565\ \ \ \ \ regVal\ \ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga2c0d3a10ce2e6519dac4ed767d083456}{DL\_Common\_regRd8}}(regPtr);}
+\DoxyCodeLine{00566\ \ \ \ \ regVal\ |=\ mask;}
+\DoxyCodeLine{00567\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gafc550936b9b8a826c3821aed07e96602}{DL\_Common\_regWr8}}(regPtr,\ regVal);}
+\DoxyCodeLine{00568\ \}}
+\DoxyCodeLine{00569\ }
+\DoxyCodeLine{00579\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga68b3debb39434541ab36fae66b69a983}{DL\_Common\_reg32ClearBits}}(\textcolor{keyword}{volatile}\ uint32\_t\ *regPtr,\ uint32\_t\ mask)}
+\DoxyCodeLine{00580\ \{}
+\DoxyCodeLine{00581\ \ \ \ \ uint32\_t\ regVal;}
+\DoxyCodeLine{00582\ }
+\DoxyCodeLine{00583\ \ \ \ \ regVal\ \ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga0a979d683450e5103b2b609136dad1a0}{DL\_Common\_regRd32}}(regPtr);}
+\DoxyCodeLine{00584\ \ \ \ \ regVal\ \&=\ \string~mask;}
+\DoxyCodeLine{00585\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gad466912b842be879d24be5cdb7244986}{DL\_Common\_regWr32}}(regPtr,\ regVal);}
+\DoxyCodeLine{00586\ \}}
+\DoxyCodeLine{00587\ }
+\DoxyCodeLine{00597\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gaa272cf1ffe8b73c045a232e4230b70e5}{DL\_Common\_reg16ClearBits}}(\textcolor{keyword}{volatile}\ uint16\_t\ *regPtr,\ uint16\_t\ mask)}
+\DoxyCodeLine{00598\ \{}
+\DoxyCodeLine{00599\ \ \ \ \ uint16\_t\ regVal;}
+\DoxyCodeLine{00600\ }
+\DoxyCodeLine{00601\ \ \ \ \ regVal\ \ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gab9eb215a26e99c072b20e2f8b38d13ae}{DL\_Common\_regRd16}}(regPtr);}
+\DoxyCodeLine{00602\ \ \ \ \ regVal\ \&=\ \string~mask;}
+\DoxyCodeLine{00603\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gaba376b2b6a00b69ca88543ee9978560f}{DL\_Common\_regWr16}}(regPtr,\ regVal);}
+\DoxyCodeLine{00604\ \}}
+\DoxyCodeLine{00605\ }
+\DoxyCodeLine{00615\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gab7f81c3410033b6b58053cfb88e165a5}{DL\_Common\_reg8ClearBits}}(\textcolor{keyword}{volatile}\ uint8\_t\ *regPtr,\ uint8\_t\ mask)}
+\DoxyCodeLine{00616\ \{}
+\DoxyCodeLine{00617\ \ \ \ \ uint8\_t\ regVal;}
+\DoxyCodeLine{00618\ }
+\DoxyCodeLine{00619\ \ \ \ \ regVal\ \ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga2c0d3a10ce2e6519dac4ed767d083456}{DL\_Common\_regRd8}}(regPtr);}
+\DoxyCodeLine{00620\ \ \ \ \ regVal\ \&=\ \string~mask;}
+\DoxyCodeLine{00621\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gafc550936b9b8a826c3821aed07e96602}{DL\_Common\_regWr8}}(regPtr,\ regVal);}
+\DoxyCodeLine{00622\ \}}
+\DoxyCodeLine{00623\ }
+\DoxyCodeLine{00634\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga493b0861bb261e760e3e21a249475281}{DL\_Common\_reg32SetBitsWithOffset}}(\textcolor{keyword}{volatile}\ uint32\_t\ *regPtr,\ uint32\_t\ wordOffset,\ uint32\_t\ mask)}
+\DoxyCodeLine{00635\ \{}
+\DoxyCodeLine{00636\ \ \ \ \ uint32\_t\ regVal;}
+\DoxyCodeLine{00637\ }
+\DoxyCodeLine{00638\ \ \ \ \ regVal\ \ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gafe3578bd87c022e73e636864848c2917}{DL\_Common\_regRd32WithOffset}}(regPtr,\ wordOffset);}
+\DoxyCodeLine{00639\ \ \ \ \ regVal\ |=\ mask;}
+\DoxyCodeLine{00640\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga8ecff3d160f67dddc7ac328befec966f}{DL\_Common\_regWr32WithOffset}}(regPtr,\ wordOffset,\ regVal);}
+\DoxyCodeLine{00641\ \}}
+\DoxyCodeLine{00642\ }
+\DoxyCodeLine{00653\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gabff4a41ed02af5db7eb0243afcec750e}{DL\_Common\_reg16SetBitsWithOffset}}(\textcolor{keyword}{volatile}\ uint16\_t\ *regPtr,\ uint32\_t\ halfWordOffset,\ uint16\_t\ mask)}
+\DoxyCodeLine{00654\ \{}
+\DoxyCodeLine{00655\ \ \ \ \ uint16\_t\ regVal;}
+\DoxyCodeLine{00656\ }
+\DoxyCodeLine{00657\ \ \ \ \ regVal\ \ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gadb5f6fd8ad27f5303191d9abb525bd3a}{DL\_Common\_regRd16WithOffset}}(regPtr,\ halfWordOffset);}
+\DoxyCodeLine{00658\ \ \ \ \ regVal\ |=\ mask;}
+\DoxyCodeLine{00659\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gaaa2919b8f2c5d80c15b7c21d25b16643}{DL\_Common\_regWr16WithOffset}}(regPtr,\ halfWordOffset,\ regVal);}
+\DoxyCodeLine{00660\ \}}
+\DoxyCodeLine{00661\ }
+\DoxyCodeLine{00672\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga73630ba8bc2099cad1784edbfd09d382}{DL\_Common\_reg8SetBitsWithOffset}}(\textcolor{keyword}{volatile}\ uint8\_t\ *regPtr,\ uint32\_t\ byteOffset,\ uint8\_t\ mask)}
+\DoxyCodeLine{00673\ \{}
+\DoxyCodeLine{00674\ \ \ \ \ uint8\_t\ regVal;}
+\DoxyCodeLine{00675\ }
+\DoxyCodeLine{00676\ \ \ \ \ regVal\ \ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gabb48b817ce72c12afa9e0dca50b8fc29}{DL\_Common\_regRd8WithOffset}}(regPtr,\ byteOffset);}
+\DoxyCodeLine{00677\ \ \ \ \ regVal\ |=\ mask;}
+\DoxyCodeLine{00678\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gaf380315d19a9ac13634ec6b8771a81cb}{DL\_Common\_regWr8WithOffset}}(regPtr,\ byteOffset,\ regVal);}
+\DoxyCodeLine{00679\ \}}
+\DoxyCodeLine{00680\ }
+\DoxyCodeLine{00691\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gac208dbbe0412a829b08296571dbd8df3}{DL\_Common\_reg32ClearBitsWithOffset}}(\textcolor{keyword}{volatile}\ uint32\_t\ *regPtr,\ uint32\_t\ wordOffset,\ uint32\_t\ mask)}
+\DoxyCodeLine{00692\ \{}
+\DoxyCodeLine{00693\ \ \ \ \ uint32\_t\ regVal;}
+\DoxyCodeLine{00694\ }
+\DoxyCodeLine{00695\ \ \ \ \ regVal\ \ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gafe3578bd87c022e73e636864848c2917}{DL\_Common\_regRd32WithOffset}}(regPtr,\ wordOffset);}
+\DoxyCodeLine{00696\ \ \ \ \ regVal\ \&=\ \string~mask;}
+\DoxyCodeLine{00697\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga8ecff3d160f67dddc7ac328befec966f}{DL\_Common\_regWr32WithOffset}}(regPtr,\ wordOffset,\ regVal);}
+\DoxyCodeLine{00698\ \}}
+\DoxyCodeLine{00699\ }
+\DoxyCodeLine{00710\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gad35f9ac4e404574390907d7099c8cee9}{DL\_Common\_reg16ClearBitsWithOffset}}(\textcolor{keyword}{volatile}\ uint16\_t\ *regPtr,\ uint32\_t\ halfWordOffset,}
+\DoxyCodeLine{00711\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ mask)}
+\DoxyCodeLine{00712\ \{}
+\DoxyCodeLine{00713\ \ \ \ \ uint16\_t\ regVal;}
+\DoxyCodeLine{00714\ }
+\DoxyCodeLine{00715\ \ \ \ \ regVal\ \ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gadb5f6fd8ad27f5303191d9abb525bd3a}{DL\_Common\_regRd16WithOffset}}(regPtr,\ halfWordOffset);}
+\DoxyCodeLine{00716\ \ \ \ \ regVal\ \&=\ \string~mask;}
+\DoxyCodeLine{00717\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gaaa2919b8f2c5d80c15b7c21d25b16643}{DL\_Common\_regWr16WithOffset}}(regPtr,\ halfWordOffset,\ regVal);}
+\DoxyCodeLine{00718\ \}}
+\DoxyCodeLine{00719\ }
+\DoxyCodeLine{00730\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gac216cf4773750ff728dfbca8cc8ec80c}{DL\_Common\_reg8ClearBitsWithOffset}}(\textcolor{keyword}{volatile}\ uint8\_t\ *regPtr,\ uint32\_t\ byteOffset,\ uint8\_t\ mask)}
+\DoxyCodeLine{00731\ \{}
+\DoxyCodeLine{00732\ \ \ \ \ uint8\_t\ regVal;}
+\DoxyCodeLine{00733\ }
+\DoxyCodeLine{00734\ \ \ \ \ regVal\ \ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gabb48b817ce72c12afa9e0dca50b8fc29}{DL\_Common\_regRd8WithOffset}}(regPtr,\ byteOffset);}
+\DoxyCodeLine{00735\ \ \ \ \ regVal\ \&=\ \string~mask;}
+\DoxyCodeLine{00736\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gaf380315d19a9ac13634ec6b8771a81cb}{DL\_Common\_regWr8WithOffset}}(regPtr,\ byteOffset,\ regVal);}
+\DoxyCodeLine{00737\ \}}
+\DoxyCodeLine{00738\ }
+\DoxyCodeLine{00750\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga73fe6b949c79b925dd62eeb3ce1c5736}{DL\_Common\_reg32CheckBit}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint32\_t\ *regPtr,\ uint8\_t\ bitPosition)}
+\DoxyCodeLine{00751\ \{}
+\DoxyCodeLine{00752\ \ \ \ \ uint32\_t\ regVal\ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga0a979d683450e5103b2b609136dad1a0}{DL\_Common\_regRd32}}(regPtr);}
+\DoxyCodeLine{00753\ \ \ \ \ \textcolor{keywordflow}{return}\ ((regVal\ \&\ (((uint32\_t)0x1U)\ <<\ bitPosition))\ !=\ 0U)\ ?\ true\ :\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00754\ \}}
+\DoxyCodeLine{00755\ }
+\DoxyCodeLine{00767\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga831fb670a603d89288dbba759637e0dc}{DL\_Common\_reg16CheckBit}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint16\_t\ *regPtr,\ uint8\_t\ bitPosition)}
+\DoxyCodeLine{00768\ \{}
+\DoxyCodeLine{00769\ \ \ \ \ uint16\_t\ regVal\ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gab9eb215a26e99c072b20e2f8b38d13ae}{DL\_Common\_regRd16}}(regPtr);}
+\DoxyCodeLine{00770\ \ \ \ \ \textcolor{keywordflow}{return}\ ((regVal\ \&\ (((uint16\_t)0x1U)\ <<\ bitPosition))\ !=\ 0U)\ ?\ true\ :\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00771\ \}}
+\DoxyCodeLine{00772\ }
+\DoxyCodeLine{00784\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga55cca98189b4ce471f1c60b315ecad23}{DL\_Common\_reg8CheckBit}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint8\_t\ *regPtr,\ uint8\_t\ bitPosition)}
+\DoxyCodeLine{00785\ \{}
+\DoxyCodeLine{00786\ \ \ \ \ uint8\_t\ regVal\ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga2c0d3a10ce2e6519dac4ed767d083456}{DL\_Common\_regRd8}}(regPtr);}
+\DoxyCodeLine{00787\ \ \ \ \ \textcolor{keywordflow}{return}\ ((regVal\ \&\ (((uint8\_t)0x1U)\ <<\ bitPosition))\ !=\ 0U)\ ?\ true\ :\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00788\ \}}
+\DoxyCodeLine{00789\ }
+\DoxyCodeLine{00802\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga79c9a5700b0a5b322d8dc7550690772f}{DL\_Common\_reg32CheckBitWithOffset}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint32\_t\ *regPtr,\ uint32\_t\ wordOffset,}
+\DoxyCodeLine{00803\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ bitPosition)}
+\DoxyCodeLine{00804\ \{}
+\DoxyCodeLine{00805\ \ \ \ \ uint32\_t\ regVal\ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gafe3578bd87c022e73e636864848c2917}{DL\_Common\_regRd32WithOffset}}(regPtr,\ wordOffset);}
+\DoxyCodeLine{00806\ \ \ \ \ \textcolor{keywordflow}{return}\ ((regVal\ \&\ (((uint32\_t)0x1U)\ <<\ bitPosition))\ !=\ 0U)\ ?\ true\ :\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00807\ \}}
+\DoxyCodeLine{00808\ }
+\DoxyCodeLine{00821\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gac2c46826ae9fbbc4efc0d3c921b640a3}{DL\_Common\_reg16CheckBitWithOffset}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint16\_t\ *regPtr,\ uint32\_t\ halfWordOffset,}
+\DoxyCodeLine{00822\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ bitPosition)}
+\DoxyCodeLine{00823\ \{}
+\DoxyCodeLine{00824\ \ \ \ \ uint16\_t\ regVal\ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gadb5f6fd8ad27f5303191d9abb525bd3a}{DL\_Common\_regRd16WithOffset}}(regPtr,\ halfWordOffset);}
+\DoxyCodeLine{00825\ \ \ \ \ \textcolor{keywordflow}{return}\ ((regVal\ \&\ (((uint16\_t)0x1U)\ <<\ bitPosition))\ !=\ 0U)\ ?\ true\ :\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00826\ \}}
+\DoxyCodeLine{00827\ }
+\DoxyCodeLine{00840\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga7d34270ec32bf4782cbda1694bcc1d30}{DL\_Common\_reg8CheckBitWithOffset}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ uint8\_t\ *regPtr,\ uint32\_t\ byteOffset,}
+\DoxyCodeLine{00841\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ bitPosition)}
+\DoxyCodeLine{00842\ \{}
+\DoxyCodeLine{00843\ \ \ \ \ uint8\_t\ regVal\ =\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_gabb48b817ce72c12afa9e0dca50b8fc29}{DL\_Common\_regRd8WithOffset}}(regPtr,\ byteOffset);}
+\DoxyCodeLine{00844\ \ \ \ \ \textcolor{keywordflow}{return}\ ((regVal\ \&\ (((uint8\_t)0x1U)\ <<\ bitPosition))\ !=\ 0U)\ ?\ true\ :\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00845\ \}}
+\DoxyCodeLine{00846\ }
+\DoxyCodeLine{00867\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga947f15555603c54b9b7334a51b9d6132}{DL\_Common\_delayCycles}}(uint32\_t\ cycles);}
+\DoxyCodeLine{00868\ }
+\DoxyCodeLine{00869\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00870\ \}}
+\DoxyCodeLine{00871\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00872\ }
+\DoxyCodeLine{00873\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DL\_COMMON\_H\ */}\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00875\ }
+
+\end{DoxyCode}

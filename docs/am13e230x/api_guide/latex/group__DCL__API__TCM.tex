@@ -1,0 +1,239 @@
+\doxysubsection{DCL Transient Capture Module (TCM) Functions}
+\hypertarget{group__DCL__API__TCM}{}\label{group__DCL__API__TCM}\index{DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}}
+\doxysubsubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__DCL__API__TCM_ga366653052a6f9ab2465e142ce07aa5ae}\label{group__DCL__API__TCM_ga366653052a6f9ab2465e142ce07aa5ae} 
+\#define {\bfseries TCM\+\_\+\+DEFAULTS}~\{\mbox{\hyperlink{group__DCL__API__FDLOG_gac62352e739ebb853d2941dad78b45d24}{FDLOG\+\_\+\+DEFAULTS}}, \mbox{\hyperlink{group__DCL__API__FDLOG_gac62352e739ebb853d2941dad78b45d24}{FDLOG\+\_\+\+DEFAULTS}}, \mbox{\hyperlink{group__DCL__API__FDLOG_gac62352e739ebb853d2941dad78b45d24}{FDLOG\+\_\+\+DEFAULTS}}, 0.\+1f, -\/0.\+1f, 0, 10\}
+\begin{DoxyCompactList}\small\item\em Defines default values to initialize the TCM structure. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__DCL__API__TCM_ga875677f91ab5c17a929ba7ea2a372195}\label{group__DCL__API__TCM_ga875677f91ab5c17a929ba7ea2a372195} 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+struct \{\\
+\>\mbox{\hyperlink{group__DCL__API__FDLOG_gace4f8c3500a1ea940da6f0bb9d447382}{DCL\_FDLOG}} {\bfseries moniFrame}\\
+\>\>{\em Monitor data frame. }\\
+\>\mbox{\hyperlink{group__DCL__API__FDLOG_gace4f8c3500a1ea940da6f0bb9d447382}{DCL\_FDLOG}} {\bfseries leadFrame}\\
+\>\>{\em Lead data frame. }\\
+\>\mbox{\hyperlink{group__DCL__API__FDLOG_gace4f8c3500a1ea940da6f0bb9d447382}{DCL\_FDLOG}} {\bfseries captFrame}\\
+\>\>{\em Capture data frame. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries trigMax}\\
+\>\>{\em Upper trigger threshold. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries trigMin}\\
+\>\>{\em Lower trigger threshold. }\\
+\>uint32\_t {\bfseries mode}\\
+\>\>{\em Operating mode. }\\
+\>uint32\_t {\bfseries lead}\\
+\>\>{\em Lead frame size in 32-\/bit words = trigger crossing index. }\\
+\} {\bfseries DCL\_TCM}\\
+
+\end{tabbing}\begin{DoxyCompactList}\small\item\em Defines the TCM structure. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{group__DCL__API__TCM_ga1fa83ff6e265565a978699f726526bcf}{DCL\+\_\+tcm\+\_\+states}} \{ \newline
+\mbox{\hyperlink{group__DCL__API__TCM_gga1fa83ff6e265565a978699f726526bcfa09d6f08248faac80b66eb95cca6fff02}{TCM\+\_\+\+INVALID}} = 0
+, \mbox{\hyperlink{group__DCL__API__TCM_gga1fa83ff6e265565a978699f726526bcfa44f93da87366df8d8eec1d482ec1b505}{TCM\+\_\+\+IDLE}} = 1
+, \mbox{\hyperlink{group__DCL__API__TCM_gga1fa83ff6e265565a978699f726526bcfa8d2ec62380d556ff9b4964b8bc3a663a}{TCM\+\_\+\+ARMED}} = 2
+, \mbox{\hyperlink{group__DCL__API__TCM_gga1fa83ff6e265565a978699f726526bcfa84c0e7a5f5c0e27ead88aed726c4d603}{TCM\+\_\+\+CAPTURE}} = 3
+, \newline
+\mbox{\hyperlink{group__DCL__API__TCM_gga1fa83ff6e265565a978699f726526bcfa8264c5a6db781ab1ef0dc3abe8e31d93}{TCM\+\_\+\+COMPLETE}} = 4
+ \}
+\begin{DoxyCompactList}\small\item\em Enumerated TCM operating modes. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__TCM_gae868528ee22a50985eb9bbf09375429d}{DCL\+\_\+init\+TCM}} (\mbox{\hyperlink{group__DCL__API__TCM_ga875677f91ab5c17a929ba7ea2a372195}{DCL\+\_\+\+TCM}} \texorpdfstring{$\ast$}{*}q, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} \texorpdfstring{$\ast$}{*}addr, uint32\+\_\+t size, uint32\+\_\+t lead, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} tmin, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} tmax)
+\begin{DoxyCompactList}\small\item\em Resets the TCM module\+: clears buffers and sets idle mode. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__TCM_ga86380917f3840d414fcd4d6df0114712}{DCL\+\_\+reset\+TCM}} (\mbox{\hyperlink{group__DCL__API__TCM_ga875677f91ab5c17a929ba7ea2a372195}{DCL\+\_\+\+TCM}} \texorpdfstring{$\ast$}{*}q)
+\begin{DoxyCompactList}\small\item\em Resets the TCM module\+: clears all frame buffers and sets idle mode. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} uint16\+\_\+t \mbox{\hyperlink{group__DCL__API__TCM_ga6707fd0fecf881e59ba3ec4a0d346bbc}{DCL\+\_\+arm\+TCM}} (\mbox{\hyperlink{group__DCL__API__TCM_ga875677f91ab5c17a929ba7ea2a372195}{DCL\+\_\+\+TCM}} \texorpdfstring{$\ast$}{*}q)
+\begin{DoxyCompactList}\small\item\em Changes the TCM mode to "{}\+TCM\+\_\+\+ARMED"{}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} uint16\+\_\+t \mbox{\hyperlink{group__DCL__API__TCM_ga92b14f8bad2918b342b35fbe3431f58b}{DCL\+\_\+run\+TCM}} (\mbox{\hyperlink{group__DCL__API__TCM_ga875677f91ab5c17a929ba7ea2a372195}{DCL\+\_\+\+TCM}} \texorpdfstring{$\ast$}{*}q, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} data)
+\begin{DoxyCompactList}\small\item\em Runs the TCM module. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} \mbox{\hyperlink{group__DCL__API__TCM_gaf0209b4c86ddf8846d5e6e7bd052718f}{DCL\+\_\+run\+ITAE}} (\mbox{\hyperlink{group__DCL__API__FDLOG_gace4f8c3500a1ea940da6f0bb9d447382}{DCL\+\_\+\+FDLOG}} \texorpdfstring{$\ast$}{*}elog, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} prd)
+\begin{DoxyCompactList}\small\item\em Computes ITAE performance index from a log of servo error. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} \mbox{\hyperlink{group__DCL__API__TCM_ga30b51046f4fe1119c2e7307a5b0d0994}{DCL\+\_\+run\+IAE}} (\mbox{\hyperlink{group__DCL__API__FDLOG_gace4f8c3500a1ea940da6f0bb9d447382}{DCL\+\_\+\+FDLOG}} \texorpdfstring{$\ast$}{*}elog)
+\begin{DoxyCompactList}\small\item\em Computes IAE performance index from a log of servo error. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} \mbox{\hyperlink{group__DCL__API__TCM_gadb1b92d91dcf4559f68fce0724c374df}{DCL\+\_\+run\+IES}} (\mbox{\hyperlink{group__DCL__API__FDLOG_gace4f8c3500a1ea940da6f0bb9d447382}{DCL\+\_\+\+FDLOG}} \texorpdfstring{$\ast$}{*}elog)
+\begin{DoxyCompactList}\small\item\em Computes IES performance index from a log of servo error. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Defines the interface to the Transient Capture Module (TCM) 
+
+\doxysubsubsection{Enumeration Type Documentation}
+\Hypertarget{group__DCL__API__TCM_ga1fa83ff6e265565a978699f726526bcf}\index{DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}!DCL\_tcm\_states@{DCL\_tcm\_states}}
+\index{DCL\_tcm\_states@{DCL\_tcm\_states}!DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_tcm\_states}{DCL\_tcm\_states}}
+{\footnotesize\ttfamily \label{group__DCL__API__TCM_ga1fa83ff6e265565a978699f726526bcf} 
+enum \mbox{\hyperlink{group__DCL__API__TCM_ga1fa83ff6e265565a978699f726526bcf}{DCL\+\_\+tcm\+\_\+states}}}
+
+
+
+Enumerated TCM operating modes. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TCM\_INVALID@{TCM\_INVALID}!DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}}\index{DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}!TCM\_INVALID@{TCM\_INVALID}}}\Hypertarget{group__DCL__API__TCM_gga1fa83ff6e265565a978699f726526bcfa09d6f08248faac80b66eb95cca6fff02}\label{group__DCL__API__TCM_gga1fa83ff6e265565a978699f726526bcfa09d6f08248faac80b66eb95cca6fff02} 
+TCM\+\_\+\+INVALID&Buffer pointers not initialized. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TCM\_IDLE@{TCM\_IDLE}!DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}}\index{DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}!TCM\_IDLE@{TCM\_IDLE}}}\Hypertarget{group__DCL__API__TCM_gga1fa83ff6e265565a978699f726526bcfa44f93da87366df8d8eec1d482ec1b505}\label{group__DCL__API__TCM_gga1fa83ff6e265565a978699f726526bcfa44f93da87366df8d8eec1d482ec1b505} 
+TCM\+\_\+\+IDLE&Memory initialized but module not armed. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TCM\_ARMED@{TCM\_ARMED}!DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}}\index{DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}!TCM\_ARMED@{TCM\_ARMED}}}\Hypertarget{group__DCL__API__TCM_gga1fa83ff6e265565a978699f726526bcfa8d2ec62380d556ff9b4964b8bc3a663a}\label{group__DCL__API__TCM_gga1fa83ff6e265565a978699f726526bcfa8d2ec62380d556ff9b4964b8bc3a663a} 
+TCM\+\_\+\+ARMED&Armed\+: capturing monitor frame data and waiting for trigger. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TCM\_CAPTURE@{TCM\_CAPTURE}!DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}}\index{DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}!TCM\_CAPTURE@{TCM\_CAPTURE}}}\Hypertarget{group__DCL__API__TCM_gga1fa83ff6e265565a978699f726526bcfa84c0e7a5f5c0e27ead88aed726c4d603}\label{group__DCL__API__TCM_gga1fa83ff6e265565a978699f726526bcfa84c0e7a5f5c0e27ead88aed726c4d603} 
+TCM\+\_\+\+CAPTURE&Triggered\+: logging data into capture frame and un-\/winding monitor frame. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TCM\_COMPLETE@{TCM\_COMPLETE}!DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}}\index{DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}!TCM\_COMPLETE@{TCM\_COMPLETE}}}\Hypertarget{group__DCL__API__TCM_gga1fa83ff6e265565a978699f726526bcfa8264c5a6db781ab1ef0dc3abe8e31d93}\label{group__DCL__API__TCM_gga1fa83ff6e265565a978699f726526bcfa8264c5a6db781ab1ef0dc3abe8e31d93} 
+TCM\+\_\+\+COMPLETE&Full data frame captured and available for read-\/out. \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__DCL__API__TCM_ga6707fd0fecf881e59ba3ec4a0d346bbc}\index{DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}!DCL\_armTCM@{DCL\_armTCM}}
+\index{DCL\_armTCM@{DCL\_armTCM}!DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_armTCM()}{DCL\_armTCM()}}
+{\footnotesize\ttfamily \label{group__DCL__API__TCM_ga6707fd0fecf881e59ba3ec4a0d346bbc} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} uint16\+\_\+t DCL\+\_\+arm\+TCM (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__TCM_ga875677f91ab5c17a929ba7ea2a372195}{DCL\+\_\+\+TCM}} \texorpdfstring{$\ast$}{*}}]{q}{}\end{DoxyParamCaption})}
+
+
+
+Changes the TCM mode to "{}\+TCM\+\_\+\+ARMED"{}. 
+
+\begin{DoxyNote}{Note}
+Only valid if current operating mode is "{}\+TCM\+\_\+\+IDLE"{}
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em q} & The TCM structure \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The operating mode 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__TCM_gae868528ee22a50985eb9bbf09375429d}\index{DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}!DCL\_initTCM@{DCL\_initTCM}}
+\index{DCL\_initTCM@{DCL\_initTCM}!DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_initTCM()}{DCL\_initTCM()}}
+{\footnotesize\ttfamily \label{group__DCL__API__TCM_gae868528ee22a50985eb9bbf09375429d} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+init\+TCM (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__TCM_ga875677f91ab5c17a929ba7ea2a372195}{DCL\+\_\+\+TCM}} \texorpdfstring{$\ast$}{*}}]{q}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{addr}{, }\item[{uint32\+\_\+t}]{size}{, }\item[{uint32\+\_\+t}]{lead}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{tmin}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{tmax}{}\end{DoxyParamCaption})}
+
+
+
+Resets the TCM module\+: clears buffers and sets idle mode. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em q} & The TCM structure \\
+\hline
+\mbox{\texttt{ in}}  & {\em addr} & The start address of the memory block \\
+\hline
+\mbox{\texttt{ in}}  & {\em size} & The size of the memory block in 32-\/bit words \\
+\hline
+\mbox{\texttt{ in}}  & {\em lead} & The length of the lead frame in samples \\
+\hline
+\mbox{\texttt{ in}}  & {\em tmin} & The upper trigger threshold \\
+\hline
+\mbox{\texttt{ in}}  & {\em tmax} & The lower trigger threshold \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__TCM_ga86380917f3840d414fcd4d6df0114712}\index{DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}!DCL\_resetTCM@{DCL\_resetTCM}}
+\index{DCL\_resetTCM@{DCL\_resetTCM}!DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_resetTCM()}{DCL\_resetTCM()}}
+{\footnotesize\ttfamily \label{group__DCL__API__TCM_ga86380917f3840d414fcd4d6df0114712} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+reset\+TCM (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__TCM_ga875677f91ab5c17a929ba7ea2a372195}{DCL\+\_\+\+TCM}} \texorpdfstring{$\ast$}{*}}]{q}{}\end{DoxyParamCaption})}
+
+
+
+Resets the TCM module\+: clears all frame buffers and sets idle mode. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em q} & The TCM structure \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__TCM_ga30b51046f4fe1119c2e7307a5b0d0994}\index{DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}!DCL\_runIAE@{DCL\_runIAE}}
+\index{DCL\_runIAE@{DCL\_runIAE}!DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_runIAE()}{DCL\_runIAE()}}
+{\footnotesize\ttfamily \label{group__DCL__API__TCM_ga30b51046f4fe1119c2e7307a5b0d0994} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} DCL\+\_\+run\+IAE (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__FDLOG_gace4f8c3500a1ea940da6f0bb9d447382}{DCL\+\_\+\+FDLOG}} \texorpdfstring{$\ast$}{*}}]{elog}{}\end{DoxyParamCaption})}
+
+
+
+Computes IAE performance index from a log of servo error. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em elog} & The servo error log \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The IAE index 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__TCM_gadb1b92d91dcf4559f68fce0724c374df}\index{DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}!DCL\_runIES@{DCL\_runIES}}
+\index{DCL\_runIES@{DCL\_runIES}!DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_runIES()}{DCL\_runIES()}}
+{\footnotesize\ttfamily \label{group__DCL__API__TCM_gadb1b92d91dcf4559f68fce0724c374df} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} DCL\+\_\+run\+IES (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__FDLOG_gace4f8c3500a1ea940da6f0bb9d447382}{DCL\+\_\+\+FDLOG}} \texorpdfstring{$\ast$}{*}}]{elog}{}\end{DoxyParamCaption})}
+
+
+
+Computes IES performance index from a log of servo error. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em elog} & The servo error log \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The IES index 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__TCM_gaf0209b4c86ddf8846d5e6e7bd052718f}\index{DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}!DCL\_runITAE@{DCL\_runITAE}}
+\index{DCL\_runITAE@{DCL\_runITAE}!DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_runITAE()}{DCL\_runITAE()}}
+{\footnotesize\ttfamily \label{group__DCL__API__TCM_gaf0209b4c86ddf8846d5e6e7bd052718f} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} DCL\+\_\+run\+ITAE (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__FDLOG_gace4f8c3500a1ea940da6f0bb9d447382}{DCL\+\_\+\+FDLOG}} \texorpdfstring{$\ast$}{*}}]{elog}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{prd}{}\end{DoxyParamCaption})}
+
+
+
+Computes ITAE performance index from a log of servo error. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em elog} & The servo error log \\
+\hline
+\mbox{\texttt{ in}}  & {\em prd} & The sampling period in seconds \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The ITAE index 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__TCM_ga92b14f8bad2918b342b35fbe3431f58b}\index{DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}!DCL\_runTCM@{DCL\_runTCM}}
+\index{DCL\_runTCM@{DCL\_runTCM}!DCL Transient Capture Module (TCM) Functions@{DCL Transient Capture Module (TCM) Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_runTCM()}{DCL\_runTCM()}}
+{\footnotesize\ttfamily \label{group__DCL__API__TCM_ga92b14f8bad2918b342b35fbe3431f58b} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} uint16\+\_\+t DCL\+\_\+run\+TCM (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__TCM_ga875677f91ab5c17a929ba7ea2a372195}{DCL\+\_\+\+TCM}} \texorpdfstring{$\ast$}{*}}]{q}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{data}{}\end{DoxyParamCaption})}
+
+
+
+Runs the TCM module. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em q} & The TCM structure \\
+\hline
+\mbox{\texttt{ in}}  & {\em data} & The input data \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The operating mode 
+\end{DoxyReturn}

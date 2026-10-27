@@ -1,0 +1,3015 @@
+# Driverlib MCAN API
+
+**Module:** **[Driverlib (AM13E230X) APIs](group__DL__AM13E230X.md)**
+
+
+
+## Structures
+
+|                | Name           |
+| -------------- | -------------- |
+| struct | **[DL_MCAN_ClockConfig](structDL__MCAN__ClockConfig.md)** <br>Structure for CANCLK configuration.  |
+| struct | **[DL_MCAN_BitTimingParams](structDL__MCAN__BitTimingParams.md)** <br>Structure for bit timing calculation. Bit timing related to data phase will be valid only in case where MCAN is put in CAN-FD mode and will be '0' otherwise.  |
+| struct | **[DL_MCAN_TDCConfig](structDL__MCAN__TDCConfig.md)** <br>Structure for MCAN Transmitter Delay Compensation parameters.  |
+| struct | **[DL_MCAN_GlobalFiltConfig](structDL__MCAN__GlobalFiltConfig.md)** <br>Structure for MCAN Global Filter Configuration parameters.  |
+| struct | **[DL_MCAN_InitParams](structDL__MCAN__InitParams.md)** <br>Structure for MCAN initialization parameters.  |
+| struct | **[DL_MCAN_ConfigParams](structDL__MCAN__ConfigParams.md)** <br>Structure for MCAN configuration parameters.  |
+| struct | **[DL_MCAN_ErrCntStatus](structDL__MCAN__ErrCntStatus.md)** <br>Structure for MCAN error logging counters status.  |
+| struct | **[DL_MCAN_ProtocolStatus](structDL__MCAN__ProtocolStatus.md)** <br>Structure for MCAN protocol status.  |
+| struct | **[DL_MCAN_MsgRAMConfigParams](structDL__MCAN__MsgRAMConfigParams.md)** <br>Structure for MCAN Message RAM Configuration Parameters. Message RAM can contain following sections: Standard ID filters, Extended ID filters, TX FIFO(or TX Q), TX Buffers, TX EventFIFO, RX FIFO0, RX FIFO1, RX Buffer. Note: If particular section in the RAM is not used then it's size should be initialized to '0' (Number of buffers in case of Tx/Rx buffer).  |
+| struct | **[DL_MCAN_HighPriorityMsgInfo](structDL__MCAN__HighPriorityMsgInfo.md)** <br>Structure for MCAN High Priority Message.  |
+| struct | **[DL_MCAN_RxNewDataStatus](structDL__MCAN__RxNewDataStatus.md)** <br>Structure for MCAN new data flag for Rx buffer.  |
+| struct | **[DL_MCAN_RxFIFOStatus](structDL__MCAN__RxFIFOStatus.md)** <br>Structure for MCAN Rx FIFO Status.  |
+| struct | **[DL_MCAN_TxFIFOStatus](structDL__MCAN__TxFIFOStatus.md)** <br>Structure for MCAN Tx FIFO Status.  |
+| struct | **[DL_MCAN_TxEventFIFOStatus](structDL__MCAN__TxEventFIFOStatus.md)** <br>Structure for MCAN Tx Event FIFO Status.  |
+| struct | **[DL_MCAN_ECCErrForceParams](structDL__MCAN__ECCErrForceParams.md)** <br>Structure for ECC Error forcing.  |
+| struct | **[DL_MCAN_ECCErrStatus](structDL__MCAN__ECCErrStatus.md)** <br>Structure for ECC Error Status.  |
+| struct | **[DL_MCAN_RevisionId](structDL__MCAN__RevisionId.md)** <br>Structure for accessing Revision ID and Core Release Info. of MCAN module.  |
+| struct | **[DL_MCAN_ECCAggrRevisionId](structDL__MCAN__ECCAggrRevisionId.md)** <br>Structure for accessing Revision ID of ECC AGGR.  |
+| struct | **[DL_MCAN_ECCConfigParams](structDL__MCAN__ECCConfigParams.md)** <br>Structure for MCAN ECC configuration parameters.  |
+| struct | **[DL_MCAN_ECCWrapRevisionId](structDL__MCAN__ECCWrapRevisionId.md)** <br>Structure for accessing Revision ID of ECC wrapper.  |
+| struct | **[DL_MCAN_TxBufElement](structDL__MCAN__TxBufElement.md)** <br>Structure for MCAN Tx Buffer element.  |
+| struct | **[DL_MCAN_RxBufElement](structDL__MCAN__RxBufElement.md)** <br>Structure for MCAN Rx Buffer element.  |
+| struct | **[DL_MCAN_TxEventFIFOElement](structDL__MCAN__TxEventFIFOElement.md)** <br>Structure for MCAN Tx Event FIFO element.  |
+| struct | **[DL_MCAN_StdMsgIDFilterElement](structDL__MCAN__StdMsgIDFilterElement.md)** <br>Structure for MCAN Standard Message ID Filter Element.  |
+| struct | **[DL_MCAN_ExtMsgIDFilterElement](structDL__MCAN__ExtMsgIDFilterElement.md)** <br>Structure for MCAN Extended Message ID Filter Element.  |
+| struct | **[DL_MCAN_backupConfig](structDL__MCAN__backupConfig.md)** <br>Configuration structure to backup MCAN peripheral state before entering STOP or STANDBY mode. Used by [DL_MCAN_saveConfiguration]() and [DL_MCAN_restoreConfiguration]().  |
+
+## Types
+
+|                | Name           |
+| -------------- | -------------- |
+| enum| **[DL_MCAN_INSTANCE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-instance)** { DL_MCAN_INSTANCE_0 = SYSCTL_SYSSTATUS_MCAN0READY_MASK}<br>Enum to select the MCAN instance.  |
+| enum| **[DL_MCAN_FCLK_DIV](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-fclk-div)** { DL_MCAN_FCLK_DIV_1 = MCAN_CLKDIV_RATIO_DIV_BY_1_, DL_MCAN_FCLK_DIV_2 = MCAN_CLKDIV_RATIO_DIV_BY_2_, DL_MCAN_FCLK_DIV_4 = MCAN_CLKDIV_RATIO_DIV_BY_4_}<br>Enum to select CANCLK divider.  |
+| enum| **[DL_MCAN_INTR_LINE_NUM](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-intr-line-num)** { DL_MCAN_INTR_LINE_NUM_0 = 0U, DL_MCAN_INTR_LINE_NUM_1 = 1U}<br>Enum to select the MCAN interrupt lines.  |
+| enum| **[DL_MCAN_ID_TYPE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-id-type)** { DL_MCAN_ID_TYPE_11_BIT = 0U, DL_MCAN_ID_TYPE_29_BIT = 1U}<br>Enum to represent the MCAN Identifier Type.  |
+| enum| **[DL_MCAN_OPERATION_MODE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-operation-mode)** { DL_MCAN_OPERATION_MODE_NORMAL = 0U, DL_MCAN_OPERATION_MODE_SW_INIT = 1U}<br>Enum to represent the MCAN mode of operation.  |
+| enum| **[DL_MCAN_MEM_TYPE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-mem-type)** { DL_MCAN_MEM_TYPE_BUF = 0U, DL_MCAN_MEM_TYPE_FIFO = 1U}<br>Enum to represent the MCAN Message RAM type.  |
+| enum| **[DL_MCAN_RX_FIFO_NUM](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-rx-fifo-num)** { DL_MCAN_RX_FIFO_NUM_0 = 0U, DL_MCAN_RX_FIFO_NUM_1 = 1U}<br>Enum to represent the MCAN Rx FIFO number.  |
+| enum| **[DL_MCAN_PIN_TYPE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-pin-type)** { DL_MCAN_PIN_TYPE_RX = 0U, DL_MCAN_PIN_TYPE_TX = 1U}<br>Enum to represent the MCAN pin type.  |
+| enum| **[DL_MCAN_ELEM_SIZE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-elem-size)** { DL_MCAN_ELEM_SIZE_8BYTES = 0U, DL_MCAN_ELEM_SIZE_12BYTES = 1U, DL_MCAN_ELEM_SIZE_16BYTES = 2U, DL_MCAN_ELEM_SIZE_20BYTES = 3U, DL_MCAN_ELEM_SIZE_24BYTES = 4U, DL_MCAN_ELEM_SIZE_32BYTES = 5U, DL_MCAN_ELEM_SIZE_48BYTES = 6U, DL_MCAN_ELEM_SIZE_64BYTES = 7U}<br>Enum to represent FIFO/Buffer element Size.  |
+| enum| **[DL_MCAN_TIMEOUT_SELECT](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-timeout-select)** { DL_MCAN_TIMEOUT_SELECT_CONT = 0U, DL_MCAN_TIMEOUT_SELECT_TX_EVENT_FIFO = 1U, DL_MCAN_TIMEOUT_SELECT_RX_FIFO0 = 2U, DL_MCAN_TIMEOUT_SELECT_RX_FIFO1 = 3U}<br>Enum to represent the MCAN time-out counter configuration.  |
+| enum| **[DL_MCAN_INTR_SRC_MCAN](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-intr-src-mcan)** { DL_MCAN_INTR_SRC_MCAN_EXT_TS = 0x0, DL_MCAN_INTR_SRC_MCAN_LINE_0 = 0x1, DL_MCAN_INTR_SRC_MCAN_LINE_1 = 0x2}<br>Enum to select the MCAN instance.  |
+| enum| **[DL_MCAN_ECC_ERR_TYPE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-ecc-err-type)** { DL_MCAN_ECC_ERR_TYPE_SEC = 0U, DL_MCAN_ECC_ERR_TYPE_DED = 1U}<br>Enum to represent the ECC Error Types.  |
+| enum| **[DL_MCAN_LPBK_MODE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-lpbk-mode)** { DL_MCAN_LPBK_MODE_INTERNAL = 0U, DL_MCAN_LPBK_MODE_EXTERNAL = 1U}<br>Enum to select the MCAN Loopback mode.  |
+| enum| **[DL_MCAN_COM_STATE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-com-state)** { DL_MCAN_COM_STATE_SYNCHRONIZING = 0U, DL_MCAN_COM_STATE_IDLE = 1U, DL_MCAN_COM_STATE_RECEIVER = 2U, DL_MCAN_COM_STATE_TRANSMITTER = 3U}<br>Enum to represent MCAN's communication state.  |
+| enum| **[DL_MCAN_ERR_CODE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-err-code)** { DL_MCAN_ERR_CODE_NO_ERROR = 0U, DL_MCAN_ERR_CODE_STUFF_ERROR = 1U, DL_MCAN_ERR_CODE_FORM_ERROR = 2U, DL_MCAN_ERR_CODE_ACK_ERROR = 3U, DL_MCAN_ERR_CODE_BIT1_ERROR = 4U, DL_MCAN_ERR_CODE_BIT0_ERROR = 5U, DL_MCAN_ERR_CODE_CRC_ERROR = 6U, DL_MCAN_ERR_CODE_NO_CHANGE = 7U}<br>Enum to represent MCAN's Error Code.  |
+| enum| **[DL_MCAN_CLOCK_DIVIDE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-clock-divide)** { DL_MCAN_CLOCK_DIVIDE_1 = MCAN_CLKDIV_RATIO_DIV_BY_1_, DL_MCAN_CLOCK_DIVIDE_2 = MCAN_CLKDIV_RATIO_DIV_BY_2_, DL_MCAN_CLOCK_DIVIDE_4 = MCAN_CLKDIV_RATIO_DIV_BY_4_}<br>[DL_MCAN_CLOCK_DIVIDE]().  |
+| enum| **[DL_MCAN_IIDX](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-iidx)** { DL_MCAN_IIDX_WAKEUP = MCAN_IIDX_STAT_WAKEUP, DL_MCAN_IIDX_TIMESTAMP_OVERFLOW = MCAN_IIDX_STAT_EXT_TS_CNTR_OVFL, DL_MCAN_IIDX_DOUBLE_ERROR_DETECTION = MCAN_IIDX_STAT_DED, DL_MCAN_IIDX_SINGLE_ERROR_CORRECTION = MCAN_IIDX_STAT_SEC, DL_MCAN_IIDX_LINE1 = MCAN_IIDX_STAT_INTL1, DL_MCAN_IIDX_LINE0 = MCAN_IIDX_STAT_INTL0}<br>[DL_MCAN_IIDX]().  |
+
+## Functions
+
+|                | Name           |
+| -------------- | -------------- |
+| bool | **[DL_MCAN_isReady](group__DL__MCAN__AM13E230X.md#function-dl-mcan-isready)**([DL_MCAN_INSTANCE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-instance) instance)<br>if MCAN instance is ready to be configured  |
+| void | **[DL_MCAN_setClockConfig](group__DL__MCAN__AM13E230X.md#function-dl-mcan-setclockconfig)**(MCAN_Regs * mcan, const [DL_MCAN_ClockConfig](structDL__MCAN__ClockConfig.md) * config)<br>Configure CANCLK source clock.  |
+| void | **[DL_MCAN_getClockConfig](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getclockconfig)**(MCAN_Regs * mcan, [DL_MCAN_ClockConfig](structDL__MCAN__ClockConfig.md) * config)<br>Get CANCLK clock configuration.  |
+| bool | **[DL_MCAN_isInReset](group__DL__MCAN__AM13E230X.md#function-dl-mcan-isinreset)**(const MCAN_Regs * mcan)<br>This function checks if the MCAN module is in Reset.  |
+| bool | **[DL_MCAN_isFDOpEnable](group__DL__MCAN__AM13E230X.md#function-dl-mcan-isfdopenable)**(const MCAN_Regs * mcan)<br>This API will return flexible data rate operation status MCAN module.  |
+| bool | **[DL_MCAN_isMemInitDone](group__DL__MCAN__AM13E230X.md#function-dl-mcan-ismeminitdone)**(const MCAN_Regs * mcan)<br>This function checks if the memory initialization is done for MCAN module.  |
+| void | **[DL_MCAN_setOpMode](group__DL__MCAN__AM13E230X.md#function-dl-mcan-setopmode)**(MCAN_Regs * mcan, uint32_t mode)<br>This API will set MCAN module mode of operation.  |
+| uint32_t | **[DL_MCAN_getOpMode](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getopmode)**(const MCAN_Regs * mcan)<br>This API will return MCAN module mode of operation.  |
+| int32_t | **[DL_MCAN_init](group__DL__MCAN__AM13E230X.md#function-dl-mcan-init)**(MCAN_Regs * mcan, const [DL_MCAN_InitParams](structDL__MCAN__InitParams.md) * initParams)<br>This API will initialize MCAN module.  |
+| int32_t | **[DL_MCAN_config](group__DL__MCAN__AM13E230X.md#function-dl-mcan-config)**(MCAN_Regs * mcan, const [DL_MCAN_ConfigParams](structDL__MCAN__ConfigParams.md) * configParams)<br>This API will configure MCAN module.  |
+| void | **[DL_MCAN_eccConfig](group__DL__MCAN__AM13E230X.md#function-dl-mcan-eccconfig)**(MCAN_Regs * mcan, const [DL_MCAN_ECCConfigParams](structDL__MCAN__ECCConfigParams.md) * configParams)<br>This API will enable/disable ECC on the Message RAM.  |
+| int32_t | **[DL_MCAN_setBitTime](group__DL__MCAN__AM13E230X.md#function-dl-mcan-setbittime)**(MCAN_Regs * mcan, const [DL_MCAN_BitTimingParams](structDL__MCAN__BitTimingParams.md) * configParams)<br>This API will configure a bit timings for MCAN module.  |
+| int32_t | **[DL_MCAN_msgRAMConfig](group__DL__MCAN__AM13E230X.md#function-dl-mcan-msgramconfig)**(MCAN_Regs * mcan, const [DL_MCAN_MsgRAMConfigParams](structDL__MCAN__MsgRAMConfigParams.md) * msgRAMConfigParams)<br>This API will configure Different sections of Message RAM.  |
+| int32_t | **[DL_MCAN_setExtIDAndMask](group__DL__MCAN__AM13E230X.md#function-dl-mcan-setextidandmask)**(MCAN_Regs * mcan, uint32_t idMask)<br>This API will configure Extended ID AND Mask.  |
+| void | **[DL_MCAN_writeMsgRam](group__DL__MCAN__AM13E230X.md#function-dl-mcan-writemsgram)**(MCAN_Regs * mcan, uint32_t memType, uint32_t bufNum, const [DL_MCAN_TxBufElement](structDL__MCAN__TxBufElement.md) * elem)<br>This API is used to write Tx message to message RAM.  |
+| int32_t | **[DL_MCAN_TXBufAddReq](group__DL__MCAN__AM13E230X.md#function-dl-mcan-txbufaddreq)**(MCAN_Regs * mcan, uint32_t bufNum)<br>This API will set Tx Buffer Add Request.  |
+| void | **[DL_MCAN_getNewDataStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getnewdatastatus)**(const MCAN_Regs * mcan, [DL_MCAN_RxNewDataStatus](structDL__MCAN__RxNewDataStatus.md) * newDataStatus)<br>This API will return New Data Message Status.  |
+| void | **[DL_MCAN_clearNewDataStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-clearnewdatastatus)**(MCAN_Regs * mcan, const [DL_MCAN_RxNewDataStatus](structDL__MCAN__RxNewDataStatus.md) * newDataStatus)<br>This API clear New Data Message Status.  |
+| void | **[DL_MCAN_readMsgRam](group__DL__MCAN__AM13E230X.md#function-dl-mcan-readmsgram)**(const MCAN_Regs * mcan, uint32_t memType, uint32_t bufNum, uint32_t fifoNum, [DL_MCAN_RxBufElement](structDL__MCAN__RxBufElement.md) * elem)<br>This API is used to read received message form message RAM.  |
+| void | **[DL_MCAN_readTxEventFIFO](group__DL__MCAN__AM13E230X.md#function-dl-mcan-readtxeventfifo)**(const MCAN_Regs * mcan, [DL_MCAN_TxEventFIFOElement](structDL__MCAN__TxEventFIFOElement.md) * txEventElem)<br>This API is used to read message form Tx Event FIFO.  |
+| void | **[DL_MCAN_addStdMsgIDFilter](group__DL__MCAN__AM13E230X.md#function-dl-mcan-addstdmsgidfilter)**(MCAN_Regs * mcan, uint32_t filtNum, const [DL_MCAN_StdMsgIDFilterElement](structDL__MCAN__StdMsgIDFilterElement.md) * elem)<br>This API is used to add Standard Message ID Filter Element.  |
+| void | **[DL_MCAN_addExtMsgIDFilter](group__DL__MCAN__AM13E230X.md#function-dl-mcan-addextmsgidfilter)**(MCAN_Regs * mcan, uint32_t filtNum, const [DL_MCAN_ExtMsgIDFilterElement](structDL__MCAN__ExtMsgIDFilterElement.md) * elem)<br>This API is used to add Extended Message ID Filter Element.  |
+| void | **[DL_MCAN_lpbkModeEnable](group__DL__MCAN__AM13E230X.md#function-dl-mcan-lpbkmodeenable)**(MCAN_Regs * mcan, uint32_t lpbkMode, bool enable)<br>This API will enable/disable Loop Back Test Mode for MCAN module.  |
+| void | **[DL_MCAN_getErrCounters](group__DL__MCAN__AM13E230X.md#function-dl-mcan-geterrcounters)**(const MCAN_Regs * mcan, [DL_MCAN_ErrCntStatus](structDL__MCAN__ErrCntStatus.md) * errCounter)<br>This API will return error counter status for MCAN module.  |
+| void | **[DL_MCAN_getProtocolStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getprotocolstatus)**(const MCAN_Regs * mcan, [DL_MCAN_ProtocolStatus](structDL__MCAN__ProtocolStatus.md) * protStatus)<br>This API will return protocol status for MCAN module.  |
+| void | **[DL_MCAN_enableIntr](group__DL__MCAN__AM13E230X.md#function-dl-mcan-enableintr)**(MCAN_Regs * mcan, uint32_t intrMask, bool enable)<br>This API is used to enable/disable interrupts.  |
+| void | **[DL_MCAN_selectIntrLine](group__DL__MCAN__AM13E230X.md#function-dl-mcan-selectintrline)**(MCAN_Regs * mcan, uint32_t intrMask, uint32_t lineNum)<br>This API is used to select interrupt line.  |
+| uint32_t | **[DL_MCAN_getIntrLineSelectStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getintrlineselectstatus)**(const MCAN_Regs * mcan)<br>This API is used to get interrupt line selected for each interrupt.  |
+| void | **[DL_MCAN_enableIntrLine](group__DL__MCAN__AM13E230X.md#function-dl-mcan-enableintrline)**(MCAN_Regs * mcan, uint32_t lineNum, bool enable)<br>This API is used to enable/disable selected interrupt line.  |
+| uint32_t | **[DL_MCAN_getIntrStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getintrstatus)**(const MCAN_Regs * mcan)<br>This API will return interrupt status.  |
+| void | **[DL_MCAN_clearIntrStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-clearintrstatus)**(MCAN_Regs * mcan, uint32_t intrMask, [DL_MCAN_INTR_SRC_MCAN](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-intr-src-mcan) eoi)<br>This API is used to clear the interrupt status.  |
+| void | **[DL_MCAN_getHighPriorityMsgStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-gethighprioritymsgstatus)**(const MCAN_Regs * mcan, [DL_MCAN_HighPriorityMsgInfo](structDL__MCAN__HighPriorityMsgInfo.md) * hpm)<br>This API will return High Priority Message Status.  |
+| void | **[DL_MCAN_getRxFIFOStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getrxfifostatus)**(const MCAN_Regs * mcan, [DL_MCAN_RxFIFOStatus](structDL__MCAN__RxFIFOStatus.md) * fifoStatus)<br>This API will Rx FIFO status.  |
+| int32_t | **[DL_MCAN_writeRxFIFOAck](group__DL__MCAN__AM13E230X.md#function-dl-mcan-writerxfifoack)**(MCAN_Regs * mcan, uint32_t fifoNum, uint32_t idx)<br>This API will write Rx FIFO Acknowledgement.  |
+| void | **[DL_MCAN_getTxFIFOQueStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-gettxfifoquestatus)**(const MCAN_Regs * mcan, [DL_MCAN_TxFIFOStatus](structDL__MCAN__TxFIFOStatus.md) * fifoStatus)<br>This API will Tx FIFO status.  |
+| uint32_t | **[DL_MCAN_getTxBufReqPend](group__DL__MCAN__AM13E230X.md#function-dl-mcan-gettxbufreqpend)**(const MCAN_Regs * mcan)<br>This API will return Tx Buffer Request Pending status.  |
+| int32_t | **[DL_MCAN_txBufCancellationReq](group__DL__MCAN__AM13E230X.md#function-dl-mcan-txbufcancellationreq)**(MCAN_Regs * mcan, uint32_t buffNum)<br>This API will set Tx Buffer Cancellation Request.  |
+| uint32_t | **[DL_MCAN_getTxBufTransmissionStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-gettxbuftransmissionstatus)**(const MCAN_Regs * mcan)<br>This API will return Tx Buffer Transmission Occurred status.  |
+| uint32_t | **[DL_MCAN_txBufCancellationStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-txbufcancellationstatus)**(const MCAN_Regs * mcan)<br>This API will return Transmit Buffer Cancellation Finished status.  |
+| int32_t | **[DL_MCAN_TXBufTransIntrEnable](group__DL__MCAN__AM13E230X.md#function-dl-mcan-txbuftransintrenable)**(MCAN_Regs * mcan, uint32_t bufNum, bool enable)<br>This API is used to enable/disable Tx Buffer Transmission Interrupt.  |
+| int32_t | **[DL_MCAN_getTxBufCancellationIntrEnable](group__DL__MCAN__AM13E230X.md#function-dl-mcan-gettxbufcancellationintrenable)**(MCAN_Regs * mcan, uint32_t bufNum, bool enable)<br>This API is used to enable/disable Tx Buffer Cancellation Finished Interrupt.  |
+| void | **[DL_MCAN_addClockStopRequest](group__DL__MCAN__AM13E230X.md#function-dl-mcan-addclockstoprequest)**(MCAN_Regs * mcan, bool enable)<br>This API add clock stop request for MCAN module to put it in power down mode.  |
+| void | **[DL_MCAN_getTxEventFIFOStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-gettxeventfifostatus)**(const MCAN_Regs * mcan, [DL_MCAN_TxEventFIFOStatus](structDL__MCAN__TxEventFIFOStatus.md) * fifoStatus)<br>This API will Tx Event FIFO status.  |
+| int32_t | **[DL_MCAN_writeTxEventFIFOAck](group__DL__MCAN__AM13E230X.md#function-dl-mcan-writetxeventfifoack)**(MCAN_Regs * mcan, uint32_t idx)<br>This API will write Event FIFO Acknowledge Index.  |
+| void | **[DL_MCAN_eccForceError](group__DL__MCAN__AM13E230X.md#function-dl-mcan-eccforceerror)**(MCAN_Regs * mcan, const [DL_MCAN_ECCErrForceParams](structDL__MCAN__ECCErrForceParams.md) * eccErr)<br>This API will Force Error on ECC.  |
+| void | **[DL_MCAN_eccGetErrorStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-eccgeterrorstatus)**(MCAN_Regs * mcan, [DL_MCAN_ECCErrStatus](structDL__MCAN__ECCErrStatus.md) * eccErr)<br>This API will return ECC Error status.  |
+| void | **[DL_MCAN_eccClearErrorStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-eccclearerrorstatus)**(MCAN_Regs * mcan, uint32_t errType)<br>This API is used to clear the ECC Error status.  |
+| void | **[DL_MCAN_eccWriteEOI](group__DL__MCAN__AM13E230X.md#function-dl-mcan-eccwriteeoi)**(MCAN_Regs * mcan, uint32_t errType)<br>This API is used to write End of Interrupt for ECC interrupt.  |
+| void | **[DL_MCAN_eccEnableIntr](group__DL__MCAN__AM13E230X.md#function-dl-mcan-eccenableintr)**(MCAN_Regs * mcan, uint32_t errType, bool enable)<br>This API is used to enable ECC interrupt.  |
+| uint32_t | **[DL_MCAN_eccGetIntrStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-eccgetintrstatus)**(const MCAN_Regs * mcan, uint32_t errType)<br>This API is used to get ECC interrupt status.  |
+| void | **[DL_MCAN_eccClearIntrStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-eccclearintrstatus)**(MCAN_Regs * mcan, uint32_t errType)<br>This API is used to clear ECC interrupt status.  |
+| void | **[DL_MCAN_extTSCounterConfig](group__DL__MCAN__AM13E230X.md#function-dl-mcan-exttscounterconfig)**(MCAN_Regs * mcan, uint32_t prescalar)<br>This API will configure external timestamp counter for MCAN module.  |
+| void | **[DL_MCAN_extTSCounterEnable](group__DL__MCAN__AM13E230X.md#function-dl-mcan-exttscounterenable)**(MCAN_Regs * mcan, bool enable)<br>This API will enable/disable fast external time stamp counter for MCAN module.  |
+| void | **[DL_MCAN_extTSEnableIntr](group__DL__MCAN__AM13E230X.md#function-dl-mcan-exttsenableintr)**(MCAN_Regs * mcan, bool enable)<br>This API will enable/disable External TimeStamp Counter Overflow Interrupt for MCAN module.  |
+| void | **[DL_MCAN_extTSWriteEOI](group__DL__MCAN__AM13E230X.md#function-dl-mcan-exttswriteeoi)**(MCAN_Regs * mcan)<br>This API is used to write End of Interrupt for External TimeStamp Counter Overflow Interrupt.  |
+| uint32_t | **[DL_MCAN_extTSGetUnservicedIntrCount](group__DL__MCAN__AM13E230X.md#function-dl-mcan-exttsgetunservicedintrcount)**(const MCAN_Regs * mcan)<br>This API returns Number of unserviced rollover/overflow interrupts for external TimeStamp counter.  |
+| void | **[DL_MCAN_getRevisionId](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getrevisionid)**(const MCAN_Regs * mcan, [DL_MCAN_RevisionId](structDL__MCAN__RevisionId.md) * revId)<br>This API is used get the MCAN revision ID.  |
+| uint32_t | **[DL_MCAN_getClockStopAck](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getclockstopack)**(const MCAN_Regs * mcan)<br>This API get clock stop acknowledgement for MCAN module. It return whether MCAN is power down mode or not.  |
+| void | **[DL_MCAN_extTSSetRawStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-exttssetrawstatus)**(MCAN_Regs * mcan)<br>This API will set External TimeStamp Counter Overflow Interrupt Raw status for MCAN module.  |
+| void | **[DL_MCAN_extTSClearRawStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-exttsclearrawstatus)**(MCAN_Regs * mcan)<br>This API will clear External TimeStamp Counter Overflow Interrupt raw status for MCAN module.  |
+| uint32_t | **[DL_MCAN_getRxPinState](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getrxpinstate)**(const MCAN_Regs * mcan)<br>This API will return Rx pin state of MCAN module.  |
+| void | **[DL_MCAN_setTxPinState](group__DL__MCAN__AM13E230X.md#function-dl-mcan-settxpinstate)**(MCAN_Regs * mcan, uint32_t state)<br>This API will set Tx pin state of MCAN module.  |
+| uint32_t | **[DL_MCAN_getTxPinState](group__DL__MCAN__AM13E230X.md#function-dl-mcan-gettxpinstate)**(const MCAN_Regs * mcan)<br>This API will return Tx pin state of MCAN module.  |
+| uint32_t | **[DL_MCAN_getTSCounterVal](group__DL__MCAN__AM13E230X.md#function-dl-mcan-gettscounterval)**(const MCAN_Regs * mcan)<br>This API will return current timestamp counter value.  |
+| uint32_t | **[DL_MCAN_getClkStopAck](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getclkstopack)**(const MCAN_Regs * mcan)<br>This API will return clock stop acknowledgement for MCAN module.  |
+| void | **[DL_MCAN_getBitTime](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getbittime)**(const MCAN_Regs * mcan, [DL_MCAN_BitTimingParams](structDL__MCAN__BitTimingParams.md) * configParams)<br>This API will get the configured bit timings for MCAN module.  |
+| void | **[DL_MCAN_resetTSCounter](group__DL__MCAN__AM13E230X.md#function-dl-mcan-resettscounter)**(MCAN_Regs * mcan)<br>This API will reset timestamp counter value.  |
+| uint32_t | **[DL_MCAN_getTOCounterVal](group__DL__MCAN__AM13E230X.md#function-dl-mcan-gettocounterval)**(const MCAN_Regs * mcan)<br>This API will return current time-out counter value.  |
+| void | **[DL_MCAN_eccAggrGetRevisionId](group__DL__MCAN__AM13E230X.md#function-dl-mcan-eccaggrgetrevisionid)**(const MCAN_Regs * mcan, [DL_MCAN_ECCAggrRevisionId](structDL__MCAN__ECCAggrRevisionId.md) * revId)<br>This API is used get the ECC AGGR revision ID.  |
+| void | **[DL_MCAN_eccWrapGetRevisionId](group__DL__MCAN__AM13E230X.md#function-dl-mcan-eccwrapgetrevisionid)**(MCAN_Regs * mcan, [DL_MCAN_ECCWrapRevisionId](structDL__MCAN__ECCWrapRevisionId.md) * revId)<br>This API is used get the ECC Wrapper revision ID.  |
+| bool | **[DL_MCAN_extTSIsIntrEnable](group__DL__MCAN__AM13E230X.md#function-dl-mcan-exttsisintrenable)**(const MCAN_Regs * mcan)<br>This API returns External TimeStamp Counter Overflow Interrupt enable status for MCAN module.  |
+| uint32_t | **[DL_MCAN_getEndianVal](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getendianval)**(const MCAN_Regs * mcan)<br>This function return endianness value of MCAN module.  |
+| uint32_t | **[DL_MCAN_getExtIDANDMask](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getextidandmask)**(const MCAN_Regs * mcan)<br>This API will get the configured Extended ID AND Mask.  |
+| __STATIC_INLINE void | **[DL_MCAN_enablePower](group__DL__MCAN__AM13E230X.md#function-dl-mcan-enablepower)**(MCAN_Regs * mcan)<br>Enables the Peripheral Write Enable (PWREN) register for the MCAN.  |
+| __STATIC_INLINE void | **[DL_MCAN_disablePower](group__DL__MCAN__AM13E230X.md#function-dl-mcan-disablepower)**(MCAN_Regs * mcan)<br>Disables the Peripheral Write Enable (PWREN) register for the MCAN.  |
+| __STATIC_INLINE bool | **[DL_MCAN_isPowerEnabled](group__DL__MCAN__AM13E230X.md#function-dl-mcan-ispowerenabled)**(const MCAN_Regs * mcan)<br>Returns if the Peripheral Write Enable (PWREN) register for the MCAN is enabled.  |
+| __STATIC_INLINE void | **[DL_MCAN_reset](group__DL__MCAN__AM13E230X.md#function-dl-mcan-reset)**(MCAN_Regs * mcan)<br>Resets mcan peripheral.  |
+| __STATIC_INLINE bool | **[DL_MCAN_isReset](group__DL__MCAN__AM13E230X.md#function-dl-mcan-isreset)**(const MCAN_Regs * mcan)<br>Returns if mcan peripheral was reset.  |
+| __STATIC_INLINE void | **[DL_MCAN_enableInterrupt](group__DL__MCAN__AM13E230X.md#function-dl-mcan-enableinterrupt)**(MCAN_Regs * mcan, uint32_t interruptMask)<br>Enable MCAN interrupts.  |
+| __STATIC_INLINE void | **[DL_MCAN_disableInterrupt](group__DL__MCAN__AM13E230X.md#function-dl-mcan-disableinterrupt)**(MCAN_Regs * mcan, uint32_t interruptMask)<br>Disable MCAN interrupts.  |
+| __STATIC_INLINE uint32_t | **[DL_MCAN_getEnabledInterrupts](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getenabledinterrupts)**(const MCAN_Regs * mcan, uint32_t interruptMask)<br>Check which MCAN interrupts are enabled.  |
+| __STATIC_INLINE uint32_t | **[DL_MCAN_getEnabledInterruptStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getenabledinterruptstatus)**(const MCAN_Regs * mcan, uint32_t interruptMask)<br>Check interrupt flag of enabled MCAN interrupts.  |
+| __STATIC_INLINE uint32_t | **[DL_MCAN_getRawInterruptStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getrawinterruptstatus)**(const MCAN_Regs * mcan, uint32_t interruptMask)<br>Check interrupt flag of any MCAN interrupt.  |
+| __STATIC_INLINE [DL_MCAN_IIDX](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-iidx) | **[DL_MCAN_getPendingInterrupt](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getpendinginterrupt)**(const MCAN_Regs * mcan)<br>Get highest priority pending MCAN interrupt.  |
+| __STATIC_INLINE void | **[DL_MCAN_clearInterruptStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-clearinterruptstatus)**(MCAN_Regs * mcan, uint32_t interruptMask)<br>Clear pending MCAN interrupts.  |
+| __STATIC_INLINE bool | **[DL_MCAN_isModuleClockEnabled](group__DL__MCAN__AM13E230X.md#function-dl-mcan-ismoduleclockenabled)**(const MCAN_Regs * mcan)<br>Checks if the MCAN module clock request is enabled.  |
+| __STATIC_INLINE void | **[DL_MCAN_enableModuleClock](group__DL__MCAN__AM13E230X.md#function-dl-mcan-enablemoduleclock)**(MCAN_Regs * mcan)<br>Enables the MCAN functional module clock.  |
+| __STATIC_INLINE void | **[DL_MCAN_disableModuleClock](group__DL__MCAN__AM13E230X.md#function-dl-mcan-disablemoduleclock)**(MCAN_Regs * mcan)<br>Disables the MCAN functional module clock.  |
+| __STATIC_INLINE uint32_t | **[DL_MCAN_getModuleClockDivider](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getmoduleclockdivider)**(const MCAN_Regs * mcan)<br>Gets the MCAN functional module clock divide ratio.  |
+| __STATIC_INLINE void | **[DL_MCAN_setModuleClockDivider](group__DL__MCAN__AM13E230X.md#function-dl-mcan-setmoduleclockdivider)**(MCAN_Regs * mcan, uint32_t clkdiv)<br>Configures clock divide settings for the MCAN functional module clock.  |
+| __STATIC_INLINE bool | **[DL_MCAN_isClockStopGateRequestEnabled](group__DL__MCAN__AM13E230X.md#function-dl-mcan-isclockstopgaterequestenabled)**(const MCAN_Regs * mcan)<br>Checks if the MCAN clock gating request is enabled.  |
+| __STATIC_INLINE void | **[DL_MCAN_enableClockStopGateRequest](group__DL__MCAN__AM13E230X.md#function-dl-mcan-enableclockstopgaterequest)**(MCAN_Regs * mcan)<br>Enables the MCAN clock gating request.  |
+| __STATIC_INLINE void | **[DL_MCAN_disableClockStopGateRequest](group__DL__MCAN__AM13E230X.md#function-dl-mcan-disableclockstopgaterequest)**(MCAN_Regs * mcan)<br>Disables the MCAN clock gating request.  |
+| __STATIC_INLINE bool | **[DL_MCAN_isClockStopWakeupInterruptEnabled](group__DL__MCAN__AM13E230X.md#function-dl-mcan-isclockstopwakeupinterruptenabled)**(const MCAN_Regs * mcan)<br>Checks if the MCAN clock stop wakeup interrupt is enabled.  |
+| __STATIC_INLINE void | **[DL_MCAN_enableClockStopWakeupInterrupt](group__DL__MCAN__AM13E230X.md#function-dl-mcan-enableclockstopwakeupinterrupt)**(MCAN_Regs * mcan)<br>Enables the MCAN clock stop wakeup interrupt.  |
+| __STATIC_INLINE void | **[DL_MCAN_disableClockStopWakeupInterrupt](group__DL__MCAN__AM13E230X.md#function-dl-mcan-disableclockstopwakeupinterrupt)**(MCAN_Regs * mcan)<br>Disables the MCAN clock stop wakeup interrupt.  |
+| __STATIC_INLINE bool | **[DL_MCAN_isGlitchFilterWakeupEnabled](group__DL__MCAN__AM13E230X.md#function-dl-mcan-isglitchfilterwakeupenabled)**(const MCAN_Regs * mcan)<br>Checks if the glitch filter on MCAN RXD input is enabled.  |
+| __STATIC_INLINE void | **[DL_MCAN_enableGlitchFilterWakeup](group__DL__MCAN__AM13E230X.md#function-dl-mcan-enableglitchfilterwakeup)**(MCAN_Regs * mcan)<br>Enables the glitch filter on MCAN RXD input.  |
+| __STATIC_INLINE void | **[DL_MCAN_disableGlitchFilterWakeup](group__DL__MCAN__AM13E230X.md#function-dl-mcan-disableglitchfilterwakeup)**(MCAN_Regs * mcan)<br>Disables the glitch filter on MCAN RXD input.  |
+| __STATIC_INLINE bool | **[DL_MCAN_getClockStopAcknowledgeStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getclockstopacknowledgestatus)**(const MCAN_Regs * mcan)<br>Gets the clock stop acknowledge status.  |
+| __STATIC_INLINE bool | **[DL_MCAN_getClockStopHardwareOverrideStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getclockstophardwareoverridestatus)**(const MCAN_Regs * mcan)<br>Gets the clock stop hardware override status.  |
+| __STATIC_INLINE bool | **[DL_MCAN_getControllerClockRequestStatus](group__DL__MCAN__AM13E230X.md#function-dl-mcan-getcontrollerclockrequeststatus)**(const MCAN_Regs * mcan)<br>Gets the status of MCAN controller clock request from GPRCM.  |
+| bool | **[DL_MCAN_saveConfiguration](group__DL__MCAN__AM13E230X.md#function-dl-mcan-saveconfiguration)**(const MCAN_Regs * mcan, [DL_MCAN_backupConfig](structDL__MCAN__backupConfig.md) * ptr)<br>Saves MCAN configuration before entering STOP or STANDBY mode.  |
+| bool | **[DL_MCAN_restoreConfiguration](group__DL__MCAN__AM13E230X.md#function-dl-mcan-restoreconfiguration)**(MCAN_Regs * mcan, [DL_MCAN_backupConfig](structDL__MCAN__backupConfig.md) * ptr)<br>Restore MCAN configuration after leaving STOP or STANDBY mode.  |
+
+## Defines
+
+|                | Name           |
+| -------------- | -------------- |
+|  | **[DL_MCAN_INTERRUPT_ARA](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-ara)** <br>Access to Reserved Address interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_PED](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-ped)** <br>Protocol Error in Data Phase interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_PEA](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-pea)** <br>Protocol Error in Arbitration Phase interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_WDI](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-wdi)** <br>Watchdog interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_BO](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-bo)** <br>Bus_Off Status interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_EW](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-ew)** <br>Warning Status interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_EP](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-ep)** <br>Error Passive interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_ELO](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-elo)** <br>Error Logging Overflow interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_BEU](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-beu)** <br>Bit Error Uncorrected. Message RAM bit error detected, uncorrected interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_DRX](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-drx)** <br>Message Stored to Dedicated Rx Buffer interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_TOO](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-too)** <br>Timeout Occurred interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_MRAF](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-mraf)** <br>Message RAM Access Failure interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_TSW](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-tsw)** <br>Timestamp Wraparound interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_TEFL](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-tefl)** <br>Tx Event FIFO Element Lost interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_TEFF](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-teff)** <br>Tx Event FIFO Full interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_TEFW](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-tefw)** <br>Tx Event FIFO Watermark Reached interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_TEFN](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-tefn)** <br>Tx Event FIFO New Entry interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_TFE](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-tfe)** <br>Tx FIFO Empty interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_TCF](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-tcf)** <br>Transmission Cancellation Finished interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_TC](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-tc)** <br>Transmission Completed interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_HPM](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-hpm)** <br>High Priority Message interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_RF1L](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-rf1l)** <br>Rx FIFO 1 Message Lost interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_RF1F](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-rf1f)** <br>Rx FIFO 1 Full interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_RF1W](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-rf1w)** <br>Rx FIFO 1 Watermark Reached interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_RF1N](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-rf1n)** <br>Rx FIFO 1 New Message interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_RF0L](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-rf0l)** <br>Rx FIFO 0 Message Lost interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_RF0F](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-rf0f)** <br>Rx FIFO 0 Full interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_RF0W](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-rf0w)** <br>Rx FIFO 0 Watermark interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_RF0N](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-rf0n)** <br>Rx FIFO 0 New Message interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_WAKEUP](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-wakeup)** <br>Clock Stop Wake Up interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_TIMESTAMP_OVERFLOW](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-timestamp-overflow)** <br>External Timestamp Counter Overflow interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_DOUBLE_ERROR_DETECTION](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-double-error-detection)** <br>Message RAM Double Error Detection interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_SINGLE_ERROR_CORRECTION](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-single-error-correction)** <br>Message RAM Single Error Correction interrupt.  |
+|  | **[DL_MCAN_INTERRUPT_LINE1](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-line1)** <br>MCAN Interrupt Line 1.  |
+|  | **[DL_MCAN_INTERRUPT_LINE0](group__DL__MCAN__AM13E230X.md#define-dl-mcan-interrupt-line0)** <br>MCAN Interrupt Line 0.  |
+|  | **[DL_MCAN_INTR_SRC_RX_FIFO0_NEW_MSG](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-rx-fifo0-new-msg)** <br>Rx FIFO 0 New Message interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_RX_FIFO0_WATERMARK](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-rx-fifo0-watermark)** <br>Rx FIFO 0 Watermark Reached interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_RX_FIFO0_FULL](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-rx-fifo0-full)** <br>Rx FIFO 0 Full interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_RX_FIFO0_MSG_LOST](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-rx-fifo0-msg-lost)** <br>Rx FIFO 0 Message Lost interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_RX_FIFO1_NEW_MSG](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-rx-fifo1-new-msg)** <br>Rx FIFO 1 New Message interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_RX_FIFO1_WATERMARK](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-rx-fifo1-watermark)** <br>Rx FIFO 1 Watermark Reached interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_RX_FIFO1_FULL](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-rx-fifo1-full)** <br>Rx FIFO 1 Full interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_RX_FIFO1_MSG_LOST](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-rx-fifo1-msg-lost)** <br>Rx FIFO 1 Message Lost interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_HIGH_PRIO_MSG](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-high-prio-msg)** <br>High Priority Message interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_TRANS_COMPLETE](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-trans-complete)** <br>Transmission Completed interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_TRANS_CANCEL_FINISH](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-trans-cancel-finish)** <br>Transmission Cancellation Finished interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_TX_FIFO_EMPTY](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-tx-fifo-empty)** <br>Tx FIFO Empty interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_TX_EVT_FIFO_NEW_ENTRY](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-tx-evt-fifo-new-entry)** <br>Tx Event FIFO New Entry interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_TX_EVT_FIFO_WATERMARK](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-tx-evt-fifo-watermark)** <br>Tx Event FIFO Watermark Reached interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_TX_EVT_FIFO_FULL](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-tx-evt-fifo-full)** <br>Tx Event FIFO Full interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_TX_EVT_FIFO_ELEM_LOST](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-tx-evt-fifo-elem-lost)** <br>Tx Event FIFO Element Lost interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_TIMESTAMP_WRAPAROUND](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-timestamp-wraparound)** <br>Timestamp Wraparound interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_MSG_RAM_ACCESS_FAILURE](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-msg-ram-access-failure)** <br>Message RAM Access Failure interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_TIMEOUT](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-timeout)** <br>Timeout Occurred interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_DEDICATED_RX_BUFF_MSG](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-dedicated-rx-buff-msg)** <br>Message stored to Dedicated Rx Buffer interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_BIT_ERR_UNCORRECTED](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-bit-err-uncorrected)** <br>Bit Error Uncorrected interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_ERR_LOG_OVRFLW](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-err-log-ovrflw)** <br>Error Logging Overflow interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_ERR_PASSIVE](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-err-passive)** <br>Error Passive interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_WARNING_STATUS](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-warning-status)** <br>Warning Status interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_BUS_OFF_STATUS](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-bus-off-status)** <br>Bus_Off Status interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_WATCHDOG](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-watchdog)** <br>Watchdog Interrupt interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_PROTOCOL_ERR_ARB](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-protocol-err-arb)** <br>Protocol Error in Arbitration Phase interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_PROTOCOL_ERR_DATA](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-protocol-err-data)** <br>Protocol Error in Data Phase interrupt.  |
+|  | **[DL_MCAN_INTR_SRC_RES_ADDR_ACCESS](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-src-res-addr-access)** <br>Access to Reserved Address interrupt.  |
+|  | **[DL_MCAN_INTR_MASK_ALL](group__DL__MCAN__AM13E230X.md#define-dl-mcan-intr-mask-all)** <br>Macro defines mask for all the interrupts status for MCAN.  |
+|  | **[DL_MCAN_MAX_PAYLOAD_BYTES](group__DL__MCAN__AM13E230X.md#define-dl-mcan-max-payload-bytes)** <br>Maximum payload supported by CAn-FD protocol in bytes.  |
+|  | **[DL_MCAN_DBTP_DSJW_MAX](group__DL__MCAN__AM13E230X.md#define-dl-mcan-dbtp-dsjw-max)** <br>Maximum data synch jump width.  |
+|  | **[DL_MCAN_DBTP_DTSEG2_MAX](group__DL__MCAN__AM13E230X.md#define-dl-mcan-dbtp-dtseg2-max)** <br>Max data time segment 2.  |
+|  | **[DL_MCAN_DBTP_DTSEG1_MAX](group__DL__MCAN__AM13E230X.md#define-dl-mcan-dbtp-dtseg1-max)** <br>Max data time segment 1.  |
+|  | **[DL_MCAN_DBTP_DBRP_MAX](group__DL__MCAN__AM13E230X.md#define-dl-mcan-dbtp-dbrp-max)** <br>Max data date rate prescalar.  |
+|  | **[DL_MCAN_NBTP_NSJW_MAX](group__DL__MCAN__AM13E230X.md#define-dl-mcan-nbtp-nsjw-max)** <br>Max nom synch jump width.  |
+|  | **[DL_MCAN_NBTP_NTSEG2_MAX](group__DL__MCAN__AM13E230X.md#define-dl-mcan-nbtp-ntseg2-max)** <br>Max nom synch time segment 2.  |
+|  | **[DL_MCAN_NBTP_NTSEG1_MAX](group__DL__MCAN__AM13E230X.md#define-dl-mcan-nbtp-ntseg1-max)** <br>Max nom synch time segment 1.  |
+|  | **[DL_MCAN_NBTP_NBRP_MAX](group__DL__MCAN__AM13E230X.md#define-dl-mcan-nbtp-nbrp-max)** <br>Max nom data date rate prescalar.  |
+|  | **[DL_MCAN_RWD_WDC_MAX](group__DL__MCAN__AM13E230X.md#define-dl-mcan-rwd-wdc-max)** <br>Max wdc preload.  |
+|  | **[DL_MCAN_TDCR_TDCF_MAX](group__DL__MCAN__AM13E230X.md#define-dl-mcan-tdcr-tdcf-max)** <br>Transmitter Delay Compensation Filter Window Length.  |
+|  | **[DL_MCAN_TDCR_TDCO_MAX](group__DL__MCAN__AM13E230X.md#define-dl-mcan-tdcr-tdco-max)** <br>Transmitter Delay Compensation Offset.  |
+|  | **[DL_MCAN_XIDAM_EIDM_MAX](group__DL__MCAN__AM13E230X.md#define-dl-mcan-xidam-eidm-max)** <br>Max MCAN extended id mask.  |
+|  | **[DL_MCAN_TSCC_TCP_MAX](group__DL__MCAN__AM13E230X.md#define-dl-mcan-tscc-tcp-max)** <br>Max timestamp counter prescaler.  |
+|  | **[DL_MCAN_TOCC_TOP_MAX](group__DL__MCAN__AM13E230X.md#define-dl-mcan-tocc-top-max)** <br>Max timeout preload.  |
+
+## Types Documentation
+
+### enum DL_MCAN_INSTANCE
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_MCAN_INSTANCE_0 | SYSCTL_SYSSTATUS_MCAN0READY_MASK|  Selects CANFD instance 0 of device  |
+
+
+
+Enum to select the MCAN instance. 
+
+### enum DL_MCAN_FCLK_DIV
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_MCAN_FCLK_DIV_1 | MCAN_CLKDIV_RATIO_DIV_BY_1_|  Clock divider 1  |
+| DL_MCAN_FCLK_DIV_2 | MCAN_CLKDIV_RATIO_DIV_BY_2_|  Clock divider 2  |
+| DL_MCAN_FCLK_DIV_4 | MCAN_CLKDIV_RATIO_DIV_BY_4_|  Clock divider 4  |
+
+
+
+Enum to select CANCLK divider. 
+
+### enum DL_MCAN_INTR_LINE_NUM
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_MCAN_INTR_LINE_NUM_0 | 0U|  MCAN interrupt line 0  |
+| DL_MCAN_INTR_LINE_NUM_1 | 1U|  MCAN interrupt line 1  |
+
+
+
+Enum to select the MCAN interrupt lines. 
+
+### enum DL_MCAN_ID_TYPE
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_MCAN_ID_TYPE_11_BIT | 0U|  11bit MCAN Identifier  |
+| DL_MCAN_ID_TYPE_29_BIT | 1U|  29bit MCAN Identifier  |
+
+
+
+Enum to represent the MCAN Identifier Type. 
+
+### enum DL_MCAN_OPERATION_MODE
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_MCAN_OPERATION_MODE_NORMAL | 0U|  MCAN normal mode  |
+| DL_MCAN_OPERATION_MODE_SW_INIT | 1U|  MCAN SW initialization mode  |
+
+
+
+Enum to represent the MCAN mode of operation. 
+
+### enum DL_MCAN_MEM_TYPE
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_MCAN_MEM_TYPE_BUF | 0U|  MCAN Msg RAM buffers  |
+| DL_MCAN_MEM_TYPE_FIFO | 1U|  MCAN Msg RAM FIFO/Queue  |
+
+
+
+Enum to represent the MCAN Message RAM type. 
+
+### enum DL_MCAN_RX_FIFO_NUM
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_MCAN_RX_FIFO_NUM_0 | 0U|  MCAN Rx FIFO 0  |
+| DL_MCAN_RX_FIFO_NUM_1 | 1U|  MCAN Rx FIFO 1  |
+
+
+
+Enum to represent the MCAN Rx FIFO number. 
+
+### enum DL_MCAN_PIN_TYPE
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_MCAN_PIN_TYPE_RX | 0U|  MCAN Rx Pin  |
+| DL_MCAN_PIN_TYPE_TX | 1U|  MCAN Tx Pin  |
+
+
+
+Enum to represent the MCAN pin type. 
+
+### enum DL_MCAN_ELEM_SIZE
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_MCAN_ELEM_SIZE_8BYTES | 0U|  8 byte data field  |
+| DL_MCAN_ELEM_SIZE_12BYTES | 1U|  12 byte data field  |
+| DL_MCAN_ELEM_SIZE_16BYTES | 2U|  16 byte data field  |
+| DL_MCAN_ELEM_SIZE_20BYTES | 3U|  20 byte data field  |
+| DL_MCAN_ELEM_SIZE_24BYTES | 4U|  24 byte data field  |
+| DL_MCAN_ELEM_SIZE_32BYTES | 5U|  32 byte data field  |
+| DL_MCAN_ELEM_SIZE_48BYTES | 6U|  48 byte data field  |
+| DL_MCAN_ELEM_SIZE_64BYTES | 7U|  64 byte data field  |
+
+
+
+Enum to represent FIFO/Buffer element Size. 
+
+### enum DL_MCAN_TIMEOUT_SELECT
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_MCAN_TIMEOUT_SELECT_CONT | 0U|  Continuous operation Mode  |
+| DL_MCAN_TIMEOUT_SELECT_TX_EVENT_FIFO | 1U|  Timeout controlled by Tx Event FIFO  |
+| DL_MCAN_TIMEOUT_SELECT_RX_FIFO0 | 2U|  Timeout controlled by Rx FIFO 0  |
+| DL_MCAN_TIMEOUT_SELECT_RX_FIFO1 | 3U|  Timeout controlled by Rx FIFO 1  |
+
+
+
+Enum to represent the MCAN time-out counter configuration. 
+
+### enum DL_MCAN_INTR_SRC_MCAN
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_MCAN_INTR_SRC_MCAN_EXT_TS | 0x0|  MCAN interrupt source was triggered by external time stamp  |
+| DL_MCAN_INTR_SRC_MCAN_LINE_0 | 0x1|  MCAN interrupt source was triggered by Line 0  |
+| DL_MCAN_INTR_SRC_MCAN_LINE_1 | 0x2|  MCAN interrupt source was triggered by Line 1  |
+
+
+
+Enum to select the MCAN instance. 
+
+### enum DL_MCAN_ECC_ERR_TYPE
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_MCAN_ECC_ERR_TYPE_SEC | 0U|  ECC Single Error Correction  |
+| DL_MCAN_ECC_ERR_TYPE_DED | 1U|  ECC Double Error Detection  |
+
+
+
+Enum to represent the ECC Error Types. 
+
+### enum DL_MCAN_LPBK_MODE
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_MCAN_LPBK_MODE_INTERNAL | 0U|  Internal Loop Back Mode This mode can be used for hot self-test and this mode will not affect bus state.  |
+| DL_MCAN_LPBK_MODE_EXTERNAL | 1U|  External Loop Back Mode In this mode, MCAN the M_CAN treats its own transmitted messages as received messages and stores them (if they pass acceptance filtering) into an Rx Buffer or an Rx FIFO. This mode will affect bus state  |
+
+
+
+Enum to select the MCAN Loopback mode. 
+
+### enum DL_MCAN_COM_STATE
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_MCAN_COM_STATE_SYNCHRONIZING | 0U|  MCAN is synchronizing on CAN communication  |
+| DL_MCAN_COM_STATE_IDLE | 1U|  MCAN is neither receiver nor transmitter  |
+| DL_MCAN_COM_STATE_RECEIVER | 2U|  MCAN is operating as receiver  |
+| DL_MCAN_COM_STATE_TRANSMITTER | 3U|  MCAN is operating as transmitter  |
+
+
+
+Enum to represent MCAN's communication state. 
+
+### enum DL_MCAN_ERR_CODE
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_MCAN_ERR_CODE_NO_ERROR | 0U|  No error occurred since LEC has been reset by successful reception or transmission.  |
+| DL_MCAN_ERR_CODE_STUFF_ERROR | 1U|  More than 5 equal bits in a sequence have occurred in a part of a received message where this is not allowed.  |
+| DL_MCAN_ERR_CODE_FORM_ERROR | 2U|  A fixed format part of a received frame has the wrong format.  |
+| DL_MCAN_ERR_CODE_ACK_ERROR | 3U|  The message transmitted by the M_CAN was not acknowledged by another node.  |
+| DL_MCAN_ERR_CODE_BIT1_ERROR | 4U|  During the transmission of a message (with the exception of the arbitration field), the device wanted to send a recessive level (bit of logical value 1), but the monitored bus value was dominant.  |
+| DL_MCAN_ERR_CODE_BIT0_ERROR | 5U|  During the transmission of a message (or acknowledge bit, or active error flag, or overload flag), the device wanted to send a dominant level (data or identifier bit logical value 0), but the monitored bus value was recessive. During Bus_Off recovery this status is set each time a sequence of 11 recessive bits has been monitored. This enables the CPU to monitor the proceeding of the Bus_Off recovery sequence (indicating the bus is not stuck at dominant or continuously disturbed).  |
+| DL_MCAN_ERR_CODE_CRC_ERROR | 6U|  The CRC check sum of a received message was incorrect. The CRC of an incoming message does not match with the CRC calculated from the received data.  |
+| DL_MCAN_ERR_CODE_NO_CHANGE | 7U|  Any read access to the Protocol Status Register re-initializes the LEC to 7. When the LEC shows the value 7,no CAN bus event was detected since the last CPU read access to the Protocol Status Register.  |
+
+
+
+Enum to represent MCAN's Error Code. 
+
+### enum DL_MCAN_CLOCK_DIVIDE
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_MCAN_CLOCK_DIVIDE_1 | MCAN_CLKDIV_RATIO_DIV_BY_1_|  Divide MCAN clock by 1  |
+| DL_MCAN_CLOCK_DIVIDE_2 | MCAN_CLKDIV_RATIO_DIV_BY_2_|  Divide MCAN clock by 2  |
+| DL_MCAN_CLOCK_DIVIDE_4 | MCAN_CLKDIV_RATIO_DIV_BY_4_|  Divide MCAN clock by 4  |
+
+
+
+[DL_MCAN_CLOCK_DIVIDE](). 
+
+### enum DL_MCAN_IIDX
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| DL_MCAN_IIDX_WAKEUP | MCAN_IIDX_STAT_WAKEUP|  Interrupt index for MCAN clock stop wake up interrupt pending.  |
+| DL_MCAN_IIDX_TIMESTAMP_OVERFLOW | MCAN_IIDX_STAT_EXT_TS_CNTR_OVFL|  Interrupt index for MCAN external timestamp counter overflow interrupt pending.  |
+| DL_MCAN_IIDX_DOUBLE_ERROR_DETECTION | MCAN_IIDX_STAT_DED|  Interrupt index for MCAN message RAM double error detection interrupt pending.  |
+| DL_MCAN_IIDX_SINGLE_ERROR_CORRECTION | MCAN_IIDX_STAT_SEC|  Interrupt index for MCAN message RAM single error correction interrupt pending.  |
+| DL_MCAN_IIDX_LINE1 | MCAN_IIDX_STAT_INTL1|  Interrupt index for MCAN interrupt line 1 interrupt pending.  |
+| DL_MCAN_IIDX_LINE0 | MCAN_IIDX_STAT_INTL0|  Interrupt index for MCAN interrupt line 0 interrupt pending.  |
+
+
+
+[DL_MCAN_IIDX](). 
+
+
+## Functions Documentation
+
+### function DL_MCAN_isReady
+
+```
+bool DL_MCAN_isReady(
+    DL_MCAN_INSTANCE instance
+)
+```
+
+if MCAN instance is ready to be configured 
+
+**Parameters**: 
+
+  * **instance** Specifies the CANFD instance. One of [DL_MCAN_INSTANCE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-instance)
+
+
+**Return**: 
+
+  * true if MCAN instance is ready to configured 
+  * false if MCAN instance clock synchronization is ongoing. 
+
+
+### function DL_MCAN_setClockConfig
+
+```
+void DL_MCAN_setClockConfig(
+    MCAN_Regs * mcan,
+    const DL_MCAN_ClockConfig * config
+)
+```
+
+Configure CANCLK source clock. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **config** Pointer to the clock configuration struct [DL_MCAN_ClockConfig](structDL__MCAN__ClockConfig.md). 
+
+
+### function DL_MCAN_getClockConfig
+
+```
+void DL_MCAN_getClockConfig(
+    MCAN_Regs * mcan,
+    DL_MCAN_ClockConfig * config
+)
+```
+
+Get CANCLK clock configuration. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **config** Pointer to the clock configuration struct [DL_MCAN_ClockConfig](structDL__MCAN__ClockConfig.md). 
+
+
+### function DL_MCAN_isInReset
+
+```
+bool DL_MCAN_isInReset(
+    const MCAN_Regs * mcan
+)
+```
+
+This function checks if the MCAN module is in Reset. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **state** Returns TRUE if reset is in progress. Else returns FALSE. 
+
+
+### function DL_MCAN_isFDOpEnable
+
+```
+bool DL_MCAN_isFDOpEnable(
+    const MCAN_Regs * mcan
+)
+```
+
+This API will return flexible data rate operation status MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: state Returns TRUE if flexible data rate operation is enabled. Else returns FALSE. 
+
+### function DL_MCAN_isMemInitDone
+
+```
+bool DL_MCAN_isMemInitDone(
+    const MCAN_Regs * mcan
+)
+```
+
+This function checks if the memory initialization is done for MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **state** Returns TRUE if memory initialization is done. Else returns FALSE. 
+
+
+### function DL_MCAN_setOpMode
+
+```
+void DL_MCAN_setOpMode(
+    MCAN_Regs * mcan,
+    uint32_t mode
+)
+```
+
+This API will set MCAN module mode of operation. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **mode** Mode of operation. One of [DL_MCAN_OPERATION_MODE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-operation-mode). 
+
+
+### function DL_MCAN_getOpMode
+
+```
+uint32_t DL_MCAN_getOpMode(
+    const MCAN_Regs * mcan
+)
+```
+
+This API will return MCAN module mode of operation. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: mode Mode of operation. One of [DL_MCAN_OPERATION_MODE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-operation-mode). 
+
+### function DL_MCAN_init
+
+```
+int32_t DL_MCAN_init(
+    MCAN_Regs * mcan,
+    const DL_MCAN_InitParams * initParams
+)
+```
+
+This API will initialize MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **initParams** Initialization parameters. [DL_MCAN_InitParams](structDL__MCAN__InitParams.md).
+
+
+**Return**: status Initialization status. 
+
+### function DL_MCAN_config
+
+```
+int32_t DL_MCAN_config(
+    MCAN_Regs * mcan,
+    const DL_MCAN_ConfigParams * configParams
+)
+```
+
+This API will configure MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **configParams** Configuration parameters. [DL_MCAN_ConfigParams](structDL__MCAN__ConfigParams.md).
+
+
+**Return**: status Configuration status. 
+
+### function DL_MCAN_eccConfig
+
+```
+void DL_MCAN_eccConfig(
+    MCAN_Regs * mcan,
+    const DL_MCAN_ECCConfigParams * configParams
+)
+```
+
+This API will enable/disable ECC on the Message RAM. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **configParams** MCAN ECC Configuration Parameters. [DL_MCAN_ECCConfigParams](structDL__MCAN__ECCConfigParams.md). 
+
+
+### function DL_MCAN_setBitTime
+
+```
+int32_t DL_MCAN_setBitTime(
+    MCAN_Regs * mcan,
+    const DL_MCAN_BitTimingParams * configParams
+)
+```
+
+This API will configure a bit timings for MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **configParams** Configuration parameters for MCAN bit timing. [DL_MCAN_BitTimingParams](structDL__MCAN__BitTimingParams.md).
+
+
+**Return**: status Bit Timings configuration status. 
+
+### function DL_MCAN_msgRAMConfig
+
+```
+int32_t DL_MCAN_msgRAMConfig(
+    MCAN_Regs * mcan,
+    const DL_MCAN_MsgRAMConfigParams * msgRAMConfigParams
+)
+```
+
+This API will configure Different sections of Message RAM. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **msgRAMConfigParams** Message RAM Configuration parameters. [DL_MCAN_MsgRAMConfigParams](structDL__MCAN__MsgRAMConfigParams.md).
+
+
+**Return**: status Configuration Status. 
+
+### function DL_MCAN_setExtIDAndMask
+
+```
+int32_t DL_MCAN_setExtIDAndMask(
+    MCAN_Regs * mcan,
+    uint32_t idMask
+)
+```
+
+This API will configure Extended ID AND Mask. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **idMask** Configuration parameters for MCAN Extended Id mask. This value is 29 bit wide.
+
+
+**Return**: status Extended ID AND Mask configuration status. 
+
+### function DL_MCAN_writeMsgRam
+
+```
+void DL_MCAN_writeMsgRam(
+    MCAN_Regs * mcan,
+    uint32_t memType,
+    uint32_t bufNum,
+    const DL_MCAN_TxBufElement * elem
+)
+```
+
+This API is used to write Tx message to message RAM. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **memType** Part of message ram to which given message to write. One of [DL_MCAN_MEM_TYPE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-mem-type). 
+  * **bufNum** Buffer number where message to write. This parameter will ignored if memType is FIFO/Q. 
+  * **elem** Message Object. [DL_MCAN_TxBufElement](structDL__MCAN__TxBufElement.md). 
+
+
+### function DL_MCAN_TXBufAddReq
+
+```
+int32_t DL_MCAN_TXBufAddReq(
+    MCAN_Regs * mcan,
+    uint32_t bufNum
+)
+```
+
+This API will set Tx Buffer Add Request. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **bufNum** Tx Buffer number for which request is to be added.
+
+
+**Return**: status Configuration Status. 
+
+### function DL_MCAN_getNewDataStatus
+
+```
+void DL_MCAN_getNewDataStatus(
+    const MCAN_Regs * mcan,
+    DL_MCAN_RxNewDataStatus * newDataStatus
+)
+```
+
+This API will return New Data Message Status. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **newDataStatus** Rx Buffer new data status. [DL_MCAN_RxNewDataStatus](structDL__MCAN__RxNewDataStatus.md). 
+
+
+### function DL_MCAN_clearNewDataStatus
+
+```
+void DL_MCAN_clearNewDataStatus(
+    MCAN_Regs * mcan,
+    const DL_MCAN_RxNewDataStatus * newDataStatus
+)
+```
+
+This API clear New Data Message Status. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **newDataStatus** Rx Buffer new data status. [DL_MCAN_RxNewDataStatus](structDL__MCAN__RxNewDataStatus.md). 
+
+
+### function DL_MCAN_readMsgRam
+
+```
+void DL_MCAN_readMsgRam(
+    const MCAN_Regs * mcan,
+    uint32_t memType,
+    uint32_t bufNum,
+    uint32_t fifoNum,
+    DL_MCAN_RxBufElement * elem
+)
+```
+
+This API is used to read received message form message RAM. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **memType** Part of message ram to which given message to write.One of [DL_MCAN_MEM_TYPE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-mem-type). 
+  * **bufNum** Buffer number from where message is to read. This parameter will ignored if memType is FIFO/Q. 
+  * **fifoNum** FIFOs number from where message is to read. One of [DL_MCAN_RX_FIFO_NUM](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-rx-fifo-num). This parameter will ignored if memType is buffer. 
+  * **elem** Message Object. [DL_MCAN_RxBufElement](structDL__MCAN__RxBufElement.md). 
+
+
+### function DL_MCAN_readTxEventFIFO
+
+```
+void DL_MCAN_readTxEventFIFO(
+    const MCAN_Regs * mcan,
+    DL_MCAN_TxEventFIFOElement * txEventElem
+)
+```
+
+This API is used to read message form Tx Event FIFO. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **txEventElem** Tx Event FIFO Message Object. [DL_MCAN_TxEventFIFOElement](structDL__MCAN__TxEventFIFOElement.md). 
+
+
+### function DL_MCAN_addStdMsgIDFilter
+
+```
+void DL_MCAN_addStdMsgIDFilter(
+    MCAN_Regs * mcan,
+    uint32_t filtNum,
+    const DL_MCAN_StdMsgIDFilterElement * elem
+)
+```
+
+This API is used to add Standard Message ID Filter Element. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **filtNum** Filter number. 
+  * **elem** Filter Object. [DL_MCAN_StdMsgIDFilterElement](structDL__MCAN__StdMsgIDFilterElement.md).
+
+
+**See**: [DL_MCAN_msgRAMConfig](group__DL__MCAN__AM13E230X.md#function-dl-mcan-msgramconfig)
+
+**Note**: MCAN RAM must be configured [DL_MCAN_msgRAMConfig](group__DL__MCAN__AM13E230X.md#function-dl-mcan-msgramconfig) before calling this API.
+
+### function DL_MCAN_addExtMsgIDFilter
+
+```
+void DL_MCAN_addExtMsgIDFilter(
+    MCAN_Regs * mcan,
+    uint32_t filtNum,
+    const DL_MCAN_ExtMsgIDFilterElement * elem
+)
+```
+
+This API is used to add Extended Message ID Filter Element. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **filtNum** Filter number. 
+  * **elem** Filter Object. [DL_MCAN_ExtMsgIDFilterElement](structDL__MCAN__ExtMsgIDFilterElement.md).
+
+
+**See**: [DL_MCAN_msgRAMConfig](group__DL__MCAN__AM13E230X.md#function-dl-mcan-msgramconfig)
+
+**Note**: MCAN RAM must be configured [DL_MCAN_msgRAMConfig](group__DL__MCAN__AM13E230X.md#function-dl-mcan-msgramconfig) before calling this API.
+
+### function DL_MCAN_lpbkModeEnable
+
+```
+void DL_MCAN_lpbkModeEnable(
+    MCAN_Regs * mcan,
+    uint32_t lpbkMode,
+    bool enable
+)
+```
+
+This API will enable/disable Loop Back Test Mode for MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **lpbkMode** Loopback mode for MCAN. One of [DL_MCAN_LPBK_MODE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-lpbk-mode). 
+  * **enable** Loop Back Mode is enabled if it is TRUE. Loop Back Mode is disabled if it is FALSE.
+
+
+**Note**: This API can be called only when MCAN is in Software Initialization mode of operation. 
+
+### function DL_MCAN_getErrCounters
+
+```
+void DL_MCAN_getErrCounters(
+    const MCAN_Regs * mcan,
+    DL_MCAN_ErrCntStatus * errCounter
+)
+```
+
+This API will return error counter status for MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **errCounter** Error Counter Status. [DL_MCAN_ErrCntStatus](structDL__MCAN__ErrCntStatus.md). 
+
+
+### function DL_MCAN_getProtocolStatus
+
+```
+void DL_MCAN_getProtocolStatus(
+    const MCAN_Regs * mcan,
+    DL_MCAN_ProtocolStatus * protStatus
+)
+```
+
+This API will return protocol status for MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **protStatus** Protocol Status. [DL_MCAN_ProtocolStatus](structDL__MCAN__ProtocolStatus.md). 
+
+
+### function DL_MCAN_enableIntr
+
+```
+void DL_MCAN_enableIntr(
+    MCAN_Regs * mcan,
+    uint32_t intrMask,
+    bool enable
+)
+```
+
+This API is used to enable/disable interrupts. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **intrMask** Interrupts to enable. One of [DL_MCAN_INTR_SRC]. 
+  * **enable** Interrupt is enabled if it is TRUE. Interrupt is disabled if it is FALSE. 
+
+
+### function DL_MCAN_selectIntrLine
+
+```
+void DL_MCAN_selectIntrLine(
+    MCAN_Regs * mcan,
+    uint32_t intrMask,
+    uint32_t lineNum
+)
+```
+
+This API is used to select interrupt line. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **intrMask** Interrupt Number for which interrupt line is to be selected. One of [DL_MCAN_INTR_SRC]. 
+  * **lineNum** Interrupt Line to select. One of [DL_MCAN_INTR_LINE_NUM](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-intr-line-num), 
+
+
+### function DL_MCAN_getIntrLineSelectStatus
+
+```
+uint32_t DL_MCAN_getIntrLineSelectStatus(
+    const MCAN_Regs * mcan
+)
+```
+
+This API is used to get interrupt line selected for each interrupt. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: status Interrupt Line Select Status. 
+
+### function DL_MCAN_enableIntrLine
+
+```
+void DL_MCAN_enableIntrLine(
+    MCAN_Regs * mcan,
+    uint32_t lineNum,
+    bool enable
+)
+```
+
+This API is used to enable/disable selected interrupt line. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **lineNum** Interrupt Line to select. One of [DL_MCAN_INTR_LINE_NUM](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-intr-line-num), 
+  * **enable** Interrupt Line is enabled if it is TRUE. Interrupt Line is disabled if it is FALSE. 
+
+
+### function DL_MCAN_getIntrStatus
+
+```
+uint32_t DL_MCAN_getIntrStatus(
+    const MCAN_Regs * mcan
+)
+```
+
+This API will return interrupt status. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: status Interrupt Status. 
+
+### function DL_MCAN_clearIntrStatus
+
+```
+void DL_MCAN_clearIntrStatus(
+    MCAN_Regs * mcan,
+    uint32_t intrMask,
+    DL_MCAN_INTR_SRC_MCAN eoi
+)
+```
+
+This API is used to clear the interrupt status. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **intrMask** Interrupts to clear status. 
+  * **eoi** Specified the associated. [DL_MCAN_INTR_SRC]
+
+
+### function DL_MCAN_getHighPriorityMsgStatus
+
+```
+void DL_MCAN_getHighPriorityMsgStatus(
+    const MCAN_Regs * mcan,
+    DL_MCAN_HighPriorityMsgInfo * hpm
+)
+```
+
+This API will return High Priority Message Status. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **hpm** High Priority Message Status. [DL_MCAN_HighPriorityMsgInfo](structDL__MCAN__HighPriorityMsgInfo.md). 
+
+
+### function DL_MCAN_getRxFIFOStatus
+
+```
+void DL_MCAN_getRxFIFOStatus(
+    const MCAN_Regs * mcan,
+    DL_MCAN_RxFIFOStatus * fifoStatus
+)
+```
+
+This API will Rx FIFO status. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **fifoStatus** Rx FIFO Status. [DL_MCAN_RxFIFOStatus](structDL__MCAN__RxFIFOStatus.md). 
+
+
+### function DL_MCAN_writeRxFIFOAck
+
+```
+int32_t DL_MCAN_writeRxFIFOAck(
+    MCAN_Regs * mcan,
+    uint32_t fifoNum,
+    uint32_t idx
+)
+```
+
+This API will write Rx FIFO Acknowledgement. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **fifoNum** FIFO Number. One of [DL_MCAN_RX_FIFO_NUM](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-rx-fifo-num). 
+  * **idx** Rx FIFO Acknowledge Index
+
+
+**Return**: status Acknowledgement Status. 
+
+### function DL_MCAN_getTxFIFOQueStatus
+
+```
+void DL_MCAN_getTxFIFOQueStatus(
+    const MCAN_Regs * mcan,
+    DL_MCAN_TxFIFOStatus * fifoStatus
+)
+```
+
+This API will Tx FIFO status. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **fifoStatus** Tx FIFO Status. [DL_MCAN_TxFIFOStatus](structDL__MCAN__TxFIFOStatus.md). 
+
+
+### function DL_MCAN_getTxBufReqPend
+
+```
+uint32_t DL_MCAN_getTxBufReqPend(
+    const MCAN_Regs * mcan
+)
+```
+
+This API will return Tx Buffer Request Pending status. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: status Tx Buffer Request Pending status. 
+
+### function DL_MCAN_txBufCancellationReq
+
+```
+int32_t DL_MCAN_txBufCancellationReq(
+    MCAN_Regs * mcan,
+    uint32_t buffNum
+)
+```
+
+This API will set Tx Buffer Cancellation Request. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **buffNum** Tx Buffer number for which request is to be added.
+
+
+**Return**: status Configuration Status. 
+
+### function DL_MCAN_getTxBufTransmissionStatus
+
+```
+uint32_t DL_MCAN_getTxBufTransmissionStatus(
+    const MCAN_Regs * mcan
+)
+```
+
+This API will return Tx Buffer Transmission Occurred status. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: status Tx Buffer Transmission Occurred status. 
+
+### function DL_MCAN_txBufCancellationStatus
+
+```
+uint32_t DL_MCAN_txBufCancellationStatus(
+    const MCAN_Regs * mcan
+)
+```
+
+This API will return Transmit Buffer Cancellation Finished status. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: status Transmit Buffer Cancellation Finished status. 
+
+### function DL_MCAN_TXBufTransIntrEnable
+
+```
+int32_t DL_MCAN_TXBufTransIntrEnable(
+    MCAN_Regs * mcan,
+    uint32_t bufNum,
+    bool enable
+)
+```
+
+This API is used to enable/disable Tx Buffer Transmission Interrupt. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **bufNum** Buffer number for which interrupt is to enable. 
+  * **enable** Interrupt is enabled if it is TRUE. Interrupt is disabled if it is FALSE.
+
+
+**Return**: status Configuration status. 
+
+### function DL_MCAN_getTxBufCancellationIntrEnable
+
+```
+int32_t DL_MCAN_getTxBufCancellationIntrEnable(
+    MCAN_Regs * mcan,
+    uint32_t bufNum,
+    bool enable
+)
+```
+
+This API is used to enable/disable Tx Buffer Cancellation Finished Interrupt. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **bufNum** Buffer number for which interrupt is to enable. 
+  * **enable** Interrupt is enabled if it is TRUE. Interrupt is disabled if it is FALSE.
+
+
+**Return**: status Configuration status. 
+
+### function DL_MCAN_addClockStopRequest
+
+```
+void DL_MCAN_addClockStopRequest(
+    MCAN_Regs * mcan,
+    bool enable
+)
+```
+
+This API add clock stop request for MCAN module to put it in power down mode. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **enable** Add Clock Stop Request. Adds Clock Stop Request is TRUE otherwise removes it. 
+
+
+### function DL_MCAN_getTxEventFIFOStatus
+
+```
+void DL_MCAN_getTxEventFIFOStatus(
+    const MCAN_Regs * mcan,
+    DL_MCAN_TxEventFIFOStatus * fifoStatus
+)
+```
+
+This API will Tx Event FIFO status. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **fifoStatus** Tx Event FIFO Status. [DL_MCAN_TxEventFIFOStatus](structDL__MCAN__TxEventFIFOStatus.md). 
+
+
+### function DL_MCAN_writeTxEventFIFOAck
+
+```
+int32_t DL_MCAN_writeTxEventFIFOAck(
+    MCAN_Regs * mcan,
+    uint32_t idx
+)
+```
+
+This API will write Event FIFO Acknowledge Index. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **idx** Event FIFO Acknowledge Index
+
+
+**Return**: status Acknowledgement Status. 
+
+### function DL_MCAN_eccForceError
+
+```
+void DL_MCAN_eccForceError(
+    MCAN_Regs * mcan,
+    const DL_MCAN_ECCErrForceParams * eccErr
+)
+```
+
+This API will Force Error on ECC. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **eccErr** Force Error on ECC configuration. [DL_MCAN_ECCErrForceParams](structDL__MCAN__ECCErrForceParams.md). 
+
+
+### function DL_MCAN_eccGetErrorStatus
+
+```
+void DL_MCAN_eccGetErrorStatus(
+    MCAN_Regs * mcan,
+    DL_MCAN_ECCErrStatus * eccErr
+)
+```
+
+This API will return ECC Error status. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **eccErr** ECC error status. [DL_MCAN_ECCErrStatus](structDL__MCAN__ECCErrStatus.md). 
+
+
+### function DL_MCAN_eccClearErrorStatus
+
+```
+void DL_MCAN_eccClearErrorStatus(
+    MCAN_Regs * mcan,
+    uint32_t errType
+)
+```
+
+This API is used to clear the ECC Error status. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **errType** Error type to clear status. One of [DL_MCAN_ECC_ERR_TYPE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-ecc-err-type). 
+
+
+### function DL_MCAN_eccWriteEOI
+
+```
+void DL_MCAN_eccWriteEOI(
+    MCAN_Regs * mcan,
+    uint32_t errType
+)
+```
+
+This API is used to write End of Interrupt for ECC interrupt. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **errType** Interrupt to enable. One of [DL_MCAN_ECC_ERR_TYPE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-ecc-err-type). 
+
+
+### function DL_MCAN_eccEnableIntr
+
+```
+void DL_MCAN_eccEnableIntr(
+    MCAN_Regs * mcan,
+    uint32_t errType,
+    bool enable
+)
+```
+
+This API is used to enable ECC interrupt. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **errType** Interrupt to enable. One of [DL_MCAN_ECC_ERR_TYPE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-ecc-err-type). 
+  * **enable** ECC Interrupt is enabled if it is TRUE. ECC Interrupt is disabled if it is FALSE. 
+
+
+### function DL_MCAN_eccGetIntrStatus
+
+```
+uint32_t DL_MCAN_eccGetIntrStatus(
+    const MCAN_Regs * mcan,
+    uint32_t errType
+)
+```
+
+This API is used to get ECC interrupt status. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **errType** Interrupt status to read. One of [DL_MCAN_ECC_ERR_TYPE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-ecc-err-type). 
+
+
+### function DL_MCAN_eccClearIntrStatus
+
+```
+void DL_MCAN_eccClearIntrStatus(
+    MCAN_Regs * mcan,
+    uint32_t errType
+)
+```
+
+This API is used to clear ECC interrupt status. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **errType** Interrupt status to clear. One of [DL_MCAN_ECC_ERR_TYPE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-ecc-err-type). 
+
+
+### function DL_MCAN_extTSCounterConfig
+
+```
+void DL_MCAN_extTSCounterConfig(
+    MCAN_Regs * mcan,
+    uint32_t prescalar
+)
+```
+
+This API will configure external timestamp counter for MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **prescalar** Timestamp Counter Prescaler. Range:[0x0-0xFFFFFF]
+
+
+**Note**: Actual value programmed prescalar values is (prescalar - 1). 
+
+### function DL_MCAN_extTSCounterEnable
+
+```
+void DL_MCAN_extTSCounterEnable(
+    MCAN_Regs * mcan,
+    bool enable
+)
+```
+
+This API will enable/disable fast external time stamp counter for MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **enable** External TS is enabled if it is TRUE. External TS is disabled if it is FALSE. 
+
+
+### function DL_MCAN_extTSEnableIntr
+
+```
+void DL_MCAN_extTSEnableIntr(
+    MCAN_Regs * mcan,
+    bool enable
+)
+```
+
+This API will enable/disable External TimeStamp Counter Overflow Interrupt for MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **enable** External TimeStamp Counter Overflow Interrupt is enabled if it is TRUE. External TimeStamp Counter Overflow Interrupt is disabled if it is FALSE. 
+
+
+### function DL_MCAN_extTSWriteEOI
+
+```
+void DL_MCAN_extTSWriteEOI(
+    MCAN_Regs * mcan
+)
+```
+
+This API is used to write End of Interrupt for External TimeStamp Counter Overflow Interrupt. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+
+
+### function DL_MCAN_extTSGetUnservicedIntrCount
+
+```
+uint32_t DL_MCAN_extTSGetUnservicedIntrCount(
+    const MCAN_Regs * mcan
+)
+```
+
+This API returns Number of unserviced rollover/overflow interrupts for external TimeStamp counter. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: status Returns Number of unserviced rollover/overflow interrupts for external TimeStamp counter. Maximum number of unserviced interrupts is 0xF. 
+
+### function DL_MCAN_getRevisionId
+
+```
+void DL_MCAN_getRevisionId(
+    const MCAN_Regs * mcan,
+    DL_MCAN_RevisionId * revId
+)
+```
+
+This API is used get the MCAN revision ID. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **revId** Contains Revision ID of MCAN module. [DL_MCAN_RevisionId](structDL__MCAN__RevisionId.md). 
+
+
+### function DL_MCAN_getClockStopAck
+
+```
+uint32_t DL_MCAN_getClockStopAck(
+    const MCAN_Regs * mcan
+)
+```
+
+This API get clock stop acknowledgement for MCAN module. It return whether MCAN is power down mode or not. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: status Return Clock Stop Acknowledgement status. Return '1' if M_CAN is set in power down mode else returns '0'. 
+
+### function DL_MCAN_extTSSetRawStatus
+
+```
+void DL_MCAN_extTSSetRawStatus(
+    MCAN_Regs * mcan
+)
+```
+
+This API will set External TimeStamp Counter Overflow Interrupt Raw status for MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+
+
+### function DL_MCAN_extTSClearRawStatus
+
+```
+void DL_MCAN_extTSClearRawStatus(
+    MCAN_Regs * mcan
+)
+```
+
+This API will clear External TimeStamp Counter Overflow Interrupt raw status for MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+
+
+### function DL_MCAN_getRxPinState
+
+```
+uint32_t DL_MCAN_getRxPinState(
+    const MCAN_Regs * mcan
+)
+```
+
+This API will return Rx pin state of MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: state MCAN Rx Pin State. 0= The CAN bus is dominant 1= The CAN bus is recessive 
+
+### function DL_MCAN_setTxPinState
+
+```
+void DL_MCAN_setTxPinState(
+    MCAN_Regs * mcan,
+    uint32_t state
+)
+```
+
+This API will set Tx pin state of MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **state** MCAN Tx Pin State. 00= Reset value 01= Sample Point can be monitored at tx pin 10= The CAN bus is dominant 11= The CAN bus is recessive other= It will treated as 11. 
+
+
+### function DL_MCAN_getTxPinState
+
+```
+uint32_t DL_MCAN_getTxPinState(
+    const MCAN_Regs * mcan
+)
+```
+
+This API will return Tx pin state of MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: state MCAN Tx Pin State. 00= Reset value 01= Sample Point can be monitored at tx pin 10= The CAN bus is dominant 11= The CAN bus is recessive 
+
+### function DL_MCAN_getTSCounterVal
+
+```
+uint32_t DL_MCAN_getTSCounterVal(
+    const MCAN_Regs * mcan
+)
+```
+
+This API will return current timestamp counter value. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: val Current Timestamp counter value. 
+
+### function DL_MCAN_getClkStopAck
+
+```
+uint32_t DL_MCAN_getClkStopAck(
+    const MCAN_Regs * mcan
+)
+```
+
+This API will return clock stop acknowledgement for MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: ack Clock Stop Acknowledge 0= No clock stop acknowledged 1= M_CAN may be set in power down 
+
+### function DL_MCAN_getBitTime
+
+```
+void DL_MCAN_getBitTime(
+    const MCAN_Regs * mcan,
+    DL_MCAN_BitTimingParams * configParams
+)
+```
+
+This API will get the configured bit timings for MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **configParams** Configuration parameters for MCAN bit timing. [DL_MCAN_BitTimingParams](structDL__MCAN__BitTimingParams.md). 
+
+
+### function DL_MCAN_resetTSCounter
+
+```
+void DL_MCAN_resetTSCounter(
+    MCAN_Regs * mcan
+)
+```
+
+This API will reset timestamp counter value. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+
+
+### function DL_MCAN_getTOCounterVal
+
+```
+uint32_t DL_MCAN_getTOCounterVal(
+    const MCAN_Regs * mcan
+)
+```
+
+This API will return current time-out counter value. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: val Current Time-out counter value. 
+
+### function DL_MCAN_eccAggrGetRevisionId
+
+```
+void DL_MCAN_eccAggrGetRevisionId(
+    const MCAN_Regs * mcan,
+    DL_MCAN_ECCAggrRevisionId * revId
+)
+```
+
+This API is used get the ECC AGGR revision ID. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **revId** Contains Revision ID of ECC AGGR. [DL_MCAN_ECCAggrRevisionId](structDL__MCAN__ECCAggrRevisionId.md). 
+
+
+### function DL_MCAN_eccWrapGetRevisionId
+
+```
+void DL_MCAN_eccWrapGetRevisionId(
+    MCAN_Regs * mcan,
+    DL_MCAN_ECCWrapRevisionId * revId
+)
+```
+
+This API is used get the ECC Wrapper revision ID. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **revId** Contains Revision ID of ECC Wrapper [DL_MCAN_ECCWrapRevisionId](structDL__MCAN__ECCWrapRevisionId.md). 
+
+
+### function DL_MCAN_extTSIsIntrEnable
+
+```
+bool DL_MCAN_extTSIsIntrEnable(
+    const MCAN_Regs * mcan
+)
+```
+
+This API returns External TimeStamp Counter Overflow Interrupt enable status for MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: status Returns TRUE if External TimeStamp Counter Overflow Interrupt is enabled. Else returns FALSE. 
+
+### function DL_MCAN_getEndianVal
+
+```
+uint32_t DL_MCAN_getEndianVal(
+    const MCAN_Regs * mcan
+)
+```
+
+This function return endianness value of MCAN module. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Returns**: 
+
+  * **val** Endianness value. (0x87654321) 
+
+
+### function DL_MCAN_getExtIDANDMask
+
+```
+uint32_t DL_MCAN_getExtIDANDMask(
+    const MCAN_Regs * mcan
+)
+```
+
+This API will get the configured Extended ID AND Mask. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: idMask Extended ID AND Mask. 
+
+### function DL_MCAN_enablePower
+
+```
+__STATIC_INLINE void DL_MCAN_enablePower(
+    MCAN_Regs * mcan
+)
+```
+
+Enables the Peripheral Write Enable (PWREN) register for the MCAN. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+
+
+Before any peripheral registers can be configured by software, the peripheral itself must be enabled by writing the ENABLE bit together with the appropriate KEY value to the peripheral's PWREN register. This also has some delay to allow IP stabilization.
+
+
+### function DL_MCAN_disablePower
+
+```
+__STATIC_INLINE void DL_MCAN_disablePower(
+    MCAN_Regs * mcan
+)
+```
+
+Disables the Peripheral Write Enable (PWREN) register for the MCAN. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+
+
+**Note**: This API does not provide large power savings.
+
+When the PWREN.ENABLE bit is cleared, the peripheral's registers are not accessible for read/write operations.
+
+
+### function DL_MCAN_isPowerEnabled
+
+```
+__STATIC_INLINE bool DL_MCAN_isPowerEnabled(
+    const MCAN_Regs * mcan
+)
+```
+
+Returns if the Peripheral Write Enable (PWREN) register for the MCAN is enabled. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: 
+
+  * true if peripheral register access is enabled 
+  * false if peripheral register access is disabled 
+
+
+Before any peripheral registers can be configured by software, the peripheral itself must be enabled by writing the ENABLE bit together with the appropriate KEY value to the peripheral's PWREN register.
+
+When the PWREN.ENABLE bit is cleared, the peripheral's registers are not accessible for read/write operations.
+
+
+### function DL_MCAN_reset
+
+```
+__STATIC_INLINE void DL_MCAN_reset(
+    MCAN_Regs * mcan
+)
+```
+
+Resets mcan peripheral. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+
+
+### function DL_MCAN_isReset
+
+```
+__STATIC_INLINE bool DL_MCAN_isReset(
+    const MCAN_Regs * mcan
+)
+```
+
+Returns if mcan peripheral was reset. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: 
+
+  * true if peripheral was reset 
+  * false if peripheral wasn't reset 
+
+
+### function DL_MCAN_enableInterrupt
+
+```
+__STATIC_INLINE void DL_MCAN_enableInterrupt(
+    MCAN_Regs * mcan,
+    uint32_t interruptMask
+)
+```
+
+Enable MCAN interrupts. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **interruptMask** Bit mask of interrupts to enable. Bitwise OR of [DL_MCAN_INTERRUPT_IMASK]. 
+
+
+### function DL_MCAN_disableInterrupt
+
+```
+__STATIC_INLINE void DL_MCAN_disableInterrupt(
+    MCAN_Regs * mcan,
+    uint32_t interruptMask
+)
+```
+
+Disable MCAN interrupts. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **interruptMask** Bit mask of interrupts to disable. Bitwise OR of mcan interrupts. 
+
+
+### function DL_MCAN_getEnabledInterrupts
+
+```
+__STATIC_INLINE uint32_t DL_MCAN_getEnabledInterrupts(
+    const MCAN_Regs * mcan,
+    uint32_t interruptMask
+)
+```
+
+Check which MCAN interrupts are enabled. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **interruptMask** Bit mask of interrupts to check. Bitwise OR of [DL_MCAN_INTERRUPT_IMASK].
+
+
+**Returns**: 
+
+  * **Bitwise** OR of [DL_MCAN_INTERRUPT_IMASK] values 
+
+
+**Return**: Which of the requested MCAN interrupts are enabled
+
+### function DL_MCAN_getEnabledInterruptStatus
+
+```
+__STATIC_INLINE uint32_t DL_MCAN_getEnabledInterruptStatus(
+    const MCAN_Regs * mcan,
+    uint32_t interruptMask
+)
+```
+
+Check interrupt flag of enabled MCAN interrupts. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **interruptMask** Bit mask of interrupts to check. Bitwise OR of [DL_MCAN_INTERRUPT_IMASK].
+
+
+**Returns**: 
+
+  * **Bitwise** OR of [DL_MCAN_INTERRUPT_IMASK] values 
+
+
+**Return**: Which of the requested MCAN interrupts are pending
+
+Checks if any of the MCAN interrupts that were previously enabled are pending.
+
+
+### function DL_MCAN_getRawInterruptStatus
+
+```
+__STATIC_INLINE uint32_t DL_MCAN_getRawInterruptStatus(
+    const MCAN_Regs * mcan,
+    uint32_t interruptMask
+)
+```
+
+Check interrupt flag of any MCAN interrupt. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **interruptMask** Bit mask of interrupts to check. Bitwise OR of [DL_MCAN_INTERRUPT_IMASK].
+
+
+**Returns**: 
+
+  * **Bitwise** OR of [DL_MCAN_INTERRUPT_IMASK] values 
+
+
+**Return**: Which of the requested MCAN interrupts are pending
+
+Checks if any of the MCAN interrupts are pending. Interrupts do not have to be previously enabled.
+
+
+### function DL_MCAN_getPendingInterrupt
+
+```
+__STATIC_INLINE DL_MCAN_IIDX DL_MCAN_getPendingInterrupt(
+    const MCAN_Regs * mcan
+)
+```
+
+Get highest priority pending MCAN interrupt. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: The highest priority pending MCAN interrupt. One of [DL_MCAN_IIDX](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-iidx)
+
+Checks if any of the MCAN interrupts are pending. Interrupts do not have to be previously enabled.
+
+
+### function DL_MCAN_clearInterruptStatus
+
+```
+__STATIC_INLINE void DL_MCAN_clearInterruptStatus(
+    MCAN_Regs * mcan,
+    uint32_t interruptMask
+)
+```
+
+Clear pending MCAN interrupts. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **interruptMask** Bit mask of interrupts to clear. Bitwise OR of [DL_MCAN_INTERRUPT_IMASK]. 
+
+
+### function DL_MCAN_isModuleClockEnabled
+
+```
+__STATIC_INLINE bool DL_MCAN_isModuleClockEnabled(
+    const MCAN_Regs * mcan
+)
+```
+
+Checks if the MCAN module clock request is enabled. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: If the MCAN module clock request is enabled 
+
+### function DL_MCAN_enableModuleClock
+
+```
+__STATIC_INLINE void DL_MCAN_enableModuleClock(
+    MCAN_Regs * mcan
+)
+```
+
+Enables the MCAN functional module clock. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+
+
+This function enables the MCAN module clock and includes the necessary delay cycles for clock stabilization. A delay is applied after enabling the clock to ensure proper stabilization.
+
+
+### function DL_MCAN_disableModuleClock
+
+```
+__STATIC_INLINE void DL_MCAN_disableModuleClock(
+    MCAN_Regs * mcan
+)
+```
+
+Disables the MCAN functional module clock. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+
+
+### function DL_MCAN_getModuleClockDivider
+
+```
+__STATIC_INLINE uint32_t DL_MCAN_getModuleClockDivider(
+    const MCAN_Regs * mcan
+)
+```
+
+Gets the MCAN functional module clock divide ratio. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: The current clock divide ratio, one of [DL_MCAN_CLOCK_DIVIDE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-clock-divide)
+
+### function DL_MCAN_setModuleClockDivider
+
+```
+__STATIC_INLINE void DL_MCAN_setModuleClockDivider(
+    MCAN_Regs * mcan,
+    uint32_t clkdiv
+)
+```
+
+Configures clock divide settings for the MCAN functional module clock. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+  * **clkdiv** The desired clock divide ratio, one of [DL_MCAN_CLOCK_DIVIDE](group__DL__MCAN__AM13E230X.md#enum-dl-mcan-clock-divide)
+
+
+### function DL_MCAN_isClockStopGateRequestEnabled
+
+```
+__STATIC_INLINE bool DL_MCAN_isClockStopGateRequestEnabled(
+    const MCAN_Regs * mcan
+)
+```
+
+Checks if the MCAN clock gating request is enabled. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: If the the MCAN module clock gating request is enabled/disabled 
+
+### function DL_MCAN_enableClockStopGateRequest
+
+```
+__STATIC_INLINE void DL_MCAN_enableClockStopGateRequest(
+    MCAN_Regs * mcan
+)
+```
+
+Enables the MCAN clock gating request. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+
+
+### function DL_MCAN_disableClockStopGateRequest
+
+```
+__STATIC_INLINE void DL_MCAN_disableClockStopGateRequest(
+    MCAN_Regs * mcan
+)
+```
+
+Disables the MCAN clock gating request. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+
+
+### function DL_MCAN_isClockStopWakeupInterruptEnabled
+
+```
+__STATIC_INLINE bool DL_MCAN_isClockStopWakeupInterruptEnabled(
+    const MCAN_Regs * mcan
+)
+```
+
+Checks if the MCAN clock stop wakeup interrupt is enabled. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: If the the MCAN module clock wakeup interrupt is enabled/disabled 
+
+### function DL_MCAN_enableClockStopWakeupInterrupt
+
+```
+__STATIC_INLINE void DL_MCAN_enableClockStopWakeupInterrupt(
+    MCAN_Regs * mcan
+)
+```
+
+Enables the MCAN clock stop wakeup interrupt. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+
+
+### function DL_MCAN_disableClockStopWakeupInterrupt
+
+```
+__STATIC_INLINE void DL_MCAN_disableClockStopWakeupInterrupt(
+    MCAN_Regs * mcan
+)
+```
+
+Disables the MCAN clock stop wakeup interrupt. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+
+
+### function DL_MCAN_isGlitchFilterWakeupEnabled
+
+```
+__STATIC_INLINE bool DL_MCAN_isGlitchFilterWakeupEnabled(
+    const MCAN_Regs * mcan
+)
+```
+
+Checks if the glitch filter on MCAN RXD input is enabled. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: If the the glitch filter on MCAN RXD input is enabled/disabled 
+
+When the glitch filter is enabled in MCAN RXD input, it wakes up the MCAN controller to exit clock gating
+
+
+### function DL_MCAN_enableGlitchFilterWakeup
+
+```
+__STATIC_INLINE void DL_MCAN_enableGlitchFilterWakeup(
+    MCAN_Regs * mcan
+)
+```
+
+Enables the glitch filter on MCAN RXD input. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+
+
+When the glitch filter is enabled in MCAN RXD input, it wakes up the MCAN controller to exit clock gating
+
+
+### function DL_MCAN_disableGlitchFilterWakeup
+
+```
+__STATIC_INLINE void DL_MCAN_disableGlitchFilterWakeup(
+    MCAN_Regs * mcan
+)
+```
+
+Disables the glitch filter on MCAN RXD input. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral 
+
+
+When the glitch filter is enabled in MCAN RXD input, it wakes up the MCAN controller to exit clock gating
+
+
+### function DL_MCAN_getClockStopAcknowledgeStatus
+
+```
+__STATIC_INLINE bool DL_MCAN_getClockStopAcknowledgeStatus(
+    const MCAN_Regs * mcan
+)
+```
+
+Gets the clock stop acknowledge status. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: The clock stop acknowledge status 
+
+### function DL_MCAN_getClockStopHardwareOverrideStatus
+
+```
+__STATIC_INLINE bool DL_MCAN_getClockStopHardwareOverrideStatus(
+    const MCAN_Regs * mcan
+)
+```
+
+Gets the clock stop hardware override status. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: The clock stop hardware override status 
+
+This bit indicates when the MCANSS_CLKCTL.STOPREQ bit has been cleared by HW when a clock-stop wake-up event via CAN RX activity is triggered
+
+
+### function DL_MCAN_getControllerClockRequestStatus
+
+```
+__STATIC_INLINE bool DL_MCAN_getControllerClockRequestStatus(
+    const MCAN_Regs * mcan
+)
+```
+
+Gets the status of MCAN controller clock request from GPRCM. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+
+
+**Return**: The status of the MCAN controller clock request from GPRCM 
+
+### function DL_MCAN_saveConfiguration
+
+```
+bool DL_MCAN_saveConfiguration(
+    const MCAN_Regs * mcan,
+    DL_MCAN_backupConfig * ptr
+)
+```
+
+Saves MCAN configuration before entering STOP or STANDBY mode. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+  * **ptr** Configuration backup setup structure. See [DL_MCAN_backupConfig](structDL__MCAN__backupConfig.md).
+
+
+**Returns**: 
+
+  * **FALSE** if a configuration already exists in ptr (will not be overwritten). TRUE if a configuration was successfully saved 
+
+
+### function DL_MCAN_restoreConfiguration
+
+```
+bool DL_MCAN_restoreConfiguration(
+    MCAN_Regs * mcan,
+    DL_MCAN_backupConfig * ptr
+)
+```
+
+Restore MCAN configuration after leaving STOP or STANDBY mode. 
+
+**Parameters**: 
+
+  * **mcan** Pointer to the register overlay for the peripheral
+  * **ptr** Configuration backup setup structure. See [DL_MCAN_backupConfig](structDL__MCAN__backupConfig.md).
+
+
+**Returns**: 
+
+  * **FALSE** if a configuration does not exist in ptr (will not be loaded). TRUE if a configuration successfully loaded 
+
+
+Stores actual state of Configuration Change Enable. CCE will be set during restore operation and will configure CCE actual state at the end.
+
+MCAN configuration only overwrittring CCE configuration since INIT reset value is 0x1. CCE and INIT must be set to 0x1 to allow reconfiguration of MCAN.
+
+
+
+
+## Macros Documentation
+
+### define DL_MCAN_INTERRUPT_ARA
+
+```
+#define DL_MCAN_INTERRUPT_ARA (MCAN_IR_ARA_MASK)
+```
+
+Access to Reserved Address interrupt. 
+
+### define DL_MCAN_INTERRUPT_PED
+
+```
+#define DL_MCAN_INTERRUPT_PED (MCAN_IR_PED_MASK)
+```
+
+Protocol Error in Data Phase interrupt. 
+
+### define DL_MCAN_INTERRUPT_PEA
+
+```
+#define DL_MCAN_INTERRUPT_PEA (MCAN_IR_PEA_MASK)
+```
+
+Protocol Error in Arbitration Phase interrupt. 
+
+### define DL_MCAN_INTERRUPT_WDI
+
+```
+#define DL_MCAN_INTERRUPT_WDI (MCAN_IR_WDI_MASK)
+```
+
+Watchdog interrupt. 
+
+### define DL_MCAN_INTERRUPT_BO
+
+```
+#define DL_MCAN_INTERRUPT_BO (MCAN_IR_BO_MASK)
+```
+
+Bus_Off Status interrupt. 
+
+### define DL_MCAN_INTERRUPT_EW
+
+```
+#define DL_MCAN_INTERRUPT_EW (MCAN_IR_EW_MASK)
+```
+
+Warning Status interrupt. 
+
+### define DL_MCAN_INTERRUPT_EP
+
+```
+#define DL_MCAN_INTERRUPT_EP (MCAN_IR_EP_MASK)
+```
+
+Error Passive interrupt. 
+
+### define DL_MCAN_INTERRUPT_ELO
+
+```
+#define DL_MCAN_INTERRUPT_ELO (MCAN_IR_ELO_MASK)
+```
+
+Error Logging Overflow interrupt. 
+
+### define DL_MCAN_INTERRUPT_BEU
+
+```
+#define DL_MCAN_INTERRUPT_BEU (MCAN_IR_BEU_MASK)
+```
+
+Bit Error Uncorrected. Message RAM bit error detected, uncorrected interrupt. 
+
+### define DL_MCAN_INTERRUPT_DRX
+
+```
+#define DL_MCAN_INTERRUPT_DRX (MCAN_IR_DRX_MASK)
+```
+
+Message Stored to Dedicated Rx Buffer interrupt. 
+
+### define DL_MCAN_INTERRUPT_TOO
+
+```
+#define DL_MCAN_INTERRUPT_TOO (MCAN_IR_TOO_MASK)
+```
+
+Timeout Occurred interrupt. 
+
+### define DL_MCAN_INTERRUPT_MRAF
+
+```
+#define DL_MCAN_INTERRUPT_MRAF (MCAN_IR_MRAF_MASK)
+```
+
+Message RAM Access Failure interrupt. 
+
+### define DL_MCAN_INTERRUPT_TSW
+
+```
+#define DL_MCAN_INTERRUPT_TSW (MCAN_IR_TSW_MASK)
+```
+
+Timestamp Wraparound interrupt. 
+
+### define DL_MCAN_INTERRUPT_TEFL
+
+```
+#define DL_MCAN_INTERRUPT_TEFL (MCAN_IR_TEFL_MASK)
+```
+
+Tx Event FIFO Element Lost interrupt. 
+
+### define DL_MCAN_INTERRUPT_TEFF
+
+```
+#define DL_MCAN_INTERRUPT_TEFF (MCAN_IR_TEFF_MASK)
+```
+
+Tx Event FIFO Full interrupt. 
+
+### define DL_MCAN_INTERRUPT_TEFW
+
+```
+#define DL_MCAN_INTERRUPT_TEFW (MCAN_IR_TEFW_MASK)
+```
+
+Tx Event FIFO Watermark Reached interrupt. 
+
+### define DL_MCAN_INTERRUPT_TEFN
+
+```
+#define DL_MCAN_INTERRUPT_TEFN (MCAN_IR_TEFN_MASK)
+```
+
+Tx Event FIFO New Entry interrupt. 
+
+### define DL_MCAN_INTERRUPT_TFE
+
+```
+#define DL_MCAN_INTERRUPT_TFE (MCAN_IR_TFE_MASK)
+```
+
+Tx FIFO Empty interrupt. 
+
+### define DL_MCAN_INTERRUPT_TCF
+
+```
+#define DL_MCAN_INTERRUPT_TCF (MCAN_IR_TCF_MASK)
+```
+
+Transmission Cancellation Finished interrupt. 
+
+### define DL_MCAN_INTERRUPT_TC
+
+```
+#define DL_MCAN_INTERRUPT_TC (MCAN_IR_TC_MASK)
+```
+
+Transmission Completed interrupt. 
+
+### define DL_MCAN_INTERRUPT_HPM
+
+```
+#define DL_MCAN_INTERRUPT_HPM (MCAN_IR_HPM_MASK)
+```
+
+High Priority Message interrupt. 
+
+### define DL_MCAN_INTERRUPT_RF1L
+
+```
+#define DL_MCAN_INTERRUPT_RF1L (MCAN_IR_RF1L_MASK)
+```
+
+Rx FIFO 1 Message Lost interrupt. 
+
+### define DL_MCAN_INTERRUPT_RF1F
+
+```
+#define DL_MCAN_INTERRUPT_RF1F (MCAN_IR_RF1F_MASK)
+```
+
+Rx FIFO 1 Full interrupt. 
+
+### define DL_MCAN_INTERRUPT_RF1W
+
+```
+#define DL_MCAN_INTERRUPT_RF1W (MCAN_IR_RF1W_MASK)
+```
+
+Rx FIFO 1 Watermark Reached interrupt. 
+
+### define DL_MCAN_INTERRUPT_RF1N
+
+```
+#define DL_MCAN_INTERRUPT_RF1N (MCAN_IR_RF1N_MASK)
+```
+
+Rx FIFO 1 New Message interrupt. 
+
+### define DL_MCAN_INTERRUPT_RF0L
+
+```
+#define DL_MCAN_INTERRUPT_RF0L (MCAN_IR_RF0L_MASK)
+```
+
+Rx FIFO 0 Message Lost interrupt. 
+
+### define DL_MCAN_INTERRUPT_RF0F
+
+```
+#define DL_MCAN_INTERRUPT_RF0F (MCAN_IR_RF0F_MASK)
+```
+
+Rx FIFO 0 Full interrupt. 
+
+### define DL_MCAN_INTERRUPT_RF0W
+
+```
+#define DL_MCAN_INTERRUPT_RF0W (MCAN_IR_RF0W_MASK)
+```
+
+Rx FIFO 0 Watermark interrupt. 
+
+### define DL_MCAN_INTERRUPT_RF0N
+
+```
+#define DL_MCAN_INTERRUPT_RF0N (MCAN_IR_RF0N_MASK)
+```
+
+Rx FIFO 0 New Message interrupt. 
+
+### define DL_MCAN_INTERRUPT_WAKEUP
+
+```
+#define DL_MCAN_INTERRUPT_WAKEUP (MCAN_IMASK_WAKEUP_SET)
+```
+
+Clock Stop Wake Up interrupt. 
+
+### define DL_MCAN_INTERRUPT_TIMESTAMP_OVERFLOW
+
+```
+#define DL_MCAN_INTERRUPT_TIMESTAMP_OVERFLOW (MCAN_IMASK_EXT_TS_CNTR_OVFL_SET)
+```
+
+External Timestamp Counter Overflow interrupt. 
+
+### define DL_MCAN_INTERRUPT_DOUBLE_ERROR_DETECTION
+
+```
+#define DL_MCAN_INTERRUPT_DOUBLE_ERROR_DETECTION (MCAN_IMASK_DED_SET)
+```
+
+Message RAM Double Error Detection interrupt. 
+
+### define DL_MCAN_INTERRUPT_SINGLE_ERROR_CORRECTION
+
+```
+#define DL_MCAN_INTERRUPT_SINGLE_ERROR_CORRECTION (MCAN_IMASK_SEC_SET)
+```
+
+Message RAM Single Error Correction interrupt. 
+
+### define DL_MCAN_INTERRUPT_LINE1
+
+```
+#define DL_MCAN_INTERRUPT_LINE1 (MCAN_IMASK_INTL1_SET)
+```
+
+MCAN Interrupt Line 1. 
+
+### define DL_MCAN_INTERRUPT_LINE0
+
+```
+#define DL_MCAN_INTERRUPT_LINE0 (MCAN_IMASK_INTL0_SET)
+```
+
+MCAN Interrupt Line 0. 
+
+### define DL_MCAN_INTR_SRC_RX_FIFO0_NEW_MSG
+
+```
+#define DL_MCAN_INTR_SRC_RX_FIFO0_NEW_MSG (MCAN_IR_RF0N_MASK)
+```
+
+Rx FIFO 0 New Message interrupt. 
+
+### define DL_MCAN_INTR_SRC_RX_FIFO0_WATERMARK
+
+```
+#define DL_MCAN_INTR_SRC_RX_FIFO0_WATERMARK (MCAN_IR_RF0W_MASK)
+```
+
+Rx FIFO 0 Watermark Reached interrupt. 
+
+### define DL_MCAN_INTR_SRC_RX_FIFO0_FULL
+
+```
+#define DL_MCAN_INTR_SRC_RX_FIFO0_FULL (MCAN_IR_RF0F_MASK)
+```
+
+Rx FIFO 0 Full interrupt. 
+
+### define DL_MCAN_INTR_SRC_RX_FIFO0_MSG_LOST
+
+```
+#define DL_MCAN_INTR_SRC_RX_FIFO0_MSG_LOST (MCAN_IR_RF0L_MASK)
+```
+
+Rx FIFO 0 Message Lost interrupt. 
+
+### define DL_MCAN_INTR_SRC_RX_FIFO1_NEW_MSG
+
+```
+#define DL_MCAN_INTR_SRC_RX_FIFO1_NEW_MSG (MCAN_IR_RF1N_MASK)
+```
+
+Rx FIFO 1 New Message interrupt. 
+
+### define DL_MCAN_INTR_SRC_RX_FIFO1_WATERMARK
+
+```
+#define DL_MCAN_INTR_SRC_RX_FIFO1_WATERMARK (MCAN_IR_RF1W_MASK)
+```
+
+Rx FIFO 1 Watermark Reached interrupt. 
+
+### define DL_MCAN_INTR_SRC_RX_FIFO1_FULL
+
+```
+#define DL_MCAN_INTR_SRC_RX_FIFO1_FULL (MCAN_IR_RF1F_MASK)
+```
+
+Rx FIFO 1 Full interrupt. 
+
+### define DL_MCAN_INTR_SRC_RX_FIFO1_MSG_LOST
+
+```
+#define DL_MCAN_INTR_SRC_RX_FIFO1_MSG_LOST (MCAN_IR_RF1L_MASK)
+```
+
+Rx FIFO 1 Message Lost interrupt. 
+
+### define DL_MCAN_INTR_SRC_HIGH_PRIO_MSG
+
+```
+#define DL_MCAN_INTR_SRC_HIGH_PRIO_MSG (MCAN_IR_HPM_MASK)
+```
+
+High Priority Message interrupt. 
+
+### define DL_MCAN_INTR_SRC_TRANS_COMPLETE
+
+```
+#define DL_MCAN_INTR_SRC_TRANS_COMPLETE (MCAN_IR_TC_MASK)
+```
+
+Transmission Completed interrupt. 
+
+### define DL_MCAN_INTR_SRC_TRANS_CANCEL_FINISH
+
+```
+#define DL_MCAN_INTR_SRC_TRANS_CANCEL_FINISH (MCAN_IR_TCF_MASK)
+```
+
+Transmission Cancellation Finished interrupt. 
+
+### define DL_MCAN_INTR_SRC_TX_FIFO_EMPTY
+
+```
+#define DL_MCAN_INTR_SRC_TX_FIFO_EMPTY (MCAN_IR_TFE_MASK)
+```
+
+Tx FIFO Empty interrupt. 
+
+### define DL_MCAN_INTR_SRC_TX_EVT_FIFO_NEW_ENTRY
+
+```
+#define DL_MCAN_INTR_SRC_TX_EVT_FIFO_NEW_ENTRY (MCAN_IR_TEFN_MASK)
+```
+
+Tx Event FIFO New Entry interrupt. 
+
+### define DL_MCAN_INTR_SRC_TX_EVT_FIFO_WATERMARK
+
+```
+#define DL_MCAN_INTR_SRC_TX_EVT_FIFO_WATERMARK (MCAN_IR_TEFW_MASK)
+```
+
+Tx Event FIFO Watermark Reached interrupt. 
+
+### define DL_MCAN_INTR_SRC_TX_EVT_FIFO_FULL
+
+```
+#define DL_MCAN_INTR_SRC_TX_EVT_FIFO_FULL (MCAN_IR_TEFF_MASK)
+```
+
+Tx Event FIFO Full interrupt. 
+
+### define DL_MCAN_INTR_SRC_TX_EVT_FIFO_ELEM_LOST
+
+```
+#define DL_MCAN_INTR_SRC_TX_EVT_FIFO_ELEM_LOST (MCAN_IR_TEFL_MASK)
+```
+
+Tx Event FIFO Element Lost interrupt. 
+
+### define DL_MCAN_INTR_SRC_TIMESTAMP_WRAPAROUND
+
+```
+#define DL_MCAN_INTR_SRC_TIMESTAMP_WRAPAROUND (MCAN_IR_TSW_MASK)
+```
+
+Timestamp Wraparound interrupt. 
+
+### define DL_MCAN_INTR_SRC_MSG_RAM_ACCESS_FAILURE
+
+```
+#define DL_MCAN_INTR_SRC_MSG_RAM_ACCESS_FAILURE (MCAN_IR_MRAF_MASK)
+```
+
+Message RAM Access Failure interrupt. 
+
+### define DL_MCAN_INTR_SRC_TIMEOUT
+
+```
+#define DL_MCAN_INTR_SRC_TIMEOUT (MCAN_IR_TOO_MASK)
+```
+
+Timeout Occurred interrupt. 
+
+### define DL_MCAN_INTR_SRC_DEDICATED_RX_BUFF_MSG
+
+```
+#define DL_MCAN_INTR_SRC_DEDICATED_RX_BUFF_MSG (MCAN_IR_DRX_MASK)
+```
+
+Message stored to Dedicated Rx Buffer interrupt. 
+
+### define DL_MCAN_INTR_SRC_BIT_ERR_UNCORRECTED
+
+```
+#define DL_MCAN_INTR_SRC_BIT_ERR_UNCORRECTED (MCAN_IR_BEU_MASK)
+```
+
+Bit Error Uncorrected interrupt. 
+
+### define DL_MCAN_INTR_SRC_ERR_LOG_OVRFLW
+
+```
+#define DL_MCAN_INTR_SRC_ERR_LOG_OVRFLW (MCAN_IR_ELO_MASK)
+```
+
+Error Logging Overflow interrupt. 
+
+### define DL_MCAN_INTR_SRC_ERR_PASSIVE
+
+```
+#define DL_MCAN_INTR_SRC_ERR_PASSIVE (MCAN_IR_EP_MASK)
+```
+
+Error Passive interrupt. 
+
+### define DL_MCAN_INTR_SRC_WARNING_STATUS
+
+```
+#define DL_MCAN_INTR_SRC_WARNING_STATUS (MCAN_IR_EW_MASK)
+```
+
+Warning Status interrupt. 
+
+### define DL_MCAN_INTR_SRC_BUS_OFF_STATUS
+
+```
+#define DL_MCAN_INTR_SRC_BUS_OFF_STATUS (MCAN_IR_BO_MASK)
+```
+
+Bus_Off Status interrupt. 
+
+### define DL_MCAN_INTR_SRC_WATCHDOG
+
+```
+#define DL_MCAN_INTR_SRC_WATCHDOG (MCAN_IR_WDI_MASK)
+```
+
+Watchdog Interrupt interrupt. 
+
+### define DL_MCAN_INTR_SRC_PROTOCOL_ERR_ARB
+
+```
+#define DL_MCAN_INTR_SRC_PROTOCOL_ERR_ARB (MCAN_IR_PEA_MASK)
+```
+
+Protocol Error in Arbitration Phase interrupt. 
+
+### define DL_MCAN_INTR_SRC_PROTOCOL_ERR_DATA
+
+```
+#define DL_MCAN_INTR_SRC_PROTOCOL_ERR_DATA (MCAN_IR_PED_MASK)
+```
+
+Protocol Error in Data Phase interrupt. 
+
+### define DL_MCAN_INTR_SRC_RES_ADDR_ACCESS
+
+```
+#define DL_MCAN_INTR_SRC_RES_ADDR_ACCESS (MCAN_IR_ARA_MASK)
+```
+
+Access to Reserved Address interrupt. 
+
+### define DL_MCAN_INTR_MASK_ALL
+
+```
+#define DL_MCAN_INTR_MASK_ALL     (MCAN_IR_RF0N_MASK | MCAN_IR_RF0W_MASK | MCAN_IR_RF0F_MASK | MCAN_IR_RF0L_MASK | MCAN_IR_RF1N_MASK |            \
+     MCAN_IR_RF1W_MASK | MCAN_IR_RF1F_MASK | MCAN_IR_RF1L_MASK | MCAN_IR_HPM_MASK | MCAN_IR_TC_MASK |               \
+     MCAN_IR_TCF_MASK | MCAN_IR_TFE_MASK | MCAN_IR_TEFN_MASK | MCAN_IR_TEFW_MASK | MCAN_IR_TEFF_MASK |              \
+     MCAN_IR_TEFL_MASK | MCAN_IR_TSW_MASK | MCAN_IR_MRAF_MASK | MCAN_IR_TOO_MASK | MCAN_IR_DRX_MASK |               \
+     MCAN_IR_BEU_MASK | MCAN_IR_ELO_MASK | MCAN_IR_EP_MASK | MCAN_IR_EW_MASK | MCAN_IR_BO_MASK | MCAN_IR_WDI_MASK | \
+     MCAN_IR_PEA_MASK | MCAN_IR_PED_MASK | MCAN_IR_ARA_MASK)
+```
+
+Macro defines mask for all the interrupts status for MCAN. 
+
+### define DL_MCAN_MAX_PAYLOAD_BYTES
+
+```
+#define DL_MCAN_MAX_PAYLOAD_BYTES (64U)
+```
+
+Maximum payload supported by CAn-FD protocol in bytes. 
+
+### define DL_MCAN_DBTP_DSJW_MAX
+
+```
+#define DL_MCAN_DBTP_DSJW_MAX (0xFU)
+```
+
+Maximum data synch jump width. 
+
+### define DL_MCAN_DBTP_DTSEG2_MAX
+
+```
+#define DL_MCAN_DBTP_DTSEG2_MAX (0xFU)
+```
+
+Max data time segment 2. 
+
+### define DL_MCAN_DBTP_DTSEG1_MAX
+
+```
+#define DL_MCAN_DBTP_DTSEG1_MAX (0x1FU)
+```
+
+Max data time segment 1. 
+
+### define DL_MCAN_DBTP_DBRP_MAX
+
+```
+#define DL_MCAN_DBTP_DBRP_MAX (0x1FU)
+```
+
+Max data date rate prescalar. 
+
+### define DL_MCAN_NBTP_NSJW_MAX
+
+```
+#define DL_MCAN_NBTP_NSJW_MAX (0x7FU)
+```
+
+Max nom synch jump width. 
+
+### define DL_MCAN_NBTP_NTSEG2_MAX
+
+```
+#define DL_MCAN_NBTP_NTSEG2_MAX (0x7FU)
+```
+
+Max nom synch time segment 2. 
+
+### define DL_MCAN_NBTP_NTSEG1_MAX
+
+```
+#define DL_MCAN_NBTP_NTSEG1_MAX (0xFFU)
+```
+
+Max nom synch time segment 1. 
+
+### define DL_MCAN_NBTP_NBRP_MAX
+
+```
+#define DL_MCAN_NBTP_NBRP_MAX (0x1FFU)
+```
+
+Max nom data date rate prescalar. 
+
+### define DL_MCAN_RWD_WDC_MAX
+
+```
+#define DL_MCAN_RWD_WDC_MAX (0xFFU)
+```
+
+Max wdc preload. 
+
+### define DL_MCAN_TDCR_TDCF_MAX
+
+```
+#define DL_MCAN_TDCR_TDCF_MAX (0x7FU)
+```
+
+Transmitter Delay Compensation Filter Window Length. 
+
+### define DL_MCAN_TDCR_TDCO_MAX
+
+```
+#define DL_MCAN_TDCR_TDCO_MAX (0x7FU)
+```
+
+Transmitter Delay Compensation Offset. 
+
+### define DL_MCAN_XIDAM_EIDM_MAX
+
+```
+#define DL_MCAN_XIDAM_EIDM_MAX (0x1FFFFFFFU)
+```
+
+Max MCAN extended id mask. 
+
+### define DL_MCAN_TSCC_TCP_MAX
+
+```
+#define DL_MCAN_TSCC_TCP_MAX (0xFU)
+```
+
+Max timestamp counter prescaler. 
+
+### define DL_MCAN_TOCC_TOP_MAX
+
+```
+#define DL_MCAN_TOCC_TOP_MAX (0xFFFFU)
+```
+
+Max timeout preload. 
+
+

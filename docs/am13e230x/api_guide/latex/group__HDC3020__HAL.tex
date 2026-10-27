@@ -1,0 +1,391 @@
+\doxysubsubsection{HDC3020 HAL API}
+\hypertarget{group__HDC3020__HAL}{}\label{group__HDC3020__HAL}\index{HDC3020 HAL API@{HDC3020 HAL API}}
+
+
+HDC3020 Temperature/\+Humidity sensor driver.  
+
+
+\doxysubsubsubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structHdc3020__Hal__InitParamsType}{Hdc3020\+\_\+\+Hal\+\_\+\+Init\+Params\+Type}}
+\begin{DoxyCompactList}\small\item\em HDC3020 initialization parameters. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structHdc3020__Hal__DataType}{Hdc3020\+\_\+\+Hal\+\_\+\+Data\+Type}}
+\begin{DoxyCompactList}\small\item\em HDC3020 measurement data structure. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{group__HDC3020__HAL_gae66289e64a7f7cf883bad3eb76549cf1}{Hdc3020\+\_\+\+Hal\+\_\+\+Low\+Power\+Mode\+Type}} \{ \newline
+\mbox{\hyperlink{group__HDC3020__HAL_ggae66289e64a7f7cf883bad3eb76549cf1a5db620e248733eb775b728f1a34d4590}{HDC3020\+\_\+\+HAL\+\_\+\+LPM\+\_\+0}} = 0U
+, \mbox{\hyperlink{group__HDC3020__HAL_ggae66289e64a7f7cf883bad3eb76549cf1ab869da02ed1cfe1b42d344eef16c2814}{HDC3020\+\_\+\+HAL\+\_\+\+LPM\+\_\+1}}
+, \mbox{\hyperlink{group__HDC3020__HAL_ggae66289e64a7f7cf883bad3eb76549cf1a4e157a92c060e89badbbe17050d4edb4}{HDC3020\+\_\+\+HAL\+\_\+\+LPM\+\_\+2}}
+, \mbox{\hyperlink{group__HDC3020__HAL_ggae66289e64a7f7cf883bad3eb76549cf1a2d73b35bd087c33b09b214dbf37f7e6d}{HDC3020\+\_\+\+HAL\+\_\+\+LPM\+\_\+3}}
+, \newline
+{\bfseries HDC3020\+\_\+\+HAL\+\_\+\+LPM\+\_\+\+MAX}
+ \}
+\begin{DoxyCompactList}\small\item\em HDC3020 low power modes. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__HDC3020__HAL_gadd6bb4cc44098bac1078aa517a3497d3}{Hdc3020\+\_\+\+Hal\+\_\+\+Measurement\+Rate\+Type}} \{ \newline
+\mbox{\hyperlink{group__HDC3020__HAL_ggadd6bb4cc44098bac1078aa517a3497d3aba27919851fb6421781ad0add1d84ff8}{HDC3020\+\_\+\+HAL\+\_\+\+RATE\+\_\+0\+\_\+5\+HZ}} = 0U
+, \mbox{\hyperlink{group__HDC3020__HAL_ggadd6bb4cc44098bac1078aa517a3497d3a9cce8afe1f62a4a755f2f1e59a67c928}{HDC3020\+\_\+\+HAL\+\_\+\+RATE\+\_\+1\+HZ}}
+, \mbox{\hyperlink{group__HDC3020__HAL_ggadd6bb4cc44098bac1078aa517a3497d3a3bc4bede9da9f1c49a198240d014bdbd}{HDC3020\+\_\+\+HAL\+\_\+\+RATE\+\_\+2\+HZ}}
+, \mbox{\hyperlink{group__HDC3020__HAL_ggadd6bb4cc44098bac1078aa517a3497d3a1c4cf67804e30ab0af6aad4205a0eaec}{HDC3020\+\_\+\+HAL\+\_\+\+RATE\+\_\+4\+HZ}}
+, \newline
+\mbox{\hyperlink{group__HDC3020__HAL_ggadd6bb4cc44098bac1078aa517a3497d3a28cbbf0ea3a84bd22d80fe28ea003449}{HDC3020\+\_\+\+HAL\+\_\+\+RATE\+\_\+10\+HZ}}
+, {\bfseries HDC3020\+\_\+\+HAL\+\_\+\+RATE\+\_\+\+MAX}
+ \}
+\begin{DoxyCompactList}\small\item\em HDC3020 measurement rates for auto measurement mode. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__HDC3020__HAL_ga959e683632b152f8b3ae514d28bf4878}{Hdc3020\+\_\+\+Hal\+\_\+\+Measurement\+Mode\+Type}} \{ \mbox{\hyperlink{group__HDC3020__HAL_gga959e683632b152f8b3ae514d28bf4878a9ed14ed5d64f0a3c6282d8d1c25e0f55}{HDC3020\+\_\+\+HAL\+\_\+\+MODE\+\_\+\+TRIGGER\+\_\+\+ON\+\_\+\+DEMAND}} = 0U
+, \mbox{\hyperlink{group__HDC3020__HAL_gga959e683632b152f8b3ae514d28bf4878a1a086530c52f9521af60e758983a20b6}{HDC3020\+\_\+\+HAL\+\_\+\+MODE\+\_\+\+AUTO\+\_\+\+MEASUREMENT}}
+ \}
+\begin{DoxyCompactList}\small\item\em HDC3020 measurement modes. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__HDC3020__HAL_ga2f693d240a6879a6f4ee96f5f507f274}{Hdc3020\+\_\+\+Hal\+\_\+\+Sensor\+Type}} \{ \mbox{\hyperlink{group__HDC3020__HAL_gga2f693d240a6879a6f4ee96f5f507f274a493d3754a1046fd034e5e773c53ead83}{HDC3020\+\_\+\+HAL\+\_\+\+SENSOR\+\_\+\+BOTH}} = 0U
+, \mbox{\hyperlink{group__HDC3020__HAL_gga2f693d240a6879a6f4ee96f5f507f274a6eb0d59be0ba634237a5a9947dc10f8f}{HDC3020\+\_\+\+HAL\+\_\+\+SENSOR\+\_\+\+TEMPERATURE}}
+, \mbox{\hyperlink{group__HDC3020__HAL_gga2f693d240a6879a6f4ee96f5f507f274a3b540c2afbd5cda6a2745fa64b44542b}{HDC3020\+\_\+\+HAL\+\_\+\+SENSOR\+\_\+\+HUMIDITY}}
+ \}
+\begin{DoxyCompactList}\small\item\em HDC3020 sensor type selection. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__HDC3020__HAL_gaa9ab240b8300399c8a0c9ee5e417ad1c}{Hdc3020\+\_\+\+Hal\+\_\+\+Init}} (const \mbox{\hyperlink{structHdc3020__Hal__InitParamsType}{Hdc3020\+\_\+\+Hal\+\_\+\+Init\+Params\+Type}} \texorpdfstring{$\ast$}{*}params\+Ptr)
+\begin{DoxyCompactList}\small\item\em Initialize the HDC3020 sensor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__HDC3020__HAL_gaa1573cf4728b7b79ebf7d39ac476976c}{Hdc3020\+\_\+\+Hal\+\_\+\+Reset}} (void)
+\begin{DoxyCompactList}\small\item\em Perform a soft reset of the HDC3020 sensor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__HDC3020__HAL_ga66ea07c70a8c3620fef1827878191d82}{Hdc3020\+\_\+\+Hal\+\_\+\+Get\+Data}} (\mbox{\hyperlink{structHdc3020__Hal__DataType}{Hdc3020\+\_\+\+Hal\+\_\+\+Data\+Type}} \texorpdfstring{$\ast$}{*}data\+Ptr, \mbox{\hyperlink{group__HDC3020__HAL_ga2f693d240a6879a6f4ee96f5f507f274}{Hdc3020\+\_\+\+Hal\+\_\+\+Sensor\+Type}} sensor\+Type)
+\begin{DoxyCompactList}\small\item\em Get data from the selected sensor(s) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__HDC3020__HAL_ga165b4ba66d2c8859743d802441463593}{Hdc3020\+\_\+\+Hal\+\_\+\+Trigger\+Measurement}} (\mbox{\hyperlink{group__HDC3020__HAL_gae66289e64a7f7cf883bad3eb76549cf1}{Hdc3020\+\_\+\+Hal\+\_\+\+Low\+Power\+Mode\+Type}} low\+Power\+Mode)
+\begin{DoxyCompactList}\small\item\em Trigger a single measurement. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__HDC3020__HAL_ga8245de1ec80bf0842811da8697419659}{Hdc3020\+\_\+\+Hal\+\_\+\+Await\+Data\+Ready}} (void)
+\begin{DoxyCompactList}\small\item\em Wait for measurement conversion to complete. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__HDC3020__HAL_ga89693f98578b09600511a1dc057bf68a}{Hdc3020\+\_\+\+Hal\+\_\+\+Set\+Mode}} (\mbox{\hyperlink{group__HDC3020__HAL_ga959e683632b152f8b3ae514d28bf4878}{Hdc3020\+\_\+\+Hal\+\_\+\+Measurement\+Mode\+Type}} mode, \mbox{\hyperlink{group__HDC3020__HAL_gae66289e64a7f7cf883bad3eb76549cf1}{Hdc3020\+\_\+\+Hal\+\_\+\+Low\+Power\+Mode\+Type}} low\+Power\+Mode, \mbox{\hyperlink{group__HDC3020__HAL_gadd6bb4cc44098bac1078aa517a3497d3}{Hdc3020\+\_\+\+Hal\+\_\+\+Measurement\+Rate\+Type}} rate)
+\begin{DoxyCompactList}\small\item\em Set measurement mode for HDC3020. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}} \mbox{\hyperlink{group__HDC3020__HAL_gaa170de170902f0ce5cc01f0f981ff56a}{Hdc3020\+\_\+\+Hal\+\_\+\+Calculate\+Crc}} (const \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}} \texorpdfstring{$\ast$}{*}data\+Ptr, \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}} length)
+\begin{DoxyCompactList}\small\item\em Calculate CRC-\/8 checksum for HDC3020 communication. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__HDC3020__HAL_ga1e204596e1c51a903bda9603b6545ae2}{Hdc3020\+\_\+\+Hal\+\_\+\+Wait\+For\+Transfer\+Complete}} (\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}} timeout\+Ms)
+\begin{DoxyCompactList}\small\item\em Wait for I2C transfer to complete. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__HDC3020__HAL_ga49e2cff5bae016d754189eef3d902bca}{Hdc3020\+\_\+\+Hal\+\_\+\+Signal\+Transfer\+Complete}} (\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}} error\+Mask)
+\begin{DoxyCompactList}\small\item\em Signal that an I2C transfer has completed. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__HDC3020__HAL_gaca4085220971c3b2830eb7a4ec1cd1f4}{Hdc3020\+\_\+\+Hal\+\_\+\+Delay\+Ms}} (\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}} delay\+Ms)
+\begin{DoxyCompactList}\small\item\em Millisecond delay. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsubsection*{HDC3020 HAL error codes}
+\label{group__HDC3020__HAL_Hdc3020_Hal_ErrorType}%
+\Hypertarget{group__HDC3020__HAL_Hdc3020_Hal_ErrorType}%
+
+
+Error codes for HDC3020 operations. \begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__HDC3020__HAL_ga43ce67ac4eb33b6c24d7c34912a31615}\label{group__HDC3020__HAL_ga43ce67ac4eb33b6c24d7c34912a31615} 
+\#define {\bfseries HDC3020\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE}~(0)
+\begin{DoxyCompactList}\small\item\em No error -\/ operation successful. \end{DoxyCompactList}\item 
+\Hypertarget{group__HDC3020__HAL_ga798019debf0142b5b0582657ef82095e}\label{group__HDC3020__HAL_ga798019debf0142b5b0582657ef82095e} 
+\#define {\bfseries HDC3020\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+I2C}~(1)
+\begin{DoxyCompactList}\small\item\em I2C communication error. \end{DoxyCompactList}\item 
+\Hypertarget{group__HDC3020__HAL_ga8073135ad8f6b6bd9cb7c44583eb9a60}\label{group__HDC3020__HAL_ga8073135ad8f6b6bd9cb7c44583eb9a60} 
+\#define {\bfseries HDC3020\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+CRC}~(2)
+\begin{DoxyCompactList}\small\item\em CRC verification failed. \end{DoxyCompactList}\item 
+\Hypertarget{group__HDC3020__HAL_ga9e6e6135afb1fa0baa91a1377ae1a40b}\label{group__HDC3020__HAL_ga9e6e6135afb1fa0baa91a1377ae1a40b} 
+\#define {\bfseries HDC3020\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+INVALID\+\_\+\+DATA}~(3)
+\begin{DoxyCompactList}\small\item\em Invalid measurement data. \end{DoxyCompactList}\item 
+\Hypertarget{group__HDC3020__HAL_gaf8e28e9eddcf83d0f786cfb5f4daee6a}\label{group__HDC3020__HAL_gaf8e28e9eddcf83d0f786cfb5f4daee6a} 
+\#define {\bfseries HDC3020\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+INVALID\+\_\+\+PARAMS}~(4)
+\begin{DoxyCompactList}\small\item\em Invalid parameters passed to function. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsubsection{Detailed Description}
+HDC3020 Temperature/\+Humidity sensor driver. 
+
+This module provides drivers for the HDC3020 sensor, connected via I2C. 
+
+\doxysubsubsubsection{Enumeration Type Documentation}
+\Hypertarget{group__HDC3020__HAL_gae66289e64a7f7cf883bad3eb76549cf1}\index{HDC3020 HAL API@{HDC3020 HAL API}!Hdc3020\_Hal\_LowPowerModeType@{Hdc3020\_Hal\_LowPowerModeType}}
+\index{Hdc3020\_Hal\_LowPowerModeType@{Hdc3020\_Hal\_LowPowerModeType}!HDC3020 HAL API@{HDC3020 HAL API}}
+\doxysubsubsubsubsection{\texorpdfstring{Hdc3020\_Hal\_LowPowerModeType}{Hdc3020\_Hal\_LowPowerModeType}}
+{\footnotesize\ttfamily \label{group__HDC3020__HAL_gae66289e64a7f7cf883bad3eb76549cf1} 
+enum \mbox{\hyperlink{group__HDC3020__HAL_gae66289e64a7f7cf883bad3eb76549cf1}{Hdc3020\+\_\+\+Hal\+\_\+\+Low\+Power\+Mode\+Type}}}
+
+
+
+HDC3020 low power modes. 
+
+Lower power modes reduce accuracy but decrease conversion time. \begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HDC3020\_HAL\_LPM\_0@{HDC3020\_HAL\_LPM\_0}!HDC3020 HAL API@{HDC3020 HAL API}}\index{HDC3020 HAL API@{HDC3020 HAL API}!HDC3020\_HAL\_LPM\_0@{HDC3020\_HAL\_LPM\_0}}}\Hypertarget{group__HDC3020__HAL_ggae66289e64a7f7cf883bad3eb76549cf1a5db620e248733eb775b728f1a34d4590}\label{group__HDC3020__HAL_ggae66289e64a7f7cf883bad3eb76549cf1a5db620e248733eb775b728f1a34d4590} 
+HDC3020\+\_\+\+HAL\+\_\+\+LPM\+\_\+0&Lowest noise, \texorpdfstring{$\sim$}{\string~}12.5ms conversion \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HDC3020\_HAL\_LPM\_1@{HDC3020\_HAL\_LPM\_1}!HDC3020 HAL API@{HDC3020 HAL API}}\index{HDC3020 HAL API@{HDC3020 HAL API}!HDC3020\_HAL\_LPM\_1@{HDC3020\_HAL\_LPM\_1}}}\Hypertarget{group__HDC3020__HAL_ggae66289e64a7f7cf883bad3eb76549cf1ab869da02ed1cfe1b42d344eef16c2814}\label{group__HDC3020__HAL_ggae66289e64a7f7cf883bad3eb76549cf1ab869da02ed1cfe1b42d344eef16c2814} 
+HDC3020\+\_\+\+HAL\+\_\+\+LPM\+\_\+1&\texorpdfstring{$\sim$}{\string~}7.5ms conversion \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HDC3020\_HAL\_LPM\_2@{HDC3020\_HAL\_LPM\_2}!HDC3020 HAL API@{HDC3020 HAL API}}\index{HDC3020 HAL API@{HDC3020 HAL API}!HDC3020\_HAL\_LPM\_2@{HDC3020\_HAL\_LPM\_2}}}\Hypertarget{group__HDC3020__HAL_ggae66289e64a7f7cf883bad3eb76549cf1a4e157a92c060e89badbbe17050d4edb4}\label{group__HDC3020__HAL_ggae66289e64a7f7cf883bad3eb76549cf1a4e157a92c060e89badbbe17050d4edb4} 
+HDC3020\+\_\+\+HAL\+\_\+\+LPM\+\_\+2&\texorpdfstring{$\sim$}{\string~}5.0ms conversion \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HDC3020\_HAL\_LPM\_3@{HDC3020\_HAL\_LPM\_3}!HDC3020 HAL API@{HDC3020 HAL API}}\index{HDC3020 HAL API@{HDC3020 HAL API}!HDC3020\_HAL\_LPM\_3@{HDC3020\_HAL\_LPM\_3}}}\Hypertarget{group__HDC3020__HAL_ggae66289e64a7f7cf883bad3eb76549cf1a2d73b35bd087c33b09b214dbf37f7e6d}\label{group__HDC3020__HAL_ggae66289e64a7f7cf883bad3eb76549cf1a2d73b35bd087c33b09b214dbf37f7e6d} 
+HDC3020\+\_\+\+HAL\+\_\+\+LPM\+\_\+3&Lowest power, \texorpdfstring{$\sim$}{\string~}3.7ms conversion \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__HDC3020__HAL_ga959e683632b152f8b3ae514d28bf4878}\index{HDC3020 HAL API@{HDC3020 HAL API}!Hdc3020\_Hal\_MeasurementModeType@{Hdc3020\_Hal\_MeasurementModeType}}
+\index{Hdc3020\_Hal\_MeasurementModeType@{Hdc3020\_Hal\_MeasurementModeType}!HDC3020 HAL API@{HDC3020 HAL API}}
+\doxysubsubsubsubsection{\texorpdfstring{Hdc3020\_Hal\_MeasurementModeType}{Hdc3020\_Hal\_MeasurementModeType}}
+{\footnotesize\ttfamily \label{group__HDC3020__HAL_ga959e683632b152f8b3ae514d28bf4878} 
+enum \mbox{\hyperlink{group__HDC3020__HAL_ga959e683632b152f8b3ae514d28bf4878}{Hdc3020\+\_\+\+Hal\+\_\+\+Measurement\+Mode\+Type}}}
+
+
+
+HDC3020 measurement modes. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HDC3020\_HAL\_MODE\_TRIGGER\_ON\_DEMAND@{HDC3020\_HAL\_MODE\_TRIGGER\_ON\_DEMAND}!HDC3020 HAL API@{HDC3020 HAL API}}\index{HDC3020 HAL API@{HDC3020 HAL API}!HDC3020\_HAL\_MODE\_TRIGGER\_ON\_DEMAND@{HDC3020\_HAL\_MODE\_TRIGGER\_ON\_DEMAND}}}\Hypertarget{group__HDC3020__HAL_gga959e683632b152f8b3ae514d28bf4878a9ed14ed5d64f0a3c6282d8d1c25e0f55}\label{group__HDC3020__HAL_gga959e683632b152f8b3ae514d28bf4878a9ed14ed5d64f0a3c6282d8d1c25e0f55} 
+HDC3020\+\_\+\+HAL\+\_\+\+MODE\+\_\+\+TRIGGER\+\_\+\+ON\+\_\+\+DEMAND&Single measurement on command \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HDC3020\_HAL\_MODE\_AUTO\_MEASUREMENT@{HDC3020\_HAL\_MODE\_AUTO\_MEASUREMENT}!HDC3020 HAL API@{HDC3020 HAL API}}\index{HDC3020 HAL API@{HDC3020 HAL API}!HDC3020\_HAL\_MODE\_AUTO\_MEASUREMENT@{HDC3020\_HAL\_MODE\_AUTO\_MEASUREMENT}}}\Hypertarget{group__HDC3020__HAL_gga959e683632b152f8b3ae514d28bf4878a1a086530c52f9521af60e758983a20b6}\label{group__HDC3020__HAL_gga959e683632b152f8b3ae514d28bf4878a1a086530c52f9521af60e758983a20b6} 
+HDC3020\+\_\+\+HAL\+\_\+\+MODE\+\_\+\+AUTO\+\_\+\+MEASUREMENT&Continuous measurements at specified rate \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__HDC3020__HAL_gadd6bb4cc44098bac1078aa517a3497d3}\index{HDC3020 HAL API@{HDC3020 HAL API}!Hdc3020\_Hal\_MeasurementRateType@{Hdc3020\_Hal\_MeasurementRateType}}
+\index{Hdc3020\_Hal\_MeasurementRateType@{Hdc3020\_Hal\_MeasurementRateType}!HDC3020 HAL API@{HDC3020 HAL API}}
+\doxysubsubsubsubsection{\texorpdfstring{Hdc3020\_Hal\_MeasurementRateType}{Hdc3020\_Hal\_MeasurementRateType}}
+{\footnotesize\ttfamily \label{group__HDC3020__HAL_gadd6bb4cc44098bac1078aa517a3497d3} 
+enum \mbox{\hyperlink{group__HDC3020__HAL_gadd6bb4cc44098bac1078aa517a3497d3}{Hdc3020\+\_\+\+Hal\+\_\+\+Measurement\+Rate\+Type}}}
+
+
+
+HDC3020 measurement rates for auto measurement mode. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HDC3020\_HAL\_RATE\_0\_5HZ@{HDC3020\_HAL\_RATE\_0\_5HZ}!HDC3020 HAL API@{HDC3020 HAL API}}\index{HDC3020 HAL API@{HDC3020 HAL API}!HDC3020\_HAL\_RATE\_0\_5HZ@{HDC3020\_HAL\_RATE\_0\_5HZ}}}\Hypertarget{group__HDC3020__HAL_ggadd6bb4cc44098bac1078aa517a3497d3aba27919851fb6421781ad0add1d84ff8}\label{group__HDC3020__HAL_ggadd6bb4cc44098bac1078aa517a3497d3aba27919851fb6421781ad0add1d84ff8} 
+HDC3020\+\_\+\+HAL\+\_\+\+RATE\+\_\+0\+\_\+5\+HZ&0.\+5 measurements per second \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HDC3020\_HAL\_RATE\_1HZ@{HDC3020\_HAL\_RATE\_1HZ}!HDC3020 HAL API@{HDC3020 HAL API}}\index{HDC3020 HAL API@{HDC3020 HAL API}!HDC3020\_HAL\_RATE\_1HZ@{HDC3020\_HAL\_RATE\_1HZ}}}\Hypertarget{group__HDC3020__HAL_ggadd6bb4cc44098bac1078aa517a3497d3a9cce8afe1f62a4a755f2f1e59a67c928}\label{group__HDC3020__HAL_ggadd6bb4cc44098bac1078aa517a3497d3a9cce8afe1f62a4a755f2f1e59a67c928} 
+HDC3020\+\_\+\+HAL\+\_\+\+RATE\+\_\+1\+HZ&1 measurement per second \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HDC3020\_HAL\_RATE\_2HZ@{HDC3020\_HAL\_RATE\_2HZ}!HDC3020 HAL API@{HDC3020 HAL API}}\index{HDC3020 HAL API@{HDC3020 HAL API}!HDC3020\_HAL\_RATE\_2HZ@{HDC3020\_HAL\_RATE\_2HZ}}}\Hypertarget{group__HDC3020__HAL_ggadd6bb4cc44098bac1078aa517a3497d3a3bc4bede9da9f1c49a198240d014bdbd}\label{group__HDC3020__HAL_ggadd6bb4cc44098bac1078aa517a3497d3a3bc4bede9da9f1c49a198240d014bdbd} 
+HDC3020\+\_\+\+HAL\+\_\+\+RATE\+\_\+2\+HZ&2 measurements per second \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HDC3020\_HAL\_RATE\_4HZ@{HDC3020\_HAL\_RATE\_4HZ}!HDC3020 HAL API@{HDC3020 HAL API}}\index{HDC3020 HAL API@{HDC3020 HAL API}!HDC3020\_HAL\_RATE\_4HZ@{HDC3020\_HAL\_RATE\_4HZ}}}\Hypertarget{group__HDC3020__HAL_ggadd6bb4cc44098bac1078aa517a3497d3a1c4cf67804e30ab0af6aad4205a0eaec}\label{group__HDC3020__HAL_ggadd6bb4cc44098bac1078aa517a3497d3a1c4cf67804e30ab0af6aad4205a0eaec} 
+HDC3020\+\_\+\+HAL\+\_\+\+RATE\+\_\+4\+HZ&4 measurements per second \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HDC3020\_HAL\_RATE\_10HZ@{HDC3020\_HAL\_RATE\_10HZ}!HDC3020 HAL API@{HDC3020 HAL API}}\index{HDC3020 HAL API@{HDC3020 HAL API}!HDC3020\_HAL\_RATE\_10HZ@{HDC3020\_HAL\_RATE\_10HZ}}}\Hypertarget{group__HDC3020__HAL_ggadd6bb4cc44098bac1078aa517a3497d3a28cbbf0ea3a84bd22d80fe28ea003449}\label{group__HDC3020__HAL_ggadd6bb4cc44098bac1078aa517a3497d3a28cbbf0ea3a84bd22d80fe28ea003449} 
+HDC3020\+\_\+\+HAL\+\_\+\+RATE\+\_\+10\+HZ&10 measurements per second \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__HDC3020__HAL_ga2f693d240a6879a6f4ee96f5f507f274}\index{HDC3020 HAL API@{HDC3020 HAL API}!Hdc3020\_Hal\_SensorType@{Hdc3020\_Hal\_SensorType}}
+\index{Hdc3020\_Hal\_SensorType@{Hdc3020\_Hal\_SensorType}!HDC3020 HAL API@{HDC3020 HAL API}}
+\doxysubsubsubsubsection{\texorpdfstring{Hdc3020\_Hal\_SensorType}{Hdc3020\_Hal\_SensorType}}
+{\footnotesize\ttfamily \label{group__HDC3020__HAL_ga2f693d240a6879a6f4ee96f5f507f274} 
+enum \mbox{\hyperlink{group__HDC3020__HAL_ga2f693d240a6879a6f4ee96f5f507f274}{Hdc3020\+\_\+\+Hal\+\_\+\+Sensor\+Type}}}
+
+
+
+HDC3020 sensor type selection. 
+
+Specifies which sensor(s) to read data from. \begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HDC3020\_HAL\_SENSOR\_BOTH@{HDC3020\_HAL\_SENSOR\_BOTH}!HDC3020 HAL API@{HDC3020 HAL API}}\index{HDC3020 HAL API@{HDC3020 HAL API}!HDC3020\_HAL\_SENSOR\_BOTH@{HDC3020\_HAL\_SENSOR\_BOTH}}}\Hypertarget{group__HDC3020__HAL_gga2f693d240a6879a6f4ee96f5f507f274a493d3754a1046fd034e5e773c53ead83}\label{group__HDC3020__HAL_gga2f693d240a6879a6f4ee96f5f507f274a493d3754a1046fd034e5e773c53ead83} 
+HDC3020\+\_\+\+HAL\+\_\+\+SENSOR\+\_\+\+BOTH&Both temperature and humidity sensors \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HDC3020\_HAL\_SENSOR\_TEMPERATURE@{HDC3020\_HAL\_SENSOR\_TEMPERATURE}!HDC3020 HAL API@{HDC3020 HAL API}}\index{HDC3020 HAL API@{HDC3020 HAL API}!HDC3020\_HAL\_SENSOR\_TEMPERATURE@{HDC3020\_HAL\_SENSOR\_TEMPERATURE}}}\Hypertarget{group__HDC3020__HAL_gga2f693d240a6879a6f4ee96f5f507f274a6eb0d59be0ba634237a5a9947dc10f8f}\label{group__HDC3020__HAL_gga2f693d240a6879a6f4ee96f5f507f274a6eb0d59be0ba634237a5a9947dc10f8f} 
+HDC3020\+\_\+\+HAL\+\_\+\+SENSOR\+\_\+\+TEMPERATURE&Temperature sensor only \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HDC3020\_HAL\_SENSOR\_HUMIDITY@{HDC3020\_HAL\_SENSOR\_HUMIDITY}!HDC3020 HAL API@{HDC3020 HAL API}}\index{HDC3020 HAL API@{HDC3020 HAL API}!HDC3020\_HAL\_SENSOR\_HUMIDITY@{HDC3020\_HAL\_SENSOR\_HUMIDITY}}}\Hypertarget{group__HDC3020__HAL_gga2f693d240a6879a6f4ee96f5f507f274a3b540c2afbd5cda6a2745fa64b44542b}\label{group__HDC3020__HAL_gga2f693d240a6879a6f4ee96f5f507f274a3b540c2afbd5cda6a2745fa64b44542b} 
+HDC3020\+\_\+\+HAL\+\_\+\+SENSOR\+\_\+\+HUMIDITY&Humidity sensor only \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsubsubsection{Function Documentation}
+\Hypertarget{group__HDC3020__HAL_ga8245de1ec80bf0842811da8697419659}\index{HDC3020 HAL API@{HDC3020 HAL API}!Hdc3020\_Hal\_AwaitDataReady@{Hdc3020\_Hal\_AwaitDataReady}}
+\index{Hdc3020\_Hal\_AwaitDataReady@{Hdc3020\_Hal\_AwaitDataReady}!HDC3020 HAL API@{HDC3020 HAL API}}
+\doxysubsubsubsubsection{\texorpdfstring{Hdc3020\_Hal\_AwaitDataReady()}{Hdc3020\_Hal\_AwaitDataReady()}}
+{\footnotesize\ttfamily \label{group__HDC3020__HAL_ga8245de1ec80bf0842811da8697419659} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} Hdc3020\+\_\+\+Hal\+\_\+\+Await\+Data\+Ready (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Wait for measurement conversion to complete. 
+
+Delays for the conversion time corresponding to the currently configured low power mode.
+
+\begin{DoxyReturn}{Returns}
+HDC3020\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE on success 
+\end{DoxyReturn}
+\Hypertarget{group__HDC3020__HAL_gaa170de170902f0ce5cc01f0f981ff56a}\index{HDC3020 HAL API@{HDC3020 HAL API}!Hdc3020\_Hal\_CalculateCrc@{Hdc3020\_Hal\_CalculateCrc}}
+\index{Hdc3020\_Hal\_CalculateCrc@{Hdc3020\_Hal\_CalculateCrc}!HDC3020 HAL API@{HDC3020 HAL API}}
+\doxysubsubsubsubsection{\texorpdfstring{Hdc3020\_Hal\_CalculateCrc()}{Hdc3020\_Hal\_CalculateCrc()}}
+{\footnotesize\ttfamily \label{group__HDC3020__HAL_gaa170de170902f0ce5cc01f0f981ff56a} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}} Hdc3020\+\_\+\+Hal\+\_\+\+Calculate\+Crc (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}} \texorpdfstring{$\ast$}{*}}]{data\+Ptr}{, }\item[{\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}}]{length}{}\end{DoxyParamCaption})}
+
+
+
+Calculate CRC-\/8 checksum for HDC3020 communication. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em data\+Ptr} & Pointer to data bytes \\
+\hline
+\mbox{\texttt{ in}}  & {\em length} & Number of bytes\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Calculated CRC value 
+\end{DoxyReturn}
+\Hypertarget{group__HDC3020__HAL_gaca4085220971c3b2830eb7a4ec1cd1f4}\index{HDC3020 HAL API@{HDC3020 HAL API}!Hdc3020\_Hal\_DelayMs@{Hdc3020\_Hal\_DelayMs}}
+\index{Hdc3020\_Hal\_DelayMs@{Hdc3020\_Hal\_DelayMs}!HDC3020 HAL API@{HDC3020 HAL API}}
+\doxysubsubsubsubsection{\texorpdfstring{Hdc3020\_Hal\_DelayMs()}{Hdc3020\_Hal\_DelayMs()}}
+{\footnotesize\ttfamily \label{group__HDC3020__HAL_gaca4085220971c3b2830eb7a4ec1cd1f4} 
+void Hdc3020\+\_\+\+Hal\+\_\+\+Delay\+Ms (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}}]{delay\+Ms}{}\end{DoxyParamCaption})}
+
+
+
+Millisecond delay. 
+
+Weak function that can be overridden for RTOS integration. Default implementation uses TIDA010997\+\_\+\+HAL\+\_\+\+CFG\+\_\+\+DELAY\+\_\+\+MS().
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em delay\+Ms} & Delay duration in milliseconds \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__HDC3020__HAL_ga66ea07c70a8c3620fef1827878191d82}\index{HDC3020 HAL API@{HDC3020 HAL API}!Hdc3020\_Hal\_GetData@{Hdc3020\_Hal\_GetData}}
+\index{Hdc3020\_Hal\_GetData@{Hdc3020\_Hal\_GetData}!HDC3020 HAL API@{HDC3020 HAL API}}
+\doxysubsubsubsubsection{\texorpdfstring{Hdc3020\_Hal\_GetData()}{Hdc3020\_Hal\_GetData()}}
+{\footnotesize\ttfamily \label{group__HDC3020__HAL_ga66ea07c70a8c3620fef1827878191d82} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} Hdc3020\+\_\+\+Hal\+\_\+\+Get\+Data (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structHdc3020__Hal__DataType}{Hdc3020\+\_\+\+Hal\+\_\+\+Data\+Type}} \texorpdfstring{$\ast$}{*}}]{data\+Ptr}{, }\item[{\mbox{\hyperlink{group__HDC3020__HAL_ga2f693d240a6879a6f4ee96f5f507f274}{Hdc3020\+\_\+\+Hal\+\_\+\+Sensor\+Type}}}]{sensor\+Type}{}\end{DoxyParamCaption})}
+
+
+
+Get data from the selected sensor(s) 
+
+In trigger-\/on-\/demand mode, this function will trigger a measurement and wait for conversion before reading data. In auto measurement mode, it reads the latest available measurement.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ out}}  & {\em data\+Ptr} & Pointer to data structure to store the readings \\
+\hline
+\mbox{\texttt{ in}}  & {\em sensor\+Type} & Which sensor to read (temperature, humidity, or both)\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+HDC3020\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE on success, non-\/zero error code on failure 
+\end{DoxyReturn}
+\Hypertarget{group__HDC3020__HAL_gaa9ab240b8300399c8a0c9ee5e417ad1c}\index{HDC3020 HAL API@{HDC3020 HAL API}!Hdc3020\_Hal\_Init@{Hdc3020\_Hal\_Init}}
+\index{Hdc3020\_Hal\_Init@{Hdc3020\_Hal\_Init}!HDC3020 HAL API@{HDC3020 HAL API}}
+\doxysubsubsubsubsection{\texorpdfstring{Hdc3020\_Hal\_Init()}{Hdc3020\_Hal\_Init()}}
+{\footnotesize\ttfamily \label{group__HDC3020__HAL_gaa9ab240b8300399c8a0c9ee5e417ad1c} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} Hdc3020\+\_\+\+Hal\+\_\+\+Init (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structHdc3020__Hal__InitParamsType}{Hdc3020\+\_\+\+Hal\+\_\+\+Init\+Params\+Type}} \texorpdfstring{$\ast$}{*}}]{params\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Initialize the HDC3020 sensor. 
+
+Stores the configuration, performs a soft reset, and sets the measurement mode.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em params\+Ptr} & Pointer to initialization parameters\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+HDC3020\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE on success, non-\/zero error code on failure 
+\end{DoxyReturn}
+\Hypertarget{group__HDC3020__HAL_gaa1573cf4728b7b79ebf7d39ac476976c}\index{HDC3020 HAL API@{HDC3020 HAL API}!Hdc3020\_Hal\_Reset@{Hdc3020\_Hal\_Reset}}
+\index{Hdc3020\_Hal\_Reset@{Hdc3020\_Hal\_Reset}!HDC3020 HAL API@{HDC3020 HAL API}}
+\doxysubsubsubsubsection{\texorpdfstring{Hdc3020\_Hal\_Reset()}{Hdc3020\_Hal\_Reset()}}
+{\footnotesize\ttfamily \label{group__HDC3020__HAL_gaa1573cf4728b7b79ebf7d39ac476976c} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} Hdc3020\+\_\+\+Hal\+\_\+\+Reset (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Perform a soft reset of the HDC3020 sensor. 
+
+\begin{DoxyReturn}{Returns}
+HDC3020\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE on success, non-\/zero error code on failure 
+\end{DoxyReturn}
+\Hypertarget{group__HDC3020__HAL_ga89693f98578b09600511a1dc057bf68a}\index{HDC3020 HAL API@{HDC3020 HAL API}!Hdc3020\_Hal\_SetMode@{Hdc3020\_Hal\_SetMode}}
+\index{Hdc3020\_Hal\_SetMode@{Hdc3020\_Hal\_SetMode}!HDC3020 HAL API@{HDC3020 HAL API}}
+\doxysubsubsubsubsection{\texorpdfstring{Hdc3020\_Hal\_SetMode()}{Hdc3020\_Hal\_SetMode()}}
+{\footnotesize\ttfamily \label{group__HDC3020__HAL_ga89693f98578b09600511a1dc057bf68a} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} Hdc3020\+\_\+\+Hal\+\_\+\+Set\+Mode (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__HDC3020__HAL_ga959e683632b152f8b3ae514d28bf4878}{Hdc3020\+\_\+\+Hal\+\_\+\+Measurement\+Mode\+Type}}}]{mode}{, }\item[{\mbox{\hyperlink{group__HDC3020__HAL_gae66289e64a7f7cf883bad3eb76549cf1}{Hdc3020\+\_\+\+Hal\+\_\+\+Low\+Power\+Mode\+Type}}}]{low\+Power\+Mode}{, }\item[{\mbox{\hyperlink{group__HDC3020__HAL_gadd6bb4cc44098bac1078aa517a3497d3}{Hdc3020\+\_\+\+Hal\+\_\+\+Measurement\+Rate\+Type}}}]{rate}{}\end{DoxyParamCaption})}
+
+
+
+Set measurement mode for HDC3020. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em mode} & Measurement mode (trigger-\/on-\/demand or auto) \\
+\hline
+\mbox{\texttt{ in}}  & {\em low\+Power\+Mode} & Low power mode setting \\
+\hline
+\mbox{\texttt{ in}}  & {\em rate} & Measurement rate (only used in auto mode)\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+HDC3020\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE on success, non-\/zero error code on failure 
+\end{DoxyReturn}
+\Hypertarget{group__HDC3020__HAL_ga49e2cff5bae016d754189eef3d902bca}\index{HDC3020 HAL API@{HDC3020 HAL API}!Hdc3020\_Hal\_SignalTransferComplete@{Hdc3020\_Hal\_SignalTransferComplete}}
+\index{Hdc3020\_Hal\_SignalTransferComplete@{Hdc3020\_Hal\_SignalTransferComplete}!HDC3020 HAL API@{HDC3020 HAL API}}
+\doxysubsubsubsubsection{\texorpdfstring{Hdc3020\_Hal\_SignalTransferComplete()}{Hdc3020\_Hal\_SignalTransferComplete()}}
+{\footnotesize\ttfamily \label{group__HDC3020__HAL_ga49e2cff5bae016d754189eef3d902bca} 
+void Hdc3020\+\_\+\+Hal\+\_\+\+Signal\+Transfer\+Complete (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}}]{error\+Mask}{}\end{DoxyParamCaption})}
+
+
+
+Signal that an I2C transfer has completed. 
+
+Weak function that can be overridden for RTOS integration. Called from the I2C transfer complete or error callback.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em error\+Mask} & Error bit mask (0 = no error) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__HDC3020__HAL_ga165b4ba66d2c8859743d802441463593}\index{HDC3020 HAL API@{HDC3020 HAL API}!Hdc3020\_Hal\_TriggerMeasurement@{Hdc3020\_Hal\_TriggerMeasurement}}
+\index{Hdc3020\_Hal\_TriggerMeasurement@{Hdc3020\_Hal\_TriggerMeasurement}!HDC3020 HAL API@{HDC3020 HAL API}}
+\doxysubsubsubsubsection{\texorpdfstring{Hdc3020\_Hal\_TriggerMeasurement()}{Hdc3020\_Hal\_TriggerMeasurement()}}
+{\footnotesize\ttfamily \label{group__HDC3020__HAL_ga165b4ba66d2c8859743d802441463593} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} Hdc3020\+\_\+\+Hal\+\_\+\+Trigger\+Measurement (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__HDC3020__HAL_gae66289e64a7f7cf883bad3eb76549cf1}{Hdc3020\+\_\+\+Hal\+\_\+\+Low\+Power\+Mode\+Type}}}]{low\+Power\+Mode}{}\end{DoxyParamCaption})}
+
+
+
+Trigger a single measurement. 
+
+If in auto measurement mode, this function will exit auto mode first. After triggering, the caller should wait for conversion to complete before reading data.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em low\+Power\+Mode} & Low power mode to use for the measurement\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+HDC3020\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE on success, non-\/zero error code on failure 
+\end{DoxyReturn}
+\Hypertarget{group__HDC3020__HAL_ga1e204596e1c51a903bda9603b6545ae2}\index{HDC3020 HAL API@{HDC3020 HAL API}!Hdc3020\_Hal\_WaitForTransferComplete@{Hdc3020\_Hal\_WaitForTransferComplete}}
+\index{Hdc3020\_Hal\_WaitForTransferComplete@{Hdc3020\_Hal\_WaitForTransferComplete}!HDC3020 HAL API@{HDC3020 HAL API}}
+\doxysubsubsubsubsection{\texorpdfstring{Hdc3020\_Hal\_WaitForTransferComplete()}{Hdc3020\_Hal\_WaitForTransferComplete()}}
+{\footnotesize\ttfamily \label{group__HDC3020__HAL_ga1e204596e1c51a903bda9603b6545ae2} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} Hdc3020\+\_\+\+Hal\+\_\+\+Wait\+For\+Transfer\+Complete (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}}]{timeout\+Ms}{}\end{DoxyParamCaption})}
+
+
+
+Wait for I2C transfer to complete. 
+
+Weak function that can be overridden for RTOS integration. Default implementation busy-\/waits with 1ms polling interval.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em timeout\+Ms} & Timeout in milliseconds\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+HDC3020\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE on success, non-\/zero error code on failure 
+\end{DoxyReturn}

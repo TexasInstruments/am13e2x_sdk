@@ -1,0 +1,1456 @@
+\doxysubsection{Driverlib ECAP API}
+\hypertarget{group__DL__ECAP__AM13E230X}{}\label{group__DL__ECAP__AM13E230X}\index{Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structDL__ECAP__ApwmModeConfig}{DL\+\_\+\+ECAP\+\_\+\+Apwm\+Mode\+Config}}
+\begin{DoxyCompactList}\small\item\em ECAP APWM mode configuration structure. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structDL__ECAP__CaptureModeConfig}{DL\+\_\+\+ECAP\+\_\+\+Capture\+Mode\+Config}}
+\begin{DoxyCompactList}\small\item\em ECAP capture mode configuration structure. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structDL__ECAP__SyncConfig}{DL\+\_\+\+ECAP\+\_\+\+Sync\+Config}}
+\begin{DoxyCompactList}\small\item\em ECAP sync configuration structure. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structDL__ECAP__InterruptsConfig}{DL\+\_\+\+ECAP\+\_\+\+Interrupts\+Config}}
+\begin{DoxyCompactList}\small\item\em ECAP interrupt configuration structure. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structDL__ECAP__Config}{DL\+\_\+\+ECAP\+\_\+\+Config}}
+\begin{DoxyCompactList}\small\item\em ECAP configuration structure. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__DL__ECAP__AM13E230X_gacc99dd64de6e3296597c2439f6b97f43}\label{group__DL__ECAP__AM13E230X_gacc99dd64de6e3296597c2439f6b97f43} 
+\#define {\bfseries DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+COUNT}~(50U)
+\begin{DoxyCompactList}\small\item\em Number of valid \doxylink{group__DL__ECAP__AM13E230X_gac41e1159877ad357c812fb01778c7898}{DL\+\_\+\+ECAP\+\_\+\+INPUT} enum values. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gab287bb3d35760eb2bdaa31993a4f8816}{DL\+\_\+\+ECAP\+\_\+\+EMULATION\+\_\+\+MODE}} \{ \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggab287bb3d35760eb2bdaa31993a4f8816a1349d6aab9deefb2e5c83c4b408a27fc}{DL\+\_\+\+ECAP\+\_\+\+EMULATION\+\_\+\+STOP}} = 0x0U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggab287bb3d35760eb2bdaa31993a4f8816a6cb7832c51e13e92249ce25d87794315}{DL\+\_\+\+ECAP\+\_\+\+EMULATION\+\_\+\+RUN\+\_\+\+TO\+\_\+\+ZERO}} = 0x1U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggab287bb3d35760eb2bdaa31993a4f8816afb15a41fbdd715f110741de9b2d3a369}{DL\+\_\+\+ECAP\+\_\+\+EMULATION\+\_\+\+FREE\+\_\+\+RUN}} = 0x2U
+ \}
+\begin{DoxyCompactList}\small\item\em ECAP emulation modes. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaa7f6f88b81bda199d01c1708159b876d}{DL\+\_\+\+ECAP\+\_\+\+CAPTURE\+\_\+\+MODE}} \{ \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggaa7f6f88b81bda199d01c1708159b876da5b1da0f0cfb5b327cadd45042333dd11}{DL\+\_\+\+ECAP\+\_\+\+CONTINUOUS\+\_\+\+CAPTURE\+\_\+\+MODE}} = 0U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggaa7f6f88b81bda199d01c1708159b876dafa729c2409263789a7f1cbbd18522b5e}{DL\+\_\+\+ECAP\+\_\+\+ONE\+\_\+\+SHOT\+\_\+\+CAPTURE\+\_\+\+MODE}} = 1U
+ \}
+\begin{DoxyCompactList}\small\item\em ECAP capture modes. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d}{DL\+\_\+\+ECAP\+\_\+\+EVENT}} \{ \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac0c9d3d433155977d9b4a9029a4d785daa9b421006aa21d6fbf151f39562d3d8a}{DL\+\_\+\+ECAP\+\_\+\+EVENT\+\_\+1}} = 0U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac0c9d3d433155977d9b4a9029a4d785da5a98f1f91b1499524b584308be2f4baf}{DL\+\_\+\+ECAP\+\_\+\+EVENT\+\_\+2}} = 1U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac0c9d3d433155977d9b4a9029a4d785da3bd29b85b17d2e11af14ea6491aa5566}{DL\+\_\+\+ECAP\+\_\+\+EVENT\+\_\+3}} = 2U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac0c9d3d433155977d9b4a9029a4d785da1228174dd803e88a1ffe3f06424c8661}{DL\+\_\+\+ECAP\+\_\+\+EVENT\+\_\+4}} = 3U
+ \}
+\begin{DoxyCompactList}\small\item\em ECAP event numbers. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gae8f711dc70a3bd352c8877f256a7b02e}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+OUT\+\_\+\+MODE}} \{ \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggae8f711dc70a3bd352c8877f256a7b02ea7cdfae22763f892aa7e077537e545f15}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+OUT\+\_\+\+SYNCI}} = 0U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggae8f711dc70a3bd352c8877f256a7b02ea5ce177a86b500662d32f5846961d6d3d}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+OUT\+\_\+\+COUNTER\+\_\+\+PRD}} = 1U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggae8f711dc70a3bd352c8877f256a7b02ea0773297f0c83ec22498548582c130e57}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+OUT\+\_\+\+DISABLED}} = 2U
+ \}
+\begin{DoxyCompactList}\small\item\em ECAP sync out mode. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga31ea2f740a0e447a54d1b25c8ae047b3}{DL\+\_\+\+ECAP\+\_\+\+APWM\+\_\+\+POLARITY}} \{ \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gga31ea2f740a0e447a54d1b25c8ae047b3a3152a79f305f1aeb5612f32d2b80d9da}{DL\+\_\+\+ECAP\+\_\+\+APWM\+\_\+\+ACTIVE\+\_\+\+HIGH}} = 0U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gga31ea2f740a0e447a54d1b25c8ae047b3ae4b18e9c3058b2286e3090e0ebd739fd}{DL\+\_\+\+ECAP\+\_\+\+APWM\+\_\+\+ACTIVE\+\_\+\+LOW}} = 1U
+ \}
+\begin{DoxyCompactList}\small\item\em ECAP APWM polarity. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaf8b52a341dc93a4dcab0f0357cfa6ff7}{DL\+\_\+\+ECAP\+\_\+\+EVENT\+\_\+\+POLARITY}} \{ \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggaf8b52a341dc93a4dcab0f0357cfa6ff7a4b01a4ba35a7364143abd25ee958d250}{DL\+\_\+\+ECAP\+\_\+\+EVENT\+\_\+\+RISING\+\_\+\+EDGE}} = 0U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggaf8b52a341dc93a4dcab0f0357cfa6ff7a84d2874d08cbb5e7d939ed76d75dc9ee}{DL\+\_\+\+ECAP\+\_\+\+EVENT\+\_\+\+FALLING\+\_\+\+EDGE}} = 1U
+ \}
+\begin{DoxyCompactList}\small\item\em ECAP event polarity. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac41e1159877ad357c812fb01778c7898}{DL\+\_\+\+ECAP\+\_\+\+INPUT}} \{ \newline
+\mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a0477e19ae9df953026b494515f95a710}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR1}} = 0U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a7fd0798b71b8b692c13023f90284ea82}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR2}} = 1U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a6bbacf39a9bd2cbddc896e2ced42398e}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR3}} = 2U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a8d49a469e7850a827f1a1e39cdb055eb}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR4}} = 3U
+, \newline
+\mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898af12478301efdb71dc7efe4cdf343733d}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR5}} = 4U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a212707e512b150173fbd22075d71f6f9}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR6}} = 5U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a41e6c149ac7d966d64e052b665559d4d}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR7}} = 6U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a5c11594231705a5c70089985577335e2}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR8}} = 7U
+, \newline
+\mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a54d75b473d0a4cfc7e25c71c2c05ef33}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR9}} = 8U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ad42218ea440f7645234de1130a683cb5}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR10}} = 9U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a25cc2414b84cc73c0db96d37f222946b}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR11}} = 10U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a2fd83797ea8be29608a8fd4568af61bc}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR12}} = 11U
+, \newline
+\mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ad965eb45197bfba87eba105b56226f66}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR13}} = 12U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ae1572b037944bed4f1dcbe5eac021137}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR14}} = 13U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898aafd71d32e41f822a4d86d89523959059}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR15}} = 14U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a62c7450f624fffbb9c12853c8ed65450}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR16}} = 15U
+, \newline
+\mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ad109a0c200834d0c7a39fd74ad8cfc31}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+MCAN\+\_\+\+INT0}} = 16U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ac54e87dcc203dad679ee34224277493d}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+OUTPUTXBAR1}} = 17U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a26bc1f3cd006841678ddfb80ad082455}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+OUTPUTXBAR2}} = 18U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a8b210242eb657107c4fa378420f89f29}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+OUTPUTXBAR3}} = 19U
+, \newline
+\mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ac6efd2b660307f53ee0ecd35ccd6a004}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+OUTPUTXBAR4}} = 20U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ae272b006bf19828a07f7ae8dd0c98828}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+OUTPUTXBAR5}} = 21U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a90785e0082ce4ff4d7206e4973cba121}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+OUTPUTXBAR6}} = 22U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ab25f41ec548823508c61638df20b7f3b}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+OUTPUTXBAR7}} = 23U
+, \newline
+\mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a1a0c2661c4a92dc72a04980cd03afc9a}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+OUTPUTXBAR8}} = 24U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a46fb09fc2957ab25234cc8b39581dd3e}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC0\+\_\+\+EVT1}} = 29U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a5de5cbeb92fbb1f4eea0df1c8e42da81}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC0\+\_\+\+EVT2}} = 30U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898aec8a6a1941a0e9e412507410f9568b1b}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC0\+\_\+\+EVT3}} = 31U
+, \newline
+\mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a6102b45879a6de7211499abae4afb7b3}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC0\+\_\+\+EVT4}} = 32U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a6b830e03b9b8bd8701f9a869e58da21e}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC1\+\_\+\+EVT1}} = 33U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898af64111c6129d894bdec906ee2d41edd1}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC1\+\_\+\+EVT2}} = 34U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a01c278c58016026a8c8b952589561bfd}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC1\+\_\+\+EVT3}} = 35U
+, \newline
+\mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a6d3cbfdaefc96f0ac7b4886893542dd7}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC1\+\_\+\+EVT4}} = 36U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ab17e957b6a0cca3a3a2a601261272b4e}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC2\+\_\+\+EVT1}} = 37U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a240ffa95b8a2d4b540ee1c0e19773c10}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC2\+\_\+\+EVT2}} = 38U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898abdb04df39fb023402c1287e2b98f2ce7}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC2\+\_\+\+EVT3}} = 39U
+, \newline
+\mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a65d9e2dc8b1f22d9f5be0de5827a51c4}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC2\+\_\+\+EVT4}} = 40U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a30b05678f55905f74c904522925a0266}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS0\+\_\+\+CTRIPL}} = 41U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898af400862492df11ad4787ad5fcc1e60bd}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS1\+\_\+\+CTRIPL}} = 42U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ab05050d346af5630356b6560b4ea61b8}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS2\+\_\+\+CTRIPL}} = 43U
+, \newline
+\mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a45a992be93baf6de603119781b75b79c}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS3\+\_\+\+CTRIPL}} = 44U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898acad57927e874b2fd00449c8f65956003}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS0\+\_\+\+CTRIPH}} = 45U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a2067c30f9fa4a9f13456165a820888d9}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS1\+\_\+\+CTRIPH}} = 46U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ae0d58e6da22ea41db57c303c000ae40c}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS2\+\_\+\+CTRIPH}} = 47U
+, \newline
+\mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a2c28dfddc0a335b1b9fc12de6a7e7d9d}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS3\+\_\+\+CTRIPH}} = 48U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a2b7f94753ebfdf1dde5a2d3fc10c8c41}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS0\+\_\+\+CTRIPH\+\_\+\+OR\+\_\+\+CTRIPL}} = 49U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a6d9bf11c2c21dcd5914dff98adbd933f}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS1\+\_\+\+CTRIPH\+\_\+\+OR\+\_\+\+CTRIPL}} = 50U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ab38d37f293fac63f08838fd8a30cdb82}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS2\+\_\+\+CTRIPH\+\_\+\+OR\+\_\+\+CTRIPL}} = 51U
+, \newline
+\mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ad72083ee3c248d656a54308c8f5ea97e}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS3\+\_\+\+CTRIPH\+\_\+\+OR\+\_\+\+CTRIPL}} = 52U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a2054a0c3a9fd48a4588f81841417bf54}{DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBARX}} = 53U
+ \}
+\begin{DoxyCompactList}\small\item\em ECAP input capture signal sources. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaed36a92ad00e1aecbf06f516fa953961}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC}} \{ \newline
+\mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a44dc4c29d3afbb0cb1cc61c351d2cc74}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+DISABLE}} = 0U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961af6f6d1315b16486d27fa125f762029a5}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+INPUTXBAR5}} = 1U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a3a6ff87f2a4e5a0dc1df9d84422916d4}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+INPUTXBAR6}} = 2U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a55ba9cdb8933280391f04a4e0270a42d}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+ECAP0\+\_\+\+SYNCOUT}} = 3U
+, \newline
+\mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a34d6e685064a5eebf9258fb6d2579f3b}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+ECAP1\+\_\+\+SYNCOUT}} = 4U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a0eec75b6da8d78c3160a461137f17b96}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+PWM0\+\_\+\+SYNCOUT}} = 5U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a7ace9eec1649e4731ddc05b3669aaf46}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+PWM1\+\_\+\+SYNCOUT}} = 6U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961ad1edd899559b71518b2ab1482dc2d589}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+PWM2\+\_\+\+SYNCOUT}} = 7U
+, \newline
+\mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a38f3b66a6fc69992a94761ec2c020b33}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+PWM3\+\_\+\+SYNCOUT}} = 8U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a530e11ecd3c9b98e6a41d6cf7f9fdc70}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+PWM4\+\_\+\+SYNCOUT}} = 9U
+ \}
+\begin{DoxyCompactList}\small\item\em ECAP sync-\/in pulse sources. \end{DoxyCompactList}\item 
+enum \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga9d35f34cb2c08b6e372822ba4c00f5b0}{DL\+\_\+\+ECAP\+\_\+\+OPERATING\+\_\+\+MODE}} \{ \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gga9d35f34cb2c08b6e372822ba4c00f5b0a01d99dfef51b3ba7fd2eab98ff69f617}{DL\+\_\+\+ECAP\+\_\+\+OPERATING\+\_\+\+MODE\+\_\+\+CAPTURE}} = 0x0U
+, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gga9d35f34cb2c08b6e372822ba4c00f5b0aaacfba571d74847c222bca37209436b1}{DL\+\_\+\+ECAP\+\_\+\+OPERATING\+\_\+\+MODE\+\_\+\+APWM}} = 0x1U
+ \}
+\begin{DoxyCompactList}\small\item\em ECAP operating modes. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga57cbe965c906cf1340788e680bea997d}{DL\+\_\+\+ECAP\+\_\+set\+Event\+Prescaler}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, uint16\+\_\+t prescaler\+Value)
+\begin{DoxyCompactList}\small\item\em Sets the input prescaler. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga5eb34dd4de8c9750da605052e0ef33a6}{DL\+\_\+\+ECAP\+\_\+set\+Event\+Polarity}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d}{DL\+\_\+\+ECAP\+\_\+\+EVENT}} event, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaf8b52a341dc93a4dcab0f0357cfa6ff7}{DL\+\_\+\+ECAP\+\_\+\+EVENT\+\_\+\+POLARITY}} polarity)
+\begin{DoxyCompactList}\small\item\em Sets the Capture Event polarity. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga2afa445ccac540076210ac7e233d617f}{DL\+\_\+\+ECAP\+\_\+set\+Capture\+Mode}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaa7f6f88b81bda199d01c1708159b876d}{DL\+\_\+\+ECAP\+\_\+\+CAPTURE\+\_\+\+MODE}} mode, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d}{DL\+\_\+\+ECAP\+\_\+\+EVENT}} event)
+\begin{DoxyCompactList}\small\item\em Sets the capture mode. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gab2ffc6e60a4ebd451b8595367bef7a64}{DL\+\_\+\+ECAP\+\_\+re\+Arm}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap)
+\begin{DoxyCompactList}\small\item\em Re-\/arms the e\+CAP module. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga962a456fdf98d09afd5ae246f9c2322f}{DL\+\_\+\+ECAP\+\_\+enable\+Interrupt}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, uint16\+\_\+t int\+Flags)
+\begin{DoxyCompactList}\small\item\em Enables interrupt source. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gafc7806105a780b9264dfefbeca292484}{DL\+\_\+\+ECAP\+\_\+disable\+Interrupt}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, uint16\+\_\+t int\+Flags)
+\begin{DoxyCompactList}\small\item\em Disables interrupt source. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE uint16\+\_\+t \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga0b4a13f0669a5930d4fe4bf0646bdf9f}{DL\+\_\+\+ECAP\+\_\+get\+Interrupt\+Source}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap)
+\begin{DoxyCompactList}\small\item\em Returns the interrupt flag. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE bool \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaa7bc7a86c87d8afc4dbb5c74a63e9636}{DL\+\_\+\+ECAP\+\_\+get\+Global\+Interrupt\+Status}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap)
+\begin{DoxyCompactList}\small\item\em Returns the global interrupt flag status. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga245a9c3a469c32e16301ee22d025dc94}{DL\+\_\+\+ECAP\+\_\+clear\+Interrupt}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, uint16\+\_\+t int\+Flags)
+\begin{DoxyCompactList}\small\item\em Clears interrupt flags. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga16a5a02acb4fa43b1611bf0d5b8bb4c7}{DL\+\_\+\+ECAP\+\_\+clear\+Global\+Interrupt}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap)
+\begin{DoxyCompactList}\small\item\em Clears global interrupt flag. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga3884e5f54462263492df3d4e984974bd}{DL\+\_\+\+ECAP\+\_\+force\+Interrupt}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, uint16\+\_\+t int\+Flags)
+\begin{DoxyCompactList}\small\item\em Forces interrupt flags. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga79db13d33c07e5acef1a25a617c0536a}{DL\+\_\+\+ECAP\+\_\+enable\+Capture\+Mode}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap)
+\begin{DoxyCompactList}\small\item\em Enables capture mode. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga262834e6eddd7b337edd221af33dc244}{DL\+\_\+\+ECAP\+\_\+enable\+APWMMode}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap)
+\begin{DoxyCompactList}\small\item\em Enables APWM mode. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaa4c253f3042623270f0b79d55391ad8b}{DL\+\_\+\+ECAP\+\_\+enable\+Counter\+Reset\+On\+Event}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d}{DL\+\_\+\+ECAP\+\_\+\+EVENT}} event)
+\begin{DoxyCompactList}\small\item\em Enables counter reset on an event. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga2517f7dfce6ed5d398ee1bdeb7616491}{DL\+\_\+\+ECAP\+\_\+disable\+Counter\+Reset\+On\+Event}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d}{DL\+\_\+\+ECAP\+\_\+\+EVENT}} event)
+\begin{DoxyCompactList}\small\item\em Disables counter reset on an event. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gadb538b43f6e24141f502132f4af69728}{DL\+\_\+\+ECAP\+\_\+enable\+Time\+Stamp\+Capture}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap)
+\begin{DoxyCompactList}\small\item\em Enables time stamp count capture. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaa654eedf43adad9fb1843aa621133f58}{DL\+\_\+\+ECAP\+\_\+disable\+Time\+Stamp\+Capture}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap)
+\begin{DoxyCompactList}\small\item\em Disables time stamp count capture. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga2dedbf30de2745c49df4fb971492e24b}{DL\+\_\+\+ECAP\+\_\+set\+Phase\+Shift\+Count}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, uint32\+\_\+t shift\+Count)
+\begin{DoxyCompactList}\small\item\em Sets the counter phase shift value. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga6d5ef172f1d9ea1f6d77d69ff3c56317}{DL\+\_\+\+ECAP\+\_\+set\+Sync\+In\+Pulse\+Source}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaed36a92ad00e1aecbf06f516fa953961}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC}} source)
+\begin{DoxyCompactList}\small\item\em Sets the source for sync-\/in pulse. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga72629780c9d385dbfcda176744b1b788}{DL\+\_\+\+ECAP\+\_\+enable\+Load\+Counter}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap)
+\begin{DoxyCompactList}\small\item\em Enables counter loading with phase shift value. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga6c317485bce8ee092d9aa4c62f2c9582}{DL\+\_\+\+ECAP\+\_\+disable\+Load\+Counter}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap)
+\begin{DoxyCompactList}\small\item\em Disables counter loading with phase shift value. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga7f0183ec070355fa7eb0cb69e0569cfe}{DL\+\_\+\+ECAP\+\_\+load\+Counter}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap)
+\begin{DoxyCompactList}\small\item\em Loads timestamp counter. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaadf329fbcd0755119e0012fcc230a24e}{DL\+\_\+\+ECAP\+\_\+set\+Sync\+Out\+Mode}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gae8f711dc70a3bd352c8877f256a7b02e}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+OUT\+\_\+\+MODE}} mode)
+\begin{DoxyCompactList}\small\item\em Configures Sync out signal mode. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga3b0883dfaf3aeb28546f8ae0af9ab2a9}{DL\+\_\+\+ECAP\+\_\+stop\+Counter}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap)
+\begin{DoxyCompactList}\small\item\em Stops the timestamp counter. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga8f2fdf163a900fb8872e0fd732c820ce}{DL\+\_\+\+ECAP\+\_\+start\+Counter}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap)
+\begin{DoxyCompactList}\small\item\em Starts the timestamp counter. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga3e2f51ee8264800aae66b7b897a3446d}{DL\+\_\+\+ECAP\+\_\+set\+APWMPolarity}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga31ea2f740a0e447a54d1b25c8ae047b3}{DL\+\_\+\+ECAP\+\_\+\+APWM\+\_\+\+POLARITY}} polarity)
+\begin{DoxyCompactList}\small\item\em Sets e\+CAP APWM polarity. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga052b58d2e8d4172238d6343f8ce76893}{DL\+\_\+\+ECAP\+\_\+set\+APWMPeriod}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, uint32\+\_\+t period\+Count)
+\begin{DoxyCompactList}\small\item\em Sets e\+CAP APWM period. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaf64d32ca50fee472713189d69ea71092}{DL\+\_\+\+ECAP\+\_\+set\+APWMCompare}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, uint32\+\_\+t compare\+Count)
+\begin{DoxyCompactList}\small\item\em Sets e\+CAP APWM on or off time count. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga89917e138ac67fb67f80bcefb68472fb}{DL\+\_\+\+ECAP\+\_\+set\+APWMShadow\+Period}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, uint32\+\_\+t period\+Count)
+\begin{DoxyCompactList}\small\item\em Sets e\+CAP APWM shadow period. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga547ac32bf8467647aa9a128d7e9e2421}{DL\+\_\+\+ECAP\+\_\+set\+APWMShadow\+Compare}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, uint32\+\_\+t compare\+Count)
+\begin{DoxyCompactList}\small\item\em Sets e\+CAP APWM shadow on or off time count. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE uint32\+\_\+t \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaa5d17c0f66672af1c801bd6482ddd3c2}{DL\+\_\+\+ECAP\+\_\+get\+Time\+Stamp\+Counter}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap)
+\begin{DoxyCompactList}\small\item\em Returns the time-\/stamp counter value. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE uint32\+\_\+t \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga9611282f8fb382bb919047b94a1e8e9a}{DL\+\_\+\+ECAP\+\_\+get\+Event\+Time\+Stamp}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d}{DL\+\_\+\+ECAP\+\_\+\+EVENT}} event)
+\begin{DoxyCompactList}\small\item\em Returns event time stamp. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga298b76ef07151d81bed1d46dd1aa79f3}{DL\+\_\+\+ECAP\+\_\+select\+ECAPInput}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac41e1159877ad357c812fb01778c7898}{DL\+\_\+\+ECAP\+\_\+\+INPUT}} input)
+\begin{DoxyCompactList}\small\item\em Select e\+CAP input. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaf4ecb0f61a6dd05059c294d870244908}{DL\+\_\+\+ECAP\+\_\+reset\+Counters}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap)
+\begin{DoxyCompactList}\small\item\em Resets e\+CAP counters and flags. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaad317d113dfa7afe3791f94824427a18}{DL\+\_\+\+ECAP\+\_\+set\+DMASource}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d}{DL\+\_\+\+ECAP\+\_\+\+EVENT}} event)
+\begin{DoxyCompactList}\small\item\em Sets the e\+CAP DMA source event. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d}{DL\+\_\+\+ECAP\+\_\+\+EVENT}} \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga402eda4f9dbb64cfc407625d95901b76}{DL\+\_\+\+ECAP\+\_\+get\+Modulo\+Counter\+Status}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap)
+\begin{DoxyCompactList}\small\item\em Returns the modulo counter status. \end{DoxyCompactList}\item 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gacad57d0c1a638e30efaa7195ac0a4d4e}{DL\+\_\+\+ECAP\+\_\+set\+Emulation\+Mode}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gab287bb3d35760eb2bdaa31993a4f8816}{DL\+\_\+\+ECAP\+\_\+\+EMULATION\+\_\+\+MODE}} mode)
+\begin{DoxyCompactList}\small\item\em Configures the emulation mode. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gab2bbc95754516a04e5944a35dfd659ea}{DL\+\_\+\+ECAP\+\_\+init\+Params\+Set\+Default}} (\mbox{\hyperlink{structDL__ECAP__Config}{DL\+\_\+\+ECAP\+\_\+\+Config}} \texorpdfstring{$\ast$}{*}config)
+\begin{DoxyCompactList}\small\item\em Initializes the ECAP configuration parameters. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaec9fca10f572dada179e7b3b3127e04d}{DL\+\_\+\+ECAP\+\_\+init}} (ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}ecap, \mbox{\hyperlink{structDL__ECAP__Config}{DL\+\_\+\+ECAP\+\_\+\+Config}} \texorpdfstring{$\ast$}{*}config)
+\begin{DoxyCompactList}\small\item\em Initializes the ECAP module. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{DL\+\_\+\+ECAP\+\_\+\+MAX\+\_\+\+PRESCALER\+\_\+\+VALUE}
+\label{group__DL__ECAP__AM13E230X_DL_ECAP_MAX_PRESCALER_VALUE}%
+\Hypertarget{group__DL__ECAP__AM13E230X_DL_ECAP_MAX_PRESCALER_VALUE}%
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__DL__ECAP__AM13E230X_ga700101dc4fee6bf65633cfaeba66b7ae}\label{group__DL__ECAP__AM13E230X_ga700101dc4fee6bf65633cfaeba66b7ae} 
+\#define {\bfseries DL\+\_\+\+ECAP\+\_\+\+MAX\+\_\+\+PRESCALER\+\_\+\+VALUE}~32U
+\begin{DoxyCompactList}\small\item\em e\+CAP minimum and maximum values \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE}
+\label{group__DL__ECAP__AM13E230X_DL_ECAP_ISR_SOURCE}%
+\Hypertarget{group__DL__ECAP__AM13E230X_DL_ECAP_ISR_SOURCE}%
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__DL__ECAP__AM13E230X_ga6adea20f386dec2688f34587aa1f4137}\label{group__DL__ECAP__AM13E230X_ga6adea20f386dec2688f34587aa1f4137} 
+\#define {\bfseries DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT1}~0x2U
+\begin{DoxyCompactList}\small\item\em Capture Event 1 ISR source. \end{DoxyCompactList}\item 
+\Hypertarget{group__DL__ECAP__AM13E230X_ga18d302a3fef0d42fa0ccf6bfd8c37505}\label{group__DL__ECAP__AM13E230X_ga18d302a3fef0d42fa0ccf6bfd8c37505} 
+\#define {\bfseries DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT2}~0x4U
+\begin{DoxyCompactList}\small\item\em Capture Event 2 ISR source. \end{DoxyCompactList}\item 
+\Hypertarget{group__DL__ECAP__AM13E230X_ga5cdc39da0d6249e02422892fd15b85a8}\label{group__DL__ECAP__AM13E230X_ga5cdc39da0d6249e02422892fd15b85a8} 
+\#define {\bfseries DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT3}~0x8U
+\begin{DoxyCompactList}\small\item\em Capture Event 3 ISR source. \end{DoxyCompactList}\item 
+\Hypertarget{group__DL__ECAP__AM13E230X_ga9feb69fd203aee7b2a3a477b3183b423}\label{group__DL__ECAP__AM13E230X_ga9feb69fd203aee7b2a3a477b3183b423} 
+\#define {\bfseries DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT4}~0x10U
+\begin{DoxyCompactList}\small\item\em Capture Event 4 ISR source. \end{DoxyCompactList}\item 
+\Hypertarget{group__DL__ECAP__AM13E230X_ga11001c0a9c707c3da3926aee1f2004b7}\label{group__DL__ECAP__AM13E230X_ga11001c0a9c707c3da3926aee1f2004b7} 
+\#define {\bfseries DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CTROVF}~0x20U
+\begin{DoxyCompactList}\small\item\em Counter Overflow ISR source. \end{DoxyCompactList}\item 
+\Hypertarget{group__DL__ECAP__AM13E230X_gad2cb6b7894fc136b898a2a17bb5ba1c8}\label{group__DL__ECAP__AM13E230X_gad2cb6b7894fc136b898a2a17bb5ba1c8} 
+\#define {\bfseries DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CTR\+\_\+\+PRD}~0x40U
+\begin{DoxyCompactList}\small\item\em Counter Equal Period ISR source. \end{DoxyCompactList}\item 
+\Hypertarget{group__DL__ECAP__AM13E230X_gae25d64bb742e1719e7ad7b5bcd50298a}\label{group__DL__ECAP__AM13E230X_gae25d64bb742e1719e7ad7b5bcd50298a} 
+\#define {\bfseries DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CTR\+\_\+\+CMP}~0x80U
+\begin{DoxyCompactList}\small\item\em Counter Equal Compare ISR source. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+
+
+\doxysubsubsection{Enumeration Type Documentation}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga31ea2f740a0e447a54d1b25c8ae047b3}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_APWM\_POLARITY@{DL\_ECAP\_APWM\_POLARITY}}
+\index{DL\_ECAP\_APWM\_POLARITY@{DL\_ECAP\_APWM\_POLARITY}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_APWM\_POLARITY}{DL\_ECAP\_APWM\_POLARITY}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga31ea2f740a0e447a54d1b25c8ae047b3} 
+enum \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga31ea2f740a0e447a54d1b25c8ae047b3}{DL\+\_\+\+ECAP\+\_\+\+APWM\+\_\+\+POLARITY}}}
+
+
+
+ECAP APWM polarity. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_APWM\_ACTIVE\_HIGH@{DL\_ECAP\_APWM\_ACTIVE\_HIGH}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_APWM\_ACTIVE\_HIGH@{DL\_ECAP\_APWM\_ACTIVE\_HIGH}}}\Hypertarget{group__DL__ECAP__AM13E230X_gga31ea2f740a0e447a54d1b25c8ae047b3a3152a79f305f1aeb5612f32d2b80d9da}\label{group__DL__ECAP__AM13E230X_gga31ea2f740a0e447a54d1b25c8ae047b3a3152a79f305f1aeb5612f32d2b80d9da} 
+DL\+\_\+\+ECAP\+\_\+\+APWM\+\_\+\+ACTIVE\+\_\+\+HIGH&APWM is active high \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_APWM\_ACTIVE\_LOW@{DL\_ECAP\_APWM\_ACTIVE\_LOW}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_APWM\_ACTIVE\_LOW@{DL\_ECAP\_APWM\_ACTIVE\_LOW}}}\Hypertarget{group__DL__ECAP__AM13E230X_gga31ea2f740a0e447a54d1b25c8ae047b3ae4b18e9c3058b2286e3090e0ebd739fd}\label{group__DL__ECAP__AM13E230X_gga31ea2f740a0e447a54d1b25c8ae047b3ae4b18e9c3058b2286e3090e0ebd739fd} 
+DL\+\_\+\+ECAP\+\_\+\+APWM\+\_\+\+ACTIVE\+\_\+\+LOW&APWM is active low \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__DL__ECAP__AM13E230X_gaa7f6f88b81bda199d01c1708159b876d}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_CAPTURE\_MODE@{DL\_ECAP\_CAPTURE\_MODE}}
+\index{DL\_ECAP\_CAPTURE\_MODE@{DL\_ECAP\_CAPTURE\_MODE}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_CAPTURE\_MODE}{DL\_ECAP\_CAPTURE\_MODE}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gaa7f6f88b81bda199d01c1708159b876d} 
+enum \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaa7f6f88b81bda199d01c1708159b876d}{DL\+\_\+\+ECAP\+\_\+\+CAPTURE\+\_\+\+MODE}}}
+
+
+
+ECAP capture modes. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_CONTINUOUS\_CAPTURE\_MODE@{DL\_ECAP\_CONTINUOUS\_CAPTURE\_MODE}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_CONTINUOUS\_CAPTURE\_MODE@{DL\_ECAP\_CONTINUOUS\_CAPTURE\_MODE}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggaa7f6f88b81bda199d01c1708159b876da5b1da0f0cfb5b327cadd45042333dd11}\label{group__DL__ECAP__AM13E230X_ggaa7f6f88b81bda199d01c1708159b876da5b1da0f0cfb5b327cadd45042333dd11} 
+DL\+\_\+\+ECAP\+\_\+\+CONTINUOUS\+\_\+\+CAPTURE\+\_\+\+MODE&e\+CAP operates in continuous capture mode \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_ONE\_SHOT\_CAPTURE\_MODE@{DL\_ECAP\_ONE\_SHOT\_CAPTURE\_MODE}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_ONE\_SHOT\_CAPTURE\_MODE@{DL\_ECAP\_ONE\_SHOT\_CAPTURE\_MODE}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggaa7f6f88b81bda199d01c1708159b876dafa729c2409263789a7f1cbbd18522b5e}\label{group__DL__ECAP__AM13E230X_ggaa7f6f88b81bda199d01c1708159b876dafa729c2409263789a7f1cbbd18522b5e} 
+DL\+\_\+\+ECAP\+\_\+\+ONE\+\_\+\+SHOT\+\_\+\+CAPTURE\+\_\+\+MODE&e\+CAP operates in one shot capture mode \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__DL__ECAP__AM13E230X_gab287bb3d35760eb2bdaa31993a4f8816}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_EMULATION\_MODE@{DL\_ECAP\_EMULATION\_MODE}}
+\index{DL\_ECAP\_EMULATION\_MODE@{DL\_ECAP\_EMULATION\_MODE}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_EMULATION\_MODE}{DL\_ECAP\_EMULATION\_MODE}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gab287bb3d35760eb2bdaa31993a4f8816} 
+enum \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gab287bb3d35760eb2bdaa31993a4f8816}{DL\+\_\+\+ECAP\+\_\+\+EMULATION\+\_\+\+MODE}}}
+
+
+
+ECAP emulation modes. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_EMULATION\_STOP@{DL\_ECAP\_EMULATION\_STOP}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_EMULATION\_STOP@{DL\_ECAP\_EMULATION\_STOP}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggab287bb3d35760eb2bdaa31993a4f8816a1349d6aab9deefb2e5c83c4b408a27fc}\label{group__DL__ECAP__AM13E230X_ggab287bb3d35760eb2bdaa31993a4f8816a1349d6aab9deefb2e5c83c4b408a27fc} 
+DL\+\_\+\+ECAP\+\_\+\+EMULATION\+\_\+\+STOP&TSCTR is stopped on emulation suspension \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_EMULATION\_RUN\_TO\_ZERO@{DL\_ECAP\_EMULATION\_RUN\_TO\_ZERO}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_EMULATION\_RUN\_TO\_ZERO@{DL\_ECAP\_EMULATION\_RUN\_TO\_ZERO}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggab287bb3d35760eb2bdaa31993a4f8816a6cb7832c51e13e92249ce25d87794315}\label{group__DL__ECAP__AM13E230X_ggab287bb3d35760eb2bdaa31993a4f8816a6cb7832c51e13e92249ce25d87794315} 
+DL\+\_\+\+ECAP\+\_\+\+EMULATION\+\_\+\+RUN\+\_\+\+TO\+\_\+\+ZERO&TSCTR runs until 0 before stopping on emulation suspension \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_EMULATION\_FREE\_RUN@{DL\_ECAP\_EMULATION\_FREE\_RUN}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_EMULATION\_FREE\_RUN@{DL\_ECAP\_EMULATION\_FREE\_RUN}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggab287bb3d35760eb2bdaa31993a4f8816afb15a41fbdd715f110741de9b2d3a369}\label{group__DL__ECAP__AM13E230X_ggab287bb3d35760eb2bdaa31993a4f8816afb15a41fbdd715f110741de9b2d3a369} 
+DL\+\_\+\+ECAP\+\_\+\+EMULATION\+\_\+\+FREE\+\_\+\+RUN&TSCTR is not affected by emulation suspension \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_EVENT@{DL\_ECAP\_EVENT}}
+\index{DL\_ECAP\_EVENT@{DL\_ECAP\_EVENT}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_EVENT}{DL\_ECAP\_EVENT}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d} 
+enum \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d}{DL\+\_\+\+ECAP\+\_\+\+EVENT}}}
+
+
+
+ECAP event numbers. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_EVENT\_1@{DL\_ECAP\_EVENT\_1}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_EVENT\_1@{DL\_ECAP\_EVENT\_1}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac0c9d3d433155977d9b4a9029a4d785daa9b421006aa21d6fbf151f39562d3d8a}\label{group__DL__ECAP__AM13E230X_ggac0c9d3d433155977d9b4a9029a4d785daa9b421006aa21d6fbf151f39562d3d8a} 
+DL\+\_\+\+ECAP\+\_\+\+EVENT\+\_\+1&e\+CAP event 1 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_EVENT\_2@{DL\_ECAP\_EVENT\_2}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_EVENT\_2@{DL\_ECAP\_EVENT\_2}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac0c9d3d433155977d9b4a9029a4d785da5a98f1f91b1499524b584308be2f4baf}\label{group__DL__ECAP__AM13E230X_ggac0c9d3d433155977d9b4a9029a4d785da5a98f1f91b1499524b584308be2f4baf} 
+DL\+\_\+\+ECAP\+\_\+\+EVENT\+\_\+2&e\+CAP event 2 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_EVENT\_3@{DL\_ECAP\_EVENT\_3}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_EVENT\_3@{DL\_ECAP\_EVENT\_3}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac0c9d3d433155977d9b4a9029a4d785da3bd29b85b17d2e11af14ea6491aa5566}\label{group__DL__ECAP__AM13E230X_ggac0c9d3d433155977d9b4a9029a4d785da3bd29b85b17d2e11af14ea6491aa5566} 
+DL\+\_\+\+ECAP\+\_\+\+EVENT\+\_\+3&e\+CAP event 3 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_EVENT\_4@{DL\_ECAP\_EVENT\_4}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_EVENT\_4@{DL\_ECAP\_EVENT\_4}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac0c9d3d433155977d9b4a9029a4d785da1228174dd803e88a1ffe3f06424c8661}\label{group__DL__ECAP__AM13E230X_ggac0c9d3d433155977d9b4a9029a4d785da1228174dd803e88a1ffe3f06424c8661} 
+DL\+\_\+\+ECAP\+\_\+\+EVENT\+\_\+4&e\+CAP event 4 \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__DL__ECAP__AM13E230X_gaf8b52a341dc93a4dcab0f0357cfa6ff7}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_EVENT\_POLARITY@{DL\_ECAP\_EVENT\_POLARITY}}
+\index{DL\_ECAP\_EVENT\_POLARITY@{DL\_ECAP\_EVENT\_POLARITY}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_EVENT\_POLARITY}{DL\_ECAP\_EVENT\_POLARITY}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gaf8b52a341dc93a4dcab0f0357cfa6ff7} 
+enum \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaf8b52a341dc93a4dcab0f0357cfa6ff7}{DL\+\_\+\+ECAP\+\_\+\+EVENT\+\_\+\+POLARITY}}}
+
+
+
+ECAP event polarity. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_EVENT\_RISING\_EDGE@{DL\_ECAP\_EVENT\_RISING\_EDGE}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_EVENT\_RISING\_EDGE@{DL\_ECAP\_EVENT\_RISING\_EDGE}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggaf8b52a341dc93a4dcab0f0357cfa6ff7a4b01a4ba35a7364143abd25ee958d250}\label{group__DL__ECAP__AM13E230X_ggaf8b52a341dc93a4dcab0f0357cfa6ff7a4b01a4ba35a7364143abd25ee958d250} 
+DL\+\_\+\+ECAP\+\_\+\+EVENT\+\_\+\+RISING\+\_\+\+EDGE&Rising edge polarity \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_EVENT\_FALLING\_EDGE@{DL\_ECAP\_EVENT\_FALLING\_EDGE}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_EVENT\_FALLING\_EDGE@{DL\_ECAP\_EVENT\_FALLING\_EDGE}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggaf8b52a341dc93a4dcab0f0357cfa6ff7a84d2874d08cbb5e7d939ed76d75dc9ee}\label{group__DL__ECAP__AM13E230X_ggaf8b52a341dc93a4dcab0f0357cfa6ff7a84d2874d08cbb5e7d939ed76d75dc9ee} 
+DL\+\_\+\+ECAP\+\_\+\+EVENT\+\_\+\+FALLING\+\_\+\+EDGE&Falling edge polarity \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__DL__ECAP__AM13E230X_gac41e1159877ad357c812fb01778c7898}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT@{DL\_ECAP\_INPUT}}
+\index{DL\_ECAP\_INPUT@{DL\_ECAP\_INPUT}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_INPUT}{DL\_ECAP\_INPUT}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gac41e1159877ad357c812fb01778c7898} 
+enum \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac41e1159877ad357c812fb01778c7898}{DL\+\_\+\+ECAP\+\_\+\+INPUT}}}
+
+
+
+ECAP input capture signal sources. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_INPUTXBAR1@{DL\_ECAP\_INPUT\_INPUTXBAR1}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_INPUTXBAR1@{DL\_ECAP\_INPUT\_INPUTXBAR1}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a0477e19ae9df953026b494515f95a710}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a0477e19ae9df953026b494515f95a710} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR1&Input signal from INPUTXBAR1 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_INPUTXBAR2@{DL\_ECAP\_INPUT\_INPUTXBAR2}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_INPUTXBAR2@{DL\_ECAP\_INPUT\_INPUTXBAR2}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a7fd0798b71b8b692c13023f90284ea82}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a7fd0798b71b8b692c13023f90284ea82} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR2&Input signal from INPUTXBAR2 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_INPUTXBAR3@{DL\_ECAP\_INPUT\_INPUTXBAR3}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_INPUTXBAR3@{DL\_ECAP\_INPUT\_INPUTXBAR3}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a6bbacf39a9bd2cbddc896e2ced42398e}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a6bbacf39a9bd2cbddc896e2ced42398e} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR3&Input signal from INPUTXBAR3 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_INPUTXBAR4@{DL\_ECAP\_INPUT\_INPUTXBAR4}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_INPUTXBAR4@{DL\_ECAP\_INPUT\_INPUTXBAR4}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a8d49a469e7850a827f1a1e39cdb055eb}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a8d49a469e7850a827f1a1e39cdb055eb} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR4&Input signal from INPUTXBAR4 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_INPUTXBAR5@{DL\_ECAP\_INPUT\_INPUTXBAR5}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_INPUTXBAR5@{DL\_ECAP\_INPUT\_INPUTXBAR5}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898af12478301efdb71dc7efe4cdf343733d}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898af12478301efdb71dc7efe4cdf343733d} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR5&Input signal from INPUTXBAR5 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_INPUTXBAR6@{DL\_ECAP\_INPUT\_INPUTXBAR6}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_INPUTXBAR6@{DL\_ECAP\_INPUT\_INPUTXBAR6}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a212707e512b150173fbd22075d71f6f9}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a212707e512b150173fbd22075d71f6f9} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR6&Input signal from INPUTXBAR6 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_INPUTXBAR7@{DL\_ECAP\_INPUT\_INPUTXBAR7}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_INPUTXBAR7@{DL\_ECAP\_INPUT\_INPUTXBAR7}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a41e6c149ac7d966d64e052b665559d4d}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a41e6c149ac7d966d64e052b665559d4d} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR7&Input signal from INPUTXBAR7 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_INPUTXBAR8@{DL\_ECAP\_INPUT\_INPUTXBAR8}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_INPUTXBAR8@{DL\_ECAP\_INPUT\_INPUTXBAR8}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a5c11594231705a5c70089985577335e2}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a5c11594231705a5c70089985577335e2} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR8&Input signal from INPUTXBAR8 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_INPUTXBAR9@{DL\_ECAP\_INPUT\_INPUTXBAR9}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_INPUTXBAR9@{DL\_ECAP\_INPUT\_INPUTXBAR9}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a54d75b473d0a4cfc7e25c71c2c05ef33}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a54d75b473d0a4cfc7e25c71c2c05ef33} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR9&Input signal from INPUTXBAR9 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_INPUTXBAR10@{DL\_ECAP\_INPUT\_INPUTXBAR10}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_INPUTXBAR10@{DL\_ECAP\_INPUT\_INPUTXBAR10}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ad42218ea440f7645234de1130a683cb5}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ad42218ea440f7645234de1130a683cb5} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR10&Input signal from INPUTXBAR10 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_INPUTXBAR11@{DL\_ECAP\_INPUT\_INPUTXBAR11}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_INPUTXBAR11@{DL\_ECAP\_INPUT\_INPUTXBAR11}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a25cc2414b84cc73c0db96d37f222946b}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a25cc2414b84cc73c0db96d37f222946b} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR11&Input signal from INPUTXBAR11 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_INPUTXBAR12@{DL\_ECAP\_INPUT\_INPUTXBAR12}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_INPUTXBAR12@{DL\_ECAP\_INPUT\_INPUTXBAR12}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a2fd83797ea8be29608a8fd4568af61bc}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a2fd83797ea8be29608a8fd4568af61bc} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR12&Input signal from INPUTXBAR12 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_INPUTXBAR13@{DL\_ECAP\_INPUT\_INPUTXBAR13}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_INPUTXBAR13@{DL\_ECAP\_INPUT\_INPUTXBAR13}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ad965eb45197bfba87eba105b56226f66}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ad965eb45197bfba87eba105b56226f66} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR13&Input signal from INPUTXBAR13 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_INPUTXBAR14@{DL\_ECAP\_INPUT\_INPUTXBAR14}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_INPUTXBAR14@{DL\_ECAP\_INPUT\_INPUTXBAR14}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ae1572b037944bed4f1dcbe5eac021137}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ae1572b037944bed4f1dcbe5eac021137} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR14&Input signal from INPUTXBAR14 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_INPUTXBAR15@{DL\_ECAP\_INPUT\_INPUTXBAR15}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_INPUTXBAR15@{DL\_ECAP\_INPUT\_INPUTXBAR15}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898aafd71d32e41f822a4d86d89523959059}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898aafd71d32e41f822a4d86d89523959059} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR15&Input signal from INPUTXBAR15 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_INPUTXBAR16@{DL\_ECAP\_INPUT\_INPUTXBAR16}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_INPUTXBAR16@{DL\_ECAP\_INPUT\_INPUTXBAR16}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a62c7450f624fffbb9c12853c8ed65450}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a62c7450f624fffbb9c12853c8ed65450} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBAR16&Input signal from INPUTXBAR16 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_MCAN\_INT0@{DL\_ECAP\_INPUT\_MCAN\_INT0}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_MCAN\_INT0@{DL\_ECAP\_INPUT\_MCAN\_INT0}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ad109a0c200834d0c7a39fd74ad8cfc31}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ad109a0c200834d0c7a39fd74ad8cfc31} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+MCAN\+\_\+\+INT0&Input signal from MCAN\+\_\+\+INT0 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_OUTPUTXBAR1@{DL\_ECAP\_INPUT\_OUTPUTXBAR1}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_OUTPUTXBAR1@{DL\_ECAP\_INPUT\_OUTPUTXBAR1}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ac54e87dcc203dad679ee34224277493d}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ac54e87dcc203dad679ee34224277493d} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+OUTPUTXBAR1&Input signal from OUTPUTXBAR1 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_OUTPUTXBAR2@{DL\_ECAP\_INPUT\_OUTPUTXBAR2}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_OUTPUTXBAR2@{DL\_ECAP\_INPUT\_OUTPUTXBAR2}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a26bc1f3cd006841678ddfb80ad082455}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a26bc1f3cd006841678ddfb80ad082455} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+OUTPUTXBAR2&Input signal from OUTPUTXBAR2 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_OUTPUTXBAR3@{DL\_ECAP\_INPUT\_OUTPUTXBAR3}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_OUTPUTXBAR3@{DL\_ECAP\_INPUT\_OUTPUTXBAR3}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a8b210242eb657107c4fa378420f89f29}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a8b210242eb657107c4fa378420f89f29} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+OUTPUTXBAR3&Input signal from OUTPUTXBAR3 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_OUTPUTXBAR4@{DL\_ECAP\_INPUT\_OUTPUTXBAR4}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_OUTPUTXBAR4@{DL\_ECAP\_INPUT\_OUTPUTXBAR4}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ac6efd2b660307f53ee0ecd35ccd6a004}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ac6efd2b660307f53ee0ecd35ccd6a004} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+OUTPUTXBAR4&Input signal from OUTPUTXBAR4 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_OUTPUTXBAR5@{DL\_ECAP\_INPUT\_OUTPUTXBAR5}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_OUTPUTXBAR5@{DL\_ECAP\_INPUT\_OUTPUTXBAR5}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ae272b006bf19828a07f7ae8dd0c98828}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ae272b006bf19828a07f7ae8dd0c98828} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+OUTPUTXBAR5&Input signal from OUTPUTXBAR5 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_OUTPUTXBAR6@{DL\_ECAP\_INPUT\_OUTPUTXBAR6}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_OUTPUTXBAR6@{DL\_ECAP\_INPUT\_OUTPUTXBAR6}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a90785e0082ce4ff4d7206e4973cba121}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a90785e0082ce4ff4d7206e4973cba121} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+OUTPUTXBAR6&Input signal from OUTPUTXBAR6 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_OUTPUTXBAR7@{DL\_ECAP\_INPUT\_OUTPUTXBAR7}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_OUTPUTXBAR7@{DL\_ECAP\_INPUT\_OUTPUTXBAR7}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ab25f41ec548823508c61638df20b7f3b}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ab25f41ec548823508c61638df20b7f3b} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+OUTPUTXBAR7&Input signal from OUTPUTXBAR7 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_OUTPUTXBAR8@{DL\_ECAP\_INPUT\_OUTPUTXBAR8}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_OUTPUTXBAR8@{DL\_ECAP\_INPUT\_OUTPUTXBAR8}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a1a0c2661c4a92dc72a04980cd03afc9a}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a1a0c2661c4a92dc72a04980cd03afc9a} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+OUTPUTXBAR8&Input signal from OUTPUTXBAR8 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_ADC0\_EVT1@{DL\_ECAP\_INPUT\_ADC0\_EVT1}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_ADC0\_EVT1@{DL\_ECAP\_INPUT\_ADC0\_EVT1}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a46fb09fc2957ab25234cc8b39581dd3e}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a46fb09fc2957ab25234cc8b39581dd3e} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC0\+\_\+\+EVT1&Input signal from ADC0\+\_\+\+EVT1 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_ADC0\_EVT2@{DL\_ECAP\_INPUT\_ADC0\_EVT2}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_ADC0\_EVT2@{DL\_ECAP\_INPUT\_ADC0\_EVT2}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a5de5cbeb92fbb1f4eea0df1c8e42da81}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a5de5cbeb92fbb1f4eea0df1c8e42da81} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC0\+\_\+\+EVT2&Input signal from ADC0\+\_\+\+EVT2 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_ADC0\_EVT3@{DL\_ECAP\_INPUT\_ADC0\_EVT3}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_ADC0\_EVT3@{DL\_ECAP\_INPUT\_ADC0\_EVT3}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898aec8a6a1941a0e9e412507410f9568b1b}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898aec8a6a1941a0e9e412507410f9568b1b} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC0\+\_\+\+EVT3&Input signal from ADC0\+\_\+\+EVT3 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_ADC0\_EVT4@{DL\_ECAP\_INPUT\_ADC0\_EVT4}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_ADC0\_EVT4@{DL\_ECAP\_INPUT\_ADC0\_EVT4}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a6102b45879a6de7211499abae4afb7b3}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a6102b45879a6de7211499abae4afb7b3} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC0\+\_\+\+EVT4&Input signal from ADC0\+\_\+\+EVT4 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_ADC1\_EVT1@{DL\_ECAP\_INPUT\_ADC1\_EVT1}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_ADC1\_EVT1@{DL\_ECAP\_INPUT\_ADC1\_EVT1}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a6b830e03b9b8bd8701f9a869e58da21e}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a6b830e03b9b8bd8701f9a869e58da21e} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC1\+\_\+\+EVT1&Input signal from ADC1\+\_\+\+EVT1 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_ADC1\_EVT2@{DL\_ECAP\_INPUT\_ADC1\_EVT2}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_ADC1\_EVT2@{DL\_ECAP\_INPUT\_ADC1\_EVT2}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898af64111c6129d894bdec906ee2d41edd1}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898af64111c6129d894bdec906ee2d41edd1} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC1\+\_\+\+EVT2&Input signal from ADC1\+\_\+\+EVT2 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_ADC1\_EVT3@{DL\_ECAP\_INPUT\_ADC1\_EVT3}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_ADC1\_EVT3@{DL\_ECAP\_INPUT\_ADC1\_EVT3}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a01c278c58016026a8c8b952589561bfd}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a01c278c58016026a8c8b952589561bfd} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC1\+\_\+\+EVT3&Input signal from ADC1\+\_\+\+EVT3 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_ADC1\_EVT4@{DL\_ECAP\_INPUT\_ADC1\_EVT4}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_ADC1\_EVT4@{DL\_ECAP\_INPUT\_ADC1\_EVT4}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a6d3cbfdaefc96f0ac7b4886893542dd7}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a6d3cbfdaefc96f0ac7b4886893542dd7} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC1\+\_\+\+EVT4&Input signal from ADC1\+\_\+\+EVT4 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_ADC2\_EVT1@{DL\_ECAP\_INPUT\_ADC2\_EVT1}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_ADC2\_EVT1@{DL\_ECAP\_INPUT\_ADC2\_EVT1}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ab17e957b6a0cca3a3a2a601261272b4e}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ab17e957b6a0cca3a3a2a601261272b4e} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC2\+\_\+\+EVT1&Input signal from ADC2\+\_\+\+EVT1 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_ADC2\_EVT2@{DL\_ECAP\_INPUT\_ADC2\_EVT2}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_ADC2\_EVT2@{DL\_ECAP\_INPUT\_ADC2\_EVT2}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a240ffa95b8a2d4b540ee1c0e19773c10}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a240ffa95b8a2d4b540ee1c0e19773c10} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC2\+\_\+\+EVT2&Input signal from ADC2\+\_\+\+EVT2 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_ADC2\_EVT3@{DL\_ECAP\_INPUT\_ADC2\_EVT3}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_ADC2\_EVT3@{DL\_ECAP\_INPUT\_ADC2\_EVT3}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898abdb04df39fb023402c1287e2b98f2ce7}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898abdb04df39fb023402c1287e2b98f2ce7} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC2\+\_\+\+EVT3&Input signal from ADC2\+\_\+\+EVT3 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_ADC2\_EVT4@{DL\_ECAP\_INPUT\_ADC2\_EVT4}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_ADC2\_EVT4@{DL\_ECAP\_INPUT\_ADC2\_EVT4}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a65d9e2dc8b1f22d9f5be0de5827a51c4}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a65d9e2dc8b1f22d9f5be0de5827a51c4} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+ADC2\+\_\+\+EVT4&Input signal from ADC2\+\_\+\+EVT4 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_CMPSS0\_CTRIPL@{DL\_ECAP\_INPUT\_CMPSS0\_CTRIPL}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_CMPSS0\_CTRIPL@{DL\_ECAP\_INPUT\_CMPSS0\_CTRIPL}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a30b05678f55905f74c904522925a0266}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a30b05678f55905f74c904522925a0266} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS0\+\_\+\+CTRIPL&Input signal from CMPSS0\+\_\+\+CTRIPL \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_CMPSS1\_CTRIPL@{DL\_ECAP\_INPUT\_CMPSS1\_CTRIPL}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_CMPSS1\_CTRIPL@{DL\_ECAP\_INPUT\_CMPSS1\_CTRIPL}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898af400862492df11ad4787ad5fcc1e60bd}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898af400862492df11ad4787ad5fcc1e60bd} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS1\+\_\+\+CTRIPL&Input signal from CMPSS1\+\_\+\+CTRIPL \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_CMPSS2\_CTRIPL@{DL\_ECAP\_INPUT\_CMPSS2\_CTRIPL}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_CMPSS2\_CTRIPL@{DL\_ECAP\_INPUT\_CMPSS2\_CTRIPL}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ab05050d346af5630356b6560b4ea61b8}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ab05050d346af5630356b6560b4ea61b8} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS2\+\_\+\+CTRIPL&Input signal from CMPSS2\+\_\+\+CTRIPL \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_CMPSS3\_CTRIPL@{DL\_ECAP\_INPUT\_CMPSS3\_CTRIPL}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_CMPSS3\_CTRIPL@{DL\_ECAP\_INPUT\_CMPSS3\_CTRIPL}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a45a992be93baf6de603119781b75b79c}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a45a992be93baf6de603119781b75b79c} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS3\+\_\+\+CTRIPL&Input signal from CMPSS3\+\_\+\+CTRIPL \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_CMPSS0\_CTRIPH@{DL\_ECAP\_INPUT\_CMPSS0\_CTRIPH}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_CMPSS0\_CTRIPH@{DL\_ECAP\_INPUT\_CMPSS0\_CTRIPH}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898acad57927e874b2fd00449c8f65956003}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898acad57927e874b2fd00449c8f65956003} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS0\+\_\+\+CTRIPH&Input signal from CMPSS0\+\_\+\+CTRIPH \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_CMPSS1\_CTRIPH@{DL\_ECAP\_INPUT\_CMPSS1\_CTRIPH}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_CMPSS1\_CTRIPH@{DL\_ECAP\_INPUT\_CMPSS1\_CTRIPH}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a2067c30f9fa4a9f13456165a820888d9}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a2067c30f9fa4a9f13456165a820888d9} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS1\+\_\+\+CTRIPH&Input signal from CMPSS1\+\_\+\+CTRIPH \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_CMPSS2\_CTRIPH@{DL\_ECAP\_INPUT\_CMPSS2\_CTRIPH}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_CMPSS2\_CTRIPH@{DL\_ECAP\_INPUT\_CMPSS2\_CTRIPH}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ae0d58e6da22ea41db57c303c000ae40c}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ae0d58e6da22ea41db57c303c000ae40c} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS2\+\_\+\+CTRIPH&Input signal from CMPSS2\+\_\+\+CTRIPH \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_CMPSS3\_CTRIPH@{DL\_ECAP\_INPUT\_CMPSS3\_CTRIPH}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_CMPSS3\_CTRIPH@{DL\_ECAP\_INPUT\_CMPSS3\_CTRIPH}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a2c28dfddc0a335b1b9fc12de6a7e7d9d}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a2c28dfddc0a335b1b9fc12de6a7e7d9d} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS3\+\_\+\+CTRIPH&Input signal from CMPSS3\+\_\+\+CTRIPH \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_CMPSS0\_CTRIPH\_OR\_CTRIPL@{DL\_ECAP\_INPUT\_CMPSS0\_CTRIPH\_OR\_CTRIPL}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_CMPSS0\_CTRIPH\_OR\_CTRIPL@{DL\_ECAP\_INPUT\_CMPSS0\_CTRIPH\_OR\_CTRIPL}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a2b7f94753ebfdf1dde5a2d3fc10c8c41}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a2b7f94753ebfdf1dde5a2d3fc10c8c41} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS0\+\_\+\+CTRIPH\+\_\+\+OR\+\_\+\+CTRIPL&Input signal from CMPSS0\+\_\+\+CTRIPH\+\_\+\+OR\+\_\+\+CTRIPL \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_CMPSS1\_CTRIPH\_OR\_CTRIPL@{DL\_ECAP\_INPUT\_CMPSS1\_CTRIPH\_OR\_CTRIPL}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_CMPSS1\_CTRIPH\_OR\_CTRIPL@{DL\_ECAP\_INPUT\_CMPSS1\_CTRIPH\_OR\_CTRIPL}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a6d9bf11c2c21dcd5914dff98adbd933f}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a6d9bf11c2c21dcd5914dff98adbd933f} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS1\+\_\+\+CTRIPH\+\_\+\+OR\+\_\+\+CTRIPL&Input signal from CMPSS1\+\_\+\+CTRIPH\+\_\+\+OR\+\_\+\+CTRIPL \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_CMPSS2\_CTRIPH\_OR\_CTRIPL@{DL\_ECAP\_INPUT\_CMPSS2\_CTRIPH\_OR\_CTRIPL}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_CMPSS2\_CTRIPH\_OR\_CTRIPL@{DL\_ECAP\_INPUT\_CMPSS2\_CTRIPH\_OR\_CTRIPL}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ab38d37f293fac63f08838fd8a30cdb82}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ab38d37f293fac63f08838fd8a30cdb82} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS2\+\_\+\+CTRIPH\+\_\+\+OR\+\_\+\+CTRIPL&Input signal from CMPSS2\+\_\+\+CTRIPH\+\_\+\+OR\+\_\+\+CTRIPL \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_CMPSS3\_CTRIPH\_OR\_CTRIPL@{DL\_ECAP\_INPUT\_CMPSS3\_CTRIPH\_OR\_CTRIPL}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_CMPSS3\_CTRIPH\_OR\_CTRIPL@{DL\_ECAP\_INPUT\_CMPSS3\_CTRIPH\_OR\_CTRIPL}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ad72083ee3c248d656a54308c8f5ea97e}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898ad72083ee3c248d656a54308c8f5ea97e} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+CMPSS3\+\_\+\+CTRIPH\+\_\+\+OR\+\_\+\+CTRIPL&Input signal from CMPSS3\+\_\+\+CTRIPH\+\_\+\+OR\+\_\+\+CTRIPL \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_INPUT\_INPUTXBARX@{DL\_ECAP\_INPUT\_INPUTXBARX}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_INPUT\_INPUTXBARX@{DL\_ECAP\_INPUT\_INPUTXBARX}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a2054a0c3a9fd48a4588f81841417bf54}\label{group__DL__ECAP__AM13E230X_ggac41e1159877ad357c812fb01778c7898a2054a0c3a9fd48a4588f81841417bf54} 
+DL\+\_\+\+ECAP\+\_\+\+INPUT\+\_\+\+INPUTXBARX&Input signal from INPUTXBARX \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga9d35f34cb2c08b6e372822ba4c00f5b0}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_OPERATING\_MODE@{DL\_ECAP\_OPERATING\_MODE}}
+\index{DL\_ECAP\_OPERATING\_MODE@{DL\_ECAP\_OPERATING\_MODE}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_OPERATING\_MODE}{DL\_ECAP\_OPERATING\_MODE}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga9d35f34cb2c08b6e372822ba4c00f5b0} 
+enum \mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga9d35f34cb2c08b6e372822ba4c00f5b0}{DL\+\_\+\+ECAP\+\_\+\+OPERATING\+\_\+\+MODE}}}
+
+
+
+ECAP operating modes. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_OPERATING\_MODE\_CAPTURE@{DL\_ECAP\_OPERATING\_MODE\_CAPTURE}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_OPERATING\_MODE\_CAPTURE@{DL\_ECAP\_OPERATING\_MODE\_CAPTURE}}}\Hypertarget{group__DL__ECAP__AM13E230X_gga9d35f34cb2c08b6e372822ba4c00f5b0a01d99dfef51b3ba7fd2eab98ff69f617}\label{group__DL__ECAP__AM13E230X_gga9d35f34cb2c08b6e372822ba4c00f5b0a01d99dfef51b3ba7fd2eab98ff69f617} 
+DL\+\_\+\+ECAP\+\_\+\+OPERATING\+\_\+\+MODE\+\_\+\+CAPTURE&Capture mode \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_OPERATING\_MODE\_APWM@{DL\_ECAP\_OPERATING\_MODE\_APWM}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_OPERATING\_MODE\_APWM@{DL\_ECAP\_OPERATING\_MODE\_APWM}}}\Hypertarget{group__DL__ECAP__AM13E230X_gga9d35f34cb2c08b6e372822ba4c00f5b0aaacfba571d74847c222bca37209436b1}\label{group__DL__ECAP__AM13E230X_gga9d35f34cb2c08b6e372822ba4c00f5b0aaacfba571d74847c222bca37209436b1} 
+DL\+\_\+\+ECAP\+\_\+\+OPERATING\+\_\+\+MODE\+\_\+\+APWM&APWM mode \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__DL__ECAP__AM13E230X_gaed36a92ad00e1aecbf06f516fa953961}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_SYNC\_IN\_PULSE\_SRC@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC}}
+\index{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC}{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gaed36a92ad00e1aecbf06f516fa953961} 
+enum \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaed36a92ad00e1aecbf06f516fa953961}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC}}}
+
+
+
+ECAP sync-\/in pulse sources. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_DISABLE@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_DISABLE}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_DISABLE@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_DISABLE}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a44dc4c29d3afbb0cb1cc61c351d2cc74}\label{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a44dc4c29d3afbb0cb1cc61c351d2cc74} 
+DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+DISABLE&Sync-\/in source is DISABLE \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_INPUTXBAR5@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_INPUTXBAR5}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_INPUTXBAR5@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_INPUTXBAR5}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961af6f6d1315b16486d27fa125f762029a5}\label{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961af6f6d1315b16486d27fa125f762029a5} 
+DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+INPUTXBAR5&Sync-\/in source is INPUTXBAR5 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_INPUTXBAR6@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_INPUTXBAR6}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_INPUTXBAR6@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_INPUTXBAR6}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a3a6ff87f2a4e5a0dc1df9d84422916d4}\label{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a3a6ff87f2a4e5a0dc1df9d84422916d4} 
+DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+INPUTXBAR6&Sync-\/in source is INPUTXBAR6 \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_ECAP0\_SYNCOUT@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_ECAP0\_SYNCOUT}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_ECAP0\_SYNCOUT@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_ECAP0\_SYNCOUT}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a55ba9cdb8933280391f04a4e0270a42d}\label{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a55ba9cdb8933280391f04a4e0270a42d} 
+DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+ECAP0\+\_\+\+SYNCOUT&Sync-\/in source is ECAP0\+\_\+\+SYNCOUT \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_ECAP1\_SYNCOUT@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_ECAP1\_SYNCOUT}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_ECAP1\_SYNCOUT@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_ECAP1\_SYNCOUT}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a34d6e685064a5eebf9258fb6d2579f3b}\label{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a34d6e685064a5eebf9258fb6d2579f3b} 
+DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+ECAP1\+\_\+\+SYNCOUT&Sync-\/in source is ECAP1\+\_\+\+SYNCOUT \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM0\_SYNCOUT@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM0\_SYNCOUT}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM0\_SYNCOUT@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM0\_SYNCOUT}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a0eec75b6da8d78c3160a461137f17b96}\label{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a0eec75b6da8d78c3160a461137f17b96} 
+DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+PWM0\+\_\+\+SYNCOUT&Sync-\/in source is PWM0\+\_\+\+SYNCOUT \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM1\_SYNCOUT@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM1\_SYNCOUT}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM1\_SYNCOUT@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM1\_SYNCOUT}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a7ace9eec1649e4731ddc05b3669aaf46}\label{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a7ace9eec1649e4731ddc05b3669aaf46} 
+DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+PWM1\+\_\+\+SYNCOUT&Sync-\/in source is PWM1\+\_\+\+SYNCOUT \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM2\_SYNCOUT@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM2\_SYNCOUT}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM2\_SYNCOUT@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM2\_SYNCOUT}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961ad1edd899559b71518b2ab1482dc2d589}\label{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961ad1edd899559b71518b2ab1482dc2d589} 
+DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+PWM2\+\_\+\+SYNCOUT&Sync-\/in source is PWM2\+\_\+\+SYNCOUT \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM3\_SYNCOUT@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM3\_SYNCOUT}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM3\_SYNCOUT@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM3\_SYNCOUT}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a38f3b66a6fc69992a94761ec2c020b33}\label{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a38f3b66a6fc69992a94761ec2c020b33} 
+DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+PWM3\+\_\+\+SYNCOUT&Sync-\/in source is PWM3\+\_\+\+SYNCOUT \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM4\_SYNCOUT@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM4\_SYNCOUT}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM4\_SYNCOUT@{DL\_ECAP\_SYNC\_IN\_PULSE\_SRC\_PWM4\_SYNCOUT}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a530e11ecd3c9b98e6a41d6cf7f9fdc70}\label{group__DL__ECAP__AM13E230X_ggaed36a92ad00e1aecbf06f516fa953961a530e11ecd3c9b98e6a41d6cf7f9fdc70} 
+DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC\+\_\+\+PWM4\+\_\+\+SYNCOUT&Sync-\/in source is PWM4\+\_\+\+SYNCOUT \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{group__DL__ECAP__AM13E230X_gae8f711dc70a3bd352c8877f256a7b02e}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_SYNC\_OUT\_MODE@{DL\_ECAP\_SYNC\_OUT\_MODE}}
+\index{DL\_ECAP\_SYNC\_OUT\_MODE@{DL\_ECAP\_SYNC\_OUT\_MODE}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_SYNC\_OUT\_MODE}{DL\_ECAP\_SYNC\_OUT\_MODE}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gae8f711dc70a3bd352c8877f256a7b02e} 
+enum \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gae8f711dc70a3bd352c8877f256a7b02e}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+OUT\+\_\+\+MODE}}}
+
+
+
+ECAP sync out mode. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_SYNC\_OUT\_SYNCI@{DL\_ECAP\_SYNC\_OUT\_SYNCI}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_SYNC\_OUT\_SYNCI@{DL\_ECAP\_SYNC\_OUT\_SYNCI}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggae8f711dc70a3bd352c8877f256a7b02ea7cdfae22763f892aa7e077537e545f15}\label{group__DL__ECAP__AM13E230X_ggae8f711dc70a3bd352c8877f256a7b02ea7cdfae22763f892aa7e077537e545f15} 
+DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+OUT\+\_\+\+SYNCI&Sync out on the sync in signal and software force \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_SYNC\_OUT\_COUNTER\_PRD@{DL\_ECAP\_SYNC\_OUT\_COUNTER\_PRD}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_SYNC\_OUT\_COUNTER\_PRD@{DL\_ECAP\_SYNC\_OUT\_COUNTER\_PRD}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggae8f711dc70a3bd352c8877f256a7b02ea5ce177a86b500662d32f5846961d6d3d}\label{group__DL__ECAP__AM13E230X_ggae8f711dc70a3bd352c8877f256a7b02ea5ce177a86b500662d32f5846961d6d3d} 
+DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+OUT\+\_\+\+COUNTER\+\_\+\+PRD&Sync out on counter equals period \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DL\_ECAP\_SYNC\_OUT\_DISABLED@{DL\_ECAP\_SYNC\_OUT\_DISABLED}!Driverlib ECAP API@{Driverlib ECAP API}}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_SYNC\_OUT\_DISABLED@{DL\_ECAP\_SYNC\_OUT\_DISABLED}}}\Hypertarget{group__DL__ECAP__AM13E230X_ggae8f711dc70a3bd352c8877f256a7b02ea0773297f0c83ec22498548582c130e57}\label{group__DL__ECAP__AM13E230X_ggae8f711dc70a3bd352c8877f256a7b02ea0773297f0c83ec22498548582c130e57} 
+DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+OUT\+\_\+\+DISABLED&Disable sync out signal \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga16a5a02acb4fa43b1611bf0d5b8bb4c7}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_clearGlobalInterrupt@{DL\_ECAP\_clearGlobalInterrupt}}
+\index{DL\_ECAP\_clearGlobalInterrupt@{DL\_ECAP\_clearGlobalInterrupt}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_clearGlobalInterrupt()}{DL\_ECAP\_clearGlobalInterrupt()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga16a5a02acb4fa43b1611bf0d5b8bb4c7} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+clear\+Global\+Interrupt (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{}\end{DoxyParamCaption})}
+
+
+
+Clears global interrupt flag. 
+
+This API clears the global interrupt bit, allowing further interrupts to be generated if any of the event flags are set.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga245a9c3a469c32e16301ee22d025dc94}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_clearInterrupt@{DL\_ECAP\_clearInterrupt}}
+\index{DL\_ECAP\_clearInterrupt@{DL\_ECAP\_clearInterrupt}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_clearInterrupt()}{DL\_ECAP\_clearInterrupt()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga245a9c3a469c32e16301ee22d025dc94} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+clear\+Interrupt (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{uint16\+\_\+t}]{int\+Flags}{}\end{DoxyParamCaption})}
+
+
+
+Clears interrupt flags. 
+
+This API clears e\+CAP interrupt flags. The following are valid interrupt sources.
+\begin{DoxyItemize}
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT1 -\/ Event 1 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT2 -\/ Event 2 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT3 -\/ Event 3 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT4 -\/ Event 4 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CTROVF -\/ Counter overflow generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CTR\+\_\+\+PRD -\/ Counter equal period generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CTR\+\_\+\+CMP -\/ Counter equal compare generates interrupt
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em int\+Flags} & Bit mask of the interrupt sources to be cleared \doxylink{group__DL__ECAP__AM13E230X_DL_ECAP_ISR_SOURCE}{DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE} \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga2517f7dfce6ed5d398ee1bdeb7616491}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_disableCounterResetOnEvent@{DL\_ECAP\_disableCounterResetOnEvent}}
+\index{DL\_ECAP\_disableCounterResetOnEvent@{DL\_ECAP\_disableCounterResetOnEvent}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_disableCounterResetOnEvent()}{DL\_ECAP\_disableCounterResetOnEvent()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga2517f7dfce6ed5d398ee1bdeb7616491} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+disable\+Counter\+Reset\+On\+Event (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{\mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d}{DL\+\_\+\+ECAP\+\_\+\+EVENT}}}]{event}{}\end{DoxyParamCaption})}
+
+
+
+Disables counter reset on an event. 
+
+This API disables the base timer (TSCTR) reset on the specified capture event.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em event} & The event number for which counter reset should be disabled \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_gafc7806105a780b9264dfefbeca292484}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_disableInterrupt@{DL\_ECAP\_disableInterrupt}}
+\index{DL\_ECAP\_disableInterrupt@{DL\_ECAP\_disableInterrupt}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_disableInterrupt()}{DL\_ECAP\_disableInterrupt()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gafc7806105a780b9264dfefbeca292484} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+disable\+Interrupt (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{uint16\+\_\+t}]{int\+Flags}{}\end{DoxyParamCaption})}
+
+
+
+Disables interrupt source. 
+
+This API disables e\+CAP interrupt source. The following are valid interrupt sources.
+\begin{DoxyItemize}
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT1 -\/ Event 1 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT2 -\/ Event 2 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT3 -\/ Event 3 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT4 -\/ Event 4 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CTROVF -\/ Counter overflow generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CTR\+\_\+\+PRD -\/ Counter equal period generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CTR\+\_\+\+CMP -\/ Counter equal compare generates interrupt
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em int\+Flags} & Bit mask of the interrupt sources to be disabled \doxylink{group__DL__ECAP__AM13E230X_DL_ECAP_ISR_SOURCE}{DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE} \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga6c317485bce8ee092d9aa4c62f2c9582}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_disableLoadCounter@{DL\_ECAP\_disableLoadCounter}}
+\index{DL\_ECAP\_disableLoadCounter@{DL\_ECAP\_disableLoadCounter}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_disableLoadCounter()}{DL\_ECAP\_disableLoadCounter()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga6c317485bce8ee092d9aa4c62f2c9582} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+disable\+Load\+Counter (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{}\end{DoxyParamCaption})}
+
+
+
+Disables counter loading with phase shift value. 
+
+This function disables loading of the counter with the phase shift value as defined by the \doxylink{group__DL__ECAP__AM13E230X_ga2dedbf30de2745c49df4fb971492e24b}{DL\+\_\+\+ECAP\+\_\+set\+Phase\+Shift\+Count()} API.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_gaa654eedf43adad9fb1843aa621133f58}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_disableTimeStampCapture@{DL\_ECAP\_disableTimeStampCapture}}
+\index{DL\_ECAP\_disableTimeStampCapture@{DL\_ECAP\_disableTimeStampCapture}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_disableTimeStampCapture()}{DL\_ECAP\_disableTimeStampCapture()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gaa654eedf43adad9fb1843aa621133f58} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+disable\+Time\+Stamp\+Capture (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{}\end{DoxyParamCaption})}
+
+
+
+Disables time stamp count capture. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga262834e6eddd7b337edd221af33dc244}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_enableAPWMMode@{DL\_ECAP\_enableAPWMMode}}
+\index{DL\_ECAP\_enableAPWMMode@{DL\_ECAP\_enableAPWMMode}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_enableAPWMMode()}{DL\_ECAP\_enableAPWMMode()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga262834e6eddd7b337edd221af33dc244} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+enable\+APWMMode (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{}\end{DoxyParamCaption})}
+
+
+
+Enables APWM mode. 
+
+This API sets the e\+CAP module to operate in APWM mode.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga79db13d33c07e5acef1a25a617c0536a}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_enableCaptureMode@{DL\_ECAP\_enableCaptureMode}}
+\index{DL\_ECAP\_enableCaptureMode@{DL\_ECAP\_enableCaptureMode}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_enableCaptureMode()}{DL\_ECAP\_enableCaptureMode()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga79db13d33c07e5acef1a25a617c0536a} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+enable\+Capture\+Mode (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{}\end{DoxyParamCaption})}
+
+
+
+Enables capture mode. 
+
+This API sets the e\+CAP module to operate in Capture mode.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_gaa4c253f3042623270f0b79d55391ad8b}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_enableCounterResetOnEvent@{DL\_ECAP\_enableCounterResetOnEvent}}
+\index{DL\_ECAP\_enableCounterResetOnEvent@{DL\_ECAP\_enableCounterResetOnEvent}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_enableCounterResetOnEvent()}{DL\_ECAP\_enableCounterResetOnEvent()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gaa4c253f3042623270f0b79d55391ad8b} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+enable\+Counter\+Reset\+On\+Event (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{\mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d}{DL\+\_\+\+ECAP\+\_\+\+EVENT}}}]{event}{}\end{DoxyParamCaption})}
+
+
+
+Enables counter reset on an event. 
+
+This API enables the base timer (TSCTR) to be reset when the specified capture event occurs.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em event} & The event number on which the counter should reset \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga962a456fdf98d09afd5ae246f9c2322f}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_enableInterrupt@{DL\_ECAP\_enableInterrupt}}
+\index{DL\_ECAP\_enableInterrupt@{DL\_ECAP\_enableInterrupt}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_enableInterrupt()}{DL\_ECAP\_enableInterrupt()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga962a456fdf98d09afd5ae246f9c2322f} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+enable\+Interrupt (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{uint16\+\_\+t}]{int\+Flags}{}\end{DoxyParamCaption})}
+
+
+
+Enables interrupt source. 
+
+This API sets and enables e\+CAP interrupt source. The following are valid interrupt sources.
+\begin{DoxyItemize}
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT1 -\/ Event 1 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT2 -\/ Event 2 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT3 -\/ Event 3 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT4 -\/ Event 4 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CTROVF -\/ Counter overflow generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CTR\+\_\+\+PRD -\/ Counter equal period generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CTR\+\_\+\+CMP -\/ Counter equal compare generates interrupt
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em int\+Flags} & Bit mask of the interrupt sources to be enabled \doxylink{group__DL__ECAP__AM13E230X_DL_ECAP_ISR_SOURCE}{DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE} \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga72629780c9d385dbfcda176744b1b788}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_enableLoadCounter@{DL\_ECAP\_enableLoadCounter}}
+\index{DL\_ECAP\_enableLoadCounter@{DL\_ECAP\_enableLoadCounter}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_enableLoadCounter()}{DL\_ECAP\_enableLoadCounter()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga72629780c9d385dbfcda176744b1b788} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+enable\+Load\+Counter (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{}\end{DoxyParamCaption})}
+
+
+
+Enables counter loading with phase shift value. 
+
+This API enables loading of the counter with the value present in the phase shift counter as defined by the \doxylink{group__DL__ECAP__AM13E230X_ga2dedbf30de2745c49df4fb971492e24b}{DL\+\_\+\+ECAP\+\_\+set\+Phase\+Shift\+Count()} API.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_gadb538b43f6e24141f502132f4af69728}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_enableTimeStampCapture@{DL\_ECAP\_enableTimeStampCapture}}
+\index{DL\_ECAP\_enableTimeStampCapture@{DL\_ECAP\_enableTimeStampCapture}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_enableTimeStampCapture()}{DL\_ECAP\_enableTimeStampCapture()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gadb538b43f6e24141f502132f4af69728} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+enable\+Time\+Stamp\+Capture (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{}\end{DoxyParamCaption})}
+
+
+
+Enables time stamp count capture. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga3884e5f54462263492df3d4e984974bd}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_forceInterrupt@{DL\_ECAP\_forceInterrupt}}
+\index{DL\_ECAP\_forceInterrupt@{DL\_ECAP\_forceInterrupt}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_forceInterrupt()}{DL\_ECAP\_forceInterrupt()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga3884e5f54462263492df3d4e984974bd} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+force\+Interrupt (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{uint16\+\_\+t}]{int\+Flags}{}\end{DoxyParamCaption})}
+
+
+
+Forces interrupt flags. 
+
+This API forces e\+CAP interrupt flags. The following are valid interrupt sources.
+\begin{DoxyItemize}
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT1 -\/ Event 1 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT2 -\/ Event 2 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT3 -\/ Event 3 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT4 -\/ Event 4 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CTROVF -\/ Counter overflow generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CTR\+\_\+\+PRD -\/ Counter equal period generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CTR\+\_\+\+CMP -\/ Counter equal compare generates interrupt
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em int\+Flags} & Bit mask of the interrupt sources to be forced \doxylink{group__DL__ECAP__AM13E230X_DL_ECAP_ISR_SOURCE}{DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE} \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga9611282f8fb382bb919047b94a1e8e9a}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_getEventTimeStamp@{DL\_ECAP\_getEventTimeStamp}}
+\index{DL\_ECAP\_getEventTimeStamp@{DL\_ECAP\_getEventTimeStamp}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_getEventTimeStamp()}{DL\_ECAP\_getEventTimeStamp()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga9611282f8fb382bb919047b94a1e8e9a} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE uint32\+\_\+t DL\+\_\+\+ECAP\+\_\+get\+Event\+Time\+Stamp (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{\mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d}{DL\+\_\+\+ECAP\+\_\+\+EVENT}}}]{event}{}\end{DoxyParamCaption})}
+
+
+
+Returns event time stamp. 
+
+This function returns the current time stamp count of the given event.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em event} & is the event number\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Event time stamp value 
+\end{DoxyReturn}
+\Hypertarget{group__DL__ECAP__AM13E230X_gaa7bc7a86c87d8afc4dbb5c74a63e9636}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_getGlobalInterruptStatus@{DL\_ECAP\_getGlobalInterruptStatus}}
+\index{DL\_ECAP\_getGlobalInterruptStatus@{DL\_ECAP\_getGlobalInterruptStatus}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_getGlobalInterruptStatus()}{DL\_ECAP\_getGlobalInterruptStatus()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gaa7bc7a86c87d8afc4dbb5c74a63e9636} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE bool DL\+\_\+\+ECAP\+\_\+get\+Global\+Interrupt\+Status (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{}\end{DoxyParamCaption})}
+
+
+
+Returns the global interrupt flag status. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ecap} & Pointer to the register overlay for the peripheral\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if there is a global e\+CAP interrupt occured 
+
+false if there is no global e\+CAP interrupt occured 
+\end{DoxyReturn}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga0b4a13f0669a5930d4fe4bf0646bdf9f}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_getInterruptSource@{DL\_ECAP\_getInterruptSource}}
+\index{DL\_ECAP\_getInterruptSource@{DL\_ECAP\_getInterruptSource}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_getInterruptSource()}{DL\_ECAP\_getInterruptSource()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga0b4a13f0669a5930d4fe4bf0646bdf9f} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE uint16\+\_\+t DL\+\_\+\+ECAP\+\_\+get\+Interrupt\+Source (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{}\end{DoxyParamCaption})}
+
+
+
+Returns the interrupt flag. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Returns the e\+CAP interrupt that has occurred. The following are valid return values\+:
+\begin{DoxyItemize}
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT1 -\/ Event 1 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT2 -\/ Event 2 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT3 -\/ Event 3 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CEVT4 -\/ Event 4 generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CTROVF -\/ Counter overflow generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CTR\+\_\+\+PRD -\/ Counter equal period generates interrupt
+\item DL\+\_\+\+ECAP\+\_\+\+ISR\+\_\+\+SOURCE\+\_\+\+CTR\+\_\+\+CMP -\/ Counter equal compare generates interrupt
+\end{DoxyItemize}
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+-\/ User can check if a combination of various interrupts have occurred by ORing the above return values. 
+\end{DoxyNote}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga402eda4f9dbb64cfc407625d95901b76}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_getModuloCounterStatus@{DL\_ECAP\_getModuloCounterStatus}}
+\index{DL\_ECAP\_getModuloCounterStatus@{DL\_ECAP\_getModuloCounterStatus}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_getModuloCounterStatus()}{DL\_ECAP\_getModuloCounterStatus()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga402eda4f9dbb64cfc407625d95901b76} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE \mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d}{DL\+\_\+\+ECAP\+\_\+\+EVENT}} DL\+\_\+\+ECAP\+\_\+get\+Modulo\+Counter\+Status (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{}\end{DoxyParamCaption})}
+
+
+
+Returns the modulo counter status. 
+
+This API returns the modulo counter status, indicating which register gets loaded on the next capture event.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d}{DL\+\_\+\+ECAP\+\_\+\+EVENT} value indicating which CAPn register will be loaded on the next event 
+\end{DoxyReturn}
+\Hypertarget{group__DL__ECAP__AM13E230X_gaa5d17c0f66672af1c801bd6482ddd3c2}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_getTimeStampCounter@{DL\_ECAP\_getTimeStampCounter}}
+\index{DL\_ECAP\_getTimeStampCounter@{DL\_ECAP\_getTimeStampCounter}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_getTimeStampCounter()}{DL\_ECAP\_getTimeStampCounter()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gaa5d17c0f66672af1c801bd6482ddd3c2} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE uint32\+\_\+t DL\+\_\+\+ECAP\+\_\+get\+Time\+Stamp\+Counter (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{}\end{DoxyParamCaption})}
+
+
+
+Returns the time-\/stamp counter value. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The current timestamp counter value 
+\end{DoxyReturn}
+\Hypertarget{group__DL__ECAP__AM13E230X_gaec9fca10f572dada179e7b3b3127e04d}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_init@{DL\_ECAP\_init}}
+\index{DL\_ECAP\_init@{DL\_ECAP\_init}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_init()}{DL\_ECAP\_init()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gaec9fca10f572dada179e7b3b3127e04d} 
+void DL\+\_\+\+ECAP\+\_\+init (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{\mbox{\hyperlink{structDL__ECAP__Config}{DL\+\_\+\+ECAP\+\_\+\+Config}} \texorpdfstring{$\ast$}{*}}]{config}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the ECAP module. 
+
+This function configures the ECAP module according to the provided configuration.
+
+
+\begin{DoxyParams}{Parameters}
+{\em ecap} & Pointer to the ECAP register overlay \\
+\hline
+{\em config} & Pointer to the ECAP configuration structure \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_gab2bbc95754516a04e5944a35dfd659ea}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_initParamsSetDefault@{DL\_ECAP\_initParamsSetDefault}}
+\index{DL\_ECAP\_initParamsSetDefault@{DL\_ECAP\_initParamsSetDefault}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_initParamsSetDefault()}{DL\_ECAP\_initParamsSetDefault()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gab2bbc95754516a04e5944a35dfd659ea} 
+void DL\+\_\+\+ECAP\+\_\+init\+Params\+Set\+Default (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structDL__ECAP__Config}{DL\+\_\+\+ECAP\+\_\+\+Config}} \texorpdfstring{$\ast$}{*}}]{config}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the ECAP configuration parameters. 
+
+This function initializes all the parameters of the ECAP configuration structure to their default values.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em config} & Pointer to the ECAP configuration structure. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga7f0183ec070355fa7eb0cb69e0569cfe}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_loadCounter@{DL\_ECAP\_loadCounter}}
+\index{DL\_ECAP\_loadCounter@{DL\_ECAP\_loadCounter}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_loadCounter()}{DL\_ECAP\_loadCounter()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga7f0183ec070355fa7eb0cb69e0569cfe} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+load\+Counter (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{}\end{DoxyParamCaption})}
+
+
+
+Loads timestamp counter. 
+
+This API forces the value in the phase shift counter register to be loaded into the timestamp counter register. Make sure to enable loading of timestamp counter by calling \doxylink{group__DL__ECAP__AM13E230X_ga72629780c9d385dbfcda176744b1b788}{DL\+\_\+\+ECAP\+\_\+enable\+Load\+Counter()} API before calling this API.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_gab2ffc6e60a4ebd451b8595367bef7a64}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_reArm@{DL\_ECAP\_reArm}}
+\index{DL\_ECAP\_reArm@{DL\_ECAP\_reArm}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_reArm()}{DL\_ECAP\_reArm()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gab2ffc6e60a4ebd451b8595367bef7a64} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+re\+Arm (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{}\end{DoxyParamCaption})}
+
+
+
+Re-\/arms the e\+CAP module. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_gaf4ecb0f61a6dd05059c294d870244908}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_resetCounters@{DL\_ECAP\_resetCounters}}
+\index{DL\_ECAP\_resetCounters@{DL\_ECAP\_resetCounters}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_resetCounters()}{DL\_ECAP\_resetCounters()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gaf4ecb0f61a6dd05059c294d870244908} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+reset\+Counters (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{}\end{DoxyParamCaption})}
+
+
+
+Resets e\+CAP counters and flags. 
+
+This function resets the main counter (TSCTR), event filter, modulo counter, and interrupt flags.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga298b76ef07151d81bed1d46dd1aa79f3}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_selectECAPInput@{DL\_ECAP\_selectECAPInput}}
+\index{DL\_ECAP\_selectECAPInput@{DL\_ECAP\_selectECAPInput}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_selectECAPInput()}{DL\_ECAP\_selectECAPInput()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga298b76ef07151d81bed1d46dd1aa79f3} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+select\+ECAPInput (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{\mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac41e1159877ad357c812fb01778c7898}{DL\+\_\+\+ECAP\+\_\+\+INPUT}}}]{input}{}\end{DoxyParamCaption})}
+
+
+
+Select e\+CAP input. 
+
+This function selects the e\+CAP input signal.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em input} & is the e\+CAP input signal source to select \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_gaf64d32ca50fee472713189d69ea71092}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_setAPWMCompare@{DL\_ECAP\_setAPWMCompare}}
+\index{DL\_ECAP\_setAPWMCompare@{DL\_ECAP\_setAPWMCompare}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_setAPWMCompare()}{DL\_ECAP\_setAPWMCompare()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gaf64d32ca50fee472713189d69ea71092} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+set\+APWMCompare (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{uint32\+\_\+t}]{compare\+Count}{}\end{DoxyParamCaption})}
+
+
+
+Sets e\+CAP APWM on or off time count. 
+
+This function sets the on or off time count of the APWM waveform depending on the polarity of the output. If the output , as set by \doxylink{group__DL__ECAP__AM13E230X_ga3e2f51ee8264800aae66b7b897a3446d}{DL\+\_\+\+ECAP\+\_\+set\+APWMPolarity()}, is active high then compare\+Count determines the on time. If the output is active low then compare\+Count determines the off time. compare\+Count takes the actual count which is written to the register. The user is responsible for converting the desired frequency or time into the appropriate count value.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em compare\+Count} & is the compare count for APWM \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga052b58d2e8d4172238d6343f8ce76893}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_setAPWMPeriod@{DL\_ECAP\_setAPWMPeriod}}
+\index{DL\_ECAP\_setAPWMPeriod@{DL\_ECAP\_setAPWMPeriod}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_setAPWMPeriod()}{DL\_ECAP\_setAPWMPeriod()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga052b58d2e8d4172238d6343f8ce76893} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+set\+APWMPeriod (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{uint32\+\_\+t}]{period\+Count}{}\end{DoxyParamCaption})}
+
+
+
+Sets e\+CAP APWM period. 
+
+This function sets the period count of the APWM waveform. period\+Count takes the actual count which is written to the register. The user is responsible for converting the desired frequency or time into the period count.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em period\+Count} & is the period count to set for APWM \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga3e2f51ee8264800aae66b7b897a3446d}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_setAPWMPolarity@{DL\_ECAP\_setAPWMPolarity}}
+\index{DL\_ECAP\_setAPWMPolarity@{DL\_ECAP\_setAPWMPolarity}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_setAPWMPolarity()}{DL\_ECAP\_setAPWMPolarity()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga3e2f51ee8264800aae66b7b897a3446d} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+set\+APWMPolarity (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{\mbox{\hyperlink{group__DL__ECAP__AM13E230X_ga31ea2f740a0e447a54d1b25c8ae047b3}{DL\+\_\+\+ECAP\+\_\+\+APWM\+\_\+\+POLARITY}}}]{polarity}{}\end{DoxyParamCaption})}
+
+
+
+Sets e\+CAP APWM polarity. 
+
+This API sets the polarity of the e\+CAP in APWM mode.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em polarity} & is the polarity to set (active high or active low) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga547ac32bf8467647aa9a128d7e9e2421}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_setAPWMShadowCompare@{DL\_ECAP\_setAPWMShadowCompare}}
+\index{DL\_ECAP\_setAPWMShadowCompare@{DL\_ECAP\_setAPWMShadowCompare}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_setAPWMShadowCompare()}{DL\_ECAP\_setAPWMShadowCompare()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga547ac32bf8467647aa9a128d7e9e2421} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+set\+APWMShadow\+Compare (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{uint32\+\_\+t}]{compare\+Count}{}\end{DoxyParamCaption})}
+
+
+
+Sets e\+CAP APWM shadow on or off time count. 
+
+This function sets the shadow on or off time count of the APWM waveform depending on the polarity of the output. If the output, as set by \doxylink{group__DL__ECAP__AM13E230X_ga3e2f51ee8264800aae66b7b897a3446d}{DL\+\_\+\+ECAP\+\_\+set\+APWMPolarity()}, is active high then compare\+Count determines the on time. If the output is active low then compare\+Count determines the off time. compare\+Count takes the actual count which is written to the register. The user is responsible for converting the desired frequency or time into the appropriate count value.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em compare\+Count} & is the shadow on or off time count for APWM \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga89917e138ac67fb67f80bcefb68472fb}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_setAPWMShadowPeriod@{DL\_ECAP\_setAPWMShadowPeriod}}
+\index{DL\_ECAP\_setAPWMShadowPeriod@{DL\_ECAP\_setAPWMShadowPeriod}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_setAPWMShadowPeriod()}{DL\_ECAP\_setAPWMShadowPeriod()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga89917e138ac67fb67f80bcefb68472fb} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+set\+APWMShadow\+Period (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{uint32\+\_\+t}]{period\+Count}{}\end{DoxyParamCaption})}
+
+
+
+Sets e\+CAP APWM shadow period. 
+
+This API sets the shadow period count of the APWM waveform. period\+Count takes the actual count which is written to the register. The user is responsible for converting the desired frequency or time into the period count.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em period\+Count} & is the shadow period count to set for APWM \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga2afa445ccac540076210ac7e233d617f}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_setCaptureMode@{DL\_ECAP\_setCaptureMode}}
+\index{DL\_ECAP\_setCaptureMode@{DL\_ECAP\_setCaptureMode}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_setCaptureMode()}{DL\_ECAP\_setCaptureMode()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga2afa445ccac540076210ac7e233d617f} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+set\+Capture\+Mode (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{\mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaa7f6f88b81bda199d01c1708159b876d}{DL\+\_\+\+ECAP\+\_\+\+CAPTURE\+\_\+\+MODE}}}]{mode}{, }\item[{\mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d}{DL\+\_\+\+ECAP\+\_\+\+EVENT}}}]{event}{}\end{DoxyParamCaption})}
+
+
+
+Sets the capture mode. 
+
+This API sets the e\+CAP module to a continuous or one-\/shot mode. The value of event determines the event number at which the counter stops (in one-\/shot mode) or the counter wraps (in continuous mode).
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em mode} & is the capture mode \\
+\hline
+\mbox{\texttt{ in}}  & {\em event} & is the event number at which the counter stops or wraps \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_gaad317d113dfa7afe3791f94824427a18}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_setDMASource@{DL\_ECAP\_setDMASource}}
+\index{DL\_ECAP\_setDMASource@{DL\_ECAP\_setDMASource}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_setDMASource()}{DL\_ECAP\_setDMASource()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gaad317d113dfa7afe3791f94824427a18} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+set\+DMASource (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{\mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d}{DL\+\_\+\+ECAP\+\_\+\+EVENT}}}]{event}{}\end{DoxyParamCaption})}
+
+
+
+Sets the e\+CAP DMA source event. 
+
+This function sets the e\+CAP event source for the DMA trigger.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em event} & is the event number to be used as DMA source \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_gacad57d0c1a638e30efaa7195ac0a4d4e}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_setEmulationMode@{DL\_ECAP\_setEmulationMode}}
+\index{DL\_ECAP\_setEmulationMode@{DL\_ECAP\_setEmulationMode}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_setEmulationMode()}{DL\_ECAP\_setEmulationMode()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gacad57d0c1a638e30efaa7195ac0a4d4e} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+set\+Emulation\+Mode (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{\mbox{\hyperlink{group__DL__ECAP__AM13E230X_gab287bb3d35760eb2bdaa31993a4f8816}{DL\+\_\+\+ECAP\+\_\+\+EMULATION\+\_\+\+MODE}}}]{mode}{}\end{DoxyParamCaption})}
+
+
+
+Configures the emulation mode. 
+
+This function configures the e\+CAP counter (TSCTR) to the desired emulation mode when emulation suspension occurs. Valid values for modes are\+:
+\begin{DoxyItemize}
+\item DL\+\_\+\+ECAP\+\_\+\+EMULATION\+\_\+\+STOP -\/ Counter stops immediately on emulation suspension
+\item DL\+\_\+\+ECAP\+\_\+\+EMULATION\+\_\+\+RUN\+\_\+\+TO\+\_\+\+ZERO -\/ Counter runs until 0 on emulation suspension
+\item DL\+\_\+\+ECAP\+\_\+\+EMULATION\+\_\+\+FREE\+\_\+\+RUN -\/ Counter is unaffected by emulation suspension
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em mode} & is the emulation mode to set \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga5eb34dd4de8c9750da605052e0ef33a6}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_setEventPolarity@{DL\_ECAP\_setEventPolarity}}
+\index{DL\_ECAP\_setEventPolarity@{DL\_ECAP\_setEventPolarity}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_setEventPolarity()}{DL\_ECAP\_setEventPolarity()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga5eb34dd4de8c9750da605052e0ef33a6} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+set\+Event\+Polarity (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{\mbox{\hyperlink{group__DL__ECAP__AM13E230X_gac0c9d3d433155977d9b4a9029a4d785d}{DL\+\_\+\+ECAP\+\_\+\+EVENT}}}]{event}{, }\item[{\mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaf8b52a341dc93a4dcab0f0357cfa6ff7}{DL\+\_\+\+ECAP\+\_\+\+EVENT\+\_\+\+POLARITY}}}]{polarity}{}\end{DoxyParamCaption})}
+
+
+
+Sets the Capture Event polarity. 
+
+For each event the Capture event polarity value determines the edge on which the capture is activated.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em event} & The event number to be used \\
+\hline
+\mbox{\texttt{ in}}  & {\em polarity} & is polarity of the event \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga57cbe965c906cf1340788e680bea997d}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_setEventPrescaler@{DL\_ECAP\_setEventPrescaler}}
+\index{DL\_ECAP\_setEventPrescaler@{DL\_ECAP\_setEventPrescaler}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_setEventPrescaler()}{DL\_ECAP\_setEventPrescaler()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga57cbe965c906cf1340788e680bea997d} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+set\+Event\+Prescaler (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{uint16\+\_\+t}]{prescaler\+Value}{}\end{DoxyParamCaption})}
+
+
+
+Sets the input prescaler. 
+
+This API divides the ECAP input scaler. The input capture signal (pulse train) can be prescaled in multiples of 2 or can bypass the prescaler.
+
+Valid range of {\itshape prescaler\+Value} 0 = Divide by 1 (i.\+e,. no prescale, by-\/pass the prescaler) 1 = Divide by 2 2 = Divide by 4 3 = Divide by 6 4 = Divide by 8 5 = Divide by 10 ... 0x1E (30) = Divide by 60 0x1F (31) = Divide by 62 Must be less than DL\+\_\+\+ECAP\+\_\+\+MAX\+\_\+\+PRESCALER\+\_\+\+VALUE
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em prescaler\+Value} & is the prescaler value for ECAP input \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga2dedbf30de2745c49df4fb971492e24b}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_setPhaseShiftCount@{DL\_ECAP\_setPhaseShiftCount}}
+\index{DL\_ECAP\_setPhaseShiftCount@{DL\_ECAP\_setPhaseShiftCount}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_setPhaseShiftCount()}{DL\_ECAP\_setPhaseShiftCount()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga2dedbf30de2745c49df4fb971492e24b} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+set\+Phase\+Shift\+Count (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{uint32\+\_\+t}]{shift\+Count}{}\end{DoxyParamCaption})}
+
+
+
+Sets the counter phase shift value. 
+
+This function configures the counter phase shift value to be loaded into the main timestamp counter when a sync-\/in event occurs.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em shift\+Count} & The phase shift value to be loaded \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga6d5ef172f1d9ea1f6d77d69ff3c56317}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_setSyncInPulseSource@{DL\_ECAP\_setSyncInPulseSource}}
+\index{DL\_ECAP\_setSyncInPulseSource@{DL\_ECAP\_setSyncInPulseSource}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_setSyncInPulseSource()}{DL\_ECAP\_setSyncInPulseSource()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga6d5ef172f1d9ea1f6d77d69ff3c56317} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+set\+Sync\+In\+Pulse\+Source (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{\mbox{\hyperlink{group__DL__ECAP__AM13E230X_gaed36a92ad00e1aecbf06f516fa953961}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+IN\+\_\+\+PULSE\+\_\+\+SRC}}}]{source}{}\end{DoxyParamCaption})}
+
+
+
+Sets the source for sync-\/in pulse. 
+
+This API configures the source for the sync-\/in pulse to the e\+CAP module.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em source} & The source for the sync-\/in pulse \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_gaadf329fbcd0755119e0012fcc230a24e}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_setSyncOutMode@{DL\_ECAP\_setSyncOutMode}}
+\index{DL\_ECAP\_setSyncOutMode@{DL\_ECAP\_setSyncOutMode}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_setSyncOutMode()}{DL\_ECAP\_setSyncOutMode()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_gaadf329fbcd0755119e0012fcc230a24e} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+set\+Sync\+Out\+Mode (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{, }\item[{\mbox{\hyperlink{group__DL__ECAP__AM13E230X_gae8f711dc70a3bd352c8877f256a7b02e}{DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+OUT\+\_\+\+MODE}}}]{mode}{}\end{DoxyParamCaption})}
+
+
+
+Configures Sync out signal mode. 
+
+This function sets the sync-\/out mode for the e\+CAP module. Valid values for mode are\+:
+\begin{DoxyItemize}
+\item DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+OUT\+\_\+\+SYNCI -\/ Trigger sync out on sync-\/in event and software force.
+\item DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+OUT\+\_\+\+COUNTER\+\_\+\+PRD -\/ Trigger sync out when counter equals period.
+\item DL\+\_\+\+ECAP\+\_\+\+SYNC\+\_\+\+OUT\+\_\+\+DISABLED -\/ Disable sync out.
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\mbox{\texttt{ in}}  & {\em mode} & isthe sync-\/out mode to set \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga8f2fdf163a900fb8872e0fd732c820ce}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_startCounter@{DL\_ECAP\_startCounter}}
+\index{DL\_ECAP\_startCounter@{DL\_ECAP\_startCounter}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_startCounter()}{DL\_ECAP\_startCounter()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga8f2fdf163a900fb8872e0fd732c820ce} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+start\+Counter (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{}\end{DoxyParamCaption})}
+
+
+
+Starts the timestamp counter. 
+
+This API starts the ECAP timestamp counter (TSCTR) running.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DL__ECAP__AM13E230X_ga3b0883dfaf3aeb28546f8ae0af9ab2a9}\index{Driverlib ECAP API@{Driverlib ECAP API}!DL\_ECAP\_stopCounter@{DL\_ECAP\_stopCounter}}
+\index{DL\_ECAP\_stopCounter@{DL\_ECAP\_stopCounter}!Driverlib ECAP API@{Driverlib ECAP API}}
+\doxysubsubsubsection{\texorpdfstring{DL\_ECAP\_stopCounter()}{DL\_ECAP\_stopCounter()}}
+{\footnotesize\ttfamily \label{group__DL__ECAP__AM13E230X_ga3b0883dfaf3aeb28546f8ae0af9ab2a9} 
+\+\_\+\+\_\+\+STATIC\+\_\+\+INLINE void DL\+\_\+\+ECAP\+\_\+stop\+Counter (\begin{DoxyParamCaption}\item[{ECAP\+\_\+\+Regs \texorpdfstring{$\ast$}{*}}]{ecap}{}\end{DoxyParamCaption})}
+
+
+
+Stops the timestamp counter. 
+
+This API stops the ECAP timestamp counter (TSCTR) from running.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ecap} & Pointer to the register overlay for the peripheral \\
+\hline
+\end{DoxyParams}

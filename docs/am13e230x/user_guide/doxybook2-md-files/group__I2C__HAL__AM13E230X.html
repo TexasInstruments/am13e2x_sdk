@@ -1,0 +1,1256 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I2C HAL API &mdash; AM13E230X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../_static/ti-logo.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="LIN HAL API" href="group__LIN__HAL__AM13E230X.html" />
+    <link rel="prev" title="HAL (AM13E230X) API" href="group__HAL__AM13E230X.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            AM13E230X SDK User Guide v26.02.00
+              <img src="../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__BOARD__COMPONENTS.html">Board Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__COMPILER.html">Compiler specific types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__DCL__API__MODULE.html">Digital Control Library (DCL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__DL__AM13E230X.html">Driverlib (AM13E230X) APIs</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="group__HAL__AM13E230X.html">HAL (AM13E230X) API</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">I2C HAL API</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#structures">Structures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#types">Types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#functions">Functions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#defines">Defines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#detailed-description">Detailed Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#types-documentation">Types Documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#functions-documentation">Functions Documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#macros-documentation">Macros Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="group__LIN__HAL__AM13E230X.html">LIN HAL API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__SPI__HAL__AM13E230X.html">SPI HAL API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__UART__HAL__AM13E230X.html">UART HAL API</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="group__MATHLIB.html">MATHLIB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__UTILS.html">Utils API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_classes.html">Structures</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">AM13E230X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index_groups.html">API Guide</a></li>
+          <li class="breadcrumb-item"><a href="group__HAL__AM13E230X.html">HAL (AM13E230X) API</a></li>
+      <li class="breadcrumb-item active">I2C HAL API</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="i2c-hal-api">
+<h1>I2C HAL API<a class="headerlink" href="#i2c-hal-api" title="Link to this heading"></a></h1>
+<p><strong>Module:</strong> <strong><a class="reference internal" href="group__HAL__AM13E230X.html"><span class="std std-doc">HAL (AM13E230X) API</span></a></strong></p>
+<p><a class="reference internal" href="#detailed-description"><span class="xref myst">More…</span></a></p>
+<section id="structures">
+<h2>Structures<a class="headerlink" href="#structures" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>struct</p></td>
+<td><p><strong><a class="reference internal" href="structI2c__Hal__ControllerInitParamsType.html"><span class="std std-doc">I2c_Hal_ControllerInitParamsType</span></a></strong> <br>I2C Controller initialization parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p>struct</p></td>
+<td><p><strong><a class="reference internal" href="structI2c__Hal__ControllerInstanceType.html"><span class="std std-doc">I2c_Hal_ControllerInstanceType</span></a></strong> <br>I2C Controller instance.</p></td>
+</tr>
+<tr class="row-even"><td><p>struct</p></td>
+<td><p><strong><a class="reference internal" href="structI2c__Hal__ControllerTransactionType.html"><span class="std std-doc">I2c_Hal_ControllerTransactionType</span></a></strong> <br>I2C Controller transaction parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p>struct</p></td>
+<td><p><strong><a class="reference internal" href="structI2c__Hal__TargetInitParamsType.html"><span class="std std-doc">I2c_Hal_TargetInitParamsType</span></a></strong> <br>I2C Target initialization parameters.</p></td>
+</tr>
+<tr class="row-even"><td><p>struct</p></td>
+<td><p><strong><a class="reference internal" href="structI2c__Hal__TargetInstanceType.html"><span class="std std-doc">I2c_Hal_TargetInstanceType</span></a></strong> <br>I2C Target instance.</p></td>
+</tr>
+<tr class="row-odd"><td><p>struct</p></td>
+<td><p><strong><a class="reference internal" href="structI2c__Hal__TargetTransactionType.html"><span class="std std-doc">I2c_Hal_TargetTransactionType</span></a></strong> <br>I2C Target transaction parameters.</p></td>
+</tr>
+<tr class="row-even"><td><p>struct</p></td>
+<td><p><strong><a class="reference internal" href="structI2c__Hal__TransactionStatusType.html"><span class="std std-doc">I2c_Hal_TransactionStatusType</span></a></strong> <br>Transfer status, used by both controller and target APIs.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="types">
+<h2>Types<a class="headerlink" href="#types" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-i2c-hal-statetype"><span class="std std-ref">I2c_Hal_StateType</span></a></strong> { I2C_HAL_STATE_UNCONFIGURED = 0U, I2C_HAL_STATE_READY = 1U, I2C_HAL_STATE_TRANSFER = 2U}<br>I2C instance states.</p></td>
+</tr>
+<tr class="row-odd"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-i2c-hal-speedtype"><span class="std std-ref">I2c_Hal_SpeedType</span></a></strong> { I2C_HAL_SPEED_STANDARD = 0U, I2C_HAL_SPEED_FAST = 1U, I2C_HAL_SPEED_FAST_PLUS = 2U}<br>I2C speed modes.</p></td>
+</tr>
+<tr class="row-even"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-i2c-hal-addressingmodetype"><span class="std std-ref">I2c_Hal_AddressingModeType</span></a></strong> { I2C_HAL_ADDRESSING_MODE_7BIT, I2C_HAL_ADDRESSING_MODE_10BIT}<br>I2C addressing modes.</p></td>
+</tr>
+<tr class="row-odd"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-i2c-hal-operatingmodetype"><span class="std std-ref">I2c_Hal_OperatingModeType</span></a></strong> { I2C_HAL_OPERATING_MODE_TRANSMIT, I2C_HAL_OPERATING_MODE_RECEIVE}<br>I2C Operational Modes.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-controllerinitparamssetdefault"><span class="std std-ref">I2c_Hal_ControllerInitParamsSetDefault</span></a></strong>(<a class="reference internal" href="structI2c__Hal__ControllerInitParamsType.html"><span class="std std-doc">I2c_Hal_ControllerInitParamsType</span></a> * paramsPtr)<br>Initializes the I2C Controller Parameters with default values.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-targetinitparamssetdefault"><span class="std std-ref">I2c_Hal_TargetInitParamsSetDefault</span></a></strong>(<a class="reference internal" href="structI2c__Hal__TargetInitParamsType.html"><span class="std std-doc">I2c_Hal_TargetInitParamsType</span></a> * paramsPtr)<br>Initializes the I2C Target Parameters with default values.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-controllerinit"><span class="std std-ref">I2c_Hal_ControllerInit</span></a></strong>(<a class="reference internal" href="structI2c__Hal__ControllerInstanceType.html"><span class="std std-doc">I2c_Hal_ControllerInstanceType</span></a> * controllerInstancePtr, const <a class="reference internal" href="structI2c__Hal__ControllerInitParamsType.html"><span class="std std-doc">I2c_Hal_ControllerInitParamsType</span></a> * paramsPtr)<br>Initializes the I2C controller hardware.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-controllertransferpolling"><span class="std std-ref">I2c_Hal_ControllerTransferPolling</span></a></strong>(<a class="reference internal" href="structI2c__Hal__ControllerInstanceType.html"><span class="std std-doc">I2c_Hal_ControllerInstanceType</span></a> * controllerInstancePtr, const <a class="reference internal" href="structI2c__Hal__ControllerTransactionType.html"><span class="std std-doc">I2c_Hal_ControllerTransactionType</span></a> * controllerTransactionPtr)<br>Performs a transfer operation in controller mode using polling.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-controllertransferinterrupt"><span class="std std-ref">I2c_Hal_ControllerTransferInterrupt</span></a></strong>(<a class="reference internal" href="structI2c__Hal__ControllerInstanceType.html"><span class="std std-doc">I2c_Hal_ControllerInstanceType</span></a> * controllerInstancePtr, const <a class="reference internal" href="structI2c__Hal__ControllerTransactionType.html"><span class="std std-doc">I2c_Hal_ControllerTransactionType</span></a> * controllerTransactionPtr)<br>Initiates a transfer operation in controller mode using interrupts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-controllertransfercontinuepolling"><span class="std std-ref">I2c_Hal_ControllerTransferContinuePolling</span></a></strong>(<a class="reference internal" href="structI2c__Hal__ControllerInstanceType.html"><span class="std std-doc">I2c_Hal_ControllerInstanceType</span></a> * controllerInstancePtr, <a class="reference internal" href="structI2c__Hal__TransactionStatusType.html"><span class="std std-doc">I2c_Hal_TransactionStatusType</span></a> * transferStatusPtr)<br>Continue I2C Controller transfer in polling mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-getcontrollercurrentstate"><span class="std std-ref">I2c_Hal_GetControllerCurrentState</span></a></strong>(const <a class="reference internal" href="structI2c__Hal__ControllerInstanceType.html"><span class="std std-doc">I2c_Hal_ControllerInstanceType</span></a> * controllerInstancePtr, <a class="reference internal" href="#enum-i2c-hal-statetype"><span class="std std-ref">I2c_Hal_StateType</span></a> * statePtr)<br>Get I2C Controller Current State.</p></td>
+</tr>
+<tr class="row-odd"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-controllertransfercompletecallback"><span class="std std-ref">I2c_Hal_ControllerTransferCompleteCallback</span></a></strong>(<a class="reference internal" href="structI2c__Hal__ControllerInstanceType.html"><span class="std std-doc">I2c_Hal_ControllerInstanceType</span></a> * controllerInstancePtr, <a class="reference internal" href="structI2c__Hal__TransactionStatusType.html"><span class="std std-doc">I2c_Hal_TransactionStatusType</span></a> * transferStatusPtr, void * userArgsPtr)<br>I2C Controller transfer complete callback (interrupt mode only)</p></td>
+</tr>
+<tr class="row-even"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-controllererrorcallback"><span class="std std-ref">I2c_Hal_ControllerErrorCallback</span></a></strong>(<a class="reference internal" href="structI2c__Hal__ControllerInstanceType.html"><span class="std std-doc">I2c_Hal_ControllerInstanceType</span></a> * controllerInstancePtr, <a class="reference internal" href="structI2c__Hal__TransactionStatusType.html"><span class="std std-doc">I2c_Hal_TransactionStatusType</span></a> * transferStatusPtr, void * userArgsPtr)<br>I2C Controller error callback (interrupt mode only)</p></td>
+</tr>
+<tr class="row-odd"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-controllerinterrupthandler"><span class="std std-ref">I2c_Hal_ControllerInterruptHandler</span></a></strong>(<a class="reference internal" href="structI2c__Hal__ControllerInstanceType.html"><span class="std std-doc">I2c_Hal_ControllerInstanceType</span></a> * controllerInstancePtr)<br>I2C Controller interrupt handler.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-controllerdeinit"><span class="std std-ref">I2c_Hal_ControllerDeInit</span></a></strong>(<a class="reference internal" href="structI2c__Hal__ControllerInstanceType.html"><span class="std std-doc">I2c_Hal_ControllerInstanceType</span></a> * controllerInstancePtr)<br>De-initializes an I2C controller instance.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-controllertransferabort"><span class="std std-ref">I2c_Hal_ControllerTransferAbort</span></a></strong>(<a class="reference internal" href="structI2c__Hal__ControllerInstanceType.html"><span class="std std-doc">I2c_Hal_ControllerInstanceType</span></a> * targetInstancePtr, <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a> timeoutCount, <a class="reference internal" href="structI2c__Hal__TransactionStatusType.html"><span class="std std-doc">I2c_Hal_TransactionStatusType</span></a> * transferStatusPtr)<br>Aborts an ongoing Controller transaction.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-controllertransferdma"><span class="std std-ref">I2c_Hal_ControllerTransferDma</span></a></strong>(<a class="reference internal" href="structI2c__Hal__ControllerInstanceType.html"><span class="std std-doc">I2c_Hal_ControllerInstanceType</span></a> * controllerInstancePtr, const <a class="reference internal" href="structI2c__Hal__ControllerTransactionType.html"><span class="std std-doc">I2c_Hal_ControllerTransactionType</span></a> * controllerTransactionPtr)<br>Initiates a transfer operation in controller mode using DMA.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-controllertransferabortdma"><span class="std std-ref">I2c_Hal_ControllerTransferAbortDma</span></a></strong>(<a class="reference internal" href="structI2c__Hal__ControllerInstanceType.html"><span class="std std-doc">I2c_Hal_ControllerInstanceType</span></a> * controllerInstancePtr, <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a> timeoutCount, <a class="reference internal" href="structI2c__Hal__TransactionStatusType.html"><span class="std std-doc">I2c_Hal_TransactionStatusType</span></a> * transferStatusPtr)<br>Aborts an ongoing Controller DMA transaction.</p></td>
+</tr>
+<tr class="row-even"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-controllerdmainterrupthandler"><span class="std std-ref">I2c_Hal_ControllerDmaInterruptHandler</span></a></strong>(<a class="reference internal" href="structI2c__Hal__ControllerInstanceType.html"><span class="std std-doc">I2c_Hal_ControllerInstanceType</span></a> * controllerInstancePtr)<br>I2C Controller DMA interrupt handler.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-targetinit"><span class="std std-ref">I2c_Hal_TargetInit</span></a></strong>(<a class="reference internal" href="structI2c__Hal__TargetInstanceType.html"><span class="std std-doc">I2c_Hal_TargetInstanceType</span></a> * targetInstancePtr, const <a class="reference internal" href="structI2c__Hal__TargetInitParamsType.html"><span class="std std-doc">I2c_Hal_TargetInitParamsType</span></a> * paramsPtr)<br>Initializes the I2C target hardware.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-gettargetcurrentstate"><span class="std std-ref">I2c_Hal_GetTargetCurrentState</span></a></strong>(const <a class="reference internal" href="structI2c__Hal__TargetInstanceType.html"><span class="std std-doc">I2c_Hal_TargetInstanceType</span></a> * targetInstancePtr, <a class="reference internal" href="#enum-i2c-hal-statetype"><span class="std std-ref">I2c_Hal_StateType</span></a> * statePtr)<br>Get I2C Target Current State.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-targettransferpolling"><span class="std std-ref">I2c_Hal_TargetTransferPolling</span></a></strong>(<a class="reference internal" href="structI2c__Hal__TargetInstanceType.html"><span class="std std-doc">I2c_Hal_TargetInstanceType</span></a> * targetInstancePtr, <a class="reference internal" href="structI2c__Hal__TargetTransactionType.html"><span class="std std-doc">I2c_Hal_TargetTransactionType</span></a> * targetTransactionPtr)<br>Performs a transfer operation in target mode using polling.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-targettransferinterrupt"><span class="std std-ref">I2c_Hal_TargetTransferInterrupt</span></a></strong>(<a class="reference internal" href="structI2c__Hal__TargetInstanceType.html"><span class="std std-doc">I2c_Hal_TargetInstanceType</span></a> * targetInstancePtr, <a class="reference internal" href="structI2c__Hal__TargetTransactionType.html"><span class="std std-doc">I2c_Hal_TargetTransactionType</span></a> * targetTransactionPtr)<br>Performs a transfer operation in target mode using interrupts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-targettransfercontinuepolling"><span class="std std-ref">I2c_Hal_TargetTransferContinuePolling</span></a></strong>(<a class="reference internal" href="structI2c__Hal__TargetInstanceType.html"><span class="std std-doc">I2c_Hal_TargetInstanceType</span></a> * targetInstancePtr, <a class="reference internal" href="structI2c__Hal__TransactionStatusType.html"><span class="std std-doc">I2c_Hal_TransactionStatusType</span></a> * transferStatusPtr)<br>Get Target Transaction Status. Only valid in polling mode.</p></td>
+</tr>
+<tr class="row-even"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-targetinterrupthandler"><span class="std std-ref">I2c_Hal_TargetInterruptHandler</span></a></strong>(<a class="reference internal" href="structI2c__Hal__TargetInstanceType.html"><span class="std std-doc">I2c_Hal_TargetInstanceType</span></a> * targetInstancePtr)<br>I2C Target interrupt handler.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-targetdeinit"><span class="std std-ref">I2c_Hal_TargetDeInit</span></a></strong>(<a class="reference internal" href="structI2c__Hal__TargetInstanceType.html"><span class="std std-doc">I2c_Hal_TargetInstanceType</span></a> * targetInstancePtr)<br>De-initializes an I2C target instance.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-targettransferabort"><span class="std std-ref">I2c_Hal_TargetTransferAbort</span></a></strong>(<a class="reference internal" href="structI2c__Hal__TargetInstanceType.html"><span class="std std-doc">I2c_Hal_TargetInstanceType</span></a> * targetInstancePtr, <a class="reference internal" href="structI2c__Hal__TransactionStatusType.html"><span class="std std-doc">I2c_Hal_TransactionStatusType</span></a> * transferStatusPtr)<br>Aborts an ongoing Target transaction.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-targetaddressmatchcallback"><span class="std std-ref">I2c_Hal_TargetAddressMatchCallback</span></a></strong>(<a class="reference internal" href="structI2c__Hal__TargetInstanceType.html"><span class="std std-doc">I2c_Hal_TargetInstanceType</span></a> * targetInstancePtr, <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-boolean"><span class="std std-ref">boolean</span></a> isTransferDirectionRead, <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint16"><span class="std std-ref">uint16</span></a> matchedAddress, void * userArgsPtr)<br>I2C Target address match callback handler.</p></td>
+</tr>
+<tr class="row-even"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-targettransfercompletecallback"><span class="std std-ref">I2c_Hal_TargetTransferCompleteCallback</span></a></strong>(<a class="reference internal" href="structI2c__Hal__TargetInstanceType.html"><span class="std std-doc">I2c_Hal_TargetInstanceType</span></a> * targetInstancePtr, <a class="reference internal" href="structI2c__Hal__TransactionStatusType.html"><span class="std std-doc">I2c_Hal_TransactionStatusType</span></a> * transferStatusPtr, void * userArgsPtr)<br>I2C Target transfer complete callback. Only valid in interrupt mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-i2c-hal-targeterrorcallback"><span class="std std-ref">I2c_Hal_TargetErrorCallback</span></a></strong>(<a class="reference internal" href="structI2c__Hal__TargetInstanceType.html"><span class="std std-doc">I2c_Hal_TargetInstanceType</span></a> * targetInstancePtr, <a class="reference internal" href="structI2c__Hal__TransactionStatusType.html"><span class="std std-doc">I2c_Hal_TransactionStatusType</span></a> * transferStatusPtr, void * userArgsPtr)<br>Callback for any error in target mode. Only valid in interrupt.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="defines">
+<h2>Defines<a class="headerlink" href="#defines" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-error-none"><span class="std std-ref">I2C_HAL_ERROR_NONE</span></a></strong> <br>No error.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-error-invalid-instance"><span class="std std-ref">I2C_HAL_ERROR_INVALID_INSTANCE</span></a></strong> <br>Invalid instance pointer.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-error-invalid-params"><span class="std std-ref">I2C_HAL_ERROR_INVALID_PARAMS</span></a></strong> <br>Invalid parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-error-unsupported-feature"><span class="std std-ref">I2C_HAL_ERROR_UNSUPPORTED_FEATURE</span></a></strong> <br>Unsupported Feature (e.g., target API in controller mode)</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-error-hw-busy"><span class="std std-ref">I2C_HAL_ERROR_HW_BUSY</span></a></strong> <br>HW Busy Error.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-error-transfer"><span class="std std-ref">I2C_HAL_ERROR_TRANSFER</span></a></strong> <br>API Transfer Error.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-error-none"><span class="std std-ref">I2C_HAL_TRANSFER_ERROR_NONE</span></a></strong> <br>No error during transfer.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-error-controller-timeout"><span class="std std-ref">I2C_HAL_TRANSFER_ERROR_CONTROLLER_TIMEOUT</span></a></strong> <br>Controller operation timed out.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-error-clock-low-timeout"><span class="std std-ref">I2C_HAL_TRANSFER_ERROR_CLOCK_LOW_TIMEOUT</span></a></strong> <br>Serial Clock Low Timeout Error.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-error-abort"><span class="std std-ref">I2C_HAL_TRANSFER_ERROR_ABORT</span></a></strong> <br>Transfer Abort/ Terminate Error.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-error-target-rxfifo-overflow"><span class="std std-ref">I2C_HAL_TRANSFER_ERROR_TARGET_RXFIFO_OVERFLOW</span></a></strong> <br>Target Receive FIFO Overflow Error.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-error-controller-nack-data"><span class="std std-ref">I2C_HAL_TRANSFER_ERROR_CONTROLLER_NACK_DATA</span></a></strong> <br>Target NACKed the data from controller.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-error-controller-nack-addr"><span class="std std-ref">I2C_HAL_TRANSFER_ERROR_CONTROLLER_NACK_ADDR</span></a></strong> <br>Target NACKed the address from controller.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-error-controller-arb-lost"><span class="std std-ref">I2C_HAL_TRANSFER_ERROR_CONTROLLER_ARB_LOST</span></a></strong> <br>Controller lost arbitration in multi-master mode.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-error-bus-busy"><span class="std std-ref">I2C_HAL_TRANSFER_ERROR_BUS_BUSY</span></a></strong> <br>Bus is busy, cannot initiate transfer.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-error-target-nack"><span class="std std-ref">I2C_HAL_TRANSFER_ERROR_TARGET_NACK</span></a></strong> <br>Target NACK Error.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-error-bus-error"><span class="std std-ref">I2C_HAL_TRANSFER_ERROR_BUS_ERROR</span></a></strong> <br>Bus Error.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-error-target-txfifo-underflow"><span class="std std-ref">I2C_HAL_TRANSFER_ERROR_TARGET_TXFIFO_UNDERFLOW</span></a></strong> <br>Target Transmit FIFO Underflow Error.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-error-unspecified"><span class="std std-ref">I2C_HAL_TRANSFER_ERROR_UNSPECIFIED</span></a></strong> <br>Unspecified error.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-option-none"><span class="std std-ref">I2C_HAL_TRANSFER_OPTION_NONE</span></a></strong> <br>None specified.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-option-start-enable"><span class="std std-ref">I2C_HAL_TRANSFER_OPTION_START_ENABLE</span></a></strong> <br>Enable START condition.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-option-stop-enable"><span class="std std-ref">I2C_HAL_TRANSFER_OPTION_STOP_ENABLE</span></a></strong> <br>Enable STOP condition.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-option-write"><span class="std std-ref">I2C_HAL_TRANSFER_OPTION_WRITE</span></a></strong> <br>Write operation.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-option-read"><span class="std std-ref">I2C_HAL_TRANSFER_OPTION_READ</span></a></strong> <br>Read operation.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-option-clock-stretch-enable"><span class="std std-ref">I2C_HAL_TRANSFER_OPTION_CLOCK_STRETCH_ENABLE</span></a></strong> <br>Enable clock stretching.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-option-pec-enable"><span class="std std-ref">I2C_HAL_TRANSFER_OPTION_PEC_ENABLE</span></a></strong> <br>Enable Packet Error Checking (PEC)</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-scl-low-period"><span class="std std-ref">I2C_HAL_SCL_LOW_PERIOD</span></a></strong> <br>SCL low period in I2C clock cycles.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-scl-high-period"><span class="std std-ref">I2C_HAL_SCL_HIGH_PERIOD</span></a></strong> <br>SCL high period in I2C clock cycles.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-option-controller-tx-default"><span class="std std-ref">I2C_HAL_TRANSFER_OPTION_CONTROLLER_TX_DEFAULT</span></a></strong> <br>Controller transmit transfer options.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-option-controller-rx-default"><span class="std std-ref">I2C_HAL_TRANSFER_OPTION_CONTROLLER_RX_DEFAULT</span></a></strong> <br>Controller receive transfer options.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-option-target-tx-default"><span class="std std-ref">I2C_HAL_TRANSFER_OPTION_TARGET_TX_DEFAULT</span></a></strong> <br>Target transmit transfer options.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-i2c-hal-transfer-option-target-rx-default"><span class="std std-ref">I2C_HAL_TRANSFER_OPTION_TARGET_RX_DEFAULT</span></a></strong> <br>Target receive transfer options.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="detailed-description">
+<h2>Detailed Description<a class="headerlink" href="#detailed-description" title="Link to this heading"></a></h2>
+<p><strong>Note</strong>: All transfer APIs are non-blocking unless specified otherwise, i.e they dont wait for the RX/TX operation to complete.</p>
+<p>For a given I2C instance, the APIs to use depends on the operation mode - controller or target that is needed. Only APIs valid in a operation mode should be used by the application, else behavior is undefined.</p>
+<p>I2C transfer APIs can be used in below operation modes</p>
+<ul class="simple">
+<li><p>Polling mode</p>
+<ul>
+<li><p>APIs to use for data transfer <a class="reference internal" href="#function-i2c-hal-controllertransferpolling"><span class="std std-ref">I2c_Hal_ControllerTransferPolling</span></a>, <a class="reference internal" href="#function-i2c-hal-targettransferpolling"><span class="std std-ref">I2c_Hal_TargetTransferPolling</span></a>.</p></li>
+<li><p>APIs to use to check for transfer completion,</p>
+<ul>
+<li><p><a class="reference internal" href="#function-i2c-hal-controllertransfercontinuepolling"><span class="std std-ref">I2c_Hal_ControllerTransferContinuePolling</span></a> or <a class="reference internal" href="#function-i2c-hal-targettransfercontinuepolling"><span class="std std-ref">I2c_Hal_TargetTransferContinuePolling</span></a> is called in polling mode to wait for completion of the transaction</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#function-i2c-hal-controllerinterrupthandler"><span class="std std-ref">I2c_Hal_ControllerInterruptHandler</span></a> must not be registered to CPU interrupt line</p></li>
+<li><p><a class="reference internal" href="#function-i2c-hal-controllertransfercompletecallback"><span class="std std-ref">I2c_Hal_ControllerTransferCompleteCallback</span></a>, <a class="reference internal" href="#function-i2c-hal-targettransfercompletecallback"><span class="std std-ref">I2c_Hal_TargetTransferCompleteCallback</span></a> are not called in this mode</p></li>
+</ul>
+</li>
+<li><p>Interrupt mode</p>
+<ul>
+<li><p>APIs to use for data transfer <a class="reference internal" href="#function-i2c-hal-controllertransferinterrupt"><span class="std std-ref">I2c_Hal_ControllerTransferInterrupt</span></a>, <a class="reference internal" href="#function-i2c-hal-targettransferinterrupt"><span class="std std-ref">I2c_Hal_TargetTransferInterrupt</span></a></p></li>
+<li><p>APIs to use to check for transfer completion,</p>
+<ul>
+<li><p><a class="reference internal" href="#function-i2c-hal-controllertransfercompletecallback"><span class="std std-ref">I2c_Hal_ControllerTransferCompleteCallback</span></a> or <a class="reference internal" href="#function-i2c-hal-targettransfercompletecallback"><span class="std std-ref">I2c_Hal_TargetTransferCompleteCallback</span></a> is called when the transfer completes</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#function-i2c-hal-controllererrorcallback"><span class="std std-ref">I2c_Hal_ControllerErrorCallback</span></a>, <a class="reference internal" href="#function-i2c-hal-targeterrorcallback"><span class="std std-ref">I2c_Hal_TargetErrorCallback</span></a> are called in case of any error during transfer</p></li>
+<li><p><a class="reference internal" href="#function-i2c-hal-controllerinterrupthandler"><span class="std std-ref">I2c_Hal_ControllerInterruptHandler</span></a> or <a class="reference internal" href="#function-i2c-hal-targetinterrupthandler"><span class="std std-ref">I2c_Hal_TargetInterruptHandler</span></a> must be called as part of the ISR registered to CPU interrupt line</p></li>
+<li><p><a class="reference internal" href="#function-i2c-hal-controllertransfercontinuepolling"><span class="std std-ref">I2c_Hal_ControllerTransferContinuePolling</span></a>, <a class="reference internal" href="#function-i2c-hal-targettransfercontinuepolling"><span class="std std-ref">I2c_Hal_TargetTransferContinuePolling</span></a> should NOT be used</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="types-documentation">
+<h2>Types Documentation<a class="headerlink" href="#types-documentation" title="Link to this heading"></a></h2>
+<section id="enum-i2c-hal-statetype">
+<h3>enum I2c_Hal_StateType<a class="headerlink" href="#enum-i2c-hal-statetype" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>I2C_HAL_STATE_UNCONFIGURED</p></td>
+<td><p>0U</p></td>
+<td><p>Instance not initialized or disabled</p></td>
+</tr>
+<tr class="row-odd"><td><p>I2C_HAL_STATE_READY</p></td>
+<td><p>1U</p></td>
+<td><p>Instance initialized and ready for use</p></td>
+</tr>
+<tr class="row-even"><td><p>I2C_HAL_STATE_TRANSFER</p></td>
+<td><p>2U</p></td>
+<td><p>Data transfer is ongoing</p></td>
+</tr>
+</tbody>
+</table>
+<p>I2C instance states.</p>
+</section>
+<section id="enum-i2c-hal-speedtype">
+<h3>enum I2c_Hal_SpeedType<a class="headerlink" href="#enum-i2c-hal-speedtype" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>I2C_HAL_SPEED_STANDARD</p></td>
+<td><p>0U</p></td>
+<td><p>Standard mode (100 kHz)</p></td>
+</tr>
+<tr class="row-odd"><td><p>I2C_HAL_SPEED_FAST</p></td>
+<td><p>1U</p></td>
+<td><p>Fast mode (400 kHz)</p></td>
+</tr>
+<tr class="row-even"><td><p>I2C_HAL_SPEED_FAST_PLUS</p></td>
+<td><p>2U</p></td>
+<td><p>Fast mode plus (1 MHz)</p></td>
+</tr>
+</tbody>
+</table>
+<p>I2C speed modes.</p>
+</section>
+<section id="enum-i2c-hal-addressingmodetype">
+<h3>enum I2c_Hal_AddressingModeType<a class="headerlink" href="#enum-i2c-hal-addressingmodetype" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>I2C_HAL_ADDRESSING_MODE_7BIT</p></td>
+<td><p></p></td>
+<td><p>7-bit addressing mode</p></td>
+</tr>
+<tr class="row-odd"><td><p>I2C_HAL_ADDRESSING_MODE_10BIT</p></td>
+<td><p></p></td>
+<td><p>10-bit addressing mode</p></td>
+</tr>
+</tbody>
+</table>
+<p>I2C addressing modes.</p>
+</section>
+<section id="enum-i2c-hal-operatingmodetype">
+<h3>enum I2c_Hal_OperatingModeType<a class="headerlink" href="#enum-i2c-hal-operatingmodetype" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>I2C_HAL_OPERATING_MODE_TRANSMIT</p></td>
+<td><p></p></td>
+<td><p>I2C Transmit Mode</p></td>
+</tr>
+<tr class="row-odd"><td><p>I2C_HAL_OPERATING_MODE_RECEIVE</p></td>
+<td><p></p></td>
+<td><p>I2C Receive Mode</p></td>
+</tr>
+</tbody>
+</table>
+<p>I2C Operational Modes.</p>
+</section>
+</section>
+<section id="functions-documentation">
+<h2>Functions Documentation<a class="headerlink" href="#functions-documentation" title="Link to this heading"></a></h2>
+<section id="function-i2c-hal-controllerinitparamssetdefault">
+<h3>function I2c_Hal_ControllerInitParamsSetDefault<a class="headerlink" href="#function-i2c-hal-controllerinitparamssetdefault" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_ControllerInitParamsSetDefault</span><span class="p">(</span>
+    <span class="n">I2c_Hal_ControllerInitParamsType</span> <span class="o">*</span> <span class="n">paramsPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Initializes the I2C Controller Parameters with default values.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>paramsPtr</strong> Pointer to controller initialization parameters</p></li>
+</ul>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if successful, otherwise an error code</p>
+</section>
+<section id="function-i2c-hal-targetinitparamssetdefault">
+<h3>function I2c_Hal_TargetInitParamsSetDefault<a class="headerlink" href="#function-i2c-hal-targetinitparamssetdefault" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_TargetInitParamsSetDefault</span><span class="p">(</span>
+    <span class="n">I2c_Hal_TargetInitParamsType</span> <span class="o">*</span> <span class="n">paramsPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Initializes the I2C Target Parameters with default values.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>paramsPtr</strong> Pointer to target initialization parameters</p></li>
+</ul>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if successful, otherwise an error code</p>
+</section>
+<section id="function-i2c-hal-controllerinit">
+<h3>function I2c_Hal_ControllerInit<a class="headerlink" href="#function-i2c-hal-controllerinit" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_ControllerInit</span><span class="p">(</span>
+    <span class="n">I2c_Hal_ControllerInstanceType</span> <span class="o">*</span> <span class="n">controllerInstancePtr</span><span class="p">,</span>
+    <span class="n">const</span> <span class="n">I2c_Hal_ControllerInitParamsType</span> <span class="o">*</span> <span class="n">paramsPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Initializes the I2C controller hardware.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>controllerInstancePtr</strong> Pointer to the controller instance</p></li>
+<li><p><strong>paramsPtr</strong> Pointer to controller initialization parameters</p></li>
+</ul>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if successful, otherwise an error code</p>
+<p>This function initializes the I2C controller mode hardware instance with the provided configuration parameters. The function configures clock settings, operating parameters, and prepares the hardware for data transfer operations.</p>
+</section>
+<section id="function-i2c-hal-controllertransferpolling">
+<h3>function I2c_Hal_ControllerTransferPolling<a class="headerlink" href="#function-i2c-hal-controllertransferpolling" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_ControllerTransferPolling</span><span class="p">(</span>
+    <span class="n">I2c_Hal_ControllerInstanceType</span> <span class="o">*</span> <span class="n">controllerInstancePtr</span><span class="p">,</span>
+    <span class="n">const</span> <span class="n">I2c_Hal_ControllerTransactionType</span> <span class="o">*</span> <span class="n">controllerTransactionPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Performs a transfer operation in controller mode using polling.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>controllerInstancePtr</strong> Pointer to the controller instance (must be initialized)</p></li>
+<li><p><strong>controllerTransactionPtr</strong> Pointer to transaction parameters (address, buffer, size, options)</p></li>
+</ul>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if operation completed successfully, otherwise an appropriate error code</p>
+<p>This function executes a transfer operation to an I2C target device in controller mode using polling. Depending on the transfer options, it can perform:</p>
+<ul class="simple">
+<li><p>Writing data to the target</p></li>
+<li><p>Reading data from the target</p></li>
+<li><p>Combining write and read operations</p></li>
+</ul>
+<p>The function:</p>
+<ul class="simple">
+<li><p>Generates START condition</p></li>
+<li><p>Transmits target address</p></li>
+<li><p>Performs data transfer (TX and/or RX)</p></li>
+<li><p>Optionally generates STOP condition</p></li>
+</ul>
+<p>For multi-byte transfers, call <a class="reference internal" href="#function-i2c-hal-controllertransfercontinuepolling"><span class="std std-ref">I2c_Hal_ControllerTransferContinuePolling</span></a> repeatedly until transfer is complete.</p>
+</section>
+<section id="function-i2c-hal-controllertransferinterrupt">
+<h3>function I2c_Hal_ControllerTransferInterrupt<a class="headerlink" href="#function-i2c-hal-controllertransferinterrupt" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_ControllerTransferInterrupt</span><span class="p">(</span>
+    <span class="n">I2c_Hal_ControllerInstanceType</span> <span class="o">*</span> <span class="n">controllerInstancePtr</span><span class="p">,</span>
+    <span class="n">const</span> <span class="n">I2c_Hal_ControllerTransactionType</span> <span class="o">*</span> <span class="n">controllerTransactionPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Initiates a transfer operation in controller mode using interrupts.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>controllerInstancePtr</strong> Pointer to the controller instance</p></li>
+<li><p><strong>controllerTransactionPtr</strong> Pointer to transaction parameters</p></li>
+</ul>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if operation initiated successfully, otherwise an appropriate error code</p>
+<p>This function initiates an asynchronous transfer operation to an I2C target device in controller mode. Depending on the transfer options, it can perform:</p>
+<ul class="simple">
+<li><p>Writing data to the target</p></li>
+<li><p>Reading data from the target</p></li>
+<li><p>Combining write and read operations</p></li>
+</ul>
+<p>The function configures the controller to:</p>
+<ul class="simple">
+<li><p>Generate START condition</p></li>
+<li><p>Transmit target address</p></li>
+<li><p>Perform data transfer (TX and/or RX)</p></li>
+<li><p>Optionally generate STOP condition</p></li>
+</ul>
+<p>The function returns immediately, and the transfer is handled asynchronously through interrupts. When the transfer is complete, the configured callback function will be invoked.</p>
+<p>See also <a class="reference internal" href="#function-i2c-hal-controllertransfercompletecallback"><span class="std std-ref">I2c_Hal_ControllerTransferCompleteCallback</span></a>, <a class="reference internal" href="#function-i2c-hal-controllererrorcallback"><span class="std std-ref">I2c_Hal_ControllerErrorCallback</span></a></p>
+</section>
+<section id="function-i2c-hal-controllertransfercontinuepolling">
+<h3>function I2c_Hal_ControllerTransferContinuePolling<a class="headerlink" href="#function-i2c-hal-controllertransfercontinuepolling" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_ControllerTransferContinuePolling</span><span class="p">(</span>
+    <span class="n">I2c_Hal_ControllerInstanceType</span> <span class="o">*</span> <span class="n">controllerInstancePtr</span><span class="p">,</span>
+    <span class="n">I2c_Hal_TransactionStatusType</span> <span class="o">*</span> <span class="n">transferStatusPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Continue I2C Controller transfer in polling mode.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>controllerInstancePtr</strong> Pointer to the controller instance</p></li>
+<li><p><strong>transferStatusPtr</strong> Pointer to status structure, updated with:</p></li>
+</ul>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if operation completed successfully, otherwise an appropriate error code</p>
+<p>This function continues an ongoing controller transfer operation by checking hardware interrupt status flags and performing the appropriate actions. Call this function repeatedly in a loop after <a class="reference internal" href="#function-i2c-hal-controllertransferpolling"><span class="std std-ref">I2c_Hal_ControllerTransferPolling</span></a> until the transfer is complete.</p>
+</section>
+<section id="function-i2c-hal-getcontrollercurrentstate">
+<h3>function I2c_Hal_GetControllerCurrentState<a class="headerlink" href="#function-i2c-hal-getcontrollercurrentstate" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_GetControllerCurrentState</span><span class="p">(</span>
+    <span class="n">const</span> <span class="n">I2c_Hal_ControllerInstanceType</span> <span class="o">*</span> <span class="n">controllerInstancePtr</span><span class="p">,</span>
+    <span class="n">I2c_Hal_StateType</span> <span class="o">*</span> <span class="n">statePtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Get I2C Controller Current State.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>controllerInstancePtr</strong> Pointer to the controller instance</p></li>
+<li><p><strong>statePtr</strong> Pointer to store the current state</p></li>
+</ul>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if successful, otherwise an appropriate error code</p>
+<p>This function returns the current state of the controller state machine.</p>
+</section>
+<section id="function-i2c-hal-controllertransfercompletecallback">
+<h3>function I2c_Hal_ControllerTransferCompleteCallback<a class="headerlink" href="#function-i2c-hal-controllertransfercompletecallback" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">I2c_Hal_ControllerTransferCompleteCallback</span><span class="p">(</span>
+    <span class="n">I2c_Hal_ControllerInstanceType</span> <span class="o">*</span> <span class="n">controllerInstancePtr</span><span class="p">,</span>
+    <span class="n">I2c_Hal_TransactionStatusType</span> <span class="o">*</span> <span class="n">transferStatusPtr</span><span class="p">,</span>
+    <span class="n">void</span> <span class="o">*</span> <span class="n">userArgsPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>I2C Controller transfer complete callback (interrupt mode only)</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>controllerInstancePtr</strong> Pointer to the controller instance</p></li>
+<li><p><strong>transferStatusPtr</strong> Transfer status with completion details</p></li>
+<li><p><strong>userArgsPtr</strong> User-defined argument pointer</p></li>
+</ul>
+<p><strong>Note</strong>: This callback must be implemented by the application, otherwise a linker error will occur.</p>
+<p>This callback is invoked by <a class="reference internal" href="#function-i2c-hal-controllerinterrupthandler"><span class="std std-ref">I2c_Hal_ControllerInterruptHandler</span></a> when a transfer completes successfully in interrupt mode. The callback is called when:</p>
+<ul class="simple">
+<li><p>All data has been transmitted/received</p></li>
+<li><p>STOP condition has been detected</p></li>
+</ul>
+</section>
+<section id="function-i2c-hal-controllererrorcallback">
+<h3>function I2c_Hal_ControllerErrorCallback<a class="headerlink" href="#function-i2c-hal-controllererrorcallback" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">I2c_Hal_ControllerErrorCallback</span><span class="p">(</span>
+    <span class="n">I2c_Hal_ControllerInstanceType</span> <span class="o">*</span> <span class="n">controllerInstancePtr</span><span class="p">,</span>
+    <span class="n">I2c_Hal_TransactionStatusType</span> <span class="o">*</span> <span class="n">transferStatusPtr</span><span class="p">,</span>
+    <span class="n">void</span> <span class="o">*</span> <span class="n">userArgsPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>I2C Controller error callback (interrupt mode only)</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>controllerInstancePtr</strong> Pointer to the controller instance</p></li>
+<li><p><strong>transferStatusPtr</strong> Transfer status with error details</p></li>
+<li><p><strong>userArgsPtr</strong> User-defined argument pointer (from init params)</p></li>
+</ul>
+<p><strong>Note</strong>: This callback must be implemented by the application, otherwise a linker error will occur.</p>
+<p>This callback is invoked by <a class="reference internal" href="#function-i2c-hal-controllerinterrupthandler"><span class="std std-ref">I2c_Hal_ControllerInterruptHandler</span></a> when an error occurs during a transfer in interrupt mode. Error code bits can be checked using [I2c_Hal_TransferErrorType] masks. Multiple error bits may be set simultaneously.</p>
+</section>
+<section id="function-i2c-hal-controllerinterrupthandler">
+<h3>function I2c_Hal_ControllerInterruptHandler<a class="headerlink" href="#function-i2c-hal-controllerinterrupthandler" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">I2c_Hal_ControllerInterruptHandler</span><span class="p">(</span>
+    <span class="n">I2c_Hal_ControllerInstanceType</span> <span class="o">*</span> <span class="n">controllerInstancePtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>I2C Controller interrupt handler.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>controllerInstancePtr</strong> Pointer to the controller instance</p></li>
+</ul>
+<p>Interrupt handler. Needs to be called from the ISR registered in the device’s interrupt controller Application must register an ISR against the appropriate CPU interrupt number after <a class="reference internal" href="#function-i2c-hal-controllerinit"><span class="std std-ref">I2c_Hal_ControllerInit</span></a></p>
+<p>In controller mode, if controller is initialized in polling mode, then interrupt handler should not be registered.</p>
+<p>The interrupt handler will call one of below callbacks, depending on the conditions detected within the interrupt handler. The interrupt handler will also clear status and interrupt bits as needed for correct operation.</p>
+<p>In each of the callbacks, user arguments passed during initialization are passed back to the user. The callbacks need to be implemented by the application else there will be a linker error.</p>
+<p>The supported callbacks are,</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#function-i2c-hal-controllertransfercompletecallback"><span class="std std-ref">I2c_Hal_ControllerTransferCompleteCallback</span></a></p></li>
+<li><p><a class="reference internal" href="#function-i2c-hal-controllererrorcallback"><span class="std std-ref">I2c_Hal_ControllerErrorCallback</span></a></p></li>
+</ul>
+</section>
+<section id="function-i2c-hal-controllerdeinit">
+<h3>function I2c_Hal_ControllerDeInit<a class="headerlink" href="#function-i2c-hal-controllerdeinit" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_ControllerDeInit</span><span class="p">(</span>
+    <span class="n">I2c_Hal_ControllerInstanceType</span> <span class="o">*</span> <span class="n">controllerInstancePtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>De-initializes an I2C controller instance.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>controllerInstancePtr</strong> Pointer to the I2C HAL Controller instance</p></li>
+</ul>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if successful, otherwise an error code</p>
+<p>This function disables the I2C controller hardware and releases any resources associated with it. After this call, the I2C controller hardware will be in a reset state and must be re-initialized before being used again.</p>
+</section>
+<section id="function-i2c-hal-controllertransferabort">
+<h3>function I2c_Hal_ControllerTransferAbort<a class="headerlink" href="#function-i2c-hal-controllertransferabort" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_ControllerTransferAbort</span><span class="p">(</span>
+    <span class="n">I2c_Hal_ControllerInstanceType</span> <span class="o">*</span> <span class="n">targetInstancePtr</span><span class="p">,</span>
+    <span class="n">uint32</span> <span class="n">timeoutCount</span><span class="p">,</span>
+    <span class="n">I2c_Hal_TransactionStatusType</span> <span class="o">*</span> <span class="n">transferStatusPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Aborts an ongoing Controller transaction.</p>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if successful, otherwise an error code</p>
+</section>
+<section id="function-i2c-hal-controllertransferdma">
+<h3>function I2c_Hal_ControllerTransferDma<a class="headerlink" href="#function-i2c-hal-controllertransferdma" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_ControllerTransferDma</span><span class="p">(</span>
+    <span class="n">I2c_Hal_ControllerInstanceType</span> <span class="o">*</span> <span class="n">controllerInstancePtr</span><span class="p">,</span>
+    <span class="n">const</span> <span class="n">I2c_Hal_ControllerTransactionType</span> <span class="o">*</span> <span class="n">controllerTransactionPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Initiates a transfer operation in controller mode using DMA.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>controllerInstancePtr</strong> Pointer to the controller instance</p></li>
+<li><p><strong>controllerTransactionPtr</strong> Pointer to transaction parameters (address, buffer, size, options)</p></li>
+</ul>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if operation initiated successfully, otherwise an appropriate error code</p>
+<p><strong>Note</strong>: <a class="reference internal" href="#function-i2c-hal-controllerinit"><span class="std std-ref">I2c_Hal_ControllerInit</span></a> must have been called with valid TxDmaInstance/TxDmaChannel (for write transfers) and/or RxDmaInstance/RxDmaChannel (for read transfers) in <a class="reference internal" href="structI2c__Hal__ControllerInitParamsType.html"><span class="std std-doc">I2c_Hal_ControllerInitParamsType</span></a>, otherwise this function returns <a class="reference internal" href="#define-i2c-hal-error-invalid-params"><span class="std std-ref">I2C_HAL_ERROR_INVALID_PARAMS</span></a>.</p>
+<p>This function initiates an asynchronous transfer operation to an I2C target device in controller mode, where FIFO servicing (filling the TX FIFO / draining the RX FIFO) is performed by the DMA controller instead of the CPU. Depending on the transfer options, it can perform:</p>
+<ul class="simple">
+<li><p>Writing data to the target</p></li>
+<li><p>Reading data from the target</p></li>
+</ul>
+<p>The function configures the controller to:</p>
+<ul class="simple">
+<li><p>Generate START condition</p></li>
+<li><p>Transmit target address</p></li>
+<li><p>Perform data transfer (TX and/or RX), serviced by DMA</p></li>
+<li><p>Generate STOP condition</p></li>
+</ul>
+<p>The function returns immediately. Two interrupt sources are involved in completing the transfer asynchronously:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#function-i2c-hal-controllerdmainterrupthandler"><span class="std std-ref">I2c_Hal_ControllerDmaInterruptHandler</span></a> tracks DMA FIFO-servicing completion/errors</p></li>
+<li><p><a class="reference internal" href="#function-i2c-hal-controllerinterrupthandler"><span class="std std-ref">I2c_Hal_ControllerInterruptHandler</span></a> still detects the bus-level STOP condition and is the only source of <a class="reference internal" href="#function-i2c-hal-controllertransfercompletecallback"><span class="std std-ref">I2c_Hal_ControllerTransferCompleteCallback</span></a> on success</p></li>
+</ul>
+<p>See also <a class="reference internal" href="#function-i2c-hal-controllertransfercompletecallback"><span class="std std-ref">I2c_Hal_ControllerTransferCompleteCallback</span></a>, <a class="reference internal" href="#function-i2c-hal-controllererrorcallback"><span class="std std-ref">I2c_Hal_ControllerErrorCallback</span></a></p>
+</section>
+<section id="function-i2c-hal-controllertransferabortdma">
+<h3>function I2c_Hal_ControllerTransferAbortDma<a class="headerlink" href="#function-i2c-hal-controllertransferabortdma" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_ControllerTransferAbortDma</span><span class="p">(</span>
+    <span class="n">I2c_Hal_ControllerInstanceType</span> <span class="o">*</span> <span class="n">controllerInstancePtr</span><span class="p">,</span>
+    <span class="n">uint32</span> <span class="n">timeoutCount</span><span class="p">,</span>
+    <span class="n">I2c_Hal_TransactionStatusType</span> <span class="o">*</span> <span class="n">transferStatusPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Aborts an ongoing Controller DMA transaction.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>controllerInstancePtr</strong> Pointer to the controller instance</p></li>
+<li><p><strong>timeoutCount</strong> CPU cycles to wait for the bus to become idle before giving up</p></li>
+<li><p><strong>transferStatusPtr</strong> Pointer to transfer status structure</p></li>
+</ul>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if successful, otherwise an error code</p>
+<p>Stops the active TX and/or RX DMA channel(s), disables the I2CC DMA event route(s), and then performs the same controller/bus recovery sequence as <a class="reference internal" href="#function-i2c-hal-controllertransferabort"><span class="std std-ref">I2c_Hal_ControllerTransferAbort</span></a> (flush FIFOs, reset transfer, wait for bus idle up to timeoutCount, return to <a class="reference internal" href="#enumvalue-i2c-hal-state-ready"><span class="std std-ref">I2C_HAL_STATE_READY</span></a>).</p>
+</section>
+<section id="function-i2c-hal-controllerdmainterrupthandler">
+<h3>function I2c_Hal_ControllerDmaInterruptHandler<a class="headerlink" href="#function-i2c-hal-controllerdmainterrupthandler" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">I2c_Hal_ControllerDmaInterruptHandler</span><span class="p">(</span>
+    <span class="n">I2c_Hal_ControllerInstanceType</span> <span class="o">*</span> <span class="n">controllerInstancePtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>I2C Controller DMA interrupt handler.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>controllerInstancePtr</strong> Pointer to the controller instance</p></li>
+</ul>
+<p><strong>Note</strong>: On successful DMA completion (no error), this handler does NOT invoke <a class="reference internal" href="#function-i2c-hal-controllertransfercompletecallback"><span class="std std-ref">I2c_Hal_ControllerTransferCompleteCallback</span></a> and does NOT change the instance state. DMA completion only means the FIFO has been fully serviced; the I2C bus transaction (last byte shift-out and STOP condition) may still be in progress. Final completion is always signaled via <a class="reference internal" href="#function-i2c-hal-controllerinterrupthandler"><span class="std std-ref">I2c_Hal_ControllerInterruptHandler</span></a>’s STOP interrupt handling, exactly as in interrupt mode. See Section 4.3 of the DMA design plan for details.</p>
+<p>Needs to be called from the ISR registered against the DMA controller’s CPU interrupt line (e.g. DMA0_INT_IRQn), NOT the I2C/UNICOMM instance’s own interrupt line. Do not register this function directly in NVIC for the I2C peripheral interrupt.</p>
+<p>This handler only tracks completion/error of the DMA channel(s) servicing the TX/RX FIFO for an ongoing <a class="reference internal" href="#function-i2c-hal-controllertransferdma"><span class="std std-ref">I2c_Hal_ControllerTransferDma</span></a> transfer. It updates internal remaining-size bookkeeping and, on a DMA address error, invokes <a class="reference internal" href="#function-i2c-hal-controllererrorcallback"><span class="std std-ref">I2c_Hal_ControllerErrorCallback</span></a> directly.</p>
+<p>If multiple I2C/UNICOMM instances share the same DMA controller/interrupt line, the application’s shared DMA ISR must call this function once per active I2C controller instance using that DMA controller, mirroring the pattern already used for shared UART DMA interrupts.</p>
+</section>
+<section id="function-i2c-hal-targetinit">
+<h3>function I2c_Hal_TargetInit<a class="headerlink" href="#function-i2c-hal-targetinit" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_TargetInit</span><span class="p">(</span>
+    <span class="n">I2c_Hal_TargetInstanceType</span> <span class="o">*</span> <span class="n">targetInstancePtr</span><span class="p">,</span>
+    <span class="n">const</span> <span class="n">I2c_Hal_TargetInitParamsType</span> <span class="o">*</span> <span class="n">paramsPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Initializes the I2C target hardware.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>targetInstancePtr</strong> Pointer to the target instance</p></li>
+<li><p><strong>paramsPtr</strong> Pointer to target initialization parameters</p></li>
+</ul>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if successful, otherwise an error code</p>
+<p>This function initializes the I2C target mode hardware instance with the provided configuration parameters. The function sets up the target address, clock settings, and prepares the hardware to respond to controller requests.</p>
+</section>
+<section id="function-i2c-hal-gettargetcurrentstate">
+<h3>function I2c_Hal_GetTargetCurrentState<a class="headerlink" href="#function-i2c-hal-gettargetcurrentstate" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_GetTargetCurrentState</span><span class="p">(</span>
+    <span class="n">const</span> <span class="n">I2c_Hal_TargetInstanceType</span> <span class="o">*</span> <span class="n">targetInstancePtr</span><span class="p">,</span>
+    <span class="n">I2c_Hal_StateType</span> <span class="o">*</span> <span class="n">statePtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Get I2C Target Current State.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>targetInstancePtr</strong> Pointer to the target instance</p></li>
+<li><p><strong>statePtr</strong> Pointer to store the current state</p></li>
+</ul>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if operation completed successfully, otherwise an appropriate error code</p>
+</section>
+<section id="function-i2c-hal-targettransferpolling">
+<h3>function I2c_Hal_TargetTransferPolling<a class="headerlink" href="#function-i2c-hal-targettransferpolling" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_TargetTransferPolling</span><span class="p">(</span>
+    <span class="n">I2c_Hal_TargetInstanceType</span> <span class="o">*</span> <span class="n">targetInstancePtr</span><span class="p">,</span>
+    <span class="n">I2c_Hal_TargetTransactionType</span> <span class="o">*</span> <span class="n">targetTransactionPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Performs a transfer operation in target mode using polling.</p>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if operation completed successfully, otherwise an appropriate error code</p>
+<p>This function prepares the I2C target to perform a transfer operation using polling:</p>
+<ul class="simple">
+<li><p>Receiving data from a controller or</p></li>
+<li><p>Sending data to a controller</p></li>
+</ul>
+</section>
+<section id="function-i2c-hal-targettransferinterrupt">
+<h3>function I2c_Hal_TargetTransferInterrupt<a class="headerlink" href="#function-i2c-hal-targettransferinterrupt" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_TargetTransferInterrupt</span><span class="p">(</span>
+    <span class="n">I2c_Hal_TargetInstanceType</span> <span class="o">*</span> <span class="n">targetInstancePtr</span><span class="p">,</span>
+    <span class="n">I2c_Hal_TargetTransactionType</span> <span class="o">*</span> <span class="n">targetTransactionPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Performs a transfer operation in target mode using interrupts.</p>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if operation setup successfully, otherwise an appropriate error code</p>
+<p>This function prepares the I2C target to perform a transfer operation:</p>
+<ul class="simple">
+<li><p>Receiving data from a controller</p></li>
+<li><p>Sending data to a controller</p></li>
+</ul>
+<p>It configures the appropriate buffer and sets up the hardware to handle the incoming or outgoing transfer through interrupts. The function returns immediately, and the transfer is processed asynchronously when the target is addressed by a controller.</p>
+<p>When the transfer is complete (STOP condition received), the configured callback function will be invoked.</p>
+<p><a class="reference internal" href="#function-i2c-hal-targettransfercompletecallback"><span class="std std-ref">I2c_Hal_TargetTransferCompleteCallback</span></a></p>
+</section>
+<section id="function-i2c-hal-targettransfercontinuepolling">
+<h3>function I2c_Hal_TargetTransferContinuePolling<a class="headerlink" href="#function-i2c-hal-targettransfercontinuepolling" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_TargetTransferContinuePolling</span><span class="p">(</span>
+    <span class="n">I2c_Hal_TargetInstanceType</span> <span class="o">*</span> <span class="n">targetInstancePtr</span><span class="p">,</span>
+    <span class="n">I2c_Hal_TransactionStatusType</span> <span class="o">*</span> <span class="n">transferStatusPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Get Target Transaction Status. Only valid in polling mode.</p>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if operation completed successfully, otherwise an appropriate error code</p>
+<p>This function retrieves the current status of an ongoing or completed Target transfer operation.</p>
+</section>
+<section id="function-i2c-hal-targetinterrupthandler">
+<h3>function I2c_Hal_TargetInterruptHandler<a class="headerlink" href="#function-i2c-hal-targetinterrupthandler" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">I2c_Hal_TargetInterruptHandler</span><span class="p">(</span>
+    <span class="n">I2c_Hal_TargetInstanceType</span> <span class="o">*</span> <span class="n">targetInstancePtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>I2C Target interrupt handler.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>targetInstancePtr</strong> Pointer to the target instance</p></li>
+</ul>
+<p>Interrupt handler. Needs to be called from the ISR registered in the device’s interrupt controller Application must register an ISR against the appropriate CPU interrupt number after <a class="reference internal" href="#function-i2c-hal-targetinit"><span class="std std-ref">I2c_Hal_TargetInit</span></a> This function must be called as part of the ISR with the right params</p>
+<p>In target mode, interrupt handler must always be registered.</p>
+<p>The interrupt handler will call one of below callbacks, depending on the conditions detected within the interrupt handler. The interrupt handler will also clear status and interrupt bits as needed for correct operation.</p>
+<p>In each of the callbacks, user arguments passed during initialization are passed back to the user.</p>
+<p>The callbacks need to be implemented by the application else there will be a linker error.</p>
+<p>The Supported callbacks are,</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#function-i2c-hal-targetaddressmatchcallback"><span class="std std-ref">I2c_Hal_TargetAddressMatchCallback</span></a></p></li>
+<li><p><a class="reference internal" href="#function-i2c-hal-targettransfercompletecallback"><span class="std std-ref">I2c_Hal_TargetTransferCompleteCallback</span></a></p></li>
+<li><p><a class="reference internal" href="#function-i2c-hal-targeterrorcallback"><span class="std std-ref">I2c_Hal_TargetErrorCallback</span></a></p></li>
+</ul>
+</section>
+<section id="function-i2c-hal-targetdeinit">
+<h3>function I2c_Hal_TargetDeInit<a class="headerlink" href="#function-i2c-hal-targetdeinit" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_TargetDeInit</span><span class="p">(</span>
+    <span class="n">I2c_Hal_TargetInstanceType</span> <span class="o">*</span> <span class="n">targetInstancePtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>De-initializes an I2C target instance.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>targetInstancePtr</strong> Pointer to the target instance</p></li>
+</ul>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if successful, otherwise an error code</p>
+<p>This function disables the I2C target hardware and releases any resources associated with it. After this call, the I2C target hardware will be in a reset state and must be re-initialized before being used again.</p>
+</section>
+<section id="function-i2c-hal-targettransferabort">
+<h3>function I2c_Hal_TargetTransferAbort<a class="headerlink" href="#function-i2c-hal-targettransferabort" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_TargetTransferAbort</span><span class="p">(</span>
+    <span class="n">I2c_Hal_TargetInstanceType</span> <span class="o">*</span> <span class="n">targetInstancePtr</span><span class="p">,</span>
+    <span class="n">I2c_Hal_TransactionStatusType</span> <span class="o">*</span> <span class="n">transferStatusPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Aborts an ongoing Target transaction.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>targetInstancePtr</strong> Pointer to the target instance</p></li>
+<li><p><strong>transferStatusPtr</strong> Pointer to transfer status structure</p></li>
+</ul>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if successful, otherwise an error code</p>
+</section>
+<section id="function-i2c-hal-targetaddressmatchcallback">
+<h3>function I2c_Hal_TargetAddressMatchCallback<a class="headerlink" href="#function-i2c-hal-targetaddressmatchcallback" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">I2c_Hal_TargetAddressMatchCallback</span><span class="p">(</span>
+    <span class="n">I2c_Hal_TargetInstanceType</span> <span class="o">*</span> <span class="n">targetInstancePtr</span><span class="p">,</span>
+    <span class="n">boolean</span> <span class="n">isTransferDirectionRead</span><span class="p">,</span>
+    <span class="n">uint16</span> <span class="n">matchedAddress</span><span class="p">,</span>
+    <span class="n">void</span> <span class="o">*</span> <span class="n">userArgsPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>I2C Target address match callback handler.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>targetInstancePtr</strong> Pointer to the I2C target instance handle</p></li>
+<li><p><strong>isTransferDirectionRead</strong> Indicates whether the controller wants to read from (1) or write to (0) the target</p></li>
+<li><p><strong>matchedAddress</strong> The matched address value, useful for multi-address targets</p></li>
+<li><p><strong>userArgsPtr</strong> User-provided data pointer passed during callback registration</p></li>
+</ul>
+<p><strong>Return</strong>: I2C_HAL_ERROR_NONE if address match handled successfully, otherwise an appropriate error code</p>
+<p><strong>Note</strong>: These callbacks must be implemented by the application. Weak implementations are provided to avoid linker errors.</p>
+<p>This function is called internally by the I2C HAL when the target receives an address match event. It handles the address match condition by determining the requested transfer direction and preparing the target hardware for the subsequent data transfer phase. This callback is essential for target mode operation as it initiates the appropriate response based on whether the controller wants to read from or write to the target.</p>
+</section>
+<section id="function-i2c-hal-targettransfercompletecallback">
+<h3>function I2c_Hal_TargetTransferCompleteCallback<a class="headerlink" href="#function-i2c-hal-targettransfercompletecallback" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">I2c_Hal_TargetTransferCompleteCallback</span><span class="p">(</span>
+    <span class="n">I2c_Hal_TargetInstanceType</span> <span class="o">*</span> <span class="n">targetInstancePtr</span><span class="p">,</span>
+    <span class="n">I2c_Hal_TransactionStatusType</span> <span class="o">*</span> <span class="n">transferStatusPtr</span><span class="p">,</span>
+    <span class="n">void</span> <span class="o">*</span> <span class="n">userArgsPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>I2C Target transfer complete callback. Only valid in interrupt mode.</p>
+</section>
+<section id="function-i2c-hal-targeterrorcallback">
+<h3>function I2c_Hal_TargetErrorCallback<a class="headerlink" href="#function-i2c-hal-targeterrorcallback" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">I2c_Hal_TargetErrorCallback</span><span class="p">(</span>
+    <span class="n">I2c_Hal_TargetInstanceType</span> <span class="o">*</span> <span class="n">targetInstancePtr</span><span class="p">,</span>
+    <span class="n">I2c_Hal_TransactionStatusType</span> <span class="o">*</span> <span class="n">transferStatusPtr</span><span class="p">,</span>
+    <span class="n">void</span> <span class="o">*</span> <span class="n">userArgsPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Callback for any error in target mode. Only valid in interrupt.</p>
+</section>
+</section>
+<section id="macros-documentation">
+<h2>Macros Documentation<a class="headerlink" href="#macros-documentation" title="Link to this heading"></a></h2>
+<section id="define-i2c-hal-error-none">
+<h3>define I2C_HAL_ERROR_NONE<a class="headerlink" href="#define-i2c-hal-error-none" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_ERROR_NONE (0)</span>
+</pre></div>
+</div>
+<p>No error.</p>
+</section>
+<section id="define-i2c-hal-error-invalid-instance">
+<h3>define I2C_HAL_ERROR_INVALID_INSTANCE<a class="headerlink" href="#define-i2c-hal-error-invalid-instance" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_ERROR_INVALID_INSTANCE (1)</span>
+</pre></div>
+</div>
+<p>Invalid instance pointer.</p>
+</section>
+<section id="define-i2c-hal-error-invalid-params">
+<h3>define I2C_HAL_ERROR_INVALID_PARAMS<a class="headerlink" href="#define-i2c-hal-error-invalid-params" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_ERROR_INVALID_PARAMS (2)</span>
+</pre></div>
+</div>
+<p>Invalid parameters.</p>
+</section>
+<section id="define-i2c-hal-error-unsupported-feature">
+<h3>define I2C_HAL_ERROR_UNSUPPORTED_FEATURE<a class="headerlink" href="#define-i2c-hal-error-unsupported-feature" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_ERROR_UNSUPPORTED_FEATURE (3)</span>
+</pre></div>
+</div>
+<p>Unsupported Feature (e.g., target API in controller mode)</p>
+</section>
+<section id="define-i2c-hal-error-hw-busy">
+<h3>define I2C_HAL_ERROR_HW_BUSY<a class="headerlink" href="#define-i2c-hal-error-hw-busy" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_ERROR_HW_BUSY (4)</span>
+</pre></div>
+</div>
+<p>HW Busy Error.</p>
+</section>
+<section id="define-i2c-hal-error-transfer">
+<h3>define I2C_HAL_ERROR_TRANSFER<a class="headerlink" href="#define-i2c-hal-error-transfer" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_ERROR_TRANSFER (5)</span>
+</pre></div>
+</div>
+<p>API Transfer Error.</p>
+</section>
+<section id="define-i2c-hal-transfer-error-none">
+<h3>define I2C_HAL_TRANSFER_ERROR_NONE<a class="headerlink" href="#define-i2c-hal-transfer-error-none" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_ERROR_NONE (0x00000000U)</span>
+</pre></div>
+</div>
+<p>No error during transfer.</p>
+</section>
+<section id="define-i2c-hal-transfer-error-controller-timeout">
+<h3>define I2C_HAL_TRANSFER_ERROR_CONTROLLER_TIMEOUT<a class="headerlink" href="#define-i2c-hal-transfer-error-controller-timeout" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_ERROR_CONTROLLER_TIMEOUT (0x00000001U)</span>
+</pre></div>
+</div>
+<p>Controller operation timed out.</p>
+</section>
+<section id="define-i2c-hal-transfer-error-clock-low-timeout">
+<h3>define I2C_HAL_TRANSFER_ERROR_CLOCK_LOW_TIMEOUT<a class="headerlink" href="#define-i2c-hal-transfer-error-clock-low-timeout" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_ERROR_CLOCK_LOW_TIMEOUT (0x00000002U)</span>
+</pre></div>
+</div>
+<p>Serial Clock Low Timeout Error.</p>
+</section>
+<section id="define-i2c-hal-transfer-error-abort">
+<h3>define I2C_HAL_TRANSFER_ERROR_ABORT<a class="headerlink" href="#define-i2c-hal-transfer-error-abort" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_ERROR_ABORT (0x00000004U)</span>
+</pre></div>
+</div>
+<p>Transfer Abort/ Terminate Error.</p>
+</section>
+<section id="define-i2c-hal-transfer-error-target-rxfifo-overflow">
+<h3>define I2C_HAL_TRANSFER_ERROR_TARGET_RXFIFO_OVERFLOW<a class="headerlink" href="#define-i2c-hal-transfer-error-target-rxfifo-overflow" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_ERROR_TARGET_RXFIFO_OVERFLOW (0x00000008U)</span>
+</pre></div>
+</div>
+<p>Target Receive FIFO Overflow Error.</p>
+</section>
+<section id="define-i2c-hal-transfer-error-controller-nack-data">
+<h3>define I2C_HAL_TRANSFER_ERROR_CONTROLLER_NACK_DATA<a class="headerlink" href="#define-i2c-hal-transfer-error-controller-nack-data" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_ERROR_CONTROLLER_NACK_DATA (0x00000010U)</span>
+</pre></div>
+</div>
+<p>Target NACKed the data from controller.</p>
+</section>
+<section id="define-i2c-hal-transfer-error-controller-nack-addr">
+<h3>define I2C_HAL_TRANSFER_ERROR_CONTROLLER_NACK_ADDR<a class="headerlink" href="#define-i2c-hal-transfer-error-controller-nack-addr" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_ERROR_CONTROLLER_NACK_ADDR (0x00000020U)</span>
+</pre></div>
+</div>
+<p>Target NACKed the address from controller.</p>
+</section>
+<section id="define-i2c-hal-transfer-error-controller-arb-lost">
+<h3>define I2C_HAL_TRANSFER_ERROR_CONTROLLER_ARB_LOST<a class="headerlink" href="#define-i2c-hal-transfer-error-controller-arb-lost" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_ERROR_CONTROLLER_ARB_LOST (0x00000040U)</span>
+</pre></div>
+</div>
+<p>Controller lost arbitration in multi-master mode.</p>
+</section>
+<section id="define-i2c-hal-transfer-error-bus-busy">
+<h3>define I2C_HAL_TRANSFER_ERROR_BUS_BUSY<a class="headerlink" href="#define-i2c-hal-transfer-error-bus-busy" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_ERROR_BUS_BUSY (0x00000080U)</span>
+</pre></div>
+</div>
+<p>Bus is busy, cannot initiate transfer.</p>
+</section>
+<section id="define-i2c-hal-transfer-error-target-nack">
+<h3>define I2C_HAL_TRANSFER_ERROR_TARGET_NACK<a class="headerlink" href="#define-i2c-hal-transfer-error-target-nack" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_ERROR_TARGET_NACK (0x00000100U)</span>
+</pre></div>
+</div>
+<p>Target NACK Error.</p>
+</section>
+<section id="define-i2c-hal-transfer-error-bus-error">
+<h3>define I2C_HAL_TRANSFER_ERROR_BUS_ERROR<a class="headerlink" href="#define-i2c-hal-transfer-error-bus-error" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_ERROR_BUS_ERROR (0x00000200U)</span>
+</pre></div>
+</div>
+<p>Bus Error.</p>
+</section>
+<section id="define-i2c-hal-transfer-error-target-txfifo-underflow">
+<h3>define I2C_HAL_TRANSFER_ERROR_TARGET_TXFIFO_UNDERFLOW<a class="headerlink" href="#define-i2c-hal-transfer-error-target-txfifo-underflow" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_ERROR_TARGET_TXFIFO_UNDERFLOW (0x00000400U)</span>
+</pre></div>
+</div>
+<p>Target Transmit FIFO Underflow Error.</p>
+</section>
+<section id="define-i2c-hal-transfer-error-unspecified">
+<h3>define I2C_HAL_TRANSFER_ERROR_UNSPECIFIED<a class="headerlink" href="#define-i2c-hal-transfer-error-unspecified" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_ERROR_UNSPECIFIED (0x08000000U)</span>
+</pre></div>
+</div>
+<p>Unspecified error.</p>
+</section>
+<section id="define-i2c-hal-transfer-option-none">
+<h3>define I2C_HAL_TRANSFER_OPTION_NONE<a class="headerlink" href="#define-i2c-hal-transfer-option-none" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_OPTION_NONE (0x00000000U)</span>
+</pre></div>
+</div>
+<p>None specified.</p>
+</section>
+<section id="define-i2c-hal-transfer-option-start-enable">
+<h3>define I2C_HAL_TRANSFER_OPTION_START_ENABLE<a class="headerlink" href="#define-i2c-hal-transfer-option-start-enable" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_OPTION_START_ENABLE (0x00000001U)</span>
+</pre></div>
+</div>
+<p>Enable START condition.</p>
+</section>
+<section id="define-i2c-hal-transfer-option-stop-enable">
+<h3>define I2C_HAL_TRANSFER_OPTION_STOP_ENABLE<a class="headerlink" href="#define-i2c-hal-transfer-option-stop-enable" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_OPTION_STOP_ENABLE (0x00000002U)</span>
+</pre></div>
+</div>
+<p>Enable STOP condition.</p>
+</section>
+<section id="define-i2c-hal-transfer-option-write">
+<h3>define I2C_HAL_TRANSFER_OPTION_WRITE<a class="headerlink" href="#define-i2c-hal-transfer-option-write" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_OPTION_WRITE (0x00000004U)</span>
+</pre></div>
+</div>
+<p>Write operation.</p>
+</section>
+<section id="define-i2c-hal-transfer-option-read">
+<h3>define I2C_HAL_TRANSFER_OPTION_READ<a class="headerlink" href="#define-i2c-hal-transfer-option-read" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_OPTION_READ (0x00000008U)</span>
+</pre></div>
+</div>
+<p>Read operation.</p>
+</section>
+<section id="define-i2c-hal-transfer-option-clock-stretch-enable">
+<h3>define I2C_HAL_TRANSFER_OPTION_CLOCK_STRETCH_ENABLE<a class="headerlink" href="#define-i2c-hal-transfer-option-clock-stretch-enable" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_OPTION_CLOCK_STRETCH_ENABLE (0x00000010U)</span>
+</pre></div>
+</div>
+<p>Enable clock stretching.</p>
+</section>
+<section id="define-i2c-hal-transfer-option-pec-enable">
+<h3>define I2C_HAL_TRANSFER_OPTION_PEC_ENABLE<a class="headerlink" href="#define-i2c-hal-transfer-option-pec-enable" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_OPTION_PEC_ENABLE (0x00000020U)</span>
+</pre></div>
+</div>
+<p>Enable Packet Error Checking (PEC)</p>
+</section>
+<section id="define-i2c-hal-scl-low-period">
+<h3>define I2C_HAL_SCL_LOW_PERIOD<a class="headerlink" href="#define-i2c-hal-scl-low-period" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_SCL_LOW_PERIOD (6U)</span>
+</pre></div>
+</div>
+<p>SCL low period in I2C clock cycles.</p>
+</section>
+<section id="define-i2c-hal-scl-high-period">
+<h3>define I2C_HAL_SCL_HIGH_PERIOD<a class="headerlink" href="#define-i2c-hal-scl-high-period" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_SCL_HIGH_PERIOD (4U)</span>
+</pre></div>
+</div>
+<p>SCL high period in I2C clock cycles.</p>
+</section>
+<section id="define-i2c-hal-transfer-option-controller-tx-default">
+<h3>define I2C_HAL_TRANSFER_OPTION_CONTROLLER_TX_DEFAULT<a class="headerlink" href="#define-i2c-hal-transfer-option-controller-tx-default" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_OPTION_CONTROLLER_TX_DEFAULT     (I2C_HAL_TRANSFER_OPTION_START_ENABLE | I2C_HAL_TRANSFER_OPTION_STOP_ENABLE | I2C_HAL_TRANSFER_OPTION_WRITE)</span>
+</pre></div>
+</div>
+<p>Controller transmit transfer options.</p>
+</section>
+<section id="define-i2c-hal-transfer-option-controller-rx-default">
+<h3>define I2C_HAL_TRANSFER_OPTION_CONTROLLER_RX_DEFAULT<a class="headerlink" href="#define-i2c-hal-transfer-option-controller-rx-default" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_OPTION_CONTROLLER_RX_DEFAULT     (I2C_HAL_TRANSFER_OPTION_START_ENABLE | I2C_HAL_TRANSFER_OPTION_STOP_ENABLE | I2C_HAL_TRANSFER_OPTION_READ)</span>
+</pre></div>
+</div>
+<p>Controller receive transfer options.</p>
+</section>
+<section id="define-i2c-hal-transfer-option-target-tx-default">
+<h3>define I2C_HAL_TRANSFER_OPTION_TARGET_TX_DEFAULT<a class="headerlink" href="#define-i2c-hal-transfer-option-target-tx-default" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_OPTION_TARGET_TX_DEFAULT     (I2C_HAL_TRANSFER_OPTION_WRITE | I2C_HAL_TRANSFER_OPTION_CLOCK_STRETCH_ENABLE)</span>
+</pre></div>
+</div>
+<p>Target transmit transfer options.</p>
+</section>
+<section id="define-i2c-hal-transfer-option-target-rx-default">
+<h3>define I2C_HAL_TRANSFER_OPTION_TARGET_RX_DEFAULT<a class="headerlink" href="#define-i2c-hal-transfer-option-target-rx-default" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define I2C_HAL_TRANSFER_OPTION_TARGET_RX_DEFAULT     (I2C_HAL_TRANSFER_OPTION_READ | I2C_HAL_TRANSFER_OPTION_CLOCK_STRETCH_ENABLE)</span>
+</pre></div>
+</div>
+<p>Target receive transfer options.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="group__HAL__AM13E230X.html" class="btn btn-neutral float-left" title="HAL (AM13E230X) API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="group__LIN__HAL__AM13E230X.html" class="btn btn-neutral float-right" title="LIN HAL API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

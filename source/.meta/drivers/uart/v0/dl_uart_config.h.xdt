@@ -1,0 +1,182 @@
+%%{
+    let UART = args[0];
+    let content = args[1];
+
+    let common = system.getScript("/common");
+    let soc = system.getScript(`/soc/${common.getSocName()}/drivers`);
+
+    let instances = UART.$instances;
+    if (instances.length == 0) return;
+
+    /* Identify UART Peripheral */
+    let isLIN = (UART.$name == "/drivers/lin");
+
+    switch(content) {
+        case "Define":
+            printDefine();
+            break;
+        case "Declare":
+            printDeclare();
+            break;
+        default:
+            /* do nothing */
+            return;
+    }
+%%}
+
+% function printDefine() {
+%   for (let i in instances) {
+%       let inst = instances[i];
+%       let flavor = inst.peripheral.$solution.peripheralName;
+%       let nameStr = "#define "+inst.$name+"_INST"
+%       let freqLin = nameStr+"_FREQUENCY"
+%       let baudRate = ((inst.basicClockSourceCalculatedHidden).toString())
+/* Defines for `inst.$name` */
+`nameStr.padEnd(40," ")+(flavor+"_INST_PTR").padStart(40," ")`
+`freqLin.padEnd(40," ")+baudRate.padStart(40," ")`
+%   let useRX = true;
+%   let useTX = true;
+%   if(inst.direction.match(/^DL_UART_DIRECTION_TX$/) !== null) {
+%       useRX = false;
+%   }
+%   if(inst.direction.match(/^DL_UART_DIRECTION_RX$/) !== null) {
+%       useTX = false;
+%   }
+%   let gpioStr = "GPIO_"+inst.$name;
+%
+%   let rxPinCM;
+%   let rxPeripheralPin;
+%   let rxPackagePin, rxGpioPin, rxPort;
+%   if(useRX) { // receive defines are necessary
+%       rxPackagePin = inst.peripheral["rxPin"].$solution.packagePinName;
+%       rxPinCM = inst.peripheral.rxPin.$solution.devicePinName;
+%       rxPeripheralPin = inst.peripheral.rxPin.$solution.peripheralPinName;
+%       rxGpioPin = common.getGPIONumberMultiPad(rxPackagePin,inst,"RX");
+%       rxPort = common.getGPIOPortMultiPad(rxPackagePin,inst,"RX");
+%   }
+%   let txPinCM;
+%   let txPeripheralPin;
+%   let txPackagePin, txGpioPin, txPort;
+%   if(useTX) { // transmission defines are necessary
+%       txPackagePin = inst.peripheral["txPin"].$solution.packagePinName;
+%       txPinCM = inst.peripheral.txPin.$solution.devicePinName;
+%       txPeripheralPin = inst.peripheral.txPin.$solution.peripheralPinName;
+%       txGpioPin = common.getGPIONumberMultiPad(txPackagePin,inst,"TX");
+%       txPort = common.getGPIOPortMultiPad(txPackagePin,inst,"TX");
+%   }
+%   if(useRX) { // receive defines are necessary
+%   let rxPortStr = "#define "+gpioStr+"_RX_PORT";
+`rxPortStr.padEnd(40," ")+rxPort.padStart(40, " ")`
+%   }
+%   if(useTX) { // transmit defines are necessary
+%   let txPortStr = "#define "+gpioStr+"_TX_PORT";
+`txPortStr.padEnd(40," ")+txPort.padStart(40, " ")`
+%   }
+%   if(useRX) { // receive defines are necessary
+%   let rxPinStr = "#define "+gpioStr+"_RX_PIN";
+%   let rxPinStr2 = "DL_GPIO_PIN_"+rxGpioPin;
+`rxPinStr.padEnd(40," ")+rxPinStr2.padStart(40," ")`
+%   }
+%   if(useTX) { // transmit defines are necessary
+%   let txPinStr = "#define "+gpioStr+"_TX_PIN";
+%   let txPinStr2 = "DL_GPIO_PIN_"+txGpioPin;
+`txPinStr.padEnd(40," ")+txPinStr2.padStart(40," ")`
+%   }
+%   if(useRX) { // receive defines are necessary
+%   let rxIOmuxStr = "#define "+gpioStr+"_IOMUX_RX";
+%   let rxIOmuxStr2 = "(IOMUX_PINCM_"+rxPinCM.toString()+")";
+`rxIOmuxStr.padEnd(40," ")+rxIOmuxStr2.padStart(40," ")`
+%   }
+%   if(useTX) { // transmit defines are necessary
+%   let txIOmuxStr = "#define "+gpioStr+"_IOMUX_TX";
+%   let txIOmuxStr2 = "(IOMUX_PINCM_"+txPinCM.toString()+")";
+`txIOmuxStr.padEnd(40," ")+txIOmuxStr2.padStart(40," ")`
+%   }
+%   if(useRX) { // receive defines are necessary
+%   let rxFuncStr = "#define "+gpioStr+"_IOMUX_RX_FUNC";
+%   let rxFuncStr2 = "IOMUX_"+rxPinCM+"_"+rxPeripheralPin;
+`rxFuncStr.padEnd(40, " ")+rxFuncStr2.padStart(40, " ")`
+%   }
+%   if(useTX) { // transmit defines are necessary
+%   let txFuncStr = "#define "+gpioStr+"_IOMUX_TX_FUNC";
+%   let txFuncStr2 = "IOMUX_"+txPinCM+"_"+txPeripheralPin;
+`txFuncStr.padEnd(40, " ")+txFuncStr2.padStart(40, " ")`
+%   }
+%   let useRTS = false;
+%   let useCTS = false;
+%   if(inst.flowControl == "DL_UART_FLOW_CONTROL_RTS") {
+%       useRTS = true;
+%   } else if(inst.flowControl == "DL_UART_FLOW_CONTROL_CTS") {
+%       useCTS = true;
+%   } else if(inst.flowControl == "DL_UART_FLOW_CONTROL_RTS_CTS") {
+%       useRTS = true;
+%       useCTS = true;
+%   }
+%   let rtsPinCM;
+%   let rtsPeripheralPin;
+%   if(useRTS) { // receive defines are necessary
+%       rtsPinCM = inst.peripheral.rtsPin.$solution.devicePinName;
+%       rtsPeripheralPin = inst.peripheral.rtsPin.$solution.peripheralPinName;
+%   }
+%   let ctsPinCM;
+%   let ctsPeripheralPin;
+%   if(useCTS) { // transmission defines are necessary
+    %   ctsPinCM = inst.peripheral.ctsPin.$solution.devicePinName;
+    %   ctsPeripheralPin = inst.peripheral.ctsPin.$solution.peripheralPinName;
+%   }
+%   if(useRTS) { // receive defines are necessary
+%   let rtsIOmuxStr = "#define "+gpioStr+"_IOMUX_RTS";
+%   let rtsIOmuxStr2 = "(IOMUX_PINCM_"+rtsPinCM.toString()+")";
+`rtsIOmuxStr.padEnd(40," ")+rtsIOmuxStr2.padStart(40," ")`
+%   }
+%   if(useCTS) { // transmit defines are necessary
+%   let ctsIOmuxStr = "#define "+gpioStr+"_IOMUX_CTS";
+%   let ctsIOmuxStr2 = "(IOMUX_PINCM_"+ctsPinCM.toString()+")";
+`ctsIOmuxStr.padEnd(40," ")+ctsIOmuxStr2.padStart(40," ")`
+%   }
+%   if(useRTS) { // receive defines are necessary
+%   let rtsFuncStr = "#define "+gpioStr+"_IOMUX_RTS_FUNC";
+%   let rtsFuncStr2 = "IOMUX_"+rtsPinCM+"_"+rtsPeripheralPin;
+`rtsFuncStr.padEnd(40, " ")+rtsFuncStr2.padStart(40, " ")`
+%   }
+%   if(useCTS) { // transmit defines are necessary
+%   let ctsFuncStr = "#define "+gpioStr+"_IOMUX_CTS_FUNC";
+%   let ctsFuncStr2 = "IOMUX_"+ctsPinCM+"_"+ctsPeripheralPin;
+`ctsFuncStr.padEnd(40, " ")+ctsFuncStr2.padStart(40, " ")`
+%   }
+%
+%   let baudStr1 = "#define "+inst.$name+"_BAUD_RATE";
+%   let baudStr2 = "("+inst.targetBaudRate.toString()+")";
+`baudStr1.padEnd(40," ")+baudStr2.padStart(40," ")`
+%   let inputFreqStr = common.getUnitPrefix(inst.basicClockSourceCalculatedHidden,0).str+"HZ";
+%   inputFreqStr = inputFreqStr.replace(" ","_");
+%   let baudIBRD = "#define "+inst.$name+"_IBRD_"+inputFreqStr+"_"+inst.targetBaudRate+"_BAUD";
+%   let ibrdValStr = "("+inst.ibrd+")";
+`baudIBRD.padEnd(60," ")+ibrdValStr.padStart(20," ")`
+%   let baudFBRD = "#define "+inst.$name+"_FBRD_"+inputFreqStr+"_"+inst.targetBaudRate+"_BAUD";
+%   let fbrdValStr = "("+inst.fbrd+")";
+`baudFBRD.padEnd(60," ")+fbrdValStr.padStart(20," ")`
+%   if(isLIN) {
+%   let lintbitwidthFuncStr = "#define "+inst.$name+"_TBIT_WIDTH";
+%   let lintbitwidthFuncStr2 = "("+inst.tbitWidth+")";
+`lintbitwidthFuncStr.padEnd(40, " ")+lintbitwidthFuncStr2.padStart(40, " ")`
+%   if (inst.enableLinCounterCompare) {
+%   let lintbitvalFuncStr = "#define "+inst.$name+"_TBIT_COUNTER_COEFFICIENT";
+%   let lintbitvalFuncStr2 = "("+inst.tbitVal+")";
+`lintbitvalFuncStr.padEnd(40, " ")+lintbitvalFuncStr2.padStart(40, " ")`
+%   let linccvalFuncStr = "#define "+inst.$name+"_COUNTER_COMPARE_VALUE";
+%   let linccvalFuncStr2 = "("+inst.setLinCounterCompare+")";
+`linccvalFuncStr.padEnd(40, " ")+linccvalFuncStr2.padStart(40, " ")`
+%       }
+%   } //if(isLIN)
+% }
+%
+% } // printDefine
+%
+% function printDeclare() {
+%   for (let i in instances) {
+%       let inst = instances[i];
+%       let name = inst.$name
+void SYSCFG_DL_`name`_init(void);
+%   }
+% } // print declare

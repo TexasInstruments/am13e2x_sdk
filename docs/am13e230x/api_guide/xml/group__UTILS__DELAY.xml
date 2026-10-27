@@ -1,0 +1,86 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.13.2" xml:lang="en-US">
+  <compounddef id="group__UTILS__DELAY" kind="group">
+    <compoundname>UTILS_DELAY</compoundname>
+    <title>Delay API</title>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group__UTILS__DELAY_1ga527f099ac1194ca6bd2ff0b2ddce3b3b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Utils_Delay_Ms</definition>
+        <argsstring>(uint32_t ms)</argsstring>
+        <name>Utils_Delay_Ms</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>ms</declname>
+        </param>
+        <briefdescription>
+<para>Delay for the specified number of milliseconds. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>FreeRTOS,<itemizedlist>
+<listitem><para>Uses <computeroutput>vTaskDelay()</computeroutput> to yield to the scheduler for the delay period.</para>
+</listitem><listitem><para>In case of freertos, the delay resolution is +/- 1 tick period (typically 1 ms). For example, a 100 ms delay can actually be anywhere between 99 ms and 101 ms.</para>
+</listitem></itemizedlist>
+</para>
+<para>Bare-Metal,<itemizedlist>
+<listitem><para>Uses a busy-wait loop with CPU cycle counter.</para>
+</listitem><listitem><para>On baremetal systems, CPU cycle counters are typically 32-bit, which limits the maximum achievable delay duration. The exact limit depends on the CPU clock frequency. For example, a 600 MHz CPU can support delays up to approximately 7 seconds.</para>
+</listitem></itemizedlist>
+</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">ms</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of milliseconds to delay </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/utils/utils_delay/include/utils_delay.h" line="75" column="6" declfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/utils/utils_delay/include/utils_delay.h" declline="75" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="group__UTILS__DELAY_1ga4207e088f15e693dc8ffae16ac05c69a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Utils_Delay_Us</definition>
+        <argsstring>(uint32_t us)</argsstring>
+        <name>Utils_Delay_Us</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>us</declname>
+        </param>
+        <briefdescription>
+<para>Delay for the specified number of microseconds. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Uses a busy-wait loop with CPU cycle counter for microsecond precision.</para>
+<para>Since this API uses a busy-wait loop even in case of FreeRTOS, use this only for very short delays (&lt; 1 ms). Use <ref refid="group__UTILS__DELAY_1ga527f099ac1194ca6bd2ff0b2ddce3b3b" kindref="member">Utils_Delay_Ms()</ref> for longer delays.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername direction="in">us</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of microseconds to delay </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/utils/utils_delay/include/utils_delay.h" line="87" column="6" declfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/utils/utils_delay/include/utils_delay.h" declline="87" declcolumn="6"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>This module provides microsecond and millisecond delay functions that work in both FreeRTOS and bare-metal environments.</para>
+<para>Notes,<itemizedlist>
+<listitem><para>Zero delay returns immediately without blocking. </para>
+</listitem></itemizedlist>
+</para>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

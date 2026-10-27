@@ -1,0 +1,127 @@
+
+
+
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "AM13E230x" --part "AM13E230x" --package "LQFP64_G" --product "AM13E2X SDK@26.02.00"
+ * @v2CliArgs --device "AM13E23019" --package "LQFP64_G" --product "AM13E2X SDK@26.02.00"
+ */
+
+
+/**
+ * Import the modules used in this configuration.
+ */
+const config     = scripting.addModule("/drivers/config");
+const ecap       = scripting.addModule("/drivers/ecap", {}, false);
+const ecap1      = ecap.addInstance();
+const ecap2      = ecap.addInstance();
+const gpio       = scripting.addModule("/drivers/gpio", {}, false);
+const gpio1      = gpio.addInstance();
+const gpio2      = gpio.addInstance();
+const gpio3      = gpio.addInstance();
+const inputxbar  = scripting.addModule("/drivers/inputxbar", {}, false);
+const inputxbar1 = inputxbar.addInstance();
+const inputxbar2 = inputxbar.addInstance();
+const mcpwm      = scripting.addModule("/drivers/mcpwm", {}, false);
+const mcpwm1     = mcpwm.addInstance();
+const pwmxbar    = scripting.addModule("/drivers/pwmxbar", {}, false);
+const pwmxbar1   = pwmxbar.addInstance();
+const sysctl     = scripting.addModule("/drivers/sysctl");
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+ecap1.registerInterrupt      = true;
+ecap1.emulationMode          = "DL_ECAP_EMULATION_FREE_RUN";
+ecap1.event2Polarity         = "DL_ECAP_EVENT_FALLING_EDGE";
+ecap1.event4Polarity         = "DL_ECAP_EVENT_FALLING_EDGE";
+ecap1.syncInPulseSource      = "DL_ECAP_SYNC_IN_PULSE_SRC_PWM4_SYNCOUT";
+ecap1.dmaSource              = "DL_ECAP_EVENT_2";
+ecap1.interruptSourceCapture = ["DL_ECAP_ISR_SOURCE_CEVT2"];
+ecap1.eventStop              = "DL_ECAP_EVENT_2";
+ecap1.ecapInput              = "DL_ECAP_INPUT_INPUTXBAR10";
+ecap1.$name                  = "APP_ECAP_MCPWM_CAPTURE";
+ecap1.ecapBase               = "ECAP1";
+ecap1.enableLoadCounter      = true;
+
+ecap2.event1Polarity         = "DL_ECAP_EVENT_FALLING_EDGE";
+ecap2.registerInterrupt      = true;
+ecap2.interruptSourceCapture = ["DL_ECAP_ISR_SOURCE_CEVT1"];
+ecap2.syncInPulseSource      = "DL_ECAP_SYNC_IN_PULSE_SRC_PWM4_SYNCOUT";
+ecap2.$name                  = "APP_ECAP_TRIP_INPUT_CAPTURE";
+ecap2.captureMode            = "DL_ECAP_ONE_SHOT_CAPTURE_MODE";
+ecap2.enableLoadCounter      = true;
+
+gpio1.$name                          = "GPIO_GRP_0";
+gpio1.associatedPins[0].$name        = "PASS_LED";
+gpio1.associatedPins[0].initialValue = "SET";
+gpio1.associatedPins[0].pin.$assign  = "PA5";
+
+gpio2.$name                          = "GPIO_GRP_1";
+gpio2.associatedPins[0].$name        = "FAIL_LED";
+gpio2.associatedPins[0].initialValue = "SET";
+gpio2.associatedPins[0].pin.$assign  = "PB0";
+
+gpio3.$name                          = "APP_TZ_GPIO";
+gpio3.associatedPins.create(2);
+gpio3.associatedPins[0].direction    = "INPUT";
+gpio3.associatedPins[0].$name        = "TRIP_IN";
+gpio3.associatedPins[0].pin.$assign  = "PA24";
+gpio3.associatedPins[1].initialValue = "SET";
+gpio3.associatedPins[1].$name        = "TRIP_GEN";
+gpio3.associatedPins[1].pin.$assign  = "PB2";
+
+inputxbar1.$name         = "APP_INPUTXBAR_TRIP_INPUT";
+inputxbar1.inputxbarGpio = "GPIO24_PA24";
+
+inputxbar2.inputxbarInput = "DL_XBAR_INPUT10";
+inputxbar2.inputxbarGpio  = "GPIO35_PB3";
+inputxbar2.$name          = "APP_INPUTXBAR_MCPWM";
+
+mcpwm1.pinList                                   = ["1A","1B"];
+mcpwm1.enablePWM2A                               = false;
+mcpwm1.enablePWM2B                               = false;
+mcpwm1.enablePWM3A                               = false;
+mcpwm1.enablePWM3B                               = false;
+mcpwm1.$name                                     = "APP_MCPWM";
+mcpwm1.enableTripZone                            = true;
+mcpwm1.registerInterrupt                         = true;
+mcpwm1.enableEventTrigger                        = true;
+mcpwm1.mcpwmBase                                 = "MCPWM4";
+mcpwm1.timeBase.$name                            = "drivers_mcpwm_v0_mcpwm_timeBase0";
+mcpwm1.timeBase.periodValue                      = 19999;
+mcpwm1.timeBase.emulationMode                    = "DL_MCPWM_EMULATION_FREE_RUN";
+mcpwm1.timeBase.counterMode                      = "DL_MCPWM_COUNTER_MODE_UP";
+mcpwm1.timeBase.syncOutPulseMode                 = "DL_MCPWM_SYNC_OUT_PULSE_ON_COUNTER_ZERO";
+mcpwm1.counterCompare.$name                      = "drivers_mcpwm_v0_mcpwm_counterCompare0";
+mcpwm1.counterCompare.PWM1_CMPA                  = 19500;
+mcpwm1.counterCompare.PWM1_CMPB                  = 19500;
+mcpwm1.actionQualifier.$name                     = "drivers_mcpwm_v0_mcpwm_actionQualifier0";
+mcpwm1.actionQualifier.PWM1A.$name               = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents0";
+mcpwm1.actionQualifier.PWM1A.actionAtZero        = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm1.actionQualifier.PWM1A.actionAtCountUpCmpA = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm1.actionQualifier.PWM1B.$name               = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents1";
+mcpwm1.actionQualifier.PWM1B.actionAtZero        = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm1.actionQualifier.PWM1B.actionAtCountUpCmpB = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm1.loadMode.$name                            = "drivers_mcpwm_v0_mcpwm_loadMode0";
+mcpwm1.tripZone.$name                            = "drivers_mcpwm_v0_mcpwm_tripZone0";
+mcpwm1.tripZone.actionOnA                        = "DL_MCPWM_TZ_ACTION_LOW";
+mcpwm1.tripZone.actionOnB                        = "DL_MCPWM_TZ_ACTION_LOW";
+mcpwm1.tripZone.oneShotSource                    = ["DL_MCPWM_TZ_SIGNAL_OST1"];
+mcpwm1.eventTrigger.$name                        = "drivers_mcpwm_v0_mcpwm_eventTrigger0";
+mcpwm1.eventTrigger.intSources                   = ["DL_MCPWM_INT_TZ_OST"];
+mcpwm1.peripheral["1A"].$assign                  = "PB3";
+mcpwm1.peripheral["1B"].$assign                  = "PA7";
+
+pwmxbar1.sourceSignals = ["DL_XBAR_PWM_INPUTXBAR1"];
+pwmxbar1.$name         = "APP_PWMXBAR";
+
+sysctl.VREFSource         = "DL_SYSCTL_VREF_INTERNAL_3_3_V";
+sysctl.peripheral.$assign = "SYSCTL";
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */

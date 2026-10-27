@@ -1,0 +1,154 @@
+
+
+
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "AM13E230x" --part "AM13E230x" --package "LQFP64_G" --product "AM13E2X SDK@26.02.00"
+ * @v2CliArgs --device "AM13E23019" --package "LQFP64_G" --product "AM13E2X SDK@26.02.00"
+ */
+
+
+/**
+ * Import the modules used in this configuration.
+ */
+const config = scripting.addModule("/drivers/config");
+const dma    = scripting.addModule("/drivers/dma");
+const dma1   = dma.addInstance();
+const dma2   = dma.addInstance();
+const gpio   = scripting.addModule("/drivers/gpio");
+const gpio1  = gpio.addInstance();
+const gpio2  = gpio.addInstance();
+const mcpwm  = scripting.addModule("/drivers/mcpwm", {}, false);
+const mcpwm1 = mcpwm.addInstance();
+const mcpwm2 = mcpwm.addInstance();
+const sysctl = scripting.addModule("/drivers/sysctl");
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+dma.registerIntDMA0 = true;
+
+dma1.$name              = "APP_DMA_CH0";
+dma1.addressMode        = "table";
+dma1.enableInterrupt    = true;
+dma1.tableSrcAddressInc = "INCREMENT";
+dma1.triggerSelect      = "DL_DMA_TRIGGER_SOURCE_PWM0_SOCA";
+dma1.tableSize          = 6;
+
+dma2.$name              = "APP_DMA_CH1";
+dma2.addressMode        = "table";
+dma2.enableInterrupt    = true;
+dma2.tableSrcAddressInc = "INCREMENT";
+dma2.chanInstName       = "DMA0_CH1";
+dma2.triggerSelect      = "DL_DMA_TRIGGER_SOURCE_PWM4_SOCA";
+dma2.tableSize          = 6;
+
+gpio1.$name                          = "GPIO_GRP_0";
+gpio1.associatedPins[0].$name        = "PASS_LED";
+gpio1.associatedPins[0].initialValue = "SET";
+gpio1.associatedPins[0].pin.$assign  = "PB0";
+
+gpio2.$name                          = "GPIO_GRP_1";
+gpio2.associatedPins[0].$name        = "FAIL_LED";
+gpio2.associatedPins[0].initialValue = "SET";
+gpio2.associatedPins[0].pin.$assign  = "PA5";
+
+mcpwm1.enableEventTrigger                        = true;
+mcpwm1.mcpwmBase                                 = "MCPWM0";
+mcpwm1.$name                                     = "APP_MCPWM0";
+mcpwm1.timeBase.$name                            = "drivers_mcpwm_v0_mcpwm_timeBase2";
+mcpwm1.timeBase.counterMode                      = "DL_MCPWM_COUNTER_MODE_UP";
+mcpwm1.timeBase.periodValue                      = 8000;
+mcpwm1.timeBase.emulationMode                    = "DL_MCPWM_EMULATION_FREE_RUN";
+mcpwm1.counterCompare.$name                      = "drivers_mcpwm_v0_mcpwm_counterCompare2";
+mcpwm1.counterCompare.PWM1_CMPA                  = 7200;
+mcpwm1.counterCompare.PWM1_CMPB                  = 7200;
+mcpwm1.counterCompare.PWM2_CMPA                  = 6400;
+mcpwm1.counterCompare.PWM2_CMPB                  = 6400;
+mcpwm1.counterCompare.PWM3_CMPA                  = 6000;
+mcpwm1.counterCompare.PWM3_CMPB                  = 6000;
+mcpwm1.actionQualifier.$name                     = "drivers_mcpwm_v0_mcpwm_actionQualifier2";
+mcpwm1.actionQualifier.PWM1A.$name               = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents12";
+mcpwm1.actionQualifier.PWM1A.actionAtZero        = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm1.actionQualifier.PWM1A.actionAtCountUpCmpA = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm1.actionQualifier.PWM1B.$name               = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents13";
+mcpwm1.actionQualifier.PWM1B.actionAtZero        = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm1.actionQualifier.PWM1B.actionAtCountUpCmpB = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm1.actionQualifier.PWM2A.$name               = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents14";
+mcpwm1.actionQualifier.PWM2A.actionAtZero        = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm1.actionQualifier.PWM2A.actionAtCountUpCmpA = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm1.actionQualifier.PWM2B.$name               = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents15";
+mcpwm1.actionQualifier.PWM2B.actionAtZero        = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm1.actionQualifier.PWM2B.actionAtCountUpCmpB = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm1.actionQualifier.PWM3A.$name               = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents16";
+mcpwm1.actionQualifier.PWM3A.actionAtZero        = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm1.actionQualifier.PWM3A.actionAtCountUpCmpA = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm1.actionQualifier.PWM3B.$name               = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents17";
+mcpwm1.actionQualifier.PWM3B.actionAtZero        = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm1.actionQualifier.PWM3B.actionAtCountUpCmpB = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm1.loadMode.$name                            = "drivers_mcpwm_v0_mcpwm_loadMode2";
+mcpwm1.eventTrigger.$name                        = "drivers_mcpwm_v0_mcpwm_eventTrigger1";
+mcpwm1.eventTrigger.SOCA_enable                  = true;
+mcpwm1.eventTrigger.SOCA_eventSource             = "DL_MCPWM_SOC_TBCTR_ZERO";
+mcpwm1.peripheral.$assign                        = "MCPWM0";
+mcpwm1.peripheral["1A"].$assign                  = "PA11";
+mcpwm1.peripheral["1B"].$assign                  = "PA12";
+mcpwm1.peripheral["2A"].$assign                  = "PA9";
+mcpwm1.peripheral["2B"].$assign                  = "PA16";
+mcpwm1.peripheral["3A"].$assign                  = "PA10";
+mcpwm1.peripheral["3B"].$assign                  = "PA17";
+
+mcpwm2.mcpwmBase                                 = "MCPWM4";
+mcpwm2.enableEventTrigger                        = true;
+mcpwm2.$name                                     = "APP_MCPWM1";
+mcpwm2.timeBase.$name                            = "drivers_mcpwm_v0_mcpwm_timeBase3";
+mcpwm2.timeBase.counterMode                      = "DL_MCPWM_COUNTER_MODE_UP";
+mcpwm2.timeBase.periodValue                      = 8000;
+mcpwm2.timeBase.emulationMode                    = "DL_MCPWM_EMULATION_FREE_RUN";
+mcpwm2.counterCompare.$name                      = "drivers_mcpwm_v0_mcpwm_counterCompare3";
+mcpwm2.counterCompare.PWM1_CMPA                  = 7200;
+mcpwm2.counterCompare.PWM1_CMPB                  = 7200;
+mcpwm2.counterCompare.PWM2_CMPA                  = 6400;
+mcpwm2.counterCompare.PWM2_CMPB                  = 6400;
+mcpwm2.counterCompare.PWM3_CMPA                  = 6000;
+mcpwm2.counterCompare.PWM3_CMPB                  = 6000;
+mcpwm2.actionQualifier.$name                     = "drivers_mcpwm_v0_mcpwm_actionQualifier3";
+mcpwm2.actionQualifier.PWM1A.$name               = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents18";
+mcpwm2.actionQualifier.PWM1A.actionAtZero        = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm2.actionQualifier.PWM1A.actionAtCountUpCmpA = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm2.actionQualifier.PWM1B.$name               = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents19";
+mcpwm2.actionQualifier.PWM1B.actionAtZero        = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm2.actionQualifier.PWM1B.actionAtCountUpCmpB = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm2.actionQualifier.PWM2A.$name               = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents20";
+mcpwm2.actionQualifier.PWM2A.actionAtZero        = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm2.actionQualifier.PWM2A.actionAtCountUpCmpA = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm2.actionQualifier.PWM2B.$name               = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents21";
+mcpwm2.actionQualifier.PWM2B.actionAtZero        = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm2.actionQualifier.PWM2B.actionAtCountUpCmpB = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm2.actionQualifier.PWM3A.$name               = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents22";
+mcpwm2.actionQualifier.PWM3A.actionAtZero        = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm2.actionQualifier.PWM3A.actionAtCountUpCmpA = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm2.actionQualifier.PWM3B.$name               = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents23";
+mcpwm2.actionQualifier.PWM3B.actionAtZero        = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm2.actionQualifier.PWM3B.actionAtCountUpCmpB = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm2.loadMode.$name                            = "drivers_mcpwm_v0_mcpwm_loadMode3";
+mcpwm2.eventTrigger.$name                        = "drivers_mcpwm_v0_mcpwm_eventTrigger2";
+mcpwm2.eventTrigger.SOCA_enable                  = true;
+mcpwm2.eventTrigger.SOCA_eventSource             = "DL_MCPWM_SOC_TBCTR_ZERO";
+mcpwm2.peripheral.$assign                        = "MCPWM4";
+mcpwm2.peripheral["1A"].$assign                  = "PB3";
+mcpwm2.peripheral["1B"].$assign                  = "PA7";
+mcpwm2.peripheral["2A"].$assign                  = "PB1";
+mcpwm2.peripheral["2B"].$assign                  = "PA2";
+mcpwm2.peripheral["3A"].$assign                  = "PB2";
+mcpwm2.peripheral["3B"].$assign                  = "PA25";
+
+sysctl.VREFSource         = "DL_SYSCTL_VREF_INTERNAL_3_3_V";
+sysctl.peripheral.$assign = "SYSCTL";
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */

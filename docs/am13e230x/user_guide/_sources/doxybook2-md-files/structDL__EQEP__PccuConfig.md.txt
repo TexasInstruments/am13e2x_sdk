@@ -1,0 +1,102 @@
+# DL_EQEP_PccuConfig
+
+**Module:** **[Driverlib (AM13E230X) APIs](group__DL__AM13E230X.md)** **/** **[Driverlib EQEP API](group__DL__EQEP__AM13E230X.md)**
+
+
+
+EQEP PCCU configuration structure. 
+
+
+`#include <dl_eqep.h>`
+
+## Public Attributes
+
+|                | Name           |
+| -------------- | -------------- |
+| [DL_EQEP_POSITION_RESET_MODE](group__DL__EQEP__AM13E230X.md#enum-dl-eqep-position-reset-mode) | **[positionCounterResetMode](structDL__EQEP__PccuConfig.md#variable-positioncounterresetmode)**  |
+| uint32_t | **[maxPositionCount](structDL__EQEP__PccuConfig.md#variable-maxpositioncount)**  |
+| uint32_t | **[positionCount](structDL__EQEP__PccuConfig.md#variable-positioncount)**  |
+| [DL_EQEP_PositionLatchConfig](structDL__EQEP__PositionLatchConfig.md) | **[positionLatchConfig](structDL__EQEP__PccuConfig.md#variable-positionlatchconfig)**  |
+| [DL_EQEP_PositionInitializationConfig](structDL__EQEP__PositionInitializationConfig.md) | **[positionInitializationConfig](structDL__EQEP__PccuConfig.md#variable-positioninitializationconfig)**  |
+| bool | **[enablePositionCounterOrReset](structDL__EQEP__PccuConfig.md#variable-enablepositioncounterorreset)**  |
+| [DL_EQEP_PositionCompareConfig](structDL__EQEP__PositionCompareConfig.md) | **[positionCompareConfig](structDL__EQEP__PccuConfig.md#variable-positioncompareconfig)**  |
+
+## Public Attributes Documentation
+
+### variable positionCounterResetMode
+
+```cpp
+DL_EQEP_POSITION_RESET_MODE positionCounterResetMode;
+```
+
+
+Position counter reset mode that determines which event will reset the position counter. Configures QEPCTL.PCRM
+
+* Valid values: [DL_EQEP_POSITION_RESET_MODE](group__DL__EQEP__AM13E230X.md#enum-dl-eqep-position-reset-mode)
+
+
+### variable maxPositionCount
+
+```cpp
+uint32_t maxPositionCount;
+```
+
+
+Maximum position count. Configures QPOSMAX.QPOSMAX
+
+* Maximum position value used to reset the position counter when moving in the reverse direction 
+
+
+### variable positionCount
+
+```cpp
+uint32_t positionCount;
+```
+
+
+Sets current encoder position count. This value is written to QPOSCNT.QPOSCNT when position counter is disabled 
+
+
+### variable positionLatchConfig
+
+```cpp
+DL_EQEP_PositionLatchConfig positionLatchConfig;
+```
+
+
+Position latch configuration structure 
+
+
+### variable positionInitializationConfig
+
+```cpp
+DL_EQEP_PositionInitializationConfig positionInitializationConfig;
+```
+
+
+Position initialization configuration structure 
+
+
+### variable enablePositionCounterOrReset
+
+```cpp
+bool enablePositionCounterOrReset;
+```
+
+
+Quadrature position counter enable/software reset. Configures QEPCTL.QPEN
+
+* false: Reset the eQEP peripheral internal operating flags/readonly registers. Control/configuration registers are not disturbed by a software reset. When QPEN is disabled, some flags in the QFLG register do not get reset or cleared and show the actual state of that flag.
+* true: eQEP position counter is enabled 
+
+
+### variable positionCompareConfig
+
+```cpp
+DL_EQEP_PositionCompareConfig positionCompareConfig;
+```
+
+
+Position compare configuration structure 
+
+

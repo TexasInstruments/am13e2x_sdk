@@ -1,0 +1,90 @@
+# Import, Build and Load Keil examples
+
+:::{note}
+Only supported in Windows
+:::
+
+## Prerequisites
+
+- Windows 11
+
+- Sysconfig is set up AND Libraries are built as described in [](keil_setup.md)
+
+## Import and build example projects (WINDOWS ONLY)
+
+- In Keil uVision, select `Project > Open Project` from the menu.
+- Navigate to the keil_arm_clang folder in the SDK example and open the .uvprojx file.
+
+    ```{image} ./images/keil_import_project_1.png
+    :alt: Import Project
+    :width: 100%
+    :align: center
+    ```
+
+    ```{image} ./images/keil_import_project_2.png
+    :alt: Import Project
+    :width: 100%
+    :align: center
+    ```
+
+- To build the example, right click in the project and select Make. Note that SysConfig projects
+   will automatically generate files in the “SysConfig Generated Files” folder.
+
+- To open the Sysconfig GUI : Double-click on the .syscfg file in the project. With the .syscfg
+  file opened on the viewer, click on Tools and select the tool configured on section
+  [Enabling SysConfig in Keil](keil_setup.md#enabling-sysconfig-in-keil).
+
+    ```{image} ./images/keil_open_sysconfig.png
+    :alt: Open Sysconfig from Keil
+    :width: 100%
+    :align: center
+    ```
+
+  The Sysconfig will open as a standalone application.
+
+- To build the project, right click on the Target folder and select `Build Target`.
+
+    ```{image} ./images/keil_build_target.png
+    :alt: Build Project
+    :width: 100%
+    :align: center
+    ```
+
+## Executing the examples (WINDOWS ONLY)
+
+- Navigate to `Debug > Start/Stop debug session`
+
+    ```{image} ./images/keil_debug_target.png
+    :alt: Debug Project
+    :width: 100%
+    :align: center
+    ```
+
+:::{note}
+Keil supports multiple debuggers. The default example is configured for CMSIS-DAP mode (used for XDS110)
+:::
+
+## Building examples from Command-Line (WINDOWS ONLY)
+
+- Using Powershell, enter following command from **root of SDK**:
+
+  ```powershell
+  cmake --build .\build\am13e230x\m33_keil_arm_clang_release\ --target ex_gpio_output_toggle_lp.elf
+  ```
+
+  The target binary should now be built within the build directory and can be debugged using an IDE of your choice.
+
+- Use `make showtargets` to reveal list of targets that can be built by CMake:
+
+```powershell
+gmake showtargets
+```
+
+:::{note}
+There are two directories within which binaries are present:
+
+- m33_keil_arm_clang_debug: Binaries are compiled at lower optimization, easier to debug.
+- m33_keil_arm_clang_release: Binaries are compiled at higher optimization for performance, but can be harder to debug.
+
+It is recommended to build `debug` binaries from command-line to improve ease of debug.
+:::

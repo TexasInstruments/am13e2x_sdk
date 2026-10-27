@@ -1,0 +1,256 @@
+# Release Notes v26.01.00.STS
+
+## New in this Release
+
+Feature                                                             | Module
+--------------------------------------------------------------------|-----------------------
+GCC Compiler Support                                                | Compiler
+Basic Keil IDE and Compiler Support (See limitations below)         | IDE
+Non Main Flash Support                                              | Flash
+EPI Support (SDRAM Mode)                                            | EPI
+UART HAL DMA Mode Support                                           | UART
+BSL Toolkit                                                         | Tools
+Timer Compare and Capture Mode with Examples                        | Timer
+Support for Hall Sensored FOC                                       | Solutions
+FOC Configurator GUI Support                                        | Solutions
+GSC, AES, CRC and Keystore Driverlib with Examples                  | Security
+Cybershield Toolkit (CLI) Support                                   | Tools
+Key Provisioning and Debug open Support                             | Security
+Secure boot                                                         | Security
+
+## Device Support
+
+SOC          | Board                   | Host PC
+-------------|-------------------------|------------------------
+AM13E230x    | Launchpad (version E2)  | Windows, Ubuntu and Mac
+AM13E230x    | SOM (version E2)        | Windows, Ubuntu and Mac
+
+## Tool versions
+
+Tool                  | Version
+----------------------|---------------------------------------------
+CCS                   | v21.0.0
+Sysconfig             | v1.28.0 (Installed as part of CCS v21.0.0)
+TI Arm Clang Compiler | v5.1.1.LTS (Installed as part of CCS v21.0.0)
+IAR EWARM             | v9.70.1
+GCC                   | v15.2.rel1
+Keil uVision          | v5
+
+## What Is Supported
+
+- Driverlib, SysConfig and examples for following peripherals:
+  - System Peripherals
+    - Core
+    - DMA
+    - GPIO
+    - GPTimer
+    - Sysctl
+    - Systick
+    - WWDT
+    - XBAR
+    - Flash
+    - AES
+    - EPI
+    - CRC
+    - GSC
+  - Communication Peripherals
+    - I2C
+    - MCAN
+    - SPI
+    - UART
+  - ControlSS Peripherals
+    - ADC
+    - CMPSS
+    - ECAP
+    - EQEP
+    - MCPWM
+    - PGA
+
+- TI-HAL drivers and Examples for following peripherals:
+  - I2C
+  - SPI
+  - UART
+
+- STM G4 Compatible drivers for following peripherals:
+  - DMA
+  - GPIO
+  - SPI
+  - UART
+
+- Cortex M33 Arch specific
+  - Counter driver (For profiling)
+  - Interrupt driver
+  - Memory Protection Unit (MPU) driver
+
+- RTOS
+  - FreeRTOS v11.2.0 and examples
+
+- Real Time Libraries and examples
+  - Digital Control Library (DCL)
+  - FastRTS (Math library with TMU support)
+
+- CMSIS
+  - CMSIS-Core
+  - CMSIS-DSP
+
+- Motor Control Libraries and Examples
+  - 3 Shunt Sensorless FOC with DRV8323RH
+  - 1 Shunt Sensorless FOC with DRV8329
+  - Libraries : FAST , Hi Resolution IPD , Dead Time Compensation, MTPA , Field Weakening , ESMO , TiTune
+
+## What Is Not Supported
+
+- Drivers and Sysconfig support for
+  - LIN
+  - SMBus
+  - GP Timer in PWM mode
+
+- STM G4 Compatible drivers support for
+  - I2C
+  - MCAN
+
+- Limited examples for
+  - STM G4 Compatible drivers
+
+These features which are not supported currently are planned to be supported in upcoming releases.
+
+## 3P Tools with AM13E230x Support
+
+- OpenOCD (Using patch as mentioned in [](../../tools_and_utilities/openocd_setup_am13e230x.md))
+- SEGGER Embedded Studio v8.26b
+
+## Limitations
+
+```{list-table}
+:widths: 20 80
+:header-rows: 1
+
+*   - Module
+    - Limitation
+*   - I2C
+    - For the I2C Controller, testing has been limited to the advanced IPs as these offer
+      realistic use case scenarios for the user. For example Certain registers, like
+      BCNT (Burst Count) are not present in the min IP which limit the transaction to a
+      single byte rather than having a transaction of a burst length, which can send
+      N bytes without any user intervention. Refer to the TRM to understand which Unicomm
+      instances support the advanced features
+*   - ADC
+    - ADC_Interrupt example fails in the first 1 or 2 iterations
+*   - SysCtl
+    - XTAL Single ended mode is not supported
+*   - GCC
+    - Out of box CCS IDE build not supported for GCC in this SDK. Only build from command-line is enabled.
+*   - Keil
+    - Libraries for Keil are not packaged in SDK and need to be built from Command-Line.
+      Refer to [Build Keil SDK Libraries](../../getting_started/keil_setup.md#build-sdk-libraries) for instructions on
+      enabling Keil builds and building libraries.
+*   - Keil
+    - Only gpio_toggle_output example for AM13E230x LP has a uvprojx file .
+      The same has been validated using Keil IDE.
+*   - Klocwork
+    - Issues with severity "Warning" not reviewed and dispositioned. These are planned for next release.
+*   - Mac OS Support
+    - Mac support is validated only on CCS and TI Arm Clang.
+```
+
+## Known Issues
+
+```{list-table}
+:widths: 15 50 35
+:header-rows: 1
+*   - Module
+    - Issue
+    - Workaround
+*   - UART-HAL
+    - UART HAL, using Uart_Hal_RxAbort or Uart_Hal_TxAbort
+      causes hardware's internal state machine to go into
+      an invalid state.
+    - Deinit the UART IP and then init again if
+      abort is required.
+*   - ADC, CMPSS, PGA (SOM)
+    - ADC, CMPSS, and PGA examples fail when using internal reference modes
+      because of an issue with internal VREF generation on AM13E230x SOM.
+    - Use external reference mode.
+*   - Keil uVision IDE
+    - Reference to printf causes runtime errors
+    - Avoid usage of printf
+*   - CCS
+    - On loading binary to device using CCS IDE, CPU may be stuck at ISR.
+    - From CCS, perform Reset, then System Reset.
+*   - SOM Board
+    - Unable to connect to core in CCS after launching Target configuration
+    - Change the Mode switch on XDS board from JTAG to cJTAG or update from SWD to JTAG mode in Target configuration.
+*   - OpenOCD
+    - After loading any binary and using commands such as monitor reset or continue, OpenOCD enters JTAG-DP STICKY ERR.
+    - Trigger nRST by pressing button on LP/SOM. Then use following commands from gdb:
+
+        ```bash
+        monitor AM13E230X.cpu arp_examine
+        monitor reset halt
+        monitor flash erase_address 0x0 0x40000
+        monitor flash erase_address 0x40000 0x40000
+        load
+        monitor reset
+        ```
+
+        The program should now execute as intended.
+
+        :::{note}
+        The OpenOCD command `flash erase_address 0x0 0x40000` means erase 0x40000 bytes starting at address 0x0.
+
+        The intent behind calling this command is to erase flash banks 0 and 1.
+
+        If your SoC has lesser flash memory, adjust the command accordingly.
+        :::
+
+```
+
+## Fixed Issues
+
+```{list-table}
+:widths: 15 50 35
+:header-rows: 1
+*   - Module
+    - Issue
+    - Resolution
+*   - MCAN
+    - The MCAN internal loopback example fails during
+      free-run execution after the first iteration.
+    - Added NDAT register polling before reading message RAM to ensure
+      bus fabric write is complete.
+*   - MCAN
+    - MCAN External Transfer tests fail due to an issue
+      with the CAN Transceiver.
+    - Transceiver configuration issue in SDK.
+*   - CCS
+    - CCS crashes when migrating from one device variant to another,
+     saving the config and updating it back to the initial device variant.
+    - CCS Tool issue Fixed
+```
+
+## Upgrade and Compatibility Information
+
+```{list-table}
+:widths: 15 50 35
+:header-rows: 1
+*   - Module
+    - Affected API
+    - Change
+*   - ADC
+    - DL_ADC_setupSequencer
+    - DL_ADC_TRIGGER_ADC0_SEQ1 renamed to DL_ADC_TRIGGER_ADC0_INT1
+      DL_ADC_TRIGGER_ADC1_SEQ1 renamed to DL_ADC_TRIGGER_ADC1_INT1
+      DL_ADC_TRIGGER_ADC2_SEQ1 renamed to DL_ADC_TRIGGER_ADC2_INT1
+*   - Sysctl
+    - DL_SYSCTL_setVREF
+    - DL_SYSCTL_VREF_EXTERNAL_FULL_SCALE enum added
+      DL_SYSCTL_VREF_EXTERNAL renamed to DL_SYSCTL_VREF_EXTERNAL_HALF_SCALE
+      In Sysconfig Default VREF mode changed from 0x001 (DL_SYSCTL_VREF_EXTERNAL)
+      to 0x101 (DL_SYSCTL_VREF_EXTERNAL_FULL_SCALE)
+*   - Timer
+    - Enum DL_TIMER_EVENT_ROUTE
+    - Enums renamed from DL_TIMER_EVENT_ROUTE_1/2 to DL_TIMER_GEN_EVENT0/1
+*   - GPIO
+    - Enum DL_GPIO_EVENT_ROUTE
+    - Enums renamed from DL_GPIO_EVENT_ROUTE_1/2 to DL_GPIO_GEN_EVENT0/1
+```

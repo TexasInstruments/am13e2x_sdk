@@ -1,0 +1,178 @@
+\doxysection{Dap.\+h}
+\hypertarget{Dap_8h_source}{}\label{Dap_8h_source}\index{Dap.h@{Dap.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ \ Copyright\ (C)\ 2026\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ \ are\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ \ \ \ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ \ \ \ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ \ \ \ distribution.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ \ \ \ its\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ \ "{}AS\ IS"{}\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *\ \ LIMITED\ TO,\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ \ A\ PARTICULAR\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ \ OWNER\ OR\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ \ SPECIAL,\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ \ LIMITED\ TO,\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ \ DATA,\ OR\ PROFITS;\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ \ THEORY\ OF\ LIABILITY,\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ \ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ \ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#ifndef\ DAP\_H}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#define\ DAP\_H}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00049\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#include\ "{}Std\_Types.h"{}}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#include\ "{}dap\_link/Dap\_Link.h"{}}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#include\ "{}dap\_core/Dap\_Core.h"{}}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#include\ "{}dap\_interface/Dap\_Interface.h"{}}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00058\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Definitions\ and\ Macros\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00059\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#define\ DAP\_ERROR\_NONE\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (0)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#define\ DAP\_ERROR\_INVALID\_INSTANCE\ \ \ \ \ (1)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#define\ DAP\_ERROR\_INVALID\_PARAMS\ \ \ \ \ \ \ (2)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#define\ DAP\_ERROR\_NOT\_INITIALIZED\ \ \ \ \ \ (3)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#define\ DAP\_ERROR\_INVALID\_START\_BYTE\ \ \ (10)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#define\ DAP\_ERROR\_INVALID\_END\_BYTE\ \ \ \ \ (11)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#define\ DAP\_ERROR\_INVALID\_CRC\ \ \ \ \ \ \ \ \ \ (12)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#define\ DAP\_ERROR\_INVALID\_PAYLOAD\ \ \ \ \ \ (13)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#define\ DAP\_ERROR\_BUFFER\_OVERFLOW\ \ \ \ \ \ (14)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#define\ DAP\_ERROR\_HW\_BUSY\ \ \ \ \ \ \ \ \ \ \ \ \ \ (20)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#define\ DAP\_ERROR\_LINK\_TIMEOUT\ \ \ \ \ \ \ \ \ (21)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#define\ DAP\_ERROR\_UNSUPPORTED\_MODE\ \ \ \ \ (22)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#define\ DAP\_ERROR\_NOT\_STREAMING\ \ \ \ \ \ \ \ (30)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#define\ DAP\_ERROR\_STREAM\_NOT\_STARTED\ \ \ (31)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#define\ DAP\_ERROR\_INVALID\_SENSOR\_INDEX\ (32)}}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00111\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Typedefs\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00112\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00119\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00120\ \{}
+\DoxyCodeLine{00121\ \ \ \ \ \mbox{\hyperlink{group__DAP_gga89c31cc40b76f967c0fea3362b817ec2ab2ece587b0e1f318f074e7fc3e6daa07}{DAP\_PIPELINE\_MODE\_UNINITIALIZED}}\ \ \ \ =\ 0x00U,\ }
+\DoxyCodeLine{00122\ \ \ \ \ \mbox{\hyperlink{group__DAP_gga89c31cc40b76f967c0fea3362b817ec2af08b9952477a83bd648ee4c7b3b3a4f4}{DAP\_PIPELINE\_MODE\_DATA\_ACQUISITION}}\ =\ 0x01U,\ }
+\DoxyCodeLine{00123\ \ \ \ \ \mbox{\hyperlink{group__DAP_gga89c31cc40b76f967c0fea3362b817ec2a0e72f784f85d9365cb4abb53c52b0e22}{DAP\_PIPELINE\_MODE\_SENSOR\_INFERENCE}}\ =\ 0x02U,\ }
+\DoxyCodeLine{00124\ \ \ \ \ \mbox{\hyperlink{group__DAP_gga89c31cc40b76f967c0fea3362b817ec2a39be990b89e051e58b0ad5a0748dcfb8}{DAP\_PIPELINE\_MODE\_HOST\_INFERENCE}}\ \ \ =\ 0x03U,\ }
+\DoxyCodeLine{00125\ \ \ \ \ \mbox{\hyperlink{group__DAP_gga89c31cc40b76f967c0fea3362b817ec2a7764310b2ac937f6d18cf860d61ca268}{DAP\_PIPELINE\_MODE\_LOOPBACK}}\ \ \ \ \ \ \ \ \ =\ 0x04U\ \ }
+\DoxyCodeLine{00126\ \}\ \mbox{\hyperlink{group__DAP_ga89c31cc40b76f967c0fea3362b817ec2}{Dap\_PipelineModeType}};}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00134\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00135\ \{}
+\DoxyCodeLine{00136\ \ \ \ \ \mbox{\hyperlink{group__DAP_gga693ffc08a08359c73e14340df70f8944a24aec5feff255df44307e6a2c532d318}{DAP\_DATA\_CHANNEL\_SENSOR\_SIGNAL}}\ =\ DAP\_CHANNEL\_SENSOR\_SIGNAL,\ }
+\DoxyCodeLine{00137\ \ \ \ \ \mbox{\hyperlink{group__DAP_gga693ffc08a08359c73e14340df70f8944abb0f97fa801b5775cdb3f734c08c178b}{DAP\_DATA\_CHANNEL\_INF\_SIGNAL}}\ \ \ \ =\ DAP\_CHANNEL\_INF\_SIGNAL,\ \ \ \ }
+\DoxyCodeLine{00138\ \ \ \ \ \mbox{\hyperlink{group__DAP_gga693ffc08a08359c73e14340df70f8944a14425b4e3193bbf862f8b9c01e9b612b}{DAP\_DATA\_CHANNEL\_INF\_RESULT}}\ \ \ \ =\ DAP\_CHANNEL\_INF\_RESULT,\ \ \ \ }
+\DoxyCodeLine{00139\ \ \ \ \ \mbox{\hyperlink{group__DAP_gga693ffc08a08359c73e14340df70f8944ac32ff2fd9da5bb94e218789f18ddcdc7}{DAP\_DATA\_CHANNEL\_INF\_VALUE}}\ \ \ \ \ =\ DAP\_CHANNEL\_INF\_VALUE,\ \ \ \ \ }
+\DoxyCodeLine{00140\ \ \ \ \ \mbox{\hyperlink{group__DAP_gga693ffc08a08359c73e14340df70f8944a1bd7548183481a05fd6052105becc562}{DAP\_DATA\_CHANNEL\_INF\_LOG}}\ \ \ \ \ \ \ =\ DAP\_CHANNEL\_INF\_LOG\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00141\ \}\ \mbox{\hyperlink{group__DAP_ga693ffc08a08359c73e14340df70f8944}{Dap\_DataChannelType}};}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00148\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00149\ \{}
+\DoxyCodeLine{00151\ \ \ \ \ \mbox{\hyperlink{group__DAP_ga89c31cc40b76f967c0fea3362b817ec2}{Dap\_PipelineModeType}}\ \mbox{\hyperlink{structDap__PipelineConfigType_afa79886ac060f07dc453a19293062d70}{Mode}};}
+\DoxyCodeLine{00153\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__PipelineConfigType_a8d27b28cae36e15d5037e4fa97c73e28}{ModelIndex}};}
+\DoxyCodeLine{00155\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__PipelineConfigType_a4359c7f928f59224325ebc7763675dc0}{SensorIndex}}[DAP\_INTERFACE\_MAX\_SENSORS];}
+\DoxyCodeLine{00157\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__PipelineConfigType_a8f3e00fe9ad615317018c23d4d032b14}{SensorCount}};}
+\DoxyCodeLine{00158\ \}\ \mbox{\hyperlink{structDap__PipelineConfigType}{Dap\_PipelineConfigType}};}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00165\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00166\ \{}
+\DoxyCodeLine{00168\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *\mbox{\hyperlink{structDap__InterfaceConfigType_a42a7f6f36750b5f1d81085cdb9e9662e}{SensorList}}[DAP\_INTERFACE\_MAX\_SENSORS];}
+\DoxyCodeLine{00170\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__InterfaceConfigType_a4640dc55bde4b8d9c352e3d087c309e5}{SensorCount}};}
+\DoxyCodeLine{00172\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *\mbox{\hyperlink{structDap__InterfaceConfigType_a043a2b2d0a847f25fc98307a56d090ce}{ModelList}}[DAP\_INTERFACE\_MAX\_MODELS];}
+\DoxyCodeLine{00174\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__InterfaceConfigType_a8a0cb67e20129b646958461380add50f}{ModelCount}};}
+\DoxyCodeLine{00176\ \ \ \ \ \mbox{\hyperlink{structDap__Interface__PropertyInfoType}{Dap\_Interface\_PropertyInfoType}}\ \ \ \ \ \ \ *\mbox{\hyperlink{structDap__InterfaceConfigType_a8a7209a63ed20f0d3a04fdb94f6ffb8e}{PropertyList}}[DAP\_INTERFACE\_MAX\_PROPERTIES];}
+\DoxyCodeLine{00178\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__InterfaceConfigType_a6f134859bb73e45c4a2fbf07024f685c}{PropertyCount}};}
+\DoxyCodeLine{00180\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDap__Interface__InfValueInfoType}{Dap\_Interface\_InfValueInfoType}}\ *\mbox{\hyperlink{structDap__InterfaceConfigType_ab53a4e2f91428d54a4f86a997add50b7}{InfValueList}}[DAP\_INTERFACE\_MAX\_INF\_VALUES];}
+\DoxyCodeLine{00182\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__InterfaceConfigType_a1bba3c42d91f6ea716879ae8cadb413b}{InfValueCount}};}
+\DoxyCodeLine{00183\ \}\ \mbox{\hyperlink{structDap__InterfaceConfigType}{Dap\_InterfaceConfigType}};}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00190\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00191\ \{}
+\DoxyCodeLine{00193\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__StreamingContextType_abac62509c4bc35e39b03abcf9509768a}{SequenceNumber}}[DAP\_INTERFACE\_MAX\_SENSORS];}
+\DoxyCodeLine{00195\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__StreamingContextType_afee2bd13b3fd1016562463583cad99ad}{TotalSampleCount}};}
+\DoxyCodeLine{00197\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__StreamingContextType_a6d4271dd2a7f13a3731717a70d955e64}{CurrentSampleCount}};}
+\DoxyCodeLine{00199\ \ \ \ \ \textcolor{keywordtype}{boolean}\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__StreamingContextType_a6c32de250d19856fe6d91abac935a46a}{HeaderSent}};}
+\DoxyCodeLine{00201\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__StreamingContextType_a62dcf412f148c98fa53b9cbb1f7c29ba}{Channel}};}
+\DoxyCodeLine{00203\ \ \ \ \ \textcolor{keyword}{volatile}\ \textcolor{keywordtype}{boolean}\ \mbox{\hyperlink{structDap__StreamingContextType_a694980d57a939533c71cad795490349e}{IsActive}};}
+\DoxyCodeLine{00204\ \}\ \mbox{\hyperlink{structDap__StreamingContextType}{Dap\_StreamingContextType}};}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00209\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00210\ \{}
+\DoxyCodeLine{00212\ \ \ \ \ \mbox{\hyperlink{structDap__Link__InitParamsType}{Dap\_Link\_InitParamsType}}\ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__InitParamsType_aaff1794390d4e153e78b3607ace6d7f3}{LinkParams}};}
+\DoxyCodeLine{00214\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDap__InterfaceConfigType}{Dap\_InterfaceConfigType}}\ *\mbox{\hyperlink{structDap__InitParamsType_a93e24cde96df9c1aa1141c212e383c30}{InterfaceConfigPtr}};}
+\DoxyCodeLine{00215\ \}\ \mbox{\hyperlink{structDap__InitParamsType}{Dap\_InitParamsType}};}
+\DoxyCodeLine{00216\ }
+\DoxyCodeLine{00220\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }Dap\_InstanceTag}
+\DoxyCodeLine{00221\ \{}
+\DoxyCodeLine{00223\ \ \ \ \ \mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ \ \ \ \mbox{\hyperlink{structDap__InstanceType_ad84360358c873376d298723914a498cb}{LinkInstance}};}
+\DoxyCodeLine{00225\ \ \ \ \ \mbox{\hyperlink{structDap__PipelineConfigType}{Dap\_PipelineConfigType}}\ \ \ \mbox{\hyperlink{structDap__InstanceType_af41e4cdd1d7a4a7fa526a87629cc39ca}{PipelineConfig}};}
+\DoxyCodeLine{00227\ \ \ \ \ \mbox{\hyperlink{structDap__InterfaceConfigType}{Dap\_InterfaceConfigType}}\ \ \mbox{\hyperlink{structDap__InstanceType_ae9cfb67d87128014b0555daa8615ea52}{InterfaceConfig}};}
+\DoxyCodeLine{00229\ \ \ \ \ \mbox{\hyperlink{structDap__StreamingContextType}{Dap\_StreamingContextType}}\ \mbox{\hyperlink{structDap__InstanceType_a610907bd02d63ee73f632f09860409ac}{StreamingContext}};}
+\DoxyCodeLine{00231\ \ \ \ \ \textcolor{keywordtype}{boolean}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDap__InstanceType_a305c74b662783cbd5accbc4a7343c564}{IsInitialized}};}
+\DoxyCodeLine{00232\ \}\ \mbox{\hyperlink{structDap__InstanceType}{Dap\_InstanceType}};}
+\DoxyCodeLine{00233\ }
+\DoxyCodeLine{00234\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00235\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Functions\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00236\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00237\ }
+\DoxyCodeLine{00248\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__DAP_gab45b7090037aa6a71ab0d29e8d6d68fd}{Dap\_InitParamsSetDefault}}(\mbox{\hyperlink{structDap__InitParamsType}{Dap\_InitParamsType}}\ *paramsPtr);}
+\DoxyCodeLine{00249\ }
+\DoxyCodeLine{00262\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__DAP_gadb13f3d698c016f4fe0e79d0455af1ea}{Dap\_Init}}(\mbox{\hyperlink{structDap__InstanceType}{Dap\_InstanceType}}\ *instancePtr,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDap__InitParamsType}{Dap\_InitParamsType}}\ *paramsPtr);}
+\DoxyCodeLine{00263\ }
+\DoxyCodeLine{00274\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__DAP_ga39eb361c3c64417684594670add04596}{Dap\_Open}}(\mbox{\hyperlink{structDap__InstanceType}{Dap\_InstanceType}}\ *instancePtr);}
+\DoxyCodeLine{00275\ }
+\DoxyCodeLine{00286\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__DAP_gacbcf6a97e4707a04ecf2a64ebb66c730}{Dap\_Process}}(\mbox{\hyperlink{structDap__InstanceType}{Dap\_InstanceType}}\ *instancePtr);}
+\DoxyCodeLine{00287\ }
+\DoxyCodeLine{00303\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__DAP_gad405909fa6384f24439d8a617200e87f}{Dap\_StartSensorStream}}(\mbox{\hyperlink{structDap__InstanceType}{Dap\_InstanceType}}\ *instancePtr,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga05f6b0ae8f6a6e135b0e290c25fe0e4e}{uint16}}\ *sampleSizesBytesPtr,\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ sampleSizesCount,}
+\DoxyCodeLine{00304\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ totalSamples,\ \mbox{\hyperlink{group__DAP_ga693ffc08a08359c73e14340df70f8944}{Dap\_DataChannelType}}\ channel);}
+\DoxyCodeLine{00305\ }
+\DoxyCodeLine{00320\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__DAP_ga207c8938b557365cd877c83854bae705}{Dap\_StreamSensorSample}}(\mbox{\hyperlink{structDap__InstanceType}{Dap\_InstanceType}}\ *instancePtr,\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ sensorIndex,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ *dataPtr,}
+\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ sizeInBytes);}
+\DoxyCodeLine{00322\ }
+\DoxyCodeLine{00332\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__DAP_ga8a4ea5673c02ecd1e3f3e8b5fa7c94b1}{Dap\_StopSensorStream}}(\mbox{\hyperlink{structDap__InstanceType}{Dap\_InstanceType}}\ *instancePtr);}
+\DoxyCodeLine{00333\ }
+\DoxyCodeLine{00342\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__DAP_gacc8582c4ebfb5534edf30ca62fb35bfb}{Dap\_IsStreaming}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structDap__InstanceType}{Dap\_InstanceType}}\ *instancePtr,\ \textcolor{keywordtype}{boolean}\ *isStreamingPtr);}
+\DoxyCodeLine{00343\ }
+\DoxyCodeLine{00352\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__DAP_ga0328260804fdccac068abba1e6cefb96}{Dap\_IsFrameReady}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structDap__InstanceType}{Dap\_InstanceType}}\ *instancePtr,\ \textcolor{keywordtype}{boolean}\ *isFrameReadyPtr);}
+\DoxyCodeLine{00353\ }
+\DoxyCodeLine{00362\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__DAP_ga200f3d42a777729931fcf523d1f01ceb}{Dap\_GetPipelineConfig}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structDap__InstanceType}{Dap\_InstanceType}}\ *instancePtr,\ \mbox{\hyperlink{structDap__PipelineConfigType}{Dap\_PipelineConfigType}}\ *configPtr);}
+\DoxyCodeLine{00363\ }
+\DoxyCodeLine{00374\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__DAP_ga8501f91d70a3b4c2d03bc370f3880e2d}{Dap\_DeInit}}(\mbox{\hyperlink{structDap__InstanceType}{Dap\_InstanceType}}\ *instancePtr);}
+\DoxyCodeLine{00375\ }
+\DoxyCodeLine{00386\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DAP_gaec232f4c9e00b6a0290d5f9812a65c8f}{Dap\_ReceiveCallback}}(\mbox{\hyperlink{structUart__Hal__InstanceType}{Uart\_Hal\_InstanceType}}\ *instancePtr,\ \mbox{\hyperlink{structUart__Hal__RxStatusType}{Uart\_Hal\_RxStatusType}}\ *statusPtr,\ \textcolor{keywordtype}{void}\ *userArgsPtr);}
+\DoxyCodeLine{00387\ }
+\DoxyCodeLine{00398\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DAP_ga9f72a7bd5234ec428b8c53a132a689f3}{Dap\_TransmitCallback}}(\mbox{\hyperlink{structUart__Hal__InstanceType}{Uart\_Hal\_InstanceType}}\ *instancePtr,\ \mbox{\hyperlink{structUart__Hal__TxStatusType}{Uart\_Hal\_TxStatusType}}\ *statusPtr,\ \textcolor{keywordtype}{void}\ *userArgsPtr);}
+\DoxyCodeLine{00399\ }
+\DoxyCodeLine{00400\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00401\ \}}
+\DoxyCodeLine{00402\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00403\ }
+\DoxyCodeLine{00404\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DAP\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00405\ }
+
+\end{DoxyCode}

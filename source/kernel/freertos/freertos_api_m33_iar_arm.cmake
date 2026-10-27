@@ -1,0 +1,1 @@
+target_include_directories(${TARGET} INTERFACE ${FREERTOS_PORTABLE_UPSTREAM_PATH}/IAR/ARM_CM33_NTZ/non_secure)

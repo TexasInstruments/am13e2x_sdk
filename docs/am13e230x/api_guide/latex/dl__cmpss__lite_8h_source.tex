@@ -1,0 +1,316 @@
+\doxysection{dl\+\_\+cmpss\+\_\+lite.\+h}
+\hypertarget{dl__cmpss__lite_8h_source}{}\label{dl__cmpss__lite_8h_source}\index{dl\_cmpss\_lite.h@{dl\_cmpss\_lite.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ This\ file\ is\ AUTO\ GENERATED,\ DO\ NOT\ EDIT\ manually}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ Copyright\ (c)\ 2024,\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ All\ rights\ reserved.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ are\ met:}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ *\ \ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ *\ \ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the\ distribution.}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *\ *\ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ \ \ its\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ *\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00034\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#ifndef\ DL\_CMPSS\_LITE\_H}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#define\ DL\_CMPSS\_LITE\_H}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#include\ "{}soc.h"{}}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#include\ "{}dl\_common.h"{}}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#include\ "{}hw\_cmpss\_lite.h"{}}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00054\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00058\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Macros\ \&\ Typedefs\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00059\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#define\ DL\_CMPSSLITE\_INSRC\_DAC\ (0x0000U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ DL\_CMPSSLITE\_INSRC\_PIN\ (0x0001U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#define\ DL\_CMPSSLITE\_CONFIG\_INVERT\ \ \ \ \ \ \ \ (0x0002U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#define\ DL\_CMPSSLITE\_CONFIG\_ASYNCH\_ENABLE\ (0x0040U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\#define\ DL\_CMPSSLITE\_TRIPOUT\_ASYNC\_COMP\ (0x0000U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#define\ DL\_CMPSSLITE\_TRIPOUT\_SYNC\_COMP\ \ (0x0010U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#define\ DL\_CMPSSLITE\_TRIPOUT\_FILTER\ \ \ \ \ (0x0020U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#define\ DL\_CMPSSLITE\_TRIPOUT\_LATCH\ \ \ \ \ \ (0x0030U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#define\ DL\_CMPSSLITE\_TRIP\_ASYNC\_COMP\ (0x0000U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#define\ DL\_CMPSSLITE\_TRIP\_SYNC\_COMP\ \ (0x0004U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#define\ DL\_CMPSSLITE\_TRIP\_FILTER\ \ \ \ \ (0x0008U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#define\ DL\_CMPSSLITE\_TRIP\_LATCH\ \ \ \ \ \ (0x000CU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#define\ DL\_CMPSSLITE\_STS\_HI\_FILOUT\ \ \ \ \ \ (CMPSS\_LITE\_COMPSTS\_COMPHSTS\_MASK)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#define\ DL\_CMPSSLITE\_STS\_HI\_LATCHFILOUT\ (CMPSS\_LITE\_COMPSTS\_COMPHLATCH\_MASK)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#define\ DL\_CMPSSLITE\_STS\_LO\_FILOUT\ \ \ \ \ \ (CMPSS\_LITE\_COMPSTS\_COMPLSTS\_MASK)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#define\ DL\_CMPSSLITE\_STS\_LO\_LATCHFILOUT\ (CMPSS\_LITE\_COMPSTS\_COMPLLATCH\_MASK)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\#define\ DL\_CMPSSLITE\_DACVAL\_MCLK\ \ \ \ (0x0000U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#define\ DL\_CMPSSLITE\_DACVAL\_PWMSYNC\ (0x0080U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00140\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00141\ \{}
+\DoxyCodeLine{00143\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ggaaf5f25745fb8912006d4f8b4f930a9baaf43f6f8461e10b84b06e3a0224d6fb31}{DL\_CMPSSLITE\_SYNCSOURCE\_MCPWM0\_SYNCPER}}\ =\ 0U,}
+\DoxyCodeLine{00145\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ggaaf5f25745fb8912006d4f8b4f930a9baa2500ed40645561340b1a851e7c7c16ac}{DL\_CMPSSLITE\_SYNCSOURCE\_MCPWM1\_SYNCPER}}\ =\ 1U,}
+\DoxyCodeLine{00147\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ggaaf5f25745fb8912006d4f8b4f930a9baa86a65808c368eeaeb0fa851ab501f53f}{DL\_CMPSSLITE\_SYNCSOURCE\_MCPWM2\_SYNCPER}}\ =\ 2U,}
+\DoxyCodeLine{00149\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ggaaf5f25745fb8912006d4f8b4f930a9baa598d1ffa242004e84fcd3d06811f9d81}{DL\_CMPSSLITE\_SYNCSOURCE\_MCPWM3\_SYNCPER}}\ =\ 3U,}
+\DoxyCodeLine{00151\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ggaaf5f25745fb8912006d4f8b4f930a9baae32ec9b5284fd8d38b4d55aee515a8c3}{DL\_CMPSSLITE\_SYNCSOURCE\_MCPWM4\_SYNCPER}}\ =\ 4U,}
+\DoxyCodeLine{00152\ \}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gaaf5f25745fb8912006d4f8b4f930a9ba}{DL\_CMPSSLITE\_SYNCSOURCE}};}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00155\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00156\ \{}
+\DoxyCodeLine{00158\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ggaea43e10bd665ad3bd1e6e02f08f212d0a79286957e783200e5207d88c90701124}{DL\_CMPSSLITE\_FILTIN\_COMPOUT}}\ =\ 0x0000U,}
+\DoxyCodeLine{00160\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ggaea43e10bd665ad3bd1e6e02f08f212d0a4c66e2ee797e6c51271cca3dd999d50a}{DL\_CMPSSLITE\_FILTIN\_EXT\_H1}}\ \ =\ 0x0001U,}
+\DoxyCodeLine{00162\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ggaea43e10bd665ad3bd1e6e02f08f212d0ad72124056ac3687c3d1fcd4f8f7615e1}{DL\_CMPSSLITE\_FILTIN\_EXT\_H2}}\ \ =\ 0x0002U,}
+\DoxyCodeLine{00164\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ggaea43e10bd665ad3bd1e6e02f08f212d0ac0ce7f16196eaf4c906f146b20a27d2c}{DL\_CMPSSLITE\_FILTIN\_EXT\_H3}}\ \ =\ 0x0003U,}
+\DoxyCodeLine{00166\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ggaea43e10bd665ad3bd1e6e02f08f212d0ac154bf166033b4625abb4a93e846705f}{DL\_CMPSSLITE\_FILTIN\_EXT\_H4}}\ \ =\ 0x0004U,}
+\DoxyCodeLine{00168\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ggaea43e10bd665ad3bd1e6e02f08f212d0a710bfd08becaa97bb8f3ad2679190e57}{DL\_CMPSSLITE\_FILTIN\_EXT\_H5}}\ \ =\ 0x0005U,}
+\DoxyCodeLine{00170\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ggaea43e10bd665ad3bd1e6e02f08f212d0a73ee5f834f91a269d29f95e2272e6d53}{DL\_CMPSSLITE\_FILTIN\_EXT\_H6}}\ \ =\ 0x0006U,}
+\DoxyCodeLine{00172\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ggaea43e10bd665ad3bd1e6e02f08f212d0a9ca06ba67f5f046d9fb53015b9159ba6}{DL\_CMPSSLITE\_FILTIN\_EXT\_H7}}\ \ =\ 0x0007U}
+\DoxyCodeLine{00173\ \}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gaea43e10bd665ad3bd1e6e02f08f212d0}{DL\_CMPSSLITE\_FILTER\_INPUT}};}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00176\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00177\ \{}
+\DoxyCodeLine{00179\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ggaf87e69da333ecf705f2123b24ef3cc53a33bcc6ed0480965edc0b357ae047b5be}{DL\_CMPSSLITE\_HYSTERESIS\_NONE}}\ \ \ \ =\ 0U,}
+\DoxyCodeLine{00181\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ggaf87e69da333ecf705f2123b24ef3cc53afb971551c8029d4bd3eb2596f5317a1f}{DL\_CMPSSLITE\_HYSTERESIS\_TYPICAL}}\ =\ 1U,}
+\DoxyCodeLine{00183\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ggaf87e69da333ecf705f2123b24ef3cc53a660aa764e54af5433acc3ed3d8bfffc9}{DL\_CMPSSLITE\_HYSTERESIS\_2X}}\ \ \ \ \ \ =\ 2U,}
+\DoxyCodeLine{00185\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ggaf87e69da333ecf705f2123b24ef3cc53a01723c91bc6ad2825cad305a7b506a95}{DL\_CMPSSLITE\_HYSTERESIS\_3X}}\ \ \ \ \ \ =\ 3U,}
+\DoxyCodeLine{00187\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ggaf87e69da333ecf705f2123b24ef3cc53ab6b92638dc67541bbd95a60b56177915}{DL\_CMPSSLITE\_HYSTERESIS\_4X}}\ \ \ \ \ \ =\ 4U}
+\DoxyCodeLine{00188\ \}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gaf87e69da333ecf705f2123b24ef3cc53}{DL\_CMPSSLITE\_HYSTERESIS}};}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00193\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00194\ \{}
+\DoxyCodeLine{00199\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__FilterConfig_a723df0d399d5fd8b327e5d3e0a994bb4}{initFilter}};}
+\DoxyCodeLine{00203\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gaea43e10bd665ad3bd1e6e02f08f212d0}{DL\_CMPSSLITE\_FILTER\_INPUT}}\ \mbox{\hyperlink{structDL__CMPSSLITE__FilterConfig_ad84bf345a4b3d8b4a754887a75045a58}{filtInput}};}
+\DoxyCodeLine{00207\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__FilterConfig_ac886255b006ae5ef30a526daa2515518}{samplePrescale}};}
+\DoxyCodeLine{00211\ \ \ \ \ uint16\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__FilterConfig_a2617c7e40bd4452c18a5fbcba3de4dd5}{sampleWindow}};}
+\DoxyCodeLine{00216\ \ \ \ \ uint16\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__FilterConfig_a4b8716b39bc3c86f8c24c32c6cbaf6d2}{threshold}};}
+\DoxyCodeLine{00220\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__FilterConfig_a9901c42ff9cbc5fc7029f1c42dd40b8b}{asyncORLatch}};}
+\DoxyCodeLine{00225\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__FilterConfig_af59d70ea5d4cae17155fc28a06bae0c4}{enableLatchResetOnPWMSYNC}};}
+\DoxyCodeLine{00226\ \}\ \mbox{\hyperlink{structDL__CMPSSLITE__FilterConfig}{DL\_CMPSSLITE\_FilterConfig}};}
+\DoxyCodeLine{00227\ }
+\DoxyCodeLine{00231\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00232\ \{}
+\DoxyCodeLine{00236\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structDL__CMPSSLITE__DacConfig_a27eea1939de8f80f9b98471b54c66eaf}{initialDacValue}};}
+\DoxyCodeLine{00237\ \}\ \mbox{\hyperlink{structDL__CMPSSLITE__DacConfig}{DL\_CMPSSLITE\_DacConfig}};}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00242\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00243\ \{}
+\DoxyCodeLine{00247\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structDL__CMPSSLITE__CompConfig_a1936a6d2f60bd51927b1511a129d5788}{sourceSelect}};}
+\DoxyCodeLine{00252\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__CompConfig_aa34e424cf1b4b94e36a1847b53d4760b}{invert}};}
+\DoxyCodeLine{00256\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structDL__CMPSSLITE__CompConfig_a4b0a4897137cb63a7f18335c4d220749}{tripSourceSelect}};}
+\DoxyCodeLine{00260\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structDL__CMPSSLITE__CompConfig_a8cbec764985a0eedff2a09b6491697aa}{tripOutSourceSelect}};}
+\DoxyCodeLine{00261\ \}\ \mbox{\hyperlink{structDL__CMPSSLITE__CompConfig}{DL\_CMPSSLITE\_CompConfig}};}
+\DoxyCodeLine{00262\ }
+\DoxyCodeLine{00266\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00267\ \{}
+\DoxyCodeLine{00269\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__CompSSConfig_a66faf8d5421ebd27763819d2284728c1}{useComp}};}
+\DoxyCodeLine{00271\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__CompSSConfig_a042c4cc6859b3fea30d7b8e9256549c1}{useDac}};}
+\DoxyCodeLine{00273\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__CompSSConfig_abc5717042eb56cad63c5443bb46e7023}{useFilter}};}
+\DoxyCodeLine{00276\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gaaf5f25745fb8912006d4f8b4f930a9ba}{DL\_CMPSSLITE\_SYNCSOURCE}}\ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__CompSSConfig_a317bf688212b2d6b718e974160fda659}{syncSource}};}
+\DoxyCodeLine{00278\ \ \ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__CompConfig}{DL\_CMPSSLITE\_CompConfig}}\ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__CompSSConfig_ae7a04b69f60f594213656456948873a0}{compConfig}};}
+\DoxyCodeLine{00280\ \ \ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__DacConfig}{DL\_CMPSSLITE\_DacConfig}}\ \ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__CompSSConfig_a31847ba0ed336d6a4597e4ebe9c2c924}{dacConfig}};}
+\DoxyCodeLine{00282\ \ \ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__FilterConfig}{DL\_CMPSSLITE\_FilterConfig}}\ \mbox{\hyperlink{structDL__CMPSSLITE__CompSSConfig_a2ba76fe1aaa384d5c23331aade46359f}{filterConfig}};}
+\DoxyCodeLine{00283\ \}\ \mbox{\hyperlink{structDL__CMPSSLITE__CompSSConfig}{DL\_CMPSSLITE\_CompSSConfig}};}
+\DoxyCodeLine{00284\ }
+\DoxyCodeLine{00288\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00289\ \{}
+\DoxyCodeLine{00294\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__Config_aa95d3cd2c22c426dcdd57b817454bc01}{enableModule}};}
+\DoxyCodeLine{00298\ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gaf87e69da333ecf705f2123b24ef3cc53}{DL\_CMPSSLITE\_HYSTERESIS}}\ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__Config_ae3b05edeff891efb15700fe12b75afbe}{hysteresis}};}
+\DoxyCodeLine{00303\ \ \ \ \ uint8\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__Config_aa9b90a25c762ce91d22a5bdfa4a2e091}{dacSwLoadSelect}};}
+\DoxyCodeLine{00305\ \ \ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__CompSSConfig}{DL\_CMPSSLITE\_CompSSConfig}}\ \mbox{\hyperlink{structDL__CMPSSLITE__Config_a9741d5ef516138cfd337e64aaa8aa6e8}{highCompSSConfig}};}
+\DoxyCodeLine{00307\ \ \ \ \ \mbox{\hyperlink{structDL__CMPSSLITE__CompSSConfig}{DL\_CMPSSLITE\_CompSSConfig}}\ \mbox{\hyperlink{structDL__CMPSSLITE__Config_a130cf6e3b20053f57f6aad21704f1472}{lowCompSSConfig}};}
+\DoxyCodeLine{00308\ \}\ \mbox{\hyperlink{structDL__CMPSSLITE__Config}{DL\_CMPSSLITE\_Config}};}
+\DoxyCodeLine{00309\ }
+\DoxyCodeLine{00315\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ga010bbd0c50ff7b27e41b80b8b88c4640}{DL\_CMPSSLITE\_enableModule}}(CMPSS\_LITE\_Regs\ *cmpsslite)}
+\DoxyCodeLine{00316\ \{}
+\DoxyCodeLine{00317\ \ \ \ \ cmpsslite-\/>COMPCTL\ |=\ CMPSS\_LITE\_COMPCTL\_COMPDACE\_MASK;}
+\DoxyCodeLine{00318\ \}}
+\DoxyCodeLine{00319\ }
+\DoxyCodeLine{00325\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gab7156bdc7c3f77fb0b6460d9ddd17205}{DL\_CMPSSLITE\_disableModule}}(CMPSS\_LITE\_Regs\ *cmpsslite)}
+\DoxyCodeLine{00326\ \{}
+\DoxyCodeLine{00327\ \ \ \ \ cmpsslite-\/>COMPCTL\ \&=\ \string~CMPSS\_LITE\_COMPCTL\_COMPDACE\_MASK;}
+\DoxyCodeLine{00328\ \}}
+\DoxyCodeLine{00329\ }
+\DoxyCodeLine{00350\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gadbd7906a0bd173301afa25a6df6259ac}{DL\_CMPSSLITE\_configHighComparator}}(CMPSS\_LITE\_Regs\ *cmpsslite,\ uint16\_t\ config)}
+\DoxyCodeLine{00351\ \{}
+\DoxyCodeLine{00352\ \ \ \ \ cmpsslite-\/>COMPCTL\ =\ (cmpsslite-\/>COMPCTL\ \&\ \string~(CMPSS\_LITE\_COMPCTL\_COMPHSOURCE\_MASK\ |}
+\DoxyCodeLine{00353\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ CMPSS\_LITE\_COMPCTL\_COMPHINV\_MASK\ |\ CMPSS\_LITE\_COMPCTL\_ASYNCHEN\_MASK))\ |}
+\DoxyCodeLine{00354\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ config;}
+\DoxyCodeLine{00355\ \}}
+\DoxyCodeLine{00356\ }
+\DoxyCodeLine{00377\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ga03561da838fdcd617995694a5bf90bf2}{DL\_CMPSSLITE\_configLowComparator}}(CMPSS\_LITE\_Regs\ *cmpsslite,\ uint16\_t\ config)}
+\DoxyCodeLine{00378\ \{}
+\DoxyCodeLine{00379\ \ \ \ \ cmpsslite-\/>COMPCTL\ =\ (cmpsslite-\/>COMPCTL\ \&\ \string~(CMPSS\_LITE\_COMPCTL\_COMPLSOURCE\_MASK\ |}
+\DoxyCodeLine{00380\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ CMPSS\_LITE\_COMPCTL\_COMPLINV\_MASK\ |\ CMPSS\_LITE\_COMPCTL\_ASYNCLEN\_MASK))\ |}
+\DoxyCodeLine{00381\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (config\ <<\ 8U);}
+\DoxyCodeLine{00382\ \}}
+\DoxyCodeLine{00383\ }
+\DoxyCodeLine{00407\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ga06ba537c235f858c3011d47b4f08bd06}{DL\_CMPSSLITE\_configOutputsHigh}}(CMPSS\_LITE\_Regs\ *cmpsslite,\ uint16\_t\ config)}
+\DoxyCodeLine{00408\ \{}
+\DoxyCodeLine{00409\ \ \ \ \ cmpsslite-\/>COMPCTL\ =}
+\DoxyCodeLine{00410\ \ \ \ \ \ \ \ \ (cmpsslite-\/>COMPCTL\ \&\ \string~(CMPSS\_LITE\_COMPCTL\_CTRIPOUTHSEL\_MASK\ |\ CMPSS\_LITE\_COMPCTL\_CTRIPHSEL\_MASK))\ |\ config;}
+\DoxyCodeLine{00411\ \}}
+\DoxyCodeLine{00412\ }
+\DoxyCodeLine{00436\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gabe1960ea6a43d26878ceaafc754c8a26}{DL\_CMPSSLITE\_configOutputsLow}}(CMPSS\_LITE\_Regs\ *cmpsslite,\ uint16\_t\ config)}
+\DoxyCodeLine{00437\ \{}
+\DoxyCodeLine{00438\ \ \ \ \ cmpsslite-\/>COMPCTL\ =}
+\DoxyCodeLine{00439\ \ \ \ \ \ \ \ \ (cmpsslite-\/>COMPCTL\ \&\ \string~(CMPSS\_LITE\_COMPCTL\_CTRIPOUTLSEL\_MASK\ |\ CMPSS\_LITE\_COMPCTL\_CTRIPLSEL\_MASK))\ |}
+\DoxyCodeLine{00440\ \ \ \ \ \ \ \ \ (config\ <<\ 8U);}
+\DoxyCodeLine{00441\ \}}
+\DoxyCodeLine{00442\ }
+\DoxyCodeLine{00459\ \_\_STATIC\_INLINE\ uint16\_t\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gaf2cb8f09b47d68b5e27295bf0da74b73}{DL\_CMPSSLITE\_getStatus}}(CMPSS\_LITE\_Regs\ *cmpsslite)}
+\DoxyCodeLine{00460\ \{}
+\DoxyCodeLine{00461\ \ \ \ \ \textcolor{keywordflow}{return}\ cmpsslite-\/>COMPSTS;}
+\DoxyCodeLine{00462\ \}}
+\DoxyCodeLine{00463\ }
+\DoxyCodeLine{00477\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ga106066714aef6515313e4752547f3edc}{DL\_CMPSSLITE\_configDACHigh}}(CMPSS\_LITE\_Regs\ *cmpsslite,\ uint16\_t\ config)}
+\DoxyCodeLine{00478\ \{}
+\DoxyCodeLine{00479\ \ \ \ \ cmpsslite-\/>COMPDACHCTL\ =\ (cmpsslite-\/>COMPDACHCTL\ \&\ \string~CMPSS\_LITE\_COMPDACHCTL\_SWLOADSEL\_MASK)\ |\ config;}
+\DoxyCodeLine{00480\ \}}
+\DoxyCodeLine{00481\ }
+\DoxyCodeLine{00497\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ga8b725767e654c281b759d4d942564dee}{DL\_CMPSSLITE\_configureSyncSourceHigh}}(CMPSS\_LITE\_Regs\ \ \ \ \ \ \ \ *cmpsslite,}
+\DoxyCodeLine{00498\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gaaf5f25745fb8912006d4f8b4f930a9ba}{DL\_CMPSSLITE\_SYNCSOURCE}}\ syncSource)}
+\DoxyCodeLine{00499\ \{}
+\DoxyCodeLine{00500\ \ \ \ \ cmpsslite-\/>COMPDACHCTL\ =\ (cmpsslite-\/>COMPDACHCTL\ \&\ \string~CMPSS\_LITE\_COMPDACHCTL\_RAMPSOURCE\_MASK)\ |}
+\DoxyCodeLine{00501\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((uint16\_t)syncSource\ <<\ CMPSS\_LITE\_COMPDACHCTL\_RAMPSOURCE\_OFS);}
+\DoxyCodeLine{00502\ \}}
+\DoxyCodeLine{00503\ }
+\DoxyCodeLine{00519\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ga56985348b2ecf68f30deb929f7106e0d}{DL\_CMPSSLITE\_configureSyncSourceLow}}(CMPSS\_LITE\_Regs\ *cmpsslite,\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gaaf5f25745fb8912006d4f8b4f930a9ba}{DL\_CMPSSLITE\_SYNCSOURCE}}\ syncSource)}
+\DoxyCodeLine{00520\ \{}
+\DoxyCodeLine{00521\ \ \ \ \ cmpsslite-\/>COMPDACLCTL\ =\ (cmpsslite-\/>COMPDACLCTL\ \&\ \string~CMPSS\_LITE\_COMPDACLCTL\_RAMPSOURCE\_MASK)\ |}
+\DoxyCodeLine{00522\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((uint16\_t)syncSource\ <<\ CMPSS\_LITE\_COMPDACLCTL\_RAMPSOURCE\_OFS);}
+\DoxyCodeLine{00523\ \}}
+\DoxyCodeLine{00524\ }
+\DoxyCodeLine{00536\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ga3913615d27310b6f8ec413354359329a}{DL\_CMPSSLITE\_setDACValueHigh}}(CMPSS\_LITE\_Regs\ *cmpsslite,\ uint16\_t\ value)}
+\DoxyCodeLine{00537\ \{}
+\DoxyCodeLine{00538\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga28301f76c53b643912da7c538f74e2c6}{ASSERT}}(value\ <\ 4096U);}
+\DoxyCodeLine{00539\ }
+\DoxyCodeLine{00540\ \ \ \ \ cmpsslite-\/>DACHVALS\ =\ value;}
+\DoxyCodeLine{00541\ \}}
+\DoxyCodeLine{00542\ }
+\DoxyCodeLine{00554\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gaef9ad500054f3c33c22c9ac564a337be}{DL\_CMPSSLITE\_setDACValueLow}}(CMPSS\_LITE\_Regs\ *cmpsslite,\ uint16\_t\ value)}
+\DoxyCodeLine{00555\ \{}
+\DoxyCodeLine{00556\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga28301f76c53b643912da7c538f74e2c6}{ASSERT}}(value\ <\ 4096U);}
+\DoxyCodeLine{00557\ }
+\DoxyCodeLine{00558\ \ \ \ \ \textcolor{comment}{/*\ Write\ the\ DAC\ value\ to\ the\ DAC\ value\ shadow\ register\ */}}
+\DoxyCodeLine{00559\ \ \ \ \ cmpsslite-\/>DACLVALS\ =\ value;}
+\DoxyCodeLine{00560\ \}}
+\DoxyCodeLine{00561\ }
+\DoxyCodeLine{00573\ \_\_STATIC\_INLINE\ uint16\_t\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ga90169f3636a58e7dac3b271844f74277}{DL\_CMPSSLITE\_getDACValueHigh}}(CMPSS\_LITE\_Regs\ *cmpsslite)}
+\DoxyCodeLine{00574\ \{}
+\DoxyCodeLine{00575\ \ \ \ \ \textcolor{keywordflow}{return}\ cmpsslite-\/>DACHVALA;}
+\DoxyCodeLine{00576\ \}}
+\DoxyCodeLine{00577\ }
+\DoxyCodeLine{00589\ \_\_STATIC\_INLINE\ uint16\_t\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gafd5f3c881726bc074a0ff91b8e791ba7}{DL\_CMPSSLITE\_getDACValueLow}}(CMPSS\_LITE\_Regs\ *cmpsslite)}
+\DoxyCodeLine{00590\ \{}
+\DoxyCodeLine{00591\ \ \ \ \ \textcolor{keywordflow}{return}\ cmpsslite-\/>DACLVALA;}
+\DoxyCodeLine{00592\ \}}
+\DoxyCodeLine{00593\ }
+\DoxyCodeLine{00605\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ga37b0445a2e876b9c9b12bcdedf62b21d}{DL\_CMPSSLITE\_initFilterHigh}}(CMPSS\_LITE\_Regs\ *cmpsslite)}
+\DoxyCodeLine{00606\ \{}
+\DoxyCodeLine{00607\ \ \ \ \ cmpsslite-\/>CTRIPHFILCTL\ |=\ CMPSS\_LITE\_CTRIPHFILCTL\_FILINIT\_MASK;}
+\DoxyCodeLine{00608\ \}}
+\DoxyCodeLine{00609\ }
+\DoxyCodeLine{00621\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ga61d5dde2dfadfbc73af8f5fb969402e1}{DL\_CMPSSLITE\_initFilterLow}}(CMPSS\_LITE\_Regs\ *cmpsslite)}
+\DoxyCodeLine{00622\ \{}
+\DoxyCodeLine{00623\ \ \ \ \ cmpsslite-\/>CTRIPLFILCTL\ |=\ CMPSS\_LITE\_CTRIPLFILCTL\_FILINIT\_MASK;}
+\DoxyCodeLine{00624\ \}}
+\DoxyCodeLine{00625\ }
+\DoxyCodeLine{00636\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gae3c6188424ecbc92edefaf46f5a4c921}{DL\_CMPSSLITE\_configFilterInputHigh}}(CMPSS\_LITE\_Regs\ *cmpsslite,\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gaea43e10bd665ad3bd1e6e02f08f212d0}{DL\_CMPSSLITE\_FILTER\_INPUT}}\ filtInput)}
+\DoxyCodeLine{00637\ \{}
+\DoxyCodeLine{00638\ \ \ \ \ cmpsslite-\/>CTRIPHFILCTL\ =\ (cmpsslite-\/>CTRIPHFILCTL\ \&\ \string~CMPSS\_LITE\_CTRIPHFILCTL\_FILTINSEL\_MASK)\ |\ (uint16\_t)filtInput;}
+\DoxyCodeLine{00639\ \}}
+\DoxyCodeLine{00640\ }
+\DoxyCodeLine{00651\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gad10c937a4c4cb5b0272cae5a06c9ecc7}{DL\_CMPSSLITE\_configFilterInputLow}}(CMPSS\_LITE\_Regs\ *cmpsslite,\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gaea43e10bd665ad3bd1e6e02f08f212d0}{DL\_CMPSSLITE\_FILTER\_INPUT}}\ filtInput)}
+\DoxyCodeLine{00652\ \{}
+\DoxyCodeLine{00653\ \ \ \ \ cmpsslite-\/>CTRIPLFILCTL\ =\ (cmpsslite-\/>CTRIPLFILCTL\ \&\ \string~CMPSS\_LITE\_CTRIPLFILCTL\_FILTINSEL\_MASK)\ |\ (uint16\_t)filtInput;}
+\DoxyCodeLine{00654\ \}}
+\DoxyCodeLine{00655\ }
+\DoxyCodeLine{00664\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gae20a7d7a6eaa494fb9943e7a6fdc1ac6}{DL\_CMPSSLITE\_clearFilterLatchHigh}}(CMPSS\_LITE\_Regs\ *cmpsslite)}
+\DoxyCodeLine{00665\ \{}
+\DoxyCodeLine{00666\ \ \ \ \ cmpsslite-\/>COMPSTSCLR\ |=\ CMPSS\_LITE\_COMPSTSCLR\_HLATCHCLR\_MASK;}
+\DoxyCodeLine{00667\ \}}
+\DoxyCodeLine{00668\ }
+\DoxyCodeLine{00677\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ga8a790773577b16e9e8ce184708b11a85}{DL\_CMPSSLITE\_clearFilterLatchLow}}(CMPSS\_LITE\_Regs\ *cmpsslite)}
+\DoxyCodeLine{00678\ \{}
+\DoxyCodeLine{00679\ \ \ \ \ cmpsslite-\/>COMPSTSCLR\ |=\ CMPSS\_LITE\_COMPSTSCLR\_LLATCHCLR\_MASK;}
+\DoxyCodeLine{00680\ \}}
+\DoxyCodeLine{00681\ }
+\DoxyCodeLine{00690\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ga0a2a8884d116435b875a0b8978cd4a3c}{DL\_CMPSSLITE\_setHysteresis}}(CMPSS\_LITE\_Regs\ *cmpsslite,\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gaf87e69da333ecf705f2123b24ef3cc53}{DL\_CMPSSLITE\_HYSTERESIS}}\ hysteresis)}
+\DoxyCodeLine{00691\ \{}
+\DoxyCodeLine{00692\ \ \ \ \ cmpsslite-\/>COMPHYSCTL\ =\ (uint16\_t)hysteresis;}
+\DoxyCodeLine{00693\ \}}
+\DoxyCodeLine{00694\ }
+\DoxyCodeLine{00702\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ga01a040cca33d1e5d83d692891dbdd712}{DL\_CMPSSLITE\_enableLatchResetOnPWMSYNCHigh}}(CMPSS\_LITE\_Regs\ *cmpsslite)}
+\DoxyCodeLine{00703\ \{}
+\DoxyCodeLine{00704\ \ \ \ \ cmpsslite-\/>COMPSTSCLR\ |=\ CMPSS\_LITE\_COMPSTSCLR\_HSYNCCLREN\_MASK;}
+\DoxyCodeLine{00705\ \}}
+\DoxyCodeLine{00706\ }
+\DoxyCodeLine{00714\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ga1990ab1fc01732a1d705146764939d4c}{DL\_CMPSSLITE\_disableLatchResetOnPWMSYNCHigh}}(CMPSS\_LITE\_Regs\ *cmpsslite)}
+\DoxyCodeLine{00715\ \{}
+\DoxyCodeLine{00716\ \ \ \ \ cmpsslite-\/>COMPSTSCLR\ \&=\ \string~CMPSS\_LITE\_COMPSTSCLR\_HSYNCCLREN\_MASK;}
+\DoxyCodeLine{00717\ \}}
+\DoxyCodeLine{00718\ }
+\DoxyCodeLine{00726\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gac903c91608e0e86e57163a923e112428}{DL\_CMPSSLITE\_enableLatchResetOnPWMSYNCLow}}(CMPSS\_LITE\_Regs\ *cmpsslite)}
+\DoxyCodeLine{00727\ \{}
+\DoxyCodeLine{00728\ \ \ \ \ cmpsslite-\/>COMPSTSCLR\ |=\ CMPSS\_LITE\_COMPSTSCLR\_LSYNCCLREN\_MASK;}
+\DoxyCodeLine{00729\ \}}
+\DoxyCodeLine{00730\ }
+\DoxyCodeLine{00738\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_ga999ffc149c407ac1801885a1ba5a2347}{DL\_CMPSSLITE\_disableLatchResetOnPWMSYNCLow}}(CMPSS\_LITE\_Regs\ *cmpsslite)}
+\DoxyCodeLine{00739\ \{}
+\DoxyCodeLine{00740\ \ \ \ \ cmpsslite-\/>COMPSTSCLR\ \&=\ \string~CMPSS\_LITE\_COMPSTSCLR\_LSYNCCLREN\_MASK;}
+\DoxyCodeLine{00741\ \}}
+\DoxyCodeLine{00742\ }
+\DoxyCodeLine{00781\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gadf718ce1526a4ced2ff7177707b4f449}{DL\_CMPSSLITE\_configFilterHigh}}(CMPSS\_LITE\_Regs\ *cmpsslite,\ uint32\_t\ samplePrescale,\ uint16\_t\ sampleWindow,}
+\DoxyCodeLine{00782\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ threshold);}
+\DoxyCodeLine{00783\ }
+\DoxyCodeLine{00822\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gaf1b02d875444728e9a2aaf765780bad9}{DL\_CMPSSLITE\_configFilterLow}}(CMPSS\_LITE\_Regs\ *cmpsslite,\ uint32\_t\ samplePrescale,\ uint16\_t\ sampleWindow,}
+\DoxyCodeLine{00823\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ threshold);}
+\DoxyCodeLine{00824\ }
+\DoxyCodeLine{00840\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gaf0d7e08f3223e3f872e91553b379a282}{DL\_CMPSSLITE\_configLatchOnPWMSYNC}}(CMPSS\_LITE\_Regs\ *cmpsslite,\ \textcolor{keywordtype}{bool}\ highEnable,\ \textcolor{keywordtype}{bool}\ lowEnable);}
+\DoxyCodeLine{00841\ }
+\DoxyCodeLine{00850\ }
+\DoxyCodeLine{00851\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gac8655a30b5daba12344f26665bb6765a}{DL\_CMPSSLITE\_initParamsSetDefault}}(\mbox{\hyperlink{structDL__CMPSSLITE__Config}{DL\_CMPSSLITE\_Config}}\ *config);}
+\DoxyCodeLine{00852\ }
+\DoxyCodeLine{00861\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__CMPSS__LITE__AM13E230X_gac3c51e19298468706b1107ba86d49db5}{DL\_CMPSSLITE\_init}}(CMPSS\_LITE\_Regs\ *cmpsslite,\ \mbox{\hyperlink{structDL__CMPSSLITE__Config}{DL\_CMPSSLITE\_Config}}\ *config);}
+\DoxyCodeLine{00862\ }
+\DoxyCodeLine{00863\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00864\ \}}
+\DoxyCodeLine{00865\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00866\ }
+\DoxyCodeLine{00867\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DL\_CMPSS\_LITE\_H\ */}\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

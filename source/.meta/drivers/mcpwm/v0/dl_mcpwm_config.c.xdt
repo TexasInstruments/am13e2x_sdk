@@ -1,0 +1,237 @@
+%%{
+    let MCPWM = args[0];
+    let content = args[1];
+
+    let Common = system.getScript("/common");
+    let device = Common.getSocName();
+
+    let instances = MCPWM.$instances;
+    if (instances.length == 0) return;
+
+    switch(content){
+        case "Call":
+            printCall();
+            break;
+        case "Reset":
+            printReset();
+            break;
+        case "Power":
+            printPower();
+            break;
+        case "Pinmux":
+            printPinmux();
+            break;
+        case "Function":
+            printFunction();
+            break;
+        default:
+            /* do nothing */
+            return;
+            break;
+    }
+%%}
+% function printCall(){
+%   for (let inst of instances) {
+    SYSCFG_DL_`inst.$name`_init();
+%   }
+% }
+%
+% function printReset(){
+    DL_MCPWM_disableTBCLK();
+%   for (let inst of instances) {
+%   let instPeripheral = inst.peripheral.$solution.peripheralName;
+%       if(device == "am13e230x") {
+%          instPeripheral = inst.peripheral.$solution.peripheralName.replace("MCPWM", "PWM");
+%       }
+    DL_SYSCTL_resetPeripheral(DL_SYSCTL_RESET_`instPeripheral`);
+%   }
+% }
+%
+% function printPower(){
+%   for (let inst of instances) {
+%   let instPeripheral = inst.peripheral.$solution.peripheralName;
+%       if(device == "am13e230x") {
+%          instPeripheral = inst.peripheral.$solution.peripheralName.replace("MCPWM", "PWM");
+%       }
+        DL_SYSCTL_enablePower(DL_SYSCTL_PWREN_`instPeripheral`);
+%   }
+% }
+%
+% function printPinmux(){
+    // IOMUX Setting for MCPWM pins are done after the module initialization.
+    // (part of SYSCFG_DL_<MCPWM_Instance>_init)
+% }
+%
+% function printFunction(){
+%   for (let inst of instances) {
+%       let instName = inst.$name;
+%       let basePtr = `${instName}_BASE_PTR`;
+static const DL_MCPWM_TimeBaseConfig g`instName`_TimeBaseConfig =
+{
+    .clockDivider              = `inst.timeBase.clockDivider`,
+    .counterMode               = `inst.timeBase.counterMode`,
+    .counterDirectionAfterSync = `inst.timeBase.counterDirectionAfterSync`,
+    .periodValue               = `inst.timeBase.periodValue`,
+    .initialCounterValue       = `inst.timeBase.initialCounterValue`,
+    .enablePhaseShift          = `inst.timeBase.enablePhaseShift`,
+    .phaseShiftValue           = `inst.timeBase.phaseShiftValue`,
+    .syncInSource              = `inst.timeBase.syncInSource`,
+    .syncPerSource             = `inst.timeBase.syncPerSource`,
+    .syncOutPulseMode          = `inst.timeBase.syncOutPulseMode`,
+    .emulationMode             = `inst.timeBase.emulationMode`,
+};
+
+static const DL_MCPWM_CounterCompareConfig g`instName`_CounterCompareConfig =
+{
+    .pwm1CompareAValue = `inst.counterCompare.PWM1_CMPA`,
+    .pwm1CompareBValue = `inst.counterCompare.PWM1_CMPB`,
+    .pwm2CompareAValue = `inst.counterCompare.PWM2_CMPA`,
+    .pwm2CompareBValue = `inst.counterCompare.PWM2_CMPB`,
+    .pwm3CompareAValue = `inst.counterCompare.PWM3_CMPA`,
+    .pwm3CompareBValue = `inst.counterCompare.PWM3_CMPB`,
+    .compareCValue     = `inst.counterCompare.CMPC`,
+    .compareDValue     = `inst.counterCompare.CMPD`,
+};
+
+%       for (let aq of inst.actionQualifier.aqList) {
+static const DL_MCPWM_Actions g`instName`_ActionQualifierActions_`aq` =
+{
+    .actionAtZero          = `inst.actionQualifier[aq].actionAtZero`,
+    .actionAtPeriod        = `inst.actionQualifier[aq].actionAtPeriod`,
+    .actionAtCountUpCmpA   = `inst.actionQualifier[aq].actionAtCountUpCmpA`,
+    .actionAtCountDownCmpA = `inst.actionQualifier[aq].actionAtCountDownCmpA`,
+    .actionAtCountUpCmpB   = `inst.actionQualifier[aq].actionAtCountUpCmpB`,
+    .actionAtCountDownCmpB = `inst.actionQualifier[aq].actionAtCountDownCmpB`,
+    .pwmSwForceAction      = `inst.actionQualifier[aq].swForceAction`,
+};
+
+%       }
+%       if(inst.enableDeadBand) {
+static const DL_MCPWM_DeadBandConfig g`instName`_DeadBandConfig =
+{
+    .enableRisingEdgeDelayOnPathA   = `inst.deadBand.enableRED`,
+    .enableFallingEdgeDelayOnPathB  = `inst.deadBand.enableFED`,
+    .enableOutputSwapA              = `inst.deadBand.outputSwapOutA`,
+    .enableOutputSwapB              = `inst.deadBand.outputSwapOutB`,
+    .risingEdgeDelayInputSource     = `inst.deadBand.inputRED`,
+    .fallingEdgeDelayInputSource    = `inst.deadBand.inputFED`,
+    .risingEdgeDelayCount           = `inst.deadBand.delayRED`,
+    .fallingEdgeDelayCount          = `inst.deadBand.delayFED`,
+    .risingEdgeDelayPolarity        = `inst.deadBand.polarityRED`,
+    .fallingEdgeDelayPolarity       = `inst.deadBand.polarityFED`,
+};
+
+%       }
+%       if(inst.enableTripZone) {
+%           let sources = inst.tripZone.oneShotSource;
+%           sources = sources.concat(inst.tripZone.CBCSource);
+static const DL_MCPWM_TripZoneConfig g`instName`_TripZoneConfig =
+{
+    .enableTripZoneMask   = `sources.length > 0 ? sources.join(' | ') : 0`,
+    .cbcClearEvent        = `inst.tripZone.cbcClearEvent`,
+    .actionOnA            = `inst.tripZone.actionOnA`,
+    .actionOnB            = `inst.tripZone.actionOnB`,
+};
+
+%       }
+%       if(inst.enableEventTrigger) {
+static const DL_MCPWM_EventTriggerConfig g`instName`_EventTriggerConfig =
+{
+    .socPulseGenConfig =
+    {
+        .SOCA =
+        {
+            .enable      = `inst.eventTrigger.SOCA_enable`,
+            .eventSource = `inst.eventTrigger.SOCA_eventSource`,
+            .eventPeriod = `inst.eventTrigger.SOCA_eventPeriod`,
+        },
+        .SOCB =
+        {
+            .enable      = `inst.eventTrigger.SOCB_enable`,
+            .eventSource = `inst.eventTrigger.SOCB_eventSource`,
+            .eventPeriod = `inst.eventTrigger.SOCB_eventPeriod`,
+        },
+        .SOCC =
+        {
+            .enable      = `inst.eventTrigger.SOCC_enable`,
+            .eventSource = `inst.eventTrigger.SOCC_eventSource`,
+            .eventPeriod = `inst.eventTrigger.SOCC_eventPeriod`,
+        },
+        .SOCD =
+        {
+            .enable      = `inst.eventTrigger.SOCD_enable`,
+            .eventSource = `inst.eventTrigger.SOCD_eventSource`,
+            .eventPeriod = `inst.eventTrigger.SOCD_eventPeriod`,
+        }
+    },
+    .etConfig =
+    {
+        .ET1 =
+        {
+            .eventSource = `inst.eventTrigger.ET1_eventSource`,
+            .eventPeriod = `inst.eventTrigger.ET1_eventPeriod`,
+        },
+        .ET2 =
+        {
+            .eventSource = `inst.eventTrigger.ET2_eventSource`,
+            .eventPeriod = `inst.eventTrigger.ET2_eventPeriod`,
+        }
+    },
+%   let intSources = inst.eventTrigger.intSources;
+    .interruptGenConfig = `intSources.length > 0 ? intSources.join(" | ") : 0`
+};
+
+%       }
+static const DL_MCPWM_LoadModeConfig g`instName`_LoadModeConfig =
+{
+    .pwm1CmpALoadMode   = `inst.loadMode.PWM1_CMPA_loadMode`,
+    .pwm1CmpBLoadMode   = `inst.loadMode.PWM1_CMPB_loadMode`,
+    .pwm2CmpALoadMode   = `inst.loadMode.PWM2_CMPA_loadMode`,
+    .pwm2CmpBLoadMode   = `inst.loadMode.PWM2_CMPB_loadMode`,
+    .pwm3CmpALoadMode   = `inst.loadMode.PWM3_CMPA_loadMode`,
+    .pwm3CmpBLoadMode   = `inst.loadMode.PWM3_CMPB_loadMode`,
+    .cmpCLoadMode       = `inst.loadMode.CMPC_loadMode`,
+    .cmpDLoadMode       = `inst.loadMode.CMPD_loadMode`,
+    .pwm1AaqLoadMode    = `inst.loadMode.PWM1A_AQ_loadMode`,
+    .pwm1BaqLoadMode    = `inst.loadMode.PWM1B_AQ_loadMode`,
+    .pwm2AaqLoadMode    = `inst.loadMode.PWM2A_AQ_loadMode`,
+    .pwm2BaqLoadMode    = `inst.loadMode.PWM2B_AQ_loadMode`,
+    .pwm3AaqLoadMode    = `inst.loadMode.PWM3A_AQ_loadMode`,
+    .pwm3BaqLoadMode    = `inst.loadMode.PWM3B_AQ_loadMode`,
+    .globalLoadConfig   =
+    {
+        .enableGlobalLoad   = `inst.loadMode.enableGlobalLoad`,
+        .triggerEvent       = `inst.loadMode.triggerEvent`,
+        .enableOneShotMode  = `inst.loadMode.enableOneShotMode`,
+        .enableOneShotLatch = `inst.loadMode.enableOneShotLatch`,
+        .forceLoadEvent     = `inst.loadMode.forceLoadEvent`,
+    }
+};
+
+SYSCONFIG_WEAK void SYSCFG_DL_`instName`_init(void)
+{
+    DL_MCPWM_configureTimeBase(`instName`_INST, (DL_MCPWM_TimeBaseConfig *)&g`instName`_TimeBaseConfig);
+    DL_MCPWM_configureCounterCompare(`instName`_INST, (DL_MCPWM_CounterCompareConfig *)&g`instName`_CounterCompareConfig);
+%       for (let aq of inst.actionQualifier.aqList) {
+    DL_MCPWM_configureActionQualifierActions(`instName`_INST, `aq.replace("PWM","DL_MCPWM_AQ_OUTPUT_")`, (DL_MCPWM_Actions *)&g`instName`_ActionQualifierActions_`aq`);
+%       }
+%       if(inst.enableDeadBand) {
+    DL_MCPWM_configureDeadBand(`instName`_INST, (DL_MCPWM_DeadBandConfig *)&g`instName`_DeadBandConfig);
+%       }
+%       if(inst.enableTripZone) {
+    DL_MCPWM_configureTripZone(`instName`_INST, (DL_MCPWM_TripZoneConfig *)&g`instName`_TripZoneConfig);
+%       }
+%       if(inst.enableEventTrigger) {
+    DL_MCPWM_configureEventTrigger(`instName`_INST, (DL_MCPWM_EventTriggerConfig *)&g`instName`_EventTriggerConfig);
+%       }
+    DL_MCPWM_configureLoadMode(`instName`_INST, (DL_MCPWM_LoadModeConfig *)&g`instName`_LoadModeConfig);
+
+    // IOMUX Setting
+%       for (let pin of inst.pinList) {
+%           let devicePinName     = inst.peripheral[pin].$solution.devicePinName
+%           let peripheralPinName = inst.peripheral[pin].$solution.peripheralPinName
+    DL_GPIO_initPeripheralOutputFunction(IOMUX_PINCM_`devicePinName`, IOMUX_`devicePinName`_`peripheralPinName`);
+%       }
+}
+%   }
+% }

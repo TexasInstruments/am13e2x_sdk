@@ -1,0 +1,99 @@
+%%{
+    let MCAN = args[0];
+    let content = args[1];
+
+    let common = system.getScript("/common");
+
+    let instances = MCAN.$instances;
+    if (instances.length == 0) return;
+
+    switch(content) {
+        case "Define":
+            printDefine();
+            break;
+        case "Declare":
+            printDeclare();
+            break;
+        default:
+            /* do nothing */
+            return;
+    }
+%%}
+%
+% function printDefine() {
+%   for (let i in instances) {
+%       let inst = instances[i];
+%       let flavor = inst.peripheral.$solution.peripheralName;
+%       let nameStr = "#define "+inst.$name+"_INST";
+%       let gpioStr = "GPIO_"+inst.$name;
+/* Defines for `inst.$name` */
+`nameStr.padEnd(40," ")+flavor.padStart(40," ")`
+% /* figure out pin number and pinCMx */
+%       let cantxPinName = "tx"+"Pin";
+%       let canrxPinName = "rx"+"Pin";
+%       let cantxPackagePin = inst.peripheral[cantxPinName].$solution.packagePinName;
+%       let canrxPackagePin = inst.peripheral[canrxPinName].$solution.packagePinName;
+%       let cantxPinCM = inst.peripheral[cantxPinName].$solution.devicePinName;
+%       let canrxPinCM = inst.peripheral[canrxPinName].$solution.devicePinName;
+%       let cantxGpioName = system.deviceData.devicePins[cantxPackagePin].mux.muxSetting.find(item => item["mode"] === "1").peripheralPin.peripheralName;
+%       let canrxGpioName = system.deviceData.devicePins[canrxPackagePin].mux.muxSetting.find(item => item["mode"] === "1").peripheralPin.peripheralName;
+%       let cantxPort = common.getGPIOPortMultiPad(cantxPackagePin,inst,"CANTX");
+%       let canrxPort = common.getGPIOPortMultiPad(canrxPackagePin,inst,"CANRX");
+%       let cantxGpioPin = common.getGPIONumberMultiPad(cantxPackagePin,inst,"CANTX");
+%       let canrxGpioPin = common.getGPIONumberMultiPad(canrxPackagePin,inst,"CANRX");
+% let cantxPortStr = "#define "+gpioStr+"_CAN_TX_PORT";
+`cantxPortStr.padEnd(40," ")+cantxPort.padStart(40, " ")`
+% let cantxPinStr = "#define "+gpioStr+"_CAN_TX_PIN";
+% let cantxPinStr2 = "DL_GPIO_PIN_"+cantxGpioPin;
+`cantxPinStr.padEnd(40," ")+cantxPinStr2.padStart(40," ")`
+% let cantxIOmuxStr = "#define "+gpioStr+"_IOMUX_CAN_TX";
+% let cantxIOmuxStr2 = "(IOMUX_PINCM_"+cantxPinCM.toString()+")";
+`cantxIOmuxStr.padEnd(40," ")+cantxIOmuxStr2.padStart(40," ")`
+% let cantxFuncStr = "#define "+gpioStr+"_IOMUX_CAN_TX_FUNC";
+% let cantxFuncStr2 = "IOMUX_"+cantxPinCM+"_"+flavor+"_TX";
+`cantxFuncStr.padEnd(40, " ")+cantxFuncStr2.padStart(40, " ")`
+% let canrxPortStr = "#define "+gpioStr+"_CAN_RX_PORT";
+`canrxPortStr.padEnd(40," ")+canrxPort.padStart(40, " ")`
+% let canrxPinStr = "#define "+gpioStr+"_CAN_RX_PIN";
+% let canrxPinStr2 = "DL_GPIO_PIN_"+canrxGpioPin;
+`canrxPinStr.padEnd(40," ")+canrxPinStr2.padStart(40," ")`
+% let canrxIOmuxStr = "#define "+gpioStr+"_IOMUX_CAN_RX";
+% let canrxIOmuxStr2 = "(IOMUX_PINCM_"+canrxPinCM.toString()+")";
+`canrxIOmuxStr.padEnd(40," ")+canrxIOmuxStr2.padStart(40," ")`
+% let canrxFuncStr = "#define "+gpioStr+"_IOMUX_CAN_RX_FUNC";
+% let canrxFuncStr2 = "IOMUX_"+canrxPinCM+"_"+flavor+"_RX";
+`canrxFuncStr.padEnd(40, " ")+canrxFuncStr2.padStart(40, " ")`
+
+
+/* Defines for `inst.$name` MCAN RAM configuration */
+`nameStr`_MCAN_STD_ID_FILT_START_ADDR     (`inst.flssa`)
+`nameStr`_MCAN_STD_ID_FILTER_NUM          (`inst.lss`)
+`nameStr`_MCAN_EXT_ID_FILT_START_ADDR     (`inst.flesa`)
+`nameStr`_MCAN_EXT_ID_FILTER_NUM          (`inst.lse`)
+`nameStr`_MCAN_TX_BUFF_START_ADDR         (`inst.txStartAddr`)
+`nameStr`_MCAN_TX_BUFF_SIZE               (`inst.txBufNum`)
+`nameStr`_MCAN_FIFO_1_START_ADDR          (`inst.rxFIFO1startAddr`)
+`nameStr`_MCAN_FIFO_1_NUM                 (`inst.rxFIFO1size`)
+`nameStr`_MCAN_TX_EVENT_START_ADDR        (`inst.txEventFIFOStartAddr`)
+`nameStr`_MCAN_TX_EVENT_SIZE              (`inst.txEventFIFOSize`)
+`nameStr`_MCAN_EXT_ID_AND_MASK            (0x1FFFFFFFU)
+`nameStr`_MCAN_RX_BUFF_START_ADDR         (`inst.rxBufStartAddr`)
+`nameStr`_MCAN_FIFO_0_START_ADDR          (`inst.rxFIFO0startAddr`)
+`nameStr`_MCAN_FIFO_0_NUM                 (`inst.rxFIFO0size`)
+
+%if(inst.interruptFlags.length > 0){
+%       let x = String(inst.interruptFlags).split(",").join(" | \\\n\t\t\t\t\t\t");
+%       if (!x) { x = "0";}
+`nameStr`_MCAN_INTERRUPTS (`x`)
+%}
+%
+%   } //for (let i in instances)
+% } // function printDefine
+%
+% function printDeclare() {
+%   for (let i in instances) {
+%       let inst = instances[i];
+%       let name = inst.$name
+void SYSCFG_DL_`name`_init(void);
+%   }
+% } // function printDeclare

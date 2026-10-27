@@ -1,0 +1,593 @@
+\doxysection{dl\+\_\+aes.\+h}
+\hypertarget{dl__aes_8h_source}{}\label{dl__aes_8h_source}\index{dl\_aes.h@{dl\_aes.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ This\ file\ is\ AUTO\ GENERATED,\ DO\ NOT\ EDIT\ manually}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ Copyright\ (c)\ 2024,\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ All\ rights\ reserved.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ are\ met:}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ *\ \ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ *\ \ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the\ distribution.}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *\ *\ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ \ \ its\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ *\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00034\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#ifndef\ DL\_AES\_H}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#define\ DL\_AES\_H}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#include\ <soc.h>}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#include\ <dl\_common.h>}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00059\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#define\ DL\_AES\_INTERRUPT\_OUTPUT\_READY\ (AES\_INT\_EVENT0\_IMASK\_OUTPUTRDY\_SET)}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#define\ DL\_AES\_INTERRUPT\_INPUT\_READY\ (AES\_INT\_EVENT0\_IMASK\_INPUTRDY\_SET)}}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#define\ DL\_AES\_INTERRUPT\_SAVED\_OUTPUT\_CONTEXT\_READY\ (AES\_INT\_EVENT0\_IMASK\_SAVEDCNTXTRDY\_SET)}}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#define\ DL\_AES\_INTERRUPT\_INPUT\_CONTEXT\_READY\ (AES\_INT\_EVENT0\_IMASK\_CNTXTRDY\_SET)}}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#define\ DL\_AES\_EVENT\_DMA\_DATA\_INPUT\_TRIGGER\ (AES\_INT\_EVENT1\_IMASK\_TRIG0\_SET)}}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#define\ DL\_AES\_EVENT\_DMA\_DATA\_OUTPUT\_TRIGGER\ (AES\_INT\_EVENT2\_IMASK\_TRIG1\_SET)}}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#define\ DL\_AES\_MODE\_MASK\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\ \ \ \ ((AES\_CTRL\_CBC\_MASK)\ |\ (AES\_CTRL\_CTR\_MASK)\ |\ (AES\_CTRL\_ICM\_MASK)\ |\ (AES\_CTRL\_CFB\_MASK)\ |\ (AES\_CTRL\_CBCMAC\_MASK)\ |\ \(\backslash\)}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\ \ \ \ \ (AES\_CTRL\_GCM\_MASK)\ |\ (AES\_CTRL\_CCM\_MASK)\ |\ (AES\_CTRL\_OFB\_GCM\_CCM\_CONT\_MASK)\ |\ 0x02000000)}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \textcolor{comment}{/*\ TODO:\ create\ define\ once\ XCBC-\/MAC\ MASK\ defined\ in\ IPXACT\ */}}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00123\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00124\ \{}
+\DoxyCodeLine{00126\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_ggae480dd9356286139fd73b36d9e39284aac15acd5418542083868da2c49d701be3}{DL\_AES\_IIDX\_INPUT\_CONTEXT\_READY}}\ \ \ \ \ \ \ \ =\ AES\_INT\_EVENT0\_IIDX\_STAT\_CNTXTRDY,}
+\DoxyCodeLine{00128\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_ggae480dd9356286139fd73b36d9e39284aad22f9a1ccc8e286249cccc609f1748e8}{DL\_AES\_IIDX\_SAVED\_OUTPUT\_CONTEXT\_READY}}\ =\ AES\_INT\_EVENT0\_IIDX\_STAT\_SAVEDCNTXTRDY,}
+\DoxyCodeLine{00131\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_ggae480dd9356286139fd73b36d9e39284aacf12c7a5ca506bc4e43c0cc67cf3295a}{DL\_AES\_IIDX\_INPUT\_READY}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ AES\_INT\_EVENT0\_IIDX\_STAT\_INPUTRDY,}
+\DoxyCodeLine{00134\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_ggae480dd9356286139fd73b36d9e39284aa67605eb3eac5b45ba9a52e068a8d1794}{DL\_AES\_IIDX\_OUTPUT\_READY}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ AES\_INT\_EVENT0\_IIDX\_STAT\_OUTPUTRDY,}
+\DoxyCodeLine{00136\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_ggae480dd9356286139fd73b36d9e39284aa289d9f23cde488816f659a663398813f}{DL\_AES\_IIDX\_DMA\_INPUT\_TRIGGER}}\ \ \ \ \ \ \ \ \ \ =\ AES\_INT\_EVENT1\_IIDX\_STAT\_TRIG0,}
+\DoxyCodeLine{00138\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_ggae480dd9356286139fd73b36d9e39284aa42db24de69e66685098190b5d91415f1}{DL\_AES\_IIDX\_DMA\_OUTPUT\_TRIGGER}}\ \ \ \ \ \ \ \ \ =\ AES\_INT\_EVENT2\_IIDX\_STAT\_TRIG1,}
+\DoxyCodeLine{00139\ \}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae480dd9356286139fd73b36d9e39284a}{DL\_AES\_IIDX}};}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00142\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00143\ \{}
+\DoxyCodeLine{00145\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga89e78b47fd13a364fe4f77ce73dd5998aa089b1ed61bf263164fd404d21ed6230}{DL\_AES\_MODE\_ECB}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ 0x00,}
+\DoxyCodeLine{00147\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga89e78b47fd13a364fe4f77ce73dd5998ab0a6112b0df766366113ca44c988155f}{DL\_AES\_MODE\_CBC}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ (AES\_CTRL\_CBC\_ENABLE),}
+\DoxyCodeLine{00149\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga89e78b47fd13a364fe4f77ce73dd5998ab62edc05e4affbbc5907b7ca62e37627}{DL\_AES\_MODE\_CTR}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ (AES\_CTRL\_CTR\_ENABLE),}
+\DoxyCodeLine{00152\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga89e78b47fd13a364fe4f77ce73dd5998a9791c7f482d1e3bc1e09ed5d44226083}{DL\_AES\_MODE\_ICM}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ (AES\_CTRL\_ICM\_ENABLE),}
+\DoxyCodeLine{00154\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga89e78b47fd13a364fe4f77ce73dd5998a4afc161e87946e2ac4aa4201cb853d98}{DL\_AES\_MODE\_CFB}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ (AES\_CTRL\_CFB\_ENABLE),}
+\DoxyCodeLine{00156\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga89e78b47fd13a364fe4f77ce73dd5998ab953c8d03e3902fd53aff537379c113e}{DL\_AES\_MODE\_OFB}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ (AES\_CTRL\_OFB\_GCM\_CCM\_CONT\_OFB),}
+\DoxyCodeLine{00158\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga89e78b47fd13a364fe4f77ce73dd5998aff305b81b732b7e40cf5b14575948fe9}{DL\_AES\_MODE\_CMAC}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ (0x02000000\ |\ AES\_CTRL\_CBC\_ENABLE),\ \textcolor{comment}{/*\ TODO:\ add\ CMAC-\/define\ when\ given\ */}}
+\DoxyCodeLine{00160\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga89e78b47fd13a364fe4f77ce73dd5998a3e4a669cc4f77123f7296c29486f84ad}{DL\_AES\_MODE\_CBCMAC}}\ \ \ \ \ \ \ \ \ \ \ \ =\ (AES\_CTRL\_CBCMAC\_ENABLE),}
+\DoxyCodeLine{00161\ \ \ \ \ \textcolor{comment}{/*\ TODO:\ Update\ GCM\ values\ once\ new\ defines\ in\ place\ */}}
+\DoxyCodeLine{00164\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga89e78b47fd13a364fe4f77ce73dd5998a703d7e0ba44dfa58e747b5f0b5f254eb}{DL\_AES\_MODE\_GCM\_FORCE\_ZERO}}\ \ \ \ =\ (AES\_CTRL\_GCM\_FORCE\_ZERO)\ |\ (AES\_CTRL\_CTR\_ENABLE),}
+\DoxyCodeLine{00167\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga89e78b47fd13a364fe4f77ce73dd5998a833814edd487c7bccc3421177ef8b21b}{DL\_AES\_MODE\_GCM\_LOAD\_HASH\_KEY}}\ =\ (AES\_CTRL\_GCM\_LOAD\_HASH\_KEY)\ |\ (AES\_CTRL\_CTR\_ENABLE),}
+\DoxyCodeLine{00170\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga89e78b47fd13a364fe4f77ce73dd5998a3c0c86a28d78627db32419e5a419b046}{DL\_AES\_MODE\_GCM\_AUTONOMOUS}}\ \ \ \ =\ (AES\_CTRL\_GCM\_AUTONOMOUS)\ |\ (AES\_CTRL\_CTR\_ENABLE),}
+\DoxyCodeLine{00172\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga89e78b47fd13a364fe4f77ce73dd5998a9571f4a7b6462cf9c0ecb4b121da6b95}{DL\_AES\_MODE\_GCM\_GHASH\_ONLY}}\ \ \ \ =\ (AES\_CTRL\_GCM\_FORCE\_ZERO),}
+\DoxyCodeLine{00174\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga89e78b47fd13a364fe4f77ce73dd5998a590cb96430ff65bd16a06e03c8a4c5ba}{DL\_AES\_MODE\_CCM}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ (AES\_CTRL\_CCM\_ENABLE)\ |\ (AES\_CTRL\_CTR\_ENABLE),}
+\DoxyCodeLine{00175\ \}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga89e78b47fd13a364fe4f77ce73dd5998}{DL\_AES\_MODE}};}
+\DoxyCodeLine{00176\ }
+\DoxyCodeLine{00178\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00179\ \{}
+\DoxyCodeLine{00181\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_ggadacd02cb3f7c31911cc267980ba74cf3a578cabce12a30ba87443ff2c0c7fc171}{DL\_AES\_KEY\_SIZE\_128\_BIT}}\ =\ AES\_CTRL\_KEYSIZE\_K128,}
+\DoxyCodeLine{00183\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_ggadacd02cb3f7c31911cc267980ba74cf3a3e0d49285417bdc476c90462cbe460dc}{DL\_AES\_KEY\_SIZE\_256\_BIT}}\ =\ AES\_CTRL\_KEYSIZE\_K256,}
+\DoxyCodeLine{00184\ \}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gadacd02cb3f7c31911cc267980ba74cf3}{DL\_AES\_KEY\_SIZE}};}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00187\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00188\ \{}
+\DoxyCodeLine{00190\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_ggabe6ed3f9321ef335271a32f72553a749a5d44b7a99d33778f0dbeaa1305f5afcb}{DL\_AES\_DIR\_ENCRYPT}}\ =\ AES\_CTRL\_DIR\_ENCRYPT,}
+\DoxyCodeLine{00192\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_ggabe6ed3f9321ef335271a32f72553a749a91ea02bfe264dc5b0d0d57df0c13a46a}{DL\_AES\_DIR\_DECRYPT}}\ =\ AES\_CTRL\_DIR\_DECRYPT,}
+\DoxyCodeLine{00193\ \}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gabe6ed3f9321ef335271a32f72553a749}{DL\_AES\_DIR}};}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00196\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00197\ \{}
+\DoxyCodeLine{00199\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga9c6f94819fbb202f86bed253f1678253a9b9091621e133ec4396e2e9703e096f5}{DL\_AES\_CTR\_WIDTH\_32\_BIT}}\ \ =\ AES\_CTRL\_CTR\_WIDTH\_CTR32,}
+\DoxyCodeLine{00201\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga9c6f94819fbb202f86bed253f1678253ad3bc7f9428f3e8a59ca0d41c9d43b3e7}{DL\_AES\_CTR\_WIDTH\_64\_BIT}}\ \ =\ AES\_CTRL\_CTR\_WIDTH\_CTR64,}
+\DoxyCodeLine{00203\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga9c6f94819fbb202f86bed253f1678253a40b8844150b3cfcecdd0f3e9d670c46a}{DL\_AES\_CTR\_WIDTH\_96\_BIT}}\ \ =\ AES\_CTRL\_CTR\_WIDTH\_CTR96,}
+\DoxyCodeLine{00205\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga9c6f94819fbb202f86bed253f1678253a73c7e555957bce8592f9dbea4eb7ea06}{DL\_AES\_CTR\_WIDTH\_128\_BIT}}\ =\ AES\_CTRL\_CTR\_WIDTH\_CTR128,}
+\DoxyCodeLine{00206\ \}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga9c6f94819fbb202f86bed253f1678253}{DL\_AES\_CTR\_WIDTH}};}
+\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00209\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00210\ \{}
+\DoxyCodeLine{00211\ \ \ \ \ DL\_AES\_FB\_WIDTH\_128\ =\ AES\_CTRL\_CTR\_WIDTH\_CFB128,}
+\DoxyCodeLine{00212\ \}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga033a0795ba588d41ad0d25242fda80f0}{DL\_AES\_FB\_WIDTH}};}
+\DoxyCodeLine{00213\ }
+\DoxyCodeLine{00215\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00216\ \{}
+\DoxyCodeLine{00218\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga3b0ad77cf39a235cc30cd256adecfb8eafd0f0f378e77aab752ce48f95f9907ea}{DL\_AES\_CCM\_CTR\_WIDTH\_2\_BYTES}}\ =\ ((uint32\_t)1U\ <<\ AES\_CTRL\_CCML\_OFS),}
+\DoxyCodeLine{00220\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga3b0ad77cf39a235cc30cd256adecfb8ea5f93e8be4a14dd6b42f574c101621949}{DL\_AES\_CCM\_CTR\_WIDTH\_3\_BYTES}}\ =\ ((uint32\_t)2\ <<\ AES\_CTRL\_CCML\_OFS),}
+\DoxyCodeLine{00222\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga3b0ad77cf39a235cc30cd256adecfb8eae2b1f3eafbb15e3acbd1938fed98c967}{DL\_AES\_CCM\_CTR\_WIDTH\_4\_BYTES}}\ =\ ((uint32\_t)3\ <<\ AES\_CTRL\_CCML\_OFS),}
+\DoxyCodeLine{00224\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga3b0ad77cf39a235cc30cd256adecfb8ea18832940f239395dd7abd4931e8e18a5}{DL\_AES\_CCM\_CTR\_WIDTH\_5\_BYTES}}\ =\ ((uint32\_t)4\ <<\ AES\_CTRL\_CCML\_OFS),}
+\DoxyCodeLine{00226\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga3b0ad77cf39a235cc30cd256adecfb8ea9f22f236f3a3c32eef1d94aae05250a6}{DL\_AES\_CCM\_CTR\_WIDTH\_6\_BYTES}}\ =\ ((uint32\_t)5\ <<\ AES\_CTRL\_CCML\_OFS),}
+\DoxyCodeLine{00228\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga3b0ad77cf39a235cc30cd256adecfb8ea2ebb972f8fb45f90f20d3889b93035ea}{DL\_AES\_CCM\_CTR\_WIDTH\_7\_BYTES}}\ =\ ((uint32\_t)6\ <<\ AES\_CTRL\_CCML\_OFS),}
+\DoxyCodeLine{00230\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga3b0ad77cf39a235cc30cd256adecfb8eab3f9f9229385003dbb29a16991c8fd83}{DL\_AES\_CCM\_CTR\_WIDTH\_8\_BYTES}}\ =\ ((uint32\_t)7\ <<\ AES\_CTRL\_CCML\_OFS),}
+\DoxyCodeLine{00231\ \}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga3b0ad77cf39a235cc30cd256adecfb8e}{DL\_AES\_CCM\_CTR\_WIDTH}};}
+\DoxyCodeLine{00232\ }
+\DoxyCodeLine{00234\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00235\ \{}
+\DoxyCodeLine{00237\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga47ce324d25a59bd7680310741cf3a718ad2d1e98270f6f6fa0d506c017610660b}{DL\_AES\_CCM\_TAG\_WIDTH\_1\_BYTE}}\ \ =\ ((uint32\_t)0\ <<\ AES\_CTRL\_CCMM\_OFS),}
+\DoxyCodeLine{00239\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga47ce324d25a59bd7680310741cf3a718a4b4fa57a9a53f5293d2c4e75f6a280ae}{DL\_AES\_CCM\_TAG\_WIDTH\_2\_BYTES}}\ =\ ((uint32\_t)1\ <<\ AES\_CTRL\_CCMM\_OFS),}
+\DoxyCodeLine{00241\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga47ce324d25a59bd7680310741cf3a718af21604514063eaa49bacf026fc1c0c96}{DL\_AES\_CCM\_TAG\_WIDTH\_3\_BYTES}}\ =\ ((uint32\_t)2\ <<\ AES\_CTRL\_CCMM\_OFS),}
+\DoxyCodeLine{00243\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga47ce324d25a59bd7680310741cf3a718af3905bf943bd0f75ec0bcebc46c7f3a0}{DL\_AES\_CCM\_TAG\_WIDTH\_4\_BYTES}}\ =\ ((uint32\_t)3\ <<\ AES\_CTRL\_CCMM\_OFS),}
+\DoxyCodeLine{00245\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga47ce324d25a59bd7680310741cf3a718ac4c0aa65533bf0f707b6e58753ff1c86}{DL\_AES\_CCM\_TAG\_WIDTH\_5\_BYTES}}\ =\ ((uint32\_t)4\ <<\ AES\_CTRL\_CCMM\_OFS),}
+\DoxyCodeLine{00247\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga47ce324d25a59bd7680310741cf3a718a98b1adef762aeadf9ff17bdea9c0c0f4}{DL\_AES\_CCM\_TAG\_WIDTH\_6\_BYTES}}\ =\ ((uint32\_t)5\ <<\ AES\_CTRL\_CCMM\_OFS),}
+\DoxyCodeLine{00249\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga47ce324d25a59bd7680310741cf3a718a92a028428d984b33748e12c421ff912e}{DL\_AES\_CCM\_TAG\_WIDTH\_7\_BYTES}}\ =\ ((uint32\_t)6\ <<\ AES\_CTRL\_CCMM\_OFS),}
+\DoxyCodeLine{00251\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gga47ce324d25a59bd7680310741cf3a718a8ac1d098307d5619547b4bf8738729ac}{DL\_AES\_CCM\_TAG\_WIDTH\_8\_BYTES}}\ =\ ((uint32\_t)7\ <<\ AES\_CTRL\_CCMM\_OFS),}
+\DoxyCodeLine{00252\ \}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga47ce324d25a59bd7680310741cf3a718}{DL\_AES\_CCM\_TAG\_WIDTH}};}
+\DoxyCodeLine{00253\ }
+\DoxyCodeLine{00255\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00256\ \{}
+\DoxyCodeLine{00258\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_ggae869549f9e2426cca490799b05465266ae7488db7694afe90a1e2841cdd8f90a3}{DL\_AES\_STATUS\_SUCCESS}},}
+\DoxyCodeLine{00260\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_ggae869549f9e2426cca490799b05465266a3cffdf20e7cf182e1d94e6dd2217973e}{DL\_AES\_STATUS\_UNALIGNED\_ACCESS}},}
+\DoxyCodeLine{00261\ \}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae869549f9e2426cca490799b05465266}{DL\_AES\_STATUS}};}
+\DoxyCodeLine{00262\ }
+\DoxyCodeLine{00267\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00268\ \{}
+\DoxyCodeLine{00270\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga89e78b47fd13a364fe4f77ce73dd5998}{DL\_AES\_MODE}}\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__AES__Config_a8135ae8badd4a9ea9d768cb49a7e5535}{mode}};}
+\DoxyCodeLine{00273\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_gabe6ed3f9321ef335271a32f72553a749}{DL\_AES\_DIR}}\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__AES__Config_aa0fe1adae18711998d354f40eb049ee6}{direction}};}
+\DoxyCodeLine{00276\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga9c6f94819fbb202f86bed253f1678253}{DL\_AES\_CTR\_WIDTH}}\ \ \ \ \ \mbox{\hyperlink{structDL__AES__Config_a6382b092863e8f6bd7bc56fe47bd53c7}{ctr\_ctrWidth}};}
+\DoxyCodeLine{00278\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga033a0795ba588d41ad0d25242fda80f0}{DL\_AES\_FB\_WIDTH}}\ \ \ \ \ \ \mbox{\hyperlink{structDL__AES__Config_a988bcf7abfb601e9a53b17ce792f2600}{cfb\_fbWidth}};}
+\DoxyCodeLine{00282\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga3b0ad77cf39a235cc30cd256adecfb8e}{DL\_AES\_CCM\_CTR\_WIDTH}}\ \mbox{\hyperlink{structDL__AES__Config_a07268dbe8c78c07f98dc13dae37b3756}{ccm\_ctrWidth}};}
+\DoxyCodeLine{00285\ \ \ \ \ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga47ce324d25a59bd7680310741cf3a718}{DL\_AES\_CCM\_TAG\_WIDTH}}\ \mbox{\hyperlink{structDL__AES__Config_af77144f7c47f1087402d474b2910093b}{ccm\_tagWidth}};}
+\DoxyCodeLine{00287\ \ \ \ \ uint8\_t\ \ \ \ \ \ \ \ \ \ \ \ \ *\mbox{\hyperlink{structDL__AES__Config_a6fe2257861fe19d1fb33ada79d936d13}{iv}};}
+\DoxyCodeLine{00291\ \ \ \ \ uint8\_t\ \ \ \ \ \ \ \ \ \ \ \ \ *\mbox{\hyperlink{structDL__AES__Config_a80b10118e932c389aba3dd7121de2fbd}{nonce}};}
+\DoxyCodeLine{00294\ \ \ \ \ uint8\_t\ \ \ \ \ \ \ \ \ \ \ \ \ *\mbox{\hyperlink{structDL__AES__Config_a3c135d4a5c48e5fe97923b9e13306f63}{k1}};}
+\DoxyCodeLine{00297\ \ \ \ \ uint8\_t\ \ \ \ \ \ \ \ \ \ \ \ \ *\mbox{\hyperlink{structDL__AES__Config_a0c7ea201bacdcf4fd8e97042703b026f}{k2}};}
+\DoxyCodeLine{00300\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__AES__Config_a517bac88a8aa492c35c7909a069a9567}{lowerCryptoLength}};}
+\DoxyCodeLine{00303\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__AES__Config_abb0b3459ea5e2e93a75261acdee3d40c}{upperCryptoLength}};}
+\DoxyCodeLine{00305\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structDL__AES__Config_a495214804f85a9b2531a82b249deac51}{aadLength}};}
+\DoxyCodeLine{00306\ \}\ \mbox{\hyperlink{structDL__AES__Config}{DL\_AES\_Config}};}
+\DoxyCodeLine{00307\ }
+\DoxyCodeLine{00313\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gab378e41d172cdfc036f414289f9bf87c}{DL\_AES\_enablePower}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00314\ \{}
+\DoxyCodeLine{00315\ \ \ \ \ AES-\/>GPRCM.PWREN\ =\ (AES\_PWREN\_KEY\_UNLOCK\_W\ |\ AES\_PWREN\_ENABLE\_ENABLE);}
+\DoxyCodeLine{00316\ \}}
+\DoxyCodeLine{00317\ }
+\DoxyCodeLine{00323\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga326c8f19c536225d29ec58361a04f26c}{DL\_AES\_disablePower}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00324\ \{}
+\DoxyCodeLine{00325\ \ \ \ \ AES-\/>GPRCM.PWREN\ =\ (AES\_PWREN\_KEY\_UNLOCK\_W\ |\ AES\_PWREN\_ENABLE\_DISABLE);}
+\DoxyCodeLine{00326\ \}}
+\DoxyCodeLine{00327\ }
+\DoxyCodeLine{00336\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga2160f650f3896fbb26a52d01af5a48d1}{DL\_AES\_isPowerEnabled}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00337\ \{}
+\DoxyCodeLine{00338\ \ \ \ \ \textcolor{keywordflow}{return}\ ((AES-\/>GPRCM.PWREN\ \&\ AES\_PWREN\_ENABLE\_MASK)\ ==\ AES\_PWREN\_ENABLE\_ENABLE);}
+\DoxyCodeLine{00339\ \}}
+\DoxyCodeLine{00340\ }
+\DoxyCodeLine{00346\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gab47091110b56cfff77f4ef7055bc05cc}{DL\_AES\_reset}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00347\ \{}
+\DoxyCodeLine{00348\ \ \ \ \ AES-\/>GPRCM.RSTCTL\ =\ (AES\_RSTCTL\_KEY\_UNLOCK\_W\ |\ AES\_RSTCTL\_RESETSTKYCLR\_CLR\ |\ AES\_RSTCTL\_RESETASSERT\_ASSERT);}
+\DoxyCodeLine{00349\ \}}
+\DoxyCodeLine{00350\ }
+\DoxyCodeLine{00359\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gaef9d4f9fe49920b8837bca6c0ef59cc5}{DL\_AES\_isReset}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00360\ \{}
+\DoxyCodeLine{00361\ \ \ \ \ \textcolor{keywordflow}{return}\ ((AES-\/>GPRCM.STAT\ \&\ AES\_STAT\_RESETSTKY\_MASK)\ ==\ AES\_STAT\_RESETSTKY\_RESET);}
+\DoxyCodeLine{00362\ \}}
+\DoxyCodeLine{00363\ }
+\DoxyCodeLine{00372\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga8e849c95a5b41df4ea7998b2b5ca3be6}{DL\_AES\_isOutputReady}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00373\ \{}
+\DoxyCodeLine{00374\ \ \ \ \ \textcolor{keywordflow}{return}\ ((AES-\/>CTRL\ \&\ AES\_CTRL\_OUTPUT\_RDY\_MASK)\ ==\ AES\_CTRL\_OUTPUT\_RDY\_READY);}
+\DoxyCodeLine{00375\ \}}
+\DoxyCodeLine{00376\ }
+\DoxyCodeLine{00385\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga496341254cec8d39fba44d6a721f9c64}{DL\_AES\_isInputReady}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00386\ \{}
+\DoxyCodeLine{00387\ \ \ \ \ \textcolor{keywordflow}{return}\ ((AES-\/>CTRL\ \&\ AES\_CTRL\_INPUT\_RDY\_MASK)\ ==\ AES\_CTRL\_INPUT\_RDY\_EMPTY);}
+\DoxyCodeLine{00388\ \}}
+\DoxyCodeLine{00389\ }
+\DoxyCodeLine{00398\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga703853f96237c3160038ff9816171f67}{DL\_AES\_setDirection}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gabe6ed3f9321ef335271a32f72553a749}{DL\_AES\_DIR}}\ direction)}
+\DoxyCodeLine{00399\ \{}
+\DoxyCodeLine{00400\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&AES-\/>CTRL,\ (uint32\_t)direction,\ AES\_CTRL\_DIR\_MASK);}
+\DoxyCodeLine{00401\ \}}
+\DoxyCodeLine{00402\ }
+\DoxyCodeLine{00410\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gabe6ed3f9321ef335271a32f72553a749}{DL\_AES\_DIR}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga3bf5259762e92a671dac3cce97f23a3c}{DL\_AES\_getDirection}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00411\ \{}
+\DoxyCodeLine{00412\ \ \ \ \ uint32\_t\ direction\ =\ (AES-\/>CTRL\ \&\ AES\_CTRL\_DIR\_MASK);}
+\DoxyCodeLine{00413\ }
+\DoxyCodeLine{00414\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__AES__AM13E230X_gabe6ed3f9321ef335271a32f72553a749}{DL\_AES\_DIR}})(direction);}
+\DoxyCodeLine{00415\ \}}
+\DoxyCodeLine{00416\ }
+\DoxyCodeLine{00423\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae43d4e0bc21665d5bdfb28cd89aec08b}{DL\_AES\_setKeySize}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gadacd02cb3f7c31911cc267980ba74cf3}{DL\_AES\_KEY\_SIZE}}\ size)}
+\DoxyCodeLine{00424\ \{}
+\DoxyCodeLine{00425\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&AES-\/>CTRL,\ (uint32\_t)size,\ AES\_CTRL\_KEYSIZE\_MASK);}
+\DoxyCodeLine{00426\ \}}
+\DoxyCodeLine{00427\ }
+\DoxyCodeLine{00435\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gadacd02cb3f7c31911cc267980ba74cf3}{DL\_AES\_KEY\_SIZE}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga0313352e9b9f193be0a24e6f10255fdc}{DL\_AES\_getKeySize}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00436\ \{}
+\DoxyCodeLine{00437\ \ \ \ \ uint32\_t\ keySize\ =\ (AES-\/>CTRL\ \&\ AES\_CTRL\_KEYSIZE\_MASK);}
+\DoxyCodeLine{00438\ }
+\DoxyCodeLine{00439\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__AES__AM13E230X_gadacd02cb3f7c31911cc267980ba74cf3}{DL\_AES\_KEY\_SIZE}})(keySize);}
+\DoxyCodeLine{00440\ \}}
+\DoxyCodeLine{00441\ }
+\DoxyCodeLine{00457\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga17e8134e0f745d2474a83c63d1dbb4c1}{DL\_AES\_setMode}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga89e78b47fd13a364fe4f77ce73dd5998}{DL\_AES\_MODE}}\ mode)}
+\DoxyCodeLine{00458\ \{}
+\DoxyCodeLine{00459\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&AES-\/>CTRL,\ (uint32\_t)mode,\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga15e94f3f4beb485a16c5ff89eb8c7349}{DL\_AES\_MODE\_MASK}});}
+\DoxyCodeLine{00460\ \}}
+\DoxyCodeLine{00461\ }
+\DoxyCodeLine{00475\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga89e78b47fd13a364fe4f77ce73dd5998}{DL\_AES\_MODE}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga00f4f1f0293f3f5dbb1294b423b2b3aa}{DL\_AES\_getMode}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00476\ \{}
+\DoxyCodeLine{00477\ \ \ \ \ uint32\_t\ mode\ =\ (AES-\/>CTRL\ \&\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga15e94f3f4beb485a16c5ff89eb8c7349}{DL\_AES\_MODE\_MASK}});}
+\DoxyCodeLine{00478\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__AES__AM13E230X_ga89e78b47fd13a364fe4f77ce73dd5998}{DL\_AES\_MODE}})(mode);}
+\DoxyCodeLine{00479\ \}}
+\DoxyCodeLine{00480\ }
+\DoxyCodeLine{00490\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae53b13bd5b0d5eb96955ef9525709807}{DL\_AES\_setFeedbackWidth}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga033a0795ba588d41ad0d25242fda80f0}{DL\_AES\_FB\_WIDTH}}\ fbWidth)}
+\DoxyCodeLine{00491\ \{}
+\DoxyCodeLine{00492\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&AES-\/>CTRL,\ (uint32\_t)fbWidth,\ AES\_CTRL\_CTR\_WIDTH\_MASK);}
+\DoxyCodeLine{00493\ \}}
+\DoxyCodeLine{00494\ }
+\DoxyCodeLine{00504\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga033a0795ba588d41ad0d25242fda80f0}{DL\_AES\_FB\_WIDTH}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga0e68ef3b73549a233e26e34af53d8da7}{DL\_AES\_getFeedbackWidth}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00505\ \{}
+\DoxyCodeLine{00506\ \ \ \ \ uint32\_t\ fbWidth\ =\ (AES-\/>CTRL\ \&\ AES\_CTRL\_CTR\_WIDTH\_MASK);}
+\DoxyCodeLine{00507\ }
+\DoxyCodeLine{00508\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__AES__AM13E230X_ga033a0795ba588d41ad0d25242fda80f0}{DL\_AES\_FB\_WIDTH}})(fbWidth);}
+\DoxyCodeLine{00509\ \}}
+\DoxyCodeLine{00510\ }
+\DoxyCodeLine{00525\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gabdad62b67b8bbd763d6c121bb6080c35}{DL\_AES\_setCounterWidth}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga9c6f94819fbb202f86bed253f1678253}{DL\_AES\_CTR\_WIDTH}}\ ctrWidth)}
+\DoxyCodeLine{00526\ \{}
+\DoxyCodeLine{00527\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&AES-\/>CTRL,\ (uint32\_t)ctrWidth,\ AES\_CTRL\_CTR\_WIDTH\_MASK);}
+\DoxyCodeLine{00528\ \}}
+\DoxyCodeLine{00529\ }
+\DoxyCodeLine{00539\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga9c6f94819fbb202f86bed253f1678253}{DL\_AES\_CTR\_WIDTH}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gaf384f3eb019acf318ea15b111c2f59d3}{DL\_AES\_getCounterWidth}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00540\ \{}
+\DoxyCodeLine{00541\ \ \ \ \ uint32\_t\ ctrWidth\ =\ (AES-\/>CTRL\ \&\ AES\_CTRL\_CTR\_WIDTH\_MASK);}
+\DoxyCodeLine{00542\ }
+\DoxyCodeLine{00543\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__AES__AM13E230X_ga9c6f94819fbb202f86bed253f1678253}{DL\_AES\_CTR\_WIDTH}})(ctrWidth);}
+\DoxyCodeLine{00544\ \}}
+\DoxyCodeLine{00545\ }
+\DoxyCodeLine{00575\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga3286c2413a3857a64c04f568d1080503}{DL\_AES\_setCCMCounterWidth}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga3b0ad77cf39a235cc30cd256adecfb8e}{DL\_AES\_CCM\_CTR\_WIDTH}}\ ccm\_ctrWidth)}
+\DoxyCodeLine{00576\ \{}
+\DoxyCodeLine{00577\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&AES-\/>CTRL,\ (uint32\_t)ccm\_ctrWidth,\ AES\_CTRL\_CCML\_MASK);}
+\DoxyCodeLine{00578\ \}}
+\DoxyCodeLine{00579\ }
+\DoxyCodeLine{00589\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga3b0ad77cf39a235cc30cd256adecfb8e}{DL\_AES\_CCM\_CTR\_WIDTH}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga7cd20f7ef8ce87cf0f034c57f7c8d34c}{DL\_AES\_getCCMCounterWidth}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00590\ \{}
+\DoxyCodeLine{00591\ \ \ \ \ uint32\_t\ ccm\_ctrWidth\ =\ (AES-\/>CTRL\ \&\ AES\_CTRL\_CCML\_MASK);}
+\DoxyCodeLine{00592\ }
+\DoxyCodeLine{00593\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__AES__AM13E230X_ga3b0ad77cf39a235cc30cd256adecfb8e}{DL\_AES\_CCM\_CTR\_WIDTH}})(ccm\_ctrWidth);}
+\DoxyCodeLine{00594\ \}}
+\DoxyCodeLine{00595\ }
+\DoxyCodeLine{00609\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga802a23ccab246206adaa27330f7d1e44}{DL\_AES\_setCCMTagWidth}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga47ce324d25a59bd7680310741cf3a718}{DL\_AES\_CCM\_TAG\_WIDTH}}\ ccm\_tagWidth)}
+\DoxyCodeLine{00610\ \{}
+\DoxyCodeLine{00611\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&AES-\/>CTRL,\ (uint32\_t)ccm\_tagWidth,\ AES\_CTRL\_CCMM\_MASK);}
+\DoxyCodeLine{00612\ \}}
+\DoxyCodeLine{00613\ }
+\DoxyCodeLine{00623\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga47ce324d25a59bd7680310741cf3a718}{DL\_AES\_CCM\_TAG\_WIDTH}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gad14fcfcbeb7fa534fe17943b5fbcf81d}{DL\_AES\_getCCMTagWidth}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00624\ \{}
+\DoxyCodeLine{00625\ \ \ \ \ uint32\_t\ ccm\_tagWidth\ =\ (AES-\/>CTRL\ \&\ AES\_CTRL\_CCMM\_MASK);}
+\DoxyCodeLine{00626\ }
+\DoxyCodeLine{00627\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__AES__AM13E230X_ga47ce324d25a59bd7680310741cf3a718}{DL\_AES\_CCM\_TAG\_WIDTH}})(ccm\_tagWidth);}
+\DoxyCodeLine{00628\ \}}
+\DoxyCodeLine{00629\ }
+\DoxyCodeLine{00647\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga5e718d9395b4ed772abdabeb8e4bd0bd}{DL\_AES\_haltOperationAndGenerateDigest}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00648\ \{}
+\DoxyCodeLine{00649\ \ \ \ \ AES-\/>CTRL\ |=\ AES\_CTRL\_GET\_DIGEST\_ENABLE;}
+\DoxyCodeLine{00650\ \}}
+\DoxyCodeLine{00651\ }
+\DoxyCodeLine{00667\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga8d92cd6f6c71fcfb466e829b9cc9bd95}{DL\_AES\_resumeAADPhase}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga89e78b47fd13a364fe4f77ce73dd5998}{DL\_AES\_MODE}}\ mode)}
+\DoxyCodeLine{00668\ \{}
+\DoxyCodeLine{00669\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&AES-\/>CTRL,\ (((uint32\_t)mode)\ |\ ((uint32\_t)AES\_CTRL\_OFB\_GCM\_CCM\_CONT\_GCM\_CCM\_CONTINUE)),}
+\DoxyCodeLine{00670\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (\mbox{\hyperlink{group__DL__AES__AM13E230X_ga15e94f3f4beb485a16c5ff89eb8c7349}{DL\_AES\_MODE\_MASK}}\ |\ AES\_CTRL\_OFB\_GCM\_CCM\_CONT\_MASK));}
+\DoxyCodeLine{00671\ \}}
+\DoxyCodeLine{00672\ }
+\DoxyCodeLine{00689\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gaaf7699bf8778f198ccfec800b4bd10bc}{DL\_AES\_resumeDataPhase}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga89e78b47fd13a364fe4f77ce73dd5998}{DL\_AES\_MODE}}\ mode)}
+\DoxyCodeLine{00690\ \{}
+\DoxyCodeLine{00691\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E230X_ga37cb77ac2e81fdb12f6a95ad02cbb0e4}{DL\_Common\_updateReg}}(\&AES-\/>CTRL,\ ((uint32\_t)mode\ |\ AES\_CTRL\_GCM\_CONT\_ENABLE),}
+\DoxyCodeLine{00692\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((uint32\_t)\mbox{\hyperlink{group__DL__AES__AM13E230X_ga15e94f3f4beb485a16c5ff89eb8c7349}{DL\_AES\_MODE\_MASK}}\ |\ AES\_CTRL\_GCM\_CONT\_MASK));}
+\DoxyCodeLine{00693\ \}}
+\DoxyCodeLine{00694\ }
+\DoxyCodeLine{00712\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga6e26da6264b4d4497600a88bce4f6441}{DL\_AES\_enableSavedOutputContext}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00713\ \{}
+\DoxyCodeLine{00714\ \ \ \ \ AES-\/>CTRL\ |=\ AES\_CTRL\_SAVE\_CNTXT\_ENABLE;}
+\DoxyCodeLine{00715\ \}}
+\DoxyCodeLine{00716\ }
+\DoxyCodeLine{00733\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga9fd1907d2e13baba7218ad2fa24dad2e}{DL\_AES\_disableSavedOutputContext}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00734\ \{}
+\DoxyCodeLine{00735\ \ \ \ \ AES-\/>CTRL\ \&=\ \string~(AES\_CTRL\_SAVE\_CNTXT\_ENABLE);}
+\DoxyCodeLine{00736\ \}}
+\DoxyCodeLine{00737\ }
+\DoxyCodeLine{00748\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga2f490efe685da9f6ed4c85a6ac4e7f31}{DL\_AES\_isSavedOutputContextEnabled}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00749\ \{}
+\DoxyCodeLine{00750\ \ \ \ \ \textcolor{keywordflow}{return}\ ((AES-\/>CTRL\ \&\ AES\_CTRL\_SAVE\_CNTXT\_MASK)\ ==\ AES\_CTRL\_SAVE\_CNTXT\_ENABLE);}
+\DoxyCodeLine{00751\ \}}
+\DoxyCodeLine{00752\ }
+\DoxyCodeLine{00767\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga841d809ed8b2382eae9b65b7222b6426}{DL\_AES\_isSavedOutputContextReady}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00768\ \{}
+\DoxyCodeLine{00769\ \ \ \ \ \textcolor{keywordflow}{return}\ ((AES-\/>CTRL\ \&\ AES\_CTRL\_SAVED\_CNTXT\_RDY\_MASK)\ ==\ AES\_CTRL\_SAVED\_CNTXT\_RDY\_READY);}
+\DoxyCodeLine{00770\ \}}
+\DoxyCodeLine{00771\ }
+\DoxyCodeLine{00788\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga61016bdaba6f5bbd1952d03a33fc2ea5}{DL\_AES\_isInputContextWriteable}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00789\ \{}
+\DoxyCodeLine{00790\ \ \ \ \ \textcolor{keywordflow}{return}\ ((AES-\/>CTRL\ \&\ AES\_CTRL\_CNTXT\_RDY\_MASK)\ ==\ AES\_CTRL\_CNTXT\_RDY\_READY);}
+\DoxyCodeLine{00791\ \}}
+\DoxyCodeLine{00792\ }
+\DoxyCodeLine{00819\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae6257ef47bec11402f97a1ffe77c6f7d}{DL\_AES\_setLowerCryptoLength}}(AES\_Regs\ *AES,\ uint32\_t\ lowerLength)}
+\DoxyCodeLine{00820\ \{}
+\DoxyCodeLine{00821\ \ \ \ \ AES-\/>C\_LENGTH\_0\ =\ lowerLength;}
+\DoxyCodeLine{00822\ \}}
+\DoxyCodeLine{00823\ }
+\DoxyCodeLine{00841\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga5fdb30a294241ccab85af85cd1f1f845}{DL\_AES\_setUpperCryptoLength}}(AES\_Regs\ *AES,\ uint32\_t\ upperLength)}
+\DoxyCodeLine{00842\ \{}
+\DoxyCodeLine{00843\ \ \ \ \ AES-\/>C\_LENGTH\_1\ =\ upperLength\ \&\ 0x1FFFFFFFU;}
+\DoxyCodeLine{00844\ \}}
+\DoxyCodeLine{00845\ }
+\DoxyCodeLine{00861\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga1692c2aa782460efb3c3a76887df116d}{DL\_AES\_setAADLength}}(AES\_Regs\ *AES,\ uint32\_t\ aadLength)}
+\DoxyCodeLine{00862\ \{}
+\DoxyCodeLine{00863\ \ \ \ \ AES-\/>AAD\_LENGTH\ =\ aadLength;}
+\DoxyCodeLine{00864\ \}}
+\DoxyCodeLine{00865\ }
+\DoxyCodeLine{00876\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae44245f533a28ab13ca1c2115faaf31a}{DL\_AES\_enableDMAOperation}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00877\ \{}
+\DoxyCodeLine{00878\ \ \ \ \ AES-\/>DMA\_HS\ =\ (AES\_DMA\_HS\_DMA\_DATA\_ACK\_DMA\_ENABLE);}
+\DoxyCodeLine{00879\ \}}
+\DoxyCodeLine{00880\ }
+\DoxyCodeLine{00889\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga9c9042889198fdfe7c5a16b5bbed2371}{DL\_AES\_disableDMAOperation}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00890\ \{}
+\DoxyCodeLine{00891\ \ \ \ \ AES-\/>DMA\_HS\ =\ (AES\_DMA\_HS\_DMA\_DATA\_ACK\_DMA\_DISABLE);}
+\DoxyCodeLine{00892\ \}}
+\DoxyCodeLine{00893\ }
+\DoxyCodeLine{00902\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga6d46b295c3cd2dba20752a10f4c48e09}{DL\_AES\_isDMAOperationEnabled}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00903\ \{}
+\DoxyCodeLine{00904\ \ \ \ \ \textcolor{keywordflow}{return}\ ((AES-\/>DMA\_HS\ \&\ AES\_DMA\_HS\_DMA\_DATA\_ACK\_MASK)\ ==\ AES\_DMA\_HS\_DMA\_DATA\_ACK\_DMA\_ENABLE);}
+\DoxyCodeLine{00905\ \}}
+\DoxyCodeLine{00906\ }
+\DoxyCodeLine{00918\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gab2b67388002128fa0288afd544bd7b17}{DL\_AES\_isUserKeyWriteEnabled}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{00919\ \{}
+\DoxyCodeLine{00920\ \ \ \ \ \textcolor{keywordflow}{return}\ ((AES-\/>STATUS\ \&\ AES\_STATUS\_KEYWR\_MASK)\ ==\ AES\_STATUS\_KEYWR\_ENABLED);}
+\DoxyCodeLine{00921\ \}}
+\DoxyCodeLine{00922\ }
+\DoxyCodeLine{00938\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae869549f9e2426cca490799b05465266}{DL\_AES\_STATUS}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gada399a21e638368bbc650f3df8cbcf82}{DL\_AES\_setKey}}(AES\_Regs\ *AES,\ \textcolor{keyword}{const}\ uint8\_t\ *key,\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gadacd02cb3f7c31911cc267980ba74cf3}{DL\_AES\_KEY\_SIZE}}\ keySize);}
+\DoxyCodeLine{00939\ }
+\DoxyCodeLine{00950\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gab8519787972c10a9607eddb441cf0515}{DL\_AES\_setKeyAligned}}(AES\_Regs\ *AES,\ \textcolor{keyword}{const}\ uint32\_t\ *keyAligned,\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gadacd02cb3f7c31911cc267980ba74cf3}{DL\_AES\_KEY\_SIZE}}\ keySize);}
+\DoxyCodeLine{00951\ }
+\DoxyCodeLine{00969\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae869549f9e2426cca490799b05465266}{DL\_AES\_STATUS}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gaced75723acbc2afac635dddced507e36}{DL\_AES\_setGCMHashKey}}(AES\_Regs\ *AES,\ \textcolor{keyword}{const}\ uint8\_t\ *hashKey);}
+\DoxyCodeLine{00970\ }
+\DoxyCodeLine{00984\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae7c8ccf1aa41823109e18b2fd39ff9cd}{DL\_AES\_setGCMHashKeyAligned}}(AES\_Regs\ *AES,\ \textcolor{keyword}{const}\ uint32\_t\ *hashKeyAligned);}
+\DoxyCodeLine{00985\ }
+\DoxyCodeLine{01003\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae869549f9e2426cca490799b05465266}{DL\_AES\_STATUS}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gaf0e602d44997462154ade60a412bce9d}{DL\_AES\_setSecondKey}}(AES\_Regs\ *AES,\ \textcolor{keyword}{const}\ uint8\_t\ *secondKey);}
+\DoxyCodeLine{01004\ }
+\DoxyCodeLine{01018\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gaac8993ec945cedc36e041def8915904b}{DL\_AES\_setSecondKeyAligned}}(AES\_Regs\ *AES,\ \textcolor{keyword}{const}\ uint32\_t\ *secondKeyAligned);}
+\DoxyCodeLine{01019\ }
+\DoxyCodeLine{01037\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae869549f9e2426cca490799b05465266}{DL\_AES\_STATUS}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gac3dbc32b48c5f99977e505371f18306c}{DL\_AES\_setThirdKey}}(AES\_Regs\ *AES,\ \textcolor{keyword}{const}\ uint8\_t\ *thirdKey);}
+\DoxyCodeLine{01038\ }
+\DoxyCodeLine{01052\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga80d44255cced7e08c8eccfb2fd78b967}{DL\_AES\_setThirdKeyAligned}}(AES\_Regs\ *AES,\ \textcolor{keyword}{const}\ uint32\_t\ *thirdKeyAligned);}
+\DoxyCodeLine{01053\ }
+\DoxyCodeLine{01073\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae869549f9e2426cca490799b05465266}{DL\_AES\_STATUS}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga3f71813e40658f1d484530e0dca3ea51}{DL\_AES\_loadIntermediateTAG}}(AES\_Regs\ *AES,\ \textcolor{keyword}{const}\ uint8\_t\ *tag);}
+\DoxyCodeLine{01074\ }
+\DoxyCodeLine{01089\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gacab43f5f0b1178bb8edc07f472a47076}{DL\_AES\_loadIntermediateTAGAligned}}(AES\_Regs\ *AES,\ \textcolor{keyword}{const}\ uint32\_t\ *tagAligned);}
+\DoxyCodeLine{01090\ }
+\DoxyCodeLine{01115\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae869549f9e2426cca490799b05465266}{DL\_AES\_STATUS}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga11d2d2b281e022d21a9bf369efc6d252}{DL\_AES\_loadInitializationVector}}(AES\_Regs\ *AES,\ uint8\_t\ *iv);}
+\DoxyCodeLine{01116\ }
+\DoxyCodeLine{01135\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga205e5459fbea5cfe07c0c694a45a55f7}{DL\_AES\_loadInitializationVectorAligned}}(AES\_Regs\ *AES,\ uint32\_t\ *ivAligned);}
+\DoxyCodeLine{01136\ }
+\DoxyCodeLine{01155\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae869549f9e2426cca490799b05465266}{DL\_AES\_STATUS}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga49a9cd00ae33041db74082cc0fe48857}{DL\_AES\_readInitializationVector}}(AES\_Regs\ *AES,\ uint8\_t\ *iv);}
+\DoxyCodeLine{01156\ }
+\DoxyCodeLine{01170\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga3c7fd6f0b27930cd2e4bf0067b166006}{DL\_AES\_readInitializationVectorAligned}}(AES\_Regs\ *AES,\ uint32\_t\ *ivAligned);}
+\DoxyCodeLine{01171\ }
+\DoxyCodeLine{01220\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga2816f6d193737da653a5a77972c845e9}{DL\_AES\_loadCCMNonceAndCounter}}(AES\_Regs\ *AES,\ uint8\_t\ *nonce,\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga3b0ad77cf39a235cc30cd256adecfb8e}{DL\_AES\_CCM\_CTR\_WIDTH}}\ ctrWidth);}
+\DoxyCodeLine{01221\ }
+\DoxyCodeLine{01247\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae869549f9e2426cca490799b05465266}{DL\_AES\_STATUS}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga9159060f35fe88d39548ef8bb868c73f}{DL\_AES\_loadInputData}}(AES\_Regs\ *AES,\ uint8\_t\ *data);}
+\DoxyCodeLine{01248\ }
+\DoxyCodeLine{01268\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae9fc1f71d5739fb1f22664500131aa49}{DL\_AES\_loadInputDataAligned}}(AES\_Regs\ *AES,\ uint32\_t\ *dataAligned);}
+\DoxyCodeLine{01269\ }
+\DoxyCodeLine{01292\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae869549f9e2426cca490799b05465266}{DL\_AES\_STATUS}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga02b2ae1ad534b57f3cea86f6632149c9}{DL\_AES\_readOutputData}}(AES\_Regs\ *AES,\ uint8\_t\ *data);}
+\DoxyCodeLine{01293\ }
+\DoxyCodeLine{01311\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gad31f103a64ec999129c8d384b85aa5db}{DL\_AES\_readOutputDataAligned}}(AES\_Regs\ *AES,\ uint32\_t\ *dataAligned);}
+\DoxyCodeLine{01312\ }
+\DoxyCodeLine{01334\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae869549f9e2426cca490799b05465266}{DL\_AES\_STATUS}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gad4035e0634da1ffd3101760a3b0d73ca}{DL\_AES\_readTAG}}(AES\_Regs\ *AES,\ uint8\_t\ *tag);}
+\DoxyCodeLine{01335\ }
+\DoxyCodeLine{01350\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae3b758c5de6bdef7f14b40aac48bd306}{DL\_AES\_readTAGAligned}}(AES\_Regs\ *AES,\ uint32\_t\ *tagAligned);}
+\DoxyCodeLine{01351\ }
+\DoxyCodeLine{01362\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga0bf890d4e5e828fa95b31caccc5ef702}{DL\_AES\_forceInputDataAvailable}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01363\ \{}
+\DoxyCodeLine{01364\ \ \ \ \ AES-\/>FORCE\_IN\_AV\ =\ 0x0123CAFE;}
+\DoxyCodeLine{01365\ \}}
+\DoxyCodeLine{01366\ }
+\DoxyCodeLine{01377\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gacd8c326fe0309f9dc8ac1cd13aa5646f}{DL\_AES\_setCCMAlignWord}}(AES\_Regs\ *AES,\ uint32\_t\ alignWord)}
+\DoxyCodeLine{01378\ \{}
+\DoxyCodeLine{01379\ \ \ \ \ AES-\/>CCM\_ALN\_WRD\ =\ alignWord;}
+\DoxyCodeLine{01380\ \}}
+\DoxyCodeLine{01381\ }
+\DoxyCodeLine{01392\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga67b68ae5be92bb11136d137366fdff63}{DL\_AES\_getCCMAlignWord}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01393\ \{}
+\DoxyCodeLine{01394\ \ \ \ \ \textcolor{keywordflow}{return}\ (AES-\/>CCM\_ALN\_WRD);}
+\DoxyCodeLine{01395\ \}}
+\DoxyCodeLine{01396\ }
+\DoxyCodeLine{01413\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga3b5c523c6ce5ac10e8976a421c34fa3c}{DL\_AES\_setLowerBlockCount}}(AES\_Regs\ *AES,\ uint32\_t\ lowerBlockCount)}
+\DoxyCodeLine{01414\ \{}
+\DoxyCodeLine{01415\ \ \ \ \ AES-\/>BLK\_CNT0\ =\ lowerBlockCount;}
+\DoxyCodeLine{01416\ \}}
+\DoxyCodeLine{01417\ }
+\DoxyCodeLine{01432\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gad8ba9c90233f89276769a6410616e116}{DL\_AES\_getLowerBlockCount}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01433\ \{}
+\DoxyCodeLine{01434\ \ \ \ \ \textcolor{keywordflow}{return}\ AES-\/>BLK\_CNT0;}
+\DoxyCodeLine{01435\ \}}
+\DoxyCodeLine{01436\ }
+\DoxyCodeLine{01453\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga96d903afb1d1fb390d6321f79d22161c}{DL\_AES\_setUpperBlockCount}}(AES\_Regs\ *AES,\ uint32\_t\ upperBlockCount)}
+\DoxyCodeLine{01454\ \{}
+\DoxyCodeLine{01455\ \ \ \ \ AES-\/>BLK\_CNT1\ =\ (upperBlockCount\ \&\ 0x01FFFFFFU);}
+\DoxyCodeLine{01456\ \}}
+\DoxyCodeLine{01457\ }
+\DoxyCodeLine{01472\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gab068b81878a651820382829449e9016c}{DL\_AES\_getUpperBlockCount}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01473\ \{}
+\DoxyCodeLine{01474\ \ \ \ \ \textcolor{keywordflow}{return}\ (AES-\/>BLK\_CNT1\ \&\ 0x01FFFFFFU);}
+\DoxyCodeLine{01475\ \}}
+\DoxyCodeLine{01476\ }
+\DoxyCodeLine{01484\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga6422f1ed34da70258065476c011f3d03}{DL\_AES\_enableInterrupt}}(AES\_Regs\ *AES,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{01485\ \{}
+\DoxyCodeLine{01486\ \ \ \ \ AES-\/>INT\_EVENT0.IMASK\ |=\ interruptMask;}
+\DoxyCodeLine{01487\ \}}
+\DoxyCodeLine{01488\ }
+\DoxyCodeLine{01497\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gaa101015558a3cdf979665fb8cb79ee99}{DL\_AES\_disableInterrupt}}(AES\_Regs\ *AES,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{01498\ \{}
+\DoxyCodeLine{01499\ \ \ \ \ AES-\/>INT\_EVENT0.IMASK\ \&=\ \string~(interruptMask);}
+\DoxyCodeLine{01500\ \}}
+\DoxyCodeLine{01501\ }
+\DoxyCodeLine{01514\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga75b4fd74c5d661b51c1deb9fd5354664}{DL\_AES\_getEnabledInterrupts}}(AES\_Regs\ *AES,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{01515\ \{}
+\DoxyCodeLine{01516\ \ \ \ \ \textcolor{keywordflow}{return}\ (AES-\/>INT\_EVENT0.IMASK\ \&\ interruptMask);}
+\DoxyCodeLine{01517\ \}}
+\DoxyCodeLine{01518\ }
+\DoxyCodeLine{01536\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gafb2f52b68bed14ac76d72ecf13d58ef7}{DL\_AES\_getEnabledInterruptStatus}}(AES\_Regs\ *AES,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{01537\ \{}
+\DoxyCodeLine{01538\ \ \ \ \ \textcolor{keywordflow}{return}\ (AES-\/>INT\_EVENT0.MIS\ \&\ interruptMask);}
+\DoxyCodeLine{01539\ \}}
+\DoxyCodeLine{01540\ }
+\DoxyCodeLine{01556\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga21ee67c596e70163182b1bd0d3ed5c69}{DL\_AES\_getRawInterruptStatus}}(AES\_Regs\ *AES,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{01557\ \{}
+\DoxyCodeLine{01558\ \ \ \ \ \textcolor{keywordflow}{return}\ (AES-\/>INT\_EVENT0.RIS\ \&\ interruptMask);}
+\DoxyCodeLine{01559\ \}}
+\DoxyCodeLine{01560\ }
+\DoxyCodeLine{01573\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae480dd9356286139fd73b36d9e39284a}{DL\_AES\_IIDX}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga8ac30018ac1cf914071de9ffd92fa863}{DL\_AES\_getPendingInterrupt}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01574\ \{}
+\DoxyCodeLine{01575\ \ \ \ \ \textcolor{keywordflow}{return}\ ((\mbox{\hyperlink{group__DL__AES__AM13E230X_gae480dd9356286139fd73b36d9e39284a}{DL\_AES\_IIDX}})AES-\/>INT\_EVENT0.IIDX);}
+\DoxyCodeLine{01576\ \}}
+\DoxyCodeLine{01577\ }
+\DoxyCodeLine{01586\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga41dd8b3fcd021446ee6c58c7984cc530}{DL\_AES\_clearInterruptStatus}}(AES\_Regs\ *AES,\ uint32\_t\ interruptMask)}
+\DoxyCodeLine{01587\ \{}
+\DoxyCodeLine{01588\ \ \ \ \ AES-\/>INT\_EVENT0.ICLR\ =\ interruptMask;}
+\DoxyCodeLine{01589\ \}}
+\DoxyCodeLine{01590\ }
+\DoxyCodeLine{01597\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gaa44f461151bbe712940b78cbb1f920d9}{DL\_AES\_enableDMAInputTriggerEvent}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01598\ \{}
+\DoxyCodeLine{01599\ \ \ \ \ AES-\/>INT\_EVENT1.IMASK\ |=\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga2d612f488db7d4c9cdbf6ae3aa26ecde}{DL\_AES\_EVENT\_DMA\_DATA\_INPUT\_TRIGGER}};}
+\DoxyCodeLine{01600\ \}}
+\DoxyCodeLine{01601\ }
+\DoxyCodeLine{01608\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga86f807e4546bf4256c734293198d63a5}{DL\_AES\_enableDMAOutputTriggerEvent}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01609\ \{}
+\DoxyCodeLine{01610\ \ \ \ \ AES-\/>INT\_EVENT2.IMASK\ |=\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga31f88144169b3f46f17ff8508db120f6}{DL\_AES\_EVENT\_DMA\_DATA\_OUTPUT\_TRIGGER}};}
+\DoxyCodeLine{01611\ \}}
+\DoxyCodeLine{01612\ }
+\DoxyCodeLine{01618\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga1f79e0f509d1e4ae6847f480f6c461f5}{DL\_AES\_disableDMAInputTriggerEvent}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01619\ \{}
+\DoxyCodeLine{01620\ \ \ \ \ AES-\/>INT\_EVENT1.IMASK\ \&=\ \string~(\mbox{\hyperlink{group__DL__AES__AM13E230X_ga2d612f488db7d4c9cdbf6ae3aa26ecde}{DL\_AES\_EVENT\_DMA\_DATA\_INPUT\_TRIGGER}});}
+\DoxyCodeLine{01621\ \}}
+\DoxyCodeLine{01622\ }
+\DoxyCodeLine{01628\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga0a51bcd8981eeb1ce15dd492cef638a2}{DL\_AES\_disableDMAOutputTriggerEvent}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01629\ \{}
+\DoxyCodeLine{01630\ \ \ \ \ AES-\/>INT\_EVENT2.IMASK\ \&=\ \string~(\mbox{\hyperlink{group__DL__AES__AM13E230X_ga31f88144169b3f46f17ff8508db120f6}{DL\_AES\_EVENT\_DMA\_DATA\_OUTPUT\_TRIGGER}});}
+\DoxyCodeLine{01631\ \}}
+\DoxyCodeLine{01632\ }
+\DoxyCodeLine{01644\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gab4c1e0082437768d8eb9aeebf065ce51}{DL\_AES\_getEnabledDMAInputTriggerEvent}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01645\ \{}
+\DoxyCodeLine{01646\ \ \ \ \ \textcolor{keywordflow}{return}\ (AES-\/>INT\_EVENT1.IMASK\ \&\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga2d612f488db7d4c9cdbf6ae3aa26ecde}{DL\_AES\_EVENT\_DMA\_DATA\_INPUT\_TRIGGER}});}
+\DoxyCodeLine{01647\ \}}
+\DoxyCodeLine{01648\ }
+\DoxyCodeLine{01660\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gacf5d819a3fe293eaf573ebe7f793f53a}{DL\_AES\_getEnabledDMAOutputTriggerEvent}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01661\ \{}
+\DoxyCodeLine{01662\ \ \ \ \ \textcolor{keywordflow}{return}\ (AES-\/>INT\_EVENT2.IMASK\ \&\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga31f88144169b3f46f17ff8508db120f6}{DL\_AES\_EVENT\_DMA\_DATA\_OUTPUT\_TRIGGER}});}
+\DoxyCodeLine{01663\ \}}
+\DoxyCodeLine{01664\ }
+\DoxyCodeLine{01680\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga7f5622e8efb7f9064011386ae703b06a}{DL\_AES\_getEnabledDMAInputTriggerEventStatus}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01681\ \{}
+\DoxyCodeLine{01682\ \ \ \ \ \textcolor{keywordflow}{return}\ (AES-\/>INT\_EVENT1.MIS\ \&\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga2d612f488db7d4c9cdbf6ae3aa26ecde}{DL\_AES\_EVENT\_DMA\_DATA\_INPUT\_TRIGGER}});}
+\DoxyCodeLine{01683\ \}}
+\DoxyCodeLine{01684\ }
+\DoxyCodeLine{01700\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gaca8d7de447bd0fc9628347ab8be4cbcc}{DL\_AES\_getEnabledDMAOutputTriggerEventStatus}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01701\ \{}
+\DoxyCodeLine{01702\ \ \ \ \ \textcolor{keywordflow}{return}\ (AES-\/>INT\_EVENT2.MIS\ \&\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga31f88144169b3f46f17ff8508db120f6}{DL\_AES\_EVENT\_DMA\_DATA\_OUTPUT\_TRIGGER}});}
+\DoxyCodeLine{01703\ \}}
+\DoxyCodeLine{01704\ }
+\DoxyCodeLine{01719\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gafb81a8760a34077bf4bb2b6f08cf41da}{DL\_AES\_getRawDMAInputTriggerEventStatus}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01720\ \{}
+\DoxyCodeLine{01721\ \ \ \ \ \textcolor{keywordflow}{return}\ (AES-\/>INT\_EVENT1.RIS\ \&\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga2d612f488db7d4c9cdbf6ae3aa26ecde}{DL\_AES\_EVENT\_DMA\_DATA\_INPUT\_TRIGGER}});}
+\DoxyCodeLine{01722\ \}}
+\DoxyCodeLine{01723\ }
+\DoxyCodeLine{01738\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga1e3d5bdfd65f10fee1a647a792dcbede}{DL\_AES\_getRawDMAOutputTriggerEventStatus}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01739\ \{}
+\DoxyCodeLine{01740\ \ \ \ \ \textcolor{keywordflow}{return}\ (AES-\/>INT\_EVENT2.RIS\ \&\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga31f88144169b3f46f17ff8508db120f6}{DL\_AES\_EVENT\_DMA\_DATA\_OUTPUT\_TRIGGER}});}
+\DoxyCodeLine{01741\ \}}
+\DoxyCodeLine{01742\ }
+\DoxyCodeLine{01753\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae480dd9356286139fd73b36d9e39284a}{DL\_AES\_IIDX}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gaf063cf3f0c3671c3d2e663e5fcf53546}{DL\_AES\_getPendingDMAInputTriggerEvent}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01754\ \{}
+\DoxyCodeLine{01755\ \ \ \ \ uint32\_t\ eventIIDX\ =\ AES-\/>INT\_EVENT1.IIDX;}
+\DoxyCodeLine{01756\ }
+\DoxyCodeLine{01757\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__AES__AM13E230X_gae480dd9356286139fd73b36d9e39284a}{DL\_AES\_IIDX}})eventIIDX;}
+\DoxyCodeLine{01758\ \}}
+\DoxyCodeLine{01759\ }
+\DoxyCodeLine{01770\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gae480dd9356286139fd73b36d9e39284a}{DL\_AES\_IIDX}}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga41fc3284a6c74b0b68e8d5c4287b1d69}{DL\_AES\_getPendingDMAOutputTriggerEvent}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01771\ \{}
+\DoxyCodeLine{01772\ \ \ \ \ uint32\_t\ eventIIDX\ =\ AES-\/>INT\_EVENT2.IIDX;}
+\DoxyCodeLine{01773\ }
+\DoxyCodeLine{01774\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__AES__AM13E230X_gae480dd9356286139fd73b36d9e39284a}{DL\_AES\_IIDX}})(eventIIDX);}
+\DoxyCodeLine{01775\ \}}
+\DoxyCodeLine{01776\ }
+\DoxyCodeLine{01782\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gadcdfef3dbecc692fdb6b47a67b9553e0}{DL\_AES\_clearDMAInputTriggerEventStatus}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01783\ \{}
+\DoxyCodeLine{01784\ \ \ \ \ AES-\/>INT\_EVENT1.ICLR\ =\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga2d612f488db7d4c9cdbf6ae3aa26ecde}{DL\_AES\_EVENT\_DMA\_DATA\_INPUT\_TRIGGER}};}
+\DoxyCodeLine{01785\ \}}
+\DoxyCodeLine{01786\ }
+\DoxyCodeLine{01792\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga0fef09156d840fee6c28ec3cbb49cc93}{DL\_AES\_clearDMAOutputTriggerEventStatus}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01793\ \{}
+\DoxyCodeLine{01794\ \ \ \ \ AES-\/>INT\_EVENT2.ICLR\ =\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga31f88144169b3f46f17ff8508db120f6}{DL\_AES\_EVENT\_DMA\_DATA\_OUTPUT\_TRIGGER}};}
+\DoxyCodeLine{01795\ \}}
+\DoxyCodeLine{01796\ }
+\DoxyCodeLine{01813\ \_\_STATIC\_INLINE\ uintptr\_t\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gaf0cd4e7cd5bdbea4a1e7ce346771161c}{DL\_AES\_getDATAINAddr}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01814\ \{}
+\DoxyCodeLine{01815\ \ \ \ \ \textcolor{keywordflow}{return}\ ((uintptr\_t)\&AES-\/>DATA0);}
+\DoxyCodeLine{01816\ \}}
+\DoxyCodeLine{01817\ }
+\DoxyCodeLine{01834\ \_\_STATIC\_INLINE\ uintptr\_t\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga5465f0e107d371085a19c2b68d199dca}{DL\_AES\_getDATAOUTAddr}}(AES\_Regs\ *AES)}
+\DoxyCodeLine{01835\ \{}
+\DoxyCodeLine{01836\ \ \ \ \ \textcolor{keywordflow}{return}\ ((uintptr\_t)\&AES-\/>DATA0);}
+\DoxyCodeLine{01837\ \}}
+\DoxyCodeLine{01838\ }
+\DoxyCodeLine{01854\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga82fcaba7d2a4105bd9865c68dacd23bd}{DL\_AES\_initECB}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{structDL__AES__Config}{DL\_AES\_Config}}\ *config);}
+\DoxyCodeLine{01855\ }
+\DoxyCodeLine{01872\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga8dd8ff2083a956c4723cdd17fa427b48}{DL\_AES\_initCBC}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{structDL__AES__Config}{DL\_AES\_Config}}\ *config);}
+\DoxyCodeLine{01873\ }
+\DoxyCodeLine{01890\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga340a5dca73ead5cc2a45277503d5ea65}{DL\_AES\_initCFB}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{structDL__AES__Config}{DL\_AES\_Config}}\ *config);}
+\DoxyCodeLine{01891\ }
+\DoxyCodeLine{01908\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga205a96d15e838ff6119578eefce8908c}{DL\_AES\_initOFB}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{structDL__AES__Config}{DL\_AES\_Config}}\ *config);}
+\DoxyCodeLine{01909\ }
+\DoxyCodeLine{01927\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gaaf26c9a281a2b3f7ca2a63a2aba71dff}{DL\_AES\_initCTR}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{structDL__AES__Config}{DL\_AES\_Config}}\ *config);}
+\DoxyCodeLine{01928\ }
+\DoxyCodeLine{01946\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga8e7ba536893182ea3a5afc679fad2a16}{DL\_AES\_initICM}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{structDL__AES__Config}{DL\_AES\_Config}}\ *config);}
+\DoxyCodeLine{01947\ }
+\DoxyCodeLine{01970\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gaa9fb167c17f2a4dbfabc27c30723b55f}{DL\_AES\_initCMAC}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{structDL__AES__Config}{DL\_AES\_Config}}\ *config);}
+\DoxyCodeLine{01971\ }
+\DoxyCodeLine{01989\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gaf5761c21b65f8de35a41bd06987a4a68}{DL\_AES\_initCBCMAC}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{structDL__AES__Config}{DL\_AES\_Config}}\ *config);}
+\DoxyCodeLine{01990\ }
+\DoxyCodeLine{02015\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_gaee7eb3b2c3f048ac680ab5fba1f5f1f6}{DL\_AES\_initGCM}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{structDL__AES__Config}{DL\_AES\_Config}}\ *config);}
+\DoxyCodeLine{02016\ }
+\DoxyCodeLine{02038\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__AES__AM13E230X_ga5382eb41f17461faecac25e52c452067}{DL\_AES\_initCCM}}(AES\_Regs\ *AES,\ \mbox{\hyperlink{structDL__AES__Config}{DL\_AES\_Config}}\ *config);}
+\DoxyCodeLine{02039\ }
+\DoxyCodeLine{02040\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{02041\ \}}
+\DoxyCodeLine{02042\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{02043\ }
+\DoxyCodeLine{02044\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DL\_AES\_H\ */}\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

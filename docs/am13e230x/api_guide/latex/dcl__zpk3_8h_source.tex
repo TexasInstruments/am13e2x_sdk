@@ -1,0 +1,139 @@
+\doxysection{dcl\+\_\+zpk3.\+h}
+\hypertarget{dcl__zpk3_8h_source}{}\label{dcl__zpk3_8h_source}\index{dcl\_zpk3.h@{dcl\_zpk3.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ \ Copyright\ (C)\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ \ All\ rights\ reserved\ not\ granted\ herein.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ \ Limited\ License.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ \ Texas\ Instruments\ Incorporated\ grants\ a\ world-\/wide,\ royalty-\/free,}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ \ non-\/exclusive\ license\ under\ copyrights\ and\ patents\ it\ now\ or\ hereafter}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ \ owns\ or\ controls\ to\ make,\ have\ made,\ use,\ import,\ offer\ to\ sell\ and\ sell\ ("{}Utilize"{})}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ \ this\ software\ subject\ to\ the\ terms\ herein.\ \ With\ respect\ to\ the\ foregoing\ patent}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ \ license,\ such\ license\ is\ granted\ \ solely\ to\ the\ extent\ that\ any\ such\ patent\ is\ necessary}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ \ to\ Utilize\ the\ software\ alone.\ \ The\ patent\ license\ shall\ not\ apply\ to\ any\ combinations\ which}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ \ include\ this\ software,\ other\ than\ combinations\ with\ devices\ manufactured\ by\ or\ for\ TI\ ("{}TI\ Devices"{}).}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ \ No\ hardware\ patent\ is\ licensed\ hereunder.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ Redistributions\ must\ preserve\ existing\ copyright\ notices\ and\ reproduce\ this\ license\ (including\ the}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ \ above\ copyright\ notice\ and\ the\ disclaimer\ and\ (if\ applicable)\ source\ code\ license\ limitations\ below)}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ \ in\ the\ documentation\ and/or\ other\ materials\ provided\ with\ the\ distribution}}
+\DoxyCodeLine{00019\ \textcolor{comment}{}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ Redistribution\ and\ use\ in\ binary\ form,\ without\ modification,\ are\ permitted\ provided\ that\ the\ following}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ \ conditions\ are\ met:}}
+\DoxyCodeLine{00022\ \textcolor{comment}{}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ \ \ \ -\/\ No\ reverse\ engineering,\ decompilation,\ or\ disassembly\ of\ this\ software\ is\ permitted\ with\ respect\ to\ any}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ \ \ \ \ \ \ software\ provided\ in\ binary\ form.}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ \ \ \ -\/\ Any\ redistribution\ and\ use\ are\ licensed\ by\ TI\ for\ use\ only\ with\ TI\ Devices.}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ \ \ \ -\/\ Nothing\ shall\ obligate\ TI\ to\ provide\ you\ with\ source\ code\ for\ the\ software\ licensed\ and\ provided\ to\ you\ in}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ object\ code.}}
+\DoxyCodeLine{00028\ \textcolor{comment}{}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ \ If\ software\ source\ code\ is\ provided\ to\ you,\ modification\ and\ redistribution\ of\ the\ source\ code\ are\ permitted}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ \ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ \ \ \ -\/\ any\ redistribution\ and\ use\ of\ the\ source\ code,\ including\ any\ resulting\ derivative\ works,\ are\ licensed\ by}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ *\ \ \ \ \ \ TI\ for\ use\ only\ with\ TI\ Devices.}}
+\DoxyCodeLine{00034\ \textcolor{comment}{\ *\ \ \ \ -\/\ any\ redistribution\ and\ use\ of\ any\ object\ code\ compiled\ from\ the\ source\ code\ and\ any\ resulting\ derivative}}
+\DoxyCodeLine{00035\ \textcolor{comment}{\ *\ \ \ \ \ \ works,\ are\ licensed\ by\ TI\ for\ use\ only\ with\ TI\ Devices.}}
+\DoxyCodeLine{00036\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00037\ \textcolor{comment}{\ *\ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of\ its\ suppliers\ may\ be\ used\ to\ endorse\ or}}
+\DoxyCodeLine{00038\ \textcolor{comment}{\ *\ \ promote\ products\ derived\ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00039\ \textcolor{comment}{}}
+\DoxyCodeLine{00040\ \textcolor{comment}{\ *\ \ DISCLAIMER.}}
+\DoxyCodeLine{00041\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00042\ \textcolor{comment}{\ *\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ TI\ AND\ TI'S\ LICENSORS\ "{}AS\ IS"{}\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,}}
+\DoxyCodeLine{00043\ \textcolor{comment}{\ *\ \ BUT\ NOT\ LIMITED\ TO,\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE\ ARE}}
+\DoxyCodeLine{00044\ \textcolor{comment}{\ DISCLAIMED.\ *\ \ IN\ NO\ EVENT\ SHALL\ TI\ AND\ TI'S\ LICENSORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,}}
+\DoxyCodeLine{00045\ \textcolor{comment}{\ EXEMPLARY,\ OR\ *\ \ \ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR}}
+\DoxyCodeLine{00046\ \textcolor{comment}{\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ *\ OR\ PROFITS;\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,}}
+\DoxyCodeLine{00047\ \textcolor{comment}{\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ *\ \ \ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF}}
+\DoxyCodeLine{00048\ \textcolor{comment}{\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE\ *\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00049\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#ifndef\ \_DCL\_ZPK3\_H\_}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#define\ \_DCL\_ZPK3\_H\_}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00054\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#include\ <complex.h>}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \textcolor{comment}{//-\/-\/-\/\ ZPK3\ structure\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00078\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }dcl\_zpk3}
+\DoxyCodeLine{00079\ \{}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{float}\ complex\ \mbox{\hyperlink{structDCL__ZPK3_ae0020bfa24dcb78fe265e52ff8bd36f6}{z1}};\ \ }
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{float}\ complex\ \mbox{\hyperlink{structDCL__ZPK3_a202c055a8c44fd5b34771789a6721730}{z2}};\ \ }
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordtype}{float}\ complex\ \mbox{\hyperlink{structDCL__ZPK3_a134df3ca37bc745ee16efa59a02851de}{z3}};\ \ }
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keywordtype}{float}\ complex\ \mbox{\hyperlink{structDCL__ZPK3_af4f1f8892327734e27cd922360d77a3e}{p1}};\ \ }
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{float}\ complex\ \mbox{\hyperlink{structDCL__ZPK3_a430fb84969798a00a6046d3e68143cc6}{p2}};\ \ }
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordtype}{float}\ complex\ \mbox{\hyperlink{structDCL__ZPK3_ab767e86531a7983e1014b9c14bca06a7}{p3}};\ \ }
+\DoxyCodeLine{00086\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \ \ \ \ \mbox{\hyperlink{structDCL__ZPK3_a137d38b78e29fe77c3e5ff41fcfae642}{K}};\ \ \ }
+\DoxyCodeLine{00087\ \}\ \mbox{\hyperlink{structDCL__ZPK3}{DCL\_ZPK3}};}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#define\ ZPK3\_DEFAULTS\ \(\backslash\)}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\ \ \ \ \{0.0f\ +\ 0.0f\ *\ I,\ 0.0f\ +\ 0.0f\ *\ I,\ 0.0f\ +\ 0.0f\ *\ I,\ 0.0f\ +\ 0.0f\ *\ I,\ 0.0f\ +\ 0.0f\ *\ I,\ 0.0f\ +\ 0.0f\ *\ I,\ 1.0f\}}}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00096\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }dcl\_zpk3f64}
+\DoxyCodeLine{00097\ \{}
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordtype}{double}\ complex\ \mbox{\hyperlink{structDCL__ZPK3F64_aaace786afc548828336d66342037f05e}{z1}};\ \ }
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keywordtype}{double}\ complex\ \mbox{\hyperlink{structDCL__ZPK3F64_a558938d8e22167d6683ba097c9ee8582}{z2}};\ \ }
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keywordtype}{double}\ complex\ \mbox{\hyperlink{structDCL__ZPK3F64_a8bc8d7fbc19737f64a9fa8b0f569153f}{z3}};\ \ }
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordtype}{double}\ complex\ \mbox{\hyperlink{structDCL__ZPK3F64_aa1c19aaf42c503ca8034d73910a110a0}{p1}};\ \ }
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordtype}{double}\ complex\ \mbox{\hyperlink{structDCL__ZPK3F64_a701bd6f864e56738df01c37930b9e52f}{p2}};\ \ }
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keywordtype}{double}\ complex\ \mbox{\hyperlink{structDCL__ZPK3F64_a382e3611d21f927ee2dfb52238fd8aa1}{p3}};\ \ }
+\DoxyCodeLine{00104\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_gac55f3ae81b5bc9053760baacf57e47f4}{float64\_t}}\ \ \ \ \ \ \mbox{\hyperlink{structDCL__ZPK3F64_a7c0f0e5a178346c6480721895489a8cc}{K}};\ \ \ }
+\DoxyCodeLine{00105\ \}\ \mbox{\hyperlink{structDCL__ZPK3F64}{DCL\_ZPK3F64}};}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#define\ ZPK3F64\_DEFAULTS\ \(\backslash\)}}
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\ \ \ \ \{0.0L\ +\ 0.0L\ *\ I,\ 0.0L\ +\ 0.0L\ *\ I,\ 0.0L\ +\ 0.0L\ *\ I,\ 0.0L\ +\ 0.0L\ *\ I,\ 0.0L\ +\ 0.0L\ *\ I,\ 0.0L\ +\ 0.0L\ *\ I,\ 1.0L\}}}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00114\ \mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\_DCL\_CODE\_ACCESS}}}
+\DoxyCodeLine{00115\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DCL__API__ZPK3_ga93cc49206aef72a206cc4ea4ac15b10f}{DCL\_isStableZpk3}}(\mbox{\hyperlink{structDCL__ZPK3}{DCL\_ZPK3}}\ *q)}
+\DoxyCodeLine{00116\ \{}
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordflow}{return}\ ((cabsf(q-\/>\mbox{\hyperlink{structDCL__ZPK3_af4f1f8892327734e27cd922360d77a3e}{p1}})\ <\ 1.0f)\ \&\&\ (cabsf(q-\/>\mbox{\hyperlink{structDCL__ZPK3_a430fb84969798a00a6046d3e68143cc6}{p2}})\ <\ 1.0f)\ \&\&\ (cabsf(q-\/>\mbox{\hyperlink{structDCL__ZPK3_ab767e86531a7983e1014b9c14bca06a7}{p3}})\ <\ 1.0f));}
+\DoxyCodeLine{00118\ \}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00122\ \mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\_DCL\_CODE\_ACCESS}}}
+\DoxyCodeLine{00123\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DCL__API__ZPK3_ga9c21b0c159b301663adc801c4526c4a5}{DCL\_isStableZpk3F64}}(\mbox{\hyperlink{structDCL__ZPK3}{DCL\_ZPK3}}\ *q)}
+\DoxyCodeLine{00124\ \{}
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{keywordflow}{return}\ ((cabs(q-\/>\mbox{\hyperlink{structDCL__ZPK3_af4f1f8892327734e27cd922360d77a3e}{p1}})\ <\ 1.0L)\ \&\&\ (cabs(q-\/>\mbox{\hyperlink{structDCL__ZPK3_a430fb84969798a00a6046d3e68143cc6}{p2}})\ <\ 1.0L)\ \&\&\ (cabs(q-\/>\mbox{\hyperlink{structDCL__ZPK3_ab767e86531a7983e1014b9c14bca06a7}{p3}})\ <\ 1.0L));}
+\DoxyCodeLine{00126\ \}}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00128\ \textcolor{comment}{//\ \ \(\backslash\)brief\ \ \ \ \ \ \ \ \ \ All\ ZPK\ functions\ exist\ in\ its\ respective\ controller\ conversion\ type}}
+\DoxyCodeLine{00129\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ All\ the\ ZPK\ conversion\ function\ prototypes\ are\ listed\ below}}
+\DoxyCodeLine{00130\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00135\ extern\ void\ DCL\_loadDF11asZPK(DCL\_DF11\ *p,\ DCL\_ZPK3\ *q);}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00141\ extern\ void\ DCL\_loadDF12asZPK(DCL\_DF12\ *p,\ DCL\_ZPK3\ *q);}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00146\ extern\ void\ DCL\_loadDF13asZPK(DCL\_DF13\ *p,\ DCL\_ZPK3\ *q);}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00152\ extern\ void\ DCL\_loadDF22asZPK(DCL\_DF22\ *p,\ DCL\_ZPK3\ *q);}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00157\ extern\ void\ DCL\_loadDF23asZPK(DCL\_DF23\ *p,\ DCL\_ZPK3\ *q);}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00164\ extern\ void\ DCL\_loadSeriesPIasZPK(DCL\_PI\ *p,\ DCL\_ZPK3\ *q);}
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00170\ extern\ void\ DCL\_loadParallelPIasZPK(DCL\_PI\ *p,\ DCL\_ZPK3\ *q);}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00176\ extern\ void\ DCL\_loadSeriesPIDasZPK(DCL\_PID\ *p,\ DCL\_ZPK3\ *q);}
+\DoxyCodeLine{00177\ }
+\DoxyCodeLine{00182\ extern\ void\ DCL\_loadParallelPIDasZPK(DCL\_PID\ *p,\ DCL\_ZPK3\ *q);}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00188\ extern\ void\ DCL\_loadSeriesPIDF64asZPK(DCL\_PIDF64\ *p,\ DCL\_ZPK3\ *q);}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00194\ extern\ void\ DCL\_loadParallelPIDF64asZPK(DCL\_PIDF64\ *p,\ DCL\_ZPK3F64\ *q);}
+\DoxyCodeLine{00195\ */}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00198\ }
+\DoxyCodeLine{00199\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00200\ \}}
+\DoxyCodeLine{00201\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ extern\ "{}C"{}}}
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00203\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ \_DCL\_ZPK3\_H\_}}
+
+\end{DoxyCode}

@@ -1,0 +1,249 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenOCD Setup for AM13E230x &mdash; AM13E230X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/ti-logo.png"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="AM13E230x BSL Toolkit - User Guide" href="bsl_toolkit_am13e230x.html" />
+    <link rel="prev" title="Tools and Utilities" href="tools_and_utilities.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            AM13E230X SDK User Guide v26.02.00
+              <img src="../../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="tools_and_utilities.html">Tools and Utilities</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="tools_and_utilities.html#overview">Overview</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">OpenOCD Setup for AM13E230x</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#installation-dependencies">Installation Dependencies</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#building-a-patched-openocd-for-am13e230x">Building a patched OpenOCD for AM13E230x</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#notes">Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#debugging-with-openocd-and-gdb">Debugging with OpenOCD and GDB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#semihosting-and-printf-output">Semihosting and Printf Output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#additional-resources">Additional Resources</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsl_toolkit_am13e230x.html">AM13E230x BSL Toolkit - User Guide</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bsl_toolkit_ftdi_am13e230x.html">AM13E230x BSL Toolkit - FTDI Setup Guide</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../doxybook2-md-files/index_groups.html">API Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">AM13E230X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="tools_and_utilities.html">Tools and Utilities</a></li>
+      <li class="breadcrumb-item active">OpenOCD Setup for AM13E230x</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="openocd-setup-for-am13e230x">
+<h1>OpenOCD Setup for AM13E230x<a class="headerlink" href="#openocd-setup-for-am13e230x" title="Link to this heading"></a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Windows is not supported at this time. Use WSL2 with the Linux instructions below.</p>
+</div>
+<section id="installation-dependencies">
+<h2>Installation Dependencies<a class="headerlink" href="#installation-dependencies" title="Link to this heading"></a></h2>
+<section id="linux">
+<h3>Linux<a class="headerlink" href="#linux" title="Link to this heading"></a></h3>
+<p>Install the required build tools and libraries:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>libusb-1.0-0-dev<span class="w"> </span>libtool<span class="w"> </span>gdb-multiarch
+</pre></div>
+</div>
+</section>
+</section>
+<section id="building-a-patched-openocd-for-am13e230x">
+<h2>Building a patched OpenOCD for AM13E230x<a class="headerlink" href="#building-a-patched-openocd-for-am13e230x" title="Link to this heading"></a></h2>
+<p>The following steps build OpenOCD with AM13E230x support on Linux:</p>
+<ul class="simple">
+<li><p>Clone the OpenOCD repository:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/openocd-org/openocd
+<span class="nb">cd</span><span class="w"> </span>openocd
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Initialize the submodules:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Apply the required AM13E230x patch:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-L<span class="w"> </span>-o<span class="w"> </span>am13e230x_support.patch<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://raw.githubusercontent.com/TexasInstruments/asm-hal_ti/refs/heads/master/am13/openocd_am13e230x_support.patch
+patch<span class="w"> </span>-p1<span class="w"> </span>&lt;<span class="w"> </span>am13e230x_support.patch
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Prepare the build system and configure OpenOCD with XDS110 support:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./bootstrap<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./configure<span class="w"> </span>--enable-internal-jimtcl<span class="w"> </span>--enable-xds110
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Build OpenOCD:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>-j<span class="k">$(</span>nproc<span class="k">)</span>
+</pre></div>
+</div>
+</section>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">--enable-internal-jimtcl</span></code> option builds the bundled Tcl interpreter.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">--enable-xds110</span></code> option adds support for the TI XDS110 debug probe.</p></li>
+<li><p>If you need to troubleshoot build dependencies, install standard autotools and development libraries for your platform.</p></li>
+</ul>
+</section>
+<section id="debugging-with-openocd-and-gdb">
+<h2>Debugging with OpenOCD and GDB<a class="headerlink" href="#debugging-with-openocd-and-gdb" title="Link to this heading"></a></h2>
+<p>Once OpenOCD is running, you can debug your application using <code class="docutils literal notranslate"><span class="pre">gdb-multiarch</span></code>:</p>
+<ul class="simple">
+<li><p>Start OpenOCD in one terminal:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>src/openocd<span class="w"> </span>-s<span class="w"> </span>tcl<span class="w"> </span>-f<span class="w"> </span>tcl/board/ti/am13e230x-launchpad.cfg
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>In another terminal, launch the debugger with your compiled ELF binary:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gdb-multiarch<span class="w"> </span>&lt;path-to-your-elf-file&gt;
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Connect to the OpenOCD debug server:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>target<span class="w"> </span>extended-remote<span class="w"> </span>:3333
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Perform typical debug operations:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>monitor<span class="w"> </span>reset<span class="w"> </span>halt
+load
+<span class="k">break</span><span class="w"> </span>main
+<span class="k">continue</span>
+</pre></div>
+</div>
+</section>
+<section id="semihosting-and-printf-output">
+<h2>Semihosting and Printf Output<a class="headerlink" href="#semihosting-and-printf-output" title="Link to this heading"></a></h2>
+<p>To enable semihosting and capture printf output on the OpenOCD terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>monitor<span class="w"> </span>arm<span class="w"> </span>semihosting<span class="w"> </span><span class="nb">enable</span>
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Semihosting for printf output works correctly with <strong>GCC-compiled binaries</strong>.</p>
+<p>If your code is compiled with <strong>TI ARM Clang</strong>, semihosting printf statements will not be captured.</p>
+</div>
+</section>
+<section id="additional-resources">
+<h2>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading"></a></h2>
+<p>For a comprehensive list of OpenOCD commands and debugging options, refer to the <a class="reference external" href="https://openocd.org/doc/html/index.html">OpenOCD documentation</a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tools_and_utilities.html" class="btn btn-neutral float-left" title="Tools and Utilities" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="bsl_toolkit_am13e230x.html" class="btn btn-neutral float-right" title="AM13E230x BSL Toolkit - User Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

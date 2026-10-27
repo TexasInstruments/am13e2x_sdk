@@ -1,0 +1,270 @@
+%%{
+/*
+ * syscfg_all_params.json.xdt
+ *
+ * Dumps full SysConfig module schema + live instance values as JSON.
+ * Mirrors the UI hierarchy: module metadata, groups, configurables with all
+ * properties (displayName, description, longDescription, options, default,
+ * range, hidden, minSelections) plus the current value from each instance.
+ *
+ * Registered in soc/am13e230x/drivers.syscfg.js.
+ *
+ * Captures:
+ *   - Singleton (static) modules  e.g. /drivers/sysctl
+ *   - Instanced modules           e.g. /drivers/adc
+ *   - Hybrid modules              e.g. /drivers/gpio  (both static + instances)
+ *   - Sub-instances               e.g. /drivers/adc/v0/adc_soc.js
+ */
+
+/* Serialize a live value from an instance to a JSON-safe primitive */
+function safeValue(val) {
+    if (val === null || val === undefined) return val;
+    if (typeof val === "function") return undefined; /* skip */
+    if (Array.isArray(val)) {
+        var out = [];
+        for (var i = 0; i < val.length; i++) {
+            var v = val[i];
+            if (typeof v === "function") continue;
+            if (typeof v === "object" && v !== null) {
+                out.push(v.$name !== undefined ? v.$name : null);
+            } else {
+                out.push(v);
+            }
+        }
+        return out;
+    }
+    if (typeof val === "object") {
+        return val.$name !== undefined ? val.$name : null;
+    }
+    return val;
+}
+
+/*
+ * Resolve a property that may be a function by calling it with inst.
+ * On exception, records the error in the errors array (keyed by label) and
+ * returns undefined so callers can omit the field rather than halt generation.
+ */
+function resolve(prop, inst, errors, label) {
+    if (typeof prop === "function") {
+        try { return prop(inst); } catch (e) {
+            if (errors && label) {
+                errors.push(label + ": " + String(e));
+            }
+            return undefined;
+        }
+    }
+    return prop;
+}
+
+/* Serialize options array to [{name, displayName?, description?}] */
+function serializeOptions(opts) {
+    if (!Array.isArray(opts)) return undefined;
+    var out = [];
+    for (var i = 0; i < opts.length; i++) {
+        var o = opts[i];
+        if (typeof o !== "object" || o === null) { out.push(o); continue; }
+        var entry = { name: o.name };
+        if (o.displayName !== undefined) entry.displayName = o.displayName;
+        if (o.description !== undefined) entry.description = o.description;
+        out.push(entry);
+    }
+    return out;
+}
+
+/*
+ * buildConfigTree(configArr, inst, errors)
+ *
+ * Recursively walk the config definition array.
+ * Groups (entries with .config sub-array) become type:"group" nodes.
+ * Leaves become type:"configurable" nodes with all schema metadata + live value.
+ * inst may be null when serializing schema without a live instance.
+ * errors is an array; any resolve() failures are pushed to it.
+ */
+function buildConfigTree(configArr, inst, errors) {
+    if (!Array.isArray(configArr)) return [];
+    var nodes = [];
+    for (var i = 0; i < configArr.length; i++) {
+        var c = configArr[i];
+        if (!c || !c.name) continue;
+
+        if (c.config) {
+            /* ---- group node ---- */
+            var group = { name: c.name, type: "group" };
+            if (c.displayName     !== undefined) group.displayName     = c.displayName;
+            if (c.description     !== undefined) group.description     = c.description;
+            if (c.longDescription !== undefined) group.longDescription = c.longDescription;
+            if (c.collapsed       !== undefined) group.collapsed       = c.collapsed;
+            group.config = buildConfigTree(c.config, inst, errors);
+            nodes.push(group);
+
+        } else {
+            /* ---- configurable leaf node ---- */
+            var entry = { name: c.name, type: "configurable" };
+
+            if (c.displayName     !== undefined) entry.displayName     = c.displayName;
+            if (c.description     !== undefined) entry.description     = c.description;
+            if (c.longDescription !== undefined) entry.longDescription = c.longDescription;
+
+            /* hidden can be a function */
+            var hiddenVal = resolve(c.hidden, inst, errors, c.name + ".hidden");
+            if (hiddenVal !== undefined) entry.hidden = hiddenVal;
+
+            /* readOnly */
+            if (c.readOnly !== undefined) entry.readOnly = c.readOnly;
+
+            /* range */
+            if (c.range !== undefined) entry.range = c.range;
+
+            /* minSelections */
+            if (c.minSelections !== undefined) entry.minSelections = c.minSelections;
+
+            /* default — skip if function (computed) */
+            if (c.default !== undefined && typeof c.default !== "function") {
+                entry.default = c.default;
+            }
+
+            /* options — may be a function of inst */
+            if (c.options !== undefined) {
+                var opts = resolve(c.options, inst, errors, c.name + ".options");
+                var serialized = serializeOptions(opts);
+                if (serialized !== undefined) entry.options = serialized;
+            }
+
+            /* live value from instance */
+            if (inst !== null && inst !== undefined && c.name in inst) {
+                var v = safeValue(inst[c.name]);
+                if (v !== undefined) entry.value = v;
+            }
+
+            nodes.push(entry);
+        }
+    }
+    return nodes;
+}
+
+/*
+ * serializeSolution(sol)
+ * Extract the four useful fields from a pinmux $solution object.
+ */
+function serializeSolution(sol) {
+    var out = {};
+    if (sol.peripheralName  !== undefined) out.peripheralName  = sol.peripheralName;
+    if (sol.peripheralPinName !== undefined) out.peripheralPinName = sol.peripheralPinName;
+    if (sol.packagePinName  !== undefined) out.packagePinName  = sol.packagePinName;
+    if (sol.devicePinName   !== undefined) out.devicePinName   = sol.devicePinName;
+    return out;
+}
+
+/*
+ * buildPinmux(inst)
+ *
+ * Captures all runtime-only pinmux data for an instance:
+ *   ownedBy   - parent group name (e.g. gpioPin.$ownedBy.$name → "GPIO_LEDS")
+ *   peripheral - resolved peripheral name (e.g. "UART0", "SPI1", "TIMA0")
+ *   pins       - map of pinRole → solution (UART: rxPin/txPin, SPI: mosiPin…)
+ *   pin        - direct GPIO pin solution (gpioPin pattern, no peripheral wrapper)
+ *
+ * Returns null if nothing was resolved (module has no pinmux).
+ * All accesses are wrapped in try/catch so a missing $solution never aborts.
+ */
+function buildPinmux(inst) {
+    var result = {};
+
+    /* Parent ownership (sub-instances like gpioPin) */
+    try {
+        if (inst.$ownedBy !== undefined) {
+            result.ownedBy = inst.$ownedBy.$name;
+        }
+    } catch(e) {}
+
+    /* Peripheral-level solution (UART, SPI, Timer, ADC, I2C, …) */
+    try {
+        if (inst.peripheral && inst.peripheral.$solution) {
+            result.peripheral = inst.peripheral.$solution.peripheralName;
+
+            /* Iterate every key on the peripheral; capture pin solutions */
+            var pins = {};
+            var pkeys = Object.keys(inst.peripheral);
+            for (var pi = 0; pi < pkeys.length; pi++) {
+                var pk = pkeys[pi];
+                if (pk.charAt(0) === '$') continue; /* skip $solution, $name, etc */
+                try {
+                    var ppin = inst.peripheral[pk];
+                    if (ppin && ppin.$solution) {
+                        pins[pk] = serializeSolution(ppin.$solution);
+                    }
+                } catch(e) {}
+            }
+            if (Object.keys(pins).length > 0) result.pins = pins;
+        }
+    } catch(e) {}
+
+    /* Direct GPIO pin solution (gpioPin uses inst.pin, not inst.peripheral) */
+    try {
+        if (inst.pin && inst.pin.$solution) {
+            result.pin = serializeSolution(inst.pin.$solution);
+        }
+    } catch(e) {}
+
+    return Object.keys(result).length > 0 ? result : null;
+}
+
+/* Build the full module entry including metadata + static/instanced sections */
+function buildModuleEntry(modName, mod) {
+    var entry = {};
+
+    /* module-level metadata */
+    if (mod.displayName         !== undefined) entry.displayName         = mod.displayName;
+    if (mod.description         !== undefined) entry.description         = mod.description;
+    if (mod.longDescription     !== undefined) entry.longDescription     = mod.longDescription;
+    if (mod.defaultInstanceName !== undefined) entry.defaultInstanceName = mod.defaultInstanceName;
+    if (mod.maxInstances        !== undefined) entry.maxInstances        = mod.maxInstances;
+
+    var hasContent = false;
+
+    /* static (singleton) section */
+    if (mod.moduleStatic && mod.$static) {
+        var staticErrors = [];
+        var staticConfig = buildConfigTree(mod.moduleStatic.config || [], mod.$static, staticErrors);
+        if (staticConfig.length > 0) {
+            var staticMeta = {};
+            if (mod.moduleStatic.displayName     !== undefined) staticMeta.displayName     = mod.moduleStatic.displayName;
+            if (mod.moduleStatic.description     !== undefined) staticMeta.description     = mod.moduleStatic.description;
+            if (mod.moduleStatic.longDescription !== undefined) staticMeta.longDescription = mod.moduleStatic.longDescription;
+            staticMeta.config = staticConfig;
+            if (staticErrors.length > 0) staticMeta._errors = staticErrors;
+            entry.$static = staticMeta;
+            hasContent = true;
+        }
+    }
+
+    /* instanced section */
+    if (mod.$instances && mod.$instances.length > 0) {
+        entry.instances = mod.$instances.map(function(inst) {
+            var instErrors = [];
+            var instEntry = {};
+            if (inst.$name !== undefined) instEntry.$name = inst.$name;
+            instEntry.config = buildConfigTree(mod.config || [], inst, instErrors);
+            var pinmux = buildPinmux(inst);
+            if (pinmux !== null) instEntry.$pinmux = pinmux;
+            if (instErrors.length > 0) instEntry._errors = instErrors;
+            return instEntry;
+        });
+        hasContent = true;
+    }
+
+    if (!hasContent) return null;
+    return entry;
+}
+
+var result = {};
+
+for (var modName in system.modules) {
+    var mod = system.modules[modName];
+    var entry = buildModuleEntry(modName, mod);
+    if (entry !== null) {
+        result[modName] = entry;
+    }
+}
+%%}
+`JSON.stringify(result, null, 2)`
