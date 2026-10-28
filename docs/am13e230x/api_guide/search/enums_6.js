@@ -1,9 +1,15 @@
 var searchData=
 [
-  ['spi_5fhal_5fbitordertype_0',['Spi_Hal_BitOrderType',['../group__SPI__HAL__AM13E230X.html#gaa07d1b0b0ecedbc560474b4290aa1a94',1,'Spi_Hal.h']]],
-  ['spi_5fhal_5fdatawidthtype_1',['Spi_Hal_DataWidthType',['../group__SPI__HAL__AM13E230X.html#ga8d0f90a605b0298d15f2355d3c465712',1,'Spi_Hal.h']]],
-  ['spi_5fhal_5fframeformattype_2',['Spi_Hal_FrameFormatType',['../group__SPI__HAL__AM13E230X.html#ga318ea4ece2aa9d9262dfc392e7698d4f',1,'Spi_Hal.h']]],
-  ['spi_5fhal_5fmodetype_3',['Spi_Hal_ModeType',['../group__SPI__HAL__AM13E230X.html#gae632d6dffabcbc8cd53422bde5377156',1,'Spi_Hal.h']]],
-  ['spi_5fhal_5fparitytype_4',['Spi_Hal_ParityType',['../group__SPI__HAL__AM13E230X.html#ga1a9a2b947c81590c4547d3e5eb09050e',1,'Spi_Hal.h']]],
-  ['spi_5fhal_5fstatetype_5',['Spi_Hal_StateType',['../group__SPI__HAL__AM13E230X.html#ga678ef06c8607ee0f0fe89c16fe494fac',1,'Spi_Hal.h']]]
+  ['mcan_5fhal_5factivitystatetype_0',['Mcan_Hal_ActivityStateType',['../group__MCAN__HAL__AM13E230X.html#ga2a1733c7b7f1791e15d1dd788637330e',1,'Mcan_Hal.h']]],
+  ['mcan_5fhal_5fmsgdirectiontype_1',['Mcan_Hal_MsgDirectionType',['../group__MCAN__HAL__AM13E230X.html#gaab9bacd7ecc80444d4ea02d6c8d7378b',1,'Mcan_Hal.h']]],
+  ['mcan_5fhal_5fmsgformattype_2',['Mcan_Hal_MsgFormatType',['../group__MCAN__HAL__AM13E230X.html#gabd2740921890724a18b9803f1d4d7d29',1,'Mcan_Hal.h']]],
+  ['mcan_5fhal_5fnonmatchingframehandlingtype_3',['Mcan_Hal_NonMatchingFrameHandlingType',['../group__MCAN__HAL__AM13E230X.html#ga2f70e4dec3958c318a204abaf581a00e',1,'Mcan_Hal.h']]],
+  ['mcan_5fhal_5fprocessingmodetype_4',['Mcan_Hal_ProcessingModeType',['../group__MCAN__HAL__AM13E230X.html#gaee9f4467fb6c3ebbe65a7eb461491d7f',1,'Mcan_Hal.h']]],
+  ['mcan_5fhal_5fprotocolerrortype_5',['Mcan_Hal_ProtocolErrorType',['../group__MCAN__HAL__AM13E230X.html#ga956d4decbb417f13720709822c6cce42',1,'Mcan_Hal.h']]],
+  ['mcan_5fhal_5frxfifomodetype_6',['Mcan_Hal_RxFifoModeType',['../group__MCAN__HAL__AM13E230X.html#gadc887043c040be046ddc5118e3162261',1,'Mcan_Hal.h']]],
+  ['mcan_5fhal_5frxfifotype_7',['Mcan_Hal_RxFifoType',['../group__MCAN__HAL__AM13E230X.html#ga377f0090da50546480f3712189f8bf45',1,'Mcan_Hal.h']]],
+  ['mcan_5fhal_5frxfilteractiontype_8',['Mcan_Hal_RxFilterActionType',['../group__MCAN__HAL__AM13E230X.html#gadf9ec5c9e1e87b25444e46b1e28b0841',1,'Mcan_Hal.h']]],
+  ['mcan_5fhal_5frxfiltertype_9',['Mcan_Hal_RxFilterType',['../group__MCAN__HAL__AM13E230X.html#ga473eb95418aaf28f0ac2c2f374ad90f3',1,'Mcan_Hal.h']]],
+  ['mcan_5fhal_5fstatetype_10',['Mcan_Hal_StateType',['../group__MCAN__HAL__AM13E230X.html#ga029ab1fdf4e99eab6c4526a7fb049cb4',1,'Mcan_Hal.h']]],
+  ['mcan_5fhal_5ftxbuffertype_11',['Mcan_Hal_TxBufferType',['../group__MCAN__HAL__AM13E230X.html#ga2225fa032b2b2b875ec7d5009b53a821',1,'Mcan_Hal.h']]]
 ];

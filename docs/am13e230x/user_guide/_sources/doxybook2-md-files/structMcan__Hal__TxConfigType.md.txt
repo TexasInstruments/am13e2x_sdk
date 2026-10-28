@@ -1,0 +1,118 @@
+# Mcan_Hal_TxConfigType
+
+**Module:** **[HAL (AM13E230X) API](group__HAL__AM13E230X.md)** **/** **[CAN HAL API](group__MCAN__HAL__AM13E230X.md)**
+
+
+
+CAN TX configuration parameters.  [More...](#detailed-description)
+
+
+`#include <Mcan_Hal.h>`
+
+## Public Attributes
+
+|                | Name           |
+| -------------- | -------------- |
+| [uint8](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint8) | **[TxBufNum](structMcan__Hal__TxConfigType.md#variable-txbufnum)** <br>Number of dedicated TX buffers Total dedicated + FIFO/Queue must not exceed MCAN_HAL_TX_BUFFER_MAX (32).  |
+| [uint8](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint8) | **[TxFifoSize](structMcan__Hal__TxConfigType.md#variable-txfifosize)** <br>TX FIFO/Queue size Total dedicated + FIFO/Queue must not exceed MCAN_HAL_TX_BUFFER_MAX (32).  |
+| [uint8](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint8) | **[TxBufElemSize](structMcan__Hal__TxConfigType.md#variable-txbufelemsize)** <br>TX Buffer element data field size in bytes For Classic CAN (MaxMsgFormat=CLASSIC): fixed at 8 bytes. For CAN FD (MaxMsgFormat=FD): choose 8, 12, 16, 20, 24, 32, 48, or 64.  |
+| [uint8](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint8) | **[TxEventFifoSize](structMcan__Hal__TxConfigType.md#variable-txeventfifosize)** <br>TX Event FIFO size. Set to 0 to disable TX Event FIFO.  |
+| [uint8](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint8) | **[TxEventFifoWatermark](structMcan__Hal__TxConfigType.md#variable-txeventfifowatermark)** <br>TX Event FIFO watermark level (0=disabled, MCAN_TXEFC.EFWM); MCAN_IR.TEFW fires when fill level reaches this value.  |
+| [Mcan_Hal_ProcessingModeType](group__MCAN__HAL__AM13E230X.md#enum-mcan-hal-processingmodetype) | **[TxProcessingMode](structMcan__Hal__TxConfigType.md#variable-txprocessingmode)** <br>TX processing mode: polling or interrupt. POLLING — use [Mcan_Hal_CheckTxConfirmationPoll()]() to detect TX completion. INTERRUPT — TX Event FIFO new entry fires the TxConfirmationCb callback.  |
+| [Mcan_Hal_TxConfirmationCallbackType](group__MCAN__HAL__AM13E230X.md#typedef-mcan-hal-txconfirmationcallbacktype) | **[TxConfirmationCb](structMcan__Hal__TxConfigType.md#variable-txconfirmationcb)** <br>TX Confirmation callback — called from [Mcan_Hal_InterruptHandler()]() when a frame has been successfully transmitted.  |
+| [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) | **[TxIntrMask](structMcan__Hal__TxConfigType.md#variable-txintrmask)** <br>TX interrupt enable mask. OR [MCAN_HAL_INTR_SRC_TX] macros to select which TX interrupt sources are enabled. Use [MCAN_HAL_INTR_SRC_TX_DEFAULT]() for the recommended set. Set to 0U to disable all TX interrupts.  |
+| [boolean](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-boolean) | **[DisableAutoRetransmission](structMcan__Hal__TxConfigType.md#variable-disableautoretransmission)** <br>Disable Automatic Retransmission (MCAN_CCCR.DAR). FALSE (default): automatic retransmission enabled. TRUE : automatic retransmission disabled.  |
+| [boolean](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-boolean) | **[EnableTransmitPause](structMcan__Hal__TxConfigType.md#variable-enabletransmitpause)** <br>Enable Transmit Pause When TRUE, MCAN pauses 2 CAN bit times after each successful transmission.  |
+
+## Detailed Description
+
+```cpp
+struct Mcan_Hal_TxConfigType;
+```
+
+CAN TX configuration parameters. 
+
+Groups all TX-related Message RAM and queue configuration fields used during initialization. 
+
+## Public Attributes Documentation
+
+### variable TxBufNum
+
+```cpp
+uint8 TxBufNum;
+```
+
+Number of dedicated TX buffers Total dedicated + FIFO/Queue must not exceed MCAN_HAL_TX_BUFFER_MAX (32). 
+
+### variable TxFifoSize
+
+```cpp
+uint8 TxFifoSize;
+```
+
+TX FIFO/Queue size Total dedicated + FIFO/Queue must not exceed MCAN_HAL_TX_BUFFER_MAX (32). 
+
+### variable TxBufElemSize
+
+```cpp
+uint8 TxBufElemSize;
+```
+
+TX Buffer element data field size in bytes For Classic CAN (MaxMsgFormat=CLASSIC): fixed at 8 bytes. For CAN FD (MaxMsgFormat=FD): choose 8, 12, 16, 20, 24, 32, 48, or 64. 
+
+### variable TxEventFifoSize
+
+```cpp
+uint8 TxEventFifoSize;
+```
+
+TX Event FIFO size. Set to 0 to disable TX Event FIFO. 
+
+### variable TxEventFifoWatermark
+
+```cpp
+uint8 TxEventFifoWatermark;
+```
+
+TX Event FIFO watermark level (0=disabled, MCAN_TXEFC.EFWM); MCAN_IR.TEFW fires when fill level reaches this value. 
+
+### variable TxProcessingMode
+
+```cpp
+Mcan_Hal_ProcessingModeType TxProcessingMode;
+```
+
+TX processing mode: polling or interrupt. POLLING — use [Mcan_Hal_CheckTxConfirmationPoll()]() to detect TX completion. INTERRUPT — TX Event FIFO new entry fires the TxConfirmationCb callback. 
+
+### variable TxConfirmationCb
+
+```cpp
+Mcan_Hal_TxConfirmationCallbackType TxConfirmationCb;
+```
+
+TX Confirmation callback — called from [Mcan_Hal_InterruptHandler()]() when a frame has been successfully transmitted. 
+
+### variable TxIntrMask
+
+```cpp
+uint32 TxIntrMask;
+```
+
+TX interrupt enable mask. OR [MCAN_HAL_INTR_SRC_TX] macros to select which TX interrupt sources are enabled. Use [MCAN_HAL_INTR_SRC_TX_DEFAULT]() for the recommended set. Set to 0U to disable all TX interrupts. 
+
+### variable DisableAutoRetransmission
+
+```cpp
+boolean DisableAutoRetransmission;
+```
+
+Disable Automatic Retransmission (MCAN_CCCR.DAR). FALSE (default): automatic retransmission enabled. TRUE : automatic retransmission disabled. 
+
+### variable EnableTransmitPause
+
+```cpp
+boolean EnableTransmitPause;
+```
+
+Enable Transmit Pause When TRUE, MCAN pauses 2 CAN bit times after each successful transmission. 
+

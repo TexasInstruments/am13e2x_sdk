@@ -1,0 +1,1569 @@
+# CAN HAL API
+
+**Module:** **[HAL (AM13E230X) API](group__HAL__AM13E230X.md)**
+
+ [More...](#detailed-description)
+
+## Structures
+
+|                | Name           |
+| -------------- | -------------- |
+| struct | **[Mcan_Hal_RxFilterElementType](structMcan__Hal__RxFilterElementType.md)** <br>CAN RX Filter Element Configuration (FEC)  |
+| struct | **[Mcan_Hal_GlobalFilterConfigType](structMcan__Hal__GlobalFilterConfigType.md)** <br>CAN Global Filter Configuration Type.  |
+| struct | **[Mcan_Hal_HighPriorityMsgStatusType](structMcan__Hal__HighPriorityMsgStatusType.md)** <br>CAN High Priority Message Status Type.  |
+| struct | **[Mcan_Hal_TransferParamsType](structMcan__Hal__TransferParamsType.md)** <br>CAN Transfer Parameters.  |
+| struct | **[Mcan_Hal_MessageParamsType](structMcan__Hal__MessageParamsType.md)** <br>CAN Message Parameters.  |
+| struct | **[Mcan_Hal_TxConfigType](structMcan__Hal__TxConfigType.md)** <br>CAN TX configuration parameters.  |
+| struct | **[Mcan_Hal_RxConfigType](structMcan__Hal__RxConfigType.md)** <br>CAN RX configuration parameters.  |
+| struct | **[Mcan_Hal_InitParamsType](structMcan__Hal__InitParamsType.md)** <br>CAN HW initialization parameters.  |
+| struct | **[Mcan_Hal_NominalPhaseTimingType](structMcan__Hal__NominalPhaseTimingType.md)** <br>CAN nominal bit timing parameters.  |
+| struct | **[Mcan_Hal_DataPhaseTimingType](structMcan__Hal__DataPhaseTimingType.md)** <br>CAN data phase bit timing parameters (CAN FD only)  |
+| struct | **[Mcan_Hal_BaudParamsType](structMcan__Hal__BaudParamsType.md)** <br>CAN bit rate parameters.  |
+| struct | **[Mcan_Hal_MsgRamLayoutType](structMcan__Hal__MsgRamLayoutType.md)** <br>CAN Message RAM Layout Type.  |
+| struct | **[Mcan_Hal_ErrorCounterStatusType](structMcan__Hal__ErrorCounterStatusType.md)** <br>CAN Error Counter Status Type.  |
+| struct | **[Mcan_Hal_RxFifoStatusType](structMcan__Hal__RxFifoStatusType.md)** <br>CAN RX FIFO Status Type.  |
+| struct | **[Mcan_Hal_TxFifoStatusType](structMcan__Hal__TxFifoStatusType.md)** <br>CAN TX FIFO Status Type.  |
+| struct | **[Mcan_Hal_TxEventFifoStatusType](structMcan__Hal__TxEventFifoStatusType.md)** <br>CAN Transmit Event FIFO Status Type.  |
+| struct | **[Mcan_Hal_TxEventFifoElementType](structMcan__Hal__TxEventFifoElementType.md)** <br>CAN Transmit Event FIFO Element Type.  |
+| struct | **[Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md)** <br>CAN HW instance structure. Should not be modified by application directly.  |
+
+## Types
+
+|                | Name           |
+| -------------- | -------------- |
+| enum| **[Mcan_Hal_StateType](group__MCAN__HAL__AM13E230X.md#enum-mcan-hal-statetype)** { MCAN_HAL_STATE_UNCONFIGURED = 0U, MCAN_HAL_STATE_INITIALIZED, MCAN_HAL_STATE_STOP, MCAN_HAL_STATE_START}<br>CAN instance states.  |
+| enum| **[Mcan_Hal_ProcessingModeType](group__MCAN__HAL__AM13E230X.md#enum-mcan-hal-processingmodetype)** { MCAN_HAL_PROCESSING_MODE_POLLING = 0U, MCAN_HAL_PROCESSING_MODE_INTERRUPT = 1U}<br>CAN processing mode.  |
+| enum| **[Mcan_Hal_MsgFormatType](group__MCAN__HAL__AM13E230X.md#enum-mcan-hal-msgformattype)** { MCAN_HAL_MSG_FORMAT_CLASSIC = 0U, MCAN_HAL_MSG_FORMAT_FD}<br>CAN Message Format Type.  |
+| enum| **[Mcan_Hal_MsgDirectionType](group__MCAN__HAL__AM13E230X.md#enum-mcan-hal-msgdirectiontype)** { MCAN_HAL_MSG_DIRECTION_RX = 0U, MCAN_HAL_MSG_DIRECTION_TX}<br>CAN Message Direction Type.  |
+| enum| **[Mcan_Hal_RxFifoType](group__MCAN__HAL__AM13E230X.md#enum-mcan-hal-rxfifotype)** { MCAN_HAL_RX_FIFO_0 = 0U, MCAN_HAL_RX_FIFO_1}<br>CAN RX FIFO Selection Type.  |
+| enum| **[Mcan_Hal_RxFifoModeType](group__MCAN__HAL__AM13E230X.md#enum-mcan-hal-rxfifomodetype)** { MCAN_HAL_RX_FIFO_MODE_BLOCKING = 0U, MCAN_HAL_RX_FIFO_MODE_OVERWRITE = 1U}<br>CAN RX FIFO Operation Mode Type.  |
+| enum| **[Mcan_Hal_TxBufferType](group__MCAN__HAL__AM13E230X.md#enum-mcan-hal-txbuffertype)** { MCAN_HAL_TX_BUFFER_FIFO = 0U, MCAN_HAL_TX_BUFFER_QUEUE, MCAN_HAL_TX_BUFFER_DEDICATED}<br>CAN TX Buffer Selection Type.  |
+| enum| **[Mcan_Hal_RxFilterActionType](group__MCAN__HAL__AM13E230X.md#enum-mcan-hal-rxfilteractiontype)** { MCAN_HAL_RX_FILTER_ACTION_DISABLE = 0U, MCAN_HAL_RX_FILTER_ACTION_ACCEPT_FIFO0 = 1U, MCAN_HAL_RX_FILTER_ACTION_ACCEPT_FIFO1 = 2U, MCAN_HAL_RX_FILTER_ACTION_REJECT = 3U, MCAN_HAL_RX_FILTER_ACTION_HIGH_PRIORITY = 4U, MCAN_HAL_RX_FILTER_ACTION_HIGH_PRIORITY_FIFO0 = 5U, MCAN_HAL_RX_FILTER_ACTION_HIGH_PRIORITY_FIFO1 = 6U, MCAN_HAL_RX_FILTER_ACTION_STORE_RX_BUFFER = 7U}<br>CAN RX Filter Action Type.  |
+| enum| **[Mcan_Hal_ProtocolErrorType](group__MCAN__HAL__AM13E230X.md#enum-mcan-hal-protocolerrortype)** { MCAN_HAL_PROTOCOL_ERROR_NO_ERROR = 0U, MCAN_HAL_PROTOCOL_ERROR_STUFF_ERROR, MCAN_HAL_PROTOCOL_ERROR_FORM_ERROR, MCAN_HAL_PROTOCOL_ERROR_ACK_ERROR, MCAN_HAL_PROTOCOL_ERROR_BIT1_ERROR, MCAN_HAL_PROTOCOL_ERROR_BIT0_ERROR, MCAN_HAL_PROTOCOL_ERROR_CRC_ERROR, MCAN_HAL_PROTOCOL_ERROR_NO_CHANGE}<br>CAN Protocol Error Code Type.  |
+| enum| **[Mcan_Hal_ActivityStateType](group__MCAN__HAL__AM13E230X.md#enum-mcan-hal-activitystatetype)** { MCAN_HAL_ACTIVITY_STATE_SYNCHRONIZING = 0U, MCAN_HAL_ACTIVITY_STATE_IDLE, MCAN_HAL_ACTIVITY_STATE_RECEIVER, MCAN_HAL_ACTIVITY_STATE_TRANSMITTER}<br>CAN Activity State Type.  |
+| enum| **[Mcan_Hal_NonMatchingFrameHandlingType](group__MCAN__HAL__AM13E230X.md#enum-mcan-hal-nonmatchingframehandlingtype)** { MCAN_HAL_NON_MATCHING_ACCEPT_FIFO0 = 0U, MCAN_HAL_NON_MATCHING_ACCEPT_FIFO1 = 1U, MCAN_HAL_NON_MATCHING_REJECT = 2U}<br>CAN Non-matching Frame Handling Type.  |
+| enum| **[Mcan_Hal_RxFilterType](group__MCAN__HAL__AM13E230X.md#enum-mcan-hal-rxfiltertype)** { MCAN_HAL_RX_FILTER_TYPE_RANGE = 0U, MCAN_HAL_RX_FILTER_TYPE_DUAL = 1U, MCAN_HAL_RX_FILTER_TYPE_MASK = 2U, MCAN_HAL_RX_FILTER_TYPE_RANGE_NO_XIDAM = 3U}<br>CAN RX Filter Type.  |
+| typedef void(*)(struct Mcan_Hal_InstanceType_s *instancePtr, Mcan_Hal_RxFifoType rxFifo, void *userArgsPtr) | **[Mcan_Hal_RxIndicationCallbackType](group__MCAN__HAL__AM13E230X.md#typedef-mcan-hal-rxindicationcallbacktype)** <br>CAN RX Indication callback function pointer type.  |
+| typedef void(*)(struct Mcan_Hal_InstanceType_s *instancePtr, void *userArgsPtr) | **[Mcan_Hal_TxConfirmationCallbackType](group__MCAN__HAL__AM13E230X.md#typedef-mcan-hal-txconfirmationcallbacktype)** <br>CAN TX Confirmation callback function pointer type.  |
+| typedef void(*)(struct Mcan_Hal_InstanceType_s *instancePtr, uint32 intrStatus, void *userArgsPtr) | **[Mcan_Hal_ErrorCallbackType](group__MCAN__HAL__AM13E230X.md#typedef-mcan-hal-errorcallbacktype)** <br>CAN Error/Status confirmation callback function pointer type.  |
+| typedef [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) | **[Mcan_Hal_ProtocolStatusType](group__MCAN__HAL__AM13E230X.md#typedef-mcan-hal-protocolstatustype)** <br>CAN Protocol Status Type.  |
+
+## Functions
+
+|                | Name           |
+| -------------- | -------------- |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_InitParamsSetDefault](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-initparamssetdefault)**([Mcan_Hal_InitParamsType](structMcan__Hal__InitParamsType.md) * paramsPtr)<br>Initializes the CAN module with Default Parameters.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_MessageParamsSetDefault](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-messageparamssetdefault)**([Mcan_Hal_MessageParamsType](structMcan__Hal__MessageParamsType.md) * msgParamsPtr)<br>Initializes the CAN Message Parameters with Default Values.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_Init](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-init)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, const [Mcan_Hal_InitParamsType](structMcan__Hal__InitParamsType.md) * paramsPtr)<br>Initialize a CAN HW instance.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_DeInit](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-deinit)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr)<br>De-initialize a CAN HW instance.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_SetBaudrate](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-setbaudrate)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, const [Mcan_Hal_BaudParamsType](structMcan__Hal__BaudParamsType.md) * bitparamsPtr)<br>Set CAN bit rate parameters.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_GetMsgRamLayout](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-getmsgramlayout)**(const [Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, [Mcan_Hal_MsgRamLayoutType](structMcan__Hal__MsgRamLayoutType.md) * layoutPtr)<br>Get the configured Message RAM layout.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_Start](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-start)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr)<br>Start CAN protocol operation.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_Stop](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-stop)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr)<br>Stop CAN protocol operation gracefully.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_GetStopStatus](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-getstopstatus)**(const [Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, [boolean](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-boolean) * isStopPtr)<br>Get whether the CAN controller has completed its stop sequence.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_ImmediateStop](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-immediatestop)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr)<br>Stop CAN protocol operation immediately.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_Reset](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-reset)**(const [Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr)<br>Reset CAN controller.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_EnableTestMode](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-enabletestmode)**(const [Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr)<br>Enable CAN test mode.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_ConfigureLoopbackMode](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-configureloopbackmode)**(const [Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, [boolean](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-boolean) enable)<br>Enable or disable CAN internal loopback mode.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_GetProtocolControllerStatus](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-getprotocolcontrollerstatus)**(const [Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, [uint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint32) * protocolControllerStatusPtr)<br>Get CAN protocol controller status.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_GetErrorCounterStatus](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-geterrorcounterstatus)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, [Mcan_Hal_ErrorCounterStatusType](structMcan__Hal__ErrorCounterStatusType.md) * counterPtr)<br>Get CAN error counter status.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_GetHighPriorityMsgStatus](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-gethighprioritymsgstatus)**(const [Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, [Mcan_Hal_HighPriorityMsgStatusType](structMcan__Hal__HighPriorityMsgStatusType.md) * statusPtr)<br>Get High Priority Message status.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_Tx](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-tx)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, const [Mcan_Hal_MessageParamsType](structMcan__Hal__MessageParamsType.md) * msgParamsPtr, const [Mcan_Hal_TransferParamsType](structMcan__Hal__TransferParamsType.md) * transferParamsPtr)<br>Transmit a CAN message.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_CancelTxBuffer](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-canceltxbuffer)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, [uint8](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint8) bufferIndex)<br>Cancel a pending TX buffer transmission.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_GetTxFifoStatus](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-gettxfifostatus)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, [Mcan_Hal_TxFifoStatusType](structMcan__Hal__TxFifoStatusType.md) * statusPtr)<br>Get TX FIFO Status.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_CheckTxConfirmationPoll](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-checktxconfirmationpoll)**(const [Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, [boolean](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-boolean) * isTransferCompletePtr)<br>Check TX Confirmation status (polling mode)  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_TxEventFifoDequeue](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-txeventfifodequeue)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, [Mcan_Hal_TxEventFifoElementType](structMcan__Hal__TxEventFifoElementType.md) * txEventElemPtr)<br>Dequeue one TX event element and invoke the TX confirmation callback.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_RxPoll](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-rxpoll)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr)<br>Check whether a CAN frame has been received (polling mode)  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_RxFifoDequeue](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-rxfifodequeue)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, [Mcan_Hal_RxFifoType](group__MCAN__HAL__AM13E230X.md#enum-mcan-hal-rxfifotype) rxFifo, [Mcan_Hal_MessageParamsType](structMcan__Hal__MessageParamsType.md) * msgParamsPtr, [Mcan_Hal_TransferParamsType](structMcan__Hal__TransferParamsType.md) * transferParamsPtr)<br>Dequeue one RX frame from the specified RX FIFO and invoke the RX indication callback.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_ReadRxBuffer](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-readrxbuffer)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, [uint8](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint8) bufferIndex, [Mcan_Hal_MessageParamsType](structMcan__Hal__MessageParamsType.md) * msgParamsPtr, [Mcan_Hal_TransferParamsType](structMcan__Hal__TransferParamsType.md) * transferParamsPtr)<br>Read CAN message from a dedicated RX buffer.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_AddRxFilterElement](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-addrxfilterelement)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, const [Mcan_Hal_RxFilterElementType](structMcan__Hal__RxFilterElementType.md) * filterElementPtr)<br>Add or overwrite an RX filter element.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_UpdateRxFilterElement](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-updaterxfilterelement)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, [uint8](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint8) filterIndex, const [Mcan_Hal_RxFilterElementType](structMcan__Hal__RxFilterElementType.md) * filterElementPtr)<br>Update an existing RX filter element at runtime.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_ClearRxFilterElement](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-clearrxfilterelement)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, [uint8](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint8) filterIndex)<br>Clear RX filter element.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_EnableInterruptLine](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-enableinterruptline)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr, [uint8](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-uint8) line, [boolean](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-boolean) enable)<br>Enable/Disable Interrupt Line.  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_InterruptHandler](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-interrupthandler)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr)<br>CAN Interrupt Handler (INT0 line)  |
+| [sint32](group__M33__TI__ARM__CLANG__PLATFORM__TYPES.md#typedef-sint32) | **[Mcan_Hal_InterruptHandler_Line1](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-interrupthandler-line1)**([Mcan_Hal_InstanceType](structMcan__Hal__InstanceType.md) * instancePtr)<br>CAN Interrupt Handler for MCAN Interrupt Line 1.  |
+
+## Defines
+
+|                | Name           |
+| -------------- | -------------- |
+|  | **[MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none)** <br>No error.  |
+|  | **[MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance)** <br>Invalid instance pointer.  |
+|  | **[MCAN_HAL_ERROR_INVALID_PARAM_POINTER](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-param-pointer)** <br>Invalid parameter pointer.  |
+|  | **[MCAN_HAL_ERROR_INVALID_PARAMS](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-params)** <br>Invalid parameters.  |
+|  | **[MCAN_HAL_ERROR_UNSUPPORTED_FEATURE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-unsupported-feature)** <br>Unsupported operation.  |
+|  | **[MCAN_HAL_ERROR_HW_BUSY](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-hw-busy)** <br>CAN transfer fail since underlying HW was busy.  |
+|  | **[MCAN_HAL_ERROR_INVALID_STATE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-state)** <br>Invalid state for the requested operation.  |
+|  | **[MCAN_HAL_FIFO_EMPTY](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-fifo-empty)** <br>RX FIFO is empty — no message available to read.  |
+|  | **[MCAN_HAL_MSG_LEN_MAX_CLASSIC_BYTES](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-msg-len-max-classic-bytes)** <br>Maximum data length for Classic CAN (8 bytes)  |
+|  | **[MCAN_HAL_MSG_LEN_MAX_FD_BYTES](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-msg-len-max-fd-bytes)** <br>Maximum data length for CAN FD (64 bytes)  |
+|  | **[MCAN_HAL_INTR_SRC_TX_EVENT_FIFO_NEW_ENTRY](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-tx-event-fifo-new-entry)** <br>TX Event FIFO New Entry.  |
+|  | **[MCAN_HAL_INTR_SRC_TX_EVENT_FIFO_WATERMARK](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-tx-event-fifo-watermark)** <br>TX Event FIFO Watermark Reached.  |
+|  | **[MCAN_HAL_INTR_SRC_TX_EVENT_FIFO_FULL](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-tx-event-fifo-full)** <br>TX Event FIFO Full.  |
+|  | **[MCAN_HAL_INTR_SRC_TX_EVENT_FIFO_ELEM_LOST](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-tx-event-fifo-elem-lost)** <br>TX Event FIFO Element Lost.  |
+|  | **[MCAN_HAL_INTR_SRC_TX_FIFO_EMPTY](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-tx-fifo-empty)** <br>TX FIFO Empty.  |
+|  | **[MCAN_HAL_INTR_SRC_TX_COMPLETE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-tx-complete)** <br>Transmission Completed.  |
+|  | **[MCAN_HAL_INTR_SRC_TX_CANCEL_FINISH](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-tx-cancel-finish)** <br>Transmission Cancellation Finished.  |
+|  | **[MCAN_HAL_INTR_SRC_TX_DEFAULT](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-tx-default)** <br>Default TX interrupt mask.  |
+|  | **[MCAN_HAL_INTR_SRC_RX_FIFO0_NEW_MSG](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-rx-fifo0-new-msg)** <br>RX FIFO 0 New Message.  |
+|  | **[MCAN_HAL_INTR_SRC_RX_FIFO0_WATERMARK](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-rx-fifo0-watermark)** <br>RX FIFO 0 Watermark Reached.  |
+|  | **[MCAN_HAL_INTR_SRC_RX_FIFO0_FULL](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-rx-fifo0-full)** <br>RX FIFO 0 Full.  |
+|  | **[MCAN_HAL_INTR_SRC_RX_FIFO0_MSG_LOST](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-rx-fifo0-msg-lost)** <br>RX FIFO 0 Message Lost.  |
+|  | **[MCAN_HAL_INTR_SRC_RX_FIFO1_NEW_MSG](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-rx-fifo1-new-msg)** <br>RX FIFO 1 New Message.  |
+|  | **[MCAN_HAL_INTR_SRC_RX_FIFO1_WATERMARK](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-rx-fifo1-watermark)** <br>RX FIFO 1 Watermark Reached.  |
+|  | **[MCAN_HAL_INTR_SRC_RX_FIFO1_FULL](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-rx-fifo1-full)** <br>RX FIFO 1 Full.  |
+|  | **[MCAN_HAL_INTR_SRC_RX_FIFO1_MSG_LOST](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-rx-fifo1-msg-lost)** <br>RX FIFO 1 Message Lost.  |
+|  | **[MCAN_HAL_INTR_SRC_RX_HIGH_PRIORITY_MSG](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-rx-high-priority-msg)** <br>High Priority Message.  |
+|  | **[MCAN_HAL_INTR_SRC_RX_DEDICATED_BUF](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-rx-dedicated-buf)** <br>Message Stored to Dedicated RX Buffer.  |
+|  | **[MCAN_HAL_INTR_SRC_RX_DEFAULT](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-rx-default)** <br>Default RX interrupt mask.  |
+|  | **[MCAN_HAL_INTR_SRC_ERR_ERROR_PASSIVE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-err-error-passive)** <br>Error Passive state change.  |
+|  | **[MCAN_HAL_INTR_SRC_ERR_WARNING](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-err-warning)** <br>Warning Status change.  |
+|  | **[MCAN_HAL_INTR_SRC_ERR_BUS_OFF](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-err-bus-off)** <br>Bus Off state change.  |
+|  | **[MCAN_HAL_INTR_SRC_ERR_WATCHDOG](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-err-watchdog)** <br>Watchdog Interrupt.  |
+|  | **[MCAN_HAL_INTR_SRC_ERR_PROTOCOL_ARB](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-err-protocol-arb)** <br>Protocol Error in Arbitration Phase.  |
+|  | **[MCAN_HAL_INTR_SRC_ERR_PROTOCOL_DATA](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-err-protocol-data)** <br>Protocol Error in Data Phase.  |
+|  | **[MCAN_HAL_INTR_SRC_ERR_RESERVED_ADDR](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-err-reserved-addr)** <br>Access to Reserved Address.  |
+|  | **[MCAN_HAL_INTR_SRC_ERR_MSG_RAM_ACCESS](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-err-msg-ram-access)** <br>Message RAM Access Failure.  |
+|  | **[MCAN_HAL_INTR_SRC_ERR_TIMEOUT](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-err-timeout)** <br>Timeout Occurred.  |
+|  | **[MCAN_HAL_INTR_SRC_ERR_TIMESTAMP_WRAP](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-err-timestamp-wrap)** <br>Timestamp Wraparound.  |
+|  | **[MCAN_HAL_INTR_SRC_ERR_LOGGING_OVERFLOW](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-err-logging-overflow)** <br>Error Logging Overflow.  |
+|  | **[MCAN_HAL_INTR_SRC_ERR_DEFAULT](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-intr-src-err-default)** <br>Default error interrupt mask.  |
+|  | **[MCAN_HAL_RX_STD_FILTER_ELEMENT_MAX](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-rx-std-filter-element-max)** <br>Maximum number of standard ID RX filter elements supported by MCAN FD.  |
+|  | **[MCAN_HAL_RX_EXT_FILTER_ELEMENT_MAX](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-rx-ext-filter-element-max)** <br>Maximum number of extended ID RX filter elements supported by MCAN FD.  |
+|  | **[MCAN_HAL_RX_FILTER_ELEMENT_MAX](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-rx-filter-element-max)** <br>Maximum number of RX filter elements supported by MCAN FD.  |
+|  | **[MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_ACT_SYNCHRONIZING](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-protocol-controller-status-act-synchronizing)** <br>ACT == 0b00: Controller is synchronizing (bus integration)  |
+|  | **[MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_ACT_IDLE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-protocol-controller-status-act-idle)** <br>ACT == 0b01: Controller is idle on the CAN bus.  |
+|  | **[MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_ACT_RECEIVER](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-protocol-controller-status-act-receiver)** <br>ACT == 0b10: Controller is currently receiving a frame.  |
+|  | **[MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_ACT_TRANSMITTER](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-protocol-controller-status-act-transmitter)** <br>ACT == 0b11: Controller is currently transmitting a frame.  |
+|  | **[MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_ACT_MASK](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-protocol-controller-status-act-mask)** <br>Mask to extract the ACT field from the status value.  |
+|  | **[MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_ERROR_PASSIVE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-protocol-controller-status-error-passive)** <br>Error Passive flag (MCAN_PSR.EP == 1). The node's error counter has exceeded the error-passive threshold (128).  |
+|  | **[MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_WARNING](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-protocol-controller-status-warning)** <br>Warning Status flag (MCAN_PSR.EW == 1). At least one error counter has reached the warning level (96).  |
+|  | **[MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_BUS_OFF](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-protocol-controller-status-bus-off)** <br>Bus Off flag (MCAN_PSR.BO == 1). The transmit error counter exceeded 255; CAN protocol operation is stopped.  |
+|  | **[MCAN_HAL_RX_BUFFER_MAX](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-rx-buffer-max)** <br>Maximum number of dedicated RX buffers (MCAN_RXBC, up to 64.  |
+|  | **[MCAN_HAL_TX_BUFFER_MAX](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-tx-buffer-max)** <br>Maximum number of TX buffers (dedicated + FIFO/Queue combined, MCAN_TXBC, up to 32 )  |
+
+## Detailed Description
+
+
+**Note**: All transfer APIs are non-blocking unless specified otherwise, i.e they dont wait for the RX/TX operation to complete. 
+
+CAN (Controller Area Network) HAL driver provides APIs for CAN communication using the Bosch MCAN FD IP core 
+
+## Types Documentation
+
+### enum Mcan_Hal_StateType
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| MCAN_HAL_STATE_UNCONFIGURED | 0U| Instance is not configured.   |
+| MCAN_HAL_STATE_INITIALIZED | | Instance is initialized but not yet started on the bus.   |
+| MCAN_HAL_STATE_STOP | | Instance is stopped (SW_INIT mode, not on bus)   |
+| MCAN_HAL_STATE_START | | Instance is started and actively communicating on the bus.   |
+
+
+
+CAN instance states. 
+
+### enum Mcan_Hal_ProcessingModeType
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| MCAN_HAL_PROCESSING_MODE_POLLING | 0U| Polling mode — application calls the Poll API to check for events.   |
+| MCAN_HAL_PROCESSING_MODE_INTERRUPT | 1U| Interrupt mode — hardware interrupt triggers the registered callback.   |
+
+
+
+CAN processing mode. 
+
+Selects whether a CAN event (TX confirmation, RX indication) is handled by polling or by interrupt-driven callback. This is a controller-level, init-time setting — all hardware objects on the same controller share the same processing mode and it must not be changed after [Mcan_Hal_Init()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-init) returns. 
+
+
+### enum Mcan_Hal_MsgFormatType
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| MCAN_HAL_MSG_FORMAT_CLASSIC | 0U| Classic CAN message format (up to 8 bytes)   |
+| MCAN_HAL_MSG_FORMAT_FD | | CAN FD message format (up to 64 bytes)   |
+
+
+
+CAN Message Format Type. 
+
+### enum Mcan_Hal_MsgDirectionType
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| MCAN_HAL_MSG_DIRECTION_RX | 0U| Receive direction.   |
+| MCAN_HAL_MSG_DIRECTION_TX | | Transmit direction.   |
+
+
+
+CAN Message Direction Type. 
+
+### enum Mcan_Hal_RxFifoType
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| MCAN_HAL_RX_FIFO_0 | 0U| RX FIFO 0.   |
+| MCAN_HAL_RX_FIFO_1 | | RX FIFO 1.   |
+
+
+
+CAN RX FIFO Selection Type. 
+
+### enum Mcan_Hal_RxFifoModeType
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| MCAN_HAL_RX_FIFO_MODE_BLOCKING | 0U| Blocking mode (default): new messages are rejected when FIFO is full.   |
+| MCAN_HAL_RX_FIFO_MODE_OVERWRITE | 1U| Overwrite mode: oldest message is overwritten when FIFO is full.   |
+
+
+
+CAN RX FIFO Operation Mode Type. 
+
+Selects whether an RX FIFO operates in blocking or overwrite mode. Maps to MCAN_RXFnC.FnOM bit. 
+
+
+### enum Mcan_Hal_TxBufferType
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| MCAN_HAL_TX_BUFFER_FIFO | 0U| TX FIFO — messages transmitted in FIFO order (MCAN_TXBC.TFQM=0)   |
+| MCAN_HAL_TX_BUFFER_QUEUE | | TX Queue — messages transmitted in priority order, lowest ID first (MCAN_TXBC.TFQM=1)   |
+| MCAN_HAL_TX_BUFFER_DEDICATED | | TX Dedicated Buffer — message placed in a specific numbered buffer.   |
+
+
+
+CAN TX Buffer Selection Type. 
+
+### enum Mcan_Hal_RxFilterActionType
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| MCAN_HAL_RX_FILTER_ACTION_DISABLE | 0U| Disable filter element — no action (SFEC/EFEC = 000)   |
+| MCAN_HAL_RX_FILTER_ACTION_ACCEPT_FIFO0 | 1U| Accept the message into RX FIFO 0 on filter match (SFEC/EFEC = 001)   |
+| MCAN_HAL_RX_FILTER_ACTION_ACCEPT_FIFO1 | 2U| Accept the message into RX FIFO 1 on filter match (SFEC/EFEC = 002)   |
+| MCAN_HAL_RX_FILTER_ACTION_REJECT | 3U| Reject the message on filter match (SFEC/EFEC = 003)   |
+| MCAN_HAL_RX_FILTER_ACTION_HIGH_PRIORITY | 4U| Set High Priority Message interrupt (MCAN_IR.HPM) on filter match (SFEC/EFEC = 004)   |
+| MCAN_HAL_RX_FILTER_ACTION_HIGH_PRIORITY_FIFO0 | 5U| Set HPM interrupt and store in RX FIFO 0 on filter match (SFEC/EFEC = 005)   |
+| MCAN_HAL_RX_FILTER_ACTION_HIGH_PRIORITY_FIFO1 | 6U| Set HPM interrupt and store in RX FIFO 1 on filter match (SFEC/EFEC = 006)   |
+| MCAN_HAL_RX_FILTER_ACTION_STORE_RX_BUFFER | 7U| Store into dedicated Rx Buffer (SFEC/EFEC = 007, SFT/EFT ignored)   |
+
+
+
+CAN RX Filter Action Type. 
+
+Specifies the action taken when a filter element matches a received frame. Maps to the SFEC/EFEC field in the Standard/Extended Message ID Filter Element. 
+
+
+### enum Mcan_Hal_ProtocolErrorType
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| MCAN_HAL_PROTOCOL_ERROR_NO_ERROR | 0U| No error - LEC has been reset by successful reception/transmission.   |
+| MCAN_HAL_PROTOCOL_ERROR_STUFF_ERROR | | Bit stuffing error - more than 5 equal bits in a sequence.   |
+| MCAN_HAL_PROTOCOL_ERROR_FORM_ERROR | | Form error - fixed format part has wrong format.   |
+| MCAN_HAL_PROTOCOL_ERROR_ACK_ERROR | | ACK error - message was not acknowledged by another node.   |
+| MCAN_HAL_PROTOCOL_ERROR_BIT1_ERROR | | Bit 1 error - recessive bit was transmitted but dominant was monitored.   |
+| MCAN_HAL_PROTOCOL_ERROR_BIT0_ERROR | | Bit 0 error - dominant bit was transmitted but recessive was monitored.   |
+| MCAN_HAL_PROTOCOL_ERROR_CRC_ERROR | | CRC error - received CRC does not match calculated CRC.   |
+| MCAN_HAL_PROTOCOL_ERROR_NO_CHANGE | | No change - no CAN bus event detected since last read.   |
+
+
+
+CAN Protocol Error Code Type. 
+
+Enumerates the different protocol error codes that can occur during CAN communication. 
+
+
+### enum Mcan_Hal_ActivityStateType
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| MCAN_HAL_ACTIVITY_STATE_SYNCHRONIZING | 0U| Synchronizing - controller is synchronizing on CAN communication.   |
+| MCAN_HAL_ACTIVITY_STATE_IDLE | | Idle - controller is neither transmitting nor receiving.   |
+| MCAN_HAL_ACTIVITY_STATE_RECEIVER | | Receiver - controller is operating as receiver.   |
+| MCAN_HAL_ACTIVITY_STATE_TRANSMITTER | | Transmitter - controller is operating as transmitter.   |
+
+
+
+CAN Activity State Type. 
+
+Enumerates the different activity states of the CAN controller during communication. 
+
+
+### enum Mcan_Hal_NonMatchingFrameHandlingType
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| MCAN_HAL_NON_MATCHING_ACCEPT_FIFO0 | 0U| Accept non-matching frames into RX FIFO 0.   |
+| MCAN_HAL_NON_MATCHING_ACCEPT_FIFO1 | 1U| Accept non-matching frames into RX FIFO 1.   |
+| MCAN_HAL_NON_MATCHING_REJECT | 2U| Reject non-matching frames.   |
+
+
+
+CAN Non-matching Frame Handling Type. 
+
+Defines how received frames that do not match any filter element are handled. Maps to MCAN_GFC.ANFS (standard) and MCAN_GFC.ANFE (extended) fields. 
+
+
+### enum Mcan_Hal_RxFilterType
+
+| Enumerator | Value | Description |
+| ---------- | ----- | ----------- |
+| MCAN_HAL_RX_FILTER_TYPE_RANGE | 0U| Range filter: sfid2 >= ID >= sfid1 for standard, efid2 >= ID >= efid1 for extended.   |
+| MCAN_HAL_RX_FILTER_TYPE_DUAL | 1U| Dual filter: ID matches sfid1 OR sfid2.   |
+| MCAN_HAL_RX_FILTER_TYPE_MASK | 2U| Mask filter: (ID & mask) == (filter_id & mask)   |
+| MCAN_HAL_RX_FILTER_TYPE_RANGE_NO_XIDAM | 3U| Range filter without XIDAM mask (extended only, EFT = 11)   |
+
+
+
+CAN RX Filter Type. 
+
+Specifies the filter matching type for RX filtering. Maps to SFT[1:0] (standard) and EFT[1:0] (extended) fields. 
+
+
+### typedef Mcan_Hal_RxIndicationCallbackType
+
+```
+typedef void(* Mcan_Hal_RxIndicationCallbackType) (struct Mcan_Hal_InstanceType_s *instancePtr, Mcan_Hal_RxFifoType rxFifo, void *userArgsPtr);
+```
+
+CAN RX Indication callback function pointer type. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **rxFifo** RX FIFO that received the message (FIFO 0 or FIFO 1) 
+  * **userArgsPtr** Pointer to user arguments 
+
+
+Called when a CAN message is successfully received.
+
+
+### typedef Mcan_Hal_TxConfirmationCallbackType
+
+```
+typedef void(* Mcan_Hal_TxConfirmationCallbackType) (struct Mcan_Hal_InstanceType_s *instancePtr, void *userArgsPtr);
+```
+
+CAN TX Confirmation callback function pointer type. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **userArgsPtr** Pointer to user arguments 
+
+
+Called when a CAN message is successfully transmitted.
+
+
+### typedef Mcan_Hal_ErrorCallbackType
+
+```
+typedef void(* Mcan_Hal_ErrorCallbackType) (struct Mcan_Hal_InstanceType_s *instancePtr, uint32 intrStatus, void *userArgsPtr);
+```
+
+CAN Error/Status confirmation callback function pointer type. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **intrStatus** MCAN_IR register value captured before clearing, indicating which interrupt sources fired 
+  * **userArgsPtr** Pointer to user arguments 
+
+
+Called from [Mcan_Hal_InterruptHandler()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-interrupthandler) when one or more error or status interrupt sources (MCAN_IR register) are pending and enabled. The MCAN_IR value has already been cleared before this callback is invoked.
+
+
+### typedef Mcan_Hal_ProtocolStatusType
+
+```
+typedef uint32 Mcan_Hal_ProtocolStatusType;
+```
+
+CAN Protocol Status Type. 
+
+Raw MCAN_PSR register value. The caller can inspect individual fields using the MCAN_PSR_* bit-field masks defined in hw_mcan.h. This avoids the overhead of unpacking every field when only a subset is needed.
+
+Key fields in MCAN_PSR:
+
+* LEC [2:0] : Last Error Code (see [Mcan_Hal_ProtocolErrorType](group__MCAN__HAL__AM13E230X.md#enum-mcan-hal-protocolerrortype))
+* ACT [4:3] : Activity state (see [Mcan_Hal_ActivityStateType](group__MCAN__HAL__AM13E230X.md#enum-mcan-hal-activitystatetype))
+* EP [5] : Error Passive flag
+* EW [6] : Warning Status flag
+* BO [7] : Bus Off flag
+* DLEC [10:8] : Data phase Last Error Code
+* RESI [11] : ESI flag of last received FD message
+* RBRS [12] : BRS flag of last received FD message
+* RFDF [13] : Received an FD message flag
+* PXE [14] : Protocol Exception Event flag
+* TDCV [22:16]: Transmitter Delay Compensation Value (0-127 mtq) 
+
+
+
+## Functions Documentation
+
+### function Mcan_Hal_InitParamsSetDefault
+
+```
+sint32 Mcan_Hal_InitParamsSetDefault(
+    Mcan_Hal_InitParamsType * paramsPtr
+)
+```
+
+Initializes the CAN module with Default Parameters. 
+
+**Parameters**: 
+
+  * **paramsPtr** Pointer to CAN HW initialization parameters
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType]
+
+### function Mcan_Hal_MessageParamsSetDefault
+
+```
+sint32 Mcan_Hal_MessageParamsSetDefault(
+    Mcan_Hal_MessageParamsType * msgParamsPtr
+)
+```
+
+Initializes the CAN Message Parameters with Default Values. 
+
+**Parameters**: 
+
+  * **msgParamsPtr** Pointer to CAN message parameters
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_PARAM_POINTER](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-param-pointer) if msgParamsPtr is NULL 
+
+Sets all fields of the [Mcan_Hal_MessageParamsType](structMcan__Hal__MessageParamsType.md) structure to their default values. This function should be called before configuring specific message parameters.
+
+
+### function Mcan_Hal_Init
+
+```
+sint32 Mcan_Hal_Init(
+    Mcan_Hal_InstanceType * instancePtr,
+    const Mcan_Hal_InitParamsType * paramsPtr
+)
+```
+
+Initialize a CAN HW instance. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **paramsPtr** Pointer to CAN HW initialization parameters
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL [MCAN_HAL_ERROR_INVALID_PARAM_POINTER](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-param-pointer) if paramsPtr is NULL [MCAN_HAL_ERROR_INVALID_STATE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-state) if instancePtr is not in UNCONFIGURED state 
+
+Initializes the CAN hardware instance with the provided configuration parameters. Sets up the basic instance structure, registers, and state.
+
+
+### function Mcan_Hal_DeInit
+
+```
+sint32 Mcan_Hal_DeInit(
+    Mcan_Hal_InstanceType * instancePtr
+)
+```
+
+De-initialize a CAN HW instance. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL 
+
+Disable the HW and any enabled interrupts at the CAN HW. Resets the instance state to UNCONFIGURED.
+
+
+### function Mcan_Hal_SetBaudrate
+
+```
+sint32 Mcan_Hal_SetBaudrate(
+    Mcan_Hal_InstanceType * instancePtr,
+    const Mcan_Hal_BaudParamsType * bitparamsPtr
+)
+```
+
+Set CAN bit rate parameters. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **bitparamsPtr** Pointer to CAN bit rate parameters
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL [MCAN_HAL_ERROR_INVALID_PARAM_POINTER](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-param-pointer) if bitparamsPtr is NULL 
+
+**Precondition**: CAN communication must be stopped (controller in SW_INIT mode, MCAN_CCCR.INIT=1 and CCE=1)
+
+Configures the CAN bit rate using the provided parameters. Must be called while controller is in SW_INIT mode (after [Mcan_Hal_Init()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-init), before [Mcan_Hal_Start()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-start)).
+
+
+### function Mcan_Hal_GetMsgRamLayout
+
+```
+sint32 Mcan_Hal_GetMsgRamLayout(
+    const Mcan_Hal_InstanceType * instancePtr,
+    Mcan_Hal_MsgRamLayoutType * layoutPtr
+)
+```
+
+Get the configured Message RAM layout. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **layoutPtr** Pointer to structure to receive all section start addresses
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL [MCAN_HAL_ERROR_INVALID_PARAM_POINTER](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-param-pointer) if layoutPtr is NULL 
+
+**Precondition**: [Mcan_Hal_Init()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-init) must have been called successfully.
+
+Reads the hardware address registers for all Message RAM sections (Standard/Extended filter lists, TX buffers, TX Event FIFO, RX FIFO 0/1, RX buffers) and returns them in a single [Mcan_Hal_MsgRamLayoutType](structMcan__Hal__MsgRamLayoutType.md) structure. A field is 0 when the corresponding section was not configured.
+
+
+### function Mcan_Hal_Start
+
+```
+sint32 Mcan_Hal_Start(
+    Mcan_Hal_InstanceType * instancePtr
+)
+```
+
+Start CAN protocol operation. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL 
+
+**Precondition**: Controller must be in INITIALIZED or STOP state (after [Mcan_Hal_Init()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-init) and [Mcan_Hal_SetBaudrate()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-setbaudrate))
+
+Configures message RAM with default settings (if not already configured), then transitions CAN controller from SW_INIT mode to Normal operational mode by clearing MCAN_CCCR.INIT. After this call, the controller is actively monitoring the CAN bus and can transmit/receive messages. Instance state transitions to START.
+
+
+### function Mcan_Hal_Stop
+
+```
+sint32 Mcan_Hal_Stop(
+    Mcan_Hal_InstanceType * instancePtr
+)
+```
+
+Stop CAN protocol operation gracefully. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL
+
+**Note**: This function is non-blocking. Use [Mcan_Hal_GetStopStatus()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-getstopstatus) to poll for completion. Use [Mcan_Hal_ImmediateStop()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-immediatestop) if immediate shutdown is required. 
+
+Requests a graceful stop by setting MCAN_CCCR.INIT=1. The controller finishes any ongoing transmission before stopping. Poll [Mcan_Hal_GetStopStatus()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-getstopstatus) until the controller is fully stopped before reconfiguring or de-initializing the instance. Instance state transitions to STOP.
+
+
+### function Mcan_Hal_GetStopStatus
+
+```
+sint32 Mcan_Hal_GetStopStatus(
+    const Mcan_Hal_InstanceType * instancePtr,
+    boolean * isStopPtr
+)
+```
+
+Get whether the CAN controller has completed its stop sequence. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **isStopPtr** Pointer to boolean; set to TRUE when the controller is stopped (MCAN_CCCR.INIT=1), FALSE otherwise
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL [MCAN_HAL_ERROR_INVALID_PARAM_POINTER](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-param-pointer) if isStopPtr is NULL 
+
+Returns whether the controller has completed stopping after [Mcan_Hal_Stop()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-stop) or [Mcan_Hal_ImmediateStop()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-immediatestop) was called. Poll this API until it returns TRUE before reconfiguring or de-initializing the instance.
+
+
+### function Mcan_Hal_ImmediateStop
+
+```
+sint32 Mcan_Hal_ImmediateStop(
+    Mcan_Hal_InstanceType * instancePtr
+)
+```
+
+Stop CAN protocol operation immediately. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL 
+
+Stops the CAN protocol operation immediately by setting MCAN_CCCR.INIT=1 without waiting for ongoing transmissions to complete. Instance state transitions to STOP.
+
+
+### function Mcan_Hal_Reset
+
+```
+sint32 Mcan_Hal_Reset(
+    const Mcan_Hal_InstanceType * instancePtr
+)
+```
+
+Reset CAN controller. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL 
+
+Performs a software reset of the CAN controller by toggling MCAN_CCCR.INIT, resetting all state machines. Can only be called when the controller is stopped.
+
+
+### function Mcan_Hal_EnableTestMode
+
+```
+sint32 Mcan_Hal_EnableTestMode(
+    const Mcan_Hal_InstanceType * instancePtr
+)
+```
+
+Enable CAN test mode. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL 
+
+**Precondition**: CAN controller must be in SW_INIT mode (MCAN_CCCR.INIT=1 and CCE=1)
+
+Enables the CAN controller test mode by setting MCAN_CCCR.TEST=1, which grants write access to the MCAN_TEST register.
+
+
+### function Mcan_Hal_ConfigureLoopbackMode
+
+```
+sint32 Mcan_Hal_ConfigureLoopbackMode(
+    const Mcan_Hal_InstanceType * instancePtr,
+    boolean enable
+)
+```
+
+Enable or disable CAN internal loopback mode. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **enable** TRUE to enable loopback (set MCAN_TEST.LBCK), FALSE to disable loopback (clear MCAN_TEST.LBCK)
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL [MCAN_HAL_ERROR_INVALID_STATE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-state) if test mode is not enabled or controller is started 
+
+**Precondition**: 
+
+  * Test mode must be enabled via [Mcan_Hal_EnableTestMode()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-enabletestmode) before calling this function. 
+  * CAN controller must be in SW_INIT mode (MCAN_CCCR.INIT=1 and CCE=1)
+
+
+Controls the MCAN_TEST.LBCK bit to connect (or disconnect) the TX output internally to the RX input. When enabled with MCAN_CCCR.MON=1 (internal loopback), every transmitted frame is received by this node without appearing on the external CAN bus. When enabled without MON (external loopback), transmitted frames appear on the bus and are also received by this node.
+
+
+### function Mcan_Hal_GetProtocolControllerStatus
+
+```
+sint32 Mcan_Hal_GetProtocolControllerStatus(
+    const Mcan_Hal_InstanceType * instancePtr,
+    uint32 * protocolControllerStatusPtr
+)
+```
+
+Get CAN protocol controller status. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **protocolControllerStatusPtr** Pointer to store the bitmask of active MCAN_HAL_PROTOCOL_CONTROLLER_STATUS flags
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL [MCAN_HAL_ERROR_INVALID_PARAM_POINTER](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-param-pointer) if protocolControllerStatusPtr is NULL 
+
+Reads the MCAN_PSR register and returns a bitmask of active [MCAN_HAL_PROTOCOL_CONTROLLER_STATUS] flags. Multiple flags may be set simultaneously; test individual bits with the MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_* macros.
+
+
+### function Mcan_Hal_GetErrorCounterStatus
+
+```
+sint32 Mcan_Hal_GetErrorCounterStatus(
+    Mcan_Hal_InstanceType * instancePtr,
+    Mcan_Hal_ErrorCounterStatusType * counterPtr
+)
+```
+
+Get CAN error counter status. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **counterPtr** Pointer to store error counter status information
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL [MCAN_HAL_ERROR_INVALID_PARAM_POINTER](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-param-pointer) if counterPtr is NULL 
+
+Retrieves the transmit and receive error counters along with error passive status from MCAN_ECR register.
+
+
+### function Mcan_Hal_GetHighPriorityMsgStatus
+
+```
+sint32 Mcan_Hal_GetHighPriorityMsgStatus(
+    const Mcan_Hal_InstanceType * instancePtr,
+    Mcan_Hal_HighPriorityMsgStatusType * statusPtr
+)
+```
+
+Get High Priority Message status. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **statusPtr** Pointer to store high priority message status
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL [MCAN_HAL_ERROR_INVALID_PARAM_POINTER](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-param-pointer) if statusPtr is NULL 
+
+Reads the MCAN_HPMS register which is updated whenever a filter element configured with SFEC/EFEC = 100, 101, or 110 (High Priority Message actions) matches a received frame.
+
+
+### function Mcan_Hal_Tx
+
+```
+sint32 Mcan_Hal_Tx(
+    Mcan_Hal_InstanceType * instancePtr,
+    const Mcan_Hal_MessageParamsType * msgParamsPtr,
+    const Mcan_Hal_TransferParamsType * transferParamsPtr
+)
+```
+
+Transmit a CAN message. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **msgParamsPtr** Pointer to message parameters (ID, format, flags) 
+  * **transferParamsPtr** Pointer to transfer parameters (data buffer and length)
+
+
+**Return**: 
+
+  * [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) : Message queued successfully 
+  * [MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) : instancePtr is NULL 
+  * [MCAN_HAL_ERROR_INVALID_PARAMS](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-params) : Invalid message length, ID range, or buffer index 
+  * [MCAN_HAL_ERROR_INVALID_STATE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-state) : Controller not in START state 
+  * [MCAN_HAL_ERROR_HW_BUSY](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-hw-busy) : TX FIFO/Queue full 
+
+
+**Precondition**: 
+
+  * Controller must be in START state (after [Mcan_Hal_Start()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-start)) 
+  * For Classic CAN: DataLenBytes must be 0-8; for CAN FD: 0-64 
+  * For standard ID: MessageID must be 0-0x7FF; for extended: 0-0x1FFFFFFF 
+  * DataBufferPtr must point to a buffer of at least DataLenBytes bytes
+
+
+Queues a CAN message for transmission via the specified TX buffer type (FIFO, Queue, or Dedicated buffer).
+
+
+### function Mcan_Hal_CancelTxBuffer
+
+```
+sint32 Mcan_Hal_CancelTxBuffer(
+    Mcan_Hal_InstanceType * instancePtr,
+    uint8 bufferIndex
+)
+```
+
+Cancel a pending TX buffer transmission. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **bufferIndex** TX buffer index to cancel (0-31)
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL [MCAN_HAL_ERROR_INVALID_PARAMS](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-params) if bufferIndex > 31 
+
+Requests cancellation of a pending transmission from a dedicated TX buffer or TX Queue buffer by setting the corresponding bit in MCAN_TXBCR. Cancellation is not intended for TX FIFO. Successful cancellation is signaled by MCAN_TXBCF and interrupt MCAN_IR.TCF.
+
+
+### function Mcan_Hal_GetTxFifoStatus
+
+```
+sint32 Mcan_Hal_GetTxFifoStatus(
+    Mcan_Hal_InstanceType * instancePtr,
+    Mcan_Hal_TxFifoStatusType * statusPtr
+)
+```
+
+Get TX FIFO Status. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **statusPtr** Pointer to store TX FIFO status
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL [MCAN_HAL_ERROR_INVALID_PARAM_POINTER](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-param-pointer) if statusPtr is NULL 
+
+Retrieves status information about the TX FIFO including free level, read/write indices, and full flag from MCAN_TXFQS register.
+
+
+### function Mcan_Hal_CheckTxConfirmationPoll
+
+```
+sint32 Mcan_Hal_CheckTxConfirmationPoll(
+    const Mcan_Hal_InstanceType * instancePtr,
+    boolean * isTransferCompletePtr
+)
+```
+
+Check TX Confirmation status (polling mode) 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **isTransferCompletePtr** Pointer to store transfer completion status (TRUE if transfer completed, FALSE otherwise)
+
+
+**Return**: 
+
+  * [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) if a TX confirmation is available 
+  * [MCAN_HAL_FIFO_EMPTY](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-fifo-empty) if no transmission has completed yet 
+  * [MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL 
+  * [MCAN_HAL_ERROR_INVALID_PARAM_POINTER](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-param-pointer) if isTransferCompletePtr is NULL 
+
+
+Checks the TX Event FIFO new entry flag (MCAN_IR.TEFN) to determine whether the controller has successfully transmitted a frame. Returns MCAN_HAL_FIFO_EMPTY when no transmission has completed yet. Use [Mcan_Hal_TxEventFifoDequeue()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-txeventfifodequeue) to retrieve the TX event details after this returns MCAN_HAL_ERROR_NONE.
+
+
+### function Mcan_Hal_TxEventFifoDequeue
+
+```
+sint32 Mcan_Hal_TxEventFifoDequeue(
+    Mcan_Hal_InstanceType * instancePtr,
+    Mcan_Hal_TxEventFifoElementType * txEventElemPtr
+)
+```
+
+Dequeue one TX event element and invoke the TX confirmation callback. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **txEventElemPtr** Pointer to structure to receive the TX event element fields
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL [MCAN_HAL_ERROR_INVALID_PARAM_POINTER](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-param-pointer) if txEventElemPtr is NULL [MCAN_HAL_FIFO_EMPTY](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-fifo-empty) if TX Event FIFO is empty 
+
+Reads the next element from the TX Event FIFO, advances the get index (MCAN_TXEFA), and invokes the TX confirmation callback registered during [Mcan_Hal_Init()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-init) when the TEFN flag is set.
+
+
+### function Mcan_Hal_RxPoll
+
+```
+sint32 Mcan_Hal_RxPoll(
+    Mcan_Hal_InstanceType * instancePtr
+)
+```
+
+Check whether a CAN frame has been received (polling mode) 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance
+
+
+**Return**: 
+
+  * [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) if at least one RX FIFO has a received frame 
+  * [MCAN_HAL_FIFO_EMPTY](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-fifo-empty) if no frame has been received 
+  * [MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL 
+
+
+Checks the RX FIFO new message flags (MCAN_IR.RF0N / MCAN_IR.RF1N) to determine which RX FIFOs have received at least one frame. Returns MCAN_HAL_ERROR_NONE when at least one FIFO has data, or MCAN_HAL_FIFO_EMPTY when neither FIFO has a pending frame. Use [Mcan_Hal_RxFifoDequeue()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-rxfifodequeue) to read the received frame.
+
+
+### function Mcan_Hal_RxFifoDequeue
+
+```
+sint32 Mcan_Hal_RxFifoDequeue(
+    Mcan_Hal_InstanceType * instancePtr,
+    Mcan_Hal_RxFifoType rxFifo,
+    Mcan_Hal_MessageParamsType * msgParamsPtr,
+    Mcan_Hal_TransferParamsType * transferParamsPtr
+)
+```
+
+Dequeue one RX frame from the specified RX FIFO and invoke the RX indication callback. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **rxFifo** RX FIFO to dequeue from (FIFO 0 or FIFO 1) 
+  * **msgParamsPtr** Pointer to message parameters; populated with received frame header fields on return 
+  * **transferParamsPtr** Pointer to transfer parameters; DataBufferPtr must point to a buffer large enough to hold the received payload (up to MCAN_HAL_MSG_LEN_MAX_FD_BYTES)
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL [MCAN_HAL_ERROR_INVALID_PARAM_POINTER](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-param-pointer) if msgParamsPtr or transferParamsPtr is NULL [MCAN_HAL_FIFO_EMPTY](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-fifo-empty) if the specified RX FIFO is empty [MCAN_HAL_ERROR_INVALID_PARAMS](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-params) if caller buffer too small for received frame 
+
+Reads one frame from the specified RX FIFO into mhParamsPtr and transferParamsPtr, advances the FIFO get index (MCAN_RXFnA), and invokes the RX indication callback registered during [Mcan_Hal_Init()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-init). Usable from both ISR and polling contexts.
+
+
+### function Mcan_Hal_ReadRxBuffer
+
+```
+sint32 Mcan_Hal_ReadRxBuffer(
+    Mcan_Hal_InstanceType * instancePtr,
+    uint8 bufferIndex,
+    Mcan_Hal_MessageParamsType * msgParamsPtr,
+    Mcan_Hal_TransferParamsType * transferParamsPtr
+)
+```
+
+Read CAN message from a dedicated RX buffer. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **bufferIndex** Dedicated RX buffer index (0 to MCAN_HAL_RX_BUFFER_MAX-1) 
+  * **msgParamsPtr** Pointer to message parameters (filled with received message info) 
+  * **transferParamsPtr** Input: DataLenBytes = buffer size; Output: actual received length
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL [MCAN_HAL_ERROR_INVALID_PARAM_POINTER](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-param-pointer) if msgParamsPtr or transferParamsPtr is NULL [MCAN_HAL_ERROR_INVALID_PARAMS](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-params) if bufferIndex >= MCAN_HAL_RX_BUFFER_MAX or buffer too small 
+
+Reads a received message from the specified dedicated RX buffer in the Message RAM.
+
+
+### function Mcan_Hal_AddRxFilterElement
+
+```
+sint32 Mcan_Hal_AddRxFilterElement(
+    Mcan_Hal_InstanceType * instancePtr,
+    const Mcan_Hal_RxFilterElementType * filterElementPtr
+)
+```
+
+Add or overwrite an RX filter element. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **filterElementPtr** Pointer to filter element configuration; FilterIndex selects the slot to write (0-127 for standard, 0-63 for extended)
+
+
+**Return**: 
+
+  * [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success 
+  * [MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL 
+  * [MCAN_HAL_ERROR_INVALID_PARAM_POINTER](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-param-pointer) if filterElementPtr is NULL 
+  * [MCAN_HAL_ERROR_INVALID_PARAMS](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-params) if FilterIndex is out of range for the ID type or FilterType is invalid 
+
+
+Writes an RX filter element at the index specified by filterElementPtr->FilterIndex. For standard ID filters: FilterIndex must be 0 to (MCAN_HAL_RX_STD_FILTER_ELEMENT_MAX - 1). For extended ID filters (UseExtendedID=TRUE): FilterIndex must be 0 to (MCAN_HAL_RX_EXT_FILTER_ELEMENT_MAX - 1). Filter elements can be added or updated at runtime while the IP is in operation.
+
+Filter Type Configuration:
+
+* RANGE (0): For standard ID: sfid2 >= ID >= sfid1; For extended: efid2 >= ID >= efid1
+* DUAL (1): ID matches sfid1 OR sfid2 (default, commonly used)
+* MASK (2): Classic mask filtering: (ID & mask) == (filter_id & mask)
+* RANGE_NO_XIDAM (3): Range filter without XIDAM mask (extended only)
+
+
+### function Mcan_Hal_UpdateRxFilterElement
+
+```
+sint32 Mcan_Hal_UpdateRxFilterElement(
+    Mcan_Hal_InstanceType * instancePtr,
+    uint8 filterIndex,
+    const Mcan_Hal_RxFilterElementType * filterElementPtr
+)
+```
+
+Update an existing RX filter element at runtime. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **filterIndex** Index of the filter element to update (0-based) 
+  * **filterElementPtr** Pointer to the new filter parameters
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL [MCAN_HAL_ERROR_INVALID_PARAM_POINTER](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-param-pointer) if filterElementPtr is NULL [MCAN_HAL_ERROR_INVALID_PARAMS](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-params) if filterIndex is out of range 
+
+Overwrites the configuration of an existing filter element at the specified index without changing the filter count. Can be used to modify filter parameters (e.g. change ID, mask, accept/reject action) while the IP is in operation.
+
+
+### function Mcan_Hal_ClearRxFilterElement
+
+```
+sint32 Mcan_Hal_ClearRxFilterElement(
+    Mcan_Hal_InstanceType * instancePtr,
+    uint8 filterIndex
+)
+```
+
+Clear RX filter element. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **filterIndex** Filter element index to clear (0 to MCAN_HAL_RX_FILTER_ELEMENT_MAX-1)
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL [MCAN_HAL_ERROR_INVALID_PARAMS](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-params) if filterIndex is out of range 
+
+Clears/removes an RX filter element at the specified index. This disables the filter and resets its configuration. The filter element can be reconfigured later using [Mcan_Hal_AddRxFilterElement()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-addrxfilterelement).
+
+Filter elements can be cleared anytime while the IP is in operation.
+
+
+### function Mcan_Hal_EnableInterruptLine
+
+```
+sint32 Mcan_Hal_EnableInterruptLine(
+    Mcan_Hal_InstanceType * instancePtr,
+    uint8 line,
+    boolean enable
+)
+```
+
+Enable/Disable Interrupt Line. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance 
+  * **line** Interrupt line number (0 or 1) 
+  * **enable** TRUE to enable, FALSE to disable
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType][MCAN_HAL_ERROR_INVALID_INSTANCE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-instance) if instancePtr is NULL [MCAN_HAL_ERROR_INVALID_PARAMS](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-invalid-params) if line > 1 
+
+Enables or disables an interrupt line at the controller level via MCAN_ILE register.
+
+
+### function Mcan_Hal_InterruptHandler
+
+```
+sint32 Mcan_Hal_InterruptHandler(
+    Mcan_Hal_InstanceType * instancePtr
+)
+```
+
+CAN Interrupt Handler (INT0 line) 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code [Mcan_Hal_ErrorType]
+
+**Warning**: If callbacks are NULL, they will be safely skipped without errors. 
+
+**Precondition**: 
+
+  * This function must be called from the CAN INT0 interrupt service routine (ISR) 
+  * Interrupts are enabled automatically by [Mcan_Hal_Init()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-init) using the TxIntrMask, RxIntrMask, and ErrorIntrMask fields in the initialization parameters. 
+  * Callbacks must be provided in [Mcan_Hal_TxConfigType](structMcan__Hal__TxConfigType.md), [Mcan_Hal_RxConfigType](structMcan__Hal__RxConfigType.md), and [Mcan_Hal_InitParamsType](structMcan__Hal__InitParamsType.md) before calling [Mcan_Hal_Init()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-init)
+
+
+Main interrupt handler for MCAN INT0 line. Processes all pending interrupts from the CAN controller and invokes registered callbacks for RX messages, TX confirmations, and error/status events.
+
+
+### function Mcan_Hal_InterruptHandler_Line1
+
+```
+sint32 Mcan_Hal_InterruptHandler_Line1(
+    Mcan_Hal_InstanceType * instancePtr
+)
+```
+
+CAN Interrupt Handler for MCAN Interrupt Line 1. 
+
+**Parameters**: 
+
+  * **instancePtr** Pointer to CAN HW instance
+
+
+**Return**: [MCAN_HAL_ERROR_NONE](group__MCAN__HAL__AM13E230X.md#define-mcan-hal-error-none) on success, otherwise error code
+
+**Note**: For single interrupt line operation, only use [Mcan_Hal_InterruptHandler()](group__MCAN__HAL__AM13E230X.md#function-mcan-hal-interrupthandler) and leave INT1 unconnected. 
+
+**Precondition**: 
+
+  * This function must be called from the CAN INT1 interrupt service routine 
+  * Callbacks must be registered before enabling interrupts
+
+
+ISR wrapper for MCAN interrupt line 1. Connect this to the CPU interrupt for MCAN_IRQ_INT1 in the NVIC/interrupt controller.
+
+
+
+
+## Macros Documentation
+
+### define MCAN_HAL_ERROR_NONE
+
+```
+#define MCAN_HAL_ERROR_NONE (0)
+```
+
+No error. 
+
+### define MCAN_HAL_ERROR_INVALID_INSTANCE
+
+```
+#define MCAN_HAL_ERROR_INVALID_INSTANCE (1)
+```
+
+Invalid instance pointer. 
+
+### define MCAN_HAL_ERROR_INVALID_PARAM_POINTER
+
+```
+#define MCAN_HAL_ERROR_INVALID_PARAM_POINTER (2)
+```
+
+Invalid parameter pointer. 
+
+### define MCAN_HAL_ERROR_INVALID_PARAMS
+
+```
+#define MCAN_HAL_ERROR_INVALID_PARAMS (3)
+```
+
+Invalid parameters. 
+
+### define MCAN_HAL_ERROR_UNSUPPORTED_FEATURE
+
+```
+#define MCAN_HAL_ERROR_UNSUPPORTED_FEATURE (4)
+```
+
+Unsupported operation. 
+
+### define MCAN_HAL_ERROR_HW_BUSY
+
+```
+#define MCAN_HAL_ERROR_HW_BUSY (5)
+```
+
+CAN transfer fail since underlying HW was busy. 
+
+### define MCAN_HAL_ERROR_INVALID_STATE
+
+```
+#define MCAN_HAL_ERROR_INVALID_STATE (6)
+```
+
+Invalid state for the requested operation. 
+
+### define MCAN_HAL_FIFO_EMPTY
+
+```
+#define MCAN_HAL_FIFO_EMPTY (7)
+```
+
+RX FIFO is empty — no message available to read. 
+
+### define MCAN_HAL_MSG_LEN_MAX_CLASSIC_BYTES
+
+```
+#define MCAN_HAL_MSG_LEN_MAX_CLASSIC_BYTES (8U)
+```
+
+Maximum data length for Classic CAN (8 bytes) 
+
+### define MCAN_HAL_MSG_LEN_MAX_FD_BYTES
+
+```
+#define MCAN_HAL_MSG_LEN_MAX_FD_BYTES (64U)
+```
+
+Maximum data length for CAN FD (64 bytes) 
+
+### define MCAN_HAL_INTR_SRC_TX_EVENT_FIFO_NEW_ENTRY
+
+```
+#define MCAN_HAL_INTR_SRC_TX_EVENT_FIFO_NEW_ENTRY (MCAN_IR_TEFN_MASK)
+```
+
+TX Event FIFO New Entry. 
+
+### define MCAN_HAL_INTR_SRC_TX_EVENT_FIFO_WATERMARK
+
+```
+#define MCAN_HAL_INTR_SRC_TX_EVENT_FIFO_WATERMARK (MCAN_IR_TEFW_MASK)
+```
+
+TX Event FIFO Watermark Reached. 
+
+### define MCAN_HAL_INTR_SRC_TX_EVENT_FIFO_FULL
+
+```
+#define MCAN_HAL_INTR_SRC_TX_EVENT_FIFO_FULL (MCAN_IR_TEFF_MASK)
+```
+
+TX Event FIFO Full. 
+
+### define MCAN_HAL_INTR_SRC_TX_EVENT_FIFO_ELEM_LOST
+
+```
+#define MCAN_HAL_INTR_SRC_TX_EVENT_FIFO_ELEM_LOST (MCAN_IR_TEFL_MASK)
+```
+
+TX Event FIFO Element Lost. 
+
+### define MCAN_HAL_INTR_SRC_TX_FIFO_EMPTY
+
+```
+#define MCAN_HAL_INTR_SRC_TX_FIFO_EMPTY (MCAN_IR_TFE_MASK)
+```
+
+TX FIFO Empty. 
+
+### define MCAN_HAL_INTR_SRC_TX_COMPLETE
+
+```
+#define MCAN_HAL_INTR_SRC_TX_COMPLETE (MCAN_IR_TC_MASK)
+```
+
+Transmission Completed. 
+
+### define MCAN_HAL_INTR_SRC_TX_CANCEL_FINISH
+
+```
+#define MCAN_HAL_INTR_SRC_TX_CANCEL_FINISH (MCAN_IR_TCF_MASK)
+```
+
+Transmission Cancellation Finished. 
+
+### define MCAN_HAL_INTR_SRC_TX_DEFAULT
+
+```
+#define MCAN_HAL_INTR_SRC_TX_DEFAULT     ((uint32)(MCAN_HAL_INTR_SRC_TX_EVENT_FIFO_NEW_ENTRY | MCAN_HAL_INTR_SRC_TX_EVENT_FIFO_ELEM_LOST))
+```
+
+Default TX interrupt mask. 
+
+### define MCAN_HAL_INTR_SRC_RX_FIFO0_NEW_MSG
+
+```
+#define MCAN_HAL_INTR_SRC_RX_FIFO0_NEW_MSG (MCAN_IR_RF0N_MASK)
+```
+
+RX FIFO 0 New Message. 
+
+### define MCAN_HAL_INTR_SRC_RX_FIFO0_WATERMARK
+
+```
+#define MCAN_HAL_INTR_SRC_RX_FIFO0_WATERMARK (MCAN_IR_RF0W_MASK)
+```
+
+RX FIFO 0 Watermark Reached. 
+
+### define MCAN_HAL_INTR_SRC_RX_FIFO0_FULL
+
+```
+#define MCAN_HAL_INTR_SRC_RX_FIFO0_FULL (MCAN_IR_RF0F_MASK)
+```
+
+RX FIFO 0 Full. 
+
+### define MCAN_HAL_INTR_SRC_RX_FIFO0_MSG_LOST
+
+```
+#define MCAN_HAL_INTR_SRC_RX_FIFO0_MSG_LOST (MCAN_IR_RF0L_MASK)
+```
+
+RX FIFO 0 Message Lost. 
+
+### define MCAN_HAL_INTR_SRC_RX_FIFO1_NEW_MSG
+
+```
+#define MCAN_HAL_INTR_SRC_RX_FIFO1_NEW_MSG (MCAN_IR_RF1N_MASK)
+```
+
+RX FIFO 1 New Message. 
+
+### define MCAN_HAL_INTR_SRC_RX_FIFO1_WATERMARK
+
+```
+#define MCAN_HAL_INTR_SRC_RX_FIFO1_WATERMARK (MCAN_IR_RF1W_MASK)
+```
+
+RX FIFO 1 Watermark Reached. 
+
+### define MCAN_HAL_INTR_SRC_RX_FIFO1_FULL
+
+```
+#define MCAN_HAL_INTR_SRC_RX_FIFO1_FULL (MCAN_IR_RF1F_MASK)
+```
+
+RX FIFO 1 Full. 
+
+### define MCAN_HAL_INTR_SRC_RX_FIFO1_MSG_LOST
+
+```
+#define MCAN_HAL_INTR_SRC_RX_FIFO1_MSG_LOST (MCAN_IR_RF1L_MASK)
+```
+
+RX FIFO 1 Message Lost. 
+
+### define MCAN_HAL_INTR_SRC_RX_HIGH_PRIORITY_MSG
+
+```
+#define MCAN_HAL_INTR_SRC_RX_HIGH_PRIORITY_MSG (MCAN_IR_HPM_MASK)
+```
+
+High Priority Message. 
+
+### define MCAN_HAL_INTR_SRC_RX_DEDICATED_BUF
+
+```
+#define MCAN_HAL_INTR_SRC_RX_DEDICATED_BUF (MCAN_IR_DRX_MASK)
+```
+
+Message Stored to Dedicated RX Buffer. 
+
+### define MCAN_HAL_INTR_SRC_RX_DEFAULT
+
+```
+#define MCAN_HAL_INTR_SRC_RX_DEFAULT     ((uint32)(MCAN_HAL_INTR_SRC_RX_FIFO0_NEW_MSG | MCAN_HAL_INTR_SRC_RX_FIFO0_MSG_LOST | \
+              MCAN_HAL_INTR_SRC_RX_FIFO1_NEW_MSG | MCAN_HAL_INTR_SRC_RX_FIFO1_MSG_LOST))
+```
+
+Default RX interrupt mask. 
+
+### define MCAN_HAL_INTR_SRC_ERR_ERROR_PASSIVE
+
+```
+#define MCAN_HAL_INTR_SRC_ERR_ERROR_PASSIVE (MCAN_IR_EP_MASK)
+```
+
+Error Passive state change. 
+
+### define MCAN_HAL_INTR_SRC_ERR_WARNING
+
+```
+#define MCAN_HAL_INTR_SRC_ERR_WARNING (MCAN_IR_EW_MASK)
+```
+
+Warning Status change. 
+
+### define MCAN_HAL_INTR_SRC_ERR_BUS_OFF
+
+```
+#define MCAN_HAL_INTR_SRC_ERR_BUS_OFF (MCAN_IR_BO_MASK)
+```
+
+Bus Off state change. 
+
+### define MCAN_HAL_INTR_SRC_ERR_WATCHDOG
+
+```
+#define MCAN_HAL_INTR_SRC_ERR_WATCHDOG (MCAN_IR_WDI_MASK)
+```
+
+Watchdog Interrupt. 
+
+### define MCAN_HAL_INTR_SRC_ERR_PROTOCOL_ARB
+
+```
+#define MCAN_HAL_INTR_SRC_ERR_PROTOCOL_ARB (MCAN_IR_PEA_MASK)
+```
+
+Protocol Error in Arbitration Phase. 
+
+### define MCAN_HAL_INTR_SRC_ERR_PROTOCOL_DATA
+
+```
+#define MCAN_HAL_INTR_SRC_ERR_PROTOCOL_DATA (MCAN_IR_PED_MASK)
+```
+
+Protocol Error in Data Phase. 
+
+### define MCAN_HAL_INTR_SRC_ERR_RESERVED_ADDR
+
+```
+#define MCAN_HAL_INTR_SRC_ERR_RESERVED_ADDR (MCAN_IR_ARA_MASK)
+```
+
+Access to Reserved Address. 
+
+### define MCAN_HAL_INTR_SRC_ERR_MSG_RAM_ACCESS
+
+```
+#define MCAN_HAL_INTR_SRC_ERR_MSG_RAM_ACCESS (MCAN_IR_MRAF_MASK)
+```
+
+Message RAM Access Failure. 
+
+### define MCAN_HAL_INTR_SRC_ERR_TIMEOUT
+
+```
+#define MCAN_HAL_INTR_SRC_ERR_TIMEOUT (MCAN_IR_TOO_MASK)
+```
+
+Timeout Occurred. 
+
+### define MCAN_HAL_INTR_SRC_ERR_TIMESTAMP_WRAP
+
+```
+#define MCAN_HAL_INTR_SRC_ERR_TIMESTAMP_WRAP (MCAN_IR_TSW_MASK)
+```
+
+Timestamp Wraparound. 
+
+### define MCAN_HAL_INTR_SRC_ERR_LOGGING_OVERFLOW
+
+```
+#define MCAN_HAL_INTR_SRC_ERR_LOGGING_OVERFLOW (MCAN_IR_ELO_MASK)
+```
+
+Error Logging Overflow. 
+
+### define MCAN_HAL_INTR_SRC_ERR_DEFAULT
+
+```
+#define MCAN_HAL_INTR_SRC_ERR_DEFAULT     ((uint32)(MCAN_HAL_INTR_SRC_ERR_BUS_OFF | MCAN_HAL_INTR_SRC_ERR_ERROR_PASSIVE | MCAN_HAL_INTR_SRC_ERR_WARNING | \
+              MCAN_HAL_INTR_SRC_ERR_MSG_RAM_ACCESS))
+```
+
+Default error interrupt mask. 
+
+### define MCAN_HAL_RX_STD_FILTER_ELEMENT_MAX
+
+```
+#define MCAN_HAL_RX_STD_FILTER_ELEMENT_MAX (128U)
+```
+
+Maximum number of standard ID RX filter elements supported by MCAN FD. 
+
+### define MCAN_HAL_RX_EXT_FILTER_ELEMENT_MAX
+
+```
+#define MCAN_HAL_RX_EXT_FILTER_ELEMENT_MAX (64U)
+```
+
+Maximum number of extended ID RX filter elements supported by MCAN FD. 
+
+### define MCAN_HAL_RX_FILTER_ELEMENT_MAX
+
+```
+#define MCAN_HAL_RX_FILTER_ELEMENT_MAX (128U)
+```
+
+Maximum number of RX filter elements supported by MCAN FD. 
+
+### define MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_ACT_SYNCHRONIZING
+
+```
+#define MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_ACT_SYNCHRONIZING (0x00U)
+```
+
+ACT == 0b00: Controller is synchronizing (bus integration) 
+
+### define MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_ACT_IDLE
+
+```
+#define MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_ACT_IDLE (1U << MCAN_PSR_ACT_OFS)
+```
+
+ACT == 0b01: Controller is idle on the CAN bus. 
+
+### define MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_ACT_RECEIVER
+
+```
+#define MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_ACT_RECEIVER (2U << MCAN_PSR_ACT_OFS)
+```
+
+ACT == 0b10: Controller is currently receiving a frame. 
+
+### define MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_ACT_TRANSMITTER
+
+```
+#define MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_ACT_TRANSMITTER (3U << MCAN_PSR_ACT_OFS)
+```
+
+ACT == 0b11: Controller is currently transmitting a frame. 
+
+### define MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_ACT_MASK
+
+```
+#define MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_ACT_MASK (MCAN_PSR_ACT_MASK)
+```
+
+Mask to extract the ACT field from the status value. 
+
+### define MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_ERROR_PASSIVE
+
+```
+#define MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_ERROR_PASSIVE (MCAN_PSR_EP_MASK)
+```
+
+Error Passive flag (MCAN_PSR.EP == 1). The node's error counter has exceeded the error-passive threshold (128). 
+
+### define MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_WARNING
+
+```
+#define MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_WARNING (MCAN_PSR_EW_MASK)
+```
+
+Warning Status flag (MCAN_PSR.EW == 1). At least one error counter has reached the warning level (96). 
+
+### define MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_BUS_OFF
+
+```
+#define MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_BUS_OFF (MCAN_PSR_BO_MASK)
+```
+
+Bus Off flag (MCAN_PSR.BO == 1). The transmit error counter exceeded 255; CAN protocol operation is stopped. 
+
+### define MCAN_HAL_RX_BUFFER_MAX
+
+```
+#define MCAN_HAL_RX_BUFFER_MAX (64U)
+```
+
+Maximum number of dedicated RX buffers (MCAN_RXBC, up to 64. 
+
+### define MCAN_HAL_TX_BUFFER_MAX
+
+```
+#define MCAN_HAL_TX_BUFFER_MAX (32U)
+```
+
+Maximum number of TX buffers (dedicated + FIFO/Queue combined, MCAN_TXBC, up to 32 ) 
+
+
