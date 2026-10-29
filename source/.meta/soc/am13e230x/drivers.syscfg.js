@@ -141,7 +141,7 @@ const driverVer = {
 const topModules = [
     {
         displayName: "DriverLib Drivers",
-        description: "Driver Configurations",
+        description: "DriverLib Configurations",
         categories: [
             {
                 displayName: "System",

@@ -47,7 +47,8 @@ function getHalIpName(moduleKey) {
 module.exports = {
     topModules: [
         {
-            displayName: "HAL DRIVERS",
+            displayName: "HAL Drivers",
+            description: "HAL Driver Configurations",
             modules: modulesList
         }
     ],
