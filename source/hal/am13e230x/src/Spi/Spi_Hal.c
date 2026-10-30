@@ -338,6 +338,28 @@ sint32 Spi_Hal_TransferInterrupt(Spi_Hal_InstanceType *instancePtr, void *txBuff
     return status;
 }
 
+sint32 Spi_Hal_TransferAbort(Spi_Hal_InstanceType *instancePtr)
+{
+    sint32 status = SPI_HAL_ERROR_NONE;
+
+#if SPI_HAL_CFG_ERROR_CHECK == STD_ON
+    /* Check parameters */
+    if (instancePtr == NULL_PTR)
+    {
+        status = SPI_HAL_ERROR_INVALID_PARAMS;
+    }
+#endif
+
+    if ((status == SPI_HAL_ERROR_NONE) && (SPI_HAL_STATE_TRANSFER == instancePtr->State))
+    {
+        /* Disable interrupt for Tx. Rx interrupt is not used here */
+        DL_SPI_disableInterrupt(instancePtr->HwRegsPtr, (DL_SPI_INTERRUPT_TX | DL_SPI_INTERRUPT_TX_EMPTY));
+        instancePtr->State = SPI_HAL_STATE_READY;
+    }
+
+    return status;
+}
+
 sint32 Spi_Hal_TransferDma(Spi_Hal_InstanceType *instancePtr, void *txBufferPtr, void *rxBufferPtr, uint32 size)
 {
     sint32                status = SPI_HAL_ERROR_NONE;
@@ -598,6 +620,36 @@ sint32 Spi_Hal_DiscardRxFifoContents(Spi_Hal_InstanceType *instancePtr, uint32_t
             /* Read & discard data */
             (void)DL_SPI_receiveData8(instancePtr->HwRegsPtr);
         }
+
+        if (timeoutCpuCycles == 0)
+        {
+            /* timeout */
+            status = SPI_HAL_ERROR_TIMEOUT;
+        }
+    }
+
+    return status;
+}
+
+sint32 Spi_Hal_DiscardTxFifoContents(Spi_Hal_InstanceType *instancePtr, uint32_t timeoutCpuCycles)
+{
+    sint32 status = SPI_HAL_ERROR_NONE;
+
+#if SPI_HAL_CFG_ERROR_CHECK == STD_ON
+    if (NULL_PTR == instancePtr)
+    {
+        status = SPI_HAL_ERROR_INVALID_PARAMS;
+    }
+#endif /* SPI_HAL_CFG_ERROR_CHECK == STD_ON */
+
+    if (SPI_HAL_ERROR_NONE == status)
+    {
+        DL_SPI_flushTXFIFO(instancePtr->HwRegsPtr);
+        while ((DL_SPI_isTXFIFOCleared(instancePtr->HwRegsPtr) == false) && ((timeoutCpuCycles != 0U)))
+        {
+            timeoutCpuCycles -= 1;
+        }
+        DL_SPI_disableFlushTXFIFO(instancePtr->HwRegsPtr);
 
         if (timeoutCpuCycles == 0)
         {

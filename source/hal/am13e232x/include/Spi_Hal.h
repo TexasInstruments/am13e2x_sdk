@@ -42,6 +42,11 @@
  * - Polling mode
  *   - APIs to use for data transfer \ref Spi_Hal_TransferPolling, Spi_Hal_TransferContinuePolling.
  *   - APIs to use to cancel or abort a data transfer \ref Spi_Hal_TransferAbort
+     - The Abort function essentially stops TX interrupt. Because of this, the TX and RX
+       FIFOs may still have some bytes left. It is recommended to discard the contents of the
+       RX FIFO (see Spi_Hal_DiscardRxFifoContents) before starting the next transfer, as this is
+       more effective than discarding the FIFO after the abort. The TX FIFO can be
+       discarded right after the transfer abort function runs.
  *   - \ref Spi_Hal_InterruptHandler MUST not be registered to CPU interrupt line
  *   - \ref Spi_Hal_TransferCompleteCallback, is not called in this mode
  *
@@ -427,9 +432,17 @@ sint32 Spi_Hal_TransferAbortDma(Spi_Hal_InstanceType *instancePtr);
  * \brief Discard all RX FIFO contents.
  *
  * \param[in] instancePtr Pointer to SPI HW instance
- * \param[in] timeoutCpuCycles CPU cycles to prevent infinite loop.
+ * \param[in] timeoutCpuCycles Timeout in CPU cycles
  */
 sint32 Spi_Hal_DiscardRxFifoContents(Spi_Hal_InstanceType *instancePtr, uint32_t timeoutCpuCycles);
+
+/**
+ * \brief Discard all TX FIFO contents.
+ *
+ * \param[in] instancePtr Pointer to SPI HW instance
+ * \param[in] timeoutCpuCycles Timeout in CPU cycles
+ */
+sint32 Spi_Hal_DiscardTxFifoContents(Spi_Hal_InstanceType *instancePtr, uint32_t timeoutCpuCycles);
 
 /**
  * \brief Callback that is called when Transfer completes. Only valid in interrupt or DMA mode

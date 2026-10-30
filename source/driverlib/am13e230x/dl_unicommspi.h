@@ -1148,6 +1148,16 @@ __STATIC_INLINE void DL_SPI_flushTXFIFO(DL_UNICOMM_Inst_Regs *unicomm)
 }
 
 /**
+ *  @brief      set IFLS.TXCLR bit back to 0
+ *
+ *  @param[in]  unicomm     Pointer to the register overlay for the peripheral
+ */
+__STATIC_INLINE void DL_SPI_disableFlushTXFIFO(DL_UNICOMM_Inst_Regs *unicomm)
+{
+    DL_Common_updateReg(&unicomm->spi->IFLS, (uint32_t)UNICOMMSPI_IFLS_TXCLR_DISABLE, UNICOMMSPI_IFLS_TXCLR_MASK);
+}
+
+/**
  *  @brief      Flushes/removes all elements in the RX FIFO
  *
  *  @param[in]  unicomm     Pointer to the register overlay for the peripheral
@@ -1155,6 +1165,16 @@ __STATIC_INLINE void DL_SPI_flushTXFIFO(DL_UNICOMM_Inst_Regs *unicomm)
 __STATIC_INLINE void DL_SPI_flushRXFIFO(DL_UNICOMM_Inst_Regs *unicomm)
 {
     DL_Common_updateReg(&unicomm->spi->IFLS, (uint32_t)UNICOMMSPI_IFLS_RXCLR_ENABLE, UNICOMMSPI_IFLS_RXCLR_MASK);
+}
+
+/**
+ *  @brief      sets IFLS.RXCLR back to 0
+ *
+ *  @param[in]  unicomm     Pointer to the register overlay for the peripheral
+ */
+__STATIC_INLINE void DL_SPI_disableFlushRXFIFO(DL_UNICOMM_Inst_Regs *unicomm)
+{
+    DL_Common_updateReg(&unicomm->spi->IFLS, (uint32_t)UNICOMMSPI_IFLS_RXCLR_DISABLE, UNICOMMSPI_IFLS_RXCLR_MASK);
 }
 
 /**
