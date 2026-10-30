@@ -35,8 +35,8 @@
  * @brief MCAN Loopback Example - Generic Application Flow
  *
  * This file contains the generic MCAN loopback test application.
- * Device-specific interrupt handlers are implemented in the
- * device-specific folder (e.g., am13e230x_som/app_mcan.c).
+ * The MCAN interrupt handler is implemented in app_mcan.c, which is
+ * shared (board-agnostic) across all supported devices for this example.
  */
 
 /* STD include */

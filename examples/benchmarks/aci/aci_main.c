@@ -322,8 +322,8 @@ int main(void)
     /* ---------------------------------------------------------------------- */
 #ifdef ACI_PROFILE_MODULES
     LOG("\r\nACI Benchmark - per-module averages"
-        " (samples %u..%u, 200 MHz clock):\r\n",
-        (unsigned)ACI_AVG_START, (unsigned)(ACI_AVG_START + ACI_AVG_COUNT - 1U));
+        " (samples %u..%u, %u MHz clock):\r\n",
+        (unsigned)ACI_AVG_START, (unsigned)(ACI_AVG_START + ACI_AVG_COUNT - 1U), (unsigned)ACI_CPU_FREQ_MHZ);
     LOG("  Step  0  ADC read          : %" PRIu32 " cycles\r\n", avg_Cycles_ADC);
     LOG("  Step  1  Clarke            : %" PRIu32 " cycles\r\n", avg_Cycles_Clarke);
     LOG("  Step  2  Park              : %" PRIu32 " cycles\r\n", avg_Cycles_Park);
@@ -342,8 +342,8 @@ int main(void)
 #endif
 #else /* total only */
     LOG("\r\nACI Benchmark - total cycle count"
-        " (250 MHz clock):\r\n",
-        (unsigned)ACI_AVG_START, (unsigned)(ACI_AVG_START + ACI_AVG_COUNT - 1U));
+        " (%u MHz clock):\r\n",
+        (unsigned)ACI_CPU_FREQ_MHZ);
     LOG("  ISR  : %" PRIu32 " cycles\r\n", avg_CyclesISR);
 #ifdef ACI_PROFILE_FULL_CHAIN
     LOG("  Full signal chain          : %" PRIu32 " cycles\r\n", avg_CyclesChain);
@@ -472,9 +472,9 @@ __attribute__((section(".TI.ramfunc"))) void APP_ADC0_INT1_INT_Handler(void)
 {
     /* ---------------------------------------------------------------------- */
     /* Full-chain preamble measurement
-     *   MCPWM base clock = 200 MHz (MCLK); clockDivider=2 → TBCLK_eff = 100 MHz.
-     *   TBCTR counts elapsed 100 MHz ticks since SOCA (TBCTR=0).
-     *   Multiply by 2 to convert to 200 MHz CPU cycles.
+     *   TBCLK = CPU clock / ACI_PWM_CLOCK_DIVIDER.
+     *   TBCTR counts elapsed TBCLK ticks since SOCA (TBCTR=0).
+     *   Multiply by ACI_PWM_CLOCK_DIVIDER to convert to CPU cycles.
      * ---------------------------------------------------------------------- */
 #ifdef ACI_PROFILE_FULL_CHAIN
     uint32_t mcpwm_count_entry = (uint32_t)DL_MCPWM_getTimeBaseCounterValue(APP_MCPWM_INST);
@@ -741,9 +741,9 @@ __attribute__((section(".TI.ramfunc"))) void APP_ADC0_INT1_INT_Handler(void)
                          2U * counter_read_overhead;
 
 #ifdef ACI_PROFILE_FULL_CHAIN
-    /* Full chain = MCPWM-event -> ADC-sample -> ISR-entry (TBCLK_eff=100 MHz,
-     *   ×2 converts to 200 MHz CPU cycles) + ISR work computed above        */
-    CyclesBuf_Chain[idx] = (mcpwm_count_entry * 2U) + CyclesBuf_ISR[idx];
+    /* Full chain = MCPWM-event -> ADC-sample -> ISR-entry (counted in TBCLK ticks,
+     *   scaled by ACI_PWM_CLOCK_DIVIDER to CPU cycles) + ISR work computed above */
+    CyclesBuf_Chain[idx] = (mcpwm_count_entry * ACI_PWM_CLOCK_DIVIDER) + CyclesBuf_ISR[idx];
 #endif
     /* ------------------------------------------------------------------
      * Data log (outside timing region)

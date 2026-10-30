@@ -52,7 +52,7 @@
 
 /**
  * TI Porting notes:
- * Both USE_NUCLEO_32 and USE_NUCLEO_64 are mapped to LP-AM13E232X board.
+ * Both USE_NUCLEO_32 and USE_NUCLEO_64 are mapped to the TI AM13E2xx launchpad board.
  */
 
 /* Define to prevent recursive inclusion -------------------------------------*/

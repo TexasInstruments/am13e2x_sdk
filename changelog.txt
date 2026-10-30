@@ -1,1 +1,76 @@
+commit 3fe6cdcffa98a49815f411a4b19f58d0559bf76a
+Author: Sanmveg Saini <sanmveg@ti.com>
+Date:   Tue Oct 27 15:42:36 2026 +0530
+
+    am13e2x: stm32g4_hal: remove hardcoded LP references
+    
+    Remove/generalize hardcoded AM13E230x LP references in stm32g4_hal
+    examples, templates, and HAL headers; no functional changes.
+    
+    Fixes: MSDK-3525
+    
+    Signed-off-by: Sanmveg Saini <sanmveg@ti.com>
+
+ .../stm32g4_hal/BSP/STM32G4xx_Nucleo/stm32g4xx_nucleo.c.xdt  |  2 +-
+ .../stm32g4_hal/BSP/STM32G4xx_Nucleo/stm32g4xx_nucleo.h.xdt  |  2 +-
+ .../stm32g4_hal/BSP/STM32G4xx_Nucleo/stm32g4xx_nucleo.c.xdt  |  2 +-
+ .../stm32g4_hal/BSP/STM32G4xx_Nucleo/stm32g4xx_nucleo.h.xdt  |  2 +-
+ .../stm32g4_hal/DMA_FLASHToRAM/BSP/stm32g4xx_nucleo.c        |  2 +-
+ .../stm32g4_hal/DMA_FLASHToRAM/BSP/stm32g4xx_nucleo.h        |  2 +-
+ .../stm32g4_hal/SPI/SPI_Poll_Master/BSP/stm32g4xx_nucleo.c   |  2 +-
+ .../stm32g4_hal/SPI/SPI_Poll_Master/BSP/stm32g4xx_nucleo.h   |  2 +-
+ .../stm32g4_hal/SPI/SPI_Poll_Slave/BSP/stm32g4xx_nucleo.c    |  2 +-
+ .../stm32g4_hal/SPI/SPI_Poll_Slave/BSP/stm32g4xx_nucleo.h    |  2 +-
+ .../stm32g4_hal/UART/UART_Printf/.project/README.md.xdt      |  4 ++--
+ .../stm32g4_hal/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_dma.h | 10 +++++-----
+ .../STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_gpio.h            | 12 ++++++------
+ 13 files changed, 23 insertions(+), 23 deletions(-)
+
+commit 20825fc9c0ed10ae60e01c61589f470ab4313263
+Author: Sajjan Yadav <s-yadav3@ti.com>
+Date:   Wed Oct 28 10:39:57 2026 +0530
+
+    am13e230x: security: added cst_path to common_utils.sh
+    
+    Nightly build breaking due to "not in path error" so added
+    the path to common_utils.sh file
+    
+    Fixes: MSDK-3998
+    
+    Signed-off-by: Sajjan Yadav <s-yadav3@ti.com>
+
+ internal/jenkins/common_utils.sh | 1 +
+ make/ti_cst.mk                   | 3 ---
+ 2 files changed, 1 insertion(+), 3 deletions(-)
+
+commit 882c23ebfe7cfe2f9850d3fa2593fe85187ce762
+Author: Sathwik K P <s-kp@ti.com>
+Date:   Tue Oct 27 08:26:28 2026 +0530
+
+    am13e230x: Flash: eeprom klockwork issue
+    
+    -edited CRC_interface file, to resolve overbound access(klockwork issue)
+    
+    Signed-off-by: Sathwik K P <s-kp@ti.com>
+
+ .../libraries/eeprom_emulation/interface_crc/eeprom_itf_crc_dl_crcp.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+commit c7201d7dc7b1d4c2755ba512165f6c2395042aa0
+Author: Sanmveg Saini <sanmveg@ti.com>
+Date:   Wed Oct 28 11:40:32 2026 +0530
+
+    am13e2x: DRIVERLIB_GPIO: fix PinReadWrite UT pull-down pin conflict
+    
+    PA11 doubles as MCAN0_RX and can be routed to the on-board CAN
+    transceiver via switches S6/S4 on the am13e230x-lp LaunchPad, which
+    drives the pin HIGH and overrides the internal pull-down. Replace
+    the pull-down test pin with PA3, which has no external board routing.
+    
+    Fixes: MSDK-3514
+    
+    Signed-off-by: Sanmveg Saini <sanmveg@ti.com>
+
+ test/driverlib/gpio/v0/test_gpio.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 

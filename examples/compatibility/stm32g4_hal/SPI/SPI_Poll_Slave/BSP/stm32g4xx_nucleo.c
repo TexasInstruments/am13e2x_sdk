@@ -180,7 +180,7 @@ int32_t BSP_LED_Init(Led_TypeDef Led)
     GPIO_InitTypeDef gpio_init_structure;
 
     /* Configure the GPIO_LED pin.
-     * TI AM13E230X LP: LED is active-high (GPIO HIGH = LED ON).
+     * Note: On this TI device, the LED is active-high (GPIO HIGH = LED ON).
      * Use push-pull output; initialise LOW (LED off). */
     gpio_init_structure.Pin   = LED_PIN[Led];
     gpio_init_structure.Mode  = GPIO_MODE_OUTPUT_PP;

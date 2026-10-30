@@ -45,6 +45,7 @@ ee_itf_crc_status EE_ITF_CRC_Init(void *crc_object)
 ee_itf_crc_status EE_ITF_CRC_Calcul16Bit(uint8_t *crc_data, uint16_t data_size_byte, uint16_t *crc_value)
 {
     uint16_t          i;
+    const uint8_t    *ptr    = crc_data;
     ee_itf_crc_status status = EE_ITF_CRC_ERROR;
 
     if (gEE_ITF_CRC_HwRegs != NULL)
@@ -55,7 +56,8 @@ ee_itf_crc_status EE_ITF_CRC_Calcul16Bit(uint8_t *crc_data, uint16_t data_size_b
         DL_CRCP_setSeed16(gEE_ITF_CRC_HwRegs, (uint16_t)DL_CRCP_CRCSEED_SEED_16_BUYPASS);
         for (i = 0U; i < data_size_byte; i++)
         {
-            DL_CRCP_feedData8(gEE_ITF_CRC_HwRegs, crc_data[i]);
+            DL_CRCP_feedData8(gEE_ITF_CRC_HwRegs, *ptr);
+            ptr++;
         }
         *crc_value = DL_CRCP_getResult16(gEE_ITF_CRC_HwRegs);
         status     = EE_ITF_CRC_OK;

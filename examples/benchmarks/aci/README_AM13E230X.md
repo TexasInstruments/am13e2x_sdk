@@ -6,7 +6,7 @@ signal chain on the device, using a simulated Asynchronous Current Induction
 
 ## Expected output
 
-    ACI Benchmark - per-module averages (samples 500..599, 200 MHz clock):
+    ACI Benchmark - per-module averages (samples 500..599, <F> MHz clock):
       Step  0  ADC read          : <N> cycles
       Step  1  Clarke            : <N> cycles
       Step  2  Park              : <N> cycles

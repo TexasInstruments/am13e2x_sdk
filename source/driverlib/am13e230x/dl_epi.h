@@ -109,8 +109,9 @@ extern "C" {
  * prevent an infinite hang if the SDRAM initialization sequence never
  * completes (e.g. missing EPI clock, incorrect pin mux, or hardware fault).
  *
- * At 200 MHz MCLK each loop iteration takes ~5 ns, so 100 000 iterations
- * provides a ~500 µs timeout — 5× the SDRAM power-up requirement of >100 µs.
+ * SDRAM power-up requirement is >100 µs.
+ * At 250 MHz MCLK, each loop iteration takes ~4 ns, so 100 000 iterations
+ * provides a ~400 µs timeout — 4× the SDRAM power-up requirement.
  * Override this macro before including dl_epi.h if a different timeout is needed.
  */
 #ifndef DL_EPI_SDRAM_INIT_TIMEOUT_COUNT

@@ -1,17 +1,5 @@
 var NAVTREEINDEX27 =
 {
-"structI2c__Hal__ControllerTransactionType.html#a9fafe7298e307404047581f67117299f":[2,4,0,2,2],
-"structI2c__Hal__TargetInitParamsType.html":[2,4,0,3],
-"structI2c__Hal__TargetInitParamsType.html#a068704d437adcd0ce191f85e0eed9826":[2,4,0,3,2],
-"structI2c__Hal__TargetInitParamsType.html#a38ca9cb60dabc7fe1cb85bee6d56e10c":[2,4,0,3,3],
-"structI2c__Hal__TargetInitParamsType.html#ab1e462f231696e537fdf617270e9a07e":[2,4,0,3,1],
-"structI2c__Hal__TargetInitParamsType.html#abad5769571615039a8747a996e4f12c5":[2,4,0,3,0],
-"structI2c__Hal__TargetInstanceType.html":[2,4,0,4],
-"structI2c__Hal__TargetInstanceType.html#a1c267952364e855ed24938decaf2676f":[2,4,0,4,6],
-"structI2c__Hal__TargetInstanceType.html#a264a79bc1cdd285a4373ad03918e124f":[2,4,0,4,5],
-"structI2c__Hal__TargetInstanceType.html#a58bad92d9294c45f39cc4cfecf70b5ed":[2,4,0,4,4],
-"structI2c__Hal__TargetInstanceType.html#a6aa2210bedf4537c69d5d888c2d36a09":[2,4,0,4,3],
-"structI2c__Hal__TargetInstanceType.html#aa29cc501578dac540b03620b8827ec0f":[2,4,0,4,1],
 "structI2c__Hal__TargetInstanceType.html#aac534cae2b64754abfb3e651ef31e923":[2,4,0,4,0],
 "structI2c__Hal__TargetInstanceType.html#ac4e533f0d128a688b88004419eaa6803":[2,4,0,4,2],
 "structI2c__Hal__TargetTransactionType.html":[2,4,0,5],
@@ -249,5 +237,17 @@ var NAVTREEINDEX27 =
 "structStd__VersionInfoType.html#a39e3d6d4bbac41bdba1e51e8876522d2":[2,7,0,2,0,1],
 "structStd__VersionInfoType.html#a39e3d6d4bbac41bdba1e51e8876522d2":[2,7,1,2,0,1],
 "structStd__VersionInfoType.html#ab27f4e07c28199c14e79d44a3ea09008":[2,7,0,2,0,3],
-"structStd__VersionInfoType.html#ab27f4e07c28199c14e79d44a3ea09008":[2,7,1,2,0,3]
+"structStd__VersionInfoType.html#ab27f4e07c28199c14e79d44a3ea09008":[2,7,1,2,0,3],
+"structStd__VersionInfoType.html#ad08a3e87fe83d635d0d28fd6e99271af":[2,7,0,2,0,2],
+"structStd__VersionInfoType.html#ad08a3e87fe83d635d0d28fd6e99271af":[2,7,1,2,0,2],
+"structStd__VersionInfoType.html#af79925c1afbf00665aefcb18c90db619":[2,7,0,2,0,0],
+"structStd__VersionInfoType.html#af79925c1afbf00665aefcb18c90db619":[2,7,1,2,0,0],
+"structStd__VersionInfoType.html#af9854c941ce22e88a1718fd2aa183c3c":[2,7,0,2,0,4],
+"structStd__VersionInfoType.html#af9854c941ce22e88a1718fd2aa183c3c":[2,7,1,2,0,4],
+"structUart__Hal__InitParamsType.html":[2,4,4,2],
+"structUart__Hal__InitParamsType.html#a0cde3ec4912e038f10f3242b6e79f166":[2,4,4,2,7],
+"structUart__Hal__InitParamsType.html#a3154581664d5c74a391512970490949b":[2,4,4,2,4],
+"structUart__Hal__InitParamsType.html#a43e4d30d3ccb8aa15a8f21d7b9981e86":[2,4,4,2,13],
+"structUart__Hal__InitParamsType.html#a7134a75e33fc6e7668af2b79d96881b7":[2,4,4,2,8],
+"structUart__Hal__InitParamsType.html#a7b3452bc20a1095d57efe105e706a235":[2,4,4,2,11]
 };

@@ -9,8 +9,8 @@ demonstrating that existing STM32G4 HAL UART code can run with minimal modificat
 
 ## External Connections
 
-No external connections are required for this example. The AM13E2X LP board includes
-an on-board USB-to-UART converter for debugging and communication purposes.
+No external connections are required for this example. The board includes an
+on-board USB-to-UART converter for debugging and communication purposes.
 
 ### Pin Connections
 

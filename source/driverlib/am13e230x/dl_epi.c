@@ -120,7 +120,6 @@ bool DL_EPI_SDRAM_initAndWait(const DL_EPI_SDRAM_Config *config)
      * Block until INITSEQ clears (SDRAM initialization complete, > 100 µs).
      * Timeout guards against a permanent hang if the SDRAM never responds
      * (e.g. missing clock, incorrect pin mux, or hardware fault).
-     * DL_EPI_SDRAM_INIT_TIMEOUT_COUNT provides ~500 µs margin at 200 MHz MCLK.
      */
     bool     status  = true;
     uint32_t timeout = DL_EPI_SDRAM_INIT_TIMEOUT_COUNT;

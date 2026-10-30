@@ -66,12 +66,19 @@
 #define ADJUST_Ib_INPUT(x)  (((x) - Ib_ADJUST_BASELINE) / Ib_ADJUST_FACTOR)
 
 //
-// MCPWM period and half-period used for duty-cycle scaling.
-// Must match APP_MCPWM_PERIOD in the syscfg-generated ti_sdk_dl_config.h.
-// TBCLK = MCLK/2 = 100 MHz (clockDivider=2); period = 49999 => 100 MHz / 50000 = 2 kHz.
+// MCPWM time-base clock divider, period and half-period used for duty-cycle scaling.
+// ACI_PWM_CLOCK_DIVIDER and ACI_PWM_PERIOD must match the MCPWM time base settings
+// (clockDivider, periodValue) in example.syscfg / APP_MCPWM_PERIOD in ti_sdk_dl_config.h.
+// TBCLK = CPU clock / ACI_PWM_CLOCK_DIVIDER.
 //
-#define ACI_PWM_PERIOD   49999U
-#define ACI_PWM_HALF_MAX 25000U
+#define ACI_PWM_CLOCK_DIVIDER 4U
+#define ACI_PWM_PERIOD        31249U
+#define ACI_PWM_HALF_MAX      ((ACI_PWM_PERIOD + 1U) / 2U)
+
+//
+// CPU clock frequency in MHz, taken from the SDK arch configuration.
+//
+#define ACI_CPU_FREQ_MHZ (ARCH_CPU_CFG_FREQ_HZ / 1000000U)
 
 //
 // Data-log buffer length (number of control cycles to run before pass/fail check)
@@ -97,8 +104,9 @@
 //      Defined   : prepend the MCPWM-event -> ADC-sample -> ISR-entry
 //                  latency to the total, giving the end-to-end signal-chain
 //                  cycle count.  Reads MCPWM TBCTR via
-//                  DL_MCPWM_getTimeBaseCounterValue() at ISR entry (100 MHz)
-//                  and multiplies by 2 to convert to 200 MHz CPU cycles.
+//                  DL_MCPWM_getTimeBaseCounterValue() at ISR entry (TBCLK)
+//                  and multiplies by ACI_PWM_CLOCK_DIVIDER to convert to
+//                  CPU cycles.
 //      Undefined : report ISR work only (from first ADC read instruction to
 //                  end of IClarke loopback).
 //

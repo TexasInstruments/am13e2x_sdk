@@ -50,7 +50,7 @@
 
 /* NOTES on compatibility
   1. GPIO_InitTypeDef.Speed is not mapped. Value of this won't affect the configuration of pins. Refer to the device
-  datasheet on speed aspect of the pin on am13e230x.
+  datasheet on speed aspect of the pin on the TI device.
   2. Following EXTI Interrupts of STM32:
       1. EXTI0_IRQHandler
       2. EXTI1_IRQHandler
@@ -68,10 +68,10 @@
 */
 
 /*
- * STM32G4 to TI AM13E230x GPIO Pin Mapping
+ * STM32G4 to TI AM13E2xx GPIO Pin Mapping
  * ========================================
  *
- * This compatibility layer maps STM32G4 GPIO ports (GPIOA-GPIOG) to TI AM13E230x
+ * This compatibility layer maps STM32G4 GPIO ports (GPIOA-GPIOG) to TI AM13E2xx
  * GPIO ports (GPIO0-GPIO3). Each TI GPIO port has 32 pins (0-31), while STM32
  * ports have 16 pins (0-15).
  *
@@ -285,14 +285,14 @@ typedef struct
  */
 typedef struct
 {
-    GPIO_Regs *port; /*!< Specifies which AM13E230x port to be used.
+    GPIO_Regs *port; /*!< Specifies which TI AM13E2xx port to be used.
                            this parameter can have value of from GPIO0 to GPIO3*/
 
     uint32_t pincm; /*!< Specifies which pincm value to be used. */
 
-    uint32_t pinMask; /*!< Specifies which AM13E230x pin mask to use.*/
+    uint32_t pinMask; /*!< Specifies which TI AM13E2xx pin mask to use.*/
 
-    uint32_t pinIndex; /*!< Specifies which AM13E230x pin number to use.*/
+    uint32_t pinIndex; /*!< Specifies which TI AM13E2xx pin number to use.*/
 } TI_GPIO_MappedPinInfo;
 
 /**

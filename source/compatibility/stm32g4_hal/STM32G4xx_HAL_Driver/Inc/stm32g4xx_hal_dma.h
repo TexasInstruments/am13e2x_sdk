@@ -48,20 +48,20 @@
  * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-/* Notes on compatibility with AM13E230X:
+/* Notes on compatibility with TI AM13E2xx:
 
 - MACRO value have been changed to not tie them to STM32G4 HW specific values
 - DMA_InitTypeDef::Priority is not used
 - DMA2 does not support circular mode, it is only supported in DMA1.
-- HAL_DMA_Init can return error for AM13E230X unsupported config.
+- HAL_DMA_Init can return error for TI AM13E2xx unsupported config.
 - DMAMUX is not supported
     -  DMA_HandleTypeDef::DMAmuxChannel, DMA_HandleTypeDef::DMAmuxChannelStatus,
         DMA_HandleTypeDef::DMAmuxChannelStatusMask, DMA_HandleTypeDef::DMAmuxRequestGen,
         DMA_HandleTypeDef::DMAmuxRequestGenStatus and DMA_HandleTypeDef::DMAmuxRequestGenStatusMask
         are not used.
-- For AM13E230x, there is only one interrupts for the DMA. Application should call TI_HAL_DMAx_IRQHandler
-  instead of calling HAL_DMA_IRQHandler.
-- Request must match the trigger defined by AM13E230x and this is not compatible to STM32G4.
+- For TI AM13E2xx devices, there is only one interrupt for the DMA. Application should call
+  TI_HAL_DMAx_IRQHandler instead of calling HAL_DMA_IRQHandler.
+- Request must match the trigger defined by the TI AM13E2xx device and this is not compatible to STM32G4.
 */
 
 /* Define to prevent recursive inclusion -------------------------------------*/

@@ -1,8 +1,5 @@
 var NAVTREEINDEX23 =
 {
-"group__MCAN__HAL__AM13E230X.html#ggadf9ec5c9e1e87b25444e46b1e28b0841a5c077ecf02a6ad07e7d447a14d57232b":[2,4,2,84,4],
-"group__MCAN__HAL__AM13E230X.html#ggadf9ec5c9e1e87b25444e46b1e28b0841a7fbfca63ddb98fa6530c314dacb8f6a6":[2,4,2,84,1],
-"group__MCAN__HAL__AM13E230X.html#ggadf9ec5c9e1e87b25444e46b1e28b0841a8f0920926ab979e895f20a9e56f808f8":[2,4,2,84,2],
 "group__MCAN__HAL__AM13E230X.html#ggadf9ec5c9e1e87b25444e46b1e28b0841acd44951023eb34d0e0b83f3e60787d46":[2,4,2,84,5],
 "group__MCAN__HAL__AM13E230X.html#ggadf9ec5c9e1e87b25444e46b1e28b0841ae41f5e8e54905152272c8eae8f0ad59a":[2,4,2,84,7],
 "group__MCAN__HAL__AM13E230X.html#ggaee9f4467fb6c3ebbe65a7eb461491d7fa977f21c80f18fed806cd0066f6ca6e57":[2,4,2,80,0],
@@ -249,5 +246,8 @@ var NAVTREEINDEX23 =
 "structDL__ADC__Config.html":[2,3,0,7],
 "structDL__ADC__Config.html#a57c64436739891f05d7371aac0ecd447":[2,3,0,7,3],
 "structDL__ADC__Config.html#a7f4063372b2db382b911720a6e2c0e8b":[2,3,0,7,0],
-"structDL__ADC__Config.html#a96001a2fac59471dd7481724cc04170e":[2,3,0,7,4]
+"structDL__ADC__Config.html#a96001a2fac59471dd7481724cc04170e":[2,3,0,7,4],
+"structDL__ADC__Config.html#abe09994533a4587d9e4e03b738e406bc":[2,3,0,7,1],
+"structDL__ADC__Config.html#af155c07fb4397b0df23cfe4bd3a8183e":[2,3,0,7,2],
+"structDL__ADC__CoreConfig.html":[2,3,0,0]
 };

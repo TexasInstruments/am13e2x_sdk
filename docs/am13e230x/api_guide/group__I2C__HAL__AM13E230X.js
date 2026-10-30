@@ -4,11 +4,7 @@ var group__I2C__HAL__AM13E230X =
       [ "ClockConfig", "structI2c__Hal__ControllerInitParamsType.html#a0505db273623a2ea6114c52ba027bcb4", null ],
       [ "HwRegsPtr", "structI2c__Hal__ControllerInitParamsType.html#acc1f12b749d015554fe906249f33c8b2", null ],
       [ "InputClockFreqHz", "structI2c__Hal__ControllerInitParamsType.html#a4c534b60a993057a4445275b471cc59c", null ],
-      [ "RxDmaChannel", "structI2c__Hal__ControllerInitParamsType.html#a1963e07d1ea427ce3e670b53b50de4d5", null ],
-      [ "RxDmaInstance", "structI2c__Hal__ControllerInitParamsType.html#afb4ad6b25f705b93c4676ad980947578", null ],
       [ "Speed", "structI2c__Hal__ControllerInitParamsType.html#a411f27f4c7b78f0c740d2d19eb1844fe", null ],
-      [ "TxDmaChannel", "structI2c__Hal__ControllerInitParamsType.html#a5bae4c946d5cccf10e60edf2f1016da4", null ],
-      [ "TxDmaInstance", "structI2c__Hal__ControllerInitParamsType.html#aff78729f8c687e2c10eabe5d82da9361", null ],
       [ "UserArgsPtr", "structI2c__Hal__ControllerInitParamsType.html#ab2e648a979820f592201ebdbcd6e2c42", null ]
     ] ],
     [ "I2c_Hal_ControllerInstanceType", "structI2c__Hal__ControllerInstanceType.html", [
@@ -16,13 +12,8 @@ var group__I2C__HAL__AM13E230X =
       [ "CurrentMode", "structI2c__Hal__ControllerInstanceType.html#a36391a041d20662546bb2903f2dacb6c", null ],
       [ "CurrentState", "structI2c__Hal__ControllerInstanceType.html#adfa92c44fb3268d1e0262ea7332daf83", null ],
       [ "HwRegsPtr", "structI2c__Hal__ControllerInstanceType.html#a47e27e6b55167c01fbfe4f8dd6616785", null ],
-      [ "IsDmaTransferActive", "structI2c__Hal__ControllerInstanceType.html#a8cf571ac4c6e867adf2c041e060dc1df", null ],
       [ "RemainingSizeInBytes", "structI2c__Hal__ControllerInstanceType.html#ab7ea44453278e58dd462315855bdd65b", null ],
-      [ "RxDmaChannel", "structI2c__Hal__ControllerInstanceType.html#ad0af50dd0cf816e1ba5bb40396412be9", null ],
-      [ "RxDmaInstance", "structI2c__Hal__ControllerInstanceType.html#aff3d422bc0ae5ae4829839cab17b6782", null ],
       [ "SizeInBytes", "structI2c__Hal__ControllerInstanceType.html#a2dd38251664a185dcf0e7566cc2cfb86", null ],
-      [ "TxDmaChannel", "structI2c__Hal__ControllerInstanceType.html#a4254a1cfe6f7944243a49e020f65037a", null ],
-      [ "TxDmaInstance", "structI2c__Hal__ControllerInstanceType.html#abced9da6615dabfa9ef5a3be53e89f0c", null ],
       [ "UserArgsPtr", "structI2c__Hal__ControllerInstanceType.html#a8890dbeba0039c31215e8e540572dae3", null ]
     ] ],
     [ "I2c_Hal_ControllerTransactionType", "structI2c__Hal__ControllerTransactionType.html", [
@@ -110,16 +101,13 @@ var group__I2C__HAL__AM13E230X =
       [ "I2C_HAL_STATE_TRANSFER", "group__I2C__HAL__AM13E230X.html#gga3534bd6c26cc1710bf4f22d00b9f0a30a56f797be62ef300ae116b337985f0841", null ]
     ] ],
     [ "I2c_Hal_ControllerDeInit", "group__I2C__HAL__AM13E230X.html#ga650938d5c66b3b9fd51632927b0900c8", null ],
-    [ "I2c_Hal_ControllerDmaInterruptHandler", "group__I2C__HAL__AM13E230X.html#ga39129595f87dbab9d59d5f52568b602b", null ],
     [ "I2c_Hal_ControllerErrorCallback", "group__I2C__HAL__AM13E230X.html#ga437fc7947fd323f81e166fe2b5a2e7db", null ],
     [ "I2c_Hal_ControllerInit", "group__I2C__HAL__AM13E230X.html#gadea8836f1a7f88c37de1c6ad0d796a0d", null ],
     [ "I2c_Hal_ControllerInitParamsSetDefault", "group__I2C__HAL__AM13E230X.html#gad81c4fb52899ea01ca040fa98b448f35", null ],
     [ "I2c_Hal_ControllerInterruptHandler", "group__I2C__HAL__AM13E230X.html#ga546ba7a9a7689c3f15674180c23bf40e", null ],
     [ "I2c_Hal_ControllerTransferAbort", "group__I2C__HAL__AM13E230X.html#ga2026e7938978261741770bf0af523dfc", null ],
-    [ "I2c_Hal_ControllerTransferAbortDma", "group__I2C__HAL__AM13E230X.html#ga8330c4f55ea436a07090c7178a383b1a", null ],
     [ "I2c_Hal_ControllerTransferCompleteCallback", "group__I2C__HAL__AM13E230X.html#gaddea4ce6bde07fc4a98df4fa7f8945b6", null ],
     [ "I2c_Hal_ControllerTransferContinuePolling", "group__I2C__HAL__AM13E230X.html#gac02d9885711d6967232356f86fcb5eaf", null ],
-    [ "I2c_Hal_ControllerTransferDma", "group__I2C__HAL__AM13E230X.html#ga70b8a583100888f30c2707ff1ac5b2b3", null ],
     [ "I2c_Hal_ControllerTransferInterrupt", "group__I2C__HAL__AM13E230X.html#ga6fd8e640c253d92f3d36d2bc1106cecd", null ],
     [ "I2c_Hal_ControllerTransferPolling", "group__I2C__HAL__AM13E230X.html#gaf37b20fd205fa31b234fd68acbdb789f", null ],
     [ "I2c_Hal_GetControllerCurrentState", "group__I2C__HAL__AM13E230X.html#gab82f12b93a7c91add28d97de61a4d11d", null ],

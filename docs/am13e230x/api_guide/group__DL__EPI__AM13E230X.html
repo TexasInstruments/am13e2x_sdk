@@ -480,7 +480,7 @@ __STATIC_INLINE void&#160;</td><td class="memItemRight" valign="bottom"><b>DL_EP
 
 <p>Timeout iteration count for SDRAM initialization spin-wait. </p>
 <p>Used by <a class="el" href="#ga5c0956b122b8c7c6f386546c7e25923e">DL_EPI_SDRAM_initAndWait</a> and <a class="el" href="#gae0bccbc8fc41d6e4bd5ea7c858f28318">DL_EPI_SDRAM_waitInit</a> to prevent an infinite hang if the SDRAM initialization sequence never completes (e.g. missing EPI clock, incorrect pin mux, or hardware fault).</p>
-<p>At 200 MHz MCLK each loop iteration takes ~5 ns, so 100 000 iterations provides a ~500 µs timeout — 5× the SDRAM power-up requirement of &gt;100 µs. Override this macro before including <a class="el" href="dl__epi_8h_source.html">dl_epi.h</a> if a different timeout is needed. </p>
+<p>SDRAM power-up requirement is &gt;100 µs. At 250 MHz MCLK, each loop iteration takes ~4 ns, so 100 000 iterations provides a ~400 µs timeout — 4× the SDRAM power-up requirement. Override this macro before including <a class="el" href="dl__epi_8h_source.html">dl_epi.h</a> if a different timeout is needed. </p>
 
 </div>
 </div>
@@ -1527,7 +1527,7 @@ false if the timeout expired before INITSEQ cleared — hardware fault, missing 
 <div class="line"><span class="comment">// ... do other boot-time work here ...</span></div>
 <div class="line"><span class="keywordtype">bool</span> ok = <a class="code hl_function" href="#gae0bccbc8fc41d6e4bd5ea7c858f28318">DL_EPI_SDRAM_waitInit</a>();    <span class="comment">// block until SDRAM is ready</span></div>
 <div class="line"><span class="keywordflow">if</span> (!ok) { <span class="comment">// handle hardware fault }</span></div>
-<div class="ttc" id="agroup__DL__EPI__AM13E230X_html_gae0bccbc8fc41d6e4bd5ea7c858f28318"><div class="ttname"><a href="#gae0bccbc8fc41d6e4bd5ea7c858f28318">DL_EPI_SDRAM_waitInit</a></div><div class="ttdeci">__STATIC_INLINE bool DL_EPI_SDRAM_waitInit(void)</div><div class="ttdoc">Blocking poll until SDRAM initialization sequence is complete.</div><div class="ttdef"><b>Definition</b> dl_epi.h:616</div></div>
+<div class="ttc" id="agroup__DL__EPI__AM13E230X_html_gae0bccbc8fc41d6e4bd5ea7c858f28318"><div class="ttname"><a href="#gae0bccbc8fc41d6e4bd5ea7c858f28318">DL_EPI_SDRAM_waitInit</a></div><div class="ttdeci">__STATIC_INLINE bool DL_EPI_SDRAM_waitInit(void)</div><div class="ttdoc">Blocking poll until SDRAM initialization sequence is complete.</div><div class="ttdef"><b>Definition</b> dl_epi.h:617</div></div>
 <div class="ttc" id="agroup__DL__EPI__AM13E230X_html_gae45a54efad12190e535809d96b32bf97"><div class="ttname"><a href="#gae45a54efad12190e535809d96b32bf97">DL_EPI_SDRAM_init</a></div><div class="ttdeci">void DL_EPI_SDRAM_init(const DL_EPI_SDRAM_Config *config)</div><div class="ttdoc">Initialize EPI in SDRAM mode.</div><div class="ttdef"><b>Definition</b> dl_epi.c:50</div></div>
 </div><!-- fragment --><dl class="section note"><dt>Note</dt><dd>If you have no other work to do between init and first access, use <a class="el" href="#ga5c0956b122b8c7c6f386546c7e25923e">DL_EPI_SDRAM_initAndWait</a> instead.</dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>true if SDRAM initialization completed successfully (INITSEQ cleared) </dd>

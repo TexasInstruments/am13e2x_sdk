@@ -79,7 +79,6 @@ extern "C" {
 #include "dl_unicomm.h"
 #include "dl_unicommi2cc.h"
 #include "dl_unicommi2ct.h"
-#include "dl_dma.h"
 
 /* ========================================================================== */
 /*                 Public Definitions and Macros                              */
@@ -273,10 +272,6 @@ typedef struct
 {
     DL_UNICOMM_Inst_Regs *HwRegsPtr;        /**< Pointer to I2C HW registers */
     DL_I2CC_ClockConfig   ClockConfig;      /**< Clock configuration */
-    DMA_Regs             *TxDmaInstance;    /**< DMA instance for TX */
-    uint8                 TxDmaChannel;     /**< DMA channel for TX */
-    DMA_Regs             *RxDmaInstance;    /**< DMA instance for RX */
-    uint8                 RxDmaChannel;     /**< DMA channel for RX */
     I2c_Hal_SpeedType     Speed;            /**< Desired Speed mode */
     uint32                InputClockFreqHz; /**< Clock frequency in Hz */
     void                 *UserArgsPtr;      /**< Pointer to custom user Argument */
@@ -298,16 +293,6 @@ typedef struct
     I2c_Hal_StateType         CurrentState;
     /** \brief  Current Mode of I2C Instance */
     I2c_Hal_OperatingModeType CurrentMode;
-    /** \brief DMA instance for TX */
-    DMA_Regs                 *TxDmaInstance;
-    /** \brief DMA channel for TX */
-    uint8                     TxDmaChannel;
-    /** \brief DMA instance for RX */
-    DMA_Regs                 *RxDmaInstance;
-    /** \brief DMA channel for RX */
-    uint8                     RxDmaChannel;
-    /** \brief TRUE while DMA-mode transfer is active */
-    boolean                   IsDmaTransferActive;
     /** \brief Holds pointer to the Transfer buffer */
     uint8                    *BufferPtr;
     /** \brief Size of data that needs to be Transfered */
@@ -593,86 +578,6 @@ sint32 I2c_Hal_ControllerDeInit(I2c_Hal_ControllerInstanceType *controllerInstan
  */
 sint32 I2c_Hal_ControllerTransferAbort(I2c_Hal_ControllerInstanceType *targetInstancePtr, uint32 timeoutCount,
                                        I2c_Hal_TransactionStatusType *transferStatusPtr);
-
-/**
- * \brief Initiates a transfer operation in controller mode using DMA
- *
- * This function initiates an asynchronous transfer operation to an I2C target device in
- * controller mode, where FIFO servicing (filling the TX FIFO / draining the RX FIFO) is
- * performed by the DMA controller instead of the CPU. Depending on the transfer options, it can
- * perform:
- * - Writing data to the target
- * - Reading data from the target
- *
- * The function configures the controller to:
- * - Generate START condition
- * - Transmit target address
- * - Perform data transfer (TX and/or RX), serviced by DMA
- * - Generate STOP condition
- *
- * The function returns immediately. Two interrupt sources are involved in completing the
- * transfer asynchronously:
- * - \ref I2c_Hal_ControllerDmaInterruptHandler tracks DMA FIFO-servicing completion/errors
- * - \ref I2c_Hal_ControllerInterruptHandler still detects the bus-level STOP condition and is
- *   the only source of \ref I2c_Hal_ControllerTransferCompleteCallback on success
- *
- * See also \ref I2c_Hal_ControllerTransferCompleteCallback, \ref I2c_Hal_ControllerErrorCallback
- *
- * \note \ref I2c_Hal_ControllerInit must have been called with valid TxDmaInstance/TxDmaChannel
- *       (for write transfers) and/or RxDmaInstance/RxDmaChannel (for read transfers) in
- *       \ref I2c_Hal_ControllerInitParamsType, otherwise this function returns
- *       \ref I2C_HAL_ERROR_INVALID_PARAMS.
- *
- * \param[in] controllerInstancePtr  Pointer to the controller instance
- * \param[in] controllerTransactionPtr  Pointer to transaction parameters (address, buffer, size, options)
- *
- * \return I2C_HAL_ERROR_NONE if operation initiated successfully, otherwise an appropriate error code
- */
-sint32 I2c_Hal_ControllerTransferDma(I2c_Hal_ControllerInstanceType          *controllerInstancePtr,
-                                     const I2c_Hal_ControllerTransactionType *controllerTransactionPtr);
-
-/**
- * \brief Aborts an ongoing Controller DMA transaction
- *
- * Stops the active TX and/or RX DMA channel(s), disables the I2CC DMA event route(s), and then
- * performs the same controller/bus recovery sequence as \ref I2c_Hal_ControllerTransferAbort
- * (flush FIFOs, reset transfer, wait for bus idle up to timeoutCount, return to
- * \ref I2C_HAL_STATE_READY).
- *
- * \param[in]  controllerInstancePtr  Pointer to the controller instance
- * \param[in]  timeoutCount  CPU cycles to wait for the bus to become idle before giving up
- * \param[out] transferStatusPtr  Pointer to transfer status structure
- *
- * \return I2C_HAL_ERROR_NONE if successful, otherwise an error code
- */
-sint32 I2c_Hal_ControllerTransferAbortDma(I2c_Hal_ControllerInstanceType *controllerInstancePtr, uint32 timeoutCount,
-                                          I2c_Hal_TransactionStatusType *transferStatusPtr);
-
-/**
- * \brief I2C Controller DMA interrupt handler
- *
- * Needs to be called from the ISR registered against the DMA controller's CPU interrupt line
- * (e.g. DMA0_INT_IRQn), NOT the I2C/UNICOMM instance's own interrupt line. Do not register this
- * function directly in NVIC for the I2C peripheral interrupt.
- *
- * This handler only tracks completion/error of the DMA channel(s) servicing the TX/RX FIFO for
- * an ongoing \ref I2c_Hal_ControllerTransferDma transfer. It updates internal remaining-size
- * bookkeeping and, on a DMA address error, invokes \ref I2c_Hal_ControllerErrorCallback directly.
- *
- * \note On successful DMA completion (no error), this handler does NOT invoke
- *       \ref I2c_Hal_ControllerTransferCompleteCallback and does NOT change the instance state.
- *       DMA completion only means the FIFO has been fully serviced; the I2C bus transaction
- *       (last byte shift-out and STOP condition) may still be in progress. Final completion is
- *       always signaled via \ref I2c_Hal_ControllerInterruptHandler's STOP interrupt handling,
- *       exactly as in interrupt mode. See Section 4.3 of the DMA design plan for details.
- *
- * If multiple I2C/UNICOMM instances share the same DMA controller/interrupt line, the
- * application's shared DMA ISR must call this function once per active I2C controller instance
- * using that DMA controller, mirroring the pattern already used for shared UART DMA interrupts.
- *
- * \param[in] controllerInstancePtr  Pointer to the controller instance
- */
-void I2c_Hal_ControllerDmaInterruptHandler(I2c_Hal_ControllerInstanceType *controllerInstancePtr);
 
 /**
  * \brief Initializes the I2C target hardware

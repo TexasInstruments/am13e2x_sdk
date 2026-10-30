@@ -59,13 +59,4 @@
 /*                 Extern Declarations                                        */
 /* ========================================================================== */
 
-/** \brief Set TRUE by TX complete callback; volatile for ISR visibility */
-extern volatile boolean App_UartDma_TxComplete;
-
-/** \brief Set TRUE by RX complete callback; volatile for ISR visibility */
-extern volatile boolean App_UartDma_RxComplete;
-
-/** \brief Accumulated received byte count, updated by RX callback */
-extern volatile uint32 App_UartDma_BytesRx;
-
 #endif /* MAIN_H */

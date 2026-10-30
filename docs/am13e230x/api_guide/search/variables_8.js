@@ -53,12 +53,11 @@ var searchData=
   ['invertstrobe_50',['invertStrobe',['../structDL__EQEP__QduConfig.html#af95a0a4b4493347592c6b3051968b936',1,'DL_EQEP_QduConfig']]],
   ['irdacontrolword_51',['irdaControlWord',['../structDL__UART__backupConfig.html#aa1f7f8922838d6834d1e33cc52371806',1,'DL_UART_backupConfig']]],
   ['isactive_52',['IsActive',['../structDap__StreamingContextType.html#a694980d57a939533c71cad795490349e',1,'Dap_StreamingContextType']]],
-  ['isdmatransferactive_53',['IsDmaTransferActive',['../structI2c__Hal__ControllerInstanceType.html#a8cf571ac4c6e867adf2c041e060dc1df',1,'I2c_Hal_ControllerInstanceType']]],
-  ['isexecutenever_54',['IsExecuteNever',['../structArch__MpuArmv8__RegionType.html#a0f6cf2195ce11df700dbed45b1d3370d',1,'Arch_MpuArmv8_RegionType']]],
-  ['isinitialized_55',['IsInitialized',['../structDap__InstanceType.html#a305c74b662783cbd5accbc4a7343c564',1,'Dap_InstanceType::IsInitialized'],['../structDap__Link__InstanceType.html#a7d17ad93477dadde38ec1009da480b53',1,'Dap_Link_InstanceType::IsInitialized']]],
-  ['isrxcomplete_56',['IsRxComplete',['../structUart__Hal__RxStatusType.html#a991763f27e6aeffe9f31a07e62ab0c60',1,'Uart_Hal_RxStatusType']]],
-  ['istransfercomplete_57',['IsTransferComplete',['../structI2c__Hal__TransactionStatusType.html#aa0480a9e25371682484df2812876f12c',1,'I2c_Hal_TransactionStatusType::IsTransferComplete'],['../structLin__Hal__TransactionStatusType.html#acaec56ec186ba832df808b8afca27368',1,'Lin_Hal_TransactionStatusType::IsTransferComplete'],['../structSpi__Hal__TransferStatusType.html#a603b6490cbb8a8c0baa84477eec17199',1,'Spi_Hal_TransferStatusType::IsTransferComplete']]],
-  ['istxcomplete_58',['IsTxComplete',['../structUart__Hal__TxStatusType.html#ad446f306756689e0ac4208efcafe5e63',1,'Uart_Hal_TxStatusType']]],
-  ['isvalid_59',['IsValid',['../structBmi270__Hal__AccelDataType.html#aa37939fb4edca49cf3d20780a83c55b2',1,'Bmi270_Hal_AccelDataType::IsValid'],['../structBmi270__Hal__GyroDataType.html#a304a53fe89409d7ebeea6b10914f09cc',1,'Bmi270_Hal_GyroDataType::IsValid'],['../structHdc3020__Hal__DataType.html#a86e7938f4a509f345802ad7350fc5e64',1,'Hdc3020_Hal_DataType::IsValid']]],
-  ['iv_60',['iv',['../structDL__AES__Config.html#a6fe2257861fe19d1fb33ada79d936d13',1,'DL_AES_Config']]]
+  ['isexecutenever_53',['IsExecuteNever',['../structArch__MpuArmv8__RegionType.html#a0f6cf2195ce11df700dbed45b1d3370d',1,'Arch_MpuArmv8_RegionType']]],
+  ['isinitialized_54',['IsInitialized',['../structDap__InstanceType.html#a305c74b662783cbd5accbc4a7343c564',1,'Dap_InstanceType::IsInitialized'],['../structDap__Link__InstanceType.html#a7d17ad93477dadde38ec1009da480b53',1,'Dap_Link_InstanceType::IsInitialized']]],
+  ['isrxcomplete_55',['IsRxComplete',['../structUart__Hal__RxStatusType.html#a991763f27e6aeffe9f31a07e62ab0c60',1,'Uart_Hal_RxStatusType']]],
+  ['istransfercomplete_56',['IsTransferComplete',['../structI2c__Hal__TransactionStatusType.html#aa0480a9e25371682484df2812876f12c',1,'I2c_Hal_TransactionStatusType::IsTransferComplete'],['../structLin__Hal__TransactionStatusType.html#acaec56ec186ba832df808b8afca27368',1,'Lin_Hal_TransactionStatusType::IsTransferComplete'],['../structSpi__Hal__TransferStatusType.html#a603b6490cbb8a8c0baa84477eec17199',1,'Spi_Hal_TransferStatusType::IsTransferComplete']]],
+  ['istxcomplete_57',['IsTxComplete',['../structUart__Hal__TxStatusType.html#ad446f306756689e0ac4208efcafe5e63',1,'Uart_Hal_TxStatusType']]],
+  ['isvalid_58',['IsValid',['../structBmi270__Hal__AccelDataType.html#aa37939fb4edca49cf3d20780a83c55b2',1,'Bmi270_Hal_AccelDataType::IsValid'],['../structBmi270__Hal__GyroDataType.html#a304a53fe89409d7ebeea6b10914f09cc',1,'Bmi270_Hal_GyroDataType::IsValid'],['../structHdc3020__Hal__DataType.html#a86e7938f4a509f345802ad7350fc5e64',1,'Hdc3020_Hal_DataType::IsValid']]],
+  ['iv_59',['iv',['../structDL__AES__Config.html#a6fe2257861fe19d1fb33ada79d936d13',1,'DL_AES_Config']]]
 ];

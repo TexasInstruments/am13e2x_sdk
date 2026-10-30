@@ -133,7 +133,7 @@ ee_u32 default_num_contexts = 1;
 
 /* Function : portable_init
     Target specific initialization code.
-    Configures the PLL to 200 MHz and flash wait states, then initializes
+    Configures the PLL and flash wait states, then initializes
     the device (interrupts, DWT counter, DMA, FPU, UART).
 */
 void portable_init(core_portable *p, int *argc, char *argv[])

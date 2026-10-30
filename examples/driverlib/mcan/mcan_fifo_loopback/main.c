@@ -38,8 +38,8 @@
  * Unlike the dedicated buffer loopback example, this example uses TX FIFO
  * for transmission and RX FIFO0 for reception.
  *
- * Device-specific interrupt handlers are implemented in the
- * device-specific folder (e.g., am13e2x_lp/app_mcan.c).
+ * The MCAN interrupt handler is implemented in app_mcan.c, which is
+ * shared (board-agnostic) across all supported devices for this example.
  */
 
 /* STD include */

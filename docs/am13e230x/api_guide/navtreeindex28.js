@@ -1,17 +1,5 @@
 var NAVTREEINDEX28 =
 {
-"structStd__VersionInfoType.html#ad08a3e87fe83d635d0d28fd6e99271af":[2,7,0,2,0,2],
-"structStd__VersionInfoType.html#ad08a3e87fe83d635d0d28fd6e99271af":[2,7,1,2,0,2],
-"structStd__VersionInfoType.html#af79925c1afbf00665aefcb18c90db619":[2,7,0,2,0,0],
-"structStd__VersionInfoType.html#af79925c1afbf00665aefcb18c90db619":[2,7,1,2,0,0],
-"structStd__VersionInfoType.html#af9854c941ce22e88a1718fd2aa183c3c":[2,7,0,2,0,4],
-"structStd__VersionInfoType.html#af9854c941ce22e88a1718fd2aa183c3c":[2,7,1,2,0,4],
-"structUart__Hal__InitParamsType.html":[2,4,4,2],
-"structUart__Hal__InitParamsType.html#a0cde3ec4912e038f10f3242b6e79f166":[2,4,4,2,7],
-"structUart__Hal__InitParamsType.html#a3154581664d5c74a391512970490949b":[2,4,4,2,4],
-"structUart__Hal__InitParamsType.html#a43e4d30d3ccb8aa15a8f21d7b9981e86":[2,4,4,2,13],
-"structUart__Hal__InitParamsType.html#a7134a75e33fc6e7668af2b79d96881b7":[2,4,4,2,8],
-"structUart__Hal__InitParamsType.html#a7b3452bc20a1095d57efe105e706a235":[2,4,4,2,11],
 "structUart__Hal__InitParamsType.html#a92064cb994e7819d2f11779b2739b128":[2,4,4,2,3],
 "structUart__Hal__InitParamsType.html#aa0c3e7b29d9d253c9dc7519a51b5e87f":[2,4,4,2,2],
 "structUart__Hal__InitParamsType.html#aaf9dc316093641c34d7935c1c9cbd88f":[2,4,4,2,5],
