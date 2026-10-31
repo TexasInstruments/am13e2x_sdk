@@ -308,9 +308,6 @@ function onChangeInterrupts(inst,ui)
 function moduleInstances(inst)
 {
     let pinmuxPeripheralIntName = "#_INT"
-    if(common.getSocName() == "am13e232x") {
-        pinmuxPeripheralIntName = "#_0_INT"
-    }
 
     let components = [];
     let timerConfig = [false, false];

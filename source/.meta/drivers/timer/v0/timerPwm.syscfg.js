@@ -423,9 +423,6 @@ function moduleInstances(inst)
     "OUTPUT");
 
     let pinmuxPeripheralIntName = "#_INT"
-    if(common.getSocName() == "am13e232x") {
-        pinmuxPeripheralIntName = "#_0_INT"
-    }
 
     if(inst.registerInterrupt) {
         modInstances.push(

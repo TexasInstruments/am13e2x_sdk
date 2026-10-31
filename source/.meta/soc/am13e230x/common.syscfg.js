@@ -94,12 +94,6 @@ function getGPIOPort(gpioName) {
  */
 function getGPIOPortMultiPad(packagePin, inst, pinInterfaceName) {
     let pinNames = (system.deviceData.devicePins[packagePin].mux.muxSetting.find(item => item["mode"] === "1").peripheralPin.name).split("_");
-    // TODO : Check this logic
-    // if (pinNames.length == 2) {
-    //     return getGPIOPort(pinNames[1]);
-    // }
-    // let padIndex = identifyPadIndex(packagePin, inst, pinInterfaceName);
-    // return getGPIOPort(pinNames[padIndex])
     return getGPIOPort(pinNames[1]);
 }
 
@@ -116,14 +110,7 @@ function getGPIOPortMultiPad(packagePin, inst, pinInterfaceName) {
  */
 function getGPIONumberMultiPad(packagePin, inst, pinInterfaceName) {
     let pinNames = (system.deviceData.devicePins[packagePin].mux.muxSetting.find(item => item["mode"] === "1").peripheralPin.name).split("_");
-    // TODO : Check this logic
-    // if (pinNames.length == 2) {
-    //     return getGPIONumber(pinNames[1])
-    // }
-    // let padIndex = identifyPadIndex(packagePin, inst, pinInterfaceName);
-    // return getGPIONumber(pinNames[padIndex])
     return getGPIONumber(pinNames[1])
-
 }
 
 /* return last integer portion of string. useful for extracting pin number */

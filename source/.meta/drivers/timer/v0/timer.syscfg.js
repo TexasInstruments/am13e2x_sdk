@@ -309,9 +309,6 @@ function getActualTimerPeriod(inst)
 function moduleInstances(inst)
 {
     let pinmuxPeripheralIntName = "#_INT"
-    if(common.getSocName() == "am13e232x") {
-        pinmuxPeripheralIntName = "#_0_INT"
-    }
 
     let components = []
     if(inst.registerInterrupt) {

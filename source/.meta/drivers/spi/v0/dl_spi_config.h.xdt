@@ -3,7 +3,6 @@
     let content = args[1];
 
     let common = system.getScript("/common");
-    let soc = common.getSocName();
 
     let instances = SPI.$instances;
     if (instances.length == 0) return;
@@ -22,8 +21,6 @@
 %%}
 %
 % function printDefine() {
-%   // GPIO mode varies by device: am13e230x uses mode "1", am13e232x uses mode "0"
-%   let gpioMode = (soc == "am13e230x") ? "1" : "0";
 %   for (let i in instances) {
 %       let inst = instances[i];
 %       let flavor = inst.peripheral.$solution.peripheralName;
@@ -46,7 +43,7 @@
 %       let mosiPackagePin = inst.peripheral[mosiPinName].$solution.packagePinName;
 %       let mosiPinCM = inst.peripheral[mosiPinName].$solution.devicePinName;
 %       let mosiPeripheralPin = inst.peripheral[mosiPinName].$solution.peripheralPinName;
-%       let mosiGpioName = system.deviceData.devicePins[mosiPackagePin].mux.muxSetting.find(item => item["mode"] === gpioMode).peripheralPin.peripheralName;
+%       let mosiGpioName = system.deviceData.devicePins[mosiPackagePin].mux.muxSetting.find(item => item["mode"] === "1").peripheralPin.peripheralName;
 %       let mosiPort    = common.getGPIOPortMultiPad(mosiPackagePin, inst, 'PICO');
 %       let mosiGpioPin = common.getGPIONumberMultiPad(mosiPackagePin, inst, 'PICO');
 % let mosiPortStr = "#define "+gpioStr+"_PICO_PORT";
@@ -70,7 +67,7 @@
 %       let misoPackagePin = inst.peripheral[misoPinName].$solution.packagePinName;
 %       let misoPinCM = inst.peripheral[misoPinName].$solution.devicePinName;
 %       let misoPeripheralPin = inst.peripheral[misoPinName].$solution.peripheralPinName;
-%       let misoGpioName = system.deviceData.devicePins[misoPackagePin].mux.muxSetting.find(item => item["mode"] === gpioMode).peripheralPin.peripheralName;
+%       let misoGpioName = system.deviceData.devicePins[misoPackagePin].mux.muxSetting.find(item => item["mode"] === "1").peripheralPin.peripheralName;
 %       let misoPort    = common.getGPIOPortMultiPad(misoPackagePin, inst, 'POCI');
 %       let misoGpioPin = common.getGPIONumberMultiPad(misoPackagePin, inst, 'POCI');
 % let misoPortStr = "#define "+gpioStr+"_POCI_PORT";
@@ -93,7 +90,7 @@
 %       let sclkPackagePin = inst.peripheral[sclkPinName].$solution.packagePinName;
 %       let sclkPinCM = inst.peripheral[sclkPinName].$solution.devicePinName;
 %       let sclkPeripheralPin = inst.peripheral[sclkPinName].$solution.peripheralPinName;
-%       let sclkGpioName = system.deviceData.devicePins[sclkPackagePin].mux.muxSetting.find(item => item["mode"] === gpioMode).peripheralPin.peripheralName;
+%       let sclkGpioName = system.deviceData.devicePins[sclkPackagePin].mux.muxSetting.find(item => item["mode"] === "1").peripheralPin.peripheralName;
 %       let sclkPort = common.getGPIOPortMultiPad(sclkPackagePin,inst,"SCLK");
 %       let sclkGpioPin = common.getGPIONumberMultiPad(sclkPackagePin,inst,"SCLK");
 %
@@ -122,7 +119,7 @@
 %   let csPackagePin = inst.peripheral[csPinName].$solution.packagePinName;
 %   let csPinCM = inst.peripheral[csPinName].$solution.devicePinName;
 %   let csPeripheralPin = inst.peripheral[csPinName].$solution.peripheralPinName;
-%   let csGpioName = system.deviceData.devicePins[csPackagePin].mux.muxSetting.find(item => item["mode"] === gpioMode).peripheralPin.peripheralName;
+%   let csGpioName = system.deviceData.devicePins[csPackagePin].mux.muxSetting.find(item => item["mode"] === "1").peripheralPin.peripheralName;
 %   let csPort = common.getGPIOPortMultiPad(csPackagePin,inst,pinInterfaceName);
 %   let csGpioPin = common.getGPIONumberMultiPad(csPackagePin,inst,pinInterfaceName);
 % let csPortStr = "#define "+gpioStr+"_CS"+csNum+"_PORT";
@@ -149,7 +146,7 @@
 %       let csPackagePin = inst.peripheral[csPinName].$solution.packagePinName;
 %       let csPinCM = inst.peripheral[csPinName].$solution.devicePinName;
 %       let csPeripheralPin = inst.peripheral[csPinName].$solution.peripheralPinName;
-%       let csGpioName = system.deviceData.devicePins[csPackagePin].mux.muxSetting.find(item => item["mode"] === gpioMode).peripheralPin.peripheralName;
+%       let csGpioName = system.deviceData.devicePins[csPackagePin].mux.muxSetting.find(item => item["mode"] === "1").peripheralPin.peripheralName;
 %       let csPort = common.getGPIOPortMultiPad(csPackagePin,inst,pinInterfaceName);
 %       let csGpioPin = common.getGPIONumberMultiPad(csPackagePin,inst,pinInterfaceName);
 % let csPortStr = "#define "+gpioStr+"_CS_PORT";

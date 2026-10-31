@@ -165,7 +165,10 @@ exports = {
 		{
 			let infoMsg = "Enable CLK_OUT to output the selected clock to external circuits."
 			logInfo(infoMsg, inst, inst.displayName)
-			logInfo(infoMsg, Clocktree_Common.getInst("External_Clock_Output"), Clocktree_Common.getInst("External_Clock_Output").displayName)
+			let extClkOutInst = Clocktree_Common.getInst("External_Clock_Output");
+			if (extClkOutInst) {
+				logInfo(infoMsg, extClkOutInst, extClkOutInst.displayName)
+			}
 		}
 
 		let min = inst.$ipInstance.Min;

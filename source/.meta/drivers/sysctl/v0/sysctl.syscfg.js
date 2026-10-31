@@ -1598,12 +1598,6 @@ function pinmuxRequirements(inst)
         });
     }
 
-    if(Common.getSocName() === "am13e232x")
-    {
-        resources.forEach((resource) => {
-            resource.interfaceNames = resource.interfaceNames.map((name) => name.replace("SYSCTL_", ""));
-        });
-    }
     let sysctl = {
         name          : "peripheral",
         displayName   : "SYSCTL Peripheral",
