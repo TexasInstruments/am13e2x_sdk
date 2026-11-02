@@ -1,0 +1,84 @@
+%%{
+let common    = system.getScript("/common");
+let i2cPinmux = system.getScript("/hal_drivers/i2c/i2c_pinmux");
+let instances = args[0].$instances;
+let content   = args[1];
+%%}
+%
+% function printHalHDefine(inst)
+% {
+%   let isController = (inst.OperationMode === "CONTROLLER");
+/**
+ * Defines for `inst.$name`
+ */
+/* Hardware register pointer for I2C instance */
+#define SYSCFG_HAL_`inst.$name`_HWREGPTR   ((void *)(`common.getHwRegsPtr(inst)`))
+% if (isController)
+% {
+/* Speed setting */
+#define SYSCFG_HAL_`inst.$name`_SPEED      (`inst.ControllerSpeed`)
+/* Input clock frequency in Hz */
+#define SYSCFG_HAL_`inst.$name`_ICLK_HZ    (`inst.InputClockFreqHz`U)
+% if (inst.ControllerCode !== undefined && inst.ControllerSpeed === "I2C_HAL_SPEED_HIGH_SPEED")
+% {
+/* Controller code (HS mode only) */
+#define SYSCFG_HAL_`inst.$name`_CTRL_CODE  (`inst.ControllerCode`U)
+% }
+% }
+% else
+% {
+% if (inst.TargetSpeed !== undefined)
+% {
+/* Speed setting */
+#define SYSCFG_HAL_`inst.$name`_SPEED      (`inst.TargetSpeed`)
+% }
+/* Target own address */
+#define SYSCFG_HAL_`inst.$name`_TGT_ADDR   (`inst.OwnAddress`U)
+% if (inst.AddressingMode !== undefined)
+% {
+/* Target addressing mode */
+#define SYSCFG_HAL_`inst.$name`_TGT_ADDRMODE (`inst.AddressingMode`)
+% }
+% }
+/* Pinmux defines */
+`common.getHalPinmuxDefines(i2cPinmux.getPinmuxPins(inst))`
+% }
+%
+%%{
+
+if (instances.length == 0) return;
+
+switch(content) {
+    case "HalStdInclude":
+        break;
+    case "HalHSdkInclude":
+        print("I2c_Hal.h\n");
+        break;
+    case "HalHDefine":
+        for (const inst of instances) {
+            printHalHDefine(inst);
+        }
+        break;
+    case "HalHTypedef":
+        break;
+    case "HalHVarDecl":
+        for (let i in instances) {
+            let inst = instances[i];
+            if (inst.OperationMode === "CONTROLLER") {
+                print(`extern I2c_Hal_ControllerInstanceType SYSCFG_HAL_${inst.$name}_ControllerInstance;\n`);
+            }
+            else {
+                print(`extern I2c_Hal_TargetInstanceType SYSCFG_HAL_${inst.$name}_TargetInstance;\n`);
+            }
+        }
+        break;
+    case "HalHPubFxnDecl":
+        for (let i in instances) {
+            let inst = instances[i];
+            print(`SYSCONFIG_WEAK sint32 SYSCFG_HAL_${inst.$name}_Init(void);\n`);
+        }
+        break;
+    default:
+        break;
+}
+%%}

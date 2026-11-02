@@ -1,0 +1,106 @@
+%%{
+let common    = system.getScript("/common");
+let i2cPinmux = system.getScript("/hal_drivers/i2c/i2c_pinmux");
+let instances = args[0].$instances;
+let content   = args[1];
+%%}
+%
+% function printInitFunction(inst)
+% {
+%   let isController = (inst.OperationMode === "CONTROLLER");
+SYSCONFIG_WEAK sint32 SYSCFG_HAL_`inst.$name`_Init(void)
+{
+    sint32 retVal = 0;
+% if (isController) {
+    I2c_Hal_ControllerInitParamsType controllerInitParams;
+
+    /* Set default Controller parameters */
+    (void)I2c_Hal_ControllerInitParamsSetDefault(&controllerInitParams);
+
+    /* Configure I2C Controller parameters from board-specific config */
+    controllerInitParams.HwRegsPtr        = SYSCFG_HAL_`inst.$name`_HWREGPTR;
+    controllerInitParams.Speed            = SYSCFG_HAL_`inst.$name`_SPEED;
+    controllerInitParams.InputClockFreqHz = SYSCFG_HAL_`inst.$name`_ICLK_HZ;
+% if (inst.ControllerCode !== undefined && inst.ControllerSpeed === "I2C_HAL_SPEED_HIGH_SPEED") {
+    controllerInitParams.ControllerCode   = SYSCFG_HAL_`inst.$name`_CTRL_CODE;
+% }
+
+    retVal = I2c_Hal_ControllerInit(&SYSCFG_HAL_`inst.$name`_ControllerInstance, &controllerInitParams);
+
+% } else {
+    I2c_Hal_TargetInitParamsType targetInitParams;
+
+    /* Set default Target parameters */
+    (void)I2c_Hal_TargetInitParamsSetDefault(&targetInitParams);
+
+    /* Configure I2C Target parameters from board-specific config */
+    targetInitParams.HwRegsPtr      = SYSCFG_HAL_`inst.$name`_HWREGPTR;
+    targetInitParams.OwnAddress     = SYSCFG_HAL_`inst.$name`_TGT_ADDR;
+% if (inst.TargetSpeed !== undefined) {
+    targetInitParams.Speed          = SYSCFG_HAL_`inst.$name`_SPEED;
+% }
+% if (inst.AddressingMode !== undefined) {
+    targetInitParams.AddressingMode = SYSCFG_HAL_`inst.$name`_TGT_ADDRMODE;
+% }
+
+    retVal = I2c_Hal_TargetInit(&SYSCFG_HAL_`inst.$name`_TargetInstance, &targetInitParams);
+
+% }
+
+    return retVal;
+}
+% }
+%
+%%{
+if (instances.length == 0)
+    return;
+
+switch (content)
+{
+case "HalCPrvMacro":
+    break;
+case "HalCPrvTypedef":
+    break;
+case "HalCPrvFnxProto":
+    break;
+case "HalCVarDecl":
+    for (let i in instances)
+    {
+        let inst = instances[i];
+        if (inst.OperationMode === "CONTROLLER") {
+            print(`I2c_Hal_ControllerInstanceType SYSCFG_HAL_${inst.$name}_ControllerInstance;\n`);
+        }
+        else {
+            print(`I2c_Hal_TargetInstanceType SYSCFG_HAL_${inst.$name}_TargetInstance;\n`);
+        }
+    }
+    break;
+case "HalCPinmuxConfig":
+    for (let i in instances)
+    {
+        let inst = instances[i];
+        print(common.getHalPinmuxCode(inst, i2cPinmux.getPinmuxPins(inst)));
+    }
+    break;
+case "HalCInitFxnCall":
+    for (let i in instances)
+    {
+        let inst = instances[i];
+        print(`SYSCFG_HAL_${inst.$name}_Init();\n`);
+    }
+    break;
+case "HalCPubFxnDef":
+    for (let i in instances)
+    {
+        let inst = instances[i];
+        print('\n');
+        printInitFunction(inst);
+    }
+    break;
+case "HalCPrivFxnDef":
+    break;
+case "HalCPrivCallback":
+    break;
+}
+
+%%}

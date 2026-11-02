@@ -10,6 +10,13 @@ const PINMUX_INFO = {
             rtsPin: ["RTS", "RTS_POCI"],
             ctsPin: ["CTS", "CTS_CS0"]
         }
+    },
+    i2c: {
+        interfaceName: "UCx",
+        interfaceNames: {
+            sdaPin: ["TX_SDA", "TX_SDA_PICO"],
+            sclPin: ["RX_SCL", "RX_SCL_SCLK"]
+        }
     }
 };
 

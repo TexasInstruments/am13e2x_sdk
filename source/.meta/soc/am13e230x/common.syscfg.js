@@ -411,8 +411,34 @@ function getHalPinmuxCode(inst, pins)
     for (const pin of pins) {
         if ((pin.config === undefined) || !pin.config.enableConfig) {
             let pinDefine = `GPIO_${pin.instanceName}_IOMUX_${pin.pinName}`;
-            let fnName = (pin.direction === "OUTPUT") ? "initPeripheralOutputFunction" : "initPeripheralInputFunction";
-            lines.push(`    DL_GPIO_${fnName}(${pinDefine}, ${pinDefine}_FUNC);\n`);
+            if (pin.openDrain) {
+                /* Open-drain pin configuration (e.g. I2C SDA/SCL, or any peripheral requiring
+                 * open-drain output): match the legacy drivers/i2c/v0/i2c.syscfg.js code
+                 * generation exactly, using the Features variant with every feature disabled,
+                 * plus an unconditional enableHiZ() call. */
+                let fnName = (pin.direction === "OUTPUT") ?
+                    "initPeripheralOutputFunctionFeatures" : "initPeripheralInputFunctionFeatures";
+                let featureArgs = (pin.direction === "OUTPUT") ?
+                    "DL_GPIO_INVERSION_DISABLE, DL_GPIO_RESISTOR_NONE,\n" +
+                    "        DL_GPIO_DRIVE_STRENGTH_LOW, DL_GPIO_HIZ_DISABLE" :
+                    "DL_GPIO_INVERSION_DISABLE,\n" +
+                    "        DL_GPIO_RESISTOR_NONE, DL_GPIO_WAKEUP_DISABLE";
+                lines.push(`    DL_GPIO_${fnName}(${pinDefine},\n        ${pinDefine}_FUNC, ${featureArgs});\n`);
+            }
+            else {
+                let fnName = (pin.direction === "OUTPUT") ?
+                    "initPeripheralOutputFunction" : "initPeripheralInputFunction";
+                lines.push(`    DL_GPIO_${fnName}(${pinDefine}, ${pinDefine}_FUNC);\n`);
+            }
+        }
+    }
+
+    /* Open-drain signals need Hi-Z enabled unconditionally, regardless of custom pin configuration,
+     * matching the legacy drivers/i2c/v0/i2c.syscfg.js module's DL_GPIO_enableHiZ() calls. */
+    for (const pin of pins) {
+        if (pin.openDrain) {
+            let pinDefine = `GPIO_${pin.instanceName}_IOMUX_${pin.pinName}`;
+            lines.push(`    DL_GPIO_enableHiZ(${pinDefine});\n`);
         }
     }
 

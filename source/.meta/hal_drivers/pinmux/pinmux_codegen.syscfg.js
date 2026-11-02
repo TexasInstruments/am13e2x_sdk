@@ -15,6 +15,7 @@ function getPinmuxPin(inst, spec)
         pinName: spec.pinName,
         direction: spec.direction,
         peripheralType: spec.peripheralType || "Digital",
+        openDrain: spec.openDrain || false,
         /* The GPIO pin-config submodule instance created by pushPinConfigInstances() below. */
         config: inst[spec.resourceName + "Config"],
     };

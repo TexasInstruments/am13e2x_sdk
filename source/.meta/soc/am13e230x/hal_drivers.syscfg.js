@@ -1,5 +1,6 @@
 const modulesList = [
-    "/hal_drivers/uart"
+    "/hal_drivers/uart",
+    "/hal_drivers/i2c"
 ]
 
 const templates = [
@@ -18,6 +19,7 @@ const templates = [
 /* IP variant name per HAL module, keyed by HAL module name (e.g. "uart") */
 const ip_name = {
     uart: "unicomm",
+    i2c: "unicomm",
 };
 
 function getSysCfgModulesList() {
