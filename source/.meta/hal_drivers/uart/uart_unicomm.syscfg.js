@@ -49,7 +49,7 @@ function getConfig(common, deviceName, halMetaFile)
         },
         {
             name: "LoopbackEnable",
-            displayName: "Internal Loopback enable",
+            displayName: "Internal Loopback Enable",
             default: false
         },
         {

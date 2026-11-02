@@ -3,7 +3,7 @@ const { getDefaultValue } = system.getScript("./defaultValue.js");
 let SYSOSC_FCL = [
     {
         name: "enableSYSOSCFCL",
-        displayName: "Enable Frequency Correction Loop (FCL)",
+        displayName: "Enable Freq Correction Loop (FCL)",
         description: "Used to increase SYSOSC accuracy",
         longDescription:
 `

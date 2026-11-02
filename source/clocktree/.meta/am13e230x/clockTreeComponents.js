@@ -31,7 +31,7 @@ function outputView(ipInstance) {
 function defaultView(ipInstance) {
     if (ipInstance.name == "CAN_domain") {
         return {
-            displayName: (ipInstance.description ?? ipInstance.name).replace(/domain/ig,''),
+            displayName: (ipInstance.description ?? ipInstance.name).replace(/domain/ig,'').trim(),
             ipInstances: ["SYSPLLCLK0", "EXTDIVCAN", "EXTCANCLK", "HFCLK", "CANCLKSRC", "CANCLK", ipInstance.name],
             // algorithm: "everythingBetween",
             frequencyLabels: FreqLabels,
@@ -39,7 +39,7 @@ function defaultView(ipInstance) {
     }
     else if (ipInstance.name == "CPU_CLK_domain") {
         return {
-            displayName: (ipInstance.description ?? ipInstance.name).replace(/domain/ig,'').replace(/_CLK/ig,''),
+            displayName: (ipInstance.description ?? ipInstance.name).replace(/domain/ig,'').replace(/_CLK/ig,'').trim(),
             ipInstances: ["SYSPLLCLK0", "PLLSYSCLK", "EXTDIVMCLK", "HSCLKSEL","HFCLK", "HSCLK", "USEHSCLK", "SYSOSCCLK", "MCLK_in", "CPU", "CPU_CLK", ipInstance.name],
             // algorithm: "everythingBetween",
             frequencyLabels: FreqLabels,
@@ -47,7 +47,7 @@ function defaultView(ipInstance) {
     }
     else if (ipInstance.name == "ULPCLK_domain") {
         return {
-            displayName: (ipInstance.description ?? ipInstance.name).replace(/domain/ig,''),
+            displayName: (ipInstance.description ?? ipInstance.name).replace(/domain/ig,'').trim(),
             ipInstances: ["MCLK", ipInstance.name],
             algorithm: "everythingBetween",
             frequencyLabels: FreqLabels,
@@ -55,7 +55,7 @@ function defaultView(ipInstance) {
     }
     else if (ipInstance.name == "LPM_ULPCLK_SRC") {
         return {
-            displayName: (ipInstance.description ?? ipInstance.name).replace(/domain/ig,''),
+            displayName: (ipInstance.description ?? ipInstance.name).replace(/domain/ig,'').trim(),
             ipInstances: ["PLL_PDIV", "PLL_PDIV", "SYSPLLCLK1", "PLL_PDIV", "SYSPLLCLK0"],
             algorithm: "everythingBetween",
             frequencyLabels: FreqLabels,
@@ -63,7 +63,7 @@ function defaultView(ipInstance) {
     }
     else if (ipInstance.name == "MCLK_domain") {
         return {
-            displayName: (ipInstance.description ?? ipInstance.name).replace(/domain/ig,''),
+            displayName: (ipInstance.description ?? ipInstance.name).replace(/domain/ig,'').trim(),
             ipInstances: ["SYSPLLCLK0", "EXTDIVMCLK", "PLLSYSCLK", "HFCLK", "HSCLKSEL", "HSCLK", "USEHSCLK", "SYSOSCCLK", "MCLK_in", "CPU", "MCLK", ipInstance.name],
             // algorithm: "everythingBetween",
             frequencyLabels: FreqLabels,
@@ -71,7 +71,7 @@ function defaultView(ipInstance) {
     }
     else if (ipInstance.name == "Q_MCLK_domain") {
         return {
-            displayName: (ipInstance.description ?? ipInstance.name).replace(/domain/ig,''),
+            displayName: (ipInstance.description ?? ipInstance.name).replace(/domain/ig,'').trim(),
             ipInstances: ["SYSPLLCLK0", "EXTDIVMCLK", "PLLSYSCLK", "HFCLK", "HSCLKSEL", "HSCLK", "USEHSCLK", "SYSOSCCLK", "MCLK_in", "CPU", "MCLK", "QRTRCLKDIV", "MCLKDIV4", ipInstance.name],
             // algorithm: "everythingBetween",
             frequencyLabels: FreqLabels,
@@ -79,7 +79,7 @@ function defaultView(ipInstance) {
     }
     else if (ipInstance.name == "S_MCLK_domain") {
         return {
-            displayName: (ipInstance.description ?? ipInstance.name).replace(/domain/ig,''),
+            displayName: (ipInstance.description ?? ipInstance.name).replace(/domain/ig,'').trim(),
             ipInstances: ["SYSPLLCLK0", "EXTDIVMCLK", "PLLSYSCLK", "HFCLK", "HSCLKSEL", "HSCLK", "USEHSCLK", "SYSOSCCLK", "MCLK_in", "CPU", "MCLK", "SEMICLKDIV", "MCLKDIV2", ipInstance.name],
             // algorithm: "everythingBetween",
             frequencyLabels: FreqLabels,
@@ -88,7 +88,7 @@ function defaultView(ipInstance) {
     // Other  - include complete domain
     else {
         return {
-            displayName: (ipInstance.description ?? ipInstance.name).replace(/domain/ig,''),
+            displayName: (ipInstance.description ?? ipInstance.name).replace(/domain/ig,'').trim(),
             ipInstances: [ipInstance.name],
             algorithm: "fanIn",
             frequencyLabels: FreqLabels,

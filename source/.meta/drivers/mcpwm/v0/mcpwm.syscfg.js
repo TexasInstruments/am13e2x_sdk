@@ -105,17 +105,17 @@ let config = [
                     }),
                     {
                         name        : "enableDeadBand",
-                        displayName : "Add Dead Band submodule",
+                        displayName : "Add Dead Band Submodule",
                         default     : false,
                     },
                     {
                         name        : "enableTripZone",
-                        displayName : "Add Trip Zone submodule",
+                        displayName : "Add Trip Zone Submodule",
                         default     : false,
                     },
                     {
                         name        : "enableEventTrigger",
-                        displayName : "Add Event Trigger submodule",
+                        displayName : "Add Event Trigger Submodule",
                         default     : false,
                     },
                 ]
@@ -123,6 +123,11 @@ let config = [
         ]
     }
 ]
+
+const memoizedMCPWMFilter = _.memoize(
+    (mcpwmBase) => (peripheral) => mcpwmBase == "Any" || mcpwmBase == peripheral.name,
+    (mcpwmBase) => mcpwmBase
+);
 
 function onValidate(inst, validation)
 {
@@ -237,13 +242,15 @@ function pinmuxRequirements(inst) {
         name          : "peripheral",
         displayName   : "MCPWM Peripheral",
         interfaceName : "MCPWM",
-        filter        : (peripheral) => {return inst.mcpwmBase == "Any" || inst.mcpwmBase == peripheral.name},
+        filter        : memoizedMCPWMFilter(inst.mcpwmBase),
         resources     : resources,
     };
     return [mcpwm];
 }
 
 function MCPWM_AQ_Label(aq) {
+    if (!aq) return ""
+
     let aqConfigs   = []
 
     aqConfigs = Object.keys(aq).filter(x=> x.startsWith("actionAt"))

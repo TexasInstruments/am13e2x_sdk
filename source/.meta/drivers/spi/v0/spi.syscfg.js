@@ -291,6 +291,7 @@ function updateGUIbasicBitRateCalc(inst, ui) {
 
 function onChangeSetCustomProfile(inst,ui){
     inst.profile = "CUSTOM";
+    updateGUIbasedonConfig(inst, ui);
 }
 
 function onFrameFormatEnable(inst, ui){
@@ -308,7 +309,7 @@ function onFrameFormatEnable(inst, ui){
 }
 
 function onParityEnable(inst, ui){
-    if (inst.parity != "NONE") {
+    if (inst.parity != "DL_SPI_PARITY_NONE") {
         ui["parityDirection"].hidden = false
     }
     else
@@ -455,7 +456,7 @@ This is calculated by:\n
                         displayName: "Frame Format",
                         description: "The protocol format for the SPI mode",
                         longDescription: `
-The supported options are: Motorola 4-wire, Motorola 3-wire, and Texas Instruments
+The supported options are: Motorola 4-wire, Motorola 3-wire (No CS, PICO/POCI separate), and Texas Instruments
 Synchronous.\n
 __Motorola SPI Frame Format:__\n
 The Motorola SPI interface is a 4-wire interface where the CS signal behaves
@@ -463,6 +464,10 @@ as a peripheral select. In the 3-wire mode the CS signals is not required and
 the module behaves as if always selected. The main feature of the Motorola SPI
 format is that the inactive state and phase of the SCLK signal can be programmed
 through the clock polarity (SPO) and phase (SPH) bits.\n
+Note: Unlike industry-standard 3-wire SPI (which combines MOSI/MISO into a single half-duplex DATA line with
+CLK and CS), this device's Motorola 3-wire mode only omits the CS signal -- PICO and POCI remain separate,
+independent lines. The module behaves as if always selected when CS is omitted. See TRM section 25.2.4.1 for
+details.\n
 
  __Texas Instruments Synchronous:__\n
 SCLK and CS are forced low and the transmit data line PICO is put in tristate whenever the SPI is idle. When
@@ -481,7 +486,7 @@ indication that occurs when the RX FIFO still contains data after a time-out per
                         default: "MOTO4",
                         options: [
                             { name: "MOTO4", displayName: "Motorola 4-wire" },
-                            { name: "MOTO3", displayName: "Motorola 3-wire" },
+                            { name: "MOTO3", displayName: "Motorola 3-wire (No CS, PICO/POCI separate)" },
                             { name: "TI_SYNC", displayName: "TI Synchronous" },
                         ],
                         onChange :  onChangeFrameFormat,

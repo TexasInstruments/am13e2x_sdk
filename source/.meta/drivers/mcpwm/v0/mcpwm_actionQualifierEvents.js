@@ -44,37 +44,37 @@ let pwm_options = system.getScript(`/driverlib/device_driverlib_peripherals/${Co
 let config = [
     {
         name        : "actionAtZero",
-        displayName : "Action When TBCTR = 0",
+        displayName : "Action At Zero",
         default     : pwm_options.DL_MCPWM_ACTION_QUALIFIER_OUTPUT[0].name,
         options     : pwm_options.DL_MCPWM_ACTION_QUALIFIER_OUTPUT
     },
     {
         name        : "actionAtPeriod",
-        displayName : "Action When TBCTR = TBPRD",
+        displayName : "Action At Period (TBPRD)",
         default     : pwm_options.DL_MCPWM_ACTION_QUALIFIER_OUTPUT[0].name,
         options     : pwm_options.DL_MCPWM_ACTION_QUALIFIER_OUTPUT
     },
     {
         name        : "actionAtCountUpCmpA",
-        displayName : "Action When TBCTR = PWM1_CMPA On Up Count",
+        displayName : "Action At Compare A On Up Count",
         default     : pwm_options.DL_MCPWM_ACTION_QUALIFIER_OUTPUT[0].name,
         options     : pwm_options.DL_MCPWM_ACTION_QUALIFIER_OUTPUT
     },
     {
         name        : "actionAtCountDownCmpA",
-        displayName : "Action When TBCTR = PWM1_CMPA On Down Count",
+        displayName : "Action At Compare A On Down Count",
         default     : pwm_options.DL_MCPWM_ACTION_QUALIFIER_OUTPUT[0].name,
         options     : pwm_options.DL_MCPWM_ACTION_QUALIFIER_OUTPUT
     },
     {
         name        : "actionAtCountUpCmpB",
-        displayName : "Action When TBCTR = PWM1_CMPB On Up Count",
+        displayName : "Action At Compare B On Up Count",
         default     : pwm_options.DL_MCPWM_ACTION_QUALIFIER_OUTPUT[0].name,
         options     : pwm_options.DL_MCPWM_ACTION_QUALIFIER_OUTPUT
     },
     {
         name        : "actionAtCountDownCmpB",
-        displayName : "Action When TBCTR = PWM1_CMPB On Down Count",
+        displayName : "Action At Compare B On Down Count",
         default     : pwm_options.DL_MCPWM_ACTION_QUALIFIER_OUTPUT[0].name,
         options     : pwm_options.DL_MCPWM_ACTION_QUALIFIER_OUTPUT
     },

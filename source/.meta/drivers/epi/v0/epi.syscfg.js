@@ -56,14 +56,15 @@ let addrMapConfig = [
         options     : epi_options.DL_EPI_RAM_ADDR,
     },
     {
-        name        : "ramSize",
-        displayName : "External RAM Address Window Size",
-        description : "Size of the CPU address space window mapped to external RAM (EPIADDRMAP.ERSZ). " +
+        name            : "ramSize",
+        displayName     : "External RAM Address Window Size",
+        description     : "CPU address space window mapped to external RAM.",
+        longDescription : "Size of the CPU address space window mapped to external RAM (EPIADDRMAP.ERSZ). " +
                       "This must match the physical storage size of the SDRAM chip — e.g. a 128Mb (16MB) " +
                       "chip requires a 16MB window. Setting this larger than the chip causes address aliasing; " +
                       "setting it smaller makes part of the chip inaccessible.",
-        default     : "DL_EPI_ADDR_SIZE_16MB",
-        options     : epi_options.DL_EPI_ADDR_SIZE,
+        default         : "DL_EPI_ADDR_SIZE_16MB",
+        options         : epi_options.DL_EPI_ADDR_SIZE,
     },
     {
         name        : "perAddr",
@@ -108,16 +109,17 @@ let config = [
         collapsed   : false,
         config      : [
             {
-                name        : "SDRAMSize",
-                displayName : "SDRAM Chip Capacity",
-                description : "Physical capacity of the SDRAM chip (EPISDRAMCFG.SIZE). This tells the EPI " +
+                name            : "SDRAMSize",
+                displayName     : "SDRAM Chip Capacity",
+                description     : "Physical capacity of the SDRAM chip.",
+                longDescription : "Physical capacity of the SDRAM chip (EPISDRAMCFG.SIZE). This tells the EPI " +
                               "how many address bits the chip has, which determines its internal row/column " +
                               "layout. This is NOT the CPU address window size — for address mapping see " +
                               "'External RAM Address Window Size' below. Example: a single 128Mb chip = " +
                               "DL_EPI_SDRAM_SIZE_128M (16MB of usable storage).",
-                hidden      : false,
-                default     : "DL_EPI_SDRAM_SIZE_128M",
-                options     : epi_options.DL_EPI_SDRAM_SIZE,
+                hidden          : false,
+                default         : "DL_EPI_SDRAM_SIZE_128M",
+                options         : epi_options.DL_EPI_SDRAM_SIZE,
             },
             {
                 name        : "SDRAMEpiClkDisplay",
@@ -139,30 +141,32 @@ let config = [
                 },
             },
             {
-                name        : "SDRAMRefreshCount",
-                displayName : "Refresh Count (EPI clocks)",
-                description : "RFSH field value — number of EPI clocks between SDRAM refresh cycles. " +
+                name            : "SDRAMRefreshCount",
+                displayName     : "Refresh Count (EPI Clocks)",
+                description     : "Number of EPI clocks between SDRAM refresh cycles.",
+                longDescription : "RFSH field value — number of EPI clocks between SDRAM refresh cycles. " +
                               "The default value of 750 (0x2EE) provides 15µs per refresh at 50 MHz EPI clock. " +
                               "This value must always be smaller than or equal to what the SDRAM requires — " +
                               "if too large, the SDRAM is not refreshed often enough and data is lost. " +
                               "Example: at 25 MHz EPI clock (40ns per clock), the maximum safe value is 390. " +
                               "Formula: (tRefresh_µs × epiClkHz) / (numRows × 1e6). " +
                               "Default 750 is valid for a 128Mb SDRAM (4096 rows) at 50 MHz EPI clock.",
-                hidden      : false,
-                default     : 750,
+                hidden          : false,
+                default         : 750,
             },
             {
-                name        : "SDRAMBaudCount0",
-                displayName : "EPI Clock Divider (COUNT0)",
-                description : "Configures the speed of the EPI external clock (EPIBAUD.COUNT0). " +
+                name            : "SDRAMBaudCount0",
+                displayName     : "EPI Clock Divider (COUNT0)",
+                description     : "Divides the EPI external clock (EPIBAUD.COUNT0).",
+                longDescription : "Configures the speed of the EPI external clock (EPIBAUD.COUNT0). " +
                               "The EPI receives MCLK/4 as its input clock. COUNT0 divides that further. " +
                               "COUNT0 = 0: EPI clock = MCLK/4 (e.g. 50 MHz when MCLK = 200 MHz) — no extra division. " +
                               "COUNT0 = 1: EPI clock = MCLK/8 (e.g. 25 MHz when MCLK = 200 MHz) — " +
                               "For any COUNT0 = N: EPI clock = (MCLK/4) / (N+1). " +
                               "SDRAM interface maximum is 60 MHz — ensure the resulting EPI clock stays within this limit. " +
                               "The resulting EPI clock is shown in the 'EPI External Clock (Computed)' field above.",
-                hidden      : false,
-                default     : 1,
+                hidden          : false,
+                default         : 1,
             },
             {
                 name        : "GROUP_SDRAM_ADDRMAP",
@@ -223,19 +227,21 @@ let config = [
             },
             {
                 name        : "gpEnableReadyInput",
-                displayName : "Enable External Ready Input (iRDY on EPI0S27)",
+                displayName : "Enable External Ready Input",
+                description : "Enable External Ready Input (iRDY on EPI0S27)",
                 hidden      : true,
                 default     : false,
             },
             {
                 name        : "gpFrm50",
-                displayName : "50/50 FRAME Duty Cycle",
+                displayName : "FRAME 50-50 Duty Cycle",
                 hidden      : true,
                 default     : false,
             },
             {
                 name        : "gpFrmCnt",
-                displayName : "FRAME Counter (transactions per frame = frmCnt+1)",
+                displayName : "FRAME Counter",
+                description : "FRAME Counter (transactions per frame = frmCnt+1)",
                 hidden      : true,
                 default     : 0,
             },

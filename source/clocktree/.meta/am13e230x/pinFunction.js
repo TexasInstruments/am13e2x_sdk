@@ -128,7 +128,7 @@ exports = {
 					},
 					{
 						name: "freq",
-						displayName: "Frequency (in MHz)",
+						displayName: "Frequency (MHz)",
 						default: 25,
 						readOnly: false
 					},
@@ -141,13 +141,13 @@ exports = {
 					},
 					{
 						name: "Min",
-						displayName: "Min frequency supported (in MHz)",
+						displayName: "Min Frequency Supported(MHz)",
 						default: $ipInstance.Min,
 						readOnly: true
 					},
 					{
 						name: "Max",
-						displayName: "Max frequency supported (in MHz)",
+						displayName: "Max Frequency Supported(MHz)",
 						default: $ipInstance.Max,
 						readOnly: true
 					}

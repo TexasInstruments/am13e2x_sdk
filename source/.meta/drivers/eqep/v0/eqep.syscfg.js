@@ -131,13 +131,14 @@ let config = [
             },
             // setDecoderConfig
             {
-                name        : "positionCounterSource",
-                displayName : "Position Counter Source (QSRC)",
-                description : `Specify if quadrature signals are being provided on QEPA and QEPB,
+                name            : "positionCounterSource",
+                displayName     : "Position Counter Source (QSRC)",
+                description     : "Select the source for the position counter.",
+                longDescription : `Specify if quadrature signals are being provided on QEPA and QEPB,
                                 if a direction signal and a clock are being provided, or if the direction
                                 should be hard-wired for a single direction with QEPA used for input.`,
-                default     : eqep_options.DL_EQEP_OPEARTION_MODE[0].name,
-                options     : eqep_options.DL_EQEP_OPEARTION_MODE
+                default         : eqep_options.DL_EQEP_OPEARTION_MODE[0].name,
+                options         : eqep_options.DL_EQEP_OPEARTION_MODE
             },
             {
                 name        : "externalClockRate",
@@ -282,14 +283,14 @@ let config = [
                     // setSWPositionInit
                     {
                         name        : "swInitializePositionCounter",
-                        displayName : "Set Software Initialization Position Counter",
+                        displayName : "Software Init Position Counter",
                         description : 'Sets the software initialization of the encoder position counter.',
                         default     : false
                     },
                     // setInitialPosition
                     {
                         name        : "initialPositionCount",
-                        displayName : "Position Counter Initialization Value",
+                        displayName : "Position Counter Init Value",
                         description : 'Sets the init value for the encoder position counter.',
                         default     : 0,
                         range       : [0, 0xFFFFFFFF]
@@ -320,7 +321,7 @@ let config = [
                     },
                     {
                         name        : "shadowLoadConfig",
-                        displayName : "Position Compare of Shadow Load (PCLOAD)",
+                        displayName : "Shadow Load Config (PCLOAD)",
                         description : "Specify if a shadow is enabled and when should the load should occur.",
                         hidden      : false,
                         default     : "DL_EQEP_COMPARE_NO_SHADOW",
@@ -400,7 +401,7 @@ let config = [
             },
             {
                 name        : "unitTimerValNS",
-                displayName : "Unit Timer Period [ns]",
+                displayName : "Unit Timer Period[Nanosec]",
                 description : "Value of Unit Timer in nanoseconds.",
                 default     : "",
                 getValue    : (inst) =>

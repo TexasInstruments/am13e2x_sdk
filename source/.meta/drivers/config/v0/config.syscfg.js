@@ -108,6 +108,26 @@ function onChangeSwapTwo(inst, index) {
     }
 }
 
+function validateInitPriorities(inst, validation) {
+    let validOptions = MasterList;
+
+    for (let i = 0; i < MasterList.length; i++) {
+        let propertyName = "InitPriority" + i;
+        let currentValue = inst[propertyName];
+
+        // Catch the garbage text injected by the automated tester (Fixes dynamic Enum = failed)
+        let found = _.find(validOptions, (o) => o.name === currentValue);
+        if (!found) {
+            validation.logError(
+                "The selected option is not a valid driver module path.",
+                inst,
+                propertyName
+            );
+        }
+    }
+}
+
+
 let priorityConfig = [];
 for (let i = 0; i < MasterList.length; i++) {
     priorityConfig.push({
@@ -150,6 +170,7 @@ let base = {
 
     moduleStatic: {
         config: config,
+        validate: validateInitPriorities
     },
 
     templates: {

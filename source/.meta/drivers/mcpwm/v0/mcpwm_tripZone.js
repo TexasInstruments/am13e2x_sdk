@@ -67,13 +67,13 @@ let config = [
     },
     {
         name            : "actionOnA",
-        displayName     : "Trip Zone action for A",
+        displayName     : "Trip Zone Action For A",
         default         : pwm_options.DL_MCPWM_TRIP_ZONE_ACTION[0].name,
         options         : pwm_options.DL_MCPWM_TRIP_ZONE_ACTION
     },
     {
         name            : "actionOnB",
-        displayName     : "Trip Zone action for B",
+        displayName     : "Trip Zone Action For B",
         default         : pwm_options.DL_MCPWM_TRIP_ZONE_ACTION[0].name,
         options         : pwm_options.DL_MCPWM_TRIP_ZONE_ACTION
     }

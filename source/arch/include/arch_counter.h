@@ -210,6 +210,51 @@ LOCAL_INLINE uint32_t Arch_Counter_MsecToCycles(uint32_t msec)
     return (uint32_t)((uint64_t)ARCH_CPU_CFG_FREQ_HZ * msec / 1000U);
 }
 
+/**
+ * \brief Convert CPU cycles to nanoseconds
+ *
+ * This function converts a cycle count to the equivalent time in nanoseconds
+ * based on the CPU frequency value set in arch_cpu_cfg.h.
+ *
+ * \param[in] cycles  CPU cycle count
+ *
+ * \return Time in nanoseconds equivalent to the given number of CPU cycles.
+ */
+LOCAL_INLINE uint32_t Arch_Counter_CyclesToNsec(uint32_t cycles)
+{
+    return (uint32_t)((uint64_t)cycles * 1000000000U / ARCH_CPU_CFG_FREQ_HZ);
+}
+
+/**
+ * \brief Convert CPU cycles to microseconds
+ *
+ * This function converts a cycle count to the equivalent time in microseconds
+ * based on the CPU frequency value set in arch_cpu_cfg.h.
+ *
+ * \param[in] cycles  CPU cycle count
+ *
+ * \return Time in microseconds equivalent to the given number of CPU cycles.
+ */
+LOCAL_INLINE uint32_t Arch_Counter_CyclesToUsec(uint32_t cycles)
+{
+    return (uint32_t)((uint64_t)cycles * 1000000U / ARCH_CPU_CFG_FREQ_HZ);
+}
+
+/**
+ * \brief Convert CPU cycles to milliseconds
+ *
+ * This function converts a cycle count to the equivalent time in milliseconds
+ * based on the CPU frequency value set in arch_cpu_cfg.h.
+ *
+ * \param[in] cycles  CPU cycle count
+ *
+ * \return Time in milliseconds equivalent to the given number of CPU cycles.
+ */
+LOCAL_INLINE uint32_t Arch_Counter_CyclesToMsec(uint32_t cycles)
+{
+    return (uint32_t)((uint64_t)cycles * 1000U / ARCH_CPU_CFG_FREQ_HZ);
+}
+
 #ifdef __cplusplus
 }
 #endif

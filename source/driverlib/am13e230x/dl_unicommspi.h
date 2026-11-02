@@ -782,6 +782,13 @@ __STATIC_INLINE bool DL_SPI_isTransmitParityEnabled(DL_UNICOMM_Inst_Regs *unicom
  *  Configures the frame format to use for transactions. If you are using chip
  *  select you must use one of the Motorola 4 wire frame formats.
  *
+ *  @note       The DL_SPI_FRAME_FORMAT_MOTO3_* formats only remove the CS
+ *              signal from the Motorola 4-wire format. PICO and POCI remain
+ *              separate, independent lines. This differs from industry-standard
+ *              3-wire SPI, which combines MOSI/MISO into a single half-duplex
+ *              DATA line alongside CLK and CS. See TRM section 25.2.4.1 for
+ *              details.
+ *
  *  @param[in]  unicomm          Pointer to the register overlay for the peripheral
  *  @param[in]  frameFormat  Frame format to use. One of @ref
  *                           DL_SPI_FRAME_FORMAT.

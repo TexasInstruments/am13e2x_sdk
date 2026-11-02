@@ -448,7 +448,7 @@ with the nonce. This signal is sometimes referred to as CCM-L.
             {
                 /* DL_AES_Config.ccm_tagWidth */
                 name: "ccm_tagWidth",
-                displayName: "CCM Authentication Field Width (Bytes)",
+                displayName: "CCM Auth Field Width (Bytes)",
                 description: "Value stored in CCM-M",
                 longDescription: `
 The CCM width of the authentication field for CCM operations. This sets the
@@ -580,8 +580,8 @@ the data length to be programmed in multiples of the block cipher size, 16 bytes
             {
                 /* DL_AES_Config.aadLength */
                 name: "aadLength",
-                displayName: "Additional Authentication Data (AAD) Length (Bytes)",
-                description: "AAD. CCM/GCM specific",
+                displayName: "Additional Auth Data Length(Bytes)",
+                description: "Additional Authentication Data(AAD). CCM/GCM specific",
                 longDescription: `
 Specific to combined modes, CCM and GCM only. This value can be zero if there's
 no AAD, or it can be nonzero with a zero crypto length for authentication-only

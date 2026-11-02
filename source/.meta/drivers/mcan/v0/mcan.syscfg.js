@@ -594,7 +594,7 @@ let config = [
                             },
                             {
                                 name : "useCalcNomVal",
-                                displayName : "Use Calculated Arbitration Bit Timing Parameters",
+                                displayName : "Use Calculated Arbitration Params",
                                 description : "Use Calculated Arbitration Bit Timing Parameters",
                                 default: true,
                                 onChange: onChangeUpdateNomBitFields,
@@ -607,7 +607,7 @@ let config = [
                                 config: [
                                     {
                                         name        : "nomRatePrescalar_calc",
-                                        displayName : "Arbitration Baud Rate Pre-scaler (NBRP)",
+                                        displayName : "Arbitration Baud Rate Pre-scaler",
                                         description : 'Arbitration Baud Rate Pre-scaler (NBRP)',
                                         hidden      : false,
                                         readOnly    : true,
@@ -618,7 +618,7 @@ let config = [
                                     },
                                     {
                                         name        : "nomRatePrescalar_manual",
-                                        displayName : "Arbitration Baud Rate Pre-scaler (NBRP)",
+                                        displayName : "Arbitration Baud Rate Pre-scaler",
                                         description : 'Arbitration Baud Rate Pre-scaler (NBRP)',
                                         hidden      : true,
                                         readOnly    : false,
@@ -693,7 +693,7 @@ let config = [
                                     },
                                     {
                                         name        : "nomSamplePoint",
-                                        displayName : "Actual Arbitration Sampling Point (%)",
+                                        displayName : "Arbitration Sampling Point (%)",
                                         hidden      : false,
                                         readOnly    : true,
                                         default     : 0.0,
@@ -703,7 +703,7 @@ let config = [
                                     },
                                     {
                                         name        : "nomBitRate",
-                                        displayName : "Actual Arbitration Bit Rate (kbits/sec)",
+                                        displayName : "Arbitration Bit Rate (kbits/sec)",
                                         hidden      : false,
                                         readOnly    : true,
                                         default     : 0.0,
@@ -1497,7 +1497,7 @@ The visualization shows how the 1024-byte Message RAM is partitioned among diffe
             },
             {
                 name        : "registerInterrupt",
-                displayName : "Register interrupt In The Core",
+                displayName : "Register Interrupt In The Core",
                 default     : false
             },
             {

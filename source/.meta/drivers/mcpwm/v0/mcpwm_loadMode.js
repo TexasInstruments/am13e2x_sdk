@@ -46,33 +46,38 @@ let aqRegs = ["PWM1A_AQ", "PWM1B_AQ", "PWM2A_AQ", "PWM2B_AQ", "PWM3A_AQ", "PWM3B
 let config = [
     ...ccRegs.map(x => ({
         name        : x + "_loadMode",
-        displayName : "Shadow To Active Load Mode For " + x,
+        displayName : "Load Mode For " + x,
+        description : "Shadow To Active Load Mode For " + x,
         default     : pwm_options.DL_MCPWM_COUNTER_COMPARE_LOAD_MODE[0].name,
         options     : pwm_options.DL_MCPWM_COUNTER_COMPARE_LOAD_MODE
     })),
 
     ...aqRegs.map(x => ({
         name        : x + "_loadMode",
-        displayName : "Shadow To Active Load Mode For " + x,
+        displayName : "Load Mode For " + x,
+        description : "Shadow To Active Load Mode For " + x,
         default     : pwm_options.DL_MCPWM_ACTION_QUALIFIER_LOAD_MODE[0].name,
         options     : pwm_options.DL_MCPWM_ACTION_QUALIFIER_LOAD_MODE
     })),
 
     {
         name        : "period_loadMode",
-        displayName : "Shadow To Active Load Mode For Time Base Period",
+        displayName : "Load Mode For Time Base Period",
+        description : "Shadow To Active Load Mode For Time Base Period",
         default     : pwm_options.DL_MCPWM_PERIOD_LOAD_MODE[0].name,
         options     : pwm_options.DL_MCPWM_PERIOD_LOAD_MODE
     },
     {
         name        : "FED_loadMode",
-        displayName : "Shadow To Active Load Mode For Dead-Band Falling Edge Delay",
+        displayName : "Load Mode For Dead-Band FED",
+        description : "Shadow To Active Load Mode For Dead-Band Falling Edge Delay",
         default     : pwm_options.DL_MCPWM_FALLING_EDGE_DELAY_LOAD_MODE[0].name,
         options     : pwm_options.DL_MCPWM_FALLING_EDGE_DELAY_LOAD_MODE
     },
     {
         name        : "RED_loadMode",
-        displayName : "Shadow To Active Load Mode For Dead-Band Rising Edge Delay",
+        displayName : "Load Mode For Dead-Band RED",
+        description : "Shadow To Active Load Mode For Dead-Band Rising Edge Delay",
         default     : pwm_options.DL_MCPWM_RISING_EDGE_DELAY_LOAD_MODE[0].name,
         options     : pwm_options.DL_MCPWM_RISING_EDGE_DELAY_LOAD_MODE
     },
