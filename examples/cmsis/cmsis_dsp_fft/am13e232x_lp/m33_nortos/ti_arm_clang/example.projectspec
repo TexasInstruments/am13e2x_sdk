@@ -12,18 +12,17 @@
         outputType="executable"
         enableSysConfigTool="true"
         compilerBuildOptions="
-            -mcpu=cortex-m33
-            -march=armv8.1-m.main+cdecp0
+            -mcpu=cortex-m33+cdecp0
             -mthumb
             -mfpu=fpv5-sp-d16
             -mfloat-abi=hard
             -g
             -Wall
             -Wextra
+            -Wtautological-unsigned-zero-compare
             -Werror
-            -Wno-gnu-variable-sized-type-not-at-end
+            -Werror-implicit-function-declaration
             -Wno-unused-function
-            -Wno-unused-command-line-argument
             -Wno-unused-parameter
             -I${COM_TI_AM13E232X_SDK_INSTALL_DIR}/source/compiler/m33_ti_arm_clang
             -I${COM_TI_AM13E232X_SDK_INSTALL_DIR}/source/device/am13e232x/include
@@ -46,6 +45,8 @@
             -Wl,--diag_suppress=10063
             -Wl,--rom_model
             -Wl,--reread_libs
+            -Wl,--warn_sections
+            -Wl,--diag_error=10247
             -i${COM_TI_AM13E232X_SDK_INSTALL_DIR}/build/am13e232x/lib/${ConfigName}
             -i${COM_TI_AM13E232X_SDK_INSTALL_DIR}
             -llibti_sdk_cfg_default_m33_ti_arm_clang.a
