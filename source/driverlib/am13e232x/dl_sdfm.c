@@ -239,46 +239,58 @@ void DL_SDFM_configCompEventLowFilter(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_N
                                       const DL_SDFM_CompEventFilterConfig *config)
 {
     ASSERT(config != NULL);
-    ASSERT((config->sampleWindow - 1U) <= (SDFM_SDCOMP1EVT1FLTCTL_SAMPWIN_MASK >> SDFM_SDCOMP1EVT1FLTCTL_SAMPWIN_OFS));
-    ASSERT(config->threshold <= (SDFM_SDCOMP1EVT1FLTCTL_THRESH_MASK >> SDFM_SDCOMP1EVT1FLTCTL_THRESH_OFS));
-    ASSERT(config->clkPrescale <= SDFM_SDCOMP1EVT1FLTCLKCTL_CLKPRESCALE_MASK);
-    ASSERT(config->threshold > ((config->sampleWindow - 1U) / 2U));
 
-    uint32_t digFilOffset = ((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET) / sizeof(uint16_t);
+    if (config != NULL)
+    {
+        ASSERT((config->sampleWindow - 1U) <=
+               (SDFM_SDCOMP1EVT1FLTCTL_SAMPWIN_MASK >> SDFM_SDCOMP1EVT1FLTCTL_SAMPWIN_OFS));
+        ASSERT(config->threshold <= (SDFM_SDCOMP1EVT1FLTCTL_THRESH_MASK >> SDFM_SDCOMP1EVT1FLTCTL_THRESH_OFS));
+        ASSERT(config->clkPrescale <= SDFM_SDCOMP1EVT1FLTCLKCTL_CLKPRESCALE_MASK);
+        ASSERT(config->threshold > ((config->sampleWindow - 1U) / 2U));
 
-    /* Configure sample window & threshold. */
-    DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT2FLTCTL), digFilOffset, (config->sampleWindow - 1U),
-                                       SDFM_SDCOMP1EVT2FLTCTL_SAMPWIN_OFS, SDFM_SDCOMP1EVT2FLTCTL_SAMPWIN_MASK);
-    DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT2FLTCTL), digFilOffset, config->threshold,
-                                       SDFM_SDCOMP1EVT2FLTCTL_THRESH_OFS, SDFM_SDCOMP1EVT2FLTCTL_THRESH_MASK);
+        uint32_t digFilOffset = ((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET) / sizeof(uint16_t);
 
-    /* Configure clock pre-scale. */
-    DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT2FLTCLKCTL), digFilOffset, config->clkPrescale,
-                                       SDFM_SDCOMP1EVT2FLTCLKCTL_CLKPRESCALE_OFS,
-                                       SDFM_SDCOMP1EVT2FLTCLKCTL_CLKPRESCALE_MASK);
+        /* Configure sample window & threshold. */
+        DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT2FLTCTL), digFilOffset,
+                                           (config->sampleWindow - 1U), SDFM_SDCOMP1EVT2FLTCTL_SAMPWIN_OFS,
+                                           SDFM_SDCOMP1EVT2FLTCTL_SAMPWIN_MASK);
+        DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT2FLTCTL), digFilOffset, config->threshold,
+                                           SDFM_SDCOMP1EVT2FLTCTL_THRESH_OFS, SDFM_SDCOMP1EVT2FLTCTL_THRESH_MASK);
+
+        /* Configure clock pre-scale. */
+        DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT2FLTCLKCTL), digFilOffset, config->clkPrescale,
+                                           SDFM_SDCOMP1EVT2FLTCLKCTL_CLKPRESCALE_OFS,
+                                           SDFM_SDCOMP1EVT2FLTCLKCTL_CLKPRESCALE_MASK);
+    }
 }
 
 void DL_SDFM_configCompEventHighFilter(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber,
                                        const DL_SDFM_CompEventFilterConfig *config)
 {
     ASSERT(config != NULL);
-    ASSERT((config->sampleWindow - 1U) <= (SDFM_SDCOMP1EVT1FLTCTL_SAMPWIN_MASK >> SDFM_SDCOMP1EVT1FLTCTL_SAMPWIN_OFS));
-    ASSERT(config->threshold <= (SDFM_SDCOMP1EVT1FLTCTL_THRESH_MASK >> SDFM_SDCOMP1EVT1FLTCTL_THRESH_OFS));
-    ASSERT(config->clkPrescale <= SDFM_SDCOMP1EVT1FLTCLKCTL_CLKPRESCALE_MASK);
-    ASSERT(config->threshold > ((config->sampleWindow - 1U) / 2U));
 
-    uint32_t digFilOffset = ((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET) / sizeof(uint16_t);
+    if (config != NULL)
+    {
+        ASSERT((config->sampleWindow - 1U) <=
+               (SDFM_SDCOMP1EVT1FLTCTL_SAMPWIN_MASK >> SDFM_SDCOMP1EVT1FLTCTL_SAMPWIN_OFS));
+        ASSERT(config->threshold <= (SDFM_SDCOMP1EVT1FLTCTL_THRESH_MASK >> SDFM_SDCOMP1EVT1FLTCTL_THRESH_OFS));
+        ASSERT(config->clkPrescale <= SDFM_SDCOMP1EVT1FLTCLKCTL_CLKPRESCALE_MASK);
+        ASSERT(config->threshold > ((config->sampleWindow - 1U) / 2U));
 
-    /* Configure sample window & threshold. */
-    DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT1FLTCTL), digFilOffset, (config->sampleWindow - 1U),
-                                       SDFM_SDCOMP1EVT1FLTCTL_SAMPWIN_OFS, SDFM_SDCOMP1EVT1FLTCTL_SAMPWIN_MASK);
-    DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT1FLTCTL), digFilOffset, config->threshold,
-                                       SDFM_SDCOMP1EVT1FLTCTL_THRESH_OFS, SDFM_SDCOMP1EVT1FLTCTL_THRESH_MASK);
+        uint32_t digFilOffset = ((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET) / sizeof(uint16_t);
 
-    /* Configure clock pre-scale. */
-    DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT1FLTCLKCTL), digFilOffset, config->clkPrescale,
-                                       SDFM_SDCOMP1EVT1FLTCLKCTL_CLKPRESCALE_OFS,
-                                       SDFM_SDCOMP1EVT1FLTCLKCTL_CLKPRESCALE_MASK);
+        /* Configure sample window & threshold. */
+        DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT1FLTCTL), digFilOffset,
+                                           (config->sampleWindow - 1U), SDFM_SDCOMP1EVT1FLTCTL_SAMPWIN_OFS,
+                                           SDFM_SDCOMP1EVT1FLTCTL_SAMPWIN_MASK);
+        DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT1FLTCTL), digFilOffset, config->threshold,
+                                           SDFM_SDCOMP1EVT1FLTCTL_THRESH_OFS, SDFM_SDCOMP1EVT1FLTCTL_THRESH_MASK);
+
+        /* Configure clock pre-scale. */
+        DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT1FLTCLKCTL), digFilOffset, config->clkPrescale,
+                                           SDFM_SDCOMP1EVT1FLTCLKCTL_CLKPRESCALE_OFS,
+                                           SDFM_SDCOMP1EVT1FLTCLKCTL_CLKPRESCALE_MASK);
+    }
 }
 
 /* ========================================================================== */

@@ -2194,36 +2194,39 @@ __STATIC_INLINE void DL_EPWM_getCounterCompareValue(const EPWM_Regs             
 {
     ASSERT(ctrCmpPtr != NULL);
 
-    /* Read from the counter compare registers. */
-    if (compModule == DL_EPWM_COUNTER_COMPARE_MODULE_A)
+    if (ctrCmpPtr != NULL)
     {
-        /* Read COMPA bits (high word of 32-bit register). */
-        __DSB();
-        *ctrCmpPtr =
-            (uint16_t)DL_Common_reg32FldExtract(&(epwmHwRegsPtr->CMPA), EPWM_CMPA_CMPA_OFS, EPWM_CMPA_CMPA_MASK);
-        __DSB();
-    }
-    else if (compModule == DL_EPWM_COUNTER_COMPARE_MODULE_B)
-    {
-        /* Read COMPB bits (high word of 32-bit register). */
-        __DSB();
-        *ctrCmpPtr =
-            (uint16_t)DL_Common_reg32FldExtract(&(epwmHwRegsPtr->CMPB), EPWM_CMPB_CMPB_OFS, EPWM_CMPB_CMPB_MASK);
-        __DSB();
-    }
-    else if (compModule == DL_EPWM_COUNTER_COMPARE_MODULE_C)
-    {
-        /* Read COMPC bits. */
-        __DSB();
-        *ctrCmpPtr = DL_Common_regRd16(&(epwmHwRegsPtr->CMPC));
-        __DSB();
-    }
-    else
-    {
-        /* Read COMPD bits. */
-        __DSB();
-        *ctrCmpPtr = DL_Common_regRd16(&(epwmHwRegsPtr->CMPD));
-        __DSB();
+        /* Read from the counter compare registers. */
+        if (compModule == DL_EPWM_COUNTER_COMPARE_MODULE_A)
+        {
+            /* Read COMPA bits (high word of 32-bit register). */
+            __DSB();
+            *ctrCmpPtr =
+                (uint16_t)DL_Common_reg32FldExtract(&(epwmHwRegsPtr->CMPA), EPWM_CMPA_CMPA_OFS, EPWM_CMPA_CMPA_MASK);
+            __DSB();
+        }
+        else if (compModule == DL_EPWM_COUNTER_COMPARE_MODULE_B)
+        {
+            /* Read COMPB bits (high word of 32-bit register). */
+            __DSB();
+            *ctrCmpPtr =
+                (uint16_t)DL_Common_reg32FldExtract(&(epwmHwRegsPtr->CMPB), EPWM_CMPB_CMPB_OFS, EPWM_CMPB_CMPB_MASK);
+            __DSB();
+        }
+        else if (compModule == DL_EPWM_COUNTER_COMPARE_MODULE_C)
+        {
+            /* Read COMPC bits. */
+            __DSB();
+            *ctrCmpPtr = DL_Common_regRd16(&(epwmHwRegsPtr->CMPC));
+            __DSB();
+        }
+        else
+        {
+            /* Read COMPD bits. */
+            __DSB();
+            *ctrCmpPtr = DL_Common_regRd16(&(epwmHwRegsPtr->CMPD));
+            __DSB();
+        }
     }
 }
 
@@ -2243,18 +2246,21 @@ __STATIC_INLINE void DL_EPWM_getCounterCompareShadowStatus(const EPWM_Regs      
 {
     ASSERT(ctrCmpShdwStatusPtr != NULL);
 
-    /* Read the value of SHDWAFULL or SHDWBFULL bit. */
-    if (compModule == DL_EPWM_COUNTER_COMPARE_MODULE_A)
+    if (ctrCmpShdwStatusPtr != NULL)
     {
-        __DSB();
-        *ctrCmpShdwStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->CMPCTL), EPWM_CMPCTL_SHDWAFULL_OFS);
-        __DSB();
-    }
-    else
-    {
-        __DSB();
-        *ctrCmpShdwStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->CMPCTL), EPWM_CMPCTL_SHDWBFULL_OFS);
-        __DSB();
+        /* Read the value of SHDWAFULL or SHDWBFULL bit. */
+        if (compModule == DL_EPWM_COUNTER_COMPARE_MODULE_A)
+        {
+            __DSB();
+            *ctrCmpShdwStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->CMPCTL), EPWM_CMPCTL_SHDWAFULL_OFS);
+            __DSB();
+        }
+        else
+        {
+            __DSB();
+            *ctrCmpShdwStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->CMPCTL), EPWM_CMPCTL_SHDWBFULL_OFS);
+            __DSB();
+        }
     }
 }
 
@@ -3883,17 +3889,20 @@ __STATIC_INLINE void DL_EPWM_getADCTriggerFlagStatus(const EPWM_Regs            
 {
     ASSERT(adcTrgFlgStatusPtr != NULL);
 
-    if (adcSOCType == DL_EPWM_ADC_START_OF_CONVERSION_TYPE_A)
+    if (adcTrgFlgStatusPtr != NULL)
     {
-        __DSB();
-        *adcTrgFlgStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->ETFLG), EPWM_ETFLG_SOCA_OFS);
-        __DSB();
-    }
-    else
-    {
-        __DSB();
-        *adcTrgFlgStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->ETFLG), EPWM_ETFLG_SOCB_OFS);
-        __DSB();
+        if (adcSOCType == DL_EPWM_ADC_START_OF_CONVERSION_TYPE_A)
+        {
+            __DSB();
+            *adcTrgFlgStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->ETFLG), EPWM_ETFLG_SOCA_OFS);
+            __DSB();
+        }
+        else
+        {
+            __DSB();
+            *adcTrgFlgStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->ETFLG), EPWM_ETFLG_SOCB_OFS);
+            __DSB();
+        }
     }
 }
 
@@ -4053,20 +4062,23 @@ __STATIC_INLINE void DL_EPWM_getADCTriggerEventCount(const EPWM_Regs            
 {
     ASSERT(adcTrgEvtCntPtr != NULL);
 
-    /* Return the SOC event count. */
-    if (adcSOCType == DL_EPWM_ADC_START_OF_CONVERSION_TYPE_A)
+    if (adcTrgEvtCntPtr != NULL)
     {
-        __DSB();
-        *adcTrgEvtCntPtr =
-            DL_Common_reg16FldExtract(&(epwmHwRegsPtr->ETSOCPS), EPWM_ETSOCPS_SOCACNT2_OFS, EPWM_ETSOCPS_SOCACNT2_MASK);
-        __DSB();
-    }
-    else
-    {
-        __DSB();
-        *adcTrgEvtCntPtr =
-            DL_Common_reg16FldExtract(&(epwmHwRegsPtr->ETSOCPS), EPWM_ETSOCPS_SOCBCNT2_OFS, EPWM_ETSOCPS_SOCBCNT2_MASK);
-        __DSB();
+        /* Return the SOC event count. */
+        if (adcSOCType == DL_EPWM_ADC_START_OF_CONVERSION_TYPE_A)
+        {
+            __DSB();
+            *adcTrgEvtCntPtr = DL_Common_reg16FldExtract(&(epwmHwRegsPtr->ETSOCPS), EPWM_ETSOCPS_SOCACNT2_OFS,
+                                                         EPWM_ETSOCPS_SOCACNT2_MASK);
+            __DSB();
+        }
+        else
+        {
+            __DSB();
+            *adcTrgEvtCntPtr = DL_Common_reg16FldExtract(&(epwmHwRegsPtr->ETSOCPS), EPWM_ETSOCPS_SOCBCNT2_OFS,
+                                                         EPWM_ETSOCPS_SOCBCNT2_MASK);
+            __DSB();
+        }
     }
 }
 
@@ -4723,35 +4735,38 @@ __STATIC_INLINE void DL_EPWM_getDigitalCompareCBCLatchStatus(const EPWM_Regs    
 {
     ASSERT(cbcLatchStatusPtr != NULL);
 
-    /* Get DC CBC Latch status. */
-    if (dcModule == DL_EPWM_DIGITAL_COMPARE_MODULE_A)
+    if (cbcLatchStatusPtr != NULL)
     {
-        if (dcEvent == DL_EPWM_DIGITAL_COMPARE_EVENT_1)
+        /* Get DC CBC Latch status. */
+        if (dcModule == DL_EPWM_DIGITAL_COMPARE_MODULE_A)
         {
-            __DSB();
-            *cbcLatchStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->DCACTL), EPWM_DCACTL_EVT1LAT_OFS);
-            __DSB();
+            if (dcEvent == DL_EPWM_DIGITAL_COMPARE_EVENT_1)
+            {
+                __DSB();
+                *cbcLatchStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->DCACTL), EPWM_DCACTL_EVT1LAT_OFS);
+                __DSB();
+            }
+            else
+            {
+                __DSB();
+                *cbcLatchStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->DCACTL), EPWM_DCACTL_EVT2LAT_OFS);
+                __DSB();
+            }
         }
         else
         {
-            __DSB();
-            *cbcLatchStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->DCACTL), EPWM_DCACTL_EVT2LAT_OFS);
-            __DSB();
-        }
-    }
-    else
-    {
-        if (dcEvent == DL_EPWM_DIGITAL_COMPARE_EVENT_1)
-        {
-            __DSB();
-            *cbcLatchStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->DCBCTL), EPWM_DCBCTL_EVT1LAT_OFS);
-            __DSB();
-        }
-        else
-        {
-            __DSB();
-            *cbcLatchStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->DCBCTL), EPWM_DCBCTL_EVT2LAT_OFS);
-            __DSB();
+            if (dcEvent == DL_EPWM_DIGITAL_COMPARE_EVENT_1)
+            {
+                __DSB();
+                *cbcLatchStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->DCBCTL), EPWM_DCBCTL_EVT1LAT_OFS);
+                __DSB();
+            }
+            else
+            {
+                __DSB();
+                *cbcLatchStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->DCBCTL), EPWM_DCBCTL_EVT2LAT_OFS);
+                __DSB();
+            }
         }
     }
 }
@@ -5140,17 +5155,20 @@ __STATIC_INLINE void DL_EPWM_getValleyEdgeStatus(const EPWM_Regs *epwmHwRegsPtr,
 {
     ASSERT(valleyEdgeStatusPtr != NULL);
 
-    if (edge == DL_EPWM_VALLEY_COUNTER_EDGE_START_EDGE)
+    if (valleyEdgeStatusPtr != NULL)
     {
-        /* Return STARTEDGESTS status. */
-        __DSB();
-        *valleyEdgeStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->VCNTCFG), EPWM_VCNTCFG_STARTEDGESTS_OFS);
-    }
-    else
-    {
-        /* Return STOPEDGESTS status. */
-        __DSB();
-        *valleyEdgeStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->VCNTCFG), EPWM_VCNTCFG_STOPEDGESTS_OFS);
+        if (edge == DL_EPWM_VALLEY_COUNTER_EDGE_START_EDGE)
+        {
+            /* Return STARTEDGESTS status. */
+            __DSB();
+            *valleyEdgeStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->VCNTCFG), EPWM_VCNTCFG_STARTEDGESTS_OFS);
+        }
+        else
+        {
+            /* Return STOPEDGESTS status. */
+            __DSB();
+            *valleyEdgeStatusPtr = DL_Common_reg16CheckBit(&(epwmHwRegsPtr->VCNTCFG), EPWM_VCNTCFG_STOPEDGESTS_OFS);
+        }
     }
 }
 
@@ -5835,17 +5853,20 @@ __STATIC_INLINE void DL_EPWM_getHRCounterCompareValue(const EPWM_Regs           
 {
     ASSERT(compCountPtr != NULL);
 
-    if (compModule == DL_EPWM_HRPWM_COUNTER_COMPARE_A)
+    if (compCountPtr != NULL)
     {
-        __DSB();
-        *compCountPtr = DL_Common_regRd32(&(epwmHwRegsPtr->CMPA)) >> DL_EPWM_HRPWM_HR_DATA_OFS;
-        __DSB();
-    }
-    else
-    {
-        __DSB();
-        *compCountPtr = DL_Common_regRd32(&(epwmHwRegsPtr->CMPB)) >> DL_EPWM_HRPWM_HR_DATA_OFS;
-        __DSB();
+        if (compModule == DL_EPWM_HRPWM_COUNTER_COMPARE_A)
+        {
+            __DSB();
+            *compCountPtr = DL_Common_regRd32(&(epwmHwRegsPtr->CMPA)) >> DL_EPWM_HRPWM_HR_DATA_OFS;
+            __DSB();
+        }
+        else
+        {
+            __DSB();
+            *compCountPtr = DL_Common_regRd32(&(epwmHwRegsPtr->CMPB)) >> DL_EPWM_HRPWM_HR_DATA_OFS;
+            __DSB();
+        }
     }
 }
 
@@ -5864,21 +5885,24 @@ __STATIC_INLINE void DL_EPWM_getHiResCounterCompareValueOnly(const EPWM_Regs    
 {
     ASSERT(hrCompCountPtr != NULL);
 
-    if (compModule == DL_EPWM_HRPWM_COUNTER_COMPARE_A)
+    if (hrCompCountPtr != NULL)
     {
-        __DSB();
-        *hrCompCountPtr =
-            (uint16_t)(DL_Common_reg32FldExtract(&(epwmHwRegsPtr->CMPA), EPWM_CMPA_CMPAHR_OFS, EPWM_CMPA_CMPAHR_MASK) >>
-                       DL_EPWM_HRPWM_HR_DATA_OFS);
-        __DSB();
-    }
-    else
-    {
-        __DSB();
-        *hrCompCountPtr =
-            (uint16_t)(DL_Common_reg32FldExtract(&(epwmHwRegsPtr->CMPB), EPWM_CMPB_CMPBHR_OFS, EPWM_CMPB_CMPBHR_MASK) >>
-                       DL_EPWM_HRPWM_HR_DATA_OFS);
-        __DSB();
+        if (compModule == DL_EPWM_HRPWM_COUNTER_COMPARE_A)
+        {
+            __DSB();
+            *hrCompCountPtr = (uint16_t)(DL_Common_reg32FldExtract(&(epwmHwRegsPtr->CMPA), EPWM_CMPA_CMPAHR_OFS,
+                                                                   EPWM_CMPA_CMPAHR_MASK) >>
+                                         DL_EPWM_HRPWM_HR_DATA_OFS);
+            __DSB();
+        }
+        else
+        {
+            __DSB();
+            *hrCompCountPtr = (uint16_t)(DL_Common_reg32FldExtract(&(epwmHwRegsPtr->CMPB), EPWM_CMPB_CMPBHR_OFS,
+                                                                   EPWM_CMPB_CMPBHR_MASK) >>
+                                         DL_EPWM_HRPWM_HR_DATA_OFS);
+            __DSB();
+        }
     }
 }
 
@@ -6051,10 +6075,13 @@ __STATIC_INLINE void DL_EPWM_setHRCalContextDefaultValues(DL_EPWM_HRCalContext *
 {
     ASSERT(hrCalContextPtr != NULL);
 
-    hrCalContextPtr->Hrc1           = 0U;
-    hrCalContextPtr->Hrc2           = 0U;
-    hrCalContextPtr->TaskPtr        = 0U;
-    hrCalContextPtr->MEPScaleFactor = 0U;
+    if (hrCalContextPtr != NULL)
+    {
+        hrCalContextPtr->Hrc1           = 0U;
+        hrCalContextPtr->Hrc2           = 0U;
+        hrCalContextPtr->TaskPtr        = 0U;
+        hrCalContextPtr->MEPScaleFactor = 0U;
+    }
 }
 
 /**
