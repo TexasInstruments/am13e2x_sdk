@@ -10,6 +10,9 @@ The **CyberShield Toolkit (CST)** is a security utility which performs several s
 provisioning, lifecycle detection, mass erase, factory reset, debug access control, and secure binary
 signing for {{TI_SDK_DEVICE_UPPERCASE}} device lifecycle management.
 
+The toolkit can be used from the command line (`ti_cst`) or from a step-by-step graphical wizard (`cstgui`).
+See [CyberShield Toolkit GUI](#cst-gui) for the graphical interface.
+
 ```{note}
 `am13e230x` is used as the device name in many commands below. Replace with other
 supported device names based on the device you are using.
@@ -29,6 +32,7 @@ The CyberShield Toolkit provides the following features and services
 - **Factory Reset** - Reset device to factory defaults while preserving lifecycle state
 - **Device ID Retrieval** - Query and retrieve device ID with optional L1 authentication
 - **SoC ID Reading** - Read System-on-Chip (SoC) ID from device
+- **Serial Port Listing** - List available serial ports for device communication
 - **BSL Invoke** - Invoke bootstrap loader (BSL) for firmware download
 - **Binary Signing** - Sign application binaries for secure boot authentication using AES-CMAC MCUBoot
   format
@@ -42,9 +46,11 @@ The CyberShield Toolkit provides the following features and services
 ### Payload Generation Utilities
 
 - **Key Encoding** - Generate BCH-encoded provisioning payload from cryptographic keys
-- **L1 Signing** - Sign L1 HSSE DSSM passwords for secure command authentication
+- **Payload Signing** - Sign L1 (password) HSSE DSSM payloads for secure command authentication
 - **HSSE Command Payload Generation** - Generate signed payloads for specialized HSSE operations
 - **Key Revision Payload Generation** - Generate signed payloads for key revision updates
+
+(cst-installation)=
 
 ## Installation
 
@@ -92,6 +98,8 @@ During the programming flow, you will be prompted to reset the device using the 
 Follow the on-screen prompts to perform the device reset at the appropriate time during each operation.
 :::
 
+(cst-sessions)=
+
 ## Sessions
 
 A **session** is a password-protected encrypted vault that securely stores cryptographic keys (AES-128) used for device
@@ -106,7 +114,10 @@ Sessions are stored in a platform-specific location:
 - **Linux/macOS:** `$(HOME)/.local/share/tisecprov/sessions/`
 - **Windows:** `C:\Users\<username>\AppData\Local\tisecprov\tisecprov\sessions`
 
-To use a custom session in any command, provide `--session <name> --session-password <password>` flags.
+To use a custom session in any command, provide `--session <name> --session-password <password>` flags. Session
+creation commands (`genkeys`, `import-keys`) and `encode-keys` take `--password` instead of `--session-password`.
+
+(cst-development-session)=
 
 ## Development Session
 
@@ -117,13 +128,16 @@ testing. This session is a special case that contains sample cryptographic keys 
 located without requiring manual session creation or key generation.
 
 In any command documentation below, if you see `--session session_name --session-password session_pass`, you can
-replace these with simply `--dev-session` to use the development keys instead.
+replace these with simply `--dev-session` to use the development keys instead. This applies to the commands that
+accept a session (for example `encode-keys`, `sign-l1-payload`, `sign-binary`, `sign-hsse-command-payload`,
+`sign-key-revision-payload`, `imgtool-sign`). `genkeys` and `import-keys` create a session and do not accept
+`--dev-session`.
 
 Example:
 
 ```bash
 # Standard approach with custom session
-ti_cst --device am13e230x encode-keys --session session_name --session-password session_pass --output payload.bin
+ti_cst --device am13e230x encode-keys --session session_name --password session_pass --output payload.bin
 
 # Quick development approach
 ti_cst --device am13e230x encode-keys --dev-session --output payload.bin
@@ -135,6 +149,8 @@ ti_cst --device am13e230x encode-keys --dev-session --output payload.bin
 - **Session Name:** `development_session`
 - **Password:** `develop123`
 - **Usage:** Automatically located and used when `--dev-session` flag is provided
+
+(cst-security-levels)=
 
 ## Security Levels Overview
 
@@ -149,10 +165,14 @@ ti_cst --device am13e230x encode-keys --dev-session --output payload.bin
 - Used for secure lifecycle operations like key revision, app revision, RMA
 - Commands are signed with session keys to ensure authenticity
 
+(cst-device-services)=
+
 ## Device Services
 
 The services offered by CyberShield Toolkit are in the form of commands and utilities. Run
 `ti_cst --help` for detailed usage.
+
+(cst-session-setup)=
 
 ### Session Setup
 
@@ -175,10 +195,10 @@ ti_cst --device am13e230x encode-keys --dev-session --output payload.bin
 Generate four random 128-bit AES keys and save them:
 
 ```bash
-ti_cst --device am13e230x genkeys --session session_name --session-password session_pass
+ti_cst --device am13e230x genkeys --session session_name --password session_pass
 ```
 
-This creates a session with random keys and Encrypted session files are stored in your user data directory:
+This creates a session with random keys. Encrypted session files are stored in your user data directory:
 
 - **Linux/macOS:** `$(HOME)/.local/share/tisecprov/sessions/`
 - **Windows:** `C:\Users\<username>\AppData\Local\tisecprov\tisecprov\sessions`
@@ -195,7 +215,7 @@ If you already have four 16-byte key files, import them into a new session:
 
 ```bash
 ti_cst --device am13e230x import-keys \
-  --session session_name --session-password session_pass
+  --session session_name --password session_pass \
   --key1 path/to/key1.bin \
   --key2 path/to/key2.bin \
   --key3 path/to/key3.bin \
@@ -224,7 +244,7 @@ ti_cst --device am13e230x encode-keys --dev-session --output payload.bin
 
 ```bash
 ti_cst --device am13e230x encode-keys \
-  --session session_name --session-password session_pass \
+  --session session_name --password session_pass \
   --output payload.bin
 ```
 
@@ -243,6 +263,8 @@ ti_cst --device am13e230x provision-keys \
   --payload payload.bin
 ```
 
+(cst-lifecycle-detection)=
+
 ### Lifecycle Detection
 
 This DSSM command queries the current device lifecycle state (HSFS = unsecured, HSSE = secured
@@ -260,6 +282,61 @@ ti_cst --device am13e230x detect-lifecycle \
 
 - `HSFS` = High Security Field Securable
 - `HSSE` = High Security Security Enforced (Keys Provisioned)
+
+(cst-wait-for-debug)=
+
+### Wait for Debug
+
+This DSSM command locks the debug port. Once debug is unlocked, the core is held in reset. Supports
+L0 (simple) and L1 (secure with authentication) modes.
+
+#### L0 (Simple wait for debug)
+
+```bash
+ti_cst --device am13e230x wait-for-debug \
+  --ccxml config.ccxml \
+  --ccs-path /opt/ti/ccs{version} \
+  --level L0 \
+  --device-type [HSSE or HSFS]
+```
+
+#### L1 HSSE (Secure wait for debug with signed payload)
+
+First, generate the signed L1 payload:
+
+```bash
+ti_cst --device am13e230x sign-l1-payload \
+  --session session_name --session-password session_pass \
+  --password password.bin \
+  --key-index 2 \
+  --output signed_payload.bin
+```
+
+- `password.bin` is 16-byte password file
+
+Then wait for debug:
+
+```bash
+ti_cst --device am13e230x wait-for-debug \
+  --ccxml config.ccxml \
+  --ccs-path /opt/ti/ccs{version} \
+  --level L1 \
+  --device-type HSSE \
+  --password signed_payload.bin
+```
+
+#### L1 HSFS (Secure wait for debug with password)
+
+```bash
+ti_cst --device am13e230x wait-for-debug \
+  --ccxml config.ccxml \
+  --ccs-path /opt/ti/ccs{version} \
+  --level L1 \
+  --device-type HSFS \
+  --password password.bin
+```
+
+- `password.bin` is 16-byte password file
 
 ### Debug Open
 
@@ -440,14 +517,17 @@ This command signs application binaries for secure ROM boot authentication using
 ti_cst --device am13e230x sign-binary \
   --binary app.bin \
   --session session_name --session-password session_pass \
-  --key-index 1
+  --key-index 1 \
+  --img-version 1
 ```
+
+- `--img-version` is optional (1-4, default: 1) and is written to the image header
 
 **Output Files:**
 
-- `<name>_signed.bin` - Signed binary with MCUBoot header and CMAC trailer
-- `rom_header.bin` - MCUBoot header (128 bytes)
-- `rom_trailer.bin` - TLV structure with CMAC signature (44 bytes)
+- `<name>_signed_rom<ext>` - Fully signed MCUBoot image (for example, `app_signed_rom.bin`)
+- `rom_header.bin` - MCUBoot header + padding (128 bytes)
+- `rom_trailer.bin` - TLV trailer with AES-CMAC tag (44 bytes)
 
 ### Device ID Retrieval
 
@@ -469,7 +549,7 @@ ti_cst --device am13e230x get-deviceid \
 First, generate the signed L1 payload:
 
 ```bash
-ti_cst --device am13e230x get-deviceid \
+ti_cst --device am13e230x sign-l1-payload \
   --session session_name --session-password session_pass \
   --password password.bin \
   --key-index 2 \
@@ -478,7 +558,7 @@ ti_cst --device am13e230x get-deviceid \
 
 - `password.bin` is 16-byte password file
 
-Then execute factory reset:
+Then retrieve the device ID:
 
 ```bash
 ti_cst --device am13e230x get-deviceid \
@@ -489,7 +569,7 @@ ti_cst --device am13e230x get-deviceid \
   --password signed_payload.bin
 ```
 
-#### L1 HSFS (Secure reset with password)
+#### L1 HSFS (Device ID with password)
 
 ```bash
 ti_cst --device am13e230x get-deviceid \
@@ -501,6 +581,31 @@ ti_cst --device am13e230x get-deviceid \
 ```
 
 - `password.bin` is 16-byte password file
+
+### MCUBoot Image Signing (imgtool-sign)
+
+Wrapper around the MCUBoot `imgtool` that signs an image with a session key or the development session.
+
+```bash
+ti_cst --device am13e230x imgtool-sign \
+  --session session_name --session-password session_pass \
+  --key-index 1 \
+  --cmac 128 \
+  -H 0x80 \
+  -S 0x10000 \
+  --img-version 1.0.0 \
+  app.bin app_signed.bin
+```
+
+- Use `--dev-session` instead of `--session` and `--session-password` to use the development session.
+
+### List Serial Ports
+
+List the serial ports available for device communication. Use `--regexp-filter` to narrow the results.
+
+```bash
+ti_cst --device am13e230x list-ports --regexp-filter "XDS110"
+```
 
 ### Read SoC ID
 
@@ -539,8 +644,6 @@ ti_cst --device am13e230x sign-hsse-command-payload \
   --key-index 2 \
   --output bsl_payload.bin
 ```
-
-- `password.bin` is 16-byte password file
 
 Then invoke BSL:
 
@@ -620,3 +723,191 @@ ti_cst --device am13e230x rma-customer \
   --ccs-path /opt/ti/ccs{version} \
   --payload rma_payload.bin
 ```
+
+(cst-gui)=
+
+## CyberShield Toolkit GUI
+
+### What is the CST GUI
+
+The CyberShield Toolkit GUI is a graphical front end for the same operations that the `ti_cst` command line
+provides. It is a three-step wizard that walks through the complete device security flow:
+
+1. **Device & Key Selection** - choose the device and the cryptographic keys (session) to use
+2. **Configuration** - detect the device lifecycle state and optionally provide an L1 password file
+3. **Provisioning** - run the key provisioning and DSSM commands that are valid for the detected lifecycle state
+
+The GUI hides the command line arguments: it fills in the device, CCS path, CCXML file, session and payload
+files for every command, shows only the commands that are valid for the current device state, and can
+generate the signed payloads that the L1 and HSSE commands need.
+
+Start the GUI from a terminal after installing the toolkit (see [Installation](#cst-installation)):
+
+```bash
+cstgui
+```
+
+:::{note}
+The GUI runs the same operations as the command line, so the prerequisites are the same: a CCS installation
+and a CCXML file for your hardware (LP/CC), with a JTAG connection to the device.
+:::
+
+### Step 1: Device and Key Selection
+
+The first page is the landing page of the wizard. The progress bar at the top shows the three steps, and the
+current step is highlighted in red.
+
+```{image} ./images/cst_gui_landing_page_cst.png
+:alt: CST GUI landing page
+:width: 80%
+:align: center
+```
+
+The landing page has the following sections:
+
+- **Device Selection** - the device the toolkit should work with. The key options are shown only after a
+  device is selected.
+- **CCS Installation Path** - the Code Composer Studio installation folder. It is used to connect to the device
+  over JTAG in the next steps.
+- **Target Configuration File** - the `.ccxml` file for your hardware. Use the same functional CCXML that you
+  would pass to `--ccxml` on the command line.
+- **Key Selection** - how the keys for this session are created or loaded.
+
+Select the device from the **Device** drop-down. Select **AM13E230X** for this device family.
+
+```{image} ./images/cst_gui_am13_landing_page.png
+:alt: CST GUI landing page after selecting AM13E230X
+:width: 80%
+:align: center
+```
+
+Once the AM13 device is selected, the **Key Selection** section lists four key methods. Select one of the
+four options. The **Next** button is enabled when the selected method has been completed.
+
+#### Key selection methods
+
+A **session** is the password-protected vault that holds the four keys used for key provisioning and for
+signing payloads (see [Sessions](#cst-sessions)). The four methods below correspond to the session setup options
+of the command line (see [Session Setup](#cst-session-setup)).
+
+##### Generate new keys
+
+Creates a new session with four random keys. Use this method when you do not have keys yet.
+
+```{image} ./images/cst_gui_generate_new_keys.png
+:alt: Generate new keys
+:align: center
+```
+
+1. Enter a **Name** for the session.
+2. Enter a **Password** and repeat it in **Confirm Password**. The password protects the session and is needed
+   whenever the session is used later.
+3. Select **Generate & Save**. The button is enabled when all three fields are filled in and both passwords
+   match.
+
+The keys are generated locally and stored in a password-protected session in the user data folder:
+`~/.local/share/tisecprov/sessions/` on Linux, or `%LOCALAPPDATA%` on Windows. This is the same as the
+`genkeys` command on the command line.
+
+##### Use existing session
+
+Loads a session that was created earlier, either with the GUI or with `genkeys` / `import-keys`.
+
+```{image} ./images/cst_gui_use_existing_session.png
+:alt: Use existing session
+:align: center
+```
+
+1. Select the session from the **Select Key** drop-down. It lists the sessions found in the user data folder.
+2. Enter the session **Password**.
+3. Select **Load**.
+
+##### New session with existing keys
+
+Creates a new session from four key files that you already have, for example keys that were generated by
+your own key management system.
+
+```{image} ./images/cst_gui_new_session_with_existing_keys.png
+:alt: New session with existing keys
+:align: center
+```
+
+1. Enter a **Session Name**.
+2. Enter a **Password** and repeat it in **Confirm Password**.
+3. Select the files for **Key 1 File** to **Key 4 File** with **Browse**. Each file must contain exactly one
+   16-byte AES-128 key.
+4. Select **Import & Save**.
+
+This is the same as the `import-keys` command on the command line.
+
+##### AM13 Development Session
+
+Uses the pre-provisioned development session that ships with the toolkit.
+
+```{image} ./images/cst_gui_development_session.png
+:alt: AM13 development session
+:align: center
+```
+
+Select **Use Development Session**. No name or password is needed. The session uses the default SDK keys and is
+meant for evaluation and testing only (see [Development Session](#cst-development-session)).
+
+:::{warning}
+Do not use the development session for production devices. Its keys are public sample keys.
+Use **Generate new keys** or **New session with existing keys** for production.
+:::
+
+### Step 2: Configuration
+
+The configuration page identifies the device state and takes the optional L1 password file.
+
+```{image} ./images/cst_gui_am13_configure_page.png
+:alt: CST GUI configuration page
+:width: 80%
+:align: center
+```
+
+- **Device Information** - shows the device selected in the previous step.
+- **Device State** - the lifecycle state of the device, `HSFS` or `HSSE` (see
+  [Lifecycle Detection](#cst-lifecycle-detection)). Either enter the state if you already know it, or select
+  **Detect** to read it from the device.
+- **Password File** - optional. The 16-byte password file that is used by the L1 commands (see
+  [Security Levels Overview](#cst-security-levels)). If you do not have it yet, leave it empty. You can
+  provide the password file later, when you run an L1 command.
+
+When **Detect** is selected, a popup asks you to confirm the connection before the toolkit talks to the device.
+
+```{image} ./images/cst_gui_device_state_popup.png
+:alt: JTAG connection required popup
+:align: center
+```
+
+Make sure the JTAG probe is connected to the device and select **OK**. Select **Cancel** to abort the
+detection. Follow any further on-screen prompts, for example to reset the device with the nRST button.
+
+When detection finishes, the **Device State** field shows `HSFS` or `HSSE`. Select **Next** to continue to the
+provisioning page.
+
+### Step 3: Provisioning
+
+The provisioning page shows the session information, the provisioning progress and a **DSSM Commands** tab.
+The **Command** drop-down in this tab lists only the commands that are valid for the detected device state.
+Selecting a command shows its parameters, and the button at the bottom of the tab is renamed to match, for
+example **Run Factory Reset**.
+
+Selecting **Finish** on the provisioning page saves the commands that were run during the session as a shell
+script, and then closes the application.
+
+The commands that can be run depend on the device state. The page shows the commands in the **Command**
+drop-down of the **DSSM Commands** tab. Each command is the same operation as the command of the same name in
+[Device Services](#cst-device-services) on the command line, so refer to that section for the details of every
+command.
+
+- **HSFS** devices (no keys provisioned): Provision Keys, Mass Erase, Open Debug, Wait For Debug, Factory
+  Reset, Read SoC ID, Get Device ID and Invoke BSL.
+- **HSSE** devices (keys provisioned): Mass Erase, Open Debug, Wait For Debug, Factory Reset, Read SoC ID,
+  Key Revision Update, App Revision Update, Invoke BSL, RMA Customer and Get Device ID.
+
+Commands that need authentication offer **L0 (no payload required)** or **L1 (payload / password file
+required)**. For L1, an HSFS device uses the 16-byte password file. An HSSE device needs a signed payload,
+which can be selected with **Use Existing File** or created in the GUI with **Generate Payload**.

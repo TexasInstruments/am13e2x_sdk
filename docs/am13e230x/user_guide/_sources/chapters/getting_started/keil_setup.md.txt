@@ -14,6 +14,29 @@ Only supported in Windows
 
 - Ensure the Keil path mentioned in the "{SDK PATH}\imports_{{TI_SDK_DEVICE}}.mk" is valid and update if not.
 
+## Install LLVM (llvm-objcopy)
+
+`llvm-objcopy` is required to build the signed examples (signed ROM / MCUBOOT images) with Keil.
+The Arm Compiler's `fromelf` cannot replace the signature header and trailer in the linked image,
+so the SDK uses `llvm-objcopy` for this step. It is not needed for unsigned builds.
+
+- Download and install LLVM from <https://github.com/llvm/llvm-project/releases>
+  (the installer adds `llvm-objcopy.exe` to the `bin` folder of the LLVM installation).
+
+- Ensure the `bin` folder of the LLVM installation, for example `C:\Program Files\LLVM\bin`,
+  is in your `PATH`.
+
+- Confirm the installation from a new command prompt:
+
+```batch
+llvm-objcopy --version
+```
+
+:::{note}
+If `llvm-objcopy` is not found, the signed Keil examples are still built, but the signing step is skipped and
+the output is unsigned.
+:::
+
 ## Install {{TI_SDK_DEVICE_UPPERCASE}} CMSIS-Pack
 
 - In uVision, select **Project->Manage->Pack Installer**.
@@ -59,10 +82,10 @@ $env:CMAKE_BUILD_PARALLEL_LEVEL=1
 ## Enabling SysConfig in Keil
 
 - Edit the following files and adjust the SDK and Sysconfig installed directory
-  - `{SDK PATH}/tools/keil/sysconfig_{DEVICE}_menu_import.cfg`
-  - `{SDK PATH}/tools/keil/sysconfig_{DEVICE}.bat`
+  - `{SDK PATH}/tools/keil/sysconfig_{{TI_SDK_PACKAGE}}_menu_import.cfg`
+  - `{SDK PATH}/tools/keil/sysconfig_{{TI_SDK_PACKAGE}}.bat`
 
 - In Keil uVision, select `Tools > Customize Tools Menu` from the menu. Click `Import` and point to the
-  sysconfig_{DEVICE}_menu_import.cfg file
+  sysconfig_{{TI_SDK_PACKAGE}}_menu_import.cfg file
 
 - The Tool will now appear on the menu.  It will be used to open the GUI as explained in [](keil_build.md).

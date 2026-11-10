@@ -1,0 +1,12 @@
+var searchData=
+[
+  ['sint16_0',['sint16',['../group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#gacca1bb58a03ba3b053a2ee78622191bf',1,'sint16:&#160;Platform_Types.h'],['../group__M33__IAR__ARM__PLATFORM__TYPES.html#gacca1bb58a03ba3b053a2ee78622191bf',1,'sint16:&#160;Platform_Types.h']]],
+  ['sint16_5fleast_1',['sint16_least',['../group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#gafd522d6d66fd9147e4eb5335274ae670',1,'sint16_least:&#160;Platform_Types.h'],['../group__M33__IAR__ARM__PLATFORM__TYPES.html#gafd522d6d66fd9147e4eb5335274ae670',1,'sint16_least:&#160;Platform_Types.h']]],
+  ['sint32_2',['sint32',['../group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#ga8e76cbfdff9b4cd3cb6ad4fa42206918',1,'sint32:&#160;Platform_Types.h'],['../group__M33__IAR__ARM__PLATFORM__TYPES.html#ga8e76cbfdff9b4cd3cb6ad4fa42206918',1,'sint32:&#160;Platform_Types.h']]],
+  ['sint32_5fleast_3',['sint32_least',['../group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#gae4ae59efb7868de90d2a3239b6106431',1,'sint32_least:&#160;Platform_Types.h'],['../group__M33__IAR__ARM__PLATFORM__TYPES.html#gae4ae59efb7868de90d2a3239b6106431',1,'sint32_least:&#160;Platform_Types.h']]],
+  ['sint64_4',['sint64',['../group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#ga1b3483fc5a62a17cae56d71096f1a23f',1,'sint64:&#160;Platform_Types.h'],['../group__M33__IAR__ARM__PLATFORM__TYPES.html#ga1b3483fc5a62a17cae56d71096f1a23f',1,'sint64:&#160;Platform_Types.h']]],
+  ['sint8_5',['sint8',['../group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#ga1a6408291ee3cfd0760a61ac64084154',1,'sint8:&#160;Platform_Types.h'],['../group__M33__IAR__ARM__PLATFORM__TYPES.html#ga1a6408291ee3cfd0760a61ac64084154',1,'sint8:&#160;Platform_Types.h']]],
+  ['sint8_5fleast_6',['sint8_least',['../group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#gad1bb2e94a094ef2c978934733e875c1c',1,'sint8_least:&#160;Platform_Types.h'],['../group__M33__IAR__ARM__PLATFORM__TYPES.html#gad1bb2e94a094ef2c978934733e875c1c',1,'sint8_least:&#160;Platform_Types.h']]],
+  ['statustype_7',['StatusType',['../group__M33__TI__ARM__CLANG__STD__TYPES.html#ga808bee8c3dec881fb329ccdb92c3bb68',1,'StatusType:&#160;Std_Types.h'],['../group__M33__IAR__ARM__STD__TYPES.html#ga808bee8c3dec881fb329ccdb92c3bb68',1,'StatusType:&#160;Std_Types.h']]],
+  ['std_5freturntype_8',['Std_ReturnType',['../group__M33__TI__ARM__CLANG__STD__TYPES.html#gaa79fdc8c8f68425fb17f50b589dba2fc',1,'Std_ReturnType:&#160;Std_Types.h'],['../group__M33__IAR__ARM__STD__TYPES.html#gaa79fdc8c8f68425fb17f50b589dba2fc',1,'Std_ReturnType:&#160;Std_Types.h']]]
+];

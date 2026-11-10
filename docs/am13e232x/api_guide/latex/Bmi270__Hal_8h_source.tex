@@ -1,0 +1,239 @@
+\doxysection{Bmi270\+\_\+\+Hal.\+h}
+\hypertarget{Bmi270__Hal_8h_source}{}\label{Bmi270__Hal_8h_source}\index{Bmi270\_Hal.h@{Bmi270\_Hal.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ Copyright\ (c)\ 2026,\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *\ All\ rights\ reserved.}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ are\ met:}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ *\ \ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ *\ \ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the\ distribution.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ *\ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ \ \ \ its\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#ifndef\ BMI270\_HAL\_H}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#define\ BMI270\_HAL\_H}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#include\ "{}Bmi270\_Hal\_Cfg.h"{}}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#include\ "{}Spi\_Hal.h"{}}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#include\ "{}Std\_Types.h"{}}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#include\ "{}Tida010997\_Hal\_Cfg.h"{}}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00053\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00057\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Error\ Codes\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00058\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#define\ BMI270\_HAL\_ERROR\_NONE\ \ \ \ \ \ \ \ \ \ \ \ (0)\ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#define\ BMI270\_HAL\_ERROR\_SPI\ \ \ \ \ \ \ \ \ \ \ \ \ (1)\ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#define\ BMI270\_HAL\_ERROR\_INVALID\_CHIP\_ID\ (2)\ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ BMI270\_HAL\_ERROR\_INIT\_FAILED\ \ \ \ \ (3)\ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#define\ BMI270\_HAL\_ERROR\_TIMEOUT\ \ \ \ \ \ \ \ \ (4)\ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#define\ BMI270\_HAL\_ERROR\_INVALID\_DATA\ \ \ \ (5)\ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ BMI270\_HAL\_ERROR\_SENSOR\_DISABLED\ (6)\ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#define\ BMI270\_HAL\_ERROR\_INVALID\_PARAMS\ \ (7)\ }\textcolor{preprocessor}{}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00074\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Enumerations\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00075\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00080\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00081\ \{}
+\DoxyCodeLine{00082\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga95ec1a3d02b3fa7a0ff11b96377cc391a112da4346829e3eddf84649d7e6de4e1}{BMI270\_HAL\_POWER\_MODE\_SUSPEND}}\ =\ 0U,\ }
+\DoxyCodeLine{00083\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga95ec1a3d02b3fa7a0ff11b96377cc391a988dbafb3c7832592194c23a8d5d05d1}{BMI270\_HAL\_POWER\_MODE\_LOW\_POWER}},\ \ \ \ }
+\DoxyCodeLine{00084\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga95ec1a3d02b3fa7a0ff11b96377cc391aa8e8424302a1557d502f4d5108170c61}{BMI270\_HAL\_POWER\_MODE\_NORMAL}},\ \ \ \ \ \ \ }
+\DoxyCodeLine{00085\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga95ec1a3d02b3fa7a0ff11b96377cc391a0288a9367758e363de5122c26292ee92}{BMI270\_HAL\_POWER\_MODE\_PERFORMANCE}},\ \ }
+\DoxyCodeLine{00086\ \ \ \ \ BMI270\_HAL\_POWER\_MODE\_MAX}
+\DoxyCodeLine{00087\ \}\ \mbox{\hyperlink{group__BMI270__HAL_ga95ec1a3d02b3fa7a0ff11b96377cc391}{Bmi270\_Hal\_PowerModeType}};}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00092\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00093\ \{}
+\DoxyCodeLine{00094\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_ggacfb3cd7a2bf2fe674029a067dff8e789a80d095152e3f13cd0d05d9971dfcb2c7}{BMI270\_HAL\_SENSOR\_NONE}}\ =\ 0U,\ \ }
+\DoxyCodeLine{00095\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_ggacfb3cd7a2bf2fe674029a067dff8e789a68c581bc34931cf9a54b8fc81d321a31}{BMI270\_HAL\_SENSOR\_ACCEL\_ONLY}},\ }
+\DoxyCodeLine{00096\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_ggacfb3cd7a2bf2fe674029a067dff8e789a44769ae56060e6da1a02c95994c00554}{BMI270\_HAL\_SENSOR\_GYRO\_ONLY}},\ \ }
+\DoxyCodeLine{00097\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_ggacfb3cd7a2bf2fe674029a067dff8e789a70ff9d5472d16f1fccdf8c555c9d2dea}{BMI270\_HAL\_SENSOR\_BOTH}}\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00098\ \}\ \mbox{\hyperlink{group__BMI270__HAL_gacfb3cd7a2bf2fe674029a067dff8e789}{Bmi270\_Hal\_SensorType}};}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00103\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00104\ \{}
+\DoxyCodeLine{00105\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga07a52cfdf24fed69da57960ab7899c0cafc950d2d852fa8f38105b0ad43543107}{BMI270\_HAL\_ACCEL\_RANGE\_2G}}\ =\ 0U,\ }
+\DoxyCodeLine{00106\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga07a52cfdf24fed69da57960ab7899c0ca81129a9bd8d0676e1bc0ecb73fd21df1}{BMI270\_HAL\_ACCEL\_RANGE\_4G}},\ \ \ \ \ \ }
+\DoxyCodeLine{00107\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga07a52cfdf24fed69da57960ab7899c0caab5c7dd7a6d89118225848fd3cd0e63e}{BMI270\_HAL\_ACCEL\_RANGE\_8G}},\ \ \ \ \ \ }
+\DoxyCodeLine{00108\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga07a52cfdf24fed69da57960ab7899c0cac390b8ec1c409ef9c2272b46f60720d9}{BMI270\_HAL\_ACCEL\_RANGE\_16G}}\ \ \ \ \ \ }
+\DoxyCodeLine{00109\ \}\ \mbox{\hyperlink{group__BMI270__HAL_ga07a52cfdf24fed69da57960ab7899c0c}{Bmi270\_Hal\_AccelRangeType}};}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00114\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00115\ \{}
+\DoxyCodeLine{00116\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga74f73865d33869de76505a7c02345c33a555000b6b9676a1a4f37ab4db15df21a}{BMI270\_HAL\_GYRO\_RANGE\_2000DPS}}\ =\ 0U,\ }
+\DoxyCodeLine{00117\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga74f73865d33869de76505a7c02345c33a79c5a7464703f3e105b211f9cbbf3b9c}{BMI270\_HAL\_GYRO\_RANGE\_1000DPS}},\ \ \ \ \ \ }
+\DoxyCodeLine{00118\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga74f73865d33869de76505a7c02345c33aebf9eae989addd1374b38252557d789d}{BMI270\_HAL\_GYRO\_RANGE\_500DPS}},\ \ \ \ \ \ \ }
+\DoxyCodeLine{00119\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga74f73865d33869de76505a7c02345c33a23a5b0ed2f59a7b90bdd18d2f553aaf8}{BMI270\_HAL\_GYRO\_RANGE\_250DPS}},\ \ \ \ \ \ \ }
+\DoxyCodeLine{00120\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga74f73865d33869de76505a7c02345c33ae6b93bf64c0e96b9db772eff99ac28a2}{BMI270\_HAL\_GYRO\_RANGE\_125DPS}}\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00121\ \}\ \mbox{\hyperlink{group__BMI270__HAL_ga74f73865d33869de76505a7c02345c33}{Bmi270\_Hal\_GyroRangeType}};}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00126\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00127\ \{}
+\DoxyCodeLine{00128\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_ggae929003a49ede52ff0adccad6a43e6ddae52ed4bac39d3b3cb91e181da10b6967}{BMI270\_HAL\_ODR\_25HZ}}\ \ \ =\ 0x06U,\ }
+\DoxyCodeLine{00129\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_ggae929003a49ede52ff0adccad6a43e6dda8f791db3482753a160f8f0a1387d159f}{BMI270\_HAL\_ODR\_50HZ}}\ \ \ =\ 0x07U,\ }
+\DoxyCodeLine{00130\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_ggae929003a49ede52ff0adccad6a43e6dda8eb8530a5085428a398ab6d10840f841}{BMI270\_HAL\_ODR\_100HZ}}\ \ =\ 0x08U,\ }
+\DoxyCodeLine{00131\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_ggae929003a49ede52ff0adccad6a43e6ddab514247d248bc184f0cea12db00842bd}{BMI270\_HAL\_ODR\_200HZ}}\ \ =\ 0x09U,\ }
+\DoxyCodeLine{00132\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_ggae929003a49ede52ff0adccad6a43e6dda3036e2280960ae3db8c23cf6b119bf9c}{BMI270\_HAL\_ODR\_400HZ}}\ \ =\ 0x0AU,\ }
+\DoxyCodeLine{00133\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_ggae929003a49ede52ff0adccad6a43e6dda52b6d2f99a473c2eee1c1ec5ed4416e5}{BMI270\_HAL\_ODR\_800HZ}}\ \ =\ 0x0BU,\ }
+\DoxyCodeLine{00134\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_ggae929003a49ede52ff0adccad6a43e6dda4b320ddbbd32be60ae7ce60dcd66eac4}{BMI270\_HAL\_ODR\_1600HZ}}\ =\ 0x0CU\ \ }
+\DoxyCodeLine{00135\ \}\ \mbox{\hyperlink{group__BMI270__HAL_gae929003a49ede52ff0adccad6a43e6dd}{Bmi270\_Hal\_OdrType}};}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00140\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00141\ \{}
+\DoxyCodeLine{00142\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga475915b24995b35c3321222fda93e1dcab42c7646d8e34aa178f1a9ed37f85ffb}{BMI270\_HAL\_BWP\_OSR4}}\ \ \ =\ 0x00U,\ }
+\DoxyCodeLine{00143\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga475915b24995b35c3321222fda93e1dca30bd16d14c2575e9232bf6f0afc974ef}{BMI270\_HAL\_BWP\_OSR2}}\ \ \ =\ 0x01U,\ }
+\DoxyCodeLine{00144\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga475915b24995b35c3321222fda93e1dcaf8bb738bf0743517ac63c870e3d30031}{BMI270\_HAL\_BWP\_NORMAL}}\ =\ 0x02U\ \ }
+\DoxyCodeLine{00145\ \}\ \mbox{\hyperlink{group__BMI270__HAL_ga475915b24995b35c3321222fda93e1dc}{Bmi270\_Hal\_BwpType}};}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00150\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00151\ \{}
+\DoxyCodeLine{00152\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga98c5a3c15678c7ddd1baabd5441ba092a33d8adeedec2adff24287390afef8f4f}{BMI270\_HAL\_INT\_DATA\_RDY}}\ =\ 0U,\ }
+\DoxyCodeLine{00153\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga98c5a3c15678c7ddd1baabd5441ba092ab12e471169edc39a2a444663fb767d5a}{BMI270\_HAL\_INT\_FIFO\_FULL}},\ \ \ \ \ }
+\DoxyCodeLine{00154\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga98c5a3c15678c7ddd1baabd5441ba092a06ea4f59e615597f8afa81d27e5db5b3}{BMI270\_HAL\_INT\_FIFO\_WM}},\ \ \ \ \ \ \ }
+\DoxyCodeLine{00155\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga98c5a3c15678c7ddd1baabd5441ba092aee558bda0ecde73cc3dc9ab42ba466d2}{BMI270\_HAL\_INT\_ANY\_MOTION}},\ \ \ \ }
+\DoxyCodeLine{00156\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga98c5a3c15678c7ddd1baabd5441ba092ad9e03d9e6ebbae8c7ff99706615699d5}{BMI270\_HAL\_INT\_NO\_MOTION}},\ \ \ \ \ }
+\DoxyCodeLine{00157\ \ \ \ \ BMI270\_HAL\_INT\_TYPE\_MAX}
+\DoxyCodeLine{00158\ \}\ \mbox{\hyperlink{group__BMI270__HAL_ga98c5a3c15678c7ddd1baabd5441ba092}{Bmi270\_Hal\_IntTypeType}};}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00163\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00164\ \{}
+\DoxyCodeLine{00165\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga44d81de5ce93f882691c0f95dc6e4f81a22ca1fa8dabed55902fe4b4c9803d10e}{BMI270\_HAL\_INT\_PIN\_1}}\ =\ 0U,\ }
+\DoxyCodeLine{00166\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga44d81de5ce93f882691c0f95dc6e4f81ae16a0962973dff320fb59087b40636c4}{BMI270\_HAL\_INT\_PIN\_2}}\ =\ 1U,\ }
+\DoxyCodeLine{00167\ \ \ \ \ BMI270\_HAL\_INT\_PIN\_MAX}
+\DoxyCodeLine{00168\ \}\ \mbox{\hyperlink{group__BMI270__HAL_ga44d81de5ce93f882691c0f95dc6e4f81}{Bmi270\_Hal\_IntPinType}};}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00173\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00174\ \{}
+\DoxyCodeLine{00175\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga94d0dfba376e49c8bf6f33c33badf027a12c42e8565a65dc469b55b6ff517f3fc}{BMI270\_HAL\_ENABLED\_INTS\_NONE}}\ =\ 0U,\ }
+\DoxyCodeLine{00176\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga94d0dfba376e49c8bf6f33c33badf027a364be79e06169b9609d731df27b74636}{BMI270\_HAL\_ENABLED\_INTS\_INT1}},\ \ \ \ \ \ }
+\DoxyCodeLine{00177\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gga94d0dfba376e49c8bf6f33c33badf027aa4fc9ce9902bf601618361ce146bdf71}{BMI270\_HAL\_ENABLED\_INTS\_INT2}}\ \ \ \ \ \ \ }
+\DoxyCodeLine{00178\ \}\ \mbox{\hyperlink{group__BMI270__HAL_ga94d0dfba376e49c8bf6f33c33badf027}{Bmi270\_Hal\_EnabledIntsType}};}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00180\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00181\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Structures\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00182\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00187\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00188\ \{}
+\DoxyCodeLine{00189\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_ga95ec1a3d02b3fa7a0ff11b96377cc391}{Bmi270\_Hal\_PowerModeType}}\ \ \ \mbox{\hyperlink{structBmi270__Hal__InitParamsType_a99605b85bd02d3f8867110b62ba83b98}{PowerMode}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00190\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gacfb3cd7a2bf2fe674029a067dff8e789}{Bmi270\_Hal\_SensorType}}\ \ \ \ \ \ \mbox{\hyperlink{structBmi270__Hal__InitParamsType_a9ec77c902770608c9982ab0c98d174b5}{SensorEnable}};\ \ \ \ }
+\DoxyCodeLine{00191\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_ga07a52cfdf24fed69da57960ab7899c0c}{Bmi270\_Hal\_AccelRangeType}}\ \ \mbox{\hyperlink{structBmi270__Hal__InitParamsType_a07f41e65f24c1f7c7b60f1328109b1bc}{AccelRange}};\ \ \ \ \ \ }
+\DoxyCodeLine{00192\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_ga74f73865d33869de76505a7c02345c33}{Bmi270\_Hal\_GyroRangeType}}\ \ \ \mbox{\hyperlink{structBmi270__Hal__InitParamsType_ac8707c814167d6c51869e7b36485e51a}{GyroRange}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00193\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gae929003a49ede52ff0adccad6a43e6dd}{Bmi270\_Hal\_OdrType}}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structBmi270__Hal__InitParamsType_a84e27a9cc9fa5b58ce9ffb0b935f27b7}{AccelOdr}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00194\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_gae929003a49ede52ff0adccad6a43e6dd}{Bmi270\_Hal\_OdrType}}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structBmi270__Hal__InitParamsType_aeef103e6205f3143c844b42ee4ccb5f0}{GyroOdr}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00195\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_ga475915b24995b35c3321222fda93e1dc}{Bmi270\_Hal\_BwpType}}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structBmi270__Hal__InitParamsType_af707119320758b3eed74c2b0754edd0f}{AccelBwp}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00196\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_ga475915b24995b35c3321222fda93e1dc}{Bmi270\_Hal\_BwpType}}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structBmi270__Hal__InitParamsType_a011e594e83c015ca36f5613bdb70c5d7}{GyroBwp}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00197\ \ \ \ \ \mbox{\hyperlink{group__BMI270__HAL_ga94d0dfba376e49c8bf6f33c33badf027}{Bmi270\_Hal\_EnabledIntsType}}\ \mbox{\hyperlink{structBmi270__Hal__InitParamsType_a3707673804284b12c8ff1ba492e7aed9}{EnabledInts}};\ \ \ \ \ }
+\DoxyCodeLine{00198\ \ \ \ \ \textcolor{keywordtype}{boolean}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structBmi270__Hal__InitParamsType_ad65ad18c063e2748123c0e45a4f46e9f}{AccelFilterPerf}};\ }
+\DoxyCodeLine{00199\ \ \ \ \ \textcolor{keywordtype}{boolean}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structBmi270__Hal__InitParamsType_ae6f87538655ead3de16d2d62f7273503}{GyroFilterPerf}};\ \ }
+\DoxyCodeLine{00200\ \ \ \ \ \textcolor{keywordtype}{boolean}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{structBmi270__Hal__InitParamsType_a2b78b02be5445e69c43d9699f8f99a85}{GyroNoisePerf}};\ \ \ }
+\DoxyCodeLine{00201\ \ \ \ \ \mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\_Hal\_InstanceType}}\ \ \ \ \ \ *\mbox{\hyperlink{structBmi270__Hal__InitParamsType_a62707640899c47952be27bdc695ced24}{SpiInstancePtr}};\ \ }
+\DoxyCodeLine{00202\ \}\ \mbox{\hyperlink{structBmi270__Hal__InitParamsType}{Bmi270\_Hal\_InitParamsType}};}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00207\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00208\ \{}
+\DoxyCodeLine{00209\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gacca1bb58a03ba3b053a2ee78622191bf}{sint16}}\ \ \mbox{\hyperlink{structBmi270__Hal__AccelDataType_a456e658077ed4fea827c507af71755d0}{X}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00210\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gacca1bb58a03ba3b053a2ee78622191bf}{sint16}}\ \ \mbox{\hyperlink{structBmi270__Hal__AccelDataType_a866402120c88a9f120f00a341f6026f0}{Y}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00211\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gacca1bb58a03ba3b053a2ee78622191bf}{sint16}}\ \ \mbox{\hyperlink{structBmi270__Hal__AccelDataType_a07134daec4916c1ffcf854e029f49737}{Z}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00212\ \ \ \ \ \textcolor{keywordtype}{boolean}\ \mbox{\hyperlink{structBmi270__Hal__AccelDataType_aa37939fb4edca49cf3d20780a83c55b2}{IsValid}};\ }
+\DoxyCodeLine{00213\ \}\ \mbox{\hyperlink{structBmi270__Hal__AccelDataType}{Bmi270\_Hal\_AccelDataType}};}
+\DoxyCodeLine{00214\ }
+\DoxyCodeLine{00218\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00219\ \{}
+\DoxyCodeLine{00220\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gacca1bb58a03ba3b053a2ee78622191bf}{sint16}}\ \ \mbox{\hyperlink{structBmi270__Hal__GyroDataType_a43f75d1fa205fa3c3bbf6e533cb27345}{X}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00221\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gacca1bb58a03ba3b053a2ee78622191bf}{sint16}}\ \ \mbox{\hyperlink{structBmi270__Hal__GyroDataType_acab37b4ad168a666479de28bc3a5abd0}{Y}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00222\ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gacca1bb58a03ba3b053a2ee78622191bf}{sint16}}\ \ \mbox{\hyperlink{structBmi270__Hal__GyroDataType_a618b97d4510f14c18a312e3cbc7e97c3}{Z}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00223\ \ \ \ \ \textcolor{keywordtype}{boolean}\ \mbox{\hyperlink{structBmi270__Hal__GyroDataType_a304a53fe89409d7ebeea6b10914f09cc}{IsValid}};\ }
+\DoxyCodeLine{00224\ \}\ \mbox{\hyperlink{structBmi270__Hal__GyroDataType}{Bmi270\_Hal\_GyroDataType}};}
+\DoxyCodeLine{00225\ }
+\DoxyCodeLine{00229\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00230\ \{}
+\DoxyCodeLine{00231\ \ \ \ \ \mbox{\hyperlink{structBmi270__Hal__AccelDataType}{Bmi270\_Hal\_AccelDataType}}\ \mbox{\hyperlink{structBmi270__Hal__ImuDataType_abcc712f9fb8de8680277e4b1957d9f6d}{Accel}};\ }
+\DoxyCodeLine{00232\ \ \ \ \ \mbox{\hyperlink{structBmi270__Hal__GyroDataType}{Bmi270\_Hal\_GyroDataType}}\ \ \mbox{\hyperlink{structBmi270__Hal__ImuDataType_aaf1cfddd53d1ae91c067014ac308b9d9}{Gyro}};\ \ }
+\DoxyCodeLine{00233\ \}\ \mbox{\hyperlink{structBmi270__Hal__ImuDataType}{Bmi270\_Hal\_ImuDataType}};}
+\DoxyCodeLine{00234\ }
+\DoxyCodeLine{00235\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00236\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Function\ Prototypes\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00237\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00253\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__BMI270__HAL_ga401c7da443d4765799e10b1ddbf08a4d}{Bmi270\_Hal\_Init}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structBmi270__Hal__InitParamsType}{Bmi270\_Hal\_InitParamsType}}\ *configPtr);}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00263\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__BMI270__HAL_gad842a9b493bb68549e1f5a1e1f3b55bf}{Bmi270\_Hal\_Reset}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00264\ }
+\DoxyCodeLine{00277\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__BMI270__HAL_ga891b7a165aba236fdeb33c935990ff11}{Bmi270\_Hal\_AwaitDataReady}}(\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ timeoutMs);}
+\DoxyCodeLine{00278\ }
+\DoxyCodeLine{00289\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__BMI270__HAL_gafb36240a551ac86b6081400bb4e34e87}{Bmi270\_Hal\_GetAccelData}}(\mbox{\hyperlink{structBmi270__Hal__AccelDataType}{Bmi270\_Hal\_AccelDataType}}\ *dataPtr);}
+\DoxyCodeLine{00290\ }
+\DoxyCodeLine{00301\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__BMI270__HAL_gab725f0bd274bef2af4100496eeed9432}{Bmi270\_Hal\_GetGyroData}}(\mbox{\hyperlink{structBmi270__Hal__GyroDataType}{Bmi270\_Hal\_GyroDataType}}\ *dataPtr);}
+\DoxyCodeLine{00302\ }
+\DoxyCodeLine{00312\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__BMI270__HAL_ga58211bfe1e513eb93055b2a726f28144}{Bmi270\_Hal\_GetImuData}}(\mbox{\hyperlink{structBmi270__Hal__ImuDataType}{Bmi270\_Hal\_ImuDataType}}\ *dataPtr);}
+\DoxyCodeLine{00313\ }
+\DoxyCodeLine{00323\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__BMI270__HAL_ga2f1772d92b0b2a1f4d6f903b07c9cc88}{Bmi270\_Hal\_SetPowerMode}}(\mbox{\hyperlink{group__BMI270__HAL_ga95ec1a3d02b3fa7a0ff11b96377cc391}{Bmi270\_Hal\_PowerModeType}}\ mode);}
+\DoxyCodeLine{00324\ }
+\DoxyCodeLine{00334\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__BMI270__HAL_ga26b49bc1d9bf14e7104ad18dc4da1ab9}{Bmi270\_Hal\_SetSensorEnable}}(\mbox{\hyperlink{group__BMI270__HAL_gacfb3cd7a2bf2fe674029a067dff8e789}{Bmi270\_Hal\_SensorType}}\ sensorEnable);}
+\DoxyCodeLine{00335\ }
+\DoxyCodeLine{00345\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__BMI270__HAL_ga2be1c117fe6908f73d2992c4aae26a58}{Bmi270\_Hal\_GetChipId}}(\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ *chipIdPtr);}
+\DoxyCodeLine{00346\ }
+\DoxyCodeLine{00359\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__BMI270__HAL_gad5242930c45e0165753a548b94491e4d}{Bmi270\_Hal\_ConfigureInterrupt}}(\mbox{\hyperlink{group__BMI270__HAL_ga98c5a3c15678c7ddd1baabd5441ba092}{Bmi270\_Hal\_IntTypeType}}\ intType,\ \mbox{\hyperlink{group__BMI270__HAL_ga44d81de5ce93f882691c0f95dc6e4f81}{Bmi270\_Hal\_IntPinType}}\ intPin,\ \textcolor{keywordtype}{boolean}\ enable);}
+\DoxyCodeLine{00360\ }
+\DoxyCodeLine{00375\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__BMI270__HAL_ga4f11dc1ac7fa65bc8572e38d5fd4832b}{Bmi270\_Hal\_SetEnabledInts}}(\mbox{\hyperlink{group__BMI270__HAL_ga94d0dfba376e49c8bf6f33c33badf027}{Bmi270\_Hal\_EnabledIntsType}}\ mode);}
+\DoxyCodeLine{00376\ }
+\DoxyCodeLine{00389\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__BMI270__HAL_gaa0a01eb19177ba2fd8c625f83d251665}{Bmi270\_Hal\_FifoEnable}}(\textcolor{keywordtype}{boolean}\ enable,\ \textcolor{keywordtype}{boolean}\ accelEnable,\ \textcolor{keywordtype}{boolean}\ gyroEnable);}
+\DoxyCodeLine{00390\ }
+\DoxyCodeLine{00403\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__BMI270__HAL_gaa8568788e10c36c0e5e7032d0882f920}{Bmi270\_Hal\_FifoRead}}(\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ *bufferPtr,\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga05f6b0ae8f6a6e135b0e290c25fe0e4e}{uint16}}\ length,\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga05f6b0ae8f6a6e135b0e290c25fe0e4e}{uint16}}\ *bytesReadPtr);}
+\DoxyCodeLine{00404\ }
+\DoxyCodeLine{00412\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__BMI270__HAL_ga660a562bfa187a76f655274bc8f530e1}{Bmi270\_Hal\_FifoFlush}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00413\ }
+\DoxyCodeLine{00424\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ \mbox{\hyperlink{group__BMI270__HAL_ga921de23e158e9af3b26ec36b4de4b791}{Bmi270\_Hal\_WaitForTransferComplete}}(\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ timeoutMs);}
+\DoxyCodeLine{00425\ }
+\DoxyCodeLine{00434\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__BMI270__HAL_ga8feb29dd7c3f16837946bf35d9a4df40}{Bmi270\_Hal\_SignalTransferComplete}}(\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ errorMask);}
+\DoxyCodeLine{00435\ }
+\DoxyCodeLine{00444\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__BMI270__HAL_ga1d8b83e086d4ef00cef39575b849369a}{Bmi270\_Hal\_DelayMs}}(\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ delayMs);}
+\DoxyCodeLine{00445\ }
+\DoxyCodeLine{00452\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__BMI270__HAL_gaa00cd71d56fd1411f0baa5978266fadb}{Bmi270\_Hal\_CsAssert}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00453\ }
+\DoxyCodeLine{00460\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__BMI270__HAL_gaff42f710fd2469d44cde66821b44c453}{Bmi270\_Hal\_CsDeassert}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00461\ }
+\DoxyCodeLine{00468\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__BMI270__HAL_gac9a3fee9139f6ec18e0c898c5b9319c2}{Bmi270\_Hal\_Int1Handler}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00469\ }
+\DoxyCodeLine{00476\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__BMI270__HAL_gae011a2d9f679f9902e076a7bfb75c800}{Bmi270\_Hal\_Int2Handler}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00477\ }
+\DoxyCodeLine{00478\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00479\ \}}
+\DoxyCodeLine{00480\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00481\ }
+\DoxyCodeLine{00482\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ BMI270\_HAL\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00483\ }
+
+\end{DoxyCode}

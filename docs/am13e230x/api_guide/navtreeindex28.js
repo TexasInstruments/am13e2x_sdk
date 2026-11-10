@@ -1,12 +1,5 @@
 var NAVTREEINDEX28 =
 {
-"structUart__Hal__InitParamsType.html#a92064cb994e7819d2f11779b2739b128":[2,4,4,2,3],
-"structUart__Hal__InitParamsType.html#aa0c3e7b29d9d253c9dc7519a51b5e87f":[2,4,4,2,2],
-"structUart__Hal__InitParamsType.html#aaf9dc316093641c34d7935c1c9cbd88f":[2,4,4,2,5],
-"structUart__Hal__InitParamsType.html#abf3eea30551b2e680b36341d8cf1efaa":[2,4,4,2,10],
-"structUart__Hal__InitParamsType.html#ae121b0b624efaada1e54e78d9b9d181f":[2,4,4,2,1],
-"structUart__Hal__InitParamsType.html#ae5a89172018132d068ccab04eca9d3b2":[2,4,4,2,0],
-"structUart__Hal__InitParamsType.html#ae84d39b26af1300bcc220d65ab1cb6bc":[2,4,4,2,9],
 "structUart__Hal__InitParamsType.html#ae90aa9bb9e6b3d694e01117ae714ac43":[2,4,4,2,6],
 "structUart__Hal__InitParamsType.html#af151a0a3d0b7c455832a480672c1a04c":[2,4,4,2,12],
 "structUart__Hal__InstanceType.html":[2,4,4,3],

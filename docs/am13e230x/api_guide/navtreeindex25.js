@@ -1,12 +1,5 @@
 var NAVTREEINDEX25 =
 {
-"structDL__MCAN__ECCAggrRevisionId.html#ad0237f5699b40afea48ee188a80bdbe3":[2,3,17,17,1],
-"structDL__MCAN__ECCConfigParams.html":[2,3,17,18],
-"structDL__MCAN__ECCConfigParams.html#a0ddeb0e4556127ae406aff83dbc1045b":[2,3,17,18,2],
-"structDL__MCAN__ECCConfigParams.html#a371b9225848d650b47bc237b648bb470":[2,3,17,18,0],
-"structDL__MCAN__ECCConfigParams.html#afcb7885b7224da5b2821c70118153977":[2,3,17,18,1],
-"structDL__MCAN__ECCErrForceParams.html":[2,3,17,14],
-"structDL__MCAN__ECCErrForceParams.html#a0e89d24dcd76c7466d9b910bd675b028":[2,3,17,14,2],
 "structDL__MCAN__ECCErrForceParams.html#a33ce12489f4357668d3586868e11ce50":[2,3,17,14,3],
 "structDL__MCAN__ECCErrForceParams.html#a45692a2f3351ce97694b7408cd7c1d13":[2,3,17,14,5],
 "structDL__MCAN__ECCErrForceParams.html#a4a691f2b53807b619224b3fd368eb0c8":[2,3,17,14,1],
@@ -249,5 +242,12 @@ var NAVTREEINDEX25 =
 "structDL__MCPWM__DeadBandConfig.html#ab7acfed4e140b53384732bc56df79587":[2,3,18,4,5],
 "structDL__MCPWM__DeadBandConfig.html#ad8d4c5b5464456aa64428f9d1b2c4ad6":[2,3,18,4,1],
 "structDL__MCPWM__ETGenConfig.html":[2,3,18,8],
-"structDL__MCPWM__ETGenConfig.html#a1d2c531b6a330cef7b20dfb96d41cded":[2,3,18,8,1]
+"structDL__MCPWM__ETGenConfig.html#a1d2c531b6a330cef7b20dfb96d41cded":[2,3,18,8,1],
+"structDL__MCPWM__ETGenConfig.html#a857e219de11305a4d65008cb74baa9d6":[2,3,18,8,0],
+"structDL__MCPWM__EventTriggerConfig.html":[2,3,18,10],
+"structDL__MCPWM__EventTriggerConfig.html#a30b404f26d235a0b4b5edc02b2bb42f0":[2,3,18,10,0],
+"structDL__MCPWM__EventTriggerConfig.html#a92929e54c1cacdefc94cb9a1d01c306f":[2,3,18,10,2],
+"structDL__MCPWM__EventTriggerConfig.html#a97225a2320da8516c3dacf589d9153d2":[2,3,18,10,1],
+"structDL__MCPWM__EventTriggerETConfig.html":[2,3,18,9],
+"structDL__MCPWM__EventTriggerETConfig.html#a122951a9a3df3aa74ba83793d30562ee":[2,3,18,9,1]
 };

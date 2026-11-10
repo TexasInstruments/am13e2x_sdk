@@ -1,0 +1,149 @@
+# DL_ESCSS_Config
+
+**Module:** **[Driverlib (AM13E232X) APIs](group__DL__AM13E232X.md)** **/** **[Driverlib ESCSS API](group__DL__ESCSS__AM13E232X.md)**
+
+
+
+Configuration structure for ESCSS runtime parameters.  [More...](#detailed-description)
+
+
+`#include <dl_escss.h>`
+
+## Public Attributes
+
+|                | Name           |
+| -------------- | -------------- |
+| uint32_t | **[waitStates](structDL__ESCSS__Config.md#variable-waitstates)**  |
+| bool | **[enableTimeout](structDL__ESCSS__Config.md#variable-enabletimeout)**  |
+| uint32_t | **[timeoutCount](structDL__ESCSS__Config.md#variable-timeoutcount)**  |
+| [DL_ESCSS_LATCH_SOURCE](group__DL__ESCSS__AM13E232X.md#enum-dl-escss-latch-source) | **[latch0Source](structDL__ESCSS__Config.md#variable-latch0source)**  |
+| [DL_ESCSS_LATCH_SOURCE](group__DL__ESCSS__AM13E232X.md#enum-dl-escss-latch-source) | **[latch1Source](structDL__ESCSS__Config.md#variable-latch1source)**  |
+| uint32_t | **[interruptMask](structDL__ESCSS__Config.md#variable-interruptmask)**  |
+| uint32_t | **[resetDestMask](structDL__ESCSS__Config.md#variable-resetdestmask)**  |
+| bool | **[enableSync0NVIC](structDL__ESCSS__Config.md#variable-enablesync0nvic)**  |
+| bool | **[enableSync1NVIC](structDL__ESCSS__Config.md#variable-enablesync1nvic)**  |
+| bool | **[enableSync0DMA](structDL__ESCSS__Config.md#variable-enablesync0dma)**  |
+| bool | **[enableSync1DMA](structDL__ESCSS__Config.md#variable-enablesync1dma)**  |
+
+## Detailed Description
+
+```cpp
+struct DL_ESCSS_Config;
+```
+
+Configuration structure for ESCSS runtime parameters. 
+
+Pass to [DL_ESCSS_init](group__DL__ESCSS__AM13E232X.md#function-dl-escss-init) after calling [DL_ESCSS_initParamsSetDefault](group__DL__ESCSS__AM13E232X.md#function-dl-escss-initparamssetdefault). 
+
+## Public Attributes Documentation
+
+### variable waitStates
+
+```cpp
+uint32_t waitStates;
+```
+
+
+Minimum PDI bus wait states. Range: 0 to [DL_ESCSS_WAIT_STATES_MAX](group__DL__ESCSS__AM13E232X.md#define-dl-escss-wait-states-max). 
+
+
+### variable enableTimeout
+
+```cpp
+bool enableTimeout;
+```
+
+
+Enable PDI bus timeout error detection. 
+
+
+### variable timeoutCount
+
+```cpp
+uint32_t timeoutCount;
+```
+
+
+PDI bus timeout count threshold. Range: 0-4095. Relevant only when enableTimeout is true. 
+
+
+### variable latch0Source
+
+```cpp
+DL_ESCSS_LATCH_SOURCE latch0Source;
+```
+
+
+Signal source for ECAT_LATCH0. One of [DL_ESCSS_LATCH_SOURCE](group__DL__ESCSS__AM13E232X.md#enum-dl-escss-latch-source). 
+
+
+### variable latch1Source
+
+```cpp
+DL_ESCSS_LATCH_SOURCE latch1Source;
+```
+
+
+Signal source for ECAT_LATCH1. One of [DL_ESCSS_LATCH_SOURCE](group__DL__ESCSS__AM13E232X.md#enum-dl-escss-latch-source). 
+
+
+### variable interruptMask
+
+```cpp
+uint32_t interruptMask;
+```
+
+
+Interrupt sources to enable at init time. Bitwise OR of [DL_ESCSS_INTERRUPT]. 
+
+
+### variable resetDestMask
+
+```cpp
+uint32_t resetDestMask;
+```
+
+
+EtherCAT ResetOut routing destinations. Bitwise OR of [DL_ESCSS_RESET_DEST], or 0 to disable all. 
+
+
+### variable enableSync0NVIC
+
+```cpp
+bool enableSync0NVIC;
+```
+
+
+Route SYNC0 pulse to the CPU NVIC. 
+
+
+### variable enableSync1NVIC
+
+```cpp
+bool enableSync1NVIC;
+```
+
+
+Route SYNC1 pulse to the CPU NVIC. 
+
+
+### variable enableSync0DMA
+
+```cpp
+bool enableSync0DMA;
+```
+
+
+Enable SYNC0 as a DMA trigger. 
+
+
+### variable enableSync1DMA
+
+```cpp
+bool enableSync1DMA;
+```
+
+
+Enable SYNC1 as a DMA trigger. 
+
+

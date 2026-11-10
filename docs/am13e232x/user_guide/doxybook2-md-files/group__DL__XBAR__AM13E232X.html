@@ -1,0 +1,1517 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Driverlib XBAR API &mdash; AM13E232X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../_static/ti-logo.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="HAL (AM13E232X) API" href="group__HAL__AM13E232X.html" />
+    <link rel="prev" title="Driverlib WWDT API" href="group__DL__WWDT__AM13E232X.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            AM13E232X SDK User Guide v26.02.00
+              <img src="../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__BOARD__COMPONENTS.html">Board Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__COMPILER.html">Compiler specific types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__DCL__API__MODULE.html">Digital Control Library (DCL)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="group__DL__AM13E232X.html">Driverlib (AM13E232X) APIs</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="group__DL__ADC__AM13E232X.html">Driverlib ADC API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__AES__AM13E232X.html">Driverlib AES API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__CMPSS__LITE__AM13E232X.html">Driverlib CMPSSLITE API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__COMMON__AM13E232X.html">Driverlib common API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__CORE__AM13E232X.html">Driverlib CORE API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__CRCP__AM13E232X.html">Driverlib CRCP API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__DMA__AM13E232X.html">Driverlib DMA API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__ECAP__AM13E232X.html">Driverlib ECAP API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__EPWM.html">DL EPWM API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__EQEP__AM13E232X.html">Driverlib EQEP API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__ESCSS__AM13E232X.html">Driverlib ESCSS API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__FACTORYREGION__AM13E232X.html">Driverlib FACTORYREGION API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__FLASH__AM13E232X.html">Driverlib FLASH API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__FLASHCTL__AM13E232X.html">Driverlib FLASHCTL API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__FRI__AM13E232X.html">Driverlib FRI API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__GPIO__AM13E232X.html">Driverlib GPIO API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__GSC__AM13E232X.html">Driverlib GSC API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__KEYSTORECTL__AM13E232X.html">Driverlib KEYSTORECTL API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__MCAN__AM13E232X.html">Driverlib MCAN API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__MCPWM__AM13E232X.html">Driverlib MCPWM API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__PGA__AM13E232X.html">Driverlib PGA API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__SDFM.html">DL SDFM API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__SPGSS__AM13E232X.html">Driverlib SPGSS API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__SYSCTL__AM13E232X.html">Driverlib SYSCTL API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__SYSTICK__AM13E232X.html">Driverlib SYSTICK API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__TIMER__AM13E232X.html">Driverlib TIMER API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__TIMERG__AM13E232X.html">Driverlib TIMERG API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__TINIELITE__AM13E232X.html">Driverlib TINIELITE API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__UNICOMM__AM13E232X.html">Driverlib UNICOMM API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__UNICOMMI2CC__AM13E232X.html">Driverlib I2CC API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__UNICOMMI2CT__AM13E232X.html">Driverlib I2CT API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__UNICOMMSPI__AM13E232X.html">Driverlib SPI API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__UNICOMMUART__AM13E232X.html">Driverlib UART API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__WWDT__AM13E232X.html">Driverlib WWDT API</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Driverlib XBAR API</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#types">Types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#functions">Functions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#defines">Defines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#detailed-description">Detailed Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#types-documentation">Types Documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#functions-documentation">Functions Documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#macros-documentation">Macros Documentation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="group__HAL__AM13E232X.html">HAL (AM13E232X) API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__MATHLIB.html">MATHLIB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__UTILS.html">Utils API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_classes.html">Structures</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">AM13E232X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index_groups.html">API Guide</a></li>
+          <li class="breadcrumb-item"><a href="group__DL__AM13E232X.html">Driverlib (AM13E232X) APIs</a></li>
+      <li class="breadcrumb-item active">Driverlib XBAR API</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="driverlib-xbar-api">
+<h1>Driverlib XBAR API<a class="headerlink" href="#driverlib-xbar-api" title="Link to this heading"></a></h1>
+<p><strong>Module:</strong> <strong><a class="reference internal" href="group__DL__AM13E232X.html"><span class="std std-doc">Driverlib (AM13E232X) APIs</span></a></strong></p>
+<p><a class="reference internal" href="#detailed-description"><span class="xref myst">More…</span></a></p>
+<section id="types">
+<h2>Types<a class="headerlink" href="#types" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-xbar-inputnum"><span class="std std-ref">DL_XBAR_InputNum</span></a></strong> { DL_XBAR_INPUT1, DL_XBAR_INPUT2, DL_XBAR_INPUT3, DL_XBAR_INPUT4, DL_XBAR_INPUT5, DL_XBAR_INPUT6, DL_XBAR_INPUT7, DL_XBAR_INPUT8, DL_XBAR_INPUT9, DL_XBAR_INPUT10, DL_XBAR_INPUT11, DL_XBAR_INPUT12, DL_XBAR_INPUT13, DL_XBAR_INPUT14, DL_XBAR_INPUT15, DL_XBAR_INPUT16, DL_XBAR_INPUT17, DL_XBAR_INPUT18, DL_XBAR_INPUT19, DL_XBAR_INPUT20, DL_XBAR_INPUT21, DL_XBAR_INPUT22, DL_XBAR_INPUT23, DL_XBAR_INPUT24, DL_XBAR_INPUT25, DL_XBAR_INPUT26, DL_XBAR_INPUT27, DL_XBAR_INPUT28}<br><a class="reference internal" href="#"><span class="xref myst">DL_XBAR_InputNum</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-xbar-outputnum"><span class="std std-ref">DL_XBAR_OutputNum</span></a></strong> { DL_XBAR_OUTPUT1, DL_XBAR_OUTPUT2, DL_XBAR_OUTPUT3, DL_XBAR_OUTPUT4, DL_XBAR_OUTPUT5, DL_XBAR_OUTPUT6, DL_XBAR_OUTPUT7, DL_XBAR_OUTPUT8, DL_XBAR_OUTPUT9, DL_XBAR_OUTPUT10, DL_XBAR_OUTPUT11, DL_XBAR_OUTPUT12}<br><a class="reference internal" href="#"><span class="xref myst">DL_XBAR_OutputNum</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-xbar-outputxbarsource"><span class="std std-ref">DL_XBAR_OutputXBARSource</span></a></strong> { DL_XBAR_OUT_CMPSS0_CTRIPOUTH = 0x000U, DL_XBAR_OUT_CMPSS0_CTRIPOUTL = 0x001U, DL_XBAR_OUT_CMPSS1_CTRIPOUTH = 0x002U, DL_XBAR_OUT_CMPSS1_CTRIPOUTL = 0x003U, DL_XBAR_OUT_CMPSS2_CTRIPOUTH = 0x004U, DL_XBAR_OUT_CMPSS2_CTRIPOUTL = 0x005U, DL_XBAR_OUT_CMPSS3_CTRIPOUTH = 0x006U, DL_XBAR_OUT_CMPSS3_CTRIPOUTL = 0x007U, DL_XBAR_OUT_ADC0_EVT1 = 0x008U, DL_XBAR_OUT_ADC0_EVT2 = 0x009U, DL_XBAR_OUT_ADC0_EVT3 = 0x00AU, DL_XBAR_OUT_ADC0_EVT4 = 0x00BU, DL_XBAR_OUT_ADC1_EVT1 = 0x00CU, DL_XBAR_OUT_ADC1_EVT2 = 0x00DU, DL_XBAR_OUT_ADC1_EVT3 = 0x00EU, DL_XBAR_OUT_ADC1_EVT4 = 0x00FU, DL_XBAR_OUT_ADC2_EVT1 = 0x010U, DL_XBAR_OUT_ADC2_EVT2 = 0x011U, DL_XBAR_OUT_ADC2_EVT3 = 0x012U, DL_XBAR_OUT_ADC2_EVT4 = 0x013U, DL_XBAR_OUT_INPUTXBAR1 = 0x014U, DL_XBAR_OUT_INPUTXBAR2 = 0x015U, DL_XBAR_OUT_INPUTXBAR3 = 0x016U, DL_XBAR_OUT_INPUTXBAR4 = 0x017U, DL_XBAR_OUT_INPUTXBAR5 = 0x018U, DL_XBAR_OUT_INPUTXBAR6 = 0x019U, DL_XBAR_OUT_INPUTXBAR7 = 0x01AU, DL_XBAR_OUT_INPUTXBAR8 = 0x01BU, DL_XBAR_OUT_INPUTXBAR9 = 0x01CU, DL_XBAR_OUT_INPUTXBAR10 = 0x01DU, DL_XBAR_OUT_INPUTXBAR11 = 0x01EU, DL_XBAR_OUT_INPUTXBAR12 = 0x01FU, DL_XBAR_OUT_INPUTXBAR13 = 0x100U, DL_XBAR_OUT_INPUTXBAR14 = 0x101U, DL_XBAR_OUT_INPUTXBAR15 = 0x102U, DL_XBAR_OUT_INPUTXBAR16 = 0x103U, DL_XBAR_OUT_ECAP0_OUT = 0x104U, DL_XBAR_OUT_ECAP1_OUT = 0x105U, DL_XBAR_OUT_ADCSOCA = 0x106U, DL_XBAR_OUT_ADCSOCB = 0x107U, DL_XBAR_OUT_EXTSYNCOUT = 0x108U, DL_XBAR_OUT_MCAN0_INT0 = 0x109U, DL_XBAR_OUT_MCAN1_INT0 = 0x10AU, DL_XBAR_OUT_EQEP0_ERR = 0x10CU, DL_XBAR_OUT_EQEP1_ERR = 0x10DU, DL_XBAR_OUT_EQEP0_INDEX_SYNCOUT = 0x10FU, DL_XBAR_OUT_EQEP0_STROBE_SYNCOUT = 0x110U, DL_XBAR_OUT_EQEP1_INDEX_SYNCOUT = 0x111U, DL_XBAR_OUT_EQEP1_STROBE_SYNCOUT = 0x112U, DL_XBAR_OUT_XCLKOUT = 0x115U, DL_XBAR_OUT_ECAP2_OUT = 0x116U, DL_XBAR_OUT_SDFM0FLT1_COMPH = 0x117U, DL_XBAR_OUT_SDFM0FLT1_COMPL = 0x118U, DL_XBAR_OUT_SDFM0FLT1_COMPH_OR_COMPL = 0x119U, DL_XBAR_OUT_SDFM0FLT2_COMPH = 0x11AU, DL_XBAR_OUT_SDFM0FLT2_COMPL = 0x11BU, DL_XBAR_OUT_SDFM0FLT2_COMPH_OR_COMPL = 0x11CU, DL_XBAR_OUT_SDFM0FLT3_COMPH = 0x11DU, DL_XBAR_OUT_SDFM0FLT3_COMPL = 0x11EU, DL_XBAR_OUT_SDFM0FLT3_COMPH_OR_COMPL = 0x11FU, DL_XBAR_OUT_SDFM0FLT4_COMPH = 0x200U, DL_XBAR_OUT_SDFM0FLT4_COMPL = 0x201U, DL_XBAR_OUT_SDFM0FLT4_COMPH_OR_COMPL = 0x202U, DL_XBAR_OUT_FSIRXA_TRIG2 = 0x203U, DL_XBAR_OUT_ECAT_SYNC0 = 0x204U, DL_XBAR_OUT_ECAT_SYNC1 = 0x205U}<br><a class="reference internal" href="#"><span class="xref myst">DL_XBAR_OutputXBARSource</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-xbar-tripnum"><span class="std std-ref">DL_XBAR_TripNum</span></a></strong> { DL_XBAR_TRIP1, DL_XBAR_TRIP2, DL_XBAR_TRIP3, DL_XBAR_TRIP4, DL_XBAR_TRIP5, DL_XBAR_TRIP6, DL_XBAR_TRIP7, DL_XBAR_TRIP8}<br>DLXBAR_TripNum.</p></td>
+</tr>
+<tr class="row-even"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-xbar-pwmxbarsource"><span class="std std-ref">DL_XBAR_PWMXBARSource</span></a></strong> { DL_XBAR_PWM_CMPSS0_CTRIPH = 0x000U, DL_XBAR_PWM_CMPSS0_CTRIPL = 0x001U, DL_XBAR_PWM_CMPSS1_CTRIPH = 0x002U, DL_XBAR_PWM_CMPSS1_CTRIPL = 0x003U, DL_XBAR_PWM_CMPSS2_CTRIPH = 0x004U, DL_XBAR_PWM_CMPSS2_CTRIPL = 0x005U, DL_XBAR_PWM_CMPSS3_CTRIPH = 0x006U, DL_XBAR_PWM_CMPSS3_CTRIPL = 0x007U, DL_XBAR_PWM_ADC0_EVT1 = 0x008U, DL_XBAR_PWM_ADC0_EVT2 = 0x009U, DL_XBAR_PWM_ADC0_EVT3 = 0x00AU, DL_XBAR_PWM_ADC0_EVT4 = 0x00BU, DL_XBAR_PWM_ADC1_EVT1 = 0x00CU, DL_XBAR_PWM_ADC1_EVT2 = 0x00DU, DL_XBAR_PWM_ADC1_EVT3 = 0x00EU, DL_XBAR_PWM_ADC1_EVT4 = 0x00FU, DL_XBAR_PWM_ADC2_EVT1 = 0x010U, DL_XBAR_PWM_ADC2_EVT2 = 0x011U, DL_XBAR_PWM_ADC2_EVT3 = 0x012U, DL_XBAR_PWM_ADC2_EVT4 = 0x013U, DL_XBAR_PWM_INPUTXBAR1 = 0x014U, DL_XBAR_PWM_INPUTXBAR2 = 0x015U, DL_XBAR_PWM_INPUTXBAR3 = 0x016U, DL_XBAR_PWM_INPUTXBAR4 = 0x017U, DL_XBAR_PWM_INPUTXBAR5 = 0x018U, DL_XBAR_PWM_INPUTXBAR6 = 0x019U, DL_XBAR_PWM_INPUTXBAR7 = 0x01AU, DL_XBAR_PWM_INPUTXBAR8 = 0x01BU, DL_XBAR_PWM_INPUTXBAR9 = 0x01CU, DL_XBAR_PWM_INPUTXBAR10 = 0x01DU, DL_XBAR_PWM_INPUTXBAR11 = 0x01EU, DL_XBAR_PWM_INPUTXBAR12 = 0x01FU, DL_XBAR_PWM_INPUTXBAR13 = 0x100U, DL_XBAR_PWM_INPUTXBAR14 = 0x101U, DL_XBAR_PWM_INPUTXBAR15 = 0x102U, DL_XBAR_PWM_INPUTXBAR16 = 0x103U, DL_XBAR_PWM_ECAP0_OUT = 0x104U, DL_XBAR_PWM_ECAP1_OUT = 0x105U, DL_XBAR_PWM_ADCSOCA = 0x106U, DL_XBAR_PWM_ADCSOCB = 0x107U, DL_XBAR_PWM_EXTSYNCOUT = 0x108U, DL_XBAR_PWM_MCAN0_INT0 = 0x109U, DL_XBAR_PWM_MCAN1_INT0 = 0x10AU, DL_XBAR_PWM_EQEP0_ERR = 0x10CU, DL_XBAR_PWM_EQEP1_ERR = 0x10DU, DL_XBAR_PWM_CPU_HALTED = 0x10FU, DL_XBAR_PWM_ECAP2_OUT = 0x110U, DL_XBAR_PWM_SDFM0FLT1_COMPH = 0x111U, DL_XBAR_PWM_SDFM0FLT1_COMPL = 0x112U, DL_XBAR_PWM_SDFM0FLT1_COMPH_OR_COMPL = 0x113U, DL_XBAR_PWM_SDFM0FLT2_COMPH = 0x114U, DL_XBAR_PWM_SDFM0FLT2_COMPL = 0x115U, DL_XBAR_PWM_SDFM0FLT2_COMPH_OR_COMPL = 0x116U, DL_XBAR_PWM_SDFM0FLT3_COMPH = 0x117U, DL_XBAR_PWM_SDFM0FLT3_COMPL = 0x118U, DL_XBAR_PWM_SDFM0FLT3_COMPH_OR_COMPL = 0x119U, DL_XBAR_PWM_SDFM0FLT4_COMPH = 0x11AU, DL_XBAR_PWM_SDFM0FLT4_COMPL = 0x11BU, DL_XBAR_PWM_SDFM0FLT4_COMPH_OR_COMPL = 0x11CU, DL_XBAR_PWM_FSIRXA_TRIG1 = 0x11DU, DL_XBAR_PWM_ECAT_SYNC0 = 0x11EU, DL_XBAR_PWM_ECAT_SYNC1 = 0x11FU}<br><a class="reference internal" href="#"><span class="xref myst">DL_XBAR_PWMXBARSource</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-xbar-syncoutsource"><span class="std std-ref">DL_XBAR_SyncOutSource</span></a></strong> { DL_XBAR_SYNCOUT_PWM0 = 0x0, DL_XBAR_SYNCOUT_PWM1 = 0x1, DL_XBAR_SYNCOUT_PWM2 = 0x2, DL_XBAR_SYNCOUT_PWM3 = 0x3, DL_XBAR_SYNCOUT_PWM4 = 0x4, DL_XBAR_SYNCOUT_ECAP0 = 0x18, DL_XBAR_SYNCOUT_ECAP1 = 0x19}<br><a class="reference internal" href="#"><span class="xref myst">DL_XBAR_SyncOutSource</span></a>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-setinputxbar"><span class="std std-ref">DL_XBAR_setInputXBAR</span></a></strong>(<a class="reference internal" href="#enum-dl-xbar-inputnum"><span class="std std-ref">DL_XBAR_InputNum</span></a> input, uint8_t pin)<br>Sets the GPIO or a non-GPIO input to an Input XBAR.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-enablerawinput"><span class="std std-ref">DL_XBAR_enableRawInput</span></a></strong>(uint8_t pin)<br>Enable Raw input signal from selected pad.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-disablerawinput"><span class="std std-ref">DL_XBAR_disableRawInput</span></a></strong>(uint8_t pin)<br>Disable Raw input signal from selected pad.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-lockinputxbar"><span class="std std-ref">DL_XBAR_lockInputXBAR</span></a></strong>(<a class="reference internal" href="#enum-dl-xbar-inputnum"><span class="std std-ref">DL_XBAR_InputNum</span></a> input)<br>Locks the Input XBAR.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-selectoutputxbarsource"><span class="std std-ref">DL_XBAR_selectOutputXBARSource</span></a></strong>(<a class="reference internal" href="#enum-dl-xbar-outputnum"><span class="std std-ref">DL_XBAR_OutputNum</span></a> output, <a class="reference internal" href="#enum-dl-xbar-outputxbarsource"><span class="std std-ref">DL_XBAR_OutputXBARSource</span></a> source)<br>Selects the input to the Output XBAR.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-deselectoutputxbarsource"><span class="std std-ref">DL_XBAR_deselectOutputXBARSource</span></a></strong>(<a class="reference internal" href="#enum-dl-xbar-outputnum"><span class="std std-ref">DL_XBAR_OutputNum</span></a> output, <a class="reference internal" href="#enum-dl-xbar-outputxbarsource"><span class="std std-ref">DL_XBAR_OutputXBARSource</span></a> source)<br>Deselects the input to the Output XBAR.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-clearoutputxbarsourceselection"><span class="std std-ref">DL_XBAR_clearOutputXBARSourceSelection</span></a></strong>(<a class="reference internal" href="#enum-dl-xbar-outputnum"><span class="std std-ref">DL_XBAR_OutputNum</span></a> output)<br>Clears all the input source selection for the Output XBAR output.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-invertoutputxbarsignalbeforelatch"><span class="std std-ref">DL_XBAR_invertOutputXBARSignalBeforeLatch</span></a></strong>(<a class="reference internal" href="#enum-dl-xbar-outputnum"><span class="std std-ref">DL_XBAR_OutputNum</span></a> output, bool invert)<br>Configure the polarity of the XBAR output before latch.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-setoutputxbarlatchmode"><span class="std std-ref">DL_XBAR_setOutputXBARLatchMode</span></a></strong>(<a class="reference internal" href="#enum-dl-xbar-outputnum"><span class="std std-ref">DL_XBAR_OutputNum</span></a> output, bool enable)<br>Enable or disable the output latch to drive the selected output.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-invertoutputxbarsignal"><span class="std std-ref">DL_XBAR_invertOutputXBARSignal</span></a></strong>(<a class="reference internal" href="#enum-dl-xbar-outputnum"><span class="std std-ref">DL_XBAR_OutputNum</span></a> output, bool invert)<br>Configure the polarity of the Output XBAR signal.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-lockoutputxbar"><span class="std std-ref">DL_XBAR_lockOutputXBAR</span></a></strong>(void )<br>Locks the Output XBAR.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-selectpwmxbarsource"><span class="std std-ref">DL_XBAR_selectPWMXBARSource</span></a></strong>(<a class="reference internal" href="#enum-dl-xbar-tripnum"><span class="std std-ref">DL_XBAR_TripNum</span></a> trip, <a class="reference internal" href="#enum-dl-xbar-pwmxbarsource"><span class="std std-ref">DL_XBAR_PWMXBARSource</span></a> source)<br>Selects the input to the PWM XBAR.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-deselectpwmxbarsource"><span class="std std-ref">DL_XBAR_deselectPWMXBARSource</span></a></strong>(<a class="reference internal" href="#enum-dl-xbar-tripnum"><span class="std std-ref">DL_XBAR_TripNum</span></a> trip, <a class="reference internal" href="#enum-dl-xbar-pwmxbarsource"><span class="std std-ref">DL_XBAR_PWMXBARSource</span></a> source)<br>Deselects the input to the PWM XBAR.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-clearpwmxbarsourceselection"><span class="std std-ref">DL_XBAR_clearPWMXBARSourceSelection</span></a></strong>(<a class="reference internal" href="#enum-dl-xbar-tripnum"><span class="std std-ref">DL_XBAR_TripNum</span></a> trip)<br>Clears all the input source selection for the PWM XBAR output.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-invertpwmxbarsignal"><span class="std std-ref">DL_XBAR_invertPWMXBARSignal</span></a></strong>(<a class="reference internal" href="#enum-dl-xbar-tripnum"><span class="std std-ref">DL_XBAR_TripNum</span></a> trip, bool invert)<br>Configure the polarity of the PWM XBAR signal.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-lockpwmxbar"><span class="std std-ref">DL_XBAR_lockPWMXBAR</span></a></strong>(void )<br>Locks the PWM XBAR.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-setextsyncoutsource"><span class="std std-ref">DL_XBAR_setExtSyncOutSource</span></a></strong>(<a class="reference internal" href="#enum-dl-xbar-syncoutsource"><span class="std std-ref">DL_XBAR_SyncOutSource</span></a> source)<br>Set the External SyncOut Source.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-lockextsyncout"><span class="std std-ref">DL_XBAR_lockExtSyncOut</span></a></strong>(void )<br>Locks the ExtSyncOut Config.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-setextadcsocasource"><span class="std std-ref">DL_XBAR_setExtADCSOCASource</span></a></strong>(uint32_t source)<br>Set the External ADCSOCA Source.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-setextadcsocbsource"><span class="std std-ref">DL_XBAR_setExtADCSOCBSource</span></a></strong>(uint32_t source)<br>Set the External ADCSOCB Source.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-xbar-lockextadcsocx"><span class="std std-ref">DL_XBAR_lockExtADCSOCx</span></a></strong>(void )<br>Locks the ExtADCSOCx Config.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="defines">
+<h2>Defines<a class="headerlink" href="#defines" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-xbar-drive-high"><span class="std std-ref">DL_XBAR_DRIVE_HIGH</span></a></strong> <br>‘1’ will be driven to the destination</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-xbar-drive-low"><span class="std std-ref">DL_XBAR_DRIVE_LOW</span></a></strong> <br>‘0’ will be driven to the destination</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-xbar-adcsocout-pwm0"><span class="std std-ref">DL_XBAR_ADCSOCOUT_PWM0</span></a></strong> <br>Enable PWM0SOCA/B for ADCSOCA/B.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-xbar-adcsocout-pwm1"><span class="std std-ref">DL_XBAR_ADCSOCOUT_PWM1</span></a></strong> <br>Enable PWM1SOCA/B for ADCSOCA/B.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-xbar-adcsocout-pwm2"><span class="std std-ref">DL_XBAR_ADCSOCOUT_PWM2</span></a></strong> <br>Enable PWM2SOCA/B for ADCSOCA/B.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-xbar-adcsocout-pwm3"><span class="std std-ref">DL_XBAR_ADCSOCOUT_PWM3</span></a></strong> <br>Enable PWM3SOCA/B for ADCSOCA/B.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-xbar-adcsocout-pwm4"><span class="std std-ref">DL_XBAR_ADCSOCOUT_PWM4</span></a></strong> <br>Enable PWM4SOCA/B for ADCSOCA/B.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-xbar-lock-key"><span class="std std-ref">DL_XBAR_LOCK_KEY</span></a></strong> <br>Key for the lock register.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="detailed-description">
+<h2>Detailed Description<a class="headerlink" href="#detailed-description" title="Link to this heading"></a></h2>
+<p>The CrossBar (XBAR) Driver Library allows full configuration of the XBAR module.</p>
+</section>
+<section id="types-documentation">
+<h2>Types Documentation<a class="headerlink" href="#types-documentation" title="Link to this heading"></a></h2>
+<section id="enum-dl-xbar-inputnum">
+<h3>enum DL_XBAR_InputNum<a class="headerlink" href="#enum-dl-xbar-inputnum" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DL_XBAR_INPUT1</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT1 - Connected to ECAP, PWMXBAR, OUTPUTXBAR.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_INPUT2</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT2 - Connected to ECAP, PWMXBAR, OUTPUTXBAR.</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_INPUT3</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT3 - Connected to ECAP, PWMXBAR, OUTPUTXBAR.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_INPUT4</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT4 - Connected to ECAP, PWMXBAR, OUTPUTXBAR.</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_INPUT5</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT5 - Connected to ECAP, PWMXBAR, OUTPUTXBAR, EXTSYNCIN1.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_INPUT6</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT6 - Connected to ECAP, PWMXBAR, OUTPUTXBAR, EXTSYNCIN2.</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_INPUT7</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT7 - Connected to ECAP, PWMXBAR, OUTPUTXBAR, CMPSS0_EXT_FILTIN_H, CMPSS2_EXT_FILTIN_H.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_INPUT8</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT8 - Connected to ECAP, PWMXBAR, OUTPUTXBAR, CMPSS0_EXT_FILTIN_L, CMPSS2_EXT_FILTIN_L.</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_INPUT9</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT9 - Connected to ECAP, PWMXBAR, OUTPUTXBAR, CMPSS1_EXT_FILTIN_H, CMPSS2_EXT_FILTIN_H.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_INPUT10</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT10 - Connected to ECAP, PWMXBAR, OUTPUTXBAR, CMPSS1_EXT_FILTIN_L, CMPSS2_EXT_FILTIN_L</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_INPUT11</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT11 - Connected to ECAP, PWMXBAR, OUTPUTXBAR.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_INPUT12</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT12 - Connected to ECAP, PWMXBAR, OUTPUTXBAR.</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_INPUT13</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT13 - Connected to ECAP, PWMXBAR, OUTPUTXBAR.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_INPUT14</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT14 - Connected to ECAP, PWMXBAR, OUTPUTXBAR.</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_INPUT15</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT15 - Connected to ECAP, PWMXBAR, OUTPUTXBAR.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_INPUT16</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT16 - Connected to ECAP, PWMXBAR, OUTPUTXBAR.</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_INPUT17</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT17 - Connected to EQEP0A.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_INPUT18</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT18 - Connected to EQEP0B.</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_INPUT19</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT19 - Connected to EQEP0I.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_INPUT20</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT20 - Connected to EQEP0S.</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_INPUT21</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT21 - Connected to EQEP1A.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_INPUT22</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT22 - Connected to EQEP1B.</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_INPUT23</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT23 - Connected to EQEP1I.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_INPUT24</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT24 - Connected to EQEP1S.</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_INPUT25</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT25 - Connected to EQEP2A.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_INPUT26</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT26 - Connected to EQEP2B.</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_INPUT27</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT27 - Connected to EQEP2I.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_INPUT28</p></td>
+<td><p></p></td>
+<td><p>XBAR_INPUT28 - Connected to EQEP2S.</p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#"><span class="xref myst">DL_XBAR_InputNum</span></a>.</p>
+</section>
+<section id="enum-dl-xbar-outputnum">
+<h3>enum DL_XBAR_OutputNum<a class="headerlink" href="#enum-dl-xbar-outputnum" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DL_XBAR_OUTPUT1</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUTPUT2</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUTPUT3</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUTPUT4</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUTPUT5</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUTPUT6</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUTPUT7</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUTPUT8</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUTPUT9</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUTPUT10</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUTPUT11</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUTPUT12</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#"><span class="xref myst">DL_XBAR_OutputNum</span></a>.</p>
+</section>
+<section id="enum-dl-xbar-outputxbarsource">
+<h3>enum DL_XBAR_OutputXBARSource<a class="headerlink" href="#enum-dl-xbar-outputxbarsource" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DL_XBAR_OUT_CMPSS0_CTRIPOUTH</p></td>
+<td><p>0x000U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_CMPSS0_CTRIPOUTL</p></td>
+<td><p>0x001U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_CMPSS1_CTRIPOUTH</p></td>
+<td><p>0x002U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_CMPSS1_CTRIPOUTL</p></td>
+<td><p>0x003U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_CMPSS2_CTRIPOUTH</p></td>
+<td><p>0x004U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_CMPSS2_CTRIPOUTL</p></td>
+<td><p>0x005U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_CMPSS3_CTRIPOUTH</p></td>
+<td><p>0x006U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_CMPSS3_CTRIPOUTL</p></td>
+<td><p>0x007U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_ADC0_EVT1</p></td>
+<td><p>0x008U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_ADC0_EVT2</p></td>
+<td><p>0x009U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_ADC0_EVT3</p></td>
+<td><p>0x00AU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_ADC0_EVT4</p></td>
+<td><p>0x00BU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_ADC1_EVT1</p></td>
+<td><p>0x00CU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_ADC1_EVT2</p></td>
+<td><p>0x00DU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_ADC1_EVT3</p></td>
+<td><p>0x00EU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_ADC1_EVT4</p></td>
+<td><p>0x00FU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_ADC2_EVT1</p></td>
+<td><p>0x010U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_ADC2_EVT2</p></td>
+<td><p>0x011U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_ADC2_EVT3</p></td>
+<td><p>0x012U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_ADC2_EVT4</p></td>
+<td><p>0x013U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_INPUTXBAR1</p></td>
+<td><p>0x014U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_INPUTXBAR2</p></td>
+<td><p>0x015U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_INPUTXBAR3</p></td>
+<td><p>0x016U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_INPUTXBAR4</p></td>
+<td><p>0x017U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_INPUTXBAR5</p></td>
+<td><p>0x018U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_INPUTXBAR6</p></td>
+<td><p>0x019U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_INPUTXBAR7</p></td>
+<td><p>0x01AU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_INPUTXBAR8</p></td>
+<td><p>0x01BU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_INPUTXBAR9</p></td>
+<td><p>0x01CU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_INPUTXBAR10</p></td>
+<td><p>0x01DU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_INPUTXBAR11</p></td>
+<td><p>0x01EU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_INPUTXBAR12</p></td>
+<td><p>0x01FU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_INPUTXBAR13</p></td>
+<td><p>0x100U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_INPUTXBAR14</p></td>
+<td><p>0x101U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_INPUTXBAR15</p></td>
+<td><p>0x102U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_INPUTXBAR16</p></td>
+<td><p>0x103U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_ECAP0_OUT</p></td>
+<td><p>0x104U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_ECAP1_OUT</p></td>
+<td><p>0x105U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_ADCSOCA</p></td>
+<td><p>0x106U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_ADCSOCB</p></td>
+<td><p>0x107U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_EXTSYNCOUT</p></td>
+<td><p>0x108U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_MCAN0_INT0</p></td>
+<td><p>0x109U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_MCAN1_INT0</p></td>
+<td><p>0x10AU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_EQEP0_ERR</p></td>
+<td><p>0x10CU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_EQEP1_ERR</p></td>
+<td><p>0x10DU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_EQEP0_INDEX_SYNCOUT</p></td>
+<td><p>0x10FU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_EQEP0_STROBE_SYNCOUT</p></td>
+<td><p>0x110U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_EQEP1_INDEX_SYNCOUT</p></td>
+<td><p>0x111U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_EQEP1_STROBE_SYNCOUT</p></td>
+<td><p>0x112U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_XCLKOUT</p></td>
+<td><p>0x115U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_ECAP2_OUT</p></td>
+<td><p>0x116U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_SDFM0FLT1_COMPH</p></td>
+<td><p>0x117U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_SDFM0FLT1_COMPL</p></td>
+<td><p>0x118U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_SDFM0FLT1_COMPH_OR_COMPL</p></td>
+<td><p>0x119U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_SDFM0FLT2_COMPH</p></td>
+<td><p>0x11AU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_SDFM0FLT2_COMPL</p></td>
+<td><p>0x11BU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_SDFM0FLT2_COMPH_OR_COMPL</p></td>
+<td><p>0x11CU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_SDFM0FLT3_COMPH</p></td>
+<td><p>0x11DU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_SDFM0FLT3_COMPL</p></td>
+<td><p>0x11EU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_SDFM0FLT3_COMPH_OR_COMPL</p></td>
+<td><p>0x11FU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_SDFM0FLT4_COMPH</p></td>
+<td><p>0x200U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_SDFM0FLT4_COMPL</p></td>
+<td><p>0x201U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_SDFM0FLT4_COMPH_OR_COMPL</p></td>
+<td><p>0x202U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_FSIRXA_TRIG2</p></td>
+<td><p>0x203U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_OUT_ECAT_SYNC0</p></td>
+<td><p>0x204U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_OUT_ECAT_SYNC1</p></td>
+<td><p>0x205U</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#"><span class="xref myst">DL_XBAR_OutputXBARSource</span></a>.</p>
+</section>
+<section id="enum-dl-xbar-tripnum">
+<h3>enum DL_XBAR_TripNum<a class="headerlink" href="#enum-dl-xbar-tripnum" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DL_XBAR_TRIP1</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_TRIP2</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_TRIP3</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_TRIP4</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_TRIP5</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_TRIP6</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_TRIP7</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_TRIP8</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p>DLXBAR_TripNum.</p>
+</section>
+<section id="enum-dl-xbar-pwmxbarsource">
+<h3>enum DL_XBAR_PWMXBARSource<a class="headerlink" href="#enum-dl-xbar-pwmxbarsource" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DL_XBAR_PWM_CMPSS0_CTRIPH</p></td>
+<td><p>0x000U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_CMPSS0_CTRIPL</p></td>
+<td><p>0x001U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_CMPSS1_CTRIPH</p></td>
+<td><p>0x002U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_CMPSS1_CTRIPL</p></td>
+<td><p>0x003U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_CMPSS2_CTRIPH</p></td>
+<td><p>0x004U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_CMPSS2_CTRIPL</p></td>
+<td><p>0x005U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_CMPSS3_CTRIPH</p></td>
+<td><p>0x006U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_CMPSS3_CTRIPL</p></td>
+<td><p>0x007U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_ADC0_EVT1</p></td>
+<td><p>0x008U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_ADC0_EVT2</p></td>
+<td><p>0x009U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_ADC0_EVT3</p></td>
+<td><p>0x00AU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_ADC0_EVT4</p></td>
+<td><p>0x00BU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_ADC1_EVT1</p></td>
+<td><p>0x00CU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_ADC1_EVT2</p></td>
+<td><p>0x00DU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_ADC1_EVT3</p></td>
+<td><p>0x00EU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_ADC1_EVT4</p></td>
+<td><p>0x00FU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_ADC2_EVT1</p></td>
+<td><p>0x010U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_ADC2_EVT2</p></td>
+<td><p>0x011U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_ADC2_EVT3</p></td>
+<td><p>0x012U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_ADC2_EVT4</p></td>
+<td><p>0x013U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_INPUTXBAR1</p></td>
+<td><p>0x014U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_INPUTXBAR2</p></td>
+<td><p>0x015U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_INPUTXBAR3</p></td>
+<td><p>0x016U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_INPUTXBAR4</p></td>
+<td><p>0x017U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_INPUTXBAR5</p></td>
+<td><p>0x018U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_INPUTXBAR6</p></td>
+<td><p>0x019U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_INPUTXBAR7</p></td>
+<td><p>0x01AU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_INPUTXBAR8</p></td>
+<td><p>0x01BU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_INPUTXBAR9</p></td>
+<td><p>0x01CU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_INPUTXBAR10</p></td>
+<td><p>0x01DU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_INPUTXBAR11</p></td>
+<td><p>0x01EU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_INPUTXBAR12</p></td>
+<td><p>0x01FU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_INPUTXBAR13</p></td>
+<td><p>0x100U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_INPUTXBAR14</p></td>
+<td><p>0x101U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_INPUTXBAR15</p></td>
+<td><p>0x102U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_INPUTXBAR16</p></td>
+<td><p>0x103U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_ECAP0_OUT</p></td>
+<td><p>0x104U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_ECAP1_OUT</p></td>
+<td><p>0x105U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_ADCSOCA</p></td>
+<td><p>0x106U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_ADCSOCB</p></td>
+<td><p>0x107U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_EXTSYNCOUT</p></td>
+<td><p>0x108U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_MCAN0_INT0</p></td>
+<td><p>0x109U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_MCAN1_INT0</p></td>
+<td><p>0x10AU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_EQEP0_ERR</p></td>
+<td><p>0x10CU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_EQEP1_ERR</p></td>
+<td><p>0x10DU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_CPU_HALTED</p></td>
+<td><p>0x10FU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_ECAP2_OUT</p></td>
+<td><p>0x110U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_SDFM0FLT1_COMPH</p></td>
+<td><p>0x111U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_SDFM0FLT1_COMPL</p></td>
+<td><p>0x112U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_SDFM0FLT1_COMPH_OR_COMPL</p></td>
+<td><p>0x113U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_SDFM0FLT2_COMPH</p></td>
+<td><p>0x114U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_SDFM0FLT2_COMPL</p></td>
+<td><p>0x115U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_SDFM0FLT2_COMPH_OR_COMPL</p></td>
+<td><p>0x116U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_SDFM0FLT3_COMPH</p></td>
+<td><p>0x117U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_SDFM0FLT3_COMPL</p></td>
+<td><p>0x118U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_SDFM0FLT3_COMPH_OR_COMPL</p></td>
+<td><p>0x119U</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_SDFM0FLT4_COMPH</p></td>
+<td><p>0x11AU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_SDFM0FLT4_COMPL</p></td>
+<td><p>0x11BU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_SDFM0FLT4_COMPH_OR_COMPL</p></td>
+<td><p>0x11CU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_FSIRXA_TRIG1</p></td>
+<td><p>0x11DU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_PWM_ECAT_SYNC0</p></td>
+<td><p>0x11EU</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_PWM_ECAT_SYNC1</p></td>
+<td><p>0x11FU</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#"><span class="xref myst">DL_XBAR_PWMXBARSource</span></a>.</p>
+</section>
+<section id="enum-dl-xbar-syncoutsource">
+<h3>enum DL_XBAR_SyncOutSource<a class="headerlink" href="#enum-dl-xbar-syncoutsource" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DL_XBAR_SYNCOUT_PWM0</p></td>
+<td><p>0x0</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_SYNCOUT_PWM1</p></td>
+<td><p>0x1</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_SYNCOUT_PWM2</p></td>
+<td><p>0x2</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_SYNCOUT_PWM3</p></td>
+<td><p>0x3</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_SYNCOUT_PWM4</p></td>
+<td><p>0x4</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_XBAR_SYNCOUT_ECAP0</p></td>
+<td><p>0x18</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>DL_XBAR_SYNCOUT_ECAP1</p></td>
+<td><p>0x19</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#"><span class="xref myst">DL_XBAR_SyncOutSource</span></a>.</p>
+</section>
+</section>
+<section id="functions-documentation">
+<h2>Functions Documentation<a class="headerlink" href="#functions-documentation" title="Link to this heading"></a></h2>
+<section id="function-dl-xbar-setinputxbar">
+<h3>function DL_XBAR_setInputXBAR<a class="headerlink" href="#function-dl-xbar-setinputxbar" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_setInputXBAR</span><span class="p">(</span>
+    <span class="n">DL_XBAR_InputNum</span> <span class="nb">input</span><span class="p">,</span>
+    <span class="n">uint8_t</span> <span class="n">pin</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Sets the GPIO or a non-GPIO input to an Input XBAR.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>input</strong> XBAR input to be configured</p></li>
+<li><p><strong>pin</strong> Pin number / DL_XBAR_DRIVE_HIGH / DL_XBAR_DRIVE_LOW</p></li>
+</ul>
+<p><strong>Note</strong>: Pin value greater than the available number of GPIO pins on a device (except 0xFF) will cause the destination to be driven ‘1’.</p>
+<p>This function configures which GPIO / non-GPIO input is assigned to an Input X-BAR input.</p>
+<p>The pin is specified by its numerical value. For example, GPIO34 (PB2) is specified by passing 34 as <em>pin</em>. Other non GPIO values :</p>
+<ul class="simple">
+<li><p><strong>DL_XBAR_DRIVE_HIGH</strong> - ‘1’ will be driven to the destination</p></li>
+<li><p><strong>DL_XBAR_DRIVE_LOW</strong> - ‘0’ will be driven to the destination</p></li>
+</ul>
+</section>
+<section id="function-dl-xbar-enablerawinput">
+<h3>function DL_XBAR_enableRawInput<a class="headerlink" href="#function-dl-xbar-enablerawinput" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_enableRawInput</span><span class="p">(</span>
+    <span class="n">uint8_t</span> <span class="n">pin</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Enable Raw input signal from selected pad.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pin</strong> Pin to be configured</p></li>
+</ul>
+<p><strong>See</strong>: <a class="reference internal" href="#function-dl-xbar-disablerawinput"><span class="std std-ref">DL_XBAR_disableRawInput</span></a></p>
+<p><strong>Note</strong>: This selection is common to all the INPUTXBARx output channels</p>
+</section>
+<section id="function-dl-xbar-disablerawinput">
+<h3>function DL_XBAR_disableRawInput<a class="headerlink" href="#function-dl-xbar-disablerawinput" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_disableRawInput</span><span class="p">(</span>
+    <span class="n">uint8_t</span> <span class="n">pin</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Disable Raw input signal from selected pad.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pin</strong> Pin to be configured</p></li>
+</ul>
+<p><strong>See</strong>: <a class="reference internal" href="#function-dl-xbar-enablerawinput"><span class="std std-ref">DL_XBAR_enableRawInput</span></a></p>
+<p><strong>Note</strong>: This selection is common to all the INPUTXBARx output channels</p>
+</section>
+<section id="function-dl-xbar-lockinputxbar">
+<h3>function DL_XBAR_lockInputXBAR<a class="headerlink" href="#function-dl-xbar-lockinputxbar" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_lockInputXBAR</span><span class="p">(</span>
+    <span class="n">DL_XBAR_InputNum</span> <span class="nb">input</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Locks the Input XBAR.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>input</strong> XBAR input to be configured</p></li>
+</ul>
+</section>
+<section id="function-dl-xbar-selectoutputxbarsource">
+<h3>function DL_XBAR_selectOutputXBARSource<a class="headerlink" href="#function-dl-xbar-selectoutputxbarsource" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_selectOutputXBARSource</span><span class="p">(</span>
+    <span class="n">DL_XBAR_OutputNum</span> <span class="n">output</span><span class="p">,</span>
+    <span class="n">DL_XBAR_OutputXBARSource</span> <span class="n">source</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Selects the input to the Output XBAR.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>output</strong> XBAR output to be configured</p></li>
+<li><p><strong>source</strong> Input source to the X-BAR output.</p></li>
+</ul>
+<p><strong>See</strong>: <a class="reference internal" href="#function-dl-xbar-deselectoutputxbarsource"><span class="std std-ref">DL_XBAR_deselectOutputXBARSource</span></a></p>
+<p>This function selects an input to affect the Output X-BAR output. To select multiple inputs, the function can be called multiple times with the respective inputs. The X-BAR output would be an OR of the selected inputs.</p>
+</section>
+<section id="function-dl-xbar-deselectoutputxbarsource">
+<h3>function DL_XBAR_deselectOutputXBARSource<a class="headerlink" href="#function-dl-xbar-deselectoutputxbarsource" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_deselectOutputXBARSource</span><span class="p">(</span>
+    <span class="n">DL_XBAR_OutputNum</span> <span class="n">output</span><span class="p">,</span>
+    <span class="n">DL_XBAR_OutputXBARSource</span> <span class="n">source</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Deselects the input to the Output XBAR.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>output</strong> XBAR output to be configured</p></li>
+<li><p><strong>source</strong> Input source to the X-BAR output.</p></li>
+</ul>
+<p><strong>See</strong>: <a class="reference internal" href="#function-dl-xbar-selectoutputxbarsource"><span class="std std-ref">DL_XBAR_selectOutputXBARSource</span></a></p>
+<p>This function deselects an input to not affect the Output X-BAR output. To deselect multiple inputs, the function can be called multiple times with the respective inputs. The X-BAR output would be an OR of of only the selected inputs</p>
+</section>
+<section id="function-dl-xbar-clearoutputxbarsourceselection">
+<h3>function DL_XBAR_clearOutputXBARSourceSelection<a class="headerlink" href="#function-dl-xbar-clearoutputxbarsourceselection" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_clearOutputXBARSourceSelection</span><span class="p">(</span>
+    <span class="n">DL_XBAR_OutputNum</span> <span class="n">output</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Clears all the input source selection for the Output XBAR output.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>output</strong> XBAR output to be configured</p></li>
+</ul>
+<p><strong>See</strong>: <a class="reference internal" href="#function-dl-xbar-selectoutputxbarsource"><span class="std std-ref">DL_XBAR_selectOutputXBARSource</span></a></p>
+</section>
+<section id="function-dl-xbar-invertoutputxbarsignalbeforelatch">
+<h3>function DL_XBAR_invertOutputXBARSignalBeforeLatch<a class="headerlink" href="#function-dl-xbar-invertoutputxbarsignalbeforelatch" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_invertOutputXBARSignalBeforeLatch</span><span class="p">(</span>
+    <span class="n">DL_XBAR_OutputNum</span> <span class="n">output</span><span class="p">,</span>
+    <span class="nb">bool</span> <span class="n">invert</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Configure the polarity of the XBAR output before latch.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>output</strong> XBAR output to be configured</p></li>
+<li><p><strong>invert</strong> true if the output signal should be inverted, false otherwise</p></li>
+</ul>
+</section>
+<section id="function-dl-xbar-setoutputxbarlatchmode">
+<h3>function DL_XBAR_setOutputXBARLatchMode<a class="headerlink" href="#function-dl-xbar-setoutputxbarlatchmode" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_setOutputXBARLatchMode</span><span class="p">(</span>
+    <span class="n">DL_XBAR_OutputNum</span> <span class="n">output</span><span class="p">,</span>
+    <span class="nb">bool</span> <span class="n">enable</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Enable or disable the output latch to drive the selected output.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>output</strong> XBAR output to be configured</p></li>
+<li><p><strong>enable</strong> true if the output should be latched, false otherwise</p></li>
+</ul>
+</section>
+<section id="function-dl-xbar-invertoutputxbarsignal">
+<h3>function DL_XBAR_invertOutputXBARSignal<a class="headerlink" href="#function-dl-xbar-invertoutputxbarsignal" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_invertOutputXBARSignal</span><span class="p">(</span>
+    <span class="n">DL_XBAR_OutputNum</span> <span class="n">output</span><span class="p">,</span>
+    <span class="nb">bool</span> <span class="n">invert</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Configure the polarity of the Output XBAR signal.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>output</strong> XBAR output to be configured</p></li>
+<li><p><strong>invert</strong> true if the output signal should be inverted, false otherwise</p></li>
+</ul>
+</section>
+<section id="function-dl-xbar-lockoutputxbar">
+<h3>function DL_XBAR_lockOutputXBAR<a class="headerlink" href="#function-dl-xbar-lockoutputxbar" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_lockOutputXBAR</span><span class="p">(</span>
+    <span class="n">void</span> 
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Locks the Output XBAR.</p>
+<p><strong>Note</strong>: Once the configuration is locked, writes to GXSEL and INVERT registers are blocked</p>
+</section>
+<section id="function-dl-xbar-selectpwmxbarsource">
+<h3>function DL_XBAR_selectPWMXBARSource<a class="headerlink" href="#function-dl-xbar-selectpwmxbarsource" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_selectPWMXBARSource</span><span class="p">(</span>
+    <span class="n">DL_XBAR_TripNum</span> <span class="n">trip</span><span class="p">,</span>
+    <span class="n">DL_XBAR_PWMXBARSource</span> <span class="n">source</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Selects the input to the PWM XBAR.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>trip</strong> PWM XBAR output (trip) to be configured</p></li>
+<li><p><strong>source</strong> Input source to the X-BAR output.</p></li>
+</ul>
+<p><strong>See</strong>: <a class="reference internal" href="#function-dl-xbar-deselectpwmxbarsource"><span class="std std-ref">DL_XBAR_deselectPWMXBARSource</span></a></p>
+<p>This function selects an input to affect the PWM X-BAR output. To select multiple inputs, the function can be called multiple times with the respective inputs. The X-BAR output would be an OR of the selected inputs.</p>
+</section>
+<section id="function-dl-xbar-deselectpwmxbarsource">
+<h3>function DL_XBAR_deselectPWMXBARSource<a class="headerlink" href="#function-dl-xbar-deselectpwmxbarsource" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_deselectPWMXBARSource</span><span class="p">(</span>
+    <span class="n">DL_XBAR_TripNum</span> <span class="n">trip</span><span class="p">,</span>
+    <span class="n">DL_XBAR_PWMXBARSource</span> <span class="n">source</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Deselects the input to the PWM XBAR.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>trip</strong> PWM XBAR output (trip) to be configured</p></li>
+<li><p><strong>source</strong> Input source to the X-BAR output.</p></li>
+</ul>
+<p><strong>See</strong>: <a class="reference internal" href="#function-dl-xbar-selectpwmxbarsource"><span class="std std-ref">DL_XBAR_selectPWMXBARSource</span></a></p>
+<p>This function deselects an input to not affect the PWM X-BAR output. To deselect multiple inputs, the function can be called multiple times with the respective inputs. The X-BAR output would be an OR of of only the selected inputs</p>
+</section>
+<section id="function-dl-xbar-clearpwmxbarsourceselection">
+<h3>function DL_XBAR_clearPWMXBARSourceSelection<a class="headerlink" href="#function-dl-xbar-clearpwmxbarsourceselection" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_clearPWMXBARSourceSelection</span><span class="p">(</span>
+    <span class="n">DL_XBAR_TripNum</span> <span class="n">trip</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Clears all the input source selection for the PWM XBAR output.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>trip</strong> PWM XBAR output (trip) to be configured</p></li>
+</ul>
+<p><strong>See</strong>: <a class="reference internal" href="#function-dl-xbar-selectpwmxbarsource"><span class="std std-ref">DL_XBAR_selectPWMXBARSource</span></a></p>
+</section>
+<section id="function-dl-xbar-invertpwmxbarsignal">
+<h3>function DL_XBAR_invertPWMXBARSignal<a class="headerlink" href="#function-dl-xbar-invertpwmxbarsignal" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_invertPWMXBARSignal</span><span class="p">(</span>
+    <span class="n">DL_XBAR_TripNum</span> <span class="n">trip</span><span class="p">,</span>
+    <span class="nb">bool</span> <span class="n">invert</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Configure the polarity of the PWM XBAR signal.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>trip</strong> PWM XBAR output (trip) to be configured</p></li>
+<li><p><strong>invert</strong> true if the output signal should be inverted, false otherwise</p></li>
+</ul>
+</section>
+<section id="function-dl-xbar-lockpwmxbar">
+<h3>function DL_XBAR_lockPWMXBAR<a class="headerlink" href="#function-dl-xbar-lockpwmxbar" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_lockPWMXBAR</span><span class="p">(</span>
+    <span class="n">void</span> 
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Locks the PWM XBAR.</p>
+<p><strong>Note</strong>: Once the configuration is locked, writes to GXSEL and INVERT registers are blocked</p>
+</section>
+<section id="function-dl-xbar-setextsyncoutsource">
+<h3>function DL_XBAR_setExtSyncOutSource<a class="headerlink" href="#function-dl-xbar-setextsyncoutsource" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_setExtSyncOutSource</span><span class="p">(</span>
+    <span class="n">DL_XBAR_SyncOutSource</span> <span class="n">source</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Set the External SyncOut Source.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>source</strong> SyncOut Source</p></li>
+</ul>
+<p><strong>Note</strong>: EXTSYNCOUT signal can be connected to OutputXBAR to route it an external pin and/or to PWMXBAR to generate a PWM Trip signal</p>
+</section>
+<section id="function-dl-xbar-lockextsyncout">
+<h3>function DL_XBAR_lockExtSyncOut<a class="headerlink" href="#function-dl-xbar-lockextsyncout" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_lockExtSyncOut</span><span class="p">(</span>
+    <span class="n">void</span> 
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Locks the ExtSyncOut Config.</p>
+<p><strong>Note</strong>: Once the configuration is locked, writes to SYNCSELECT registers are blocked</p>
+</section>
+<section id="function-dl-xbar-setextadcsocasource">
+<h3>function DL_XBAR_setExtADCSOCASource<a class="headerlink" href="#function-dl-xbar-setextadcsocasource" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_setExtADCSOCASource</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">source</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Set the External ADCSOCA Source.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>source</strong> External ADCSOCA Source. Logical OR of <strong>DL_XBAR_ADCSOCOUT_PWMx</strong></p></li>
+</ul>
+<p><strong>Note</strong>: EXTADCSOCA signal can be connected to OutputXBAR to route it an external pin and/or to PWMXBAR to generate a PWM Trip signal</p>
+</section>
+<section id="function-dl-xbar-setextadcsocbsource">
+<h3>function DL_XBAR_setExtADCSOCBSource<a class="headerlink" href="#function-dl-xbar-setextadcsocbsource" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_setExtADCSOCBSource</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">source</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Set the External ADCSOCB Source.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>source</strong> External ADCSOCB Source. Logical OR of <strong>DL_XBAR_ADCSOCOUT_PWMx</strong></p></li>
+</ul>
+<p><strong>Note</strong>: EXTADCSOCB signal can be connected to OutputXBAR to route it an external pin and/or to PWMXBAR to generate a PWM Trip signal</p>
+</section>
+<section id="function-dl-xbar-lockextadcsocx">
+<h3>function DL_XBAR_lockExtADCSOCx<a class="headerlink" href="#function-dl-xbar-lockextadcsocx" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_XBAR_lockExtADCSOCx</span><span class="p">(</span>
+    <span class="n">void</span> 
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Locks the ExtADCSOCx Config.</p>
+<p><strong>Note</strong>: Once the configuration is locked, writes to ADCSOCOUTSELECT registers are blocked</p>
+</section>
+</section>
+<section id="macros-documentation">
+<h2>Macros Documentation<a class="headerlink" href="#macros-documentation" title="Link to this heading"></a></h2>
+<section id="define-dl-xbar-drive-high">
+<h3>define DL_XBAR_DRIVE_HIGH<a class="headerlink" href="#define-dl-xbar-drive-high" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_XBAR_DRIVE_HIGH 0xFEU</span>
+</pre></div>
+</div>
+<p>‘1’ will be driven to the destination</p>
+</section>
+<section id="define-dl-xbar-drive-low">
+<h3>define DL_XBAR_DRIVE_LOW<a class="headerlink" href="#define-dl-xbar-drive-low" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_XBAR_DRIVE_LOW 0xFFU</span>
+</pre></div>
+</div>
+<p>‘0’ will be driven to the destination</p>
+</section>
+<section id="define-dl-xbar-adcsocout-pwm0">
+<h3>define DL_XBAR_ADCSOCOUT_PWM0<a class="headerlink" href="#define-dl-xbar-adcsocout-pwm0" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_XBAR_ADCSOCOUT_PWM0 XBAR_ADCSOCOUTSELECT_PWM0SOCAEN_MASK</span>
+</pre></div>
+</div>
+<p>Enable PWM0SOCA/B for ADCSOCA/B.</p>
+</section>
+<section id="define-dl-xbar-adcsocout-pwm1">
+<h3>define DL_XBAR_ADCSOCOUT_PWM1<a class="headerlink" href="#define-dl-xbar-adcsocout-pwm1" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_XBAR_ADCSOCOUT_PWM1 XBAR_ADCSOCOUTSELECT_PWM1SOCAEN_MASK</span>
+</pre></div>
+</div>
+<p>Enable PWM1SOCA/B for ADCSOCA/B.</p>
+</section>
+<section id="define-dl-xbar-adcsocout-pwm2">
+<h3>define DL_XBAR_ADCSOCOUT_PWM2<a class="headerlink" href="#define-dl-xbar-adcsocout-pwm2" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_XBAR_ADCSOCOUT_PWM2 XBAR_ADCSOCOUTSELECT_PWM2SOCAEN_MASK</span>
+</pre></div>
+</div>
+<p>Enable PWM2SOCA/B for ADCSOCA/B.</p>
+</section>
+<section id="define-dl-xbar-adcsocout-pwm3">
+<h3>define DL_XBAR_ADCSOCOUT_PWM3<a class="headerlink" href="#define-dl-xbar-adcsocout-pwm3" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_XBAR_ADCSOCOUT_PWM3 XBAR_ADCSOCOUTSELECT_PWM3SOCAEN_MASK</span>
+</pre></div>
+</div>
+<p>Enable PWM3SOCA/B for ADCSOCA/B.</p>
+</section>
+<section id="define-dl-xbar-adcsocout-pwm4">
+<h3>define DL_XBAR_ADCSOCOUT_PWM4<a class="headerlink" href="#define-dl-xbar-adcsocout-pwm4" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_XBAR_ADCSOCOUT_PWM4 XBAR_ADCSOCOUTSELECT_PWM4SOCAEN_MASK</span>
+</pre></div>
+</div>
+<p>Enable PWM4SOCA/B for ADCSOCA/B.</p>
+</section>
+<section id="define-dl-xbar-lock-key">
+<h3>define DL_XBAR_LOCK_KEY<a class="headerlink" href="#define-dl-xbar-lock-key" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_XBAR_LOCK_KEY 0x5A5A0000U</span>
+</pre></div>
+</div>
+<p>Key for the lock register.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="group__DL__WWDT__AM13E232X.html" class="btn btn-neutral float-left" title="Driverlib WWDT API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="group__HAL__AM13E232X.html" class="btn btn-neutral float-right" title="HAL (AM13E232X) API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

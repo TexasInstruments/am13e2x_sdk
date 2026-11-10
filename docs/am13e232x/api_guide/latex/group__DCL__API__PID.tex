@@ -1,0 +1,447 @@
+\doxysubsection{DCL PID Controller Functions}
+\hypertarget{group__DCL__API__PID}{}\label{group__DCL__API__PID}\index{DCL PID Controller Functions@{DCL PID Controller Functions}}
+\doxysubsubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structDCL__PID__SPS}{DCL\+\_\+\+PID\+\_\+\+SPS}}
+\begin{DoxyCompactList}\small\item\em Defines \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} shadow parameter set used for updating controller parameter. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__DCL__API__PID_ga3d233feff1f5f69c3749e8d5afc75d52}\label{group__DCL__API__PID_ga3d233feff1f5f69c3749e8d5afc75d52} 
+\#define {\bfseries PID\+\_\+\+SPS\+\_\+\+DEFAULTS}~\{1.\+0f, 0.\+0f, 0.\+0f, 1.\+0f, 1.\+0f, 0.\+0f, 1.\+0f, -\/1.\+0f\}
+\begin{DoxyCompactList}\small\item\em Defines default values to initialize \doxylink{structDCL__PID__SPS}{DCL\+\_\+\+PID\+\_\+\+SPS}. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__DCL__API__PID_ga6dee941f8ef29379385b8fcfab541668}{PID\+\_\+\+DEFAULTS}}
+\begin{DoxyCompactList}\small\item\em Defines default values to initialize the \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} structure. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__DCL__API__PID_ga3012ed5810b1f3a1e34b2e9e45b95ae2}{PID\+\_\+\+INT\+\_\+\+DEFAULTS}}
+\begin{DoxyCompactList}\small\item\em Macro for internal default values to initialize \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} Example\+: \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} pid\+\_\+ctrl = \{ .Kp = 1.\+0f, .Ki = 0.\+0f, ... .Umin = -\/1.\+0f, PID\+\_\+\+INT\+\_\+\+DEFAULTS \};. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__DCL__API__PID_ga202c66c1314ce6dd95951098ab1dfbb0}{DCL\+\_\+init\+PID}}()
+\begin{DoxyCompactList}\small\item\em Initialize \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} struct with default parameters Example\+: DCL\+\_\+\+PID\texorpdfstring{$\ast$}{*} pid\+\_\+ctrl = \doxylink{group__DCL__API__PID_ga202c66c1314ce6dd95951098ab1dfbb0}{DCL\+\_\+init\+PID()};. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__DCL__API__PID_ga29abadb10f80a7dbbcec30e41ca7ed8e}{DCL\+\_\+init\+PIDas\+Param}}(kp,  ki,  kd,  kr,  \+\_\+c1,  \+\_\+c2,  umax,  umin)
+\begin{DoxyCompactList}\small\item\em Initialize \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} struct with input controller parameters Example\+: DCL\+\_\+\+PID\texorpdfstring{$\ast$}{*} pid\+\_\+ctrl = DCL\+\_\+init\+PIDas\+Param(1.\+0f,0.\+0f,0.\+0f,1.\+0f,1.\+0f,0.\+0f,1.\+0f,-\/1.\+0f);. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__DCL__API__PID_gaea097422ab0417c343425ee83f773240}{DCL\+\_\+init\+PIDas\+SPS}}(pid\+\_\+ptr,  sps\+\_\+ptr)
+\begin{DoxyCompactList}\small\item\em Initialize \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} struct with SPS parameters Example\+: \doxylink{structDCL__PID__SPS}{DCL\+\_\+\+PID\+\_\+\+SPS} pid\+\_\+sps = \{ .Kp = , .Ki = , ...\}; //initial parameter \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} pid\+\_\+ctrl; \doxylink{group__DCL__API__PI_gabdfc7ee009a2bf5720faa9f258857532}{DCL\+\_\+init\+PIas\+SPS(\&pid\+\_\+ctrl,\&pid\+\_\+sps)};. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}\label{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494} 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+struct \{\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries Kp}\\
+\>\>{\em Proportional gain. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries Ki}\\
+\>\>{\em Integral gain. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries Kd}\\
+\>\>{\em Derivative gain. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries Kr}\\
+\>\>{\em Set point weight, default is 1. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries c1}\\
+\>\>{\em D path filter coefficient 1, default is 1. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries c2}\\
+\>\>{\em D path filter coefficient 2, default is 0. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries Umax}\\
+\>\>{\em Upper saturation limit. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries Umin}\\
+\>\>{\em Lower saturation limit. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries d2}\\
+\>\>{\em D path low-\/pass filter storage (Kd \texorpdfstring{$\ast$}{*} c1) }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries d3}\\
+\>\>{\em D path low-\/pass filter storage (c2) }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries i10}\\
+\>\>{\em I path feedback storage. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries i14}\\
+\>\>{\em Saturation multiplier, ranges between 1\texorpdfstring{$\ast$}{*}lk \texorpdfstring{$\sim$}{\string~} 0, where 0 means fully saturated. }\\
+\>\mbox{\hyperlink{structDCL__PID__SPS}{DCL\_PID\_SPS}} \texorpdfstring{$\ast$}{*} {\bfseries sps}\\
+\>\>{\em updates controller parameter }\\
+\>\mbox{\hyperlink{structDCL__CSS}{DCL\_CSS}} \texorpdfstring{$\ast$}{*} {\bfseries css}\\
+\>\>{\em configuration \& debugging }\\
+\} {\bfseries DCL\_PID}\\
+
+\end{tabbing}\begin{DoxyCompactList}\small\item\em \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} object for storing PID specific parameters. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__PID_gaea131c04c06a8265a80444c9709da872}{DCL\+\_\+reset\+PID}} (\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}pid)
+\begin{DoxyCompactList}\small\item\em Resets PID internal storage data with interrupt protection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__PID_ga648662467e56c4e2f7c6ca16ecaa94fc}{DCL\+\_\+force\+Update\+PID}} (\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}pid)
+\begin{DoxyCompactList}\small\item\em Loads PID tuning parameter from its SPS parameter without interrupt protection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__PID_ga3cf109fa4d2b6fa6e602a20f06978243}{DCL\+\_\+update\+PIDNo\+Check}} (\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}pid)
+\begin{DoxyCompactList}\small\item\em Loads PID tuning parameter from its SPS parameter with interrupt protection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} bool \mbox{\hyperlink{group__DCL__API__PID_ga6d571926485119425ae2909bd00994aa}{DCL\+\_\+update\+PID}} (\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}pid)
+\begin{DoxyCompactList}\small\item\em A conditional update based on the update flag. If the update status is set, the function will update PID parameter from its SPS parameter and clear the status flag on completion. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__PID_ga49a43870de1d985645ebdf4fdc176ee0}{DCL\+\_\+set\+PIDfilter\+BW}} (\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}pid, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} fc)
+\begin{DoxyCompactList}\small\item\em Loads the derivative path filter shadow coefficients. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__PID_gad5fac0f05e22c9b5c985627c9cc12551}{DCL\+\_\+set\+Active\+PIDfilter\+BW}} (\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}pid, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} fc, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} T)
+\begin{DoxyCompactList}\small\item\em Loads the PID derivative path filter active coefficients. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} \mbox{\hyperlink{group__DCL__API__PID_ga6cddab4430742f6b8c18bf7925baa7fa}{DCL\+\_\+get\+PIDfilter\+BW}} (\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}pid)
+\begin{DoxyCompactList}\small\item\em Calculates the active derivative path filter bandwidth in Hz. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__PID_ga91cc8fa55e466b8ed115a12fb3c8d8d8}{DCL\+\_\+load\+Series\+PIDas\+ZPK}} (\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}pid, \mbox{\hyperlink{structDCL__ZPK3}{DCL\+\_\+\+ZPK3}} \texorpdfstring{$\ast$}{*}zpk)
+\begin{DoxyCompactList}\small\item\em Configures a series PID controller parameter in ZPK form. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__PID_ga963a5a26ebc9dd6564497de1008fb035}{DCL\+\_\+load\+Parallel\+PIDas\+ZPK}} (\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}pid, \mbox{\hyperlink{structDCL__ZPK3}{DCL\+\_\+\+ZPK3}} \texorpdfstring{$\ast$}{*}zpk)
+\begin{DoxyCompactList}\small\item\em Configures a parallel PID controller in ZPK form. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga9423e77e1f4d74a5bf8a317ad62eaa6a}{\+\_\+\+DCL\+\_\+\+CRIT\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} \mbox{\hyperlink{group__DCL__API__PID_ga236c6c2ed2e01179dc2e80c9e3ca4a30}{DCL\+\_\+run\+PIDSeries}} (\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}pid, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} rk, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} yk, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} lk)
+\begin{DoxyCompactList}\small\item\em Executes an ideal form PID controller. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga9423e77e1f4d74a5bf8a317ad62eaa6a}{\+\_\+\+DCL\+\_\+\+CRIT\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} \mbox{\hyperlink{group__DCL__API__PID_gae109316e1bc207707b3b6d4970a47717}{DCL\+\_\+run\+PIDParallel}} (\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}pid, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} rk, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} yk, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} lk)
+\begin{DoxyCompactList}\small\item\em Executes a parallel form PID controller. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Contains 32-\/bit PID controller with its related structures and functions 
+
+\doxysubsubsection{Macro Definition Documentation}
+\Hypertarget{group__DCL__API__PID_ga202c66c1314ce6dd95951098ab1dfbb0}\index{DCL PID Controller Functions@{DCL PID Controller Functions}!DCL\_initPID@{DCL\_initPID}}
+\index{DCL\_initPID@{DCL\_initPID}!DCL PID Controller Functions@{DCL PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_initPID}{DCL\_initPID}}
+{\footnotesize\ttfamily \label{group__DCL__API__PID_ga202c66c1314ce6dd95951098ab1dfbb0} 
+\#define DCL\+\_\+init\+PID(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\&(\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\_PID}})\mbox{\hyperlink{group__DCL__API__PID_ga6dee941f8ef29379385b8fcfab541668}{PID\_DEFAULTS}}}
+
+\end{DoxyCode}
+
+
+Initialize \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} struct with default parameters Example\+: DCL\+\_\+\+PID\texorpdfstring{$\ast$}{*} pid\+\_\+ctrl = \doxylink{group__DCL__API__PID_ga202c66c1314ce6dd95951098ab1dfbb0}{DCL\+\_\+init\+PID()};. 
+
+\begin{DoxyReturn}{Returns}
+A DCL\+\_\+\+PID\texorpdfstring{$\ast$}{*} pointer 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__PID_ga29abadb10f80a7dbbcec30e41ca7ed8e}\index{DCL PID Controller Functions@{DCL PID Controller Functions}!DCL\_initPIDasParam@{DCL\_initPIDasParam}}
+\index{DCL\_initPIDasParam@{DCL\_initPIDasParam}!DCL PID Controller Functions@{DCL PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_initPIDasParam}{DCL\_initPIDasParam}}
+{\footnotesize\ttfamily \label{group__DCL__API__PID_ga29abadb10f80a7dbbcec30e41ca7ed8e} 
+\#define DCL\+\_\+init\+PIDas\+Param(\begin{DoxyParamCaption}\item[{}]{kp}{, }\item[{}]{ki}{, }\item[{}]{kd}{, }\item[{}]{kr}{, }\item[{}]{\+\_\+c1}{, }\item[{}]{\+\_\+c2}{, }\item[{}]{umax}{, }\item[{}]{umin}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \&(\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\_PID}})\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ .Kp\ =\ kp,\ .Ki\ =\ ki,\ .Kd\ =\ kd,\ .Kr\ =\ kr,\ .c1\ =\ \_c1,\ .c2\ =\ \_c2,\ .Umax\ =\ umax,\ .Umin\ =\ umin,\ \mbox{\hyperlink{group__DCL__API__PID_ga3012ed5810b1f3a1e34b2e9e45b95ae2}{PID\_INT\_DEFAULTS}}\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+Initialize \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} struct with input controller parameters Example\+: DCL\+\_\+\+PID\texorpdfstring{$\ast$}{*} pid\+\_\+ctrl = DCL\+\_\+init\+PIDas\+Param(1.\+0f,0.\+0f,0.\+0f,1.\+0f,1.\+0f,0.\+0f,1.\+0f,-\/1.\+0f);. 
+
+\begin{DoxyNote}{Note}
+Note\+: input parameter needs to be in the same order as listed in PID\+\_\+\+SPS struct
+\end{DoxyNote}
+\begin{DoxyReturn}{Returns}
+A DCL\+\_\+\+PID\texorpdfstring{$\ast$}{*} pointer 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__PID_gaea097422ab0417c343425ee83f773240}\index{DCL PID Controller Functions@{DCL PID Controller Functions}!DCL\_initPIDasSPS@{DCL\_initPIDasSPS}}
+\index{DCL\_initPIDasSPS@{DCL\_initPIDasSPS}!DCL PID Controller Functions@{DCL PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_initPIDasSPS}{DCL\_initPIDasSPS}}
+{\footnotesize\ttfamily \label{group__DCL__API__PID_gaea097422ab0417c343425ee83f773240} 
+\#define DCL\+\_\+init\+PIDas\+SPS(\begin{DoxyParamCaption}\item[{}]{pid\+\_\+ptr}{, }\item[{}]{sps\+\_\+ptr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ (\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\_PID}}\ \ \ \ \ *new\_pid\ =\ (pid\_ptr)\ ?\ pid\_ptr\ :\ \mbox{\hyperlink{group__DCL__API__PID_ga202c66c1314ce6dd95951098ab1dfbb0}{DCL\_initPID}}();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \mbox{\hyperlink{structDCL__PID__SPS}{DCL\_PID\_SPS}}\ *new\_sps\ =\ (sps\_ptr)\ ?\ sps\_ptr\ :\ \&(\mbox{\hyperlink{structDCL__PID__SPS}{DCL\_PID\_SPS}})\mbox{\hyperlink{group__DCL__API__PID_ga3d233feff1f5f69c3749e8d5afc75d52}{PID\_SPS\_DEFAULTS}};\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ if\ (sps\_ptr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ *new\_pid\ =\ (\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\_PID}})\{(new\_sps)-\/>Kp,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (new\_sps)-\/>Ki,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (new\_sps)-\/>Kd,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (new\_sps)-\/>Kr,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (new\_sps)-\/>c1,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (new\_sps)-\/>c2,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (new\_sps)-\/>Umax,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (new\_sps)-\/>Umin,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (\mbox{\hyperlink{structDCL__PID__SPS}{DCL\_PID\_SPS}}\ *)new\_sps,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&(\mbox{\hyperlink{structDCL__CSS}{DCL\_CSS}})\mbox{\hyperlink{group__DCL__API__CSS_ga8cc8e449a418e8de122e088efce42306}{DCL\_CSS\_DEFAULTS}}\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ new\_pid;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \})}
+
+\end{DoxyCode}
+
+
+Initialize \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} struct with SPS parameters Example\+: \doxylink{structDCL__PID__SPS}{DCL\+\_\+\+PID\+\_\+\+SPS} pid\+\_\+sps = \{ .Kp = , .Ki = , ...\}; //initial parameter \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} pid\+\_\+ctrl; \doxylink{group__DCL__API__PI_gabdfc7ee009a2bf5720faa9f258857532}{DCL\+\_\+init\+PIas\+SPS(\&pid\+\_\+ctrl,\&pid\+\_\+sps)};. 
+
+\begin{DoxyNote}{Note}
+Note\+: The newly declared \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} structure will use the SPS input parameter as its attribute for sps.
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid\+\_\+ptr} & DCL\+\_\+\+PID\texorpdfstring{$\ast$}{*} pointer that needs to be initialized \\
+\hline
+\mbox{\texttt{ in}}  & {\em sps\+\_\+ptr} & DCL\+\_\+\+PID\+\_\+\+SPS\texorpdfstring{$\ast$}{*} pointer with assigned parameters \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Returns DCL\+\_\+\+PID\texorpdfstring{$\ast$}{*} with set sps parameters, default parameter will be used if sps\+\_\+ptr is not specified 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__PID_ga6dee941f8ef29379385b8fcfab541668}\index{DCL PID Controller Functions@{DCL PID Controller Functions}!PID\_DEFAULTS@{PID\_DEFAULTS}}
+\index{PID\_DEFAULTS@{PID\_DEFAULTS}!DCL PID Controller Functions@{DCL PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{PID\_DEFAULTS}{PID\_DEFAULTS}}
+{\footnotesize\ttfamily \label{group__DCL__API__PID_ga6dee941f8ef29379385b8fcfab541668} 
+\#define PID\+\_\+\+DEFAULTS}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \{1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ -\/1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \&(\mbox{\hyperlink{structDCL__PID__SPS}{DCL\_PID\_SPS}})\mbox{\hyperlink{group__DCL__API__PID_ga3d233feff1f5f69c3749e8d5afc75d52}{PID\_SPS\_DEFAULTS}},\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \&(\mbox{\hyperlink{structDCL__CSS}{DCL\_CSS}})\mbox{\hyperlink{group__DCL__API__CSS_ga8cc8e449a418e8de122e088efce42306}{DCL\_CSS\_DEFAULTS}}\}}
+
+\end{DoxyCode}
+
+
+Defines default values to initialize the \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} structure. 
+
+\Hypertarget{group__DCL__API__PID_ga3012ed5810b1f3a1e34b2e9e45b95ae2}\index{DCL PID Controller Functions@{DCL PID Controller Functions}!PID\_INT\_DEFAULTS@{PID\_INT\_DEFAULTS}}
+\index{PID\_INT\_DEFAULTS@{PID\_INT\_DEFAULTS}!DCL PID Controller Functions@{DCL PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{PID\_INT\_DEFAULTS}{PID\_INT\_DEFAULTS}}
+{\footnotesize\ttfamily \label{group__DCL__API__PID_ga3012ed5810b1f3a1e34b2e9e45b95ae2} 
+\#define PID\+\_\+\+INT\+\_\+\+DEFAULTS}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ .d2\ =\ 0.0f,\ .d3\ =\ 0.0f,\ .i10\ =\ 0.0f,\ .i14\ =\ 1.0f,\ .sps\ =\ \&(\mbox{\hyperlink{structDCL__PID__SPS}{DCL\_PID\_SPS}})\mbox{\hyperlink{group__DCL__API__PID_ga3d233feff1f5f69c3749e8d5afc75d52}{PID\_SPS\_DEFAULTS}},\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ .css\ =\ \&(\mbox{\hyperlink{structDCL__CSS}{DCL\_CSS}})\mbox{\hyperlink{group__DCL__API__CSS_ga8cc8e449a418e8de122e088efce42306}{DCL\_CSS\_DEFAULTS}}}
+
+\end{DoxyCode}
+
+
+Macro for internal default values to initialize \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} Example\+: \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} pid\+\_\+ctrl = \{ .Kp = 1.\+0f, .Ki = 0.\+0f, ... .Umin = -\/1.\+0f, PID\+\_\+\+INT\+\_\+\+DEFAULTS \};. 
+
+
+
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__DCL__API__PID_ga648662467e56c4e2f7c6ca16ecaa94fc}\index{DCL PID Controller Functions@{DCL PID Controller Functions}!DCL\_forceUpdatePID@{DCL\_forceUpdatePID}}
+\index{DCL\_forceUpdatePID@{DCL\_forceUpdatePID}!DCL PID Controller Functions@{DCL PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_forceUpdatePID()}{DCL\_forceUpdatePID()}}
+{\footnotesize\ttfamily \label{group__DCL__API__PID_ga648662467e56c4e2f7c6ca16ecaa94fc} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+force\+Update\+PID (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}}]{pid}{}\end{DoxyParamCaption})}
+
+
+
+Loads PID tuning parameter from its SPS parameter without interrupt protection. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the active \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} controller structure \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__PID_ga6cddab4430742f6b8c18bf7925baa7fa}\index{DCL PID Controller Functions@{DCL PID Controller Functions}!DCL\_getPIDfilterBW@{DCL\_getPIDfilterBW}}
+\index{DCL\_getPIDfilterBW@{DCL\_getPIDfilterBW}!DCL PID Controller Functions@{DCL PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_getPIDfilterBW()}{DCL\_getPIDfilterBW()}}
+{\footnotesize\ttfamily \label{group__DCL__API__PID_ga6cddab4430742f6b8c18bf7925baa7fa} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} DCL\+\_\+get\+PIDfilter\+BW (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}}]{pid}{}\end{DoxyParamCaption})}
+
+
+
+Calculates the active derivative path filter bandwidth in Hz. 
+
+\begin{DoxyNote}{Note}
+Note\+: Sampling period pid-\/\texorpdfstring{$>$}{>}css-\/\texorpdfstring{$>$}{>}T are used in the calculation.
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} structure \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The filter bandwidth in Hz 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__PID_ga963a5a26ebc9dd6564497de1008fb035}\index{DCL PID Controller Functions@{DCL PID Controller Functions}!DCL\_loadParallelPIDasZPK@{DCL\_loadParallelPIDasZPK}}
+\index{DCL\_loadParallelPIDasZPK@{DCL\_loadParallelPIDasZPK}!DCL PID Controller Functions@{DCL PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_loadParallelPIDasZPK()}{DCL\_loadParallelPIDasZPK()}}
+{\footnotesize\ttfamily \label{group__DCL__API__PID_ga963a5a26ebc9dd6564497de1008fb035} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+load\+Parallel\+PIDas\+ZPK (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}}]{pid}{, }\item[{\mbox{\hyperlink{structDCL__ZPK3}{DCL\+\_\+\+ZPK3}} \texorpdfstring{$\ast$}{*}}]{zpk}{}\end{DoxyParamCaption})}
+
+
+
+Configures a parallel PID controller in ZPK form. 
+
+\begin{DoxyNote}{Note}
+Note\+: Sampling period pid-\/\texorpdfstring{$>$}{>}css-\/\texorpdfstring{$>$}{>}T are used in the calculation. Parameters take effect after call to \doxylink{group__DCL__API__PID_ga6d571926485119425ae2909bd00994aa}{DCL\+\_\+update\+PID()}. Only z1, z2 \& p2 considered, p1 = 0 assumed.
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the active \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} controller structure \\
+\hline
+\mbox{\texttt{ in}}  & {\em zpk} & Pointer to the \doxylink{structDCL__ZPK3}{DCL\+\_\+\+ZPK3} structure \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__PID_ga91cc8fa55e466b8ed115a12fb3c8d8d8}\index{DCL PID Controller Functions@{DCL PID Controller Functions}!DCL\_loadSeriesPIDasZPK@{DCL\_loadSeriesPIDasZPK}}
+\index{DCL\_loadSeriesPIDasZPK@{DCL\_loadSeriesPIDasZPK}!DCL PID Controller Functions@{DCL PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_loadSeriesPIDasZPK()}{DCL\_loadSeriesPIDasZPK()}}
+{\footnotesize\ttfamily \label{group__DCL__API__PID_ga91cc8fa55e466b8ed115a12fb3c8d8d8} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+load\+Series\+PIDas\+ZPK (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}}]{pid}{, }\item[{\mbox{\hyperlink{structDCL__ZPK3}{DCL\+\_\+\+ZPK3}} \texorpdfstring{$\ast$}{*}}]{zpk}{}\end{DoxyParamCaption})}
+
+
+
+Configures a series PID controller parameter in ZPK form. 
+
+\begin{DoxyNote}{Note}
+Note\+: Sampling period pid-\/\texorpdfstring{$>$}{>}css-\/\texorpdfstring{$>$}{>}T are used in the calculation. Parameters take effect after call to \doxylink{group__DCL__API__PID_ga6d571926485119425ae2909bd00994aa}{DCL\+\_\+update\+PID()}. Only z1, z2 \& p2 considered, p1 = 0 assumed.
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the active \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} controller structure \\
+\hline
+\mbox{\texttt{ in}}  & {\em zpk} & Pointer to the \doxylink{structDCL__ZPK3}{DCL\+\_\+\+ZPK3} structure \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__PID_gaea131c04c06a8265a80444c9709da872}\index{DCL PID Controller Functions@{DCL PID Controller Functions}!DCL\_resetPID@{DCL\_resetPID}}
+\index{DCL\_resetPID@{DCL\_resetPID}!DCL PID Controller Functions@{DCL PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_resetPID()}{DCL\_resetPID()}}
+{\footnotesize\ttfamily \label{group__DCL__API__PID_gaea131c04c06a8265a80444c9709da872} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+reset\+PID (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}}]{pid}{}\end{DoxyParamCaption})}
+
+
+
+Resets PID internal storage data with interrupt protection. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} structure \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__PID_gae109316e1bc207707b3b6d4970a47717}\index{DCL PID Controller Functions@{DCL PID Controller Functions}!DCL\_runPIDParallel@{DCL\_runPIDParallel}}
+\index{DCL\_runPIDParallel@{DCL\_runPIDParallel}!DCL PID Controller Functions@{DCL PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_runPIDParallel()}{DCL\_runPIDParallel()}}
+{\footnotesize\ttfamily \label{group__DCL__API__PID_gae109316e1bc207707b3b6d4970a47717} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga9423e77e1f4d74a5bf8a317ad62eaa6a}{\+\_\+\+DCL\+\_\+\+CRIT\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} DCL\+\_\+run\+PIDParallel (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}}]{pid}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{rk}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{yk}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{lk}{}\end{DoxyParamCaption})}
+
+
+
+Executes a parallel form PID controller. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} structure \\
+\hline
+\mbox{\texttt{ in}}  & {\em rk} & The controller set-\/point reference \\
+\hline
+\mbox{\texttt{ in}}  & {\em yk} & The measured feedback value \\
+\hline
+\mbox{\texttt{ in}}  & {\em lk} & External output clamp flag \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The control effort 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__PID_ga236c6c2ed2e01179dc2e80c9e3ca4a30}\index{DCL PID Controller Functions@{DCL PID Controller Functions}!DCL\_runPIDSeries@{DCL\_runPIDSeries}}
+\index{DCL\_runPIDSeries@{DCL\_runPIDSeries}!DCL PID Controller Functions@{DCL PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_runPIDSeries()}{DCL\_runPIDSeries()}}
+{\footnotesize\ttfamily \label{group__DCL__API__PID_ga236c6c2ed2e01179dc2e80c9e3ca4a30} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga9423e77e1f4d74a5bf8a317ad62eaa6a}{\+\_\+\+DCL\+\_\+\+CRIT\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} DCL\+\_\+run\+PIDSeries (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}}]{pid}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{rk}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{yk}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{lk}{}\end{DoxyParamCaption})}
+
+
+
+Executes an ideal form PID controller. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} structure \\
+\hline
+\mbox{\texttt{ in}}  & {\em rk} & The controller set-\/point reference \\
+\hline
+\mbox{\texttt{ in}}  & {\em yk} & The measured feedback value \\
+\hline
+\mbox{\texttt{ in}}  & {\em lk} & External output clamp flag \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The control effort 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__PID_gad5fac0f05e22c9b5c985627c9cc12551}\index{DCL PID Controller Functions@{DCL PID Controller Functions}!DCL\_setActivePIDfilterBW@{DCL\_setActivePIDfilterBW}}
+\index{DCL\_setActivePIDfilterBW@{DCL\_setActivePIDfilterBW}!DCL PID Controller Functions@{DCL PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_setActivePIDfilterBW()}{DCL\_setActivePIDfilterBW()}}
+{\footnotesize\ttfamily \label{group__DCL__API__PID_gad5fac0f05e22c9b5c985627c9cc12551} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+set\+Active\+PIDfilter\+BW (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}}]{pid}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{fc}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{T}{}\end{DoxyParamCaption})}
+
+
+
+Loads the PID derivative path filter active coefficients. 
+
+\begin{DoxyNote}{Note}
+Note\+: Sampling period pid-\/\texorpdfstring{$>$}{>}css-\/\texorpdfstring{$>$}{>}T are used in the calculation. New coefficients take effect immediately. SPS \& CSS contents are unaffected.
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} structure \\
+\hline
+\mbox{\texttt{ in}}  & {\em fc} & The desired filter bandwidth in Hz \\
+\hline
+\mbox{\texttt{ in}}  & {\em T} & The controller update rate in seconds \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__PID_ga49a43870de1d985645ebdf4fdc176ee0}\index{DCL PID Controller Functions@{DCL PID Controller Functions}!DCL\_setPIDfilterBW@{DCL\_setPIDfilterBW}}
+\index{DCL\_setPIDfilterBW@{DCL\_setPIDfilterBW}!DCL PID Controller Functions@{DCL PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_setPIDfilterBW()}{DCL\_setPIDfilterBW()}}
+{\footnotesize\ttfamily \label{group__DCL__API__PID_ga49a43870de1d985645ebdf4fdc176ee0} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+set\+PIDfilter\+BW (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}}]{pid}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{fc}{}\end{DoxyParamCaption})}
+
+
+
+Loads the derivative path filter shadow coefficients. 
+
+\begin{DoxyNote}{Note}
+Note\+: Sampling period pid-\/\texorpdfstring{$>$}{>}css-\/\texorpdfstring{$>$}{>}T are used in the calculation. New coefficients take effect when \doxylink{group__DCL__API__PID_ga6d571926485119425ae2909bd00994aa}{DCL\+\_\+update\+PID()} is called.
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} structure \\
+\hline
+\mbox{\texttt{ in}}  & {\em fc} & The desired filter bandwidth in Hz \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__PID_ga6d571926485119425ae2909bd00994aa}\index{DCL PID Controller Functions@{DCL PID Controller Functions}!DCL\_updatePID@{DCL\_updatePID}}
+\index{DCL\_updatePID@{DCL\_updatePID}!DCL PID Controller Functions@{DCL PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_updatePID()}{DCL\_updatePID()}}
+{\footnotesize\ttfamily \label{group__DCL__API__PID_ga6d571926485119425ae2909bd00994aa} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} bool DCL\+\_\+update\+PID (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}}]{pid}{}\end{DoxyParamCaption})}
+
+
+
+A conditional update based on the update flag. If the update status is set, the function will update PID parameter from its SPS parameter and clear the status flag on completion. 
+
+\begin{DoxyNote}{Note}
+Note\+: Use \doxylink{group__DCL__API__CSS_ga967fb129e49b997769198570cc430744}{DCL\+\_\+set\+Update\+Status(pid)} to set the update status.
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} controller structure \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\textquotesingle{}true\textquotesingle{} if an update is applied, otherwise \textquotesingle{}false\textquotesingle{} 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__PID_ga3cf109fa4d2b6fa6e602a20f06978243}\index{DCL PID Controller Functions@{DCL PID Controller Functions}!DCL\_updatePIDNoCheck@{DCL\_updatePIDNoCheck}}
+\index{DCL\_updatePIDNoCheck@{DCL\_updatePIDNoCheck}!DCL PID Controller Functions@{DCL PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_updatePIDNoCheck()}{DCL\_updatePIDNoCheck()}}
+{\footnotesize\ttfamily \label{group__DCL__API__PID_ga3cf109fa4d2b6fa6e602a20f06978243} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+update\+PIDNo\+Check (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID}} \texorpdfstring{$\ast$}{*}}]{pid}{}\end{DoxyParamCaption})}
+
+
+
+Loads PID tuning parameter from its SPS parameter with interrupt protection. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the active \doxylink{group__DCL__API__PID_ga6cd37542bfa5caa1e4245e6fc9731494}{DCL\+\_\+\+PID} controller structure \\
+\hline
+\end{DoxyParams}

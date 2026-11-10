@@ -1,0 +1,163 @@
+# EtherCAT How-To Procedures
+
+(EXTERNAL_CONNECTIONS)=
+
+## Example External Connections
+
+| Example | External Connections |
+|---|---|
+| {ref}`PDI Test Example <PDI_TEST_EXAMPLE>` | Type C USB connection between launchpad and computer Ethernet cable connected to launchpad RJ45 Port 0 and to computer |
+| {ref}`ECHOBACK SOLUTION EXAMPLE <ECHOBACK_SOLUTION_EXAMPLE>` | Type C USB connection between launchpad and computer Ethernet cable connected to launchpad RJ45 Port 0 and to computer |
+| {ref}`DC ECHOBACK SOLUTION EXAMPLE <DC_ECHOBACK_EXAMPLE>` | Type C USB connection between launchpad , computer Ethernet cable connected to first launchpad RJ45 Port 0 and to computer, Ethernet cable connected from Port 1 of first launchpad to port 0 of second launchpad |
+| {ref}`CiA402 SOLUTION EXAMPLE <CIA402_SOLUTION_EXAMPLE>` | Type C USB connection between launchpad and computer Ethernet cable connected to launchpad RJ45 Port 0 and to computer |
+| {ref}`CiA402 SOLUTION FreeRTOS EXAMPLE <CIA402_SOLUTION_FREERTOS_EXAMPLE>` | Type C USB connection between launchpad and computer Ethernet cable connected to launchpad RJ45 Port 0 and to computer |
+
+(TWINCAT_SETUP)=
+
+## Setup TwinCAT
+
+1. **Optional:** Install Microsoft Visual Studio. This isn’t required since TwinCAT will install a Visual Studio shell
+   if no Visual Studio installation is found.
+   - Download and install [Microsoft Visual Studio](https://visualstudio.microsoft.com/)
+   - TwinCAT supports integration into Visual Studio 2010/2012/2013/2015/2017
+2. Download and install `TwinCAT 3 download | eXtended Automation Engineering (XAE)` from the [Beckhoff](https://www.beckhoff.com/en-en/support/download-finder/search-result/?c-1=26782567)
+3. Once installation is complete, verify that the TwinCAT Runtime is active
+   - Check that the TwinCAT Config Mode icon is shown in the Windows notification panel. Right click on this icon and
+     select Tools->TwinCAT Switch Runtime. From the TcSwitchRuntime window, verify that it is active. When active, it
+     will only provide the option to Deactivate. Don’t Deactivate!
+   - If the icon isn’t present, then locate the TwinCAT Runtime executable from the file system. (Default installation
+     location is typically: C:/TwinCAT/TcSwitchRuntime)
+
+   ```{figure} ./images/twincat_xae_icon.jpg
+   :width: 30%
+
+   TwinCAT Config Mode Icon
+   ```
+
+   ```{figure} ./images/tcswitchruntime.jpg
+   :width: 50%
+
+   TcSwitchRuntime Window Activated
+   ```
+
+4. Start up Visual Studio with TwinCAT using one of the following methods:
+   - Recommended: Right click the TwinCAT Config Mode icon from the Windows notification panel and select TwinCAT XAE
+   - Use installed desktop icon: TwinCAT XAE
+   - Use installed Start Menu icon under Beckhoff folder: TwinCAT XAE
+5. Once Visual Studio running, verify that the main toolbar has options TwinCAT and PLC shown. If these aren’t
+   present, then the TwinCAT Switch Runtime isn’t active.
+6. Within Visual Studio, create a new EtherCAT project. Select File -> New -> Project and under templates select
+   TwinCAT Projects then TwinCAT XAE Project (XML format). Fill in a name and click OK.
+7. Now that the project is created, verify that a realtime Ethernet adapter is installed.
+   - In Visual Studio, select the TwinCAT menu from the main toolbar and select Show Realtime Ethernet Compatible
+     Devices.
+   - In the popup window, under Installed and ready to use devices(realtime capable) category, if no connections are
+     shown, select one from the list of Compatible devices and click Install.
+8. TwinCAT setup is complete.
+
+(TWINCAT_SCAN)=
+
+## Scanning for EtherCAT SubDevices via TwinCAT
+
+1. Open the TwinCAT project created via {ref}`Setup TwinCAT <TWINCAT_SETUP>`.
+2. Verify that the launchpad is running the PDI_TEST example code and that the development computer (running TwinCAT) is
+   connected via an Ethernet cable to the port 0 connection on the launchpad.
+   - Port 0 is the top Ethernet port on the side of the launchpad with two Ethernet connections.
+3. In Visual Studio on the left side solution explorer, expand the Project, then expand I/O
+4. Right click on Devices and select Scan
+   - A dialog will popup stating that Not all types of devices can be found automatically. Click OK.
+5. Once scanning is complete, a popup window will appear. The following options may appear:
+   - A popup stating that 1 new I/O devices found where the device is Device 2 (EtherCAT Automation Protocol). This or
+     any other device numbers besides Device 1 is correct, click OK.
+   - A popup stating that no devices have been found or stating that 1 new I/O devices found where the device is
+     Device 1 (EtherCAT Automation Protocol). This means some setup is incorrect. Verify that the example is running
+     on the device (or at least has gone through the GPIO setup and reset of the EtherCAT IP).
+6. After clicking OK, another popup will ask to Scan for boxes. Click Yes.
+7. After clicking YES, another popup will ask to Activate Free Run. Click Yes.
+8. In the solution explorer on the left, under devices you should see Device 2 (EtherCAT). Under that, there will be a
+   Box #. This Box is the launchpad ESC.
+
+   ```{figure} ./images/twincat_devices.jpg
+   :width: 50%
+
+   TwinCAT Solution Explorer
+   ```
+
+   - The EtherCAT MainDevice communication is now setup with the SubordinateDevice device.
+
+(PROGRAM_EEPROM)=
+
+## Program launchpad EEPROM
+
+Verify first that TwinCAT has discovered the ESC.
+
+1. In the Visual Studio solution explorer, double click on Box # under Device 2 (EtherCAT).
+2. The TwinCAT project window should be open to the right of the solution explorer and have some tabs such as General,
+   EtherCAT, etc
+3. Select the EtherCAT tab and then click on Advanced Settings
+4. In the new window, expand the ESC Access menu, then expand the E2PROM menu. Click on Smart View
+5. If running a PDI TEST test Example, follow these steps to begin programming the EEPROM. Otherwise,
+   skip to the next step.
+   - Click on Write E2PROM and select Browse. Browse to `mcu_sdk\solutions\networking\ethercat\eeprom`
+     and select am13e232x_pdi_test_app.bin. Click OK.
+
+   ```{note}
+   These BIN files only program the required first 15 bytes of EEPROM and should only be used with the PDI TEST example.
+   ```
+
+6. If running an Echoback example, follow these steps to begin programming the EEPROM.
+   - Click on Write E2PROM and expand the Texas Instruments Incorporated menu within the Available EEPROM Descriptions
+     window.
+   - Expand TI AM13x SubordinateDevices and select AM13232x  EtherCAT Subordinate Click OK.
+7. Visual Studio will indicate that the EEPROM is being programmed. When it completes, if the Smart View doesn’t
+   automatically update with the new contents, you can select Read E2PROM to read back the newly programmed values.
+8. The Product Code for CPU1 is 0x10003201
+
+   ```{figure} ./images/twincat_eeprom.png
+   :width: 50%
+
+   TwinCAT EEPROM Window
+   ```
+
+(TWINCAT_MEM_WINDOW)=
+
+## Use TwinCAT Memory Window
+
+Verify first that TwinCAT has discovered the ESC.
+
+1. In the Visual Studio solution explorer, double click on Box #.
+2. The TwinCAT project window should be open and have some tabs such as General, EtherCAT, etc
+3. Select the EtherCAT tab and then click on Advanced Settings
+4. In the new window, expand the ESC Access menu, then select Memory. This is the connected ESC memory.
+
+   ```{figure} ./images/twincat_memory_window.jpg
+   :width: 50%
+
+   TwinCAT Memory Window
+   ```
+
+5. Adjust the Start Offset and Length as necessary to view the ESC registers or RAM. Note that these are byte offsets.
+   - ESC registers are 0x0 to 0xFFF
+   - ESC RAM is 0x1000 to 0x4FFF
+6. You can select Reload once the offsets are changed or if the ESC is changing memory that needs to be reflected here
+   on the MainDevice side.
+7. Additionally, the memory values can be manipulated through this window and can be applied once the Write button is
+   selected. Such changes can be confirmed by viewing the same memory through the CCS memory browser.
+
+(SSC_GENERATION)=
+
+## Generate SubordinateDevice Stack Code
+
+These are steps to generate SubordinateDevice stack code without an application.
+
+1. Install the SSC tool V5.13
+   - Download from [ETG SSC ET9300](https://www.ethercat.org/memberarea/stack_code.aspx)
+2. Open the SSC tool and a New Project dialog box will open. Select Import and locate the am13e232_ssc_config.xml
+   present in `mcu_sdk\solutions\networking\ethercat\ssc_configuration`. Then click Open. SSC configuration xml file
+   is not required for pdi_test example.
+3. Use the Custom drop-down menu to select the corresponding project.
+4. Click Yes when the pop up window asks about requiring external files to proceed.
+5. Save the SSC project.
+6. Within SSC tool, go to Project -> Create new SubordinateDevice Files
+   - You can leave both source and ESI directory paths as default
+   - Click Start and then OK.

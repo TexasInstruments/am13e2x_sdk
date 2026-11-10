@@ -1,0 +1,183 @@
+# Feature Extraction API
+
+**Module:** **[AI libraries](group__AI.md)**
+
+
+
+## Structures
+
+|                | Name           |
+| -------------- | -------------- |
+| struct | **[feature_extraction](structfeature__extraction.md)** <br>Feature extraction context structure.  |
+
+## Types
+
+|                | Name           |
+| -------------- | -------------- |
+| typedef float | **[model_input_t](group__AI__FE.md#typedef-model-input-t)** <br>Model Input.  |
+| typedef float | **[model_output_t](group__AI__FE.md#typedef-model-output-t)** <br>Model Output.  |
+| typedef [feature_extraction](structfeature__extraction.md) * | **[feature_extraction_handle](group__AI__FE.md#typedef-feature-extraction-handle)** <br>Feature extraction handle, pointer to [feature_extraction](structfeature__extraction.md).  |
+
+## Functions
+
+|                | Name           |
+| -------------- | -------------- |
+| void | **[FE_allocFeatureExtract](group__AI__FE.md#function-fe-allocfeatureextract)**([feature_extraction_handle](group__AI__FE.md#typedef-feature-extraction-handle) fe)<br>Calculates required memory allocation for feature extraction.  |
+| void | **[FE_initFeatureExtract](group__AI__FE.md#function-fe-initfeatureextract)**([feature_extraction_handle](group__AI__FE.md#typedef-feature-extraction-handle) fe)<br>Initializes feature extraction state and buffers.  |
+| void | **[FE_runFeatureExtract](group__AI__FE.md#function-fe-runfeatureextract)**([feature_extraction_handle](group__AI__FE.md#typedef-feature-extraction-handle) fe)<br>Main feature extraction processing function.  |
+| int | **[FE_compareModelInput](group__AI__FE.md#function-fe-comparemodelinput)**([model_input_t](group__AI__FE.md#typedef-model-input-t) * expected_array, [model_input_t](group__AI__FE.md#typedef-model-input-t) * obtained_array)<br>Compares feature extraction buffers.  |
+| int | **[FE_compareModelOutput](group__AI__FE.md#function-fe-comparemodeloutput)**([model_output_t](group__AI__FE.md#typedef-model-output-t) * expected_array, [model_output_t](group__AI__FE.md#typedef-model-output-t) * obtained_array)<br>Compares nn model buffers.  |
+
+## Types Documentation
+
+### typedef model_input_t
+
+```
+typedef float model_input_t;
+```
+
+Model Input. 
+
+Model Input type 
+
+
+### typedef model_output_t
+
+```
+typedef float model_output_t;
+```
+
+Model Output. 
+
+Model Output type 
+
+
+### typedef feature_extraction_handle
+
+```
+typedef feature_extraction* feature_extraction_handle;
+```
+
+Feature extraction handle, pointer to [feature_extraction](structfeature__extraction.md). 
+
+
+## Functions Documentation
+
+### function FE_allocFeatureExtract
+
+```
+void FE_allocFeatureExtract(
+    feature_extraction_handle fe
+)
+```
+
+Calculates required memory allocation for feature extraction. 
+
+**Parameters**: 
+
+  * **fe** Feature extraction handle
+
+
+
+Sets the required memory size for feature extraction operations Size is calculated as 2x frame size in float precision 
+
+
+### function FE_initFeatureExtract
+
+```
+void FE_initFeatureExtract(
+    feature_extraction_handle fe
+)
+```
+
+Initializes feature extraction state and buffers. 
+
+**Parameters**: 
+
+  * **fe** Feature extraction handle
+
+
+
+Initializes history buffer and output buffer for feature extraction Handles both normalized and quantized output modes Processes each channel separately for multi-channel data 
+
+
+### function FE_runFeatureExtract
+
+```
+void FE_runFeatureExtract(
+    feature_extraction_handle fe
+)
+```
+
+Main feature extraction processing function. 
+
+**Parameters**: 
+
+  * **fe** Feature extraction handle containing all buffers and state
+
+
+
+Performs complete feature extraction pipeline including:
+
+* Raw signal processing (optional mean removal)
+* Windowing (optional)
+* FFT computation (optional)
+* FFT normalization (optional)
+* DC removal (optional)
+* Frequency binning (optional)
+* Log scaling (optional)
+* Frame concatenation (optional)
+* Batch normalization or direct copy (based on configuration)
+
+Processes each channel independently and supports both normalized float output and quantized int8_t output modes 
+
+
+### function FE_compareModelInput
+
+```
+int FE_compareModelInput(
+    model_input_t * expected_array,
+    model_input_t * obtained_array
+)
+```
+
+Compares feature extraction buffers. 
+
+**Parameters**: 
+
+  * **expected_array** Expected output from feature extraction 
+  * **obtained_array** Obtained output from feature extraction
+
+
+**Return**: number of mismatches in two array 
+
+
+Takes the difference of the two arrays and returns the number of elements that were not matched.
+
+
+### function FE_compareModelOutput
+
+```
+int FE_compareModelOutput(
+    model_output_t * expected_array,
+    model_output_t * obtained_array
+)
+```
+
+Compares nn model buffers. 
+
+**Parameters**: 
+
+  * **expected_array** Expected output from nn model 
+  * **obtained_array** Obtained output from nn model
+
+
+**Return**: number of mismatches in two array 
+
+
+Takes the difference of the two arrays and returns the number of elements that were not matched.
+
+
+
+
+

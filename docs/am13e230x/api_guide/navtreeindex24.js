@@ -1,12 +1,5 @@
 var NAVTREEINDEX24 =
 {
-"structDL__ADC__CoreConfig.html#a8cb8b63f53741f7f3497ea58fde7aa93":[2,3,0,0,1],
-"structDL__ADC__CoreConfig.html#ac86c31a458b304cbb27b673ded3f4db3":[2,3,0,0,0],
-"structDL__ADC__IntConfig.html":[2,3,0,6],
-"structDL__ADC__IntConfig.html#a2127a1d5e62eaa9b3eb797905e9fab94":[2,3,0,6,0],
-"structDL__ADC__IntConfig.html#a7d2396e8416c7f220e0d0a8111f6b4fe":[2,3,0,6,3],
-"structDL__ADC__IntConfig.html#aaa1c41c02530575b22c7c4f3b7231ec1":[2,3,0,6,2],
-"structDL__ADC__IntConfig.html#ad3e6349b97f4651043a234b1ffb31c4b":[2,3,0,6,1],
 "structDL__ADC__IntNConfig.html":[2,3,0,5],
 "structDL__ADC__IntNConfig.html#a76e74eb4ac52dcba2d974c19f48fa5ce":[2,3,0,5,2],
 "structDL__ADC__IntNConfig.html#a832e0fcb41cf1f8b682e5690c7da8ce8":[2,3,0,5,1],
@@ -249,5 +242,12 @@ var NAVTREEINDEX24 =
 "structDL__MCAN__ECCAggrRevisionId.html":[2,3,17,17],
 "structDL__MCAN__ECCAggrRevisionId.html#a196c251e6a01ae730e1aaf8a1e87aa40":[2,3,17,17,3],
 "structDL__MCAN__ECCAggrRevisionId.html#a2f849f555a8e0814205339b607f64a35":[2,3,17,17,0],
-"structDL__MCAN__ECCAggrRevisionId.html#a6d7e3362f9f07d21e73f62a29b27be57":[2,3,17,17,2]
+"structDL__MCAN__ECCAggrRevisionId.html#a6d7e3362f9f07d21e73f62a29b27be57":[2,3,17,17,2],
+"structDL__MCAN__ECCAggrRevisionId.html#ad0237f5699b40afea48ee188a80bdbe3":[2,3,17,17,1],
+"structDL__MCAN__ECCConfigParams.html":[2,3,17,18],
+"structDL__MCAN__ECCConfigParams.html#a0ddeb0e4556127ae406aff83dbc1045b":[2,3,17,18,2],
+"structDL__MCAN__ECCConfigParams.html#a371b9225848d650b47bc237b648bb470":[2,3,17,18,0],
+"structDL__MCAN__ECCConfigParams.html#afcb7885b7224da5b2821c70118153977":[2,3,17,18,1],
+"structDL__MCAN__ECCErrForceParams.html":[2,3,17,14],
+"structDL__MCAN__ECCErrForceParams.html#a0e89d24dcd76c7466d9b910bd675b028":[2,3,17,14,2]
 };

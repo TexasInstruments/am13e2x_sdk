@@ -1,0 +1,996 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPU Architecture Armv8 Memory Protection Unit (MPU) API &mdash; AM13E232X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../_static/ti-logo.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Board Components" href="group__BOARD__COMPONENTS.html" />
+    <link rel="prev" title="CPU Architecture Interrupts API" href="group__ARCH__INTERRUPT.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            AM13E232X SDK User Guide v26.02.00
+              <img src="../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="group__ARCH__M33.html">M33 Architecture API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__ARCH__CACHE.html">CPU Architecture Cache API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__ARCH__COUNTER.html">CPU Architecture Counter API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__ARCH__INTERRUPT.html">CPU Architecture Interrupts API</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">CPU Architecture Armv8 Memory Protection Unit (MPU) API</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#structures">Structures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#types">Types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#functions">Functions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#defines">Defines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#detailed-description">Detailed Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#types-documentation">Types Documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#functions-documentation">Functions Documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#macros-documentation">Macros Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="group__ARCH.html#detailed-description">Detailed Description</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="group__BOARD__COMPONENTS.html">Board Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__COMPILER.html">Compiler specific types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__DCL__API__MODULE.html">Digital Control Library (DCL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__DL__AM13E232X.html">Driverlib (AM13E232X) APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__HAL__AM13E232X.html">HAL (AM13E232X) API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__MATHLIB.html">MATHLIB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__UTILS.html">Utils API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_classes.html">Structures</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">AM13E232X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index_groups.html">API Guide</a></li>
+          <li class="breadcrumb-item"><a href="group__ARCH.html">CPU Architecture API</a></li>
+      <li class="breadcrumb-item active">CPU Architecture Armv8 Memory Protection Unit (MPU) API</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="cpu-architecture-armv8-memory-protection-unit-mpu-api">
+<h1>CPU Architecture Armv8 Memory Protection Unit (MPU) API<a class="headerlink" href="#cpu-architecture-armv8-memory-protection-unit-mpu-api" title="Link to this heading"></a></h1>
+<p><strong>Module:</strong> <strong><a class="reference internal" href="group__ARCH.html"><span class="std std-doc">CPU Architecture API</span></a></strong></p>
+<p><a class="reference internal" href="#detailed-description"><span class="xref myst">More…</span></a></p>
+<section id="structures">
+<h2>Structures<a class="headerlink" href="#structures" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>struct</p></td>
+<td><p><strong><a class="reference internal" href="structArch__MpuArmv8__RegionType.html"><span class="std std-doc">Arch_MpuArmv8_RegionType</span></a></strong> <br>MPU region configuration.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="types">
+<h2>Types<a class="headerlink" href="#types" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>typedef uint32_t</p></td>
+<td><p><strong><a class="reference internal" href="#typedef-arch-mpuarmv8-accesspermtype"><span class="std std-ref">Arch_MpuArmv8_AccessPermType</span></a></strong> <br>Access permission attribute for MPU regions See [Arch_MpuArmv8_AccessPermType_] or [Arch_MpuArmv8_El2AccessPermType_] (for EL2-controlled MPU regions) for list of possible values.</p></td>
+</tr>
+<tr class="row-odd"><td><p>typedef uint32_t</p></td>
+<td><p><strong><a class="reference internal" href="#typedef-arch-mpuarmv8-shareabilitytype"><span class="std std-ref">Arch_MpuArmv8_ShareabilityType</span></a></strong> <br>Shareability attribute for Normal memory regions See [Arch_MpuArmv8_ShareabilityType_] for list of possible values.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>int32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-arch-mpuarmv8-el2configmemoryattributes"><span class="std std-ref">Arch_MpuArmv8_El2ConfigMemoryAttributes</span></a></strong>(const uint8_t * attributeArrPtr, uint8_t numAttributes)<br>Configure memory attribute values for EL2-controlled MPU.</p></td>
+</tr>
+<tr class="row-odd"><td><p>int32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-arch-mpuarmv8-el2configregions"><span class="std std-ref">Arch_MpuArmv8_El2ConfigRegions</span></a></strong>(const <a class="reference internal" href="structArch__MpuArmv8__RegionType.html"><span class="std std-doc">Arch_MpuArmv8_RegionType</span></a> * regionArrPtr, uint32_t numRegions)<br>Configure EL2-controlled MPU regions.</p></td>
+</tr>
+<tr class="row-even"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-arch-mpuarmv8-el2enable"><span class="std std-ref">Arch_MpuArmv8_El2Enable</span></a></strong>(bool enableBackgroundRegion)<br>Enable the EL2-controlled MPU.</p></td>
+</tr>
+<tr class="row-odd"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-arch-mpuarmv8-el2disable"><span class="std std-ref">Arch_MpuArmv8_El2Disable</span></a></strong>(void )<br>Disable the EL2-controlled MPU.</p></td>
+</tr>
+<tr class="row-even"><td><p>int32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-arch-mpuarmv8-configmemoryattributes"><span class="std std-ref">Arch_MpuArmv8_ConfigMemoryAttributes</span></a></strong>(const uint8_t * attributeArrPtr, uint8_t numAttributes)<br>Configure memory attribute values.</p></td>
+</tr>
+<tr class="row-odd"><td><p>int32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-arch-mpuarmv8-configregions"><span class="std std-ref">Arch_MpuArmv8_ConfigRegions</span></a></strong>(const <a class="reference internal" href="structArch__MpuArmv8__RegionType.html"><span class="std std-doc">Arch_MpuArmv8_RegionType</span></a> * regionArrPtr, uint32_t numRegions)<br>Configure MPU regions.</p></td>
+</tr>
+<tr class="row-even"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-arch-mpuarmv8-enable"><span class="std std-ref">Arch_MpuArmv8_Enable</span></a></strong>(bool enableBackgroundRegion)<br>Enable the MPU.</p></td>
+</tr>
+<tr class="row-odd"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-arch-mpuarmv8-disable"><span class="std std-ref">Arch_MpuArmv8_Disable</span></a></strong>(void )<br>Disable the MPU.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="defines">
+<h2>Defines<a class="headerlink" href="#defines" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpuarmv8-el1configmemoryattributes"><span class="std std-ref">Arch_MpuArmv8_El1ConfigMemoryAttributes</span></a></strong>(attributeArrPtr, numAttributes) <br>Configure memory attribute values for EL1-controlled MPU.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpuarmv8-el1configregions"><span class="std std-ref">Arch_MpuArmv8_El1ConfigRegions</span></a></strong>(regionArrPtr, numRegions) <br>Configure MPU regions for EL1-controlled MPU.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpuarmv8-el1enable"><span class="std std-ref">Arch_MpuArmv8_El1Enable</span></a></strong>(enableBackgroundRegion) <br>Enable the EL1-controlled MPU.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpuarmv8-el1disable"><span class="std std-ref">Arch_MpuArmv8_El1Disable</span></a></strong>() <br>Disable the EL1-controlled MPU.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-error-none"><span class="std std-ref">ARCH_MPU_ARMV8_ERROR_NONE</span></a></strong> <br>No error.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-error-invalid-instance"><span class="std std-ref">ARCH_MPU_ARMV8_ERROR_INVALID_INSTANCE</span></a></strong> <br>Invalid instance.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-error-invalid-params"><span class="std std-ref">ARCH_MPU_ARMV8_ERROR_INVALID_PARAMS</span></a></strong> <br>Invalid params.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-error-unsupported-feature"><span class="std std-ref">ARCH_MPU_ARMV8_ERROR_UNSUPPORTED_FEATURE</span></a></strong> <br>Feature not supported by underlying architecture.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-error-unaligned-address"><span class="std std-ref">ARCH_MPU_ARMV8_ERROR_UNALIGNED_ADDRESS</span></a></strong> <br>Address alignment requirements not met.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-error-invalid-region-size"><span class="std std-ref">ARCH_MPU_ARMV8_ERROR_INVALID_REGION_SIZE</span></a></strong> <br>Invalid region size.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-error-invalid-access-perm"><span class="std std-ref">ARCH_MPU_ARMV8_ERROR_INVALID_ACCESS_PERM</span></a></strong> <br>Invalid access permission.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-error-invalid-shareability"><span class="std std-ref">ARCH_MPU_ARMV8_ERROR_INVALID_SHAREABILITY</span></a></strong> <br>Invalid shareability.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-error-invalid-mem-attr-idx"><span class="std std-ref">ARCH_MPU_ARMV8_ERROR_INVALID_MEM_ATTR_IDX</span></a></strong> <br>Invalid mem attribute index.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-error-invalid-num-regions"><span class="std std-ref">ARCH_MPU_ARMV8_ERROR_INVALID_NUM_REGIONS</span></a></strong> <br>Invalid no. of regions.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-device"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_DEVICE</span></a></strong> <br>(0b0000) Device</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-outer-wt-transient"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_OUTER_WT_TRANSIENT</span></a></strong> <br>(0b00RW) Normal Outer Write-Through transient (RW != 00)</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-outer-non-cacheable"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_OUTER_NON_CACHEABLE</span></a></strong> <br>(0b0100) Normal Outer Non-Cacheable</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-outer-wb-transient"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_OUTER_WB_TRANSIENT</span></a></strong> <br>(0b01RW) Normal Outer Write-Back transient (RW != 00)</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-outer-wt-non-transient"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_OUTER_WT_NON_TRANSIENT</span></a></strong> <br>(0b10RW) Normal Outer Write-Through non-transient</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-outer-wb-non-transient"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_OUTER_WB_NON_TRANSIENT</span></a></strong> <br>(0b11RW) Normal Outer Write-Back non-transient</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-device-ngnrne"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_DEVICE_NGNRNE</span></a></strong> <br>(0b00) Device-nGnRnE memory</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-device-ngnre"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_DEVICE_NGNRE</span></a></strong> <br>(0b01) Device-nGnRE memory</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-device-ngre"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_DEVICE_NGRE</span></a></strong> <br>(0b10) Device-nGRE memory</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-device-gre"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_DEVICE_GRE</span></a></strong> <br>(0b11) Device-GRE memory</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-inner-wt-transient"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_INNER_WT_TRANSIENT</span></a></strong> <br>(0b00RW) Normal Inner Write-Through transient (RW != 00)</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-inner-non-cacheable"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_INNER_NON_CACHEABLE</span></a></strong> <br>(0b0100) Normal Inner Non-Cacheable</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-inner-wb-transient"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_INNER_WB_TRANSIENT</span></a></strong> <br>(0b01RW) Normal Inner Write-Back transient (RW != 00)</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-inner-wt-non-transient"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_INNER_WT_NON_TRANSIENT</span></a></strong> <br>(0b10RW) Normal Inner Write-Through non-transient</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-inner-wb-non-transient"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_INNER_WB_NON_TRANSIENT</span></a></strong> <br>(0b11RW) Normal Inner Write-Back non-transient</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-outer-alloc-write"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_WRITE</span></a></strong> <br>(0b01) Write allocate only (R=0, W=1)</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-outer-alloc-read"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_READ</span></a></strong> <br>(0b10) Read allocate only (R=1, W=0)</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-outer-alloc-read-write"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_READ_WRITE</span></a></strong> <br>(0b11) Read/Write allocate (R=1, W=1)</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-inner-alloc-write"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_INNER_ALLOC_WRITE</span></a></strong> <br>(0b01) Write allocate only (R=0, W=1)</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-inner-alloc-read"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_INNER_ALLOC_READ</span></a></strong> <br>(0b10) Read allocate only (R=1, W=0)</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-mair-inner-alloc-read-write"><span class="std std-ref">ARCH_MPU_ARMV8_MAIR_INNER_ALLOC_READ_WRITE</span></a></strong> <br>(0b11) Read/Write allocate (R=1, W=1)</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-memory-peripherals"><span class="std std-ref">ARCH_MPU_ARMV8_MEMORY_PERIPHERALS</span></a></strong> <br>Peripheral MMRs.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-memory-cached"><span class="std std-ref">ARCH_MPU_ARMV8_MEMORY_CACHED</span></a></strong> <br>Cached Memory.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-memory-non-cached"><span class="std std-ref">ARCH_MPU_ARMV8_MEMORY_NON_CACHED</span></a></strong> <br>Non-cached Memory.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-access-perm-rw-priv"><span class="std std-ref">ARCH_MPU_ARMV8_ACCESS_PERM_RW_PRIV</span></a></strong> <br>(0b00) Read/write by privileged code only</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-access-perm-rw-any"><span class="std std-ref">ARCH_MPU_ARMV8_ACCESS_PERM_RW_ANY</span></a></strong> <br>(0b01) Read/write by any privilege level</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-access-perm-ro-priv"><span class="std std-ref">ARCH_MPU_ARMV8_ACCESS_PERM_RO_PRIV</span></a></strong> <br>(0b10) Read-only by privileged code only</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-access-perm-ro-any"><span class="std std-ref">ARCH_MPU_ARMV8_ACCESS_PERM_RO_ANY</span></a></strong> <br>(0b11) Read-only by any privilege level</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-el2-access-perm-rw-el2"><span class="std std-ref">ARCH_MPU_ARMV8_EL2_ACCESS_PERM_RW_EL2</span></a></strong> <br>(0b00) Read/write at EL2, no access at EL1 or EL0</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-el2-access-perm-rw-any"><span class="std std-ref">ARCH_MPU_ARMV8_EL2_ACCESS_PERM_RW_ANY</span></a></strong> <br>(0b01) Read/write at EL2, EL1 and EL0</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-el2-access-perm-ro-el2"><span class="std std-ref">ARCH_MPU_ARMV8_EL2_ACCESS_PERM_RO_EL2</span></a></strong> <br>(0b10) Read-only at EL2, no access at EL1 or EL0</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-el2-access-perm-ro-any"><span class="std std-ref">ARCH_MPU_ARMV8_EL2_ACCESS_PERM_RO_ANY</span></a></strong> <br>(0b11) Read-only at EL2, EL1 and EL0</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-shareability-none"><span class="std std-ref">ARCH_MPU_ARMV8_SHAREABILITY_NONE</span></a></strong> <br>Non-shareable (0b00)</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-shareability-outer"><span class="std std-ref">ARCH_MPU_ARMV8_SHAREABILITY_OUTER</span></a></strong> <br>Outer shareable (0b10)</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-shareability-inner"><span class="std std-ref">ARCH_MPU_ARMV8_SHAREABILITY_INNER</span></a></strong> <br>Inner shareable (0b11)</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-arch-mpu-armv8-access-perm-max"><span class="std std-ref">ARCH_MPU_ARMV8_ACCESS_PERM_MAX</span></a></strong> <br>Max value for <a class="reference internal" href="#typedef-arch-mpuarmv8-accesspermtype"><span class="std std-ref">Arch_MpuArmv8_AccessPermType</span></a>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="detailed-description">
+<h2>Detailed Description<a class="headerlink" href="#detailed-description" title="Link to this heading"></a></h2>
+<p>This includes APIs for initializing, configuring and enabling Armv8 Protected Memory System Architecture (PMSAv8) Memory Protection Unit (MPU).</p>
+<p>Notes,</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#function-arch-mpuarmv8-configmemoryattributes"><span class="std std-ref">Arch_MpuArmv8_ConfigMemoryAttributes</span></a> can be used to setup various memory attributes to be used for the MPU regions.</p>
+<ul>
+<li><p>Various defines under [Arch_MpuArmv8_MairType] can be used to form the MAIR attribute value. Also [Arch_MpuArmv8_PredefinedMemoryType] can be used directly for common memory types.</p></li>
+<li><p>Each attribute value is 8-bits wide and up to 8 attributes can be defined.
+Example usage:</p></li>
+</ul>
+</li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span>
+<span class="kt">uint8_t</span><span class="w"> </span><span class="n">attributesArr</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ARCH_MPU_ARMV8_MEMORY_PERIPHERALS</span><span class="p">,</span><span class="w"> </span><span class="c1">// Attr indx 0</span>
+<span class="w">    </span><span class="n">ARCH_MPU_ARMV8_MEMORY_NON_CACHED</span><span class="p">,</span><span class="w">  </span><span class="c1">// Attr indx 1</span>
+<span class="w">    </span><span class="n">ARCH_MPU_ARMV8_MEMORY_CACHED</span><span class="p">,</span><span class="w">      </span><span class="c1">// Attr indx 2</span>
+<span class="w">    </span><span class="c1">// Attr indx 3: Normal, Outer Write-Back Transient Read Write alloc,</span>
+<span class="w">    </span><span class="c1">//                      Inner Write-Back Transient Read Write alloc</span>
+<span class="w">    </span><span class="p">(</span><span class="n">ARCH_MPU_ARMV8_MAIR_OUTER_WB_TRANSIENT</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_READ_WRITE</span><span class="p">)</span><span class="w"> </span><span class="o">|</span>
+<span class="w">    </span><span class="p">(</span><span class="n">ARCH_MPU_ARMV8_MAIR_INNER_WB_TRANSIENT</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">ARCH_MPU_ARMV8_MAIR_INNER_ALLOC_READ_WRITE</span><span class="p">)</span>
+<span class="p">};</span>
+
+<span class="n">Arch_MpuArmv8_ConfigMemoryAttributes</span><span class="p">(</span><span class="n">attributesArr</span><span class="p">,</span><span class="w"> </span><span class="mi">4U</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>For cacheable transient memory types, either or both Read/Write allocation policy bits should be used. Otherwise, undesired side effects may occur.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#function-arch-mpuarmv8-configregions"><span class="std std-ref">Arch_MpuArmv8_ConfigRegions</span></a> can be used to configure multiple MPU regions by providing an array of region configurations of type <a class="reference internal" href="structArch__MpuArmv8__RegionType.html"><span class="std std-doc">Arch_MpuArmv8_RegionType</span></a></p>
+<ul>
+<li><p><a class="reference internal" href="structArch__MpuArmv8__RegionType.html#variable-memoryattrindx"><span class="std std-ref">Arch_MpuArmv8_RegionType::MemoryAttrIndx</span></a> corresponds to the attributes index that was pre-configured via <a class="reference internal" href="#function-arch-mpuarmv8-configmemoryattributes"><span class="std std-ref">Arch_MpuArmv8_ConfigMemoryAttributes</span></a></p></li>
+<li><p>A region is a contiguous range of addresses starting at a base address, extending up to and including a limit address. The region can not overlap other regions.</p></li>
+</ul>
+</li>
+</ul>
+<p><strong>CPU architecture specific notes,</strong></p>
+<ul class="simple">
+<li><p><strong>R52</strong>,</p>
+<ul>
+<li><p>Uses Armv8-R PMSAv8-32 Memory protection units:-</p>
+<ul>
+<li><p>EL1-controlled MPU (protection regions for accesses from EL1 and from EL0)</p></li>
+<li><p>EL2-controlled MPU (protection regions for accesses from EL2. Also for accesses from EL1 and from EL0, if virtualization is enabled)</p></li>
+</ul>
+</li>
+<li><p>The region base address should be aligned on a <strong>64-byte</strong> boundary. The minimum size for a region is <strong>64 bytes</strong> and the size should be a multiple of <strong>64-bytes</strong>.</p></li>
+<li><p>The write behavior for the data cache is always write-through whatever the region attribute is write-back or write-through</p></li>
+<li><p>TCMs always behave as Non-cacheable Non-shareable Normal memory. This is irrespective of the memory type attributes defined in the MPU.</p></li>
+<li><p>User mode (not-privileged) refers to EL0.</p></li>
+<li><p>Following APIs should be used only from a privileged mode. This is due to access restrictions in User mode to read/modify various MPU system registers.</p>
+<ul>
+<li><p><a class="reference internal" href="#function-arch-mpuarmv8-configmemoryattributes"><span class="std std-ref">Arch_MpuArmv8_ConfigMemoryAttributes</span></a> &amp; <a class="reference internal" href="#define-arch-mpuarmv8-el1configmemoryattributes"><span class="std std-ref">Arch_MpuArmv8_El1ConfigMemoryAttributes</span></a></p></li>
+<li><p><a class="reference internal" href="#function-arch-mpuarmv8-configregions"><span class="std std-ref">Arch_MpuArmv8_ConfigRegions</span></a> &amp; <a class="reference internal" href="#define-arch-mpuarmv8-el1configregions"><span class="std std-ref">Arch_MpuArmv8_El1ConfigRegions</span></a></p></li>
+<li><p><a class="reference internal" href="#function-arch-mpuarmv8-enable"><span class="std std-ref">Arch_MpuArmv8_Enable</span></a> &amp; <a class="reference internal" href="#define-arch-mpuarmv8-el1enable"><span class="std std-ref">Arch_MpuArmv8_El1Enable</span></a></p></li>
+<li><p><a class="reference internal" href="#function-arch-mpuarmv8-disable"><span class="std std-ref">Arch_MpuArmv8_Disable</span></a> &amp; <a class="reference internal" href="#define-arch-mpuarmv8-el1disable"><span class="std std-ref">Arch_MpuArmv8_El1Disable</span></a></p></li>
+</ul>
+</li>
+<li><p>Following APIs should be used only from EL2. This is due to access restrictions in EL0/EL1 to read/modify various Hyp MPU system registers.</p>
+<ul>
+<li><p><a class="reference internal" href="#function-arch-mpuarmv8-el2configmemoryattributes"><span class="std std-ref">Arch_MpuArmv8_El2ConfigMemoryAttributes</span></a></p></li>
+<li><p><a class="reference internal" href="#function-arch-mpuarmv8-el2configregions"><span class="std std-ref">Arch_MpuArmv8_El2ConfigRegions</span></a></p></li>
+<li><p><a class="reference internal" href="#function-arch-mpuarmv8-el2enable"><span class="std std-ref">Arch_MpuArmv8_El2Enable</span></a></p></li>
+<li><p><a class="reference internal" href="#function-arch-mpuarmv8-el2disable"><span class="std std-ref">Arch_MpuArmv8_El2Disable</span></a></p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><strong>M33</strong>,</p>
+<ul>
+<li><p>Uses Armv8-M PMSAv8 Memory protection unit</p></li>
+<li><p>The region base address should be aligned on a <strong>32-byte</strong> boundary. The minimum size for a region is <strong>32 bytes</strong> and the size should be a multiple of <strong>32-bytes</strong>.</p></li>
+<li><p>EL2 specific APIs are not supported and typedefs are NA.</p>
+<ul>
+<li><p>Usage of the APIs will cause linking errors.</p></li>
+</ul>
+</li>
+<li><p>All APIs should be used only from privileged mode.</p>
+<ul>
+<li><p>This is due to MPU register access restrictions - Privileged access only.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="types-documentation">
+<h2>Types Documentation<a class="headerlink" href="#types-documentation" title="Link to this heading"></a></h2>
+<section id="typedef-arch-mpuarmv8-accesspermtype">
+<h3>typedef Arch_MpuArmv8_AccessPermType<a class="headerlink" href="#typedef-arch-mpuarmv8-accesspermtype" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">typedef</span> <span class="n">uint32_t</span> <span class="n">Arch_MpuArmv8_AccessPermType</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Access permission attribute for MPU regions See [Arch_MpuArmv8_AccessPermType_] or [Arch_MpuArmv8_El2AccessPermType_] (for EL2-controlled MPU regions) for list of possible values.</p>
+</section>
+<section id="typedef-arch-mpuarmv8-shareabilitytype">
+<h3>typedef Arch_MpuArmv8_ShareabilityType<a class="headerlink" href="#typedef-arch-mpuarmv8-shareabilitytype" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">typedef</span> <span class="n">uint32_t</span> <span class="n">Arch_MpuArmv8_ShareabilityType</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Shareability attribute for Normal memory regions See [Arch_MpuArmv8_ShareabilityType_] for list of possible values.</p>
+</section>
+</section>
+<section id="functions-documentation">
+<h2>Functions Documentation<a class="headerlink" href="#functions-documentation" title="Link to this heading"></a></h2>
+<section id="function-arch-mpuarmv8-el2configmemoryattributes">
+<h3>function Arch_MpuArmv8_El2ConfigMemoryAttributes<a class="headerlink" href="#function-arch-mpuarmv8-el2configmemoryattributes" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">int32_t</span> <span class="n">Arch_MpuArmv8_El2ConfigMemoryAttributes</span><span class="p">(</span>
+    <span class="n">const</span> <span class="n">uint8_t</span> <span class="o">*</span> <span class="n">attributeArrPtr</span><span class="p">,</span>
+    <span class="n">uint8_t</span> <span class="n">numAttributes</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Configure memory attribute values for EL2-controlled MPU.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>attributeArrPtr</strong> Pointer to array containing HMAIR attribute values.</p></li>
+<li><p><strong>numAttributes</strong> Number of attribute entries in the array.</p></li>
+</ul>
+<p><strong>Return</strong>: [Arch_MpuArmv8_ErrorType]</p>
+<p>Programs the HMAIR registers with the provided array of attribute values.</p>
+</section>
+<section id="function-arch-mpuarmv8-el2configregions">
+<h3>function Arch_MpuArmv8_El2ConfigRegions<a class="headerlink" href="#function-arch-mpuarmv8-el2configregions" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">int32_t</span> <span class="n">Arch_MpuArmv8_El2ConfigRegions</span><span class="p">(</span>
+    <span class="n">const</span> <span class="n">Arch_MpuArmv8_RegionType</span> <span class="o">*</span> <span class="n">regionArrPtr</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">numRegions</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Configure EL2-controlled MPU regions.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>regionArrPtr</strong> Pointer to array of EL2 region configuration structures.</p></li>
+<li><p><strong>numRegions</strong> Number of regions to configure.</p></li>
+</ul>
+<p><strong>Return</strong>: [Arch_MpuArmv8_ErrorType]</p>
+<p>Programs all EL2-controlled MPU regions using the provided array of region configuration structures.</p>
+</section>
+<section id="function-arch-mpuarmv8-el2enable">
+<h3>function Arch_MpuArmv8_El2Enable<a class="headerlink" href="#function-arch-mpuarmv8-el2enable" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">Arch_MpuArmv8_El2Enable</span><span class="p">(</span>
+    <span class="nb">bool</span> <span class="n">enableBackgroundRegion</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Enable the EL2-controlled MPU.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>enableBackgroundRegion</strong> Flag to enable background region (default memory map for EL2 access)</p></li>
+</ul>
+</section>
+<section id="function-arch-mpuarmv8-el2disable">
+<h3>function Arch_MpuArmv8_El2Disable<a class="headerlink" href="#function-arch-mpuarmv8-el2disable" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">Arch_MpuArmv8_El2Disable</span><span class="p">(</span>
+    <span class="n">void</span> 
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Disable the EL2-controlled MPU.</p>
+</section>
+<section id="function-arch-mpuarmv8-configmemoryattributes">
+<h3>function Arch_MpuArmv8_ConfigMemoryAttributes<a class="headerlink" href="#function-arch-mpuarmv8-configmemoryattributes" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">int32_t</span> <span class="n">Arch_MpuArmv8_ConfigMemoryAttributes</span><span class="p">(</span>
+    <span class="n">const</span> <span class="n">uint8_t</span> <span class="o">*</span> <span class="n">attributeArrPtr</span><span class="p">,</span>
+    <span class="n">uint8_t</span> <span class="n">numAttributes</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Configure memory attribute values.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>attributeArrPtr</strong> Pointer to array containing MAIR attribute values.</p></li>
+<li><p><strong>numAttributes</strong> Number of attribute entries in the array.</p></li>
+</ul>
+<p><strong>Return</strong>: [Arch_MpuArmv8_ErrorType]</p>
+<p>Programs the MAIR registers with the provided array of attribute values.</p>
+</section>
+<section id="function-arch-mpuarmv8-configregions">
+<h3>function Arch_MpuArmv8_ConfigRegions<a class="headerlink" href="#function-arch-mpuarmv8-configregions" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">int32_t</span> <span class="n">Arch_MpuArmv8_ConfigRegions</span><span class="p">(</span>
+    <span class="n">const</span> <span class="n">Arch_MpuArmv8_RegionType</span> <span class="o">*</span> <span class="n">regionArrPtr</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">numRegions</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Configure MPU regions.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>regionArrPtr</strong> Pointer to array of region configuration structures.</p></li>
+<li><p><strong>numRegions</strong> Number of regions to configure.</p></li>
+</ul>
+<p><strong>Return</strong>: [Arch_MpuArmv8_ErrorType]</p>
+<p><strong>Precondition</strong>: <a class="reference internal" href="#function-arch-mpuarmv8-configmemoryattributes"><span class="std std-ref">Arch_MpuArmv8_ConfigMemoryAttributes</span></a></p>
+<p>Programs all MPU regions using the provided array of region configuration structures.</p>
+</section>
+<section id="function-arch-mpuarmv8-enable">
+<h3>function Arch_MpuArmv8_Enable<a class="headerlink" href="#function-arch-mpuarmv8-enable" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">Arch_MpuArmv8_Enable</span><span class="p">(</span>
+    <span class="nb">bool</span> <span class="n">enableBackgroundRegion</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Enable the MPU.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>enableBackgroundRegion</strong> Flag to enable background region (default memory map for privileged access)</p></li>
+</ul>
+</section>
+<section id="function-arch-mpuarmv8-disable">
+<h3>function Arch_MpuArmv8_Disable<a class="headerlink" href="#function-arch-mpuarmv8-disable" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">Arch_MpuArmv8_Disable</span><span class="p">(</span>
+    <span class="n">void</span> 
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Disable the MPU.</p>
+</section>
+</section>
+<section id="macros-documentation">
+<h2>Macros Documentation<a class="headerlink" href="#macros-documentation" title="Link to this heading"></a></h2>
+<section id="define-arch-mpuarmv8-el1configmemoryattributes">
+<h3>define Arch_MpuArmv8_El1ConfigMemoryAttributes<a class="headerlink" href="#define-arch-mpuarmv8-el1configmemoryattributes" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define Arch_MpuArmv8_El1ConfigMemoryAttributes(</span>
+    <span class="n">attributeArrPtr</span><span class="p">,</span>
+    <span class="n">numAttributes</span>
+<span class="p">)</span>
+<span class="n">Arch_MpuArmv8_ConfigMemoryAttributes</span><span class="p">((</span><span class="n">attributeArrPtr</span><span class="p">),</span> <span class="p">(</span><span class="n">numAttributes</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Configure memory attribute values for EL1-controlled MPU.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>attributeArrPtr</strong> Pointer to array containing MAIR attribute values.</p></li>
+<li><p><strong>numAttributes</strong> Number of attribute entries in the array.</p></li>
+</ul>
+<p><strong>Return</strong>: [Arch_MpuArmv8_ErrorType]</p>
+<p>Programs the MAIR registers with the provided array of attribute values.</p>
+</section>
+<section id="define-arch-mpuarmv8-el1configregions">
+<h3>define Arch_MpuArmv8_El1ConfigRegions<a class="headerlink" href="#define-arch-mpuarmv8-el1configregions" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define Arch_MpuArmv8_El1ConfigRegions(</span>
+    <span class="n">regionArrPtr</span><span class="p">,</span>
+    <span class="n">numRegions</span>
+<span class="p">)</span>
+<span class="n">Arch_MpuArmv8_ConfigRegions</span><span class="p">((</span><span class="n">regionArrPtr</span><span class="p">),</span> <span class="p">(</span><span class="n">numRegions</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Configure MPU regions for EL1-controlled MPU.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>regionArrPtr</strong> Pointer to array of EL1 region configuration structures.</p></li>
+<li><p><strong>numRegions</strong> Number of regions to configure.</p></li>
+</ul>
+<p><strong>Return</strong>: [Arch_MpuArmv8_ErrorType]</p>
+<p>Programs all EL1-controlled MPU regions using the provided array of region configuration structures.</p>
+</section>
+<section id="define-arch-mpuarmv8-el1enable">
+<h3>define Arch_MpuArmv8_El1Enable<a class="headerlink" href="#define-arch-mpuarmv8-el1enable" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define Arch_MpuArmv8_El1Enable(</span>
+    <span class="n">enableBackgroundRegion</span>
+<span class="p">)</span>
+<span class="n">Arch_MpuArmv8_Enable</span><span class="p">((</span><span class="n">enableBackgroundRegion</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Enable the EL1-controlled MPU.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>enableBackgroundRegion</strong> Flag to enable background region (default memory map for EL1 access)</p></li>
+</ul>
+</section>
+<section id="define-arch-mpuarmv8-el1disable">
+<h3>define Arch_MpuArmv8_El1Disable<a class="headerlink" href="#define-arch-mpuarmv8-el1disable" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define Arch_MpuArmv8_El1Disable(</span>
+    
+<span class="p">)</span>
+<span class="n">Arch_MpuArmv8_Disable</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Disable the EL1-controlled MPU.</p>
+</section>
+<section id="define-arch-mpu-armv8-error-none">
+<h3>define ARCH_MPU_ARMV8_ERROR_NONE<a class="headerlink" href="#define-arch-mpu-armv8-error-none" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_ERROR_NONE (0)</span>
+</pre></div>
+</div>
+<p>No error.</p>
+</section>
+<section id="define-arch-mpu-armv8-error-invalid-instance">
+<h3>define ARCH_MPU_ARMV8_ERROR_INVALID_INSTANCE<a class="headerlink" href="#define-arch-mpu-armv8-error-invalid-instance" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_ERROR_INVALID_INSTANCE (1)</span>
+</pre></div>
+</div>
+<p>Invalid instance.</p>
+</section>
+<section id="define-arch-mpu-armv8-error-invalid-params">
+<h3>define ARCH_MPU_ARMV8_ERROR_INVALID_PARAMS<a class="headerlink" href="#define-arch-mpu-armv8-error-invalid-params" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_ERROR_INVALID_PARAMS (2)</span>
+</pre></div>
+</div>
+<p>Invalid params.</p>
+</section>
+<section id="define-arch-mpu-armv8-error-unsupported-feature">
+<h3>define ARCH_MPU_ARMV8_ERROR_UNSUPPORTED_FEATURE<a class="headerlink" href="#define-arch-mpu-armv8-error-unsupported-feature" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_ERROR_UNSUPPORTED_FEATURE (3)</span>
+</pre></div>
+</div>
+<p>Feature not supported by underlying architecture.</p>
+</section>
+<section id="define-arch-mpu-armv8-error-unaligned-address">
+<h3>define ARCH_MPU_ARMV8_ERROR_UNALIGNED_ADDRESS<a class="headerlink" href="#define-arch-mpu-armv8-error-unaligned-address" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_ERROR_UNALIGNED_ADDRESS (4)</span>
+</pre></div>
+</div>
+<p>Address alignment requirements not met.</p>
+</section>
+<section id="define-arch-mpu-armv8-error-invalid-region-size">
+<h3>define ARCH_MPU_ARMV8_ERROR_INVALID_REGION_SIZE<a class="headerlink" href="#define-arch-mpu-armv8-error-invalid-region-size" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_ERROR_INVALID_REGION_SIZE (5)</span>
+</pre></div>
+</div>
+<p>Invalid region size.</p>
+</section>
+<section id="define-arch-mpu-armv8-error-invalid-access-perm">
+<h3>define ARCH_MPU_ARMV8_ERROR_INVALID_ACCESS_PERM<a class="headerlink" href="#define-arch-mpu-armv8-error-invalid-access-perm" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_ERROR_INVALID_ACCESS_PERM (6)</span>
+</pre></div>
+</div>
+<p>Invalid access permission.</p>
+</section>
+<section id="define-arch-mpu-armv8-error-invalid-shareability">
+<h3>define ARCH_MPU_ARMV8_ERROR_INVALID_SHAREABILITY<a class="headerlink" href="#define-arch-mpu-armv8-error-invalid-shareability" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_ERROR_INVALID_SHAREABILITY (7)</span>
+</pre></div>
+</div>
+<p>Invalid shareability.</p>
+</section>
+<section id="define-arch-mpu-armv8-error-invalid-mem-attr-idx">
+<h3>define ARCH_MPU_ARMV8_ERROR_INVALID_MEM_ATTR_IDX<a class="headerlink" href="#define-arch-mpu-armv8-error-invalid-mem-attr-idx" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_ERROR_INVALID_MEM_ATTR_IDX (8)</span>
+</pre></div>
+</div>
+<p>Invalid mem attribute index.</p>
+</section>
+<section id="define-arch-mpu-armv8-error-invalid-num-regions">
+<h3>define ARCH_MPU_ARMV8_ERROR_INVALID_NUM_REGIONS<a class="headerlink" href="#define-arch-mpu-armv8-error-invalid-num-regions" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_ERROR_INVALID_NUM_REGIONS (9)</span>
+</pre></div>
+</div>
+<p>Invalid no. of regions.</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-device">
+<h3>define ARCH_MPU_ARMV8_MAIR_DEVICE<a class="headerlink" href="#define-arch-mpu-armv8-mair-device" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_DEVICE (0x0U &lt;&lt; 4U)</span>
+</pre></div>
+</div>
+<p>(0b0000) Device</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-outer-wt-transient">
+<h3>define ARCH_MPU_ARMV8_MAIR_OUTER_WT_TRANSIENT<a class="headerlink" href="#define-arch-mpu-armv8-mair-outer-wt-transient" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_OUTER_WT_TRANSIENT (0x0U &lt;&lt; 4U)</span>
+</pre></div>
+</div>
+<p>(0b00RW) Normal Outer Write-Through transient (RW != 00)</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-outer-non-cacheable">
+<h3>define ARCH_MPU_ARMV8_MAIR_OUTER_NON_CACHEABLE<a class="headerlink" href="#define-arch-mpu-armv8-mair-outer-non-cacheable" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_OUTER_NON_CACHEABLE (0x4U &lt;&lt; 4U)</span>
+</pre></div>
+</div>
+<p>(0b0100) Normal Outer Non-Cacheable</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-outer-wb-transient">
+<h3>define ARCH_MPU_ARMV8_MAIR_OUTER_WB_TRANSIENT<a class="headerlink" href="#define-arch-mpu-armv8-mair-outer-wb-transient" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_OUTER_WB_TRANSIENT (0x4U &lt;&lt; 4U)</span>
+</pre></div>
+</div>
+<p>(0b01RW) Normal Outer Write-Back transient (RW != 00)</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-outer-wt-non-transient">
+<h3>define ARCH_MPU_ARMV8_MAIR_OUTER_WT_NON_TRANSIENT<a class="headerlink" href="#define-arch-mpu-armv8-mair-outer-wt-non-transient" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_OUTER_WT_NON_TRANSIENT (0x8U &lt;&lt; 4U)</span>
+</pre></div>
+</div>
+<p>(0b10RW) Normal Outer Write-Through non-transient</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-outer-wb-non-transient">
+<h3>define ARCH_MPU_ARMV8_MAIR_OUTER_WB_NON_TRANSIENT<a class="headerlink" href="#define-arch-mpu-armv8-mair-outer-wb-non-transient" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_OUTER_WB_NON_TRANSIENT (0xCU &lt;&lt; 4U)</span>
+</pre></div>
+</div>
+<p>(0b11RW) Normal Outer Write-Back non-transient</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-device-ngnrne">
+<h3>define ARCH_MPU_ARMV8_MAIR_DEVICE_NGNRNE<a class="headerlink" href="#define-arch-mpu-armv8-mair-device-ngnrne" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_DEVICE_NGNRNE (0x0U &lt;&lt; 2U)</span>
+</pre></div>
+</div>
+<p>(0b00) Device-nGnRnE memory</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-device-ngnre">
+<h3>define ARCH_MPU_ARMV8_MAIR_DEVICE_NGNRE<a class="headerlink" href="#define-arch-mpu-armv8-mair-device-ngnre" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_DEVICE_NGNRE (0x1U &lt;&lt; 2U)</span>
+</pre></div>
+</div>
+<p>(0b01) Device-nGnRE memory</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-device-ngre">
+<h3>define ARCH_MPU_ARMV8_MAIR_DEVICE_NGRE<a class="headerlink" href="#define-arch-mpu-armv8-mair-device-ngre" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_DEVICE_NGRE (0x2U &lt;&lt; 2U)</span>
+</pre></div>
+</div>
+<p>(0b10) Device-nGRE memory</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-device-gre">
+<h3>define ARCH_MPU_ARMV8_MAIR_DEVICE_GRE<a class="headerlink" href="#define-arch-mpu-armv8-mair-device-gre" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_DEVICE_GRE (0x3U &lt;&lt; 2U)</span>
+</pre></div>
+</div>
+<p>(0b11) Device-GRE memory</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-inner-wt-transient">
+<h3>define ARCH_MPU_ARMV8_MAIR_INNER_WT_TRANSIENT<a class="headerlink" href="#define-arch-mpu-armv8-mair-inner-wt-transient" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_INNER_WT_TRANSIENT (0x0U)</span>
+</pre></div>
+</div>
+<p>(0b00RW) Normal Inner Write-Through transient (RW != 00)</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-inner-non-cacheable">
+<h3>define ARCH_MPU_ARMV8_MAIR_INNER_NON_CACHEABLE<a class="headerlink" href="#define-arch-mpu-armv8-mair-inner-non-cacheable" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_INNER_NON_CACHEABLE (0x4U)</span>
+</pre></div>
+</div>
+<p>(0b0100) Normal Inner Non-Cacheable</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-inner-wb-transient">
+<h3>define ARCH_MPU_ARMV8_MAIR_INNER_WB_TRANSIENT<a class="headerlink" href="#define-arch-mpu-armv8-mair-inner-wb-transient" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_INNER_WB_TRANSIENT (0x4U)</span>
+</pre></div>
+</div>
+<p>(0b01RW) Normal Inner Write-Back transient (RW != 00)</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-inner-wt-non-transient">
+<h3>define ARCH_MPU_ARMV8_MAIR_INNER_WT_NON_TRANSIENT<a class="headerlink" href="#define-arch-mpu-armv8-mair-inner-wt-non-transient" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_INNER_WT_NON_TRANSIENT (0x8U)</span>
+</pre></div>
+</div>
+<p>(0b10RW) Normal Inner Write-Through non-transient</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-inner-wb-non-transient">
+<h3>define ARCH_MPU_ARMV8_MAIR_INNER_WB_NON_TRANSIENT<a class="headerlink" href="#define-arch-mpu-armv8-mair-inner-wb-non-transient" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_INNER_WB_NON_TRANSIENT (0xCU)</span>
+</pre></div>
+</div>
+<p>(0b11RW) Normal Inner Write-Back non-transient</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-outer-alloc-write">
+<h3>define ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_WRITE<a class="headerlink" href="#define-arch-mpu-armv8-mair-outer-alloc-write" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_WRITE (0x1U &lt;&lt; 4U)</span>
+</pre></div>
+</div>
+<p>(0b01) Write allocate only (R=0, W=1)</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-outer-alloc-read">
+<h3>define ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_READ<a class="headerlink" href="#define-arch-mpu-armv8-mair-outer-alloc-read" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_READ (0x2U &lt;&lt; 4U)</span>
+</pre></div>
+</div>
+<p>(0b10) Read allocate only (R=1, W=0)</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-outer-alloc-read-write">
+<h3>define ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_READ_WRITE<a class="headerlink" href="#define-arch-mpu-armv8-mair-outer-alloc-read-write" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_READ_WRITE (0x3U &lt;&lt; 4U)</span>
+</pre></div>
+</div>
+<p>(0b11) Read/Write allocate (R=1, W=1)</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-inner-alloc-write">
+<h3>define ARCH_MPU_ARMV8_MAIR_INNER_ALLOC_WRITE<a class="headerlink" href="#define-arch-mpu-armv8-mair-inner-alloc-write" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_INNER_ALLOC_WRITE (0x1U)</span>
+</pre></div>
+</div>
+<p>(0b01) Write allocate only (R=0, W=1)</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-inner-alloc-read">
+<h3>define ARCH_MPU_ARMV8_MAIR_INNER_ALLOC_READ<a class="headerlink" href="#define-arch-mpu-armv8-mair-inner-alloc-read" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_INNER_ALLOC_READ (0x2U)</span>
+</pre></div>
+</div>
+<p>(0b10) Read allocate only (R=1, W=0)</p>
+</section>
+<section id="define-arch-mpu-armv8-mair-inner-alloc-read-write">
+<h3>define ARCH_MPU_ARMV8_MAIR_INNER_ALLOC_READ_WRITE<a class="headerlink" href="#define-arch-mpu-armv8-mair-inner-alloc-read-write" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MAIR_INNER_ALLOC_READ_WRITE (0x3U)</span>
+</pre></div>
+</div>
+<p>(0b11) Read/Write allocate (R=1, W=1)</p>
+</section>
+<section id="define-arch-mpu-armv8-memory-peripherals">
+<h3>define ARCH_MPU_ARMV8_MEMORY_PERIPHERALS<a class="headerlink" href="#define-arch-mpu-armv8-memory-peripherals" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MEMORY_PERIPHERALS (ARCH_MPU_ARMV8_MAIR_DEVICE | ARCH_MPU_ARMV8_MAIR_DEVICE_NGNRNE)</span>
+</pre></div>
+</div>
+<p>Peripheral MMRs.</p>
+</section>
+<section id="define-arch-mpu-armv8-memory-cached">
+<h3>define ARCH_MPU_ARMV8_MEMORY_CACHED<a class="headerlink" href="#define-arch-mpu-armv8-memory-cached" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MEMORY_CACHED     (ARCH_MPU_ARMV8_MAIR_OUTER_WB_NON_TRANSIENT | ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_READ_WRITE) | \</span>
+        <span class="p">(</span><span class="n">ARCH_MPU_ARMV8_MAIR_INNER_WB_NON_TRANSIENT</span> <span class="o">|</span> <span class="n">ARCH_MPU_ARMV8_MAIR_INNER_ALLOC_READ_WRITE</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Cached Memory.</p>
+</section>
+<section id="define-arch-mpu-armv8-memory-non-cached">
+<h3>define ARCH_MPU_ARMV8_MEMORY_NON_CACHED<a class="headerlink" href="#define-arch-mpu-armv8-memory-non-cached" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_MEMORY_NON_CACHED     (ARCH_MPU_ARMV8_MAIR_OUTER_NON_CACHEABLE | ARCH_MPU_ARMV8_MAIR_INNER_NON_CACHEABLE)</span>
+</pre></div>
+</div>
+<p>Non-cached Memory.</p>
+</section>
+<section id="define-arch-mpu-armv8-access-perm-rw-priv">
+<h3>define ARCH_MPU_ARMV8_ACCESS_PERM_RW_PRIV<a class="headerlink" href="#define-arch-mpu-armv8-access-perm-rw-priv" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_ACCESS_PERM_RW_PRIV (0x0U)</span>
+</pre></div>
+</div>
+<p>(0b00) Read/write by privileged code only</p>
+</section>
+<section id="define-arch-mpu-armv8-access-perm-rw-any">
+<h3>define ARCH_MPU_ARMV8_ACCESS_PERM_RW_ANY<a class="headerlink" href="#define-arch-mpu-armv8-access-perm-rw-any" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_ACCESS_PERM_RW_ANY (0x1U)</span>
+</pre></div>
+</div>
+<p>(0b01) Read/write by any privilege level</p>
+</section>
+<section id="define-arch-mpu-armv8-access-perm-ro-priv">
+<h3>define ARCH_MPU_ARMV8_ACCESS_PERM_RO_PRIV<a class="headerlink" href="#define-arch-mpu-armv8-access-perm-ro-priv" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_ACCESS_PERM_RO_PRIV (0x2U)</span>
+</pre></div>
+</div>
+<p>(0b10) Read-only by privileged code only</p>
+</section>
+<section id="define-arch-mpu-armv8-access-perm-ro-any">
+<h3>define ARCH_MPU_ARMV8_ACCESS_PERM_RO_ANY<a class="headerlink" href="#define-arch-mpu-armv8-access-perm-ro-any" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_ACCESS_PERM_RO_ANY (0x3U)</span>
+</pre></div>
+</div>
+<p>(0b11) Read-only by any privilege level</p>
+</section>
+<section id="define-arch-mpu-armv8-el2-access-perm-rw-el2">
+<h3>define ARCH_MPU_ARMV8_EL2_ACCESS_PERM_RW_EL2<a class="headerlink" href="#define-arch-mpu-armv8-el2-access-perm-rw-el2" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_EL2_ACCESS_PERM_RW_EL2 (0x0U)</span>
+</pre></div>
+</div>
+<p>(0b00) Read/write at EL2, no access at EL1 or EL0</p>
+</section>
+<section id="define-arch-mpu-armv8-el2-access-perm-rw-any">
+<h3>define ARCH_MPU_ARMV8_EL2_ACCESS_PERM_RW_ANY<a class="headerlink" href="#define-arch-mpu-armv8-el2-access-perm-rw-any" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_EL2_ACCESS_PERM_RW_ANY (0x1U)</span>
+</pre></div>
+</div>
+<p>(0b01) Read/write at EL2, EL1 and EL0</p>
+</section>
+<section id="define-arch-mpu-armv8-el2-access-perm-ro-el2">
+<h3>define ARCH_MPU_ARMV8_EL2_ACCESS_PERM_RO_EL2<a class="headerlink" href="#define-arch-mpu-armv8-el2-access-perm-ro-el2" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_EL2_ACCESS_PERM_RO_EL2 (0x2U)</span>
+</pre></div>
+</div>
+<p>(0b10) Read-only at EL2, no access at EL1 or EL0</p>
+</section>
+<section id="define-arch-mpu-armv8-el2-access-perm-ro-any">
+<h3>define ARCH_MPU_ARMV8_EL2_ACCESS_PERM_RO_ANY<a class="headerlink" href="#define-arch-mpu-armv8-el2-access-perm-ro-any" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_EL2_ACCESS_PERM_RO_ANY (0x3U)</span>
+</pre></div>
+</div>
+<p>(0b11) Read-only at EL2, EL1 and EL0</p>
+</section>
+<section id="define-arch-mpu-armv8-shareability-none">
+<h3>define ARCH_MPU_ARMV8_SHAREABILITY_NONE<a class="headerlink" href="#define-arch-mpu-armv8-shareability-none" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_SHAREABILITY_NONE (0x0U)</span>
+</pre></div>
+</div>
+<p>Non-shareable (0b00)</p>
+</section>
+<section id="define-arch-mpu-armv8-shareability-outer">
+<h3>define ARCH_MPU_ARMV8_SHAREABILITY_OUTER<a class="headerlink" href="#define-arch-mpu-armv8-shareability-outer" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_SHAREABILITY_OUTER (0x2U)</span>
+</pre></div>
+</div>
+<p>Outer shareable (0b10)</p>
+</section>
+<section id="define-arch-mpu-armv8-shareability-inner">
+<h3>define ARCH_MPU_ARMV8_SHAREABILITY_INNER<a class="headerlink" href="#define-arch-mpu-armv8-shareability-inner" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_SHAREABILITY_INNER (0x3U)</span>
+</pre></div>
+</div>
+<p>Inner shareable (0b11)</p>
+</section>
+<section id="define-arch-mpu-armv8-access-perm-max">
+<h3>define ARCH_MPU_ARMV8_ACCESS_PERM_MAX<a class="headerlink" href="#define-arch-mpu-armv8-access-perm-max" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define ARCH_MPU_ARMV8_ACCESS_PERM_MAX (0x3U)</span>
+</pre></div>
+</div>
+<p>Max value for <a class="reference internal" href="#typedef-arch-mpuarmv8-accesspermtype"><span class="std std-ref">Arch_MpuArmv8_AccessPermType</span></a>.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="group__ARCH__INTERRUPT.html" class="btn btn-neutral float-left" title="CPU Architecture Interrupts API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="group__BOARD__COMPONENTS.html" class="btn btn-neutral float-right" title="Board Components" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

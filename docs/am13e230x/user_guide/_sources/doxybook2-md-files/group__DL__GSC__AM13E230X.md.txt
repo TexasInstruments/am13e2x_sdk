@@ -17,18 +17,11 @@
 | -------------- | -------------- |
 | void | **[DL_GSC_configureMainFlashWriteProtect](group__DL__GSC__AM13E230X.md#function-dl-gsc-configuremainflashwriteprotect)**(GSC_Regs * gsc, [DL_GSC_MainFlashBank](group__DL__GSC__AM13E230X.md#enum-dl-gsc-mainflashbank) bank, uint32_t sector0, uint32_t sector1)<br>Configure main flash write protection for specified bank.  |
 | void | **[DL_GSC_getMainFlashWriteProtectStatus](group__DL__GSC__AM13E230X.md#function-dl-gsc-getmainflashwriteprotectstatus)**(GSC_Regs * gsc, [DL_GSC_MainFlashBank](group__DL__GSC__AM13E230X.md#enum-dl-gsc-mainflashbank) bank, uint32_t * sector0, uint32_t * sector1)<br>Get main flash write protection status for specified bank.  |
-| void | **[DL_GSC_configureNONMAINWriteProtect](group__DL__GSC__AM13E230X.md#function-dl-gsc-configurenonmainwriteprotect)**(GSC_Regs * gsc, [DL_GSC_MainFlashBank](group__DL__GSC__AM13E230X.md#enum-dl-gsc-mainflashbank) bank, uint32_t sector0, uint32_t sector1)<br>Configure write protection for NONMAIN flash region.  |
-| void | **[DL_GSC_getNONMAINWriteProtectStatus](group__DL__GSC__AM13E230X.md#function-dl-gsc-getnonmainwriteprotectstatus)**(GSC_Regs * gsc, [DL_GSC_MainFlashBank](group__DL__GSC__AM13E230X.md#enum-dl-gsc-mainflashbank) bank, uint32_t * sector0, uint32_t * sector1)<br>Get write protection status for NONMAIN flash region.  |
-| __STATIC_INLINE void | **[DL_GSC_configureNonMainFlashPrivilege](group__DL__GSC__AM13E230X.md#function-dl-gsc-configurenonmainflashprivilege)**(GSC_Regs * gsc, uint32_t privMask)<br>Configure privilege access for Non-Main Flash (Bank 0)  |
 | void | **[DL_GSC_configureMainFlashPrivilege](group__DL__GSC__AM13E230X.md#function-dl-gsc-configuremainflashprivilege)**(GSC_Regs * gsc, [DL_GSC_MainFlashBank](group__DL__GSC__AM13E230X.md#enum-dl-gsc-mainflashbank) bank, uint32_t sector0, uint32_t sector1)<br>Configure privilege attributes for main flash regions.  |
 | void | **[DL_GSC_getMainFlashPrivilegeStatus](group__DL__GSC__AM13E230X.md#function-dl-gsc-getmainflashprivilegestatus)**(GSC_Regs * gsc, [DL_GSC_MainFlashBank](group__DL__GSC__AM13E230X.md#enum-dl-gsc-mainflashbank) bank, uint32_t * sector0, uint32_t * sector1)<br>Get privilege attributes status for main flash regions.  |
 | bool | **[DL_GSC_configureHideProtectionRegion](group__DL__GSC__AM13E230X.md#function-dl-gsc-configurehideprotectionregion)**(GSC_Regs * gsc, uint8_t startSec, uint8_t endSec, uint8_t bank)<br>Configure hide protection region for flash.  |
 | void | **[DL_GSC_setHideProtectionAccess](group__DL__GSC__AM13E230X.md#function-dl-gsc-sethideprotectionaccess)**(GSC_Regs * gsc, bool enable, uint8_t bank)<br>Enable/Disable HDP access for flash.  |
 | __STATIC_INLINE void | **[DL_GSC_enableHideProtectionMode](group__DL__GSC__AM13E230X.md#function-dl-gsc-enablehideprotectionmode)**(GSC_Regs * gsc)<br>Enable Flash Hide Protection (HDP) mode.  |
-| __STATIC_INLINE void | **[DL_GSC_enableNONMAINBank0HideProtectionAccess](group__DL__GSC__AM13E230X.md#function-dl-gsc-enablenonmainbank0hideprotectionaccess)**(GSC_Regs * gsc)<br>Enable HDP access to NONMAIN region in Bank 0.  |
-| __STATIC_INLINE void | **[DL_GSC_disableNONMAINBank0HideProtectionAccess](group__DL__GSC__AM13E230X.md#function-dl-gsc-disablenonmainbank0hideprotectionaccess)**(GSC_Regs * gsc)<br>Disable HDP access to NONMAIN region in Bank 0.  |
-| __STATIC_INLINE void | **[DL_GSC_enableNONMAINBank1HideProtectionAccess](group__DL__GSC__AM13E230X.md#function-dl-gsc-enablenonmainbank1hideprotectionaccess)**(GSC_Regs * gsc)<br>Enable HDP access to NONMAIN region in Bank 1.  |
-| __STATIC_INLINE void | **[DL_GSC_disableNONMAINBank1HideProtectionAccess](group__DL__GSC__AM13E230X.md#function-dl-gsc-disablenonmainbank1hideprotectionaccess)**(GSC_Regs * gsc)<br>Disable HDP access to NONMAIN region in Bank 1.  |
 | __STATIC_INLINE void | **[DL_GSC_setVTOR_NS](group__DL__GSC__AM13E230X.md#function-dl-gsc-setvtor-ns)**(GSC_Regs * gsc, uint32_t addr_ns)<br>Set the Vector Table Offset Register (VTOR_NS)  |
 | __STATIC_INLINE void | **[DL_GSC_allowPrivilegeAccessToNonPrivilegedSRAM](group__DL__GSC__AM13E230X.md#function-dl-gsc-allowprivilegeaccesstononprivilegedsram)**(GSC_Regs * gsc)<br>Allow privileged access to non-privileged SRAM regions.  |
 | __STATIC_INLINE void | **[DL_GSC_blockPrivilegeAccessToNonPrivilegeSRAM](group__DL__GSC__AM13E230X.md#function-dl-gsc-blockprivilegeaccesstononprivilegesram)**(GSC_Regs * gsc)<br>Block privileged access to non-privileged SRAM regions.  |
@@ -287,88 +280,6 @@ For returned sector masks:
 * 1: Sector is write protected 
 
 
-### function DL_GSC_configureNONMAINWriteProtect
-
-```
-void DL_GSC_configureNONMAINWriteProtect(
-    GSC_Regs * gsc,
-    DL_GSC_MainFlashBank bank,
-    uint32_t sector0,
-    uint32_t sector1
-)
-```
-
-Configure write protection for NONMAIN flash region. 
-
-**Parameters**: 
-
-  * **gsc** Pointer to the GSC peripheral register block 
-  * **bank** Flash bank to configure (DL_GSC_MAIN_FLASH_BANK_0 or BANK_1) 
-  * **sector0** Write protection mask (bits 1-0 active, R/W1S) 
-  * **sector1** Unused (NONMAIN has only 2 sectors per bank, pass 0)
-
-
-**Note**: FPC_WEPROTNONMAIN is R/W1S: once set, bits cannot be cleared without reset.
-
-Only bits 1-0 are active (bit 0 = sector 0, bit 1 = sector 1).
-
-
-Example usage: 
-
-```cpp
-// Protect both NONMAIN sectors of Bank 0
-DL_GSC_configureNONMAINWriteProtect(gsc, DL_GSC_MAIN_FLASH_BANK_0, 0x3U, 0);
-```
-
-
-### function DL_GSC_getNONMAINWriteProtectStatus
-
-```
-void DL_GSC_getNONMAINWriteProtectStatus(
-    GSC_Regs * gsc,
-    DL_GSC_MainFlashBank bank,
-    uint32_t * sector0,
-    uint32_t * sector1
-)
-```
-
-Get write protection status for NONMAIN flash region. 
-
-**Parameters**: 
-
-  * **gsc** Pointer to the GSC peripheral register block 
-  * **bank** Flash bank to check (DL_GSC_MAIN_FLASH_BANK_0 or BANK_1) 
-  * **sector0** Current FPC_WEPROTNONMAIN value (bits 1-0 active) 
-  * **sector1** Always returns 0 (NONMAIN has only 2 sectors per bank)
-
-
-
-For returned sector0 mask:
-
-* 0: Sector is not write protected
-* 1: Sector is write protected 
-
-
-### function DL_GSC_configureNonMainFlashPrivilege
-
-```
-__STATIC_INLINE void DL_GSC_configureNonMainFlashPrivilege(
-    GSC_Regs * gsc,
-    uint32_t privMask
-)
-```
-
-Configure privilege access for Non-Main Flash (Bank 0) 
-
-**Parameters**: 
-
-  * **gsc** Pointer to the GSC peripheral register block 
-  * **privMask** Privilege mask (bits 1-0): 1 = privileged only, 0 = non-privileged allowed 
-
-
-AM13E2x NONMAIN flash has 2 sectors per bank (4 KB total per bank). Uses (Bank 0 only). Only bits 1-0 are active. Reset value = 0x3 (both sectors privileged by default).
-
-
 ### function DL_GSC_configureMainFlashPrivilege
 
 ```
@@ -484,66 +395,6 @@ __STATIC_INLINE void DL_GSC_enableHideProtectionMode(
 ```
 
 Enable Flash Hide Protection (HDP) mode. 
-
-**Parameters**: 
-
-  * **gsc** Pointer to the GSC peripheral 
-
-
-### function DL_GSC_enableNONMAINBank0HideProtectionAccess
-
-```
-__STATIC_INLINE void DL_GSC_enableNONMAINBank0HideProtectionAccess(
-    GSC_Regs * gsc
-)
-```
-
-Enable HDP access to NONMAIN region in Bank 0. 
-
-**Parameters**: 
-
-  * **gsc** Pointer to the GSC peripheral 
-
-
-### function DL_GSC_disableNONMAINBank0HideProtectionAccess
-
-```
-__STATIC_INLINE void DL_GSC_disableNONMAINBank0HideProtectionAccess(
-    GSC_Regs * gsc
-)
-```
-
-Disable HDP access to NONMAIN region in Bank 0. 
-
-**Parameters**: 
-
-  * **gsc** Pointer to the GSC peripheral 
-
-
-### function DL_GSC_enableNONMAINBank1HideProtectionAccess
-
-```
-__STATIC_INLINE void DL_GSC_enableNONMAINBank1HideProtectionAccess(
-    GSC_Regs * gsc
-)
-```
-
-Enable HDP access to NONMAIN region in Bank 1. 
-
-**Parameters**: 
-
-  * **gsc** Pointer to the GSC peripheral 
-
-
-### function DL_GSC_disableNONMAINBank1HideProtectionAccess
-
-```
-__STATIC_INLINE void DL_GSC_disableNONMAINBank1HideProtectionAccess(
-    GSC_Regs * gsc
-)
-```
-
-Disable HDP access to NONMAIN region in Bank 1. 
 
 **Parameters**: 
 

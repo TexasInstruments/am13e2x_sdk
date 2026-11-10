@@ -1,12 +1,5 @@
 var NAVTREEINDEX23 =
 {
-"group__MCAN__HAL__AM13E230X.html#ggadf9ec5c9e1e87b25444e46b1e28b0841acd44951023eb34d0e0b83f3e60787d46":[2,4,2,84,5],
-"group__MCAN__HAL__AM13E230X.html#ggadf9ec5c9e1e87b25444e46b1e28b0841ae41f5e8e54905152272c8eae8f0ad59a":[2,4,2,84,7],
-"group__MCAN__HAL__AM13E230X.html#ggaee9f4467fb6c3ebbe65a7eb461491d7fa977f21c80f18fed806cd0066f6ca6e57":[2,4,2,80,0],
-"group__MCAN__HAL__AM13E230X.html#ggaee9f4467fb6c3ebbe65a7eb461491d7fabede1e84543063f351aa6db94a7a4159":[2,4,2,80,1],
-"group__SPI__HAL__AM13E230X.html":[2,4,3],
-"group__SPI__HAL__AM13E230X.html#ga0340f7f24e321bdbc56b438f9171145e":[2,4,3,21],
-"group__SPI__HAL__AM13E230X.html#ga0931352e9fba16ccde93fe84e9461b4b":[2,4,3,30],
 "group__SPI__HAL__AM13E230X.html#ga1a9a2b947c81590c4547d3e5eb09050e":[2,4,3,15],
 "group__SPI__HAL__AM13E230X.html#ga2cd1fe91d9f2e55a9262af1d75cd2842":[2,4,3,29],
 "group__SPI__HAL__AM13E230X.html#ga318ea4ece2aa9d9262dfc392e7698d4f":[2,4,3,13],
@@ -249,5 +242,12 @@ var NAVTREEINDEX23 =
 "structDL__ADC__Config.html#a96001a2fac59471dd7481724cc04170e":[2,3,0,7,4],
 "structDL__ADC__Config.html#abe09994533a4587d9e4e03b738e406bc":[2,3,0,7,1],
 "structDL__ADC__Config.html#af155c07fb4397b0df23cfe4bd3a8183e":[2,3,0,7,2],
-"structDL__ADC__CoreConfig.html":[2,3,0,0]
+"structDL__ADC__CoreConfig.html":[2,3,0,0],
+"structDL__ADC__CoreConfig.html#a8cb8b63f53741f7f3497ea58fde7aa93":[2,3,0,0,1],
+"structDL__ADC__CoreConfig.html#ac86c31a458b304cbb27b673ded3f4db3":[2,3,0,0,0],
+"structDL__ADC__IntConfig.html":[2,3,0,6],
+"structDL__ADC__IntConfig.html#a2127a1d5e62eaa9b3eb797905e9fab94":[2,3,0,6,0],
+"structDL__ADC__IntConfig.html#a7d2396e8416c7f220e0d0a8111f6b4fe":[2,3,0,6,3],
+"structDL__ADC__IntConfig.html#aaa1c41c02530575b22c7c4f3b7231ec1":[2,3,0,6,2],
+"structDL__ADC__IntConfig.html#ad3e6349b97f4651043a234b1ffb31c4b":[2,3,0,6,1]
 };

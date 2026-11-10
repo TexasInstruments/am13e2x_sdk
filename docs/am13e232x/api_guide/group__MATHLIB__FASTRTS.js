@@ -1,0 +1,36 @@
+var group__MATHLIB__FASTRTS =
+[
+    [ "FASTRTS_TMU_FloatUInt32", "unionFASTRTS__TMU__FloatUInt32.html", [
+      [ "f32", "unionFASTRTS__TMU__FloatUInt32.html#ae065946e76ff53469da1dd12395ac638", null ],
+      [ "u32", "unionFASTRTS__TMU__FloatUInt32.html#a634614d2e6b00749fdbc402e3c57e622", null ]
+    ] ],
+    [ "acosf", "group__MATHLIB__FASTRTS.html#ga3e085dcc8e09f400136816dbc2a56a25", null ],
+    [ "asinf", "group__MATHLIB__FASTRTS.html#ga68e4969cdd396dc3d4ad5abef13880b1", null ],
+    [ "atan2f", "group__MATHLIB__FASTRTS.html#gae31ff8b5990823ebb5d9746cc0843293", null ],
+    [ "atanf", "group__MATHLIB__FASTRTS.html#ga629de3dc6ca25cb7195928581f5359d2", null ],
+    [ "cosf", "group__MATHLIB__FASTRTS.html#gacc171f0e087ed26abd701c827944a43b", null ],
+    [ "expf", "group__MATHLIB__FASTRTS.html#ga1afc25e5db4387a8480d7cc4ed8d2e6b", null ],
+    [ "FASTRTS_TMU_FLAGS_LUF", "group__MATHLIB__FASTRTS.html#gaa27b44c20a5f57257b739476b4a0da4a", null ],
+    [ "FASTRTS_TMU_FLAGS_LVF", "group__MATHLIB__FASTRTS.html#ga9a1958051a922a2ec9d315221d76f564", null ],
+    [ "FASTRTS_TMU_HALF_PI", "group__MATHLIB__FASTRTS.html#gaa958d2235379960ccbca969a1892c376", null ],
+    [ "FASTRTS_TMU_INV_2PI", "group__MATHLIB__FASTRTS.html#ga9d5cfb8b740a4049cf7daa1dd53d2194", null ],
+    [ "FASTRTS_TMU_LOGF_SCALE", "group__MATHLIB__FASTRTS.html#ga169488965f60d271a5dad1de4e485fa3", null ],
+    [ "FASTRTS_TMU_PI", "group__MATHLIB__FASTRTS.html#gadfac76d40863a6701e985bed12759798", null ],
+    [ "FASTRTS_TMU_TWO_PI", "group__MATHLIB__FASTRTS.html#gab3721c0fde90220b8f34fafdfef50ec7", null ],
+    [ "logf", "group__MATHLIB__FASTRTS.html#gaccce424ce6effa1bfd476479d55dde9c", null ],
+    [ "sinf", "group__MATHLIB__FASTRTS.html#ga6776b8d1a4149fe35e282a76effd8a9d", null ],
+    [ "sqrtf", "group__MATHLIB__FASTRTS.html#ga3d93f9727a460ef2670f5cfd91029fc6", null ],
+    [ "acosf_tmu", "group__MATHLIB__FASTRTS.html#ga7e174f4591e3dc6427329a06c6ea35b1", null ],
+    [ "asinf_tmu", "group__MATHLIB__FASTRTS.html#ga5f2ccfd36299eb1bfb080fbb70d3a178", null ],
+    [ "atan2f_tmu", "group__MATHLIB__FASTRTS.html#gaaa4e0b61f944b6169499d1dae0499113", null ],
+    [ "atanf_tmu", "group__MATHLIB__FASTRTS.html#ga7c2e70ac34e694c6a97c92b6d61d8d7d", null ],
+    [ "cosf_tmu", "group__MATHLIB__FASTRTS.html#gaa8a97e220f3f0fee4280c956db2fb01f", null ],
+    [ "divf_tmu", "group__MATHLIB__FASTRTS.html#ga175b6974dfefb56f71eaee161fa305cc", null ],
+    [ "expf_tmu", "group__MATHLIB__FASTRTS.html#ga535306ae2191da37dec0994c2a00a5ea", null ],
+    [ "FASTRTS_TMU_clearFlags", "group__MATHLIB__FASTRTS.html#ga417da5b3774885e79cc2d49817b72e7b", null ],
+    [ "FASTRTS_TMU_getFlags", "group__MATHLIB__FASTRTS.html#ga05d7002e57e28ab5ccf2b49357a6006d", null ],
+    [ "FASTRTS_TMU_setFlags", "group__MATHLIB__FASTRTS.html#ga4f5c1318606fbfdd8d53692c4a9e5748", null ],
+    [ "logf_tmu", "group__MATHLIB__FASTRTS.html#ga8f854a9844b2b2e386537f80c2e0ac80", null ],
+    [ "sinf_tmu", "group__MATHLIB__FASTRTS.html#gaabbe27d2698333dc6dbac2df57e57172", null ],
+    [ "sqrtf_tmu", "group__MATHLIB__FASTRTS.html#ga791755d22164a078a7a4c74bfc69bf26", null ]
+];

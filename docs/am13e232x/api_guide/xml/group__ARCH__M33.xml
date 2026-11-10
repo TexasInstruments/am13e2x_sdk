@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.13.2" xml:lang="en-US">
+  <compounddef id="group__ARCH__M33" kind="group">
+    <compoundname>ARCH_M33</compoundname>
+    <title>M33 Architecture API</title>
+    <innergroup refid="group__ARCH__CPU__M33">M33 Architecture Common CPU API</innergroup>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="group__ARCH__M33_1ga3590f89779cd2361336bf7165a846696" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Arch_M33_MemManageHandler</definition>
+        <argsstring>(void)</argsstring>
+        <name>Arch_M33_MemManageHandler</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>MemManage Fault Handler. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>User needs to register this MemManage fault handler as the interrupt handler for <computeroutput>MemoryManagement_IRQn</computeroutput>.</para>
+<para>This handler supports user callbacks to handle data access violations and instruction access violations.</para>
+<para>The user callback functions are:<itemizedlist>
+<listitem><para><ref refid="group__ARCH__M33_1gabceba9a7e2d9fbf70102af7d8110bcde" kindref="member">Arch_M33_DataAccessViolationUserCallback</ref> for data access violations</para>
+</listitem><listitem><para><ref refid="group__ARCH__M33_1gab79092610c6a6bd0175d3a8704483db3" kindref="member">Arch_M33_InstructionAccessViolationUserCallback</ref> for instruction access violations</para>
+</listitem></itemizedlist>
+</para>
+<para>This handler based on the return value from the user callback functions decides whether to return to the faulting instruction itself or to the next instruction.</para>
+<para>The advantages of using this handler are:<itemizedlist>
+<listitem><para>Application can decide to skip the faulting instruction.</para>
+</listitem><listitem><para>Differentiation between data and instruction access violations.<itemizedlist>
+<listitem><para><simplesect kind="note"><para>This handler loops indefinitely if neither a data nor instruction access violation is detected.</para>
+</simplesect>
+If this is not desired, the default <computeroutput>MemManage_Handler</computeroutput> can be used instead. </para>
+</listitem></itemizedlist>
+</para>
+</listitem></itemizedlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/arch/m33/include/arch_m33.h" line="80" column="6" declfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/arch/m33/include/arch_m33.h" declline="80" declcolumn="6"/>
+      </memberdef>
+      <memberdef kind="function" id="group__ARCH__M33_1gabceba9a7e2d9fbf70102af7d8110bcde" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t Arch_M33_DataAccessViolationUserCallback</definition>
+        <argsstring>(void)</argsstring>
+        <name>Arch_M33_DataAccessViolationUserCallback</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>Data Access Violation User callback function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Applications can define custom data access violation handling using this callback function.</para>
+<para>Return zero to exit from the fault handler back to the instruction that generated the fault.</para>
+<para>Return non-zero to exit to the &quot;next&quot; instruction after that generated the fault.</para>
+<para>The default weak handler just loops indefinitely. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/arch/m33/include/arch_m33.h" line="93" column="10" declfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/arch/m33/include/arch_m33.h" declline="93" declcolumn="10"/>
+      </memberdef>
+      <memberdef kind="function" id="group__ARCH__M33_1gab79092610c6a6bd0175d3a8704483db3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t Arch_M33_InstructionAccessViolationUserCallback</definition>
+        <argsstring>(void)</argsstring>
+        <name>Arch_M33_InstructionAccessViolationUserCallback</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>Instruction Access Violation User callback function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Applications can define custom instruction access violation handling using this callback function.</para>
+<para>Return zero to exit from the fault handler back to the faulty instruction fetch.</para>
+<para>Return non-zero to exit to the &quot;next&quot; instruction of the one which prefetched the invalid instruction.</para>
+<para>The default weak handler just loops indefinitely. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/arch/m33/include/arch_m33.h" line="106" column="10" declfile="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/arch/m33/include/arch_m33.h" declline="106" declcolumn="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+  </compounddef>
+</doxygen>

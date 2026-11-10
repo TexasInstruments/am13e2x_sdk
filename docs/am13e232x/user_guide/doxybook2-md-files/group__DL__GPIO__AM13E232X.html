@@ -1,0 +1,2213 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Driverlib GPIO API &mdash; AM13E232X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../_static/ti-logo.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Driverlib GSC API" href="group__DL__GSC__AM13E232X.html" />
+    <link rel="prev" title="Driverlib FRI API" href="group__DL__FRI__AM13E232X.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            AM13E232X SDK User Guide v26.02.00
+              <img src="../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__BOARD__COMPONENTS.html">Board Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__COMPILER.html">Compiler specific types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__DCL__API__MODULE.html">Digital Control Library (DCL)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="group__DL__AM13E232X.html">Driverlib (AM13E232X) APIs</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="group__DL__ADC__AM13E232X.html">Driverlib ADC API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__AES__AM13E232X.html">Driverlib AES API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__CMPSS__LITE__AM13E232X.html">Driverlib CMPSSLITE API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__COMMON__AM13E232X.html">Driverlib common API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__CORE__AM13E232X.html">Driverlib CORE API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__CRCP__AM13E232X.html">Driverlib CRCP API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__DMA__AM13E232X.html">Driverlib DMA API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__ECAP__AM13E232X.html">Driverlib ECAP API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__EPWM.html">DL EPWM API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__EQEP__AM13E232X.html">Driverlib EQEP API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__ESCSS__AM13E232X.html">Driverlib ESCSS API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__FACTORYREGION__AM13E232X.html">Driverlib FACTORYREGION API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__FLASH__AM13E232X.html">Driverlib FLASH API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__FLASHCTL__AM13E232X.html">Driverlib FLASHCTL API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__FRI__AM13E232X.html">Driverlib FRI API</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Driverlib GPIO API</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#types">Types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#functions">Functions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#defines">Defines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#detailed-description">Detailed Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#types-documentation">Types Documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#functions-documentation">Functions Documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#macros-documentation">Macros Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__GSC__AM13E232X.html">Driverlib GSC API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__KEYSTORECTL__AM13E232X.html">Driverlib KEYSTORECTL API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__MCAN__AM13E232X.html">Driverlib MCAN API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__MCPWM__AM13E232X.html">Driverlib MCPWM API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__PGA__AM13E232X.html">Driverlib PGA API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__SDFM.html">DL SDFM API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__SPGSS__AM13E232X.html">Driverlib SPGSS API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__SYSCTL__AM13E232X.html">Driverlib SYSCTL API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__SYSTICK__AM13E232X.html">Driverlib SYSTICK API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__TIMER__AM13E232X.html">Driverlib TIMER API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__TIMERG__AM13E232X.html">Driverlib TIMERG API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__TINIELITE__AM13E232X.html">Driverlib TINIELITE API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__UNICOMM__AM13E232X.html">Driverlib UNICOMM API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__UNICOMMI2CC__AM13E232X.html">Driverlib I2CC API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__UNICOMMI2CT__AM13E232X.html">Driverlib I2CT API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__UNICOMMSPI__AM13E232X.html">Driverlib SPI API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__UNICOMMUART__AM13E232X.html">Driverlib UART API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__WWDT__AM13E232X.html">Driverlib WWDT API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DL__XBAR__AM13E232X.html">Driverlib XBAR API</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="group__HAL__AM13E232X.html">HAL (AM13E232X) API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__MATHLIB.html">MATHLIB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__UTILS.html">Utils API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_classes.html">Structures</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">AM13E232X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index_groups.html">API Guide</a></li>
+          <li class="breadcrumb-item"><a href="group__DL__AM13E232X.html">Driverlib (AM13E232X) APIs</a></li>
+      <li class="breadcrumb-item active">Driverlib GPIO API</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="driverlib-gpio-api">
+<h1>Driverlib GPIO API<a class="headerlink" href="#driverlib-gpio-api" title="Link to this heading"></a></h1>
+<p><strong>Module:</strong> <strong><a class="reference internal" href="group__DL__AM13E232X.html"><span class="std std-doc">Driverlib (AM13E232X) APIs</span></a></strong></p>
+<p><a class="reference internal" href="#detailed-description"><span class="xref myst">More…</span></a></p>
+<section id="types">
+<h2>Types<a class="headerlink" href="#types" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-gpio-inversion"><span class="std std-ref">DL_GPIO_INVERSION</span></a></strong> { DL_GPIO_INVERSION_ENABLE = IOMUX_PINCM_INV_ENABLE, DL_GPIO_INVERSION_DISABLE = IOMUX_PINCM_INV_DISABLE}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_INVERSION</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-gpio-drive-strength"><span class="std std-ref">DL_GPIO_DRIVE_STRENGTH</span></a></strong> { DL_GPIO_DRIVE_STRENGTH_LOW = IOMUX_PINCM_DRV_DRVVAL0, DL_GPIO_DRIVE_STRENGTH_HIGH = IOMUX_PINCM_DRV_DRVVAL1}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_DRIVE_STRENGTH</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-gpio-resistor"><span class="std std-ref">DL_GPIO_RESISTOR</span></a></strong> { DL_GPIO_RESISTOR_NONE = (IOMUX_PINCM_PIPU_DISABLE</p></td>
+</tr>
+<tr class="row-odd"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-gpio-inputenable"><span class="std std-ref">DL_GPIO_INPUTENABLE</span></a></strong> { DL_GPIO_INPUT_ENABLE = IOMUX_PINCM_INENA_ENABLE, DL_GPIO_INPUT_DISABLE = IOMUX_PINCM_INENA_DISABLE}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_INPUTENABLE</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-gpio-wakeup"><span class="std std-ref">DL_GPIO_WAKEUP</span></a></strong> { DL_GPIO_WAKEUP_ENABLE = IOMUX_PINCM_WUEN_ENABLE, DL_GPIO_WAKEUP_DISABLE = IOMUX_PINCM_WUEN_DISABLE, DL_GPIO_WAKEUP_ON_0 = (IOMUX_PINCM_WUEN_ENABLE</p></td>
+</tr>
+<tr class="row-odd"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-gpio-wakeup-compare-value"><span class="std std-ref">DL_GPIO_WAKEUP_COMPARE_VALUE</span></a></strong> { DL_GPIO_WAKEUP_COMPARE_VALUE_0 = IOMUX_PINCM_WCOMP_MATCH0, DL_GPIO_WAKEUP_COMPARE_VALUE_1 = IOMUX_PINCM_WCOMP_MATCH1}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_WAKEUP_COMPARE_VALUE</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-gpio-hiz"><span class="std std-ref">DL_GPIO_HIZ</span></a></strong> { DL_GPIO_HIZ_ENABLE = IOMUX_PINCM_HIZ1_ENABLE, DL_GPIO_HIZ_DISABLE = IOMUX_PINCM_HIZ1_DISABLE}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_HIZ</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-gpio-event-route"><span class="std std-ref">DL_GPIO_EVENT_ROUTE</span></a></strong> { DL_GPIO_GEN_EVENT0 = 0, DL_GPIO_GEN_EVENT1 = 1}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_EVENT_ROUTE</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-gpio-iidx"><span class="std std-ref">DL_GPIO_IIDX</span></a></strong> { DL_GPIO_IIDX_NO_INTR = GPIO_CPU_INT_IIDX_STAT_NO_INTR, DL_GPIO_IIDX_DIO0 = GPIO_CPU_INT_IIDX_STAT_DIO0, DL_GPIO_IIDX_DIO1 = GPIO_CPU_INT_IIDX_STAT_DIO1, DL_GPIO_IIDX_DIO2 = GPIO_CPU_INT_IIDX_STAT_DIO2, DL_GPIO_IIDX_DIO3 = GPIO_CPU_INT_IIDX_STAT_DIO3, DL_GPIO_IIDX_DIO4 = GPIO_CPU_INT_IIDX_STAT_DIO4, DL_GPIO_IIDX_DIO5 = GPIO_CPU_INT_IIDX_STAT_DIO5, DL_GPIO_IIDX_DIO6 = GPIO_CPU_INT_IIDX_STAT_DIO6, DL_GPIO_IIDX_DIO7 = GPIO_CPU_INT_IIDX_STAT_DIO7, DL_GPIO_IIDX_DIO8 = GPIO_CPU_INT_IIDX_STAT_DIO8, DL_GPIO_IIDX_DIO9 = GPIO_CPU_INT_IIDX_STAT_DIO9, DL_GPIO_IIDX_DIO10 = GPIO_CPU_INT_IIDX_STAT_DIO10, DL_GPIO_IIDX_DIO11 = GPIO_CPU_INT_IIDX_STAT_DIO11, DL_GPIO_IIDX_DIO12 = GPIO_CPU_INT_IIDX_STAT_DIO12, DL_GPIO_IIDX_DIO13 = GPIO_CPU_INT_IIDX_STAT_DIO13, DL_GPIO_IIDX_DIO14 = GPIO_CPU_INT_IIDX_STAT_DIO14, DL_GPIO_IIDX_DIO15 = GPIO_CPU_INT_IIDX_STAT_DIO15, DL_GPIO_IIDX_DIO16 = GPIO_CPU_INT_IIDX_STAT_DIO16, DL_GPIO_IIDX_DIO17 = GPIO_CPU_INT_IIDX_STAT_DIO17, DL_GPIO_IIDX_DIO18 = GPIO_CPU_INT_IIDX_STAT_DIO18, DL_GPIO_IIDX_DIO19 = GPIO_CPU_INT_IIDX_STAT_DIO19, DL_GPIO_IIDX_DIO20 = GPIO_CPU_INT_IIDX_STAT_DIO20, DL_GPIO_IIDX_DIO21 = GPIO_CPU_INT_IIDX_STAT_DIO21, DL_GPIO_IIDX_DIO22 = GPIO_CPU_INT_IIDX_STAT_DIO22, DL_GPIO_IIDX_DIO23 = GPIO_CPU_INT_IIDX_STAT_DIO23, DL_GPIO_IIDX_DIO24 = GPIO_CPU_INT_IIDX_STAT_DIO24, DL_GPIO_IIDX_DIO25 = GPIO_CPU_INT_IIDX_STAT_DIO25, DL_GPIO_IIDX_DIO26 = GPIO_CPU_INT_IIDX_STAT_DIO26, DL_GPIO_IIDX_DIO27 = GPIO_CPU_INT_IIDX_STAT_DIO27, DL_GPIO_IIDX_DIO28 = GPIO_CPU_INT_IIDX_STAT_DIO28, DL_GPIO_IIDX_DIO29 = GPIO_CPU_INT_IIDX_STAT_DIO29, DL_GPIO_IIDX_DIO30 = GPIO_CPU_INT_IIDX_STAT_DIO30, DL_GPIO_IIDX_DIO31 = GPIO_CPU_INT_IIDX_STAT_DIO31}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_IIDX</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-gpio-peripheral-connection-value"><span class="std std-ref">DL_GPIO_PERIPHERAL_CONNECTION_VALUE</span></a></strong> { DL_GPIO_PERIPHERAL_CONNECTED = IOMUX_PINCM_PC_CONNECTED, DL_GPIO_PERIPHERAL_UNCONNECTED = IOMUX_PINCM_PC_UNCONNECTED}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_PERIPHERAL_CONNECTION_VALUE</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-gpio-pullup-value"><span class="std std-ref">DL_GPIO_PULLUP_VALUE</span></a></strong> { DL_GPIO_PULLUP_ENABLE = IOMUX_PINCM_PIPU_ENABLE, DL_GPIO_PULLUP_DISABLE = IOMUX_PINCM_PIPU_DISABLE}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_PULLUP_VALUE</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-dl-gpio-pulldown-value"><span class="std std-ref">DL_GPIO_PULLDOWN_VALUE</span></a></strong> { DL_GPIO_PULLDOWN_ENABLE = IOMUX_PINCM_PIPD_ENABLE, DL_GPIO_PULLDOWN_DISABLE = IOMUX_PINCM_PIPD_DISABLE}<br><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_PULLDOWN_VALUE</span></a>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-initdigitaloutput"><span class="std std-ref">DL_GPIO_initDigitalOutput</span></a></strong>(uint32_t pincmIndex)<br>Configures a pin as a basic GPIO output.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-initdigitaloutputfeatures"><span class="std std-ref">DL_GPIO_initDigitalOutputFeatures</span></a></strong>(uint32_t pincmIndex, <a class="reference internal" href="#enum-dl-gpio-inversion"><span class="std std-ref">DL_GPIO_INVERSION</span></a> inversion, <a class="reference internal" href="#enum-dl-gpio-resistor"><span class="std std-ref">DL_GPIO_RESISTOR</span></a> internalResistor, <a class="reference internal" href="#enum-dl-gpio-drive-strength"><span class="std std-ref">DL_GPIO_DRIVE_STRENGTH</span></a> driveStrength, <a class="reference internal" href="#enum-dl-gpio-hiz"><span class="std std-ref">DL_GPIO_HIZ</span></a> hiZ)<br>Configures a pin as a GPIO output and configures additional functionalities.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-initdigitalinput"><span class="std std-ref">DL_GPIO_initDigitalInput</span></a></strong>(uint32_t pincmIndex)<br>Configures a pin as a basic GPIO input.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-initdigitalinputfeatures"><span class="std std-ref">DL_GPIO_initDigitalInputFeatures</span></a></strong>(uint32_t pincmIndex, <a class="reference internal" href="#enum-dl-gpio-inversion"><span class="std std-ref">DL_GPIO_INVERSION</span></a> inversion, <a class="reference internal" href="#enum-dl-gpio-resistor"><span class="std std-ref">DL_GPIO_RESISTOR</span></a> internalResistor, <a class="reference internal" href="#enum-dl-gpio-wakeup"><span class="std std-ref">DL_GPIO_WAKEUP</span></a> wakeup)<br>Configures a pin as a GPIO input.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-initperipheraloutputfunction"><span class="std std-ref">DL_GPIO_initPeripheralOutputFunction</span></a></strong>(uint32_t pincmIndex, uint32_t function)<br>Configure a pin to operate with peripheral output functionality.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-initperipheraloutputfunctionfeatures"><span class="std std-ref">DL_GPIO_initPeripheralOutputFunctionFeatures</span></a></strong>(uint32_t pincmIndex, uint32_t function, <a class="reference internal" href="#enum-dl-gpio-inversion"><span class="std std-ref">DL_GPIO_INVERSION</span></a> inversion, <a class="reference internal" href="#enum-dl-gpio-resistor"><span class="std std-ref">DL_GPIO_RESISTOR</span></a> internalResistor, <a class="reference internal" href="#enum-dl-gpio-drive-strength"><span class="std std-ref">DL_GPIO_DRIVE_STRENGTH</span></a> driveStrength, <a class="reference internal" href="#enum-dl-gpio-hiz"><span class="std std-ref">DL_GPIO_HIZ</span></a> hiZ)<br>Configure a pin to operate with peripheral output functionality with optional features.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-initperipheralinputfunction"><span class="std std-ref">DL_GPIO_initPeripheralInputFunction</span></a></strong>(uint32_t pincmIndex, uint32_t function)<br>Configure a pin to operate with peripheral input functionality.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-initperipheralinputfunctionfeatures"><span class="std std-ref">DL_GPIO_initPeripheralInputFunctionFeatures</span></a></strong>(uint32_t pincmIndex, uint32_t function, <a class="reference internal" href="#enum-dl-gpio-inversion"><span class="std std-ref">DL_GPIO_INVERSION</span></a> inversion, <a class="reference internal" href="#enum-dl-gpio-resistor"><span class="std std-ref">DL_GPIO_RESISTOR</span></a> internalResistor, <a class="reference internal" href="#enum-dl-gpio-wakeup"><span class="std std-ref">DL_GPIO_WAKEUP</span></a> wakeup)<br>Configure a pin to operate with peripheral input functionality with optional features.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-initperipheralanalogfunction"><span class="std std-ref">DL_GPIO_initPeripheralAnalogFunction</span></a></strong>(uint32_t pincmIndex)<br>Configure a pin to operate with analog functionality.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-enablewakeup"><span class="std std-ref">DL_GPIO_enableWakeUp</span></a></strong>(uint32_t pincmIndex)<br>Set GPIO pin’s wakeup enable bit.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-disablewakeup"><span class="std std-ref">DL_GPIO_disableWakeUp</span></a></strong>(uint32_t pincmIndex)<br>Clear GPIO pin’s wakeup enable bit.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE bool</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-iswakeupenabled"><span class="std std-ref">DL_GPIO_isWakeUpEnabled</span></a></strong>(uint32_t pincmIndex)<br>Returns if GPIO pin’s wake up bit is enabled.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-setwakeupcomparevalue"><span class="std std-ref">DL_GPIO_setWakeupCompareValue</span></a></strong>(uint32_t pincmIndex, <a class="reference internal" href="#enum-dl-gpio-wakeup-compare-value"><span class="std std-ref">DL_GPIO_WAKEUP_COMPARE_VALUE</span></a> value)<br>Set the compare value to use for wake for the specified pin.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-setinputenablebit"><span class="std std-ref">DL_GPIO_setInputEnableBit</span></a></strong>(uint32_t pincmIndex, <a class="reference internal" href="#enum-dl-gpio-inputenable"><span class="std std-ref">DL_GPIO_INPUTENABLE</span></a> value)<br>Set the Input Enable bits.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-gpio-wakeup-compare-value"><span class="std std-ref">DL_GPIO_WAKEUP_COMPARE_VALUE</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-getwakeupcomparevalue"><span class="std std-ref">DL_GPIO_getWakeupCompareValue</span></a></strong>(uint32_t pincmIndex)<br>Get the compare value to use for wake for the specified pin.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE bool</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-iswakestategenerated"><span class="std std-ref">DL_GPIO_isWakeStateGenerated</span></a></strong>(uint32_t pincmIndex)<br>Checks if the GPIO pin’s Wake State bit is active.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-enablehiz"><span class="std std-ref">DL_GPIO_enableHiZ</span></a></strong>(uint32_t pincmIndex)<br>Enable Hi-Z for the pin.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-disablehiz"><span class="std std-ref">DL_GPIO_disableHiZ</span></a></strong>(uint32_t pincmIndex)<br>Disable Hi-Z for the pin.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE uint32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-readpincmreg"><span class="std std-ref">DL_GPIO_readPincmReg</span></a></strong>(uint32_t pincmIndex)<br>Read the PINCM Register value.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-enablepower"><span class="std std-ref">DL_GPIO_enablePower</span></a></strong>(GPIO_Regs * gpio)<br>Enables the Peripheral Write Enable (PWREN) register for the GPIO.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-disablepower"><span class="std std-ref">DL_GPIO_disablePower</span></a></strong>(GPIO_Regs * gpio)<br>Disables the Peripheral Write Enable (PWREN) register for the GPIO.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE bool</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-ispowerenabled"><span class="std std-ref">DL_GPIO_isPowerEnabled</span></a></strong>(GPIO_Regs * gpio)<br>Returns if the Peripheral Write Enable (PWREN) register for the GPIO is enabled.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-reset"><span class="std std-ref">DL_GPIO_reset</span></a></strong>(GPIO_Regs * gpio)<br>Resets gpio peripheral.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE bool</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-isreset"><span class="std std-ref">DL_GPIO_isReset</span></a></strong>(GPIO_Regs * gpio)<br>Returns if gpio peripheral was reset.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE uint32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-readpins"><span class="std std-ref">DL_GPIO_readPins</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Read a group of GPIO pins.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-writepins"><span class="std std-ref">DL_GPIO_writePins</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Write a group of GPIO pins.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-writepinsval"><span class="std std-ref">DL_GPIO_writePinsVal</span></a></strong>(GPIO_Regs * gpio, uint32_t pinsMask, uint32_t pinsVal)<br>Update the value of one or more GPIO pins.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-setpins"><span class="std std-ref">DL_GPIO_setPins</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Set a group of GPIO pins.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-clearpins"><span class="std std-ref">DL_GPIO_clearPins</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Clear a group of GPIO pins.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-togglepins"><span class="std std-ref">DL_GPIO_togglePins</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Toggle a group of GPIO pins.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-enableoutput"><span class="std std-ref">DL_GPIO_enableOutput</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Enable output on a group of GPIO pins.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-disableoutput"><span class="std std-ref">DL_GPIO_disableOutput</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Disable output on a group of GPIO pins.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-enabledmaaccess"><span class="std std-ref">DL_GPIO_enableDMAAccess</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Enable DMA access on a group of pins.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-disabledmaaccess"><span class="std std-ref">DL_GPIO_disableDMAAccess</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Disable DMA access on a group of pins.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE uint32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-isdmaccessenabled"><span class="std std-ref">DL_GPIO_isDMAccessEnabled</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Check if DMA access is enabled on a group of pins.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-setpinspolarity"><span class="std std-ref">DL_GPIO_setPinsPolarity</span></a></strong>(GPIO_Regs * gpio, uint64_t polarity, uint64_t polarityMask)<br>Set the polarity of group of pins.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE uint64_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-getpinspolarity"><span class="std std-ref">DL_GPIO_getPinsPolarity</span></a></strong>(GPIO_Regs * gpio)<br>Get the polarity of all GPIO pins.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-setpinsinputfilter"><span class="std std-ref">DL_GPIO_setPinsInputFilter</span></a></strong>(GPIO_Regs * gpio, uint64_t filter, uint64_t filterMask)<br>Set the input filter of group of pins.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE uint64_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-getpinsinputfilter"><span class="std std-ref">DL_GPIO_getPinsInputFilter</span></a></strong>(GPIO_Regs * gpio)<br>Get the input filter for all GPIO pins.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-enableglobalfastwake"><span class="std std-ref">DL_GPIO_enableGlobalFastWake</span></a></strong>(GPIO_Regs * gpio)<br>Enable Global Fast Wake.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-disableglobalfastwake"><span class="std std-ref">DL_GPIO_disableGlobalFastWake</span></a></strong>(GPIO_Regs * gpio)<br>Disable Global Fast Wake.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-enablefastwakepins"><span class="std std-ref">DL_GPIO_enableFastWakePins</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Enable fast wake for pins.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-disablefastwakepins"><span class="std std-ref">DL_GPIO_disableFastWakePins</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Disable fast wake for pins.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE uint32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-getenabledfastwakepins"><span class="std std-ref">DL_GPIO_getEnabledFastWakePins</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Check which pins have fast wake feature enabled.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-enableinterrupt"><span class="std std-ref">DL_GPIO_enableInterrupt</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Enable GPIO interrupts.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-disableinterrupt"><span class="std std-ref">DL_GPIO_disableInterrupt</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Disable GPIO interrupts.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE uint32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-getenabledinterrupts"><span class="std std-ref">DL_GPIO_getEnabledInterrupts</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Check which GPIO interrupts are enabled.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE uint32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-getenabledinterruptstatus"><span class="std std-ref">DL_GPIO_getEnabledInterruptStatus</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Check interrupt flag of enabled GPIO interrupts.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-setinterrupt"><span class="std std-ref">DL_GPIO_setInterrupt</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Set interrupt flag of any GPIO.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE uint32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-getrawinterruptstatus"><span class="std std-ref">DL_GPIO_getRawInterruptStatus</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Check interrupt flag of any GPIO interrupt.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE <a class="reference internal" href="#enum-dl-gpio-iidx"><span class="std std-ref">DL_GPIO_IIDX</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-getpendinginterrupt"><span class="std std-ref">DL_GPIO_getPendingInterrupt</span></a></strong>(GPIO_Regs * gpio)<br>Get highest priority pending GPIO interrupt.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-clearinterruptstatus"><span class="std std-ref">DL_GPIO_clearInterruptStatus</span></a></strong>(GPIO_Regs * gpio, uint32_t pins)<br>Clear pending GPIO interrupts.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-enableevents"><span class="std std-ref">DL_GPIO_enableEvents</span></a></strong>(GPIO_Regs * gpio, <a class="reference internal" href="#enum-dl-gpio-event-route"><span class="std std-ref">DL_GPIO_EVENT_ROUTE</span></a> index, uint32_t pins)<br>Enables GPIO events.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-disableevents"><span class="std std-ref">DL_GPIO_disableEvents</span></a></strong>(GPIO_Regs * gpio, <a class="reference internal" href="#enum-dl-gpio-event-route"><span class="std std-ref">DL_GPIO_EVENT_ROUTE</span></a> index, uint32_t pins)<br>Disable GPIO events.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE uint32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-getenabledevents"><span class="std std-ref">DL_GPIO_getEnabledEvents</span></a></strong>(GPIO_Regs * gpio, <a class="reference internal" href="#enum-dl-gpio-event-route"><span class="std std-ref">DL_GPIO_EVENT_ROUTE</span></a> index, uint32_t pins)<br>Check which GPIO events are enabled.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE uint32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-getenabledeventstatus"><span class="std std-ref">DL_GPIO_getEnabledEventStatus</span></a></strong>(GPIO_Regs * gpio, <a class="reference internal" href="#enum-dl-gpio-event-route"><span class="std std-ref">DL_GPIO_EVENT_ROUTE</span></a> index, uint32_t pins)<br>Checks if any of the GPIO events which were previously enabled are pending.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-cleareventstatus"><span class="std std-ref">DL_GPIO_clearEventStatus</span></a></strong>(GPIO_Regs * gpio, <a class="reference internal" href="#enum-dl-gpio-event-route"><span class="std std-ref">DL_GPIO_EVENT_ROUTE</span></a> index, uint32_t pins)<br>Clear pending GPIO event.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE uint32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-getperipheralfunctionbits"><span class="std std-ref">DL_GPIO_getPeripheralFunctionBits</span></a></strong>(uint32_t pincmIndex)<br>Get Peripheral Function bits value.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-setperipheralfunctionbits"><span class="std std-ref">DL_GPIO_setPeripheralFunctionBits</span></a></strong>(uint32_t pincmIndex, uint32_t value)<br>set Peripheral Connection value</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE bool</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-isperipheralconnected"><span class="std std-ref">DL_GPIO_isPeripheralConnected</span></a></strong>(uint32_t pincmIndex)<br>Get Peripheral Connection status.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-connectperipheral"><span class="std std-ref">DL_GPIO_connectPeripheral</span></a></strong>(uint32_t pincmIndex, <a class="reference internal" href="#enum-dl-gpio-peripheral-connection-value"><span class="std std-ref">DL_GPIO_PERIPHERAL_CONNECTION_VALUE</span></a> value)<br>set Peripheral Connection value</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE bool</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-ispullup"><span class="std std-ref">DL_GPIO_isPullUp</span></a></strong>(uint32_t pincmIndex)<br>Get Pullup bit value.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-setpullupbit"><span class="std std-ref">DL_GPIO_setPullUpBit</span></a></strong>(uint32_t pincmIndex, <a class="reference internal" href="#enum-dl-gpio-pullup-value"><span class="std std-ref">DL_GPIO_PULLUP_VALUE</span></a> value)<br>set pul up value</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE bool</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-ispulldown"><span class="std std-ref">DL_GPIO_isPullDown</span></a></strong>(uint32_t pincmIndex)<br>Get Pulldown bit value.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-setpulldownbit"><span class="std std-ref">DL_GPIO_setPullDownBit</span></a></strong>(uint32_t pincmIndex, <a class="reference internal" href="#enum-dl-gpio-pulldown-value"><span class="std std-ref">DL_GPIO_PULLDOWN_VALUE</span></a> value)<br>set pulldown value</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE bool</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-isinputenabled"><span class="std std-ref">DL_GPIO_isInputEnabled</span></a></strong>(uint32_t pincmIndex)<br>Get Input Enable value.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE bool</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-ishighdriveenabled"><span class="std std-ref">DL_GPIO_isHighDriveEnabled</span></a></strong>(uint32_t pincmIndex)<br>Is Hi-Drive enable.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-setdrivestrength"><span class="std std-ref">DL_GPIO_setDriveStrength</span></a></strong>(uint32_t pincmIndex, <a class="reference internal" href="#enum-dl-gpio-drive-strength"><span class="std std-ref">DL_GPIO_DRIVE_STRENGTH</span></a> value)<br>Set the drive strength.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE bool</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-isdatainverted"><span class="std std-ref">DL_GPIO_isdataInverted</span></a></strong>(uint32_t pincmIndex)<br>Get Data Inversion bit value.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-setdatainversion"><span class="std std-ref">DL_GPIO_setDataInversion</span></a></strong>(uint32_t pincmIndex, <a class="reference internal" href="#enum-dl-gpio-inversion"><span class="std std-ref">DL_GPIO_INVERSION</span></a> value)<br>Set data inversion value.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE bool</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-isopendrainenabled"><span class="std std-ref">DL_GPIO_isOpenDrainEnabled</span></a></strong>(uint32_t pincmIndex)<br>is OpenDrain enabled</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-setopendrain"><span class="std std-ref">DL_GPIO_setOpenDrain</span></a></strong>(uint32_t pincmIndex, <a class="reference internal" href="#enum-dl-gpio-hiz"><span class="std std-ref">DL_GPIO_HIZ</span></a> value)<br>Enable or disable open-drain.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-gpio-resetpincmregister"><span class="std std-ref">DL_GPIO_resetPincmRegister</span></a></strong>(uint32_t pincmIndex)<br>Place PinCM register in known reset state.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="defines">
+<h2>Defines<a class="headerlink" href="#defines" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-gpio-pin-edge-disable"><span class="std std-ref">DL_GPIO_PIN_EDGE_DISABLE</span></a></strong>(pinNum) <br>Disable edge detection for a GPIO Pin.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-gpio-pin-edge-rise"><span class="std std-ref">DL_GPIO_PIN_EDGE_RISE</span></a></strong>(pinNum) <br>Enable detection on rising edge for a GPIO Pin.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-gpio-pin-edge-fall"><span class="std std-ref">DL_GPIO_PIN_EDGE_FALL</span></a></strong>(pinNum) <br>Enable detection on falling edge for a GPIO Pin.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-gpio-pin-edge-rise-fall"><span class="std std-ref">DL_GPIO_PIN_EDGE_RISE_FALL</span></a></strong>(pinNum) <br>Enable detection on both rising and falling edge for a GPIO Pin.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-gpio-pin-input-filter-disable"><span class="std std-ref">DL_GPIO_PIN_INPUT_FILTER_DISABLE</span></a></strong>(pinNum) <br>Disable input filter for a GPIO Pin.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-gpio-pin-input-filter-1-cycle"><span class="std std-ref">DL_GPIO_PIN_INPUT_FILTER_1_CYCLE</span></a></strong>(pinNum) <br>Enable input filter to 1 ulpclk period for a GPIO Pin.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-gpio-pin-input-filter-3-cycles"><span class="std std-ref">DL_GPIO_PIN_INPUT_FILTER_3_CYCLES</span></a></strong>(pinNum) <br>Enable input filter to 3 ulpclk periods for a GPIO Pin.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-gpio-pin-input-filter-8-cycles"><span class="std std-ref">DL_GPIO_PIN_INPUT_FILTER_8_CYCLES</span></a></strong>(pinNum) <br>Enable input filter to 8 ulpclk periods for a GPIO Pin.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a></strong>(pinNum) <br>GPIO Bit mask for a particular Pin.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-gpio-bit-mask"><span class="std std-ref">DL_GPIO_BIT_MASK</span></a></strong>(pinNum)</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-gpio-lower-regval"><span class="std std-ref">DL_GPIO_LOWER_REGVAL</span></a></strong>(val)</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dl-gpio-higher-regval"><span class="std std-ref">DL_GPIO_HIGHER_REGVAL</span></a></strong>(val)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="detailed-description">
+<h2>Detailed Description<a class="headerlink" href="#detailed-description" title="Link to this heading"></a></h2>
+<p>The GPIO Driver Library allows full configuration of the GPIO module. The GPIO peripheral provides the user with a means to write data out and read data in to and from the device pins. It also provides a way to detect wakeup events while the device is in low power state.</p>
+</section>
+<section id="types-documentation">
+<h2>Types Documentation<a class="headerlink" href="#types-documentation" title="Link to this heading"></a></h2>
+<section id="enum-dl-gpio-inversion">
+<h3>enum DL_GPIO_INVERSION<a class="headerlink" href="#enum-dl-gpio-inversion" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DL_GPIO_INVERSION_ENABLE</p></td>
+<td><p>IOMUX_PINCM_INV_ENABLE</p></td>
+<td><p>Enable Inversion</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_INVERSION_DISABLE</p></td>
+<td><p>IOMUX_PINCM_INV_DISABLE</p></td>
+<td><p>Disable Inversion</p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_INVERSION</span></a>.</p>
+</section>
+<section id="enum-dl-gpio-drive-strength">
+<h3>enum DL_GPIO_DRIVE_STRENGTH<a class="headerlink" href="#enum-dl-gpio-drive-strength" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DL_GPIO_DRIVE_STRENGTH_LOW</p></td>
+<td><p>IOMUX_PINCM_DRV_DRVVAL0</p></td>
+<td><p>Disable High-Drive Strength</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_DRIVE_STRENGTH_HIGH</p></td>
+<td><p>IOMUX_PINCM_DRV_DRVVAL1</p></td>
+<td><p>Enable High-Drive (where allowed)</p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_DRIVE_STRENGTH</span></a>.</p>
+</section>
+<section id="enum-dl-gpio-resistor">
+<h3>enum DL_GPIO_RESISTOR<a class="headerlink" href="#enum-dl-gpio-resistor" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DL_GPIO_RESISTOR_NONE</p></td>
+<td><p>(IOMUX_PINCM_PIPU_DISABLE | IOMUX_PINCM_PIPD_DISABLE)</p></td>
+<td><p>Use no pull up/pull down resistors on pin</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_RESISTOR_PULL_UP</p></td>
+<td><p>(IOMUX_PINCM_PIPU_ENABLE | IOMUX_PINCM_PIPD_DISABLE)</p></td>
+<td><p>Use a pull up resistor on the pin</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_GPIO_RESISTOR_PULL_DOWN</p></td>
+<td><p>(IOMUX_PINCM_PIPU_DISABLE | IOMUX_PINCM_PIPD_ENABLE)</p></td>
+<td><p>Use a pull down resistor on the pin</p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_RESISTOR</span></a>.</p>
+</section>
+<section id="enum-dl-gpio-inputenable">
+<h3>enum DL_GPIO_INPUTENABLE<a class="headerlink" href="#enum-dl-gpio-inputenable" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DL_GPIO_INPUT_ENABLE</p></td>
+<td><p>IOMUX_PINCM_INENA_ENABLE</p></td>
+<td><p>Enable Input block on pin</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_INPUT_DISABLE</p></td>
+<td><p>IOMUX_PINCM_INENA_DISABLE</p></td>
+<td><p>Disable Input block on pin</p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_INPUTENABLE</span></a>.</p>
+</section>
+<section id="enum-dl-gpio-wakeup">
+<h3>enum DL_GPIO_WAKEUP<a class="headerlink" href="#enum-dl-gpio-wakeup" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DL_GPIO_WAKEUP_ENABLE</p></td>
+<td><p>IOMUX_PINCM_WUEN_ENABLE</p></td>
+<td><p>Wakeup enabled</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_WAKEUP_DISABLE</p></td>
+<td><p>IOMUX_PINCM_WUEN_DISABLE</p></td>
+<td><p>Wakeup disabled</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_GPIO_WAKEUP_ON_0</p></td>
+<td><p>(IOMUX_PINCM_WUEN_ENABLE | IOMUX_PINCM_WCOMP_MATCH0)</p></td>
+<td><p>Wakeup when pin changes to 0</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_WAKEUP_ON_1</p></td>
+<td><p>(IOMUX_PINCM_WUEN_ENABLE | IOMUX_PINCM_WCOMP_MATCH1)</p></td>
+<td><p>Wakeup when pin changes to 1</p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_WAKEUP</span></a>.</p>
+</section>
+<section id="enum-dl-gpio-wakeup-compare-value">
+<h3>enum DL_GPIO_WAKEUP_COMPARE_VALUE<a class="headerlink" href="#enum-dl-gpio-wakeup-compare-value" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DL_GPIO_WAKEUP_COMPARE_VALUE_0</p></td>
+<td><p>IOMUX_PINCM_WCOMP_MATCH0</p></td>
+<td><p>Wakeup compare value of 0</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_WAKEUP_COMPARE_VALUE_1</p></td>
+<td><p>IOMUX_PINCM_WCOMP_MATCH1</p></td>
+<td><p>Wakeup compare value of 1</p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_WAKEUP_COMPARE_VALUE</span></a>.</p>
+</section>
+<section id="enum-dl-gpio-hiz">
+<h3>enum DL_GPIO_HIZ<a class="headerlink" href="#enum-dl-gpio-hiz" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DL_GPIO_HIZ_ENABLE</p></td>
+<td><p>IOMUX_PINCM_HIZ1_ENABLE</p></td>
+<td><p>Enable Hi-Z on pin</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_HIZ_DISABLE</p></td>
+<td><p>IOMUX_PINCM_HIZ1_DISABLE</p></td>
+<td><p>Disable Hi-Z on pin</p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_HIZ</span></a>.</p>
+</section>
+<section id="enum-dl-gpio-event-route">
+<h3>enum DL_GPIO_EVENT_ROUTE<a class="headerlink" href="#enum-dl-gpio-event-route" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DL_GPIO_GEN_EVENT0</p></td>
+<td><p>0</p></td>
+<td><p>GPIO GEN_EVENT0</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_GEN_EVENT1</p></td>
+<td><p>1</p></td>
+<td><p>GPIO GEN_EVENT1</p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_EVENT_ROUTE</span></a>.</p>
+</section>
+<section id="enum-dl-gpio-iidx">
+<h3>enum DL_GPIO_IIDX<a class="headerlink" href="#enum-dl-gpio-iidx" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DL_GPIO_IIDX_NO_INTR</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_NO_INTR</p></td>
+<td><p>Interrupt index for no interrupt</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_IIDX_DIO0</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO0</p></td>
+<td><p>Interrupt index for GPIO DIO0</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_GPIO_IIDX_DIO1</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO1</p></td>
+<td><p>Interrupt index for GPIO DIO1</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_IIDX_DIO2</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO2</p></td>
+<td><p>Interrupt index for GPIO DIO2</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_GPIO_IIDX_DIO3</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO3</p></td>
+<td><p>Interrupt index for GPIO DIO3</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_IIDX_DIO4</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO4</p></td>
+<td><p>Interrupt index for GPIO DIO4</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_GPIO_IIDX_DIO5</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO5</p></td>
+<td><p>Interrupt index for GPIO DIO5</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_IIDX_DIO6</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO6</p></td>
+<td><p>Interrupt index for GPIO DIO6</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_GPIO_IIDX_DIO7</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO7</p></td>
+<td><p>Interrupt index for GPIO DIO7</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_IIDX_DIO8</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO8</p></td>
+<td><p>Interrupt index for GPIO DIO8</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_GPIO_IIDX_DIO9</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO9</p></td>
+<td><p>Interrupt index for GPIO DIO9</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_IIDX_DIO10</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO10</p></td>
+<td><p>Interrupt index for GPIO DIO10</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_GPIO_IIDX_DIO11</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO11</p></td>
+<td><p>Interrupt index for GPIO DIO11</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_IIDX_DIO12</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO12</p></td>
+<td><p>Interrupt index for GPIO DIO12</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_GPIO_IIDX_DIO13</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO13</p></td>
+<td><p>Interrupt index for GPIO DIO13</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_IIDX_DIO14</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO14</p></td>
+<td><p>Interrupt index for GPIO DIO14</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_GPIO_IIDX_DIO15</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO15</p></td>
+<td><p>Interrupt index for GPIO DIO15</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_IIDX_DIO16</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO16</p></td>
+<td><p>Interrupt index for GPIO DIO16</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_GPIO_IIDX_DIO17</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO17</p></td>
+<td><p>Interrupt index for GPIO DIO17</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_IIDX_DIO18</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO18</p></td>
+<td><p>Interrupt index for GPIO DIO18</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_GPIO_IIDX_DIO19</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO19</p></td>
+<td><p>Interrupt index for GPIO DIO19</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_IIDX_DIO20</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO20</p></td>
+<td><p>Interrupt index for GPIO DIO20</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_GPIO_IIDX_DIO21</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO21</p></td>
+<td><p>Interrupt index for GPIO DIO21</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_IIDX_DIO22</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO22</p></td>
+<td><p>Interrupt index for GPIO DIO22</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_GPIO_IIDX_DIO23</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO23</p></td>
+<td><p>Interrupt index for GPIO DIO23</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_IIDX_DIO24</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO24</p></td>
+<td><p>Interrupt index for GPIO DIO24</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_GPIO_IIDX_DIO25</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO25</p></td>
+<td><p>Interrupt index for GPIO DIO25</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_IIDX_DIO26</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO26</p></td>
+<td><p>Interrupt index for GPIO DIO26</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_GPIO_IIDX_DIO27</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO27</p></td>
+<td><p>Interrupt index for GPIO DIO27</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_IIDX_DIO28</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO28</p></td>
+<td><p>Interrupt index for GPIO DIO28</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_GPIO_IIDX_DIO29</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO29</p></td>
+<td><p>Interrupt index for GPIO DIO29</p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_IIDX_DIO30</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO30</p></td>
+<td><p>Interrupt index for GPIO DIO30</p></td>
+</tr>
+<tr class="row-even"><td><p>DL_GPIO_IIDX_DIO31</p></td>
+<td><p>GPIO_CPU_INT_IIDX_STAT_DIO31</p></td>
+<td><p>Interrupt index for GPIO DIO31</p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_IIDX</span></a>.</p>
+</section>
+<section id="enum-dl-gpio-peripheral-connection-value">
+<h3>enum DL_GPIO_PERIPHERAL_CONNECTION_VALUE<a class="headerlink" href="#enum-dl-gpio-peripheral-connection-value" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DL_GPIO_PERIPHERAL_CONNECTED</p></td>
+<td><p>IOMUX_PINCM_PC_CONNECTED</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_PERIPHERAL_UNCONNECTED</p></td>
+<td><p>IOMUX_PINCM_PC_UNCONNECTED</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_PERIPHERAL_CONNECTION_VALUE</span></a>.</p>
+</section>
+<section id="enum-dl-gpio-pullup-value">
+<h3>enum DL_GPIO_PULLUP_VALUE<a class="headerlink" href="#enum-dl-gpio-pullup-value" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DL_GPIO_PULLUP_ENABLE</p></td>
+<td><p>IOMUX_PINCM_PIPU_ENABLE</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_PULLUP_DISABLE</p></td>
+<td><p>IOMUX_PINCM_PIPU_DISABLE</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_PULLUP_VALUE</span></a>.</p>
+</section>
+<section id="enum-dl-gpio-pulldown-value">
+<h3>enum DL_GPIO_PULLDOWN_VALUE<a class="headerlink" href="#enum-dl-gpio-pulldown-value" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>DL_GPIO_PULLDOWN_ENABLE</p></td>
+<td><p>IOMUX_PINCM_PIPD_ENABLE</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>DL_GPIO_PULLDOWN_DISABLE</p></td>
+<td><p>IOMUX_PINCM_PIPD_DISABLE</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#"><span class="xref myst">DL_GPIO_PULLDOWN_VALUE</span></a>.</p>
+</section>
+</section>
+<section id="functions-documentation">
+<h2>Functions Documentation<a class="headerlink" href="#functions-documentation" title="Link to this heading"></a></h2>
+<section id="function-dl-gpio-initdigitaloutput">
+<h3>function DL_GPIO_initDigitalOutput<a class="headerlink" href="#function-dl-gpio-initdigitaloutput" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_initDigitalOutput</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Configures a pin as a basic GPIO output.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-initdigitaloutputfeatures">
+<h3>function DL_GPIO_initDigitalOutputFeatures<a class="headerlink" href="#function-dl-gpio-initdigitaloutputfeatures" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_initDigitalOutputFeatures</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span><span class="p">,</span>
+    <span class="n">DL_GPIO_INVERSION</span> <span class="n">inversion</span><span class="p">,</span>
+    <span class="n">DL_GPIO_RESISTOR</span> <span class="n">internalResistor</span><span class="p">,</span>
+    <span class="n">DL_GPIO_DRIVE_STRENGTH</span> <span class="n">driveStrength</span><span class="p">,</span>
+    <span class="n">DL_GPIO_HIZ</span> <span class="n">hiZ</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Configures a pin as a GPIO output and configures additional functionalities.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+<li><p><strong>inversion</strong> Configure Inversion of the pin output. One of <a class="reference internal" href="#enum-dl-gpio-inversion"><span class="std std-ref">DL_GPIO_INVERSION</span></a>.</p></li>
+<li><p><strong>internalResistor</strong> Internal resistor to use. One of <a class="reference internal" href="#enum-dl-gpio-resistor"><span class="std std-ref">DL_GPIO_RESISTOR</span></a>.</p></li>
+<li><p><strong>driveStrength</strong> Configure Drive strength for the pin. One of <a class="reference internal" href="#enum-dl-gpio-drive-strength"><span class="std std-ref">DL_GPIO_DRIVE_STRENGTH</span></a>.</p></li>
+<li><p><strong>hiZ</strong> Enable/disable Hi-Z for the pin. One of <a class="reference internal" href="#enum-dl-gpio-hiz"><span class="std std-ref">DL_GPIO_HIZ</span></a>.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-initdigitalinput">
+<h3>function DL_GPIO_initDigitalInput<a class="headerlink" href="#function-dl-gpio-initdigitalinput" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_initDigitalInput</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Configures a pin as a basic GPIO input.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+</ul>
+<p>Configures the pin as a basic GPIO input. If you want to use additional features of the input mode, refer to <a class="reference internal" href="#function-dl-gpio-initdigitalinputfeatures"><span class="std std-ref">DL_GPIO_initDigitalInputFeatures</span></a>.</p>
+</section>
+<section id="function-dl-gpio-initdigitalinputfeatures">
+<h3>function DL_GPIO_initDigitalInputFeatures<a class="headerlink" href="#function-dl-gpio-initdigitalinputfeatures" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_initDigitalInputFeatures</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span><span class="p">,</span>
+    <span class="n">DL_GPIO_INVERSION</span> <span class="n">inversion</span><span class="p">,</span>
+    <span class="n">DL_GPIO_RESISTOR</span> <span class="n">internalResistor</span><span class="p">,</span>
+    <span class="n">DL_GPIO_WAKEUP</span> <span class="n">wakeup</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Configures a pin as a GPIO input.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+<li><p><strong>inversion</strong> Enable Inversion of the pin input. One of <a class="reference internal" href="#enum-dl-gpio-inversion"><span class="std std-ref">DL_GPIO_INVERSION</span></a>.</p></li>
+<li><p><strong>internalResistor</strong> Internal resistor to use. One of <a class="reference internal" href="#enum-dl-gpio-resistor"><span class="std std-ref">DL_GPIO_RESISTOR</span></a>.</p></li>
+<li><p><strong>wakeup</strong> Configure wakeup behavior for the pin. One of <a class="reference internal" href="#enum-dl-gpio-wakeup"><span class="std std-ref">DL_GPIO_WAKEUP</span></a>.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-initperipheraloutputfunction">
+<h3>function DL_GPIO_initPeripheralOutputFunction<a class="headerlink" href="#function-dl-gpio-initperipheraloutputfunction" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_initPeripheralOutputFunction</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">function</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Configure a pin to operate with peripheral output functionality.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target pin to configure the peripheral functionality for</p></li>
+<li><p><strong>function</strong> Function to configure the pin for. See definition of IOMUX_PINCMx_PF_xxx in the device header file.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-initperipheraloutputfunctionfeatures">
+<h3>function DL_GPIO_initPeripheralOutputFunctionFeatures<a class="headerlink" href="#function-dl-gpio-initperipheraloutputfunctionfeatures" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_initPeripheralOutputFunctionFeatures</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">function</span><span class="p">,</span>
+    <span class="n">DL_GPIO_INVERSION</span> <span class="n">inversion</span><span class="p">,</span>
+    <span class="n">DL_GPIO_RESISTOR</span> <span class="n">internalResistor</span><span class="p">,</span>
+    <span class="n">DL_GPIO_DRIVE_STRENGTH</span> <span class="n">driveStrength</span><span class="p">,</span>
+    <span class="n">DL_GPIO_HIZ</span> <span class="n">hiZ</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Configure a pin to operate with peripheral output functionality with optional features.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target pin to configure the peripheral functionality for</p></li>
+<li><p><strong>function</strong> Function to configure the pin for. Check definition of IOMUX_PINCMx_PF_xxx in the device header file.</p></li>
+<li><p><strong>inversion</strong> Enable Inversion of the pin output. One of <a class="reference internal" href="#enum-dl-gpio-inversion"><span class="std std-ref">DL_GPIO_INVERSION</span></a>.</p></li>
+<li><p><strong>internalResistor</strong> Internal resistor to use. One of <a class="reference internal" href="#enum-dl-gpio-resistor"><span class="std std-ref">DL_GPIO_RESISTOR</span></a>.</p></li>
+<li><p><strong>driveStrength</strong> Enable High-Drive for the pin. One of <a class="reference internal" href="#enum-dl-gpio-drive-strength"><span class="std std-ref">DL_GPIO_DRIVE_STRENGTH</span></a>.</p></li>
+<li><p><strong>hiZ</strong> Enable/disable Hi-Z for the pin. One of <a class="reference internal" href="#enum-dl-gpio-hiz"><span class="std std-ref">DL_GPIO_HIZ</span></a>.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-initperipheralinputfunction">
+<h3>function DL_GPIO_initPeripheralInputFunction<a class="headerlink" href="#function-dl-gpio-initperipheralinputfunction" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_initPeripheralInputFunction</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">function</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Configure a pin to operate with peripheral input functionality.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target pin to configure the peripheral functionality for</p></li>
+<li><p><strong>function</strong> Function to configure the pin for. See definition of IOMUX_PINCMx_PF_xxx in the device header file.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-initperipheralinputfunctionfeatures">
+<h3>function DL_GPIO_initPeripheralInputFunctionFeatures<a class="headerlink" href="#function-dl-gpio-initperipheralinputfunctionfeatures" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_initPeripheralInputFunctionFeatures</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">function</span><span class="p">,</span>
+    <span class="n">DL_GPIO_INVERSION</span> <span class="n">inversion</span><span class="p">,</span>
+    <span class="n">DL_GPIO_RESISTOR</span> <span class="n">internalResistor</span><span class="p">,</span>
+    <span class="n">DL_GPIO_WAKEUP</span> <span class="n">wakeup</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Configure a pin to operate with peripheral input functionality with optional features.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target pin to configure the peripheral functionality for</p></li>
+<li><p><strong>function</strong> Function to configure the pin for. See definition of IOMUX_PINCMx_PF_xxx in the device header file.</p></li>
+<li><p><strong>inversion</strong> Enable Inversion of the pin input. One of <a class="reference internal" href="#enum-dl-gpio-inversion"><span class="std std-ref">DL_GPIO_INVERSION</span></a>.</p></li>
+<li><p><strong>internalResistor</strong> Internal resistor to use. One of <a class="reference internal" href="#enum-dl-gpio-resistor"><span class="std std-ref">DL_GPIO_RESISTOR</span></a>.</p></li>
+<li><p><strong>wakeup</strong> Configure wakeup behavior for the pin. One of <a class="reference internal" href="#enum-dl-gpio-wakeup"><span class="std std-ref">DL_GPIO_WAKEUP</span></a>.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-initperipheralanalogfunction">
+<h3>function DL_GPIO_initPeripheralAnalogFunction<a class="headerlink" href="#function-dl-gpio-initperipheralanalogfunction" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_initPeripheralAnalogFunction</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Configure a pin to operate with analog functionality.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target pin to configure the analog functionality for</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-enablewakeup">
+<h3>function DL_GPIO_enableWakeUp<a class="headerlink" href="#function-dl-gpio-enablewakeup" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_enableWakeUp</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Set GPIO pin’s wakeup enable bit.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-disablewakeup">
+<h3>function DL_GPIO_disableWakeUp<a class="headerlink" href="#function-dl-gpio-disablewakeup" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_disableWakeUp</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Clear GPIO pin’s wakeup enable bit.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-iswakeupenabled">
+<h3>function DL_GPIO_isWakeUpEnabled<a class="headerlink" href="#function-dl-gpio-iswakeupenabled" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="nb">bool</span> <span class="n">DL_GPIO_isWakeUpEnabled</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Returns if GPIO pin’s wake up bit is enabled.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+</ul>
+<p><strong>Return</strong>: True if wake up enabled on GPIO pin.</p>
+</section>
+<section id="function-dl-gpio-setwakeupcomparevalue">
+<h3>function DL_GPIO_setWakeupCompareValue<a class="headerlink" href="#function-dl-gpio-setwakeupcomparevalue" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_setWakeupCompareValue</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span><span class="p">,</span>
+    <span class="n">DL_GPIO_WAKEUP_COMPARE_VALUE</span> <span class="n">value</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Set the compare value to use for wake for the specified pin.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+<li><p><strong>value</strong> The wakeup compare value to set. One of <a class="reference internal" href="#enum-dl-gpio-wakeup-compare-value"><span class="std std-ref">DL_GPIO_WAKEUP_COMPARE_VALUE</span></a></p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-setinputenablebit">
+<h3>function DL_GPIO_setInputEnableBit<a class="headerlink" href="#function-dl-gpio-setinputenablebit" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_setInputEnableBit</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span><span class="p">,</span>
+    <span class="n">DL_GPIO_INPUTENABLE</span> <span class="n">value</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Set the Input Enable bits.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+<li><p><strong>value</strong> THe input enable bits value One of <a class="reference internal" href="#enum-dl-gpio-inputenable"><span class="std std-ref">DL_GPIO_INPUTENABLE</span></a></p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-getwakeupcomparevalue">
+<h3>function DL_GPIO_getWakeupCompareValue<a class="headerlink" href="#function-dl-gpio-getwakeupcomparevalue" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">DL_GPIO_WAKEUP_COMPARE_VALUE</span> <span class="n">DL_GPIO_getWakeupCompareValue</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Get the compare value to use for wake for the specified pin.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+</ul>
+<p><strong>Returns</strong>:</p>
+<ul class="simple">
+<li><p><strong>One</strong> of <a class="reference internal" href="#enum-dl-gpio-wakeup-compare-value"><span class="std std-ref">DL_GPIO_WAKEUP_COMPARE_VALUE</span></a></p></li>
+</ul>
+<p><strong>Return</strong>: The wakeup compare value for the specified pin</p>
+</section>
+<section id="function-dl-gpio-iswakestategenerated">
+<h3>function DL_GPIO_isWakeStateGenerated<a class="headerlink" href="#function-dl-gpio-iswakestategenerated" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="nb">bool</span> <span class="n">DL_GPIO_isWakeStateGenerated</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Checks if the GPIO pin’s Wake State bit is active.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+</ul>
+<p><strong>Return</strong>: True if 0x00002000U, False if 0x00000000U.</p>
+</section>
+<section id="function-dl-gpio-enablehiz">
+<h3>function DL_GPIO_enableHiZ<a class="headerlink" href="#function-dl-gpio-enablehiz" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_enableHiZ</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Enable Hi-Z for the pin.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-disablehiz">
+<h3>function DL_GPIO_disableHiZ<a class="headerlink" href="#function-dl-gpio-disablehiz" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_disableHiZ</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Disable Hi-Z for the pin.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-readpincmreg">
+<h3>function DL_GPIO_readPincmReg<a class="headerlink" href="#function-dl-gpio-readpincmreg" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">uint32_t</span> <span class="n">DL_GPIO_readPincmReg</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Read the PINCM Register value.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-enablepower">
+<h3>function DL_GPIO_enablePower<a class="headerlink" href="#function-dl-gpio-enablepower" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_enablePower</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Enables the Peripheral Write Enable (PWREN) register for the GPIO.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+</ul>
+<p>Before any peripheral registers can be configured by software, the peripheral itself must be enabled by writing the ENABLE bit together with the appropriate KEY value to the peripheral’s PWREN register.</p>
+</section>
+<section id="function-dl-gpio-disablepower">
+<h3>function DL_GPIO_disablePower<a class="headerlink" href="#function-dl-gpio-disablepower" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_disablePower</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Disables the Peripheral Write Enable (PWREN) register for the GPIO.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+</ul>
+<p><strong>Note</strong>: This API does not provide large power savings.</p>
+<p>When the PWREN.ENABLE bit is cleared, the peripheral’s registers are not accessible for read/write operations.</p>
+</section>
+<section id="function-dl-gpio-ispowerenabled">
+<h3>function DL_GPIO_isPowerEnabled<a class="headerlink" href="#function-dl-gpio-ispowerenabled" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="nb">bool</span> <span class="n">DL_GPIO_isPowerEnabled</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Returns if the Peripheral Write Enable (PWREN) register for the GPIO is enabled.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+</ul>
+<p><strong>Return</strong>:</p>
+<ul class="simple">
+<li><p>true if peripheral register access is enabled</p></li>
+<li><p>false if peripheral register access is disabled</p></li>
+</ul>
+<p>Before any peripheral registers can be configured by software, the peripheral itself must be enabled by writing the ENABLE bit together with the appropriate KEY value to the peripheral’s PWREN register.</p>
+<p>When the PWREN.ENABLE bit is cleared, the peripheral’s registers are not accessible for read/write operations.</p>
+</section>
+<section id="function-dl-gpio-reset">
+<h3>function DL_GPIO_reset<a class="headerlink" href="#function-dl-gpio-reset" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_reset</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Resets gpio peripheral.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-isreset">
+<h3>function DL_GPIO_isReset<a class="headerlink" href="#function-dl-gpio-isreset" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="nb">bool</span> <span class="n">DL_GPIO_isReset</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Returns if gpio peripheral was reset.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+</ul>
+<p><strong>Return</strong>:</p>
+<ul class="simple">
+<li><p>true if peripheral was reset</p></li>
+<li><p>false if peripheral wasn’t reset</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-readpins">
+<h3>function DL_GPIO_readPins<a class="headerlink" href="#function-dl-gpio-readpins" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">uint32_t</span> <span class="n">DL_GPIO_readPins</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Read a group of GPIO pins.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Pins to read. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+<p><strong>Returns</strong>:</p>
+<ul class="simple">
+<li><p><strong>Bitwise</strong> OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> of pins that are currently high from the input selection.</p></li>
+</ul>
+<p><strong>Return</strong>: The pins (from the selection) that are currently high</p>
+</section>
+<section id="function-dl-gpio-writepins">
+<h3>function DL_GPIO_writePins<a class="headerlink" href="#function-dl-gpio-writepins" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_writePins</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Write a group of GPIO pins.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Pins to write. All enabled GPIO pins will be set to the equivalent bit value in pins.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-writepinsval">
+<h3>function DL_GPIO_writePinsVal<a class="headerlink" href="#function-dl-gpio-writepinsval" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_writePinsVal</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pinsMask</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pinsVal</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Update the value of one or more GPIO pins.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pinsMask</strong> The GPIO pin(s) you want to update. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+<li><p><strong>pinsVal</strong> Value(s) for the GPIO pin(s) you want to update. Only the values for pins specified in pinsMask will change.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-setpins">
+<h3>function DL_GPIO_setPins<a class="headerlink" href="#function-dl-gpio-setpins" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_setPins</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Set a group of GPIO pins.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Pins to set high. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-clearpins">
+<h3>function DL_GPIO_clearPins<a class="headerlink" href="#function-dl-gpio-clearpins" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_clearPins</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Clear a group of GPIO pins.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Pins to clear. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-togglepins">
+<h3>function DL_GPIO_togglePins<a class="headerlink" href="#function-dl-gpio-togglepins" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_togglePins</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Toggle a group of GPIO pins.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Pins to toggle. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-enableoutput">
+<h3>function DL_GPIO_enableOutput<a class="headerlink" href="#function-dl-gpio-enableoutput" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_enableOutput</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Enable output on a group of GPIO pins.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Pins to enable output. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-disableoutput">
+<h3>function DL_GPIO_disableOutput<a class="headerlink" href="#function-dl-gpio-disableoutput" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_disableOutput</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Disable output on a group of GPIO pins.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Pins to disable output. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-enabledmaaccess">
+<h3>function DL_GPIO_enableDMAAccess<a class="headerlink" href="#function-dl-gpio-enabledmaaccess" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_enableDMAAccess</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Enable DMA access on a group of pins.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Pins to enable DMA access on. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-disabledmaaccess">
+<h3>function DL_GPIO_disableDMAAccess<a class="headerlink" href="#function-dl-gpio-disabledmaaccess" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_disableDMAAccess</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Disable DMA access on a group of pins.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Pins to disable DMA access on. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-isdmaccessenabled">
+<h3>function DL_GPIO_isDMAccessEnabled<a class="headerlink" href="#function-dl-gpio-isdmaccessenabled" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">uint32_t</span> <span class="n">DL_GPIO_isDMAccessEnabled</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Check if DMA access is enabled on a group of pins.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Pins to check DMA access on. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+<p><strong>Returns</strong>:</p>
+<ul class="simple">
+<li><p><strong>Bitwise</strong> OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> values</p></li>
+</ul>
+<p><strong>Return</strong>: Which pins of the requested group have DMA access enabled</p>
+</section>
+<section id="function-dl-gpio-setpinspolarity">
+<h3>function DL_GPIO_setPinsPolarity<a class="headerlink" href="#function-dl-gpio-setpinspolarity" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_setPinsPolarity</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint64_t</span> <span class="n">polarity</span><span class="p">,</span>
+    <span class="n">uint64_t</span> <span class="n">polarityMask</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Set the polarity of group of pins.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>polarity</strong> Bitwise OR of [DL_GPIO_EDGE_POLARITY] for required pins</p></li>
+<li><p><strong>polarityMask</strong> Bitwise OR of <a class="reference internal" href="#define-dl-gpio-bit-mask"><span class="std std-ref">DL_GPIO_BIT_MASK</span></a> for required pins</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-getpinspolarity">
+<h3>function DL_GPIO_getPinsPolarity<a class="headerlink" href="#function-dl-gpio-getpinspolarity" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">uint64_t</span> <span class="n">DL_GPIO_getPinsPolarity</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Get the polarity of all GPIO pins.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+</ul>
+<p><strong>Returns</strong>:</p>
+<ul class="simple">
+<li><p><strong>Polarity</strong> setting with bitwise OR of [DL_GPIO_EDGE_POLARITY] for all GPIO pins</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-setpinsinputfilter">
+<h3>function DL_GPIO_setPinsInputFilter<a class="headerlink" href="#function-dl-gpio-setpinsinputfilter" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_setPinsInputFilter</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint64_t</span> <span class="nb">filter</span><span class="p">,</span>
+    <span class="n">uint64_t</span> <span class="n">filterMask</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Set the input filter of group of pins.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>filter</strong> Bitwise OR of [DL_GPIO_INPUT_FILTER] for required pins</p></li>
+<li><p><strong>filterMask</strong> Bitwise OR of <a class="reference internal" href="#define-dl-gpio-bit-mask"><span class="std std-ref">DL_GPIO_BIT_MASK</span></a> for required pins</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-getpinsinputfilter">
+<h3>function DL_GPIO_getPinsInputFilter<a class="headerlink" href="#function-dl-gpio-getpinsinputfilter" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">uint64_t</span> <span class="n">DL_GPIO_getPinsInputFilter</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Get the input filter for all GPIO pins.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+</ul>
+<p><strong>Returns</strong>:</p>
+<ul class="simple">
+<li><p><strong>Input</strong> filter setting with bitwise OR of [DL_GPIO_INPUT_FILTER] for all GPIO pins</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-enableglobalfastwake">
+<h3>function DL_GPIO_enableGlobalFastWake<a class="headerlink" href="#function-dl-gpio-enableglobalfastwake" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_enableGlobalFastWake</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Enable Global Fast Wake.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-disableglobalfastwake">
+<h3>function DL_GPIO_disableGlobalFastWake<a class="headerlink" href="#function-dl-gpio-disableglobalfastwake" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_disableGlobalFastWake</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Disable Global Fast Wake.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-enablefastwakepins">
+<h3>function DL_GPIO_enableFastWakePins<a class="headerlink" href="#function-dl-gpio-enablefastwakepins" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_enableFastWakePins</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Enable fast wake for pins.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Bit mask of pins to enable fast-wake feature. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-disablefastwakepins">
+<h3>function DL_GPIO_disableFastWakePins<a class="headerlink" href="#function-dl-gpio-disablefastwakepins" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_disableFastWakePins</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Disable fast wake for pins.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Bit mask of pins to disable fast-wake feature. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-getenabledfastwakepins">
+<h3>function DL_GPIO_getEnabledFastWakePins<a class="headerlink" href="#function-dl-gpio-getenabledfastwakepins" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">uint32_t</span> <span class="n">DL_GPIO_getEnabledFastWakePins</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Check which pins have fast wake feature enabled.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Bit mask of pins to check. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+<p><strong>Returns</strong>:</p>
+<ul class="simple">
+<li><p><strong>Bitwise</strong> OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> values</p></li>
+</ul>
+<p><strong>Return</strong>: Which of the requested GPIO pins have fast wake enabled</p>
+</section>
+<section id="function-dl-gpio-enableinterrupt">
+<h3>function DL_GPIO_enableInterrupt<a class="headerlink" href="#function-dl-gpio-enableinterrupt" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_enableInterrupt</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Enable GPIO interrupts.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Bit mask of interrupts to enable. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-disableinterrupt">
+<h3>function DL_GPIO_disableInterrupt<a class="headerlink" href="#function-dl-gpio-disableinterrupt" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_disableInterrupt</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Disable GPIO interrupts.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Bit mask of interrupts to disable. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-getenabledinterrupts">
+<h3>function DL_GPIO_getEnabledInterrupts<a class="headerlink" href="#function-dl-gpio-getenabledinterrupts" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">uint32_t</span> <span class="n">DL_GPIO_getEnabledInterrupts</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Check which GPIO interrupts are enabled.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Bit mask of interrupts to check. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+<p><strong>Returns</strong>:</p>
+<ul class="simple">
+<li><p><strong>Bitwise</strong> OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> values</p></li>
+</ul>
+<p><strong>Return</strong>: Which of the requested GPIO interrupts are enabled</p>
+</section>
+<section id="function-dl-gpio-getenabledinterruptstatus">
+<h3>function DL_GPIO_getEnabledInterruptStatus<a class="headerlink" href="#function-dl-gpio-getenabledinterruptstatus" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">uint32_t</span> <span class="n">DL_GPIO_getEnabledInterruptStatus</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Check interrupt flag of enabled GPIO interrupts.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Bit mask of interrupts to check. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+<p><strong>Returns</strong>:</p>
+<ul class="simple">
+<li><p><strong>Bitwise</strong> OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> values</p></li>
+</ul>
+<p><strong>See</strong>: <a class="reference internal" href="#function-dl-gpio-enableinterrupt"><span class="std std-ref">DL_GPIO_enableInterrupt</span></a></p>
+<p><strong>Return</strong>: Which of the requested GPIO interrupts are pending</p>
+<p>Checks if any of the GPIO interrupts that were previously enabled are pending.</p>
+</section>
+<section id="function-dl-gpio-setinterrupt">
+<h3>function DL_GPIO_setInterrupt<a class="headerlink" href="#function-dl-gpio-setinterrupt" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_setInterrupt</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Set interrupt flag of any GPIO.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Bit mask of interrupts to set. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+<p>Manually set a GPIO interrupt to be pending</p>
+</section>
+<section id="function-dl-gpio-getrawinterruptstatus">
+<h3>function DL_GPIO_getRawInterruptStatus<a class="headerlink" href="#function-dl-gpio-getrawinterruptstatus" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">uint32_t</span> <span class="n">DL_GPIO_getRawInterruptStatus</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Check interrupt flag of any GPIO interrupt.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Bit mask of interrupts to check. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+<p><strong>Returns</strong>:</p>
+<ul class="simple">
+<li><p><strong>Bitwise</strong> OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> values</p></li>
+</ul>
+<p><strong>Return</strong>: Which of the requested GPIO interrupts are pending</p>
+<p>Checks if any of the GPIO interrupts are pending. Interrupts do not have to be previously enabled.</p>
+</section>
+<section id="function-dl-gpio-getpendinginterrupt">
+<h3>function DL_GPIO_getPendingInterrupt<a class="headerlink" href="#function-dl-gpio-getpendinginterrupt" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">DL_GPIO_IIDX</span> <span class="n">DL_GPIO_getPendingInterrupt</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Get highest priority pending GPIO interrupt.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+</ul>
+<p><strong>Returns</strong>:</p>
+<ul class="simple">
+<li><p><strong>One</strong> of <a class="reference internal" href="#enum-dl-gpio-iidx"><span class="std std-ref">DL_GPIO_IIDX</span></a></p></li>
+</ul>
+<p><strong>Return</strong>: The highest priority pending GPIO interrupt</p>
+<p>Checks if any of the GPIO interrupts are pending. Interrupts do not have to be previously enabled.</p>
+</section>
+<section id="function-dl-gpio-clearinterruptstatus">
+<h3>function DL_GPIO_clearInterruptStatus<a class="headerlink" href="#function-dl-gpio-clearinterruptstatus" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_clearInterruptStatus</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Clear pending GPIO interrupts.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>pins</strong> Bit mask of interrupts to clear. Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a>.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-enableevents">
+<h3>function DL_GPIO_enableEvents<a class="headerlink" href="#function-dl-gpio-enableevents" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_enableEvents</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">DL_GPIO_EVENT_ROUTE</span> <span class="n">index</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Enables GPIO events.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>index</strong> Specifies the register event index to be configured</p></li>
+<li><p><strong>pins</strong> Valid options will depend on index argument. When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event0"><span class="std std-ref">DL_GPIO_GEN_EVENT0</span></a>, valid pins values are bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (0-15). When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event1"><span class="std std-ref">DL_GPIO_GEN_EVENT1</span></a>, valid pins Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (16-31).</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-disableevents">
+<h3>function DL_GPIO_disableEvents<a class="headerlink" href="#function-dl-gpio-disableevents" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_disableEvents</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">DL_GPIO_EVENT_ROUTE</span> <span class="n">index</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Disable GPIO events.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>index</strong> Specifies the register event index to be disabled</p></li>
+<li><p><strong>pins</strong> Valid options will depend on index argument. When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event0"><span class="std std-ref">DL_GPIO_GEN_EVENT0</span></a>, valid pins values are bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (0-15). When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event1"><span class="std std-ref">DL_GPIO_GEN_EVENT1</span></a>, valid pins Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (16-31).</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-getenabledevents">
+<h3>function DL_GPIO_getEnabledEvents<a class="headerlink" href="#function-dl-gpio-getenabledevents" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">uint32_t</span> <span class="n">DL_GPIO_getEnabledEvents</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">DL_GPIO_EVENT_ROUTE</span> <span class="n">index</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Check which GPIO events are enabled.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>index</strong> Specifies the register event index to be checked</p></li>
+<li><p><strong>pins</strong> Valid options will depend on index argument. When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event0"><span class="std std-ref">DL_GPIO_GEN_EVENT0</span></a>, valid pins values are bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (0-15). When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event1"><span class="std std-ref">DL_GPIO_GEN_EVENT1</span></a>, valid pins Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (16-31).</p></li>
+</ul>
+<p><strong>Returns</strong>:</p>
+<ul class="simple">
+<li><p><strong>Bitwise</strong> OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> values</p></li>
+</ul>
+<p><strong>Return</strong>: Which of the requested GPIO events are enabled</p>
+</section>
+<section id="function-dl-gpio-getenabledeventstatus">
+<h3>function DL_GPIO_getEnabledEventStatus<a class="headerlink" href="#function-dl-gpio-getenabledeventstatus" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">uint32_t</span> <span class="n">DL_GPIO_getEnabledEventStatus</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">DL_GPIO_EVENT_ROUTE</span> <span class="n">index</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Checks if any of the GPIO events which were previously enabled are pending.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>index</strong> Specifies the register event index to be checked</p></li>
+<li><p><strong>pins</strong> Valid options will depend on index argument. When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event0"><span class="std std-ref">DL_GPIO_GEN_EVENT0</span></a>, valid pins values are bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (0-15). When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event1"><span class="std std-ref">DL_GPIO_GEN_EVENT1</span></a>, valid pins Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (16-31).</p></li>
+</ul>
+<p><strong>Returns</strong>:</p>
+<ul class="simple">
+<li><p><strong>Bitwise</strong> OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> values</p></li>
+</ul>
+<p><strong>See</strong>: <a class="reference internal" href="#function-dl-gpio-enableevents"><span class="std std-ref">DL_GPIO_enableEvents</span></a></p>
+<p><strong>Return</strong>: Which of the requested GPIO events are pending</p>
+</section>
+<section id="function-dl-gpio-cleareventstatus">
+<h3>function DL_GPIO_clearEventStatus<a class="headerlink" href="#function-dl-gpio-cleareventstatus" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_clearEventStatus</span><span class="p">(</span>
+    <span class="n">GPIO_Regs</span> <span class="o">*</span> <span class="n">gpio</span><span class="p">,</span>
+    <span class="n">DL_GPIO_EVENT_ROUTE</span> <span class="n">index</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">pins</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Clear pending GPIO event.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>gpio</strong> Pointer to the register overlay for the peripheral</p></li>
+<li><p><strong>index</strong> Specifies the register event index to be configured</p></li>
+<li><p><strong>pins</strong> Valid options will depend on index argument. When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event0"><span class="std std-ref">DL_GPIO_GEN_EVENT0</span></a>, valid pins values are bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (0-15). When index == <a class="reference internal" href="#enumvalue-dl-gpio-gen-event1"><span class="std std-ref">DL_GPIO_GEN_EVENT1</span></a>, valid pins Bitwise OR of <a class="reference internal" href="#define-dl-gpio-pin"><span class="std std-ref">DL_GPIO_PIN</span></a> (16-31).</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-getperipheralfunctionbits">
+<h3>function DL_GPIO_getPeripheralFunctionBits<a class="headerlink" href="#function-dl-gpio-getperipheralfunctionbits" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">uint32_t</span> <span class="n">DL_GPIO_getPeripheralFunctionBits</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Get Peripheral Function bits value.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+</ul>
+<p><strong>Return</strong>: Peripheral Function programmed</p>
+</section>
+<section id="function-dl-gpio-setperipheralfunctionbits">
+<h3>function DL_GPIO_setPeripheralFunctionBits<a class="headerlink" href="#function-dl-gpio-setperipheralfunctionbits" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_setPeripheralFunctionBits</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">value</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>set Peripheral Connection value</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+<li><p><strong>value</strong> Peripheral function value.</p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-isperipheralconnected">
+<h3>function DL_GPIO_isPeripheralConnected<a class="headerlink" href="#function-dl-gpio-isperipheralconnected" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="nb">bool</span> <span class="n">DL_GPIO_isPeripheralConnected</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Get Peripheral Connection status.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+</ul>
+<p><strong>Return</strong>: true if peripheral is connected else false.</p>
+</section>
+<section id="function-dl-gpio-connectperipheral">
+<h3>function DL_GPIO_connectPeripheral<a class="headerlink" href="#function-dl-gpio-connectperipheral" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_connectPeripheral</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span><span class="p">,</span>
+    <span class="n">DL_GPIO_PERIPHERAL_CONNECTION_VALUE</span> <span class="n">value</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>set Peripheral Connection value</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+<li><p><strong>value</strong> The peripheral connection value to set. One of <a class="reference internal" href="#enum-dl-gpio-peripheral-connection-value"><span class="std std-ref">DL_GPIO_PERIPHERAL_CONNECTION_VALUE</span></a></p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-ispullup">
+<h3>function DL_GPIO_isPullUp<a class="headerlink" href="#function-dl-gpio-ispullup" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="nb">bool</span> <span class="n">DL_GPIO_isPullUp</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Get Pullup bit value.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+</ul>
+<p><strong>Return</strong>: true if pull-up is enabled.</p>
+</section>
+<section id="function-dl-gpio-setpullupbit">
+<h3>function DL_GPIO_setPullUpBit<a class="headerlink" href="#function-dl-gpio-setpullupbit" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_setPullUpBit</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span><span class="p">,</span>
+    <span class="n">DL_GPIO_PULLUP_VALUE</span> <span class="n">value</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>set pul up value</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+<li><p><strong>value</strong> The pullup value to set. One of <a class="reference internal" href="#enum-dl-gpio-pullup-value"><span class="std std-ref">DL_GPIO_PULLUP_VALUE</span></a></p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-ispulldown">
+<h3>function DL_GPIO_isPullDown<a class="headerlink" href="#function-dl-gpio-ispulldown" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="nb">bool</span> <span class="n">DL_GPIO_isPullDown</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Get Pulldown bit value.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+</ul>
+<p><strong>Return</strong>: true if pull down is enabled else false.</p>
+</section>
+<section id="function-dl-gpio-setpulldownbit">
+<h3>function DL_GPIO_setPullDownBit<a class="headerlink" href="#function-dl-gpio-setpulldownbit" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_setPullDownBit</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span><span class="p">,</span>
+    <span class="n">DL_GPIO_PULLDOWN_VALUE</span> <span class="n">value</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>set pulldown value</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+<li><p><strong>value</strong> The pulldown value to set. One of <a class="reference internal" href="#enum-dl-gpio-pulldown-value"><span class="std std-ref">DL_GPIO_PULLDOWN_VALUE</span></a></p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-isinputenabled">
+<h3>function DL_GPIO_isInputEnabled<a class="headerlink" href="#function-dl-gpio-isinputenabled" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="nb">bool</span> <span class="n">DL_GPIO_isInputEnabled</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Get Input Enable value.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+</ul>
+<p><strong>Return</strong>: true if input is enabled else false.</p>
+</section>
+<section id="function-dl-gpio-ishighdriveenabled">
+<h3>function DL_GPIO_isHighDriveEnabled<a class="headerlink" href="#function-dl-gpio-ishighdriveenabled" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="nb">bool</span> <span class="n">DL_GPIO_isHighDriveEnabled</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Is Hi-Drive enable.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+</ul>
+<p><strong>Return</strong>: true if high drive is slected else false.</p>
+</section>
+<section id="function-dl-gpio-setdrivestrength">
+<h3>function DL_GPIO_setDriveStrength<a class="headerlink" href="#function-dl-gpio-setdrivestrength" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_setDriveStrength</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span><span class="p">,</span>
+    <span class="n">DL_GPIO_DRIVE_STRENGTH</span> <span class="n">value</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Set the drive strength.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+<li><p><strong>value</strong> Drive strength value. One of <a class="reference internal" href="#enum-dl-gpio-drive-strength"><span class="std std-ref">DL_GPIO_DRIVE_STRENGTH</span></a></p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-isdatainverted">
+<h3>function DL_GPIO_isdataInverted<a class="headerlink" href="#function-dl-gpio-isdatainverted" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="nb">bool</span> <span class="n">DL_GPIO_isdataInverted</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Get Data Inversion bit value.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+</ul>
+<p><strong>Return</strong>: true if data is inverted else false.</p>
+</section>
+<section id="function-dl-gpio-setdatainversion">
+<h3>function DL_GPIO_setDataInversion<a class="headerlink" href="#function-dl-gpio-setdatainversion" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_setDataInversion</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span><span class="p">,</span>
+    <span class="n">DL_GPIO_INVERSION</span> <span class="n">value</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Set data inversion value.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+<li><p><strong>value</strong> data inversion value. One of <a class="reference internal" href="#enum-dl-gpio-inversion"><span class="std std-ref">DL_GPIO_INVERSION</span></a></p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-isopendrainenabled">
+<h3>function DL_GPIO_isOpenDrainEnabled<a class="headerlink" href="#function-dl-gpio-isopendrainenabled" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="nb">bool</span> <span class="n">DL_GPIO_isOpenDrainEnabled</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>is OpenDrain enabled</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+</ul>
+<p><strong>Return</strong>: true if OpenDrain enabled else false.</p>
+</section>
+<section id="function-dl-gpio-setopendrain">
+<h3>function DL_GPIO_setOpenDrain<a class="headerlink" href="#function-dl-gpio-setopendrain" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_setOpenDrain</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span><span class="p">,</span>
+    <span class="n">DL_GPIO_HIZ</span> <span class="n">value</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Enable or disable open-drain.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+<li><p><strong>value</strong> Open Drain value. One of <a class="reference internal" href="#enum-dl-gpio-hiz"><span class="std std-ref">DL_GPIO_HIZ</span></a></p></li>
+</ul>
+</section>
+<section id="function-dl-gpio-resetpincmregister">
+<h3>function DL_GPIO_resetPincmRegister<a class="headerlink" href="#function-dl-gpio-resetpincmregister" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_GPIO_resetPincmRegister</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">pincmIndex</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Place PinCM register in known reset state.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pincmIndex</strong> The PINCM register index that maps to the target GPIO pin.</p></li>
+</ul>
+</section>
+</section>
+<section id="macros-documentation">
+<h2>Macros Documentation<a class="headerlink" href="#macros-documentation" title="Link to this heading"></a></h2>
+<section id="define-dl-gpio-pin-edge-disable">
+<h3>define DL_GPIO_PIN_EDGE_DISABLE<a class="headerlink" href="#define-dl-gpio-pin-edge-disable" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_GPIO_PIN_EDGE_DISABLE(</span>
+    <span class="n">pinNum</span>
+<span class="p">)</span>
+<span class="p">(((</span><span class="n">uint64_t</span><span class="p">)</span><span class="mi">0</span><span class="n">U</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="n">pinNum</span> <span class="o">*</span> <span class="mi">2</span><span class="n">U</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Disable edge detection for a GPIO Pin.</p>
+</section>
+<section id="define-dl-gpio-pin-edge-rise">
+<h3>define DL_GPIO_PIN_EDGE_RISE<a class="headerlink" href="#define-dl-gpio-pin-edge-rise" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_GPIO_PIN_EDGE_RISE(</span>
+    <span class="n">pinNum</span>
+<span class="p">)</span>
+<span class="p">(((</span><span class="n">uint64_t</span><span class="p">)</span><span class="mi">1</span><span class="n">U</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="n">pinNum</span> <span class="o">*</span> <span class="mi">2</span><span class="n">U</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Enable detection on rising edge for a GPIO Pin.</p>
+</section>
+<section id="define-dl-gpio-pin-edge-fall">
+<h3>define DL_GPIO_PIN_EDGE_FALL<a class="headerlink" href="#define-dl-gpio-pin-edge-fall" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_GPIO_PIN_EDGE_FALL(</span>
+    <span class="n">pinNum</span>
+<span class="p">)</span>
+<span class="p">(((</span><span class="n">uint64_t</span><span class="p">)</span><span class="mi">2</span><span class="n">U</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="n">pinNum</span> <span class="o">*</span> <span class="mi">2</span><span class="n">U</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Enable detection on falling edge for a GPIO Pin.</p>
+</section>
+<section id="define-dl-gpio-pin-edge-rise-fall">
+<h3>define DL_GPIO_PIN_EDGE_RISE_FALL<a class="headerlink" href="#define-dl-gpio-pin-edge-rise-fall" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_GPIO_PIN_EDGE_RISE_FALL(</span>
+    <span class="n">pinNum</span>
+<span class="p">)</span>
+<span class="p">(((</span><span class="n">uint64_t</span><span class="p">)</span><span class="mi">3</span><span class="n">U</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="n">pinNum</span> <span class="o">*</span> <span class="mi">2</span><span class="n">U</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Enable detection on both rising and falling edge for a GPIO Pin.</p>
+</section>
+<section id="define-dl-gpio-pin-input-filter-disable">
+<h3>define DL_GPIO_PIN_INPUT_FILTER_DISABLE<a class="headerlink" href="#define-dl-gpio-pin-input-filter-disable" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_GPIO_PIN_INPUT_FILTER_DISABLE(</span>
+    <span class="n">pinNum</span>
+<span class="p">)</span>
+<span class="p">(((</span><span class="n">uint64_t</span><span class="p">)</span><span class="mi">0</span><span class="n">U</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="n">pinNum</span> <span class="o">*</span> <span class="mi">2</span><span class="n">U</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Disable input filter for a GPIO Pin.</p>
+</section>
+<section id="define-dl-gpio-pin-input-filter-1-cycle">
+<h3>define DL_GPIO_PIN_INPUT_FILTER_1_CYCLE<a class="headerlink" href="#define-dl-gpio-pin-input-filter-1-cycle" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_GPIO_PIN_INPUT_FILTER_1_CYCLE(</span>
+    <span class="n">pinNum</span>
+<span class="p">)</span>
+<span class="p">(((</span><span class="n">uint64_t</span><span class="p">)</span><span class="mi">1</span><span class="n">U</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="n">pinNum</span> <span class="o">*</span> <span class="mi">2</span><span class="n">U</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Enable input filter to 1 ulpclk period for a GPIO Pin.</p>
+</section>
+<section id="define-dl-gpio-pin-input-filter-3-cycles">
+<h3>define DL_GPIO_PIN_INPUT_FILTER_3_CYCLES<a class="headerlink" href="#define-dl-gpio-pin-input-filter-3-cycles" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_GPIO_PIN_INPUT_FILTER_3_CYCLES(</span>
+    <span class="n">pinNum</span>
+<span class="p">)</span>
+<span class="p">(((</span><span class="n">uint64_t</span><span class="p">)</span><span class="mi">2</span><span class="n">U</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="n">pinNum</span> <span class="o">*</span> <span class="mi">2</span><span class="n">U</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Enable input filter to 3 ulpclk periods for a GPIO Pin.</p>
+</section>
+<section id="define-dl-gpio-pin-input-filter-8-cycles">
+<h3>define DL_GPIO_PIN_INPUT_FILTER_8_CYCLES<a class="headerlink" href="#define-dl-gpio-pin-input-filter-8-cycles" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_GPIO_PIN_INPUT_FILTER_8_CYCLES(</span>
+    <span class="n">pinNum</span>
+<span class="p">)</span>
+<span class="p">(((</span><span class="n">uint64_t</span><span class="p">)</span><span class="mi">3</span><span class="n">U</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="n">pinNum</span> <span class="o">*</span> <span class="mi">2</span><span class="n">U</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Enable input filter to 8 ulpclk periods for a GPIO Pin.</p>
+</section>
+<section id="define-dl-gpio-pin">
+<h3>define DL_GPIO_PIN<a class="headerlink" href="#define-dl-gpio-pin" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_GPIO_PIN(</span>
+    <span class="n">pinNum</span>
+<span class="p">)</span>
+<span class="p">(((</span><span class="n">uint32_t</span><span class="p">)</span><span class="mi">1</span><span class="n">U</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="n">pinNum</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>GPIO Bit mask for a particular Pin.</p>
+</section>
+<section id="define-dl-gpio-bit-mask">
+<h3>define DL_GPIO_BIT_MASK<a class="headerlink" href="#define-dl-gpio-bit-mask" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_GPIO_BIT_MASK(</span>
+    <span class="n">pinNum</span>
+<span class="p">)</span>
+<span class="p">(((</span><span class="n">uint64_t</span><span class="p">)</span><span class="mh">0x3</span><span class="n">U</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="p">(</span><span class="n">pinNum</span> <span class="o">*</span> <span class="mi">2</span><span class="n">U</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>&#64;brief Bit mask in Polarity and Input Config register based on Pin Number.</p>
+</section>
+<section id="define-dl-gpio-lower-regval">
+<h3>define DL_GPIO_LOWER_REGVAL<a class="headerlink" href="#define-dl-gpio-lower-regval" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_GPIO_LOWER_REGVAL(</span>
+    <span class="n">val</span>
+<span class="p">)</span>
+<span class="p">((</span><span class="n">uint32_t</span><span class="p">)(</span><span class="n">val</span> <span class="o">&amp;</span> <span class="mh">0xFFFFFFFF</span><span class="n">U</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>&#64;brief Lower Register value in Polarity and Input Config register based on Pin Number.</p>
+</section>
+<section id="define-dl-gpio-higher-regval">
+<h3>define DL_GPIO_HIGHER_REGVAL<a class="headerlink" href="#define-dl-gpio-higher-regval" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DL_GPIO_HIGHER_REGVAL(</span>
+    <span class="n">val</span>
+<span class="p">)</span>
+<span class="p">((</span><span class="n">uint32_t</span><span class="p">)((</span><span class="n">val</span> <span class="o">&amp;</span> <span class="mh">0xFFFFFFFF00000000</span><span class="n">U</span><span class="p">)</span> <span class="o">&gt;&gt;</span> <span class="mi">32</span><span class="n">U</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>&#64;brief Higher Register value in Polarity and Input Config register based on Pin Number.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="group__DL__FRI__AM13E232X.html" class="btn btn-neutral float-left" title="Driverlib FRI API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="group__DL__GSC__AM13E232X.html" class="btn btn-neutral float-right" title="Driverlib GSC API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

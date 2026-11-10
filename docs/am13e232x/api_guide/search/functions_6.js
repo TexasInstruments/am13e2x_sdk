@@ -1,0 +1,11 @@
+var searchData=
+[
+  ['fastrts_5ftmu_5fclearflags_0',['FASTRTS_TMU_clearFlags',['../group__MATHLIB__FASTRTS.html#ga417da5b3774885e79cc2d49817b72e7b',1,'fastrts_tmu.h']]],
+  ['fastrts_5ftmu_5fgetflags_1',['FASTRTS_TMU_getFlags',['../group__MATHLIB__FASTRTS.html#ga05d7002e57e28ab5ccf2b49357a6006d',1,'fastrts_tmu.h']]],
+  ['fastrts_5ftmu_5fsetflags_2',['FASTRTS_TMU_setFlags',['../group__MATHLIB__FASTRTS.html#ga4f5c1318606fbfdd8d53692c4a9e5748',1,'fastrts_tmu.h']]],
+  ['fe_5fallocfeatureextract_3',['FE_allocFeatureExtract',['../group__AI__FE.html#ga6b569a863d563254563227f97f2f175b',1,'FE_allocFeatureExtract(feature_extraction_handle fe):&#160;feature_extract.c'],['../group__AI__FE.html#ga6b569a863d563254563227f97f2f175b',1,'FE_allocFeatureExtract(feature_extraction_handle fe):&#160;feature_extract.c']]],
+  ['fe_5fcomparemodelinput_4',['FE_compareModelInput',['../group__AI__FE.html#gaa2ca38073e43a9157d7b32f376bf1444',1,'FE_compareModelInput(model_input_t *expected_array, model_input_t *obtained_array):&#160;feature_extract.c'],['../group__AI__FE.html#gaa2ca38073e43a9157d7b32f376bf1444',1,'FE_compareModelInput(model_input_t *expected_array, model_input_t *obtained_array):&#160;feature_extract.c']]],
+  ['fe_5fcomparemodeloutput_5',['FE_compareModelOutput',['../group__AI__FE.html#ga899ae73d5193f54fff6141c5d23433e7',1,'FE_compareModelOutput(model_output_t *expected_array, model_output_t *obtained_array):&#160;feature_extract.c'],['../group__AI__FE.html#ga899ae73d5193f54fff6141c5d23433e7',1,'FE_compareModelOutput(model_output_t *expected_array, model_output_t *obtained_array):&#160;feature_extract.c']]],
+  ['fe_5finitfeatureextract_6',['FE_initFeatureExtract',['../group__AI__FE.html#ga36100931ee2afde3b30067f9caa2fd76',1,'FE_initFeatureExtract(feature_extraction_handle fe):&#160;feature_extract.c'],['../group__AI__FE.html#ga36100931ee2afde3b30067f9caa2fd76',1,'FE_initFeatureExtract(feature_extraction_handle fe):&#160;feature_extract.c']]],
+  ['fe_5frunfeatureextract_7',['FE_runFeatureExtract',['../group__AI__FE.html#ga4aa24bbcb90c0c88dbd7f7e38c4c0837',1,'FE_runFeatureExtract(feature_extraction_handle fe):&#160;feature_extract.c'],['../group__AI__FE.html#ga4aa24bbcb90c0c88dbd7f7e38c4c0837',1,'FE_runFeatureExtract(feature_extraction_handle fe):&#160;feature_extract.c']]]
+];

@@ -1,0 +1,325 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EtherCAT Software Development Overview &mdash; AM13E232X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/ti-logo.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../../../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Getting Started Using Examples" href="ethercat_getting_started.html" />
+    <link rel="prev" title="Introduction" href="ethercat_introduction.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            AM13E232X SDK User Guide v26.02.00
+              <img src="../../../../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../solutions.html">Solutions</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../solutions.html#overview">Overview</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="solutions_ethercat.html">Solutions - EtherCAT</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="ethercat_introduction.html">Introduction</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">EtherCAT Software Development Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ethercat_getting_started.html">Getting Started Using Examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ethercat_howto_procedures.html">EtherCAT How-To Procedures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ethercat_troubleshooting.html">Troubleshooting</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../doxybook2-md-files/index_groups.html">API Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">AM13E232X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../solutions.html">Solutions</a></li>
+          <li class="breadcrumb-item"><a href="solutions_ethercat.html">Solutions - EtherCAT</a></li>
+      <li class="breadcrumb-item active">EtherCAT Software Development Overview</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="ethercat-software-development-overview">
+<h1>EtherCAT Software Development Overview<a class="headerlink" href="#ethercat-software-development-overview" title="Link to this heading"></a></h1>
+<p>EtherCAT SubordinateDevice Controller software development involves understanding the data flow of a complete system
+application, familiarizing with the EtherCAT application stack, and knowing how the EtherCAT
+MainDevice/SubordinateDevice interact.
+This chapter includes the following:</p>
+<section id="ethercat-application-software-stack">
+<span id="id1"></span><h2>EtherCAT Application Software Stack<a class="headerlink" href="#ethercat-application-software-stack" title="Link to this heading"></a></h2>
+<p>This section details the various EtherCAT SubordinateDevice application stack layers. The figure below displays the
+layers from MCU to application.</p>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="../../../../_images/ecat_ov_stack.jpg"><img alt="../../../../_images/ecat_ov_stack.jpg" src="../../../../_images/ecat_ov_stack.jpg" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">EtherCAT Application Stack</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>Layer 1:</p>
+<ul>
+<li><p>There are the specific microcontroller drivers</p></li>
+<li><p>Such drivers include the system control, EtherCAT subsystem, etc</p></li>
+</ul>
+</li>
+<li><p>Layer 2:</p>
+<ul>
+<li><p>EtherCAT device-specific SubordinateDevice hardware abstraction layer (HAL) drivers</p></li>
+<li><p>These API requirements are defined by the Beckhoff SubordinateDevice Implementation specification</p></li>
+<li><p>API functions include EtherCAT hardware initialization, reading/writing to EtherCAT registers/memory, etc</p></li>
+</ul>
+</li>
+<li><p>Layer 3:</p>
+<ul>
+<li><p>Application device-specific hardware header files to map HAL driver APIs to Beckhoff SubordinateDevice stack API
+naming and usage scheme</p></li>
+</ul>
+</li>
+<li><p>Layer 4:</p>
+<ul>
+<li><p>Device-specific application system wrapper APIs</p></li>
+<li><p>Includes wrapper functions for APIs such as memcpy, memset, etc</p></li>
+<li><p>For CPU1, these are primarily necessary to handle word to byte conversations</p></li>
+</ul>
+</li>
+<li><p>Layer 5:</p>
+<ul>
+<li><p>The Beckhoff EtherCAT SubordinateDevice stack code developed and provided by Beckhoff</p></li>
+<li><p>The EtherCAT SubordinateDevice stack code includes the EtherCAT SubordinateDevice state machine</p></li>
+<li><p>Additionally, the stack code includes the supported EtherCAT protocol code (CAN over EtherCAT, Ethernet over
+EtherCAT, etc)</p></li>
+<li><p>These files are generated from the Beckhoff SubordinateDevice Stack Code (SSC) tool</p></li>
+</ul>
+</li>
+<li><p>Layer 6:</p>
+<ul>
+<li><p>The user SubordinateDevice application</p></li>
+<li><p>Includes the main application loop and application required APIs to handle EtherCAT SubordinateDevice state
+changes. Refer to
+<a class="reference internal" href="#ethercat-software-states-and-application-api"><span class="std std-ref">EtherCAT Software States and Application APIs</span></a> section for
+more info on the states.</p></li>
+<li><p>Additionally, depending on the EtherCAT protocol, includes defines for that protocol. For example, it defines
+the object dictionary for the CAN over EtherCAT protocol.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="ethercat-software-states-and-application-apis">
+<span id="ethercat-software-states-and-application-api"></span><h2>EtherCAT Software States and Application APIs<a class="headerlink" href="#ethercat-software-states-and-application-apis" title="Link to this heading"></a></h2>
+<p>The EtherCAT SubordinateDevice has 4 main states: Initialization(Init), PreOperational(PreOP),
+SafeOperational(SafeOP), and Operational(OP). Any EtherCAT SubordinateDevice application requires a set of function
+handlers that are called by the Beckhoff SubordinateDevice stack state machine.
+The main EtherCAT application code goes in APPL_Application() which is called by the main EtherCAT loop or SYNC
+interrupt. Figure below details the various SubordinateDevice software states and the handlers that are called by the
+stack during those transitions.</p>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="../../../../_images/ecat_ov_states.jpg"><img alt="../../../../_images/ecat_ov_states.jpg" src="../../../../_images/ecat_ov_states.jpg" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">EtherCAT Software States</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ol class="arabic simple">
+<li><p>Init State:</p>
+<ul class="simple">
+<li><p>First state upon EtherCAT initialization</p></li>
+<li><p>No communicaton on the applications layer</p></li>
+<li><p>EtherCAT MainDevice has access to the datalink information registers</p></li>
+</ul>
+</li>
+<li><p>Transition to PreOP:</p>
+<ul class="simple">
+<li><p>MainDevice requested PreOP state</p></li>
+<li><p>SyncManager (SM0, SM1) mailbox settings are checked</p></li>
+<li><p>Mailbox SyncManager enabled</p></li>
+<li><p>APPL_StartMailBoxHandler() called</p></li>
+</ul>
+</li>
+<li><p>PreOP State:</p>
+<ul class="simple">
+<li><p>Mailbox communicaton on the application layer</p></li>
+<li><p>No process data communication</p></li>
+</ul>
+</li>
+<li><p>Transition to SafeOP:</p>
+<ul class="simple">
+<li><p>MainDevice requested SafeOP state</p></li>
+<li><p>MainDevice configures application parameters using the mailbox (ex: calculate process data size, setup process
+data mapping, application specific settings)</p></li>
+<li><p>MainDevice configures DL register (process data syncManagers, FMMUs)</p></li>
+<li><p>APPL_StartInputHandler() called</p></li>
+</ul>
+</li>
+<li><p>SafeOP State:</p>
+<ul class="simple">
+<li><p>Mailbox communication on the application layer</p></li>
+<li><p>Process data communication for inputs only (outputs kept in “safe” state)</p></li>
+</ul>
+</li>
+<li><p>Transition to OP:</p>
+<ul class="simple">
+<li><p>MainDevice requested OP state</p></li>
+<li><p>MainDevice sends valid Outputs</p></li>
+<li><p>APPL_StartOutputHandler() called</p></li>
+</ul>
+</li>
+<li><p>OP State:</p>
+<ul class="simple">
+<li><p>Process data communication for inputs and outputs</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="ethercat-development-overview">
+<span id="id2"></span><h2>EtherCAT Development Overview<a class="headerlink" href="#ethercat-development-overview" title="Link to this heading"></a></h2>
+<p>This provides a look at the high level development flow of the steps described in later chapters in this guide. For
+more specific, step-by-step details, see <a class="reference internal" href="ethercat_getting_started.html"><span class="std std-doc">Getting Started Using Examples</span></a> Chapter.</p>
+<figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="../../../../_images/ecat_ov_dev_flow.jpg"><img alt="../../../../_images/ecat_ov_dev_flow.jpg" src="../../../../_images/ecat_ov_dev_flow.jpg" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">EtherCAT Development Flow</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ol class="arabic">
+<li><p>Download AM13E2X-SDK and familiarize with the EtherCAT collateral provided</p>
+<ul class="simple">
+<li><p>SSC Configuration XML (am13e232_ssc_config.xml): A file to import into the SSC tool to be able to generate AM13E232x
+CPU1 specific SubordinateDevice stack files.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>SSC configuration xml file is not required for pdi_test example.</p>
+</div>
+<ul class="simple">
+<li><p>Application files (main example code, EtherCAT HAL drivers, EtherCAT device system files): Files required for the
+examples as well as interfacing with the SubordinateDevice stack code files</p></li>
+<li><p>SubordinateDevice CCS Projects: CCS example projects for AM13E232x.</p></li>
+</ul>
+</li>
+<li><p>Using the SubordinateDevice stack code (SSC) tool</p>
+<ul class="simple">
+<li><p>Beckhoff EtherCAT SubordinateDevice stack code is not provided in AM13E2X-SDK, requires generation from the SSC tool</p></li>
+<li><p>The SSC tool configurations for AM13E232x are setup via importing the SSC configuration XML</p></li>
+<li><p>Upon importing, users can select between generating SubordinateDevice stack code for AM13E232x</p></li>
+</ul>
+</li>
+<li><p>Understanding the SSC generated files</p>
+<ul class="simple">
+<li><p>The SSC generates the device configured SubordinateDevice stack code files which get imported as part of the
+SubordinateDevice CCS example projects</p></li>
+<li><p>The SSC generates the ESI (EtherCAT SubordinateDevice Information) XML file. This file is provided to the
+EtherCAT MainDevice to be used to program the EtherCAT SubordinateDevice EEPROM as well as for the MainDevice to
+understand the capabilities of that particular EtherCAT SubordinateDevice.</p></li>
+</ul>
+</li>
+<li><p>Running EtherCAT MainDevice and programming the MCU</p>
+<ul class="simple">
+<li><p>Once the EtherCAT SubordinateDevice example project (which now includes the EtherCAT SubordinateDevice stack
+files) is imported and built in CCS, this gets loaded and ran on the AM13E232x .</p></li>
+<li><p>After providing the ESI file to the EtherCAT MainDevice, such as Beckhoff TwinCAT, the EtherCAT MainDevice is
+used to program the EtherCAT SubordinateDevice EEPROM. Once EEPROM is valid, EtherCAT MainDevice can begin the
+process of requesting the EtherCAT SubordinateDevice to reach operational mode.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ethercat_introduction.html" class="btn btn-neutral float-left" title="Introduction" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ethercat_getting_started.html" class="btn btn-neutral float-right" title="Getting Started Using Examples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

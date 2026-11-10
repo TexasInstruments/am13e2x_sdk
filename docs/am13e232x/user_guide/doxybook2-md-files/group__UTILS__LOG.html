@@ -1,0 +1,338 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logging API &mdash; AM13E232X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../_static/ti-logo.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Delay API" href="group__UTILS__DELAY.html" />
+    <link rel="prev" title="Utils API" href="group__UTILS.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            AM13E232X SDK User Guide v26.02.00
+              <img src="../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__BOARD__COMPONENTS.html">Board Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__COMPILER.html">Compiler specific types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__DCL__API__MODULE.html">Digital Control Library (DCL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__DL__AM13E232X.html">Driverlib (AM13E232X) APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__HAL__AM13E232X.html">HAL (AM13E232X) API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__MATHLIB.html">MATHLIB API</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="group__UTILS.html">Utils API</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Logging API</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#types">Types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#defines">Defines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#types-documentation">Types Documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#macros-documentation">Macros Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="group__UTILS__DELAY.html">Delay API</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index_classes.html">Structures</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">AM13E232X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index_groups.html">API Guide</a></li>
+          <li class="breadcrumb-item"><a href="group__UTILS.html">Utils API</a></li>
+      <li class="breadcrumb-item active">Logging API</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="logging-api">
+<h1>Logging API<a class="headerlink" href="#logging-api" title="Link to this heading"></a></h1>
+<p><strong>Module:</strong> <strong><a class="reference internal" href="group__UTILS.html"><span class="std std-doc">Utils API</span></a></strong></p>
+<section id="types">
+<h2>Types<a class="headerlink" href="#types" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>typedef void(*)(const char *str)</p></td>
+<td><p><strong><a class="reference internal" href="#typedef-log-stringoutputtype"><span class="std std-ref">Log_StringOutputType</span></a></strong> <br>Callback function to direct string log output to a user-defined console.</p></td>
+</tr>
+<tr class="row-odd"><td><p>typedef void(*)(const char ch)</p></td>
+<td><p><strong><a class="reference internal" href="#typedef-log-charoutputtype"><span class="std std-ref">Log_CharOutputType</span></a></strong> <br>Callback function to direct single character log output to a user-defined console.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="defines">
+<h2>Defines<a class="headerlink" href="#defines" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-log-error-none"><span class="std std-ref">LOG_ERROR_NONE</span></a></strong> <br>No error.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-log-error-not-init"><span class="std std-ref">LOG_ERROR_NOT_INIT</span></a></strong> <br>Log module not initialized.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-log-error-invalid-cb-fxn"><span class="std std-ref">LOG_ERROR_INVALID_CB_FXN</span></a></strong> <br>Invalid callback function, e.g. NULL handler.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-log-error-init-failed"><span class="std std-ref">LOG_ERROR_INIT_FAILED</span></a></strong> <br>Log module initialization failed.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-log-error-lock-failed"><span class="std std-ref">LOG_ERROR_LOCK_FAILED</span></a></strong> <br>Log module lock failed.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-log-init"><span class="std std-ref">LOG_INIT</span></a></strong>() <br>Initializes the logging module.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-log-register-output"><span class="std std-ref">LOG_REGISTER_OUTPUT</span></a></strong>(outputCb) <br>Registers a callback function for log output.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-log"><span class="std std-ref">LOG</span></a></strong>(format, …) <br>Outputs a message to the registered log output.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-log-char"><span class="std std-ref">LOG_CHAR</span></a></strong>(ch) <br>Outputs a character to the registered log output.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-log-assert"><span class="std std-ref">LOG_ASSERT</span></a></strong>(cond, format, …) <br>Assert check with Logs.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="types-documentation">
+<h2>Types Documentation<a class="headerlink" href="#types-documentation" title="Link to this heading"></a></h2>
+<section id="typedef-log-stringoutputtype">
+<h3>typedef Log_StringOutputType<a class="headerlink" href="#typedef-log-stringoutputtype" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">typedef</span> <span class="n">void</span><span class="p">(</span><span class="o">*</span> <span class="n">Log_StringOutputType</span><span class="p">)</span> <span class="p">(</span><span class="n">const</span> <span class="n">char</span> <span class="o">*</span><span class="nb">str</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Callback function to direct string log output to a user-defined console.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>str</strong> string to be sent to the console</p></li>
+</ul>
+</section>
+<section id="typedef-log-charoutputtype">
+<h3>typedef Log_CharOutputType<a class="headerlink" href="#typedef-log-charoutputtype" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">typedef</span> <span class="n">void</span><span class="p">(</span><span class="o">*</span> <span class="n">Log_CharOutputType</span><span class="p">)</span> <span class="p">(</span><span class="n">const</span> <span class="n">char</span> <span class="n">ch</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Callback function to direct single character log output to a user-defined console.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>ch</strong> character to be sent to the console</p></li>
+</ul>
+</section>
+</section>
+<section id="macros-documentation">
+<h2>Macros Documentation<a class="headerlink" href="#macros-documentation" title="Link to this heading"></a></h2>
+<section id="define-log-error-none">
+<h3>define LOG_ERROR_NONE<a class="headerlink" href="#define-log-error-none" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define LOG_ERROR_NONE (0)</span>
+</pre></div>
+</div>
+<p>No error.</p>
+</section>
+<section id="define-log-error-not-init">
+<h3>define LOG_ERROR_NOT_INIT<a class="headerlink" href="#define-log-error-not-init" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define LOG_ERROR_NOT_INIT (1)</span>
+</pre></div>
+</div>
+<p>Log module not initialized.</p>
+</section>
+<section id="define-log-error-invalid-cb-fxn">
+<h3>define LOG_ERROR_INVALID_CB_FXN<a class="headerlink" href="#define-log-error-invalid-cb-fxn" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define LOG_ERROR_INVALID_CB_FXN (2)</span>
+</pre></div>
+</div>
+<p>Invalid callback function, e.g. NULL handler.</p>
+</section>
+<section id="define-log-error-init-failed">
+<h3>define LOG_ERROR_INIT_FAILED<a class="headerlink" href="#define-log-error-init-failed" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define LOG_ERROR_INIT_FAILED (3)</span>
+</pre></div>
+</div>
+<p>Log module initialization failed.</p>
+</section>
+<section id="define-log-error-lock-failed">
+<h3>define LOG_ERROR_LOCK_FAILED<a class="headerlink" href="#define-log-error-lock-failed" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define LOG_ERROR_LOCK_FAILED (4)</span>
+</pre></div>
+</div>
+<p>Log module lock failed.</p>
+</section>
+<section id="define-log-init">
+<h3>define LOG_INIT<a class="headerlink" href="#define-log-init" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define LOG_INIT(</span>
+    
+<span class="p">)</span>
+<span class="p">(</span><span class="n">void</span><span class="p">)</span><span class="mi">0</span>
+</pre></div>
+</div>
+<p>Initializes the logging module.</p>
+<p>This function sets up the logging module for use. It must be called before any other logging functions are used.</p>
+</section>
+<section id="define-log-register-output">
+<h3>define LOG_REGISTER_OUTPUT<a class="headerlink" href="#define-log-register-output" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define LOG_REGISTER_OUTPUT(</span>
+    <span class="n">outputCb</span>
+<span class="p">)</span>
+<span class="p">(</span><span class="n">void</span><span class="p">)</span><span class="mi">0</span>
+</pre></div>
+</div>
+<p>Registers a callback function for log output.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>outputCb</strong> The callback function to handle log output</p></li>
+</ul>
+<p><strong>Return</strong>: [Log_ErrorType]</p>
+<p>This API is not thread safe and recommended to be called during system initialization.</p>
+</section>
+<section id="define-log">
+<h3>define LOG<a class="headerlink" href="#define-log" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define LOG(</span>
+    <span class="nb">format</span><span class="p">,</span>
+    <span class="o">...</span>
+<span class="p">)</span>
+<span class="p">(</span><span class="n">void</span><span class="p">)</span><span class="mi">0</span>
+</pre></div>
+</div>
+<p>Outputs a message to the registered log output.</p>
+</section>
+<section id="define-log-char">
+<h3>define LOG_CHAR<a class="headerlink" href="#define-log-char" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define LOG_CHAR(</span>
+    <span class="n">ch</span>
+<span class="p">)</span>
+<span class="p">(</span><span class="n">void</span><span class="p">)</span><span class="mi">0</span>
+</pre></div>
+</div>
+<p>Outputs a character to the registered log output.</p>
+</section>
+<section id="define-log-assert">
+<h3>define LOG_ASSERT<a class="headerlink" href="#define-log-assert" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>#define LOG_ASSERT(
+    cond,
+    format,
+    ...
+)
+    if (!(cond))                      \
+    {                                 \
+        while (1)                     \
+            ;                         \
+    }
+</pre></div>
+</div>
+<p>Assert check with Logs.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="group__UTILS.html" class="btn btn-neutral float-left" title="Utils API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="group__UTILS__DELAY.html" class="btn btn-neutral float-right" title="Delay API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

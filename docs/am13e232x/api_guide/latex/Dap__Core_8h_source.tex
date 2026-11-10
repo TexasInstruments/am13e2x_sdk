@@ -1,0 +1,157 @@
+\doxysection{Dap\+\_\+\+Core.\+h}
+\hypertarget{Dap__Core_8h_source}{}\label{Dap__Core_8h_source}\index{Dap\_Core.h@{Dap\_Core.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ \ Copyright\ (C)\ 2026\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ \ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ \ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ \ are\ met:}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ \ \ \ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ \ \ \ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ \ \ \ distribution.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ \ \ \ its\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ \ "{}AS\ IS"{}\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *\ \ LIMITED\ TO,\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ \ A\ PARTICULAR\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ \ OWNER\ OR\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ \ SPECIAL,\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ \ LIMITED\ TO,\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ \ DATA,\ OR\ PROFITS;\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ \ THEORY\ OF\ LIABILITY,\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ \ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ \ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#ifndef\ DAP\_CORE\_H}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#define\ DAP\_CORE\_H}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00052\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#include\ "{}Std\_Types.h"{}}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#include\ "{}dap\_link/Dap\_Link.h"{}}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00059\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Definitions\ and\ Macros\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00060\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ DAP\_FRAME\_START\_BYTE\ \ \ \ \ (0xEDU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#define\ DAP\_FRAME\_END\_BYTE\ \ \ \ \ \ \ (0x9EU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#define\ DAP\_FRAME\_CRC\_INIT\_VALUE\ (0x66U)}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#define\ DAP\_FRAME\_OFFSET\_START\ \ \ \ \ \ \ \ \ \ \ \ (0U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#define\ DAP\_FRAME\_OFFSET\_CMD\ \ \ \ \ \ \ \ \ \ \ \ \ \ (1U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#define\ DAP\_FRAME\_OFFSET\_LENGTH\ \ \ \ \ \ \ \ \ \ \ (2U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#define\ DAP\_FRAME\_MIN\_SIZE\_BYTES\ \ \ \ \ \ \ \ \ \ (4U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#define\ DAP\_FRAME\_HEADER\_SIZE\_BYTES\ \ \ \ \ \ \ (2U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#define\ DAP\_FRAME\_TRAILER\_SIZE\_BYTES\ \ \ \ \ \ (1U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#define\ DAP\_FRAME\_FIXED\_SIZE\_BYTES\ \ \ \ \ \ \ \ (DAP\_FRAME\_HEADER\_SIZE\_BYTES\ +\ DAP\_FRAME\_TRAILER\_SIZE\_BYTES)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#define\ DAP\_FRAME\_MAX\_LENGTH\_SIZE\_BYTES\ \ \ (3U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#define\ DAP\_FRAME\_MIN\_HEADER\_DECODE\_BYTES\ (3U)}}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#define\ DAP\_PAYLOAD\_1B\_MIN\ \ \ \ (0U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#define\ DAP\_PAYLOAD\_1B\_MAX\ \ \ \ (127U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#define\ DAP\_PAYLOAD\_2B\_MIN\ \ \ \ (128U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#define\ DAP\_PAYLOAD\_2B\_MAX\ \ \ \ (16383U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#define\ DAP\_PAYLOAD\_3B\_MIN\ \ \ \ (16384U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#define\ DAP\_PAYLOAD\_3B\_MAX\ \ \ \ (4194303U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#define\ DAP\_PAYLOAD\_2B\_OFFSET\ (0x8000U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#define\ DAP\_PAYLOAD\_3B\_OFFSET\ (0xC00000U)}}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#define\ DAP\_CMD\_GET\_CAPABILITIES\ \ \ (0x01U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#define\ DAP\_CMD\_LIST\_SENSORS\ \ \ \ \ \ \ (0x02U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#define\ DAP\_CMD\_CONFIGURE\_PIPELINE\ (0x03U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#define\ DAP\_CMD\_LIST\_MODELS\ \ \ \ \ \ \ \ (0x04U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#define\ DAP\_CMD\_REMOVE\_MODEL\ \ \ \ \ \ \ (0x05U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\#define\ DAP\_CMD\_START\_MODEL\_UPLOAD\ (0x06U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00148\ \textcolor{preprocessor}{\#define\ DAP\_CMD\_END\_MODEL\_UPLOAD\ \ \ (0x07U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\#define\ DAP\_CMD\_START\_STREAMING\ \ \ \ (0x08U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\#define\ DAP\_CMD\_STOP\_STREAMING\ \ \ \ \ (0x09U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\#define\ DAP\_CMD\_LIST\_INF\_VALUES\ \ \ \ (0x0AU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\#define\ DAP\_CMD\_READ\_PROPERTY\ \ \ \ \ \ (0x0CU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\#define\ DAP\_CMD\_WRITE\_PROPERTY\ \ \ \ \ (0x0DU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#define\ DAP\_CMD\_LIST\_PROPERTIES\ \ \ \ (0x0EU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#define\ DAP\_CMD\_SEND\_DATA\ \ \ \ \ \ \ \ \ \ (0x10U)}}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\#define\ DAP\_RESP\_ERROR\ \ \ \ \ \ \ \ \ \ \ \ \ \ (0x00U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#define\ DAP\_RESP\_GET\_CAPABILITIES\ \ \ (0x01U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#define\ DAP\_RESP\_LIST\_SENSORS\ \ \ \ \ \ \ (0x02U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#define\ DAP\_RESP\_CONFIGURE\_PIPELINE\ (0x03U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\#define\ DAP\_RESP\_LIST\_MODELS\ \ \ \ \ \ \ \ (0x04U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\#define\ DAP\_RESP\_REMOVE\_MODEL\ \ \ \ \ \ \ (0x05U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#define\ DAP\_RESP\_START\_MODEL\_UPLOAD\ (0x06U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00187\ \textcolor{preprocessor}{\#define\ DAP\_RESP\_END\_MODEL\_UPLOAD\ \ \ (0x07U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00189\ \textcolor{preprocessor}{\#define\ DAP\_RESP\_START\_STREAMING\ \ \ \ (0x08U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\#define\ DAP\_RESP\_STOP\_STREAMING\ \ \ \ \ (0x09U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00193\ \textcolor{preprocessor}{\#define\ DAP\_RESP\_LIST\_INF\_VALUES\ \ \ \ (0x0AU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00195\ \textcolor{preprocessor}{\#define\ DAP\_RESP\_READ\_PROPERTY\ \ \ \ \ \ (0x0CU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00197\ \textcolor{preprocessor}{\#define\ DAP\_RESP\_WRITE\_PROPERTY\ \ \ \ \ (0x0DU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00199\ \textcolor{preprocessor}{\#define\ DAP\_RESP\_LIST\_PROPERTIES\ \ \ \ (0x0EU)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00201\ \textcolor{preprocessor}{\#define\ DAP\_RESP\_RECEIVE\_DATA\ \ \ \ \ \ \ (0x10U)}}
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00204\ }
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00212\ \textcolor{preprocessor}{\#define\ DAP\_CHANNEL\_SENSOR\_SIGNAL\ (0x01U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\#define\ DAP\_CHANNEL\_INF\_SIGNAL\ \ \ \ (0x03U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\#define\ DAP\_CHANNEL\_INF\_RESULT\ \ \ \ (0x04U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\#define\ DAP\_CHANNEL\_INF\_VALUE\ \ \ \ \ (0x05U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00220\ \textcolor{preprocessor}{\#define\ DAP\_CHANNEL\_INF\_LOG\ \ \ \ \ \ \ (0x06U)}}
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00229\ }
+\DoxyCodeLine{00231\ \textcolor{preprocessor}{\#define\ DAP\_PROTOCOL\_ERROR\_UNSUPPORTED\_CMD\ \ \ \ (0x01U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00233\ \textcolor{preprocessor}{\#define\ DAP\_PROTOCOL\_ERROR\_UNKNOWN\_CMD\ \ \ \ \ \ \ \ (0x02U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00235\ \textcolor{preprocessor}{\#define\ DAP\_PROTOCOL\_ERROR\_INVALID\_START\_BYTE\ (0x03U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00237\ \textcolor{preprocessor}{\#define\ DAP\_PROTOCOL\_ERROR\_INVALID\_END\_BYTE\ \ \ (0x04U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00239\ \textcolor{preprocessor}{\#define\ DAP\_PROTOCOL\_ERROR\_INVALID\_PAYLOAD\ \ \ \ (0x05U)}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00241\ \textcolor{preprocessor}{\#define\ DAP\_PROTOCOL\_ERROR\_INVALID\_CRC\ \ \ \ \ \ \ \ (0x06U)}}
+\DoxyCodeLine{00242\ }
+\DoxyCodeLine{00244\ }
+\DoxyCodeLine{00248\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }Dap\_InstanceTag\ \mbox{\hyperlink{structDap__InstanceType}{Dap\_InstanceType}};}
+\DoxyCodeLine{00249\ }
+\DoxyCodeLine{00250\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00251\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Functions\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00252\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00253\ }
+\DoxyCodeLine{00264\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Core\_ProcessFrame(\mbox{\hyperlink{structDap__InstanceType}{Dap\_InstanceType}}\ *instancePtr);}
+\DoxyCodeLine{00265\ }
+\DoxyCodeLine{00273\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Core\_DeInit(\mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *linkInstancePtr);}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00290\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Core\_DecodePayloadLength(\textcolor{keyword}{const}\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ *bufferPtr,\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ bufferLen,\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ *payloadLenPtr,}
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ *headerLenPtr);}
+\DoxyCodeLine{00292\ }
+\DoxyCodeLine{00305\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Core\_SendStreamHeader(\mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *linkInstancePtr,\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ channel,\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ totalPayloadLen);}
+\DoxyCodeLine{00306\ }
+\DoxyCodeLine{00318\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Core\_SendStreamSample(\mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *linkInstancePtr,\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8}}\ *packetPtr,\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}\ packetLenBytes);}
+\DoxyCodeLine{00329\ \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}}\ Dap\_Core\_SendStreamEnd(\mbox{\hyperlink{structDap__Link__InstanceType}{Dap\_Link\_InstanceType}}\ *linkInstancePtr);}
+\DoxyCodeLine{00330\ }
+\DoxyCodeLine{00331\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00332\ \}}
+\DoxyCodeLine{00333\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00334\ }
+\DoxyCodeLine{00335\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DAP\_CORE\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

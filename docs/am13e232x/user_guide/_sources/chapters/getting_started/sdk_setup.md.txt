@@ -1,0 +1,90 @@
+# Download, Install and Setup SDK
+
+:::{note}
+The steps on this page need to be done once on a given host machine
+:::
+
+:::{note}
+All file and folder paths specified are relative to root of the installed SDK folder
+:::
+
+## Host PC Requirements
+
+To build applications using this SDK, one needs below host PC machine
+
+::::{tabs}
+:::{group-tab} Windows
+
+Windows 11 is recommended
+
+:::
+:::{group-tab} Linux
+
+Ubuntu 22.04 and above is recommended
+
+:::
+:::{group-tab} MacOS
+
+MacOS Ventura and above is recommended
+
+:::
+::::
+
+## Download and Install the SDK
+
+Download and install the {{TI_SDK_NAME}}
+
+::::{tabs}
+:::{group-tab} Windows
+
+SDK is installed by default at `C:\ti\`
+
+:::
+:::{group-tab} Linux
+
+SDK is installed by default at `/home/{user}/ti`
+
+:::
+:::{group-tab} MacOS
+
+SDK is installed by default at `/Users/{user}/ti`
+
+:::
+::::
+
+(install-sysconfig)=
+
+## Install Standalone SysConfig Tool
+
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x", "am13e232x")
+
+:::{note}
+This step is needed only if
+
+- you need to build the SDK from command line OR
+- you are using SDK with IDEs other than CCS, e.g. IAR
+
+:::
+```
+
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+- Install {{VAR_SYSCFG_VERSION}} from https://www.ti.com/tool/SYSCONFIG
+
+- Edit the "imports_{{TI_SDK_DEVICE}}.mk" file with standalone SysConfig path
+```
+
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e232x", "am2cx")
+- Install the SysConfig tool obtained from your TI representative.
+
+:::{note}
+{{TI_SDK_DEVICE}} support is not available in public SysConfig releases
+:::
+
+- Edit the "imports_{{TI_SDK_DEVICE}}.mk" file with standalone SysConfig path
+```
+
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am2gx")
+
+SysConfig is not yet supported for {{TI_SDK_DEVICE}}.
+
+```

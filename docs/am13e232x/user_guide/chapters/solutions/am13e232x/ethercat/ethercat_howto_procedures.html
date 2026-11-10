@@ -1,0 +1,357 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EtherCAT How-To Procedures &mdash; AM13E232X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/ti-logo.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../../../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Troubleshooting" href="ethercat_troubleshooting.html" />
+    <link rel="prev" title="Getting Started Using Examples" href="ethercat_getting_started.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            AM13E232X SDK User Guide v26.02.00
+              <img src="../../../../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../solutions.html">Solutions</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../solutions.html#overview">Overview</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="solutions_ethercat.html">Solutions - EtherCAT</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="ethercat_introduction.html">Introduction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ethercat_dev_overview.html">EtherCAT Software Development Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ethercat_getting_started.html">Getting Started Using Examples</a></li>
+<li class="toctree-l4 current"><a class="current reference internal" href="#">EtherCAT How-To Procedures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ethercat_troubleshooting.html">Troubleshooting</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../doxybook2-md-files/index_groups.html">API Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">AM13E232X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../solutions.html">Solutions</a></li>
+          <li class="breadcrumb-item"><a href="solutions_ethercat.html">Solutions - EtherCAT</a></li>
+      <li class="breadcrumb-item active">EtherCAT How-To Procedures</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="ethercat-how-to-procedures">
+<h1>EtherCAT How-To Procedures<a class="headerlink" href="#ethercat-how-to-procedures" title="Link to this heading"></a></h1>
+<section id="example-external-connections">
+<span id="external-connections"></span><h2>Example External Connections<a class="headerlink" href="#example-external-connections" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Example</p></th>
+<th class="head"><p>External Connections</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="ethercat_getting_started.html#pdi-test-example"><span class="std std-ref">PDI Test Example</span></a></p></td>
+<td><p>Type C USB connection between launchpad and computer Ethernet cable connected to launchpad RJ45 Port 0 and to computer</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ethercat_getting_started.html#echoback-solution-example"><span class="std std-ref">ECHOBACK SOLUTION EXAMPLE</span></a></p></td>
+<td><p>Type C USB connection between launchpad and computer Ethernet cable connected to launchpad RJ45 Port 0 and to computer</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ethercat_getting_started.html#dc-echoback-example"><span class="std std-ref">DC ECHOBACK SOLUTION EXAMPLE</span></a></p></td>
+<td><p>Type C USB connection between launchpad , computer Ethernet cable connected to first launchpad RJ45 Port 0 and to computer, Ethernet cable connected from Port 1 of first launchpad to port 0 of second launchpad</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="ethercat_getting_started.html#cia402-solution-example"><span class="std std-ref">CiA402 SOLUTION EXAMPLE</span></a></p></td>
+<td><p>Type C USB connection between launchpad and computer Ethernet cable connected to launchpad RJ45 Port 0 and to computer</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="ethercat_getting_started.html#cia402-solution-freertos-example"><span class="std std-ref">CiA402 SOLUTION FreeRTOS EXAMPLE</span></a></p></td>
+<td><p>Type C USB connection between launchpad and computer Ethernet cable connected to launchpad RJ45 Port 0 and to computer</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="setup-twincat">
+<span id="twincat-setup"></span><h2>Setup TwinCAT<a class="headerlink" href="#setup-twincat" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p><strong>Optional:</strong> Install Microsoft Visual Studio. This isn’t required since TwinCAT will install a Visual Studio shell
+if no Visual Studio installation is found.</p>
+<ul class="simple">
+<li><p>Download and install <a class="reference external" href="https://visualstudio.microsoft.com/">Microsoft Visual Studio</a></p></li>
+<li><p>TwinCAT supports integration into Visual Studio 2010/2012/2013/2015/2017</p></li>
+</ul>
+</li>
+<li><p>Download and install <code class="docutils literal notranslate"><span class="pre">TwinCAT</span> <span class="pre">3</span> <span class="pre">download</span> <span class="pre">|</span> <span class="pre">eXtended</span> <span class="pre">Automation</span> <span class="pre">Engineering</span> <span class="pre">(XAE)</span></code> from the <a class="reference external" href="https://www.beckhoff.com/en-en/support/download-finder/search-result/?c-1=26782567">Beckhoff</a></p></li>
+<li><p>Once installation is complete, verify that the TwinCAT Runtime is active</p>
+<ul class="simple">
+<li><p>Check that the TwinCAT Config Mode icon is shown in the Windows notification panel. Right click on this icon and
+select Tools-&gt;TwinCAT Switch Runtime. From the TcSwitchRuntime window, verify that it is active. When active, it
+will only provide the option to Deactivate. Don’t Deactivate!</p></li>
+<li><p>If the icon isn’t present, then locate the TwinCAT Runtime executable from the file system. (Default installation
+location is typically: C:/TwinCAT/TcSwitchRuntime)</p></li>
+</ul>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../../../../_images/twincat_xae_icon.jpg"><img alt="../../../../_images/twincat_xae_icon.jpg" src="../../../../_images/twincat_xae_icon.jpg" style="width: 30%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">TwinCAT Config Mode Icon</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="../../../../_images/tcswitchruntime.jpg"><img alt="../../../../_images/tcswitchruntime.jpg" src="../../../../_images/tcswitchruntime.jpg" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">TcSwitchRuntime Window Activated</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Start up Visual Studio with TwinCAT using one of the following methods:</p>
+<ul class="simple">
+<li><p>Recommended: Right click the TwinCAT Config Mode icon from the Windows notification panel and select TwinCAT XAE</p></li>
+<li><p>Use installed desktop icon: TwinCAT XAE</p></li>
+<li><p>Use installed Start Menu icon under Beckhoff folder: TwinCAT XAE</p></li>
+</ul>
+</li>
+<li><p>Once Visual Studio running, verify that the main toolbar has options TwinCAT and PLC shown. If these aren’t
+present, then the TwinCAT Switch Runtime isn’t active.</p></li>
+<li><p>Within Visual Studio, create a new EtherCAT project. Select File -&gt; New -&gt; Project and under templates select
+TwinCAT Projects then TwinCAT XAE Project (XML format). Fill in a name and click OK.</p></li>
+<li><p>Now that the project is created, verify that a realtime Ethernet adapter is installed.</p>
+<ul class="simple">
+<li><p>In Visual Studio, select the TwinCAT menu from the main toolbar and select Show Realtime Ethernet Compatible
+Devices.</p></li>
+<li><p>In the popup window, under Installed and ready to use devices(realtime capable) category, if no connections are
+shown, select one from the list of Compatible devices and click Install.</p></li>
+</ul>
+</li>
+<li><p>TwinCAT setup is complete.</p></li>
+</ol>
+</section>
+<section id="scanning-for-ethercat-subdevices-via-twincat">
+<span id="twincat-scan"></span><h2>Scanning for EtherCAT SubDevices via TwinCAT<a class="headerlink" href="#scanning-for-ethercat-subdevices-via-twincat" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p>Open the TwinCAT project created via <a class="reference internal" href="#twincat-setup"><span class="std std-ref">Setup TwinCAT</span></a>.</p></li>
+<li><p>Verify that the launchpad is running the PDI_TEST example code and that the development computer (running TwinCAT) is
+connected via an Ethernet cable to the port 0 connection on the launchpad.</p>
+<ul class="simple">
+<li><p>Port 0 is the top Ethernet port on the side of the launchpad with two Ethernet connections.</p></li>
+</ul>
+</li>
+<li><p>In Visual Studio on the left side solution explorer, expand the Project, then expand I/O</p></li>
+<li><p>Right click on Devices and select Scan</p>
+<ul class="simple">
+<li><p>A dialog will popup stating that Not all types of devices can be found automatically. Click OK.</p></li>
+</ul>
+</li>
+<li><p>Once scanning is complete, a popup window will appear. The following options may appear:</p>
+<ul class="simple">
+<li><p>A popup stating that 1 new I/O devices found where the device is Device 2 (EtherCAT Automation Protocol). This or
+any other device numbers besides Device 1 is correct, click OK.</p></li>
+<li><p>A popup stating that no devices have been found or stating that 1 new I/O devices found where the device is
+Device 1 (EtherCAT Automation Protocol). This means some setup is incorrect. Verify that the example is running
+on the device (or at least has gone through the GPIO setup and reset of the EtherCAT IP).</p></li>
+</ul>
+</li>
+<li><p>After clicking OK, another popup will ask to Scan for boxes. Click Yes.</p></li>
+<li><p>After clicking YES, another popup will ask to Activate Free Run. Click Yes.</p></li>
+<li><p>In the solution explorer on the left, under devices you should see Device 2 (EtherCAT). Under that, there will be a
+Box #. This Box is the launchpad ESC.</p>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="../../../../_images/twincat_devices.jpg"><img alt="../../../../_images/twincat_devices.jpg" src="../../../../_images/twincat_devices.jpg" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">TwinCAT Solution Explorer</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>The EtherCAT MainDevice communication is now setup with the SubordinateDevice device.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="program-launchpad-eeprom">
+<span id="program-eeprom"></span><h2>Program launchpad EEPROM<a class="headerlink" href="#program-launchpad-eeprom" title="Link to this heading"></a></h2>
+<p>Verify first that TwinCAT has discovered the ESC.</p>
+<ol class="arabic">
+<li><p>In the Visual Studio solution explorer, double click on Box # under Device 2 (EtherCAT).</p></li>
+<li><p>The TwinCAT project window should be open to the right of the solution explorer and have some tabs such as General,
+EtherCAT, etc</p></li>
+<li><p>Select the EtherCAT tab and then click on Advanced Settings</p></li>
+<li><p>In the new window, expand the ESC Access menu, then expand the E2PROM menu. Click on Smart View</p></li>
+<li><p>If running a PDI TEST test Example, follow these steps to begin programming the EEPROM. Otherwise,
+skip to the next step.</p>
+<ul class="simple">
+<li><p>Click on Write E2PROM and select Browse. Browse to <code class="docutils literal notranslate"><span class="pre">mcu_sdk\solutions\networking\ethercat\eeprom</span></code>
+and select am13e232x_pdi_test_app.bin. Click OK.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These BIN files only program the required first 15 bytes of EEPROM and should only be used with the PDI TEST example.</p>
+</div>
+</li>
+<li><p>If running an Echoback example, follow these steps to begin programming the EEPROM.</p>
+<ul class="simple">
+<li><p>Click on Write E2PROM and expand the Texas Instruments Incorporated menu within the Available EEPROM Descriptions
+window.</p></li>
+<li><p>Expand TI AM13x SubordinateDevices and select AM13232x  EtherCAT Subordinate Click OK.</p></li>
+</ul>
+</li>
+<li><p>Visual Studio will indicate that the EEPROM is being programmed. When it completes, if the Smart View doesn’t
+automatically update with the new contents, you can select Read E2PROM to read back the newly programmed values.</p></li>
+<li><p>The Product Code for CPU1 is 0x10003201</p>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="../../../../_images/twincat_eeprom.png"><img alt="../../../../_images/twincat_eeprom.png" src="../../../../_images/twincat_eeprom.png" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">TwinCAT EEPROM Window</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</li>
+</ol>
+</section>
+<section id="use-twincat-memory-window">
+<span id="twincat-mem-window"></span><h2>Use TwinCAT Memory Window<a class="headerlink" href="#use-twincat-memory-window" title="Link to this heading"></a></h2>
+<p>Verify first that TwinCAT has discovered the ESC.</p>
+<ol class="arabic">
+<li><p>In the Visual Studio solution explorer, double click on Box #.</p></li>
+<li><p>The TwinCAT project window should be open and have some tabs such as General, EtherCAT, etc</p></li>
+<li><p>Select the EtherCAT tab and then click on Advanced Settings</p></li>
+<li><p>In the new window, expand the ESC Access menu, then select Memory. This is the connected ESC memory.</p>
+<figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="../../../../_images/twincat_memory_window.jpg"><img alt="../../../../_images/twincat_memory_window.jpg" src="../../../../_images/twincat_memory_window.jpg" style="width: 50%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">TwinCAT Memory Window</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</li>
+<li><p>Adjust the Start Offset and Length as necessary to view the ESC registers or RAM. Note that these are byte offsets.</p>
+<ul class="simple">
+<li><p>ESC registers are 0x0 to 0xFFF</p></li>
+<li><p>ESC RAM is 0x1000 to 0x4FFF</p></li>
+</ul>
+</li>
+<li><p>You can select Reload once the offsets are changed or if the ESC is changing memory that needs to be reflected here
+on the MainDevice side.</p></li>
+<li><p>Additionally, the memory values can be manipulated through this window and can be applied once the Write button is
+selected. Such changes can be confirmed by viewing the same memory through the CCS memory browser.</p></li>
+</ol>
+</section>
+<section id="generate-subordinatedevice-stack-code">
+<span id="ssc-generation"></span><h2>Generate SubordinateDevice Stack Code<a class="headerlink" href="#generate-subordinatedevice-stack-code" title="Link to this heading"></a></h2>
+<p>These are steps to generate SubordinateDevice stack code without an application.</p>
+<ol class="arabic simple">
+<li><p>Install the SSC tool V5.13</p>
+<ul class="simple">
+<li><p>Download from <a class="reference external" href="https://www.ethercat.org/memberarea/stack_code.aspx">ETG SSC ET9300</a></p></li>
+</ul>
+</li>
+<li><p>Open the SSC tool and a New Project dialog box will open. Select Import and locate the am13e232_ssc_config.xml
+present in <code class="docutils literal notranslate"><span class="pre">mcu_sdk\solutions\networking\ethercat\ssc_configuration</span></code>. Then click Open. SSC configuration xml file
+is not required for pdi_test example.</p></li>
+<li><p>Use the Custom drop-down menu to select the corresponding project.</p></li>
+<li><p>Click Yes when the pop up window asks about requiring external files to proceed.</p></li>
+<li><p>Save the SSC project.</p></li>
+<li><p>Within SSC tool, go to Project -&gt; Create new SubordinateDevice Files</p>
+<ul class="simple">
+<li><p>You can leave both source and ESI directory paths as default</p></li>
+<li><p>Click Start and then OK.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ethercat_getting_started.html" class="btn btn-neutral float-left" title="Getting Started Using Examples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ethercat_troubleshooting.html" class="btn btn-neutral float-right" title="Troubleshooting" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

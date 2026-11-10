@@ -1,0 +1,874 @@
+\doxysection{dl\+\_\+sdfm.\+h}
+\hypertarget{dl__sdfm_8h_source}{}\label{dl__sdfm_8h_source}\index{dl\_sdfm.h@{dl\_sdfm.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ This\ file\ is\ AUTO\ GENERATED,\ DO\ NOT\ EDIT\ manually}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ Copyright\ (c)\ 2026,\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ All\ rights\ reserved.}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ Redistribution\ and\ use\ in\ source\ and\ binary\ forms,\ with\ or\ without}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ modification,\ are\ permitted\ provided\ that\ the\ following\ conditions}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ are\ met:}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ *\ \ Redistributions\ of\ source\ code\ must\ retain\ the\ above\ copyright}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ *\ \ Redistributions\ in\ binary\ form\ must\ reproduce\ the\ above\ copyright}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ \ \ notice,\ this\ list\ of\ conditions\ and\ the\ following\ disclaimer\ in\ the}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ \ \ \ documentation\ and/or\ other\ materials\ provided\ with\ the\ distribution.}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *\ *\ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ \ \ its\ contributors\ may\ be\ used\ to\ endorse\ or\ promote\ products\ derived}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ \ \ \ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ THE\ COPYRIGHT\ HOLDERS\ AND\ CONTRIBUTORS\ "{}AS\ IS"{}}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ PURPOSE\ ARE\ DISCLAIMED.\ IN\ NO\ EVENT\ SHALL\ THE\ COPYRIGHT\ OWNER\ OR}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ *\ CONTRIBUTORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,}}
+\DoxyCodeLine{00028\ \textcolor{comment}{\ *\ EXEMPLARY,\ OR\ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ OR\ PROFITS;}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF\ THE\ USE\ OF\ THIS\ SOFTWARE,}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ *\ EVEN\ IF\ ADVISED\ OF\ THE\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00034\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#ifndef\ DL\_SDFM\_H}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_H}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00047\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#include\ "{}stdbool.h"{}}\ \ \ \textcolor{comment}{/*\ Standard\ boolean\ type\ header\ file\ */}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#include\ "{}stddef.h"{}}\ \ \ \ \textcolor{comment}{/*\ Standard\ definitions\ header\ file\ */}}
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#include\ "{}stdint.h"{}}\ \ \ \ \textcolor{comment}{/*\ Standard\ integer\ types\ header\ file\ */}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#include\ "{}soc.h"{}}\ \ \ \ \ \ \ \textcolor{comment}{/*\ SoC\ device\ header\ file\ */}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#include\ "{}dl\_common.h"{}}\ \textcolor{comment}{/*\ DriverLib\ common\ definitions\ header\ file\ */}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#include\ "{}hw\_sdfm.h"{}}\ \ \ \textcolor{comment}{/*\ SDFM\ hardware\ header\ file\ */}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00058\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Definitions\ and\ Macros\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00059\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_CLOCK\_SYNCHRONIZER\ (SDFM\_SDCTLPARM1\_SDCLKSYNC\_MASK)}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_DATA\_SYNCHRONIZER\ (SDFM\_SDCTLPARM1\_SDDATASYNC\_MASK)}}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_COMPEVT\_FILTER\_CONFIG\_M\ (SDFM\_SDCOMP1EVT1FLTCTL\_SAMPWIN\_MASK\ |\ SDFM\_SDCOMP1EVT1FLTCTL\_THRESH\_MASK)}}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_COMPEVT\_FILTER\_LOCK\_M\ (SDFM\_SDCOMP1LOCK\_SDCOMP1CTL\_MASK\ |\ SDFM\_SDCOMP1LOCK\_COMP\_MASK)}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00075\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_MODULATOR\_FAILURE\_INTERRUPT\ (0x200U)}}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_LOW\_LEVEL\_THRESHOLD\_INTERRUPT\ (0x40U)}}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_HIGH\_LEVEL\_THRESHOLD\_INTERRUPT\ (0x20U)}}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_DATA\_FILTER\_ACKNOWLEDGE\_INTERRUPT\ (0x1U)}}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FIFO\_INTERRUPT\ (0x1000U)}}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FIFO\_OVERFLOW\_INTERRUPT\ (0x8000U)}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_MAIN\_INTERRUPT\_FLAG\ (0x80000000U)}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_1\_HIGH\_THRESHOLD\_FLAG\ (0x1U)}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_1\_LOW\_THRESHOLD\_FLAG\ (0x2U)}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_2\_HIGH\_THRESHOLD\_FLAG\ (0x4U)}}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_2\_LOW\_THRESHOLD\_FLAG\ (0x8U)}}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_3\_HIGH\_THRESHOLD\_FLAG\ (0x10U)}}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_3\_LOW\_THRESHOLD\_FLAG\ (0x20U)}}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_4\_HIGH\_THRESHOLD\_FLAG\ (0x40U)}}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_4\_LOW\_THRESHOLD\_FLAG\ (0x80U)}}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_1\_MOD\_FAILED\_FLAG\ (0x100U)}}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_2\_MOD\_FAILED\_FLAG\ (0x200U)}}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_3\_MOD\_FAILED\_FLAG\ (0x400U)}}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_4\_MOD\_FAILED\_FLAG\ (0x800U)}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_1\_NEW\_DATA\_FLAG\ (0x1000U)}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_2\_NEW\_DATA\_FLAG\ (0x2000U)}}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_3\_NEW\_DATA\_FLAG\ (0x4000U)}}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_4\_NEW\_DATA\_FLAG\ (0x8000U)}}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_1\_FIFO\_OVERFLOW\_FLAG\ (0x10000U)}}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_2\_FIFO\_OVERFLOW\_FLAG\ (0x20000U)}}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_3\_FIFO\_OVERFLOW\_FLAG\ (0x40000U)}}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_4\_FIFO\_OVERFLOW\_FLAG\ (0x80000U)}}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_1\_FIFO\_INTERRUPT\_FLAG\ (0x100000U)}}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_2\_FIFO\_INTERRUPT\_FLAG\ (0x200000U)}}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_3\_FIFO\_INTERRUPT\_FLAG\ (0x400000U)}}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_4\_FIFO\_INTERRUPT\_FLAG\ (0x800000U)}}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_GET\_LOW\_THRESHOLD(C)\ ((uint16\_t)(C))}}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_GET\_HIGH\_THRESHOLD(C)\ ((uint16\_t)((uint32\_t)(C)\ >>\ 16U))}}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00174\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_GET\_LOW\_THRESHOLD\_BOTH(C1,\ C2)\ \(\backslash\)}}
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\ \ \ \ ((((uint32\_t)(DL\_SDFM\_GET\_LOW\_THRESHOLD(C2)))\ <<\ 16U)\ |\ ((uint32\_t)(DL\_SDFM\_GET\_LOW\_THRESHOLD(C1))))}}
+\DoxyCodeLine{00176\ }
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_GET\_HIGH\_THRESHOLD\_BOTH(C1,\ C2)\ \(\backslash\)}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\ \ \ \ ((((uint32\_t)(DL\_SDFM\_GET\_HIGH\_THRESHOLD(C2)))\ <<\ 16U)\ |\ ((uint32\_t)(DL\_SDFM\_GET\_HIGH\_THRESHOLD(C1))))}}
+\DoxyCodeLine{00180\ }
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_THRESHOLD(H,\ L)\ ((((uint32\_t)(H))\ <<\ 16U)\ |\ (L))}}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_SET\_OSR(X)\ (((X)\ -\/\ 1U)\ <<\ 8U)}}
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_SHIFT\_VALUE(X)\ ((X)\ <<\ 2U)}}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_SET\_FIFO\_LEVEL(X)\ ((X)\ <<\ 7U)}}
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00194\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_SET\_ZERO\_CROSS\_THRESH\_VALUE(X)\ (0x8000U\ |\ (X))}}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00197\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_DISABLE\ (0x0U)}}
+\DoxyCodeLine{00198\ }
+\DoxyCodeLine{00200\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_FILTER\_ENABLE\ (0x2U)}}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00203\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_GET\_OSR(C)\ ((C)\ >>\ 8U)}}
+\DoxyCodeLine{00204\ }
+\DoxyCodeLine{00206\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_GET\_FILTER\_TYPE(C)\ ((C)\ \&\ 0x30U)}}
+\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00209\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_GET\_FILTER\_NUMBER(C)\ ((C)\ \&\ 0x3U)}}
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00212\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_GET\_ZHIGH\_THRESHOLD(C)\ ((C)\ \&\ 0x7FFFU)}}
+\DoxyCodeLine{00213\ }
+\DoxyCodeLine{00215\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_ZHIGH\_ENABLE\_MASK\ (0x8000U)}}
+\DoxyCodeLine{00216\ }
+\DoxyCodeLine{00218\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_GET\_SHIFT\_VALUE(C)\ (((C)\ >>\ 2U)\ \&\ 0x1FU)}}
+\DoxyCodeLine{00219\ }
+\DoxyCodeLine{00221\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_SDFIL\_OFFSET\ (SDFM\_SDCTLPARM2\ -\/\ SDFM\_SDCTLPARM1)}}
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00224\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_DIGFIL\_OFFSET\ (SDFM\_SDCOMP2CTL\ -\/\ SDFM\_SDCOMP1CTL)}}
+\DoxyCodeLine{00225\ }
+\DoxyCodeLine{00227\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_SDFLT1CMPHx\_OFFSET\ (SDFM\_SDFLT1CMPH2\ -\/\ SDFM\_SDFLT1CMPH1)}}
+\DoxyCodeLine{00228\ }
+\DoxyCodeLine{00230\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_SDFLT1CMPLx\_OFFSET\ (SDFM\_SDFLT1CMPL2\ -\/\ SDFM\_SDFLT1CMPL1)}}
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00233\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_MAX\_COMP\_FILTER\_OSR\ (31U)}}
+\DoxyCodeLine{00234\ }
+\DoxyCodeLine{00236\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_MAX\_DATA\_FILTER\_OSR\ (255U)}}
+\DoxyCodeLine{00237\ }
+\DoxyCodeLine{00239\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_MAX\_DATA\_SHIFT\_VALUE\ (31U)}}
+\DoxyCodeLine{00240\ }
+\DoxyCodeLine{00242\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_MAX\_FIFO\_LEVEL\ (16U)}}
+\DoxyCodeLine{00243\ }
+\DoxyCodeLine{00245\ \textcolor{preprocessor}{\#define\ DL\_SDFM\_ALL\_INTERRUPT\_FLAGS\_MASK\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00246\ \textcolor{preprocessor}{\ \ \ \ (DL\_SDFM\_FILTER\_1\_HIGH\_THRESHOLD\_FLAG\ |\ DL\_SDFM\_FILTER\_1\_LOW\_THRESHOLD\_FLAG\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00247\ \textcolor{preprocessor}{\ \ \ \ \ DL\_SDFM\_FILTER\_2\_HIGH\_THRESHOLD\_FLAG\ |\ DL\_SDFM\_FILTER\_2\_LOW\_THRESHOLD\_FLAG\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00248\ \textcolor{preprocessor}{\ \ \ \ \ DL\_SDFM\_FILTER\_3\_HIGH\_THRESHOLD\_FLAG\ |\ DL\_SDFM\_FILTER\_3\_LOW\_THRESHOLD\_FLAG\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00249\ \textcolor{preprocessor}{\ \ \ \ \ DL\_SDFM\_FILTER\_4\_HIGH\_THRESHOLD\_FLAG\ |\ DL\_SDFM\_FILTER\_4\_LOW\_THRESHOLD\_FLAG\ |\ DL\_SDFM\_FILTER\_1\_MOD\_FAILED\_FLAG\ |\ \(\backslash\)}}
+\DoxyCodeLine{00250\ \textcolor{preprocessor}{\ \ \ \ \ DL\_SDFM\_FILTER\_2\_MOD\_FAILED\_FLAG\ |\ DL\_SDFM\_FILTER\_3\_MOD\_FAILED\_FLAG\ |\ DL\_SDFM\_FILTER\_4\_MOD\_FAILED\_FLAG\ |\ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00251\ \textcolor{preprocessor}{\ \ \ \ \ DL\_SDFM\_FILTER\_1\_NEW\_DATA\_FLAG\ |\ DL\_SDFM\_FILTER\_2\_NEW\_DATA\_FLAG\ |\ DL\_SDFM\_FILTER\_3\_NEW\_DATA\_FLAG\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00252\ \textcolor{preprocessor}{\ \ \ \ \ DL\_SDFM\_FILTER\_4\_NEW\_DATA\_FLAG\ |\ DL\_SDFM\_FILTER\_1\_FIFO\_OVERFLOW\_FLAG\ |\ DL\_SDFM\_FILTER\_2\_FIFO\_OVERFLOW\_FLAG\ |\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00253\ \textcolor{preprocessor}{\ \ \ \ \ DL\_SDFM\_FILTER\_3\_FIFO\_OVERFLOW\_FLAG\ |\ DL\_SDFM\_FILTER\_4\_FIFO\_OVERFLOW\_FLAG\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00254\ \textcolor{preprocessor}{\ \ \ \ \ DL\_SDFM\_FILTER\_1\_FIFO\_INTERRUPT\_FLAG\ |\ DL\_SDFM\_FILTER\_2\_FIFO\_INTERRUPT\_FLAG\ |\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00255\ \textcolor{preprocessor}{\ \ \ \ \ DL\_SDFM\_FILTER\_3\_FIFO\_INTERRUPT\_FLAG\ |\ DL\_SDFM\_FILTER\_4\_FIFO\_INTERRUPT\_FLAG\ |\ DL\_SDFM\_MAIN\_INTERRUPT\_FLAG)}}
+\DoxyCodeLine{00256\ }
+\DoxyCodeLine{00257\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00258\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Typedefs\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00259\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00260\ }
+\DoxyCodeLine{00264\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00265\ \{}
+\DoxyCodeLine{00267\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ggadd1cd1a5bbd1035f76cc084c20426787ab6297e8e403c7c6abc6186be235e107e}{DL\_SDFM\_FILTER\_1}}\ =\ 0U,}
+\DoxyCodeLine{00269\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ggadd1cd1a5bbd1035f76cc084c20426787a45bdfebe68d2bf49dd1d074b1bc89379}{DL\_SDFM\_FILTER\_2}}\ =\ 1U,}
+\DoxyCodeLine{00271\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ggadd1cd1a5bbd1035f76cc084c20426787af0915a454a282e5e203075f791908d32}{DL\_SDFM\_FILTER\_3}}\ =\ 2U,}
+\DoxyCodeLine{00273\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ggadd1cd1a5bbd1035f76cc084c20426787a29c4a2ee042a5f9f10dec3ad7141cb97}{DL\_SDFM\_FILTER\_4}}\ =\ 3U,}
+\DoxyCodeLine{00274\ \}\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}};}
+\DoxyCodeLine{00275\ }
+\DoxyCodeLine{00279\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00280\ \{}
+\DoxyCodeLine{00282\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga9cef597bcb8e2548b4efded34483e6cea33b2725411173992ed1368b699fd1a6b}{DL\_SDFM\_FILTER\_SINC\_FAST}}\ =\ 0x00U,}
+\DoxyCodeLine{00284\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga9cef597bcb8e2548b4efded34483e6cea94b7890662db8997544cd21808fe9289}{DL\_SDFM\_FILTER\_SINC\_1}}\ \ \ \ =\ 0x10U,}
+\DoxyCodeLine{00286\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga9cef597bcb8e2548b4efded34483e6ceaec4c251364f0e638bb4c36219cf101d6}{DL\_SDFM\_FILTER\_SINC\_2}}\ \ \ \ =\ 0x20U,}
+\DoxyCodeLine{00288\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga9cef597bcb8e2548b4efded34483e6cea6049c2696230269930bdf77b96b3b29a}{DL\_SDFM\_FILTER\_SINC\_3}}\ \ \ \ =\ 0x30U,}
+\DoxyCodeLine{00289\ \}\ \mbox{\hyperlink{group__DL__SDFM_ga9cef597bcb8e2548b4efded34483e6ce}{DL\_SDFM\_FILTER\_TYPE}};}
+\DoxyCodeLine{00290\ }
+\DoxyCodeLine{00294\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00295\ \{}
+\DoxyCodeLine{00297\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga633ab18f230bc6c57b58b3e83e9b13b8a481895783456e8553fa09af4c5d84c62}{DL\_SDFM\_MODULATOR\_CLK\_EQUAL\_DATA\_RATE}}\ =\ 0U,}
+\DoxyCodeLine{00298\ \}\ \mbox{\hyperlink{group__DL__SDFM_ga633ab18f230bc6c57b58b3e83e9b13b8}{DL\_SDFM\_MODULATOR\_CLOCK\_MODE}};}
+\DoxyCodeLine{00299\ }
+\DoxyCodeLine{00303\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00304\ \{}
+\DoxyCodeLine{00306\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga966ec26fc3117871af77e52951b28ea4a058d49609143a8582d3efa4156d4e324}{DL\_SDFM\_DATA\_FORMAT\_16\_BIT}}\ =\ 0U,}
+\DoxyCodeLine{00308\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga966ec26fc3117871af77e52951b28ea4a86dbd96091f401dd372224d63e7edf2b}{DL\_SDFM\_DATA\_FORMAT\_32\_BIT}}\ =\ 1U,}
+\DoxyCodeLine{00309\ \}\ \mbox{\hyperlink{group__DL__SDFM_ga966ec26fc3117871af77e52951b28ea4}{DL\_SDFM\_OUTPUT\_DATA\_FORMAT}};}
+\DoxyCodeLine{00310\ }
+\DoxyCodeLine{00314\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00315\ \{}
+\DoxyCodeLine{00317\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ggaaebc4026498024294afd8e621a4bef8fa471fa8f39db21252d68998f0134ebc66}{DL\_SDFM\_CHANNEL\_CLK}}\ =\ 0U,}
+\DoxyCodeLine{00319\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ggaaebc4026498024294afd8e621a4bef8face4f1d40086accb29a2edd3018677801}{DL\_SDFM\_SD1\_CLK}}\ \ \ \ \ =\ 1U,}
+\DoxyCodeLine{00320\ \}\ \mbox{\hyperlink{group__DL__SDFM_gaaebc4026498024294afd8e621a4bef8f}{DL\_SDFM\_CLOCK\_SOURCE}};}
+\DoxyCodeLine{00321\ }
+\DoxyCodeLine{00325\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00326\ \{}
+\DoxyCodeLine{00328\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga4471fcd5e8d44e0ac6a167a80c32279eac48cb35b835bde6dce017df82107a76a}{DL\_SDFM\_FIFO\_NOT\_CLEARED\_ON\_SYNC}}\ =\ 0U,}
+\DoxyCodeLine{00330\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga4471fcd5e8d44e0ac6a167a80c32279ea565e0b96ad530f6cfc8f687382e6df3c}{DL\_SDFM\_FIFO\_CLEARED\_ON\_SYNC}}\ \ \ \ \ =\ 1U,}
+\DoxyCodeLine{00331\ \}\ \mbox{\hyperlink{group__DL__SDFM_ga4471fcd5e8d44e0ac6a167a80c32279e}{DL\_SDFM\_FIFO\_CLEAR\_SYNC\_MODE}};}
+\DoxyCodeLine{00332\ }
+\DoxyCodeLine{00336\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00337\ \{}
+\DoxyCodeLine{00339\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga9ecb16e2f65098d658b015f25ef6e699adc0400fcb0547c78f735a3e2ed68721f}{DL\_SDFM\_OUTPUT\_THRESHOLD\_STATUS\_WITHIN\_THRESHOLD}}\ =\ 0U,}
+\DoxyCodeLine{00341\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga9ecb16e2f65098d658b015f25ef6e699ae87882aa74bc54810a3241aa4c3707f4}{DL\_SDFM\_OUTPUT\_THRESHOLD\_STATUS\_ABOVE\_THRESHOLD}}\ \ =\ 1U,}
+\DoxyCodeLine{00343\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga9ecb16e2f65098d658b015f25ef6e699afaf8ce4b599c2ffd7a27e11377e0dad0}{DL\_SDFM\_OUTPUT\_THRESHOLD\_STATUS\_BELOW\_THRESHOLD}}\ \ =\ 2U,}
+\DoxyCodeLine{00344\ \}\ \mbox{\hyperlink{group__DL__SDFM_ga9ecb16e2f65098d658b015f25ef6e699}{DL\_SDFM\_OUTPUT\_THRESHOLD\_STATUS}};}
+\DoxyCodeLine{00345\ }
+\DoxyCodeLine{00349\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00350\ \{}
+\DoxyCodeLine{00352\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga4040ac3b76039d8fd198d9b5a4ee9ae3a6eb770e4bd46fb6c431618cf44ff016c}{DL\_SDFM\_COMP\_EVENT\_1}}\ =\ 0U,}
+\DoxyCodeLine{00354\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga4040ac3b76039d8fd198d9b5a4ee9ae3a6689a2127ab82046153aea8b811ffe4f}{DL\_SDFM\_COMP\_EVENT\_2}}\ =\ 2U,}
+\DoxyCodeLine{00355\ \}\ \mbox{\hyperlink{group__DL__SDFM_ga4040ac3b76039d8fd198d9b5a4ee9ae3}{DL\_SDFM\_COMP\_EVENT\_NUMBER}};}
+\DoxyCodeLine{00356\ }
+\DoxyCodeLine{00360\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00361\ \{}
+\DoxyCodeLine{00363\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ggaac8b15bacc501e2f65d7d329f581a961a4877c691a28c3c6388de1c67cacb44af}{DL\_SDFM\_COMP\_EVENT\_SRC\_COMPH1}}\ \ \ \ =\ 0U,}
+\DoxyCodeLine{00365\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ggaac8b15bacc501e2f65d7d329f581a961a895f7981fc8165b1eea0a5725cae3cfe}{DL\_SDFM\_COMP\_EVENT\_SRC\_COMPH1\_L1}}\ =\ 1U,}
+\DoxyCodeLine{00367\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ggaac8b15bacc501e2f65d7d329f581a961a46121c782ebd4096f1b33e4813899d35}{DL\_SDFM\_COMP\_EVENT\_SRC\_COMPH2}}\ \ \ \ =\ 2U,}
+\DoxyCodeLine{00369\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ggaac8b15bacc501e2f65d7d329f581a961ad482d1891d5737584655fd5ba42ff612}{DL\_SDFM\_COMP\_EVENT\_SRC\_COMPH2\_L2}}\ =\ 3U,}
+\DoxyCodeLine{00371\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ggaac8b15bacc501e2f65d7d329f581a961a2ae9f93426f2c99c621f39b2c15d53ed}{DL\_SDFM\_COMP\_EVENT\_SRC\_COMPL1}}\ \ \ \ =\ 0U,}
+\DoxyCodeLine{00373\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ggaac8b15bacc501e2f65d7d329f581a961a460889541da1a273af51d3655f891e3c}{DL\_SDFM\_COMP\_EVENT\_SRC\_COMPL2}}\ \ \ \ =\ 2U,}
+\DoxyCodeLine{00374\ \}\ \mbox{\hyperlink{group__DL__SDFM_gaac8b15bacc501e2f65d7d329f581a961}{DL\_SDFM\_COMP\_EVENT\_SOURCE}};}
+\DoxyCodeLine{00375\ }
+\DoxyCodeLine{00379\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00380\ \{}
+\DoxyCodeLine{00382\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga51192882ca365f3ed9230cff4f47389aa92270687abe52e34ee859c77373de4c7}{DL\_SDFM\_COMPHOUT\_SOURCE\_COMPHIN}}\ =\ 0x0U,}
+\DoxyCodeLine{00384\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga51192882ca365f3ed9230cff4f47389aab42dbf83d0bcacb111bff3ae62b75f85}{DL\_SDFM\_COMPHOUT\_SOURCE\_FILTER}}\ \ =\ 0x8U,}
+\DoxyCodeLine{00385\ \}\ \mbox{\hyperlink{group__DL__SDFM_ga51192882ca365f3ed9230cff4f47389a}{DL\_SDFM\_COMP\_EVENT\_HIGH\_SOURCE}};}
+\DoxyCodeLine{00386\ }
+\DoxyCodeLine{00390\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00391\ \{}
+\DoxyCodeLine{00393\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga88fcd04c85e92b3fd1b182a16760e88aacfa64a32f71bd2f545cf017642c2f75a}{DL\_SDFM\_COMPLOUT\_SOURCE\_COMPLIN}}\ =\ 0x000U,}
+\DoxyCodeLine{00395\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga88fcd04c85e92b3fd1b182a16760e88aa47ac6b3d718172600f09156cd4a362d4}{DL\_SDFM\_COMPLOUT\_SOURCE\_FILTER}}\ \ =\ 0x800U,}
+\DoxyCodeLine{00396\ \}\ \mbox{\hyperlink{group__DL__SDFM_ga88fcd04c85e92b3fd1b182a16760e88a}{DL\_SDFM\_COMP\_EVENT\_LOW\_SOURCE}};}
+\DoxyCodeLine{00397\ }
+\DoxyCodeLine{00401\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00402\ \{}
+\DoxyCodeLine{00404\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfa94746c59df84c7401f4ba81f7f3ba6a1}{DL\_SDFM\_SYNC\_MCPWM0\_SOCA}}\ \ \ =\ 0U,}
+\DoxyCodeLine{00406\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfada7729ebdbb4078bc35da9640c2f1db2}{DL\_SDFM\_SYNC\_MCPWM0\_SOCB}}\ \ \ =\ 1U,}
+\DoxyCodeLine{00408\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfa4d0552490314eeb03d867036d7ae865c}{DL\_SDFM\_SYNC\_MCPWM0\_SOCC}}\ \ \ =\ 2U,}
+\DoxyCodeLine{00410\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfaf01bf245bc31ddcfba4d11dd9b8b9188}{DL\_SDFM\_SYNC\_MCPWM0\_SOCD}}\ \ \ =\ 3U,}
+\DoxyCodeLine{00412\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfacd2ad6e7ad53662aaf6d8cf17fa953c7}{DL\_SDFM\_SYNC\_MCPWM1\_SOCA}}\ \ \ =\ 4U,}
+\DoxyCodeLine{00414\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfa366904c1e8d70637c4c9d1a546a7bbc3}{DL\_SDFM\_SYNC\_MCPWM1\_SOCB}}\ \ \ =\ 5U,}
+\DoxyCodeLine{00416\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfa87927072bd6fef9f358a653277b8ecd9}{DL\_SDFM\_SYNC\_MCPWM1\_SOCC}}\ \ \ =\ 6U,}
+\DoxyCodeLine{00418\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfa7c3b50c317c310c4412ec5b09f13a440}{DL\_SDFM\_SYNC\_MCPWM1\_SOCD}}\ \ \ =\ 7U,}
+\DoxyCodeLine{00420\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfa62266e8d035599b946f258a4a4606f4c}{DL\_SDFM\_SYNC\_MCPWM2\_SOCA}}\ \ \ =\ 8U,}
+\DoxyCodeLine{00422\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfa08c8cced461c090753e64e5ddce06345}{DL\_SDFM\_SYNC\_MCPWM2\_SOCB}}\ \ \ =\ 9U,}
+\DoxyCodeLine{00424\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfa22043f01ca3e0000ca3810a8184f561b}{DL\_SDFM\_SYNC\_MCPWM2\_SOCC}}\ \ \ =\ 10U,}
+\DoxyCodeLine{00426\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfa1c1848f53cef678e7bc9392b0d7d159c}{DL\_SDFM\_SYNC\_MCPWM2\_SOCD}}\ \ \ =\ 11U,}
+\DoxyCodeLine{00428\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfa31b5036e53f78d33cd6010c3144a92c4}{DL\_SDFM\_SYNC\_EPWM0\_SOCA}}\ \ \ \ =\ 20U,}
+\DoxyCodeLine{00430\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfa348787d428df8b02ec6dd27ad1263a3a}{DL\_SDFM\_SYNC\_EPWM0\_SOCB}}\ \ \ \ =\ 21U,}
+\DoxyCodeLine{00432\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfaf4d8d786f082f6f334f0a07cef966c20}{DL\_SDFM\_SYNC\_EPWM1\_SOCA}}\ \ \ \ =\ 24U,}
+\DoxyCodeLine{00434\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfae1696869ae805e1252e1199bba96a6ff}{DL\_SDFM\_SYNC\_EPWM1\_SOCB}}\ \ \ \ =\ 25U,}
+\DoxyCodeLine{00436\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfae51fd1d58210fc1c18c4d932702cf594}{DL\_SDFM\_SYNC\_EPWM2\_SOCA}}\ \ \ \ =\ 28U,}
+\DoxyCodeLine{00438\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfa295501b43e4d869dfb2a31962a8e017d}{DL\_SDFM\_SYNC\_EPWM2\_SOCB}}\ \ \ \ =\ 29U,}
+\DoxyCodeLine{00440\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfa0f1ef0dddee6315a335348db8d310bbd}{DL\_SDFM\_SYNC\_EPWM3\_SOCA}}\ \ \ \ =\ 32U,}
+\DoxyCodeLine{00442\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfa00557a5512ead4ae6950d474cbc36441}{DL\_SDFM\_SYNC\_EPWM3\_SOCB}}\ \ \ \ =\ 33U,}
+\DoxyCodeLine{00444\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfa5115658e4b3ca82dd086541ca37be69d}{DL\_SDFM\_SYNC\_EPWM4\_SOCA}}\ \ \ \ =\ 36U,}
+\DoxyCodeLine{00446\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfaf98157bf0b1b95a898f1660542919511}{DL\_SDFM\_SYNC\_EPWM4\_SOCB}}\ \ \ \ =\ 37U,}
+\DoxyCodeLine{00448\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfae1f4fecd6b9083112d2567d325c36c5a}{DL\_SDFM\_SYNC\_EPWM5\_SOCA}}\ \ \ \ =\ 40U,}
+\DoxyCodeLine{00450\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfa11fdc546583ee826ee91b06575e1b1f0}{DL\_SDFM\_SYNC\_EPWM5\_SOCB}}\ \ \ \ =\ 41U,}
+\DoxyCodeLine{00452\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga0b999d2a69aa0f2ece7c2d425e6c42dfaba17620fb0b5e6c8f181c0cfdb347e70}{DL\_SDFM\_SYNC\_EPWM5\_CTR\_CMP}}\ =\ 63U,}
+\DoxyCodeLine{00453\ \}\ \mbox{\hyperlink{group__DL__SDFM_ga0b999d2a69aa0f2ece7c2d425e6c42df}{DL\_SDFM\_PWM\_SYNC\_SOURCE}};}
+\DoxyCodeLine{00454\ }
+\DoxyCodeLine{00458\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00459\ \{}
+\DoxyCodeLine{00461\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga1119613b8592daeda08129dbccb1be64a344037a9466d6eb930f68195e5c4b8ae}{DL\_SDFM\_MANUAL\_CLEAR\_WAIT\_FOR\_SYNC}}\ =\ 0U,}
+\DoxyCodeLine{00463\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gga1119613b8592daeda08129dbccb1be64aa5695192a1d80f83bd57b1b6ad7b27ad}{DL\_SDFM\_AUTO\_CLEAR\_WAIT\_FOR\_SYNC}}\ \ \ =\ 1U,}
+\DoxyCodeLine{00464\ \}\ \mbox{\hyperlink{group__DL__SDFM_ga1119613b8592daeda08129dbccb1be64}{DL\_SDFM\_WAIT\_FOR\_SYNC\_CLEAR\_MODE}};}
+\DoxyCodeLine{00465\ }
+\DoxyCodeLine{00469\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}}
+\DoxyCodeLine{00470\ \{}
+\DoxyCodeLine{00472\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ggafaa147517f6b61262ceeeb4b988da111a5d5786087830dc4c21177027894bcc12}{DL\_SDFM\_DATA\_READY\_SOURCE\_DIRECT}}\ =\ 0U,}
+\DoxyCodeLine{00474\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ggafaa147517f6b61262ceeeb4b988da111acd04ac64f81d58006d0b076b19fafb95}{DL\_SDFM\_DATA\_READY\_SOURCE\_FIFO}}\ \ \ =\ 1U,}
+\DoxyCodeLine{00475\ \}\ \mbox{\hyperlink{group__DL__SDFM_gafaa147517f6b61262ceeeb4b988da111}{DL\_SDFM\_DATA\_READY\_INTERRUPT\_SOURCE}};}
+\DoxyCodeLine{00476\ }
+\DoxyCodeLine{00482\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00483\ \{}
+\DoxyCodeLine{00484\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structDL__SDFM__CompEventFilterConfig_a9abfc7ed6fee7b32b6fd81316fec8941}{sampleWindow}};\ }
+\DoxyCodeLine{00485\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structDL__SDFM__CompEventFilterConfig_a1c58f3b656c19f812d3f2bb265b07c66}{threshold}};\ \ \ \ }
+\DoxyCodeLine{00486\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structDL__SDFM__CompEventFilterConfig_a17322fdc847c1a83f43edda8035e7334}{clkPrescale}};\ \ }
+\DoxyCodeLine{00487\ \}\ \mbox{\hyperlink{structDL__SDFM__CompEventFilterConfig}{DL\_SDFM\_CompEventFilterConfig}};}
+\DoxyCodeLine{00488\ }
+\DoxyCodeLine{00489\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00490\ \textcolor{comment}{/*\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Public\ Functions\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00491\ \textcolor{comment}{/*\ ==========================================================================\ */}}
+\DoxyCodeLine{00492\ }
+\DoxyCodeLine{00501\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga4c935b5430f6a94ad85b2a84b5ef45ab}{DL\_SDFM\_enableFilter}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{00502\ \{}
+\DoxyCodeLine{00503\ \ \ \ \ \textcolor{comment}{/*\ Set\ the\ FEN\ bit\ */}}
+\DoxyCodeLine{00504\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gabff4a41ed02af5db7eb0243afcec750e}{DL\_Common\_reg16SetBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDDFPARM1),}
+\DoxyCodeLine{00505\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00506\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SDFM\_SDDFPARM1\_FEN\_MASK);}
+\DoxyCodeLine{00507\ \}}
+\DoxyCodeLine{00508\ }
+\DoxyCodeLine{00517\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga1775eb52436cf5e2ce8ba44a09d6f08f}{DL\_SDFM\_disableFilter}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{00518\ \{}
+\DoxyCodeLine{00519\ \ \ \ \ \textcolor{comment}{/*\ Clear\ the\ FEN\ bit\ */}}
+\DoxyCodeLine{00520\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gad35f9ac4e404574390907d7099c8cee9}{DL\_Common\_reg16ClearBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDDFPARM1),}
+\DoxyCodeLine{00521\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00522\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SDFM\_SDDFPARM1\_FEN\_MASK);}
+\DoxyCodeLine{00523\ \}}
+\DoxyCodeLine{00524\ }
+\DoxyCodeLine{00533\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga82735ce6e07813eb9e69ea9058123c22}{DL\_SDFM\_enableExternalReset}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{00534\ \{}
+\DoxyCodeLine{00535\ \ \ \ \ \textcolor{comment}{/*\ Set\ the\ SDSYNCEN\ bit\ */}}
+\DoxyCodeLine{00536\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gabff4a41ed02af5db7eb0243afcec750e}{DL\_Common\_reg16SetBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDDFPARM1),}
+\DoxyCodeLine{00537\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00538\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SDFM\_SDDFPARM1\_SDSYNCEN\_MASK);}
+\DoxyCodeLine{00539\ \}}
+\DoxyCodeLine{00540\ }
+\DoxyCodeLine{00549\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gaa6597d1948ccb648dd3111180a2d4829}{DL\_SDFM\_disableExternalReset}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{00550\ \{}
+\DoxyCodeLine{00551\ \ \ \ \ \textcolor{comment}{/*\ Clear\ the\ SDSYNCEN\ bit\ */}}
+\DoxyCodeLine{00552\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gad35f9ac4e404574390907d7099c8cee9}{DL\_Common\_reg16ClearBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDDFPARM1),}
+\DoxyCodeLine{00553\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00554\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SDFM\_SDDFPARM1\_SDSYNCEN\_MASK);}
+\DoxyCodeLine{00555\ \}}
+\DoxyCodeLine{00556\ }
+\DoxyCodeLine{00566\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gae144e721edd4297ad082ac8112292557}{DL\_SDFM\_setFilterType}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{00567\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ga9cef597bcb8e2548b4efded34483e6ce}{DL\_SDFM\_FILTER\_TYPE}}\ filterType)}
+\DoxyCodeLine{00568\ \{}
+\DoxyCodeLine{00569\ \ \ \ \ \textcolor{comment}{/*\ Write\ to\ SST\ bits.\ filterType\ enum\ values\ are\ pre-\/shifted\ left\ by\ 4\ (0x00/0x10/0x20/0x30),}}
+\DoxyCodeLine{00570\ \textcolor{comment}{\ \ \ \ \ *\ so\ shift\ by\ (SST\_OFS\ -\/\ 4)\ =\ 6\ here\ to\ land\ the\ 2-\/bit\ code\ in\ the\ SST\ field,\ not\ by\ SST\_OFS}}
+\DoxyCodeLine{00571\ \textcolor{comment}{\ \ \ \ \ *\ directly\ (which\ would\ double-\/shift\ it\ out\ of\ the\ field).\ */}}
+\DoxyCodeLine{00572\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(\&(sdfmHwRegsPtr-\/>SDDFPARM1),}
+\DoxyCodeLine{00573\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00574\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint16\_t)filterType,\ 6U,\ SDFM\_SDDFPARM1\_SST\_MASK);}
+\DoxyCodeLine{00575\ \}}
+\DoxyCodeLine{00576\ }
+\DoxyCodeLine{00589\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gaa380f0596461bd727d57f6b020dd04bc}{DL\_SDFM\_setFilterOverSamplingRatio}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{00590\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ overSamplingRatio)}
+\DoxyCodeLine{00591\ \{}
+\DoxyCodeLine{00592\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_ga28301f76c53b643912da7c538f74e2c6}{ASSERT}}(overSamplingRatio\ <=\ \mbox{\hyperlink{group__DL__SDFM_ga08a1e6e571cc50fc1a9db700b89ead28}{DL\_SDFM\_MAX\_DATA\_FILTER\_OSR}});}
+\DoxyCodeLine{00593\ }
+\DoxyCodeLine{00594\ \ \ \ \ \textcolor{comment}{/*\ Write\ to\ DOSR\ bits\ */}}
+\DoxyCodeLine{00595\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(\&(sdfmHwRegsPtr-\/>SDDFPARM1),}
+\DoxyCodeLine{00596\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00597\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ overSamplingRatio,\ SDFM\_SDDFPARM1\_DOSR\_OFS,\ SDFM\_SDDFPARM1\_DOSR\_MASK);}
+\DoxyCodeLine{00598\ \}}
+\DoxyCodeLine{00599\ }
+\DoxyCodeLine{00609\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga27c2480944f763e1cb79d64f78ab7ac2}{DL\_SDFM\_setupModulatorClock}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{00610\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ga633ab18f230bc6c57b58b3e83e9b13b8}{DL\_SDFM\_MODULATOR\_CLOCK\_MODE}}\ clockMode)}
+\DoxyCodeLine{00611\ \{}
+\DoxyCodeLine{00612\ \ \ \ \ \textcolor{comment}{/*\ Write\ to\ MOD\ bits\ */}}
+\DoxyCodeLine{00613\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(\&(sdfmHwRegsPtr-\/>SDCTLPARM1),}
+\DoxyCodeLine{00614\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00615\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint16\_t)clockMode,\ SDFM\_SDCTLPARM1\_MOD\_OFS,\ SDFM\_SDCTLPARM1\_MOD\_MASK);}
+\DoxyCodeLine{00616\ \ \ \ \ \textcolor{comment}{/*\ Enable\ data\ and\ clock\ synchronizer\ */}}
+\DoxyCodeLine{00617\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gabff4a41ed02af5db7eb0243afcec750e}{DL\_Common\_reg16SetBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDCTLPARM1),}
+\DoxyCodeLine{00618\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00619\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (\mbox{\hyperlink{group__DL__SDFM_ga8c138a0d17d8b5c2552896b65798c554}{DL\_SDFM\_CLOCK\_SYNCHRONIZER}}\ |\ \mbox{\hyperlink{group__DL__SDFM_ga8a1429fa5e7a2cf8249277bf4d5e434c}{DL\_SDFM\_DATA\_SYNCHRONIZER}}));}
+\DoxyCodeLine{00620\ \}}
+\DoxyCodeLine{00621\ }
+\DoxyCodeLine{00631\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gab42ebb93ff37928a39565c70b92e91a5}{DL\_SDFM\_setOutputDataFormat}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{00632\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ga966ec26fc3117871af77e52951b28ea4}{DL\_SDFM\_OUTPUT\_DATA\_FORMAT}}\ dataFormat)}
+\DoxyCodeLine{00633\ \{}
+\DoxyCodeLine{00634\ \ \ \ \ \textcolor{comment}{/*\ Write\ to\ DR\ bit\ */}}
+\DoxyCodeLine{00635\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(\&(sdfmHwRegsPtr-\/>SDDPARM1),}
+\DoxyCodeLine{00636\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00637\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint16\_t)dataFormat,\ SDFM\_SDDPARM1\_DR\_OFS,\ SDFM\_SDDPARM1\_DR\_MASK);}
+\DoxyCodeLine{00638\ \}}
+\DoxyCodeLine{00639\ }
+\DoxyCodeLine{00651\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga3554e44b2797fb0cca7a37c15f5d1db5}{DL\_SDFM\_setDataShiftValue}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{00652\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ shiftValue)}
+\DoxyCodeLine{00653\ \{}
+\DoxyCodeLine{00654\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_ga28301f76c53b643912da7c538f74e2c6}{ASSERT}}(shiftValue\ <=\ \mbox{\hyperlink{group__DL__SDFM_gaa137af323f99df40779f2c1aa4c0928b}{DL\_SDFM\_MAX\_DATA\_SHIFT\_VALUE}});}
+\DoxyCodeLine{00655\ }
+\DoxyCodeLine{00656\ \ \ \ \ \textcolor{comment}{/*\ Write\ to\ SH\ bit\ */}}
+\DoxyCodeLine{00657\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(\&(sdfmHwRegsPtr-\/>SDDPARM1),}
+\DoxyCodeLine{00658\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),\ shiftValue,}
+\DoxyCodeLine{00659\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SDFM\_SDDPARM1\_SH\_OFS,\ SDFM\_SDDPARM1\_SH\_MASK);}
+\DoxyCodeLine{00660\ \}}
+\DoxyCodeLine{00661\ }
+\DoxyCodeLine{00671\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga9b9e94dd4caedba1824b708fc90114bd}{DL\_SDFM\_selectClockSource}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{00672\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gaaebc4026498024294afd8e621a4bef8f}{DL\_SDFM\_CLOCK\_SOURCE}}\ clkSource)}
+\DoxyCodeLine{00673\ \{}
+\DoxyCodeLine{00674\ \ \ \ \ \textcolor{comment}{/*\ Select\ SDFM\ clock\ source.\ */}}
+\DoxyCodeLine{00675\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(}
+\DoxyCodeLine{00676\ \ \ \ \ \ \ \ \ \&(sdfmHwRegsPtr-\/>SDCTLPARM1),\ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00677\ \ \ \ \ \ \ \ \ (uint16\_t)clkSource,\ SDFM\_SDCTLPARM1\_SDCLKSEL\_OFS,\ SDFM\_SDCTLPARM1\_SDCLKSEL\_MASK);}
+\DoxyCodeLine{00678\ \}}
+\DoxyCodeLine{00679\ }
+\DoxyCodeLine{00689\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gaa1272f686e6f15ee7315b97c15f9cf73}{DL\_SDFM\_enableSynchronizer}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{00690\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ syncConfig)}
+\DoxyCodeLine{00691\ \{}
+\DoxyCodeLine{00692\ \ \ \ \ \textcolor{comment}{/*\ Enable\ synchronizer(s).\ */}}
+\DoxyCodeLine{00693\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gabff4a41ed02af5db7eb0243afcec750e}{DL\_Common\_reg16SetBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDCTLPARM1),}
+\DoxyCodeLine{00694\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),\ syncConfig);}
+\DoxyCodeLine{00695\ \}}
+\DoxyCodeLine{00696\ }
+\DoxyCodeLine{00706\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gab1b24c12276510031d6ccc2bfa5dee5b}{DL\_SDFM\_disableSynchronizer}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{00707\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ syncConfig)}
+\DoxyCodeLine{00708\ \{}
+\DoxyCodeLine{00709\ \ \ \ \ \textcolor{comment}{/*\ Disable\ synchronizer(s).\ */}}
+\DoxyCodeLine{00710\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gad35f9ac4e404574390907d7099c8cee9}{DL\_Common\_reg16ClearBitsWithOffset}}(}
+\DoxyCodeLine{00711\ \ \ \ \ \ \ \ \ \&(sdfmHwRegsPtr-\/>SDCTLPARM1),\ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),\ syncConfig);}
+\DoxyCodeLine{00712\ \}}
+\DoxyCodeLine{00713\ }
+\DoxyCodeLine{00722\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga78a07dcdf9f10346f826dbcac6d130c3}{DL\_SDFM\_enableFIFOBuffer}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{00723\ \{}
+\DoxyCodeLine{00724\ \ \ \ \ \textcolor{comment}{/*\ Set\ the\ FFEN\ bit\ */}}
+\DoxyCodeLine{00725\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gabff4a41ed02af5db7eb0243afcec750e}{DL\_Common\_reg16SetBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDFIFOCTL1),}
+\DoxyCodeLine{00726\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00727\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SDFM\_SDFIFOCTL1\_FFEN\_MASK);}
+\DoxyCodeLine{00728\ \}}
+\DoxyCodeLine{00729\ }
+\DoxyCodeLine{00738\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gab867af41b2bab06aefe0dda349ad7204}{DL\_SDFM\_disableFIFOBuffer}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{00739\ \{}
+\DoxyCodeLine{00740\ \ \ \ \ \textcolor{comment}{/*\ Clear\ the\ FFEN\ bit\ */}}
+\DoxyCodeLine{00741\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gad35f9ac4e404574390907d7099c8cee9}{DL\_Common\_reg16ClearBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDFIFOCTL1),}
+\DoxyCodeLine{00742\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00743\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SDFM\_SDFIFOCTL1\_FFEN\_MASK);}
+\DoxyCodeLine{00744\ \}}
+\DoxyCodeLine{00745\ }
+\DoxyCodeLine{00757\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga88a1a7a3be9e2e98412648acc86e4726}{DL\_SDFM\_setFIFOInterruptLevel}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{00758\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ fifoLevel)}
+\DoxyCodeLine{00759\ \{}
+\DoxyCodeLine{00760\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_ga28301f76c53b643912da7c538f74e2c6}{ASSERT}}(fifoLevel\ <=\ \mbox{\hyperlink{group__DL__SDFM_ga11c4281b9db607861ce231cf542c1d77}{DL\_SDFM\_MAX\_FIFO\_LEVEL}});}
+\DoxyCodeLine{00761\ }
+\DoxyCodeLine{00762\ \ \ \ \ \textcolor{comment}{/*\ Write\ to\ SDFFIL\ bit\ */}}
+\DoxyCodeLine{00763\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(\&(sdfmHwRegsPtr-\/>SDFIFOCTL1),}
+\DoxyCodeLine{00764\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),\ fifoLevel,}
+\DoxyCodeLine{00765\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SDFM\_SDFIFOCTL1\_SDFFIL\_OFS,\ SDFM\_SDFIFOCTL1\_SDFFIL\_MASK);}
+\DoxyCodeLine{00766\ \}}
+\DoxyCodeLine{00767\ }
+\DoxyCodeLine{00778\ \_\_STATIC\_INLINE\ uint16\_t\ \mbox{\hyperlink{group__DL__SDFM_gaaa49ac92b4bb200f0de82a7d525e8b3b}{DL\_SDFM\_getFIFODataCount}}(\textcolor{keyword}{const}\ SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{00779\ \{}
+\DoxyCodeLine{00780\ \ \ \ \ \textcolor{comment}{/*\ Read\ SDFFST\ */}}
+\DoxyCodeLine{00781\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__COMMON__AM13E232X_ga13df6675ac9fcd77fba45f003fd2b741}{DL\_Common\_reg16FldExtractWithOffset}}(\&(sdfmHwRegsPtr-\/>SDFIFOCTL1),}
+\DoxyCodeLine{00782\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00783\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SDFM\_SDFIFOCTL1\_SDFFST\_OFS,\ SDFM\_SDFIFOCTL1\_SDFFST\_MASK));}
+\DoxyCodeLine{00784\ \}}
+\DoxyCodeLine{00785\ }
+\DoxyCodeLine{00796\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__SDFM_gac994e3578001ae194b4c097b6c5f2e25}{DL\_SDFM\_getFIFOData}}(\textcolor{keyword}{const}\ SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{00797\ \{}
+\DoxyCodeLine{00798\ \ \ \ \ \textcolor{comment}{/*\ Read\ SDDATFIFO\ */}}
+\DoxyCodeLine{00799\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__COMMON__AM13E232X_gafe3578bd87c022e73e636864848c2917}{DL\_Common\_regRd32WithOffset}}(\&(sdfmHwRegsPtr-\/>SDDATFIFO1),}
+\DoxyCodeLine{00800\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ 4U)));}
+\DoxyCodeLine{00801\ \}}
+\DoxyCodeLine{00802\ }
+\DoxyCodeLine{00813\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__SDFM_ga49c0183bc8c08174662f54da3d98b2cd}{DL\_SDFM\_getFIFOOverflowStatus}}(\textcolor{keyword}{const}\ SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{00814\ \{}
+\DoxyCodeLine{00815\ \ \ \ \ \textcolor{comment}{/*\ Read\ SDIFLG\ SDFFOVF1,\ SDFFOVF2,\ SDFFOVF3\ OR\ SDFFOVF4\ bits\ */}}
+\DoxyCodeLine{00816\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__COMMON__AM13E232X_ga73fe6b949c79b925dd62eeb3ce1c5736}{DL\_Common\_reg32CheckBit}}(\&(sdfmHwRegsPtr-\/>SDIFLG),\ ((uint32\_t)filterNumber\ +\ SDFM\_SDIFLG\_SDFFOVF1\_OFS)));}
+\DoxyCodeLine{00817\ \}}
+\DoxyCodeLine{00818\ }
+\DoxyCodeLine{00829\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__SDFM_ga5fccc5fc59a6e312d8817376e3638f7f}{DL\_SDFM\_getFIFOISRStatus}}(\textcolor{keyword}{const}\ SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{00830\ \{}
+\DoxyCodeLine{00831\ \ \ \ \ \textcolor{comment}{/*\ Read\ SDIFLG\ SDFFINT1,\ SDFFINT2,\ SDFFINT3\ OR\ SDFFINT4\ bits\ */}}
+\DoxyCodeLine{00832\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__COMMON__AM13E232X_ga73fe6b949c79b925dd62eeb3ce1c5736}{DL\_Common\_reg32CheckBit}}(\&(sdfmHwRegsPtr-\/>SDIFLG),\ ((uint32\_t)filterNumber\ +\ SDFM\_SDIFLG\_SDFFINT1\_OFS)));}
+\DoxyCodeLine{00833\ \}}
+\DoxyCodeLine{00834\ }
+\DoxyCodeLine{00845\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga25b436b7ab956ba207571e2f8ae4e9d0}{DL\_SDFM\_setFIFOClearOnSyncMode}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{00846\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ga4471fcd5e8d44e0ac6a167a80c32279e}{DL\_SDFM\_FIFO\_CLEAR\_SYNC\_MODE}}\ fifoClearSyncMode)}
+\DoxyCodeLine{00847\ \{}
+\DoxyCodeLine{00848\ \ \ \ \ \textcolor{comment}{/*\ Write\ to\ FFSYNCCLREN\ bit\ */}}
+\DoxyCodeLine{00849\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(}
+\DoxyCodeLine{00850\ \ \ \ \ \ \ \ \ \&(sdfmHwRegsPtr-\/>SDSYNC1),\ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00851\ \ \ \ \ \ \ \ \ (uint16\_t)fifoClearSyncMode,\ SDFM\_SDSYNC1\_FFSYNCCLREN\_OFS,\ SDFM\_SDSYNC1\_FFSYNCCLREN\_MASK);}
+\DoxyCodeLine{00852\ \}}
+\DoxyCodeLine{00853\ }
+\DoxyCodeLine{00862\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga52f4e7f7b320334f4eacf38b1882b103}{DL\_SDFM\_enableComparator}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{00863\ \{}
+\DoxyCodeLine{00864\ \ \ \ \ \textcolor{comment}{/*\ Set\ CEN\ bit\ */}}
+\DoxyCodeLine{00865\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gabff4a41ed02af5db7eb0243afcec750e}{DL\_Common\_reg16SetBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDCPARM1),}
+\DoxyCodeLine{00866\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00867\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SDFM\_SDCPARM1\_CEN\_MASK);}
+\DoxyCodeLine{00868\ \}}
+\DoxyCodeLine{00869\ }
+\DoxyCodeLine{00878\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga01f260af38b285700483dbcd184b9bbd}{DL\_SDFM\_disableComparator}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{00879\ \{}
+\DoxyCodeLine{00880\ \ \ \ \ \textcolor{comment}{/*\ Clear\ CEN\ bit\ */}}
+\DoxyCodeLine{00881\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gad35f9ac4e404574390907d7099c8cee9}{DL\_Common\_reg16ClearBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDCPARM1),}
+\DoxyCodeLine{00882\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00883\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SDFM\_SDCPARM1\_CEN\_MASK);}
+\DoxyCodeLine{00884\ \}}
+\DoxyCodeLine{00885\ }
+\DoxyCodeLine{00895\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga8ab683c45f5bbc4794c9dc7dcefaf4e5}{DL\_SDFM\_setComparatorFilterType}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{00896\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ga9cef597bcb8e2548b4efded34483e6ce}{DL\_SDFM\_FILTER\_TYPE}}\ filterType)}
+\DoxyCodeLine{00897\ \{}
+\DoxyCodeLine{00898\ \ \ \ \ \textcolor{comment}{/*\ Write\ to\ CS1\_CS0\ bits.\ filterType\ enum\ values\ are\ pre-\/shifted\ left\ by\ 4,\ so\ shift\ by}}
+\DoxyCodeLine{00899\ \textcolor{comment}{\ \ \ \ \ *\ (CS1\_CS0\_OFS\ -\/\ 4)\ =\ 3\ here\ —\ see\ setFilterType()\ for\ the\ same\ compensation\ rationale.\ */}}
+\DoxyCodeLine{00900\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(\&(sdfmHwRegsPtr-\/>SDCPARM1),}
+\DoxyCodeLine{00901\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00902\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint16\_t)filterType,\ 3U,\ SDFM\_SDCPARM1\_CS1\_CS0\_MASK);}
+\DoxyCodeLine{00903\ \}}
+\DoxyCodeLine{00904\ }
+\DoxyCodeLine{00917\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga436bfc9859c9f33ef8cd24f97c1c3b29}{DL\_SDFM\_setCompFilterOverSamplingRatio}}(SDFM\_Regs\ \ \ \ \ \ \ \ \ \ \ \ *sdfmHwRegsPtr,}
+\DoxyCodeLine{00918\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{00919\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ overSamplingRatio)}
+\DoxyCodeLine{00920\ \{}
+\DoxyCodeLine{00921\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_ga28301f76c53b643912da7c538f74e2c6}{ASSERT}}(overSamplingRatio\ <=\ \mbox{\hyperlink{group__DL__SDFM_gaadb7be0d25c65d5e5f8b73778bc56ddb}{DL\_SDFM\_MAX\_COMP\_FILTER\_OSR}});}
+\DoxyCodeLine{00922\ }
+\DoxyCodeLine{00923\ \ \ \ \ \textcolor{comment}{/*\ Write\ to\ COSR\ bits\ */}}
+\DoxyCodeLine{00924\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(\&(sdfmHwRegsPtr-\/>SDCPARM1),}
+\DoxyCodeLine{00925\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00926\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ overSamplingRatio,\ SDFM\_SDCPARM1\_COSR\_OFS,\ SDFM\_SDCPARM1\_COSR\_MASK);}
+\DoxyCodeLine{00927\ \}}
+\DoxyCodeLine{00928\ }
+\DoxyCodeLine{00940\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga7cfca489bd1476f1615743f29e83adb8}{DL\_SDFM\_setCompFilterHighThreshold}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{00941\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ highThreshold)}
+\DoxyCodeLine{00942\ \{}
+\DoxyCodeLine{00943\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_ga28301f76c53b643912da7c538f74e2c6}{ASSERT}}(((uint16\_t)highThreshold\ <=\ SDFM\_SDFLT1CMPH1\_HLT\_MASK)\ \&\&}
+\DoxyCodeLine{00944\ \ \ \ \ \ \ \ \ \ \ \ ((uint16\_t)(highThreshold\ >>\ 16U)\ <=\ SDFM\_SDFLT1CMPH2\_HLT2\_MASK));}
+\DoxyCodeLine{00945\ }
+\DoxyCodeLine{00946\ \ \ \ \ \textcolor{comment}{/*\ Write\ to\ HLT\ bit\ */}}
+\DoxyCodeLine{00947\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(\&(sdfmHwRegsPtr-\/>SDFLT1CMPH1),}
+\DoxyCodeLine{00948\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00949\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint16\_t)highThreshold,\ SDFM\_SDFLT1CMPH1\_HLT\_OFS,\ SDFM\_SDFLT1CMPH1\_HLT\_MASK);}
+\DoxyCodeLine{00950\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(}
+\DoxyCodeLine{00951\ \ \ \ \ \ \ \ \ \&(sdfmHwRegsPtr-\/>SDFLT1CMPH2),\ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00952\ \ \ \ \ \ \ \ \ (uint16\_t)(highThreshold\ >>\ 16U),\ SDFM\_SDFLT1CMPH2\_HLT2\_OFS,\ SDFM\_SDFLT1CMPH2\_HLT2\_MASK);}
+\DoxyCodeLine{00953\ \}}
+\DoxyCodeLine{00954\ }
+\DoxyCodeLine{00966\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gab91a4e614ed73bec64476a607f1ee100}{DL\_SDFM\_setCompFilterLowThreshold}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{00967\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ lowThreshold)}
+\DoxyCodeLine{00968\ \{}
+\DoxyCodeLine{00969\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_ga28301f76c53b643912da7c538f74e2c6}{ASSERT}}(((uint16\_t)lowThreshold\ <=\ SDFM\_SDFLT1CMPL1\_LLT\_MASK)\ \&\&}
+\DoxyCodeLine{00970\ \ \ \ \ \ \ \ \ \ \ \ ((uint16\_t)(lowThreshold\ >>\ 16U)\ <=\ SDFM\_SDFLT1CMPL2\_LLT2\_MASK));}
+\DoxyCodeLine{00971\ }
+\DoxyCodeLine{00972\ \ \ \ \ \textcolor{comment}{/*\ Write\ to\ LLT\ bit.\ */}}
+\DoxyCodeLine{00973\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(\&(sdfmHwRegsPtr-\/>SDFLT1CMPL1),}
+\DoxyCodeLine{00974\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00975\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint16\_t)lowThreshold,\ SDFM\_SDFLT1CMPL1\_LLT\_OFS,\ SDFM\_SDFLT1CMPL1\_LLT\_MASK);}
+\DoxyCodeLine{00976\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(}
+\DoxyCodeLine{00977\ \ \ \ \ \ \ \ \ \&(sdfmHwRegsPtr-\/>SDFLT1CMPL2),\ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00978\ \ \ \ \ \ \ \ \ (uint16\_t)(lowThreshold\ >>\ 16U),\ SDFM\_SDFLT1CMPL2\_LLT2\_OFS,\ SDFM\_SDFLT1CMPL2\_LLT2\_MASK);}
+\DoxyCodeLine{00979\ \}}
+\DoxyCodeLine{00980\ }
+\DoxyCodeLine{00990\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gabf2362e584bafaeb15ee1d2f9b5e265b}{DL\_SDFM\_setCompFilterZeroCrossThreshold}}(SDFM\_Regs\ \ \ \ \ \ \ \ \ \ \ \ *sdfmHwRegsPtr,}
+\DoxyCodeLine{00991\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{00992\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ zeroCrossThreshold)}
+\DoxyCodeLine{00993\ \{}
+\DoxyCodeLine{00994\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_ga28301f76c53b643912da7c538f74e2c6}{ASSERT}}(zeroCrossThreshold\ <\ SDFM\_SDFLT1CMPHZ\_HLTZ\_MASK);}
+\DoxyCodeLine{00995\ }
+\DoxyCodeLine{00996\ \ \ \ \ \textcolor{comment}{/*\ Write\ to\ ZCT\ bit\ */}}
+\DoxyCodeLine{00997\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(\&(sdfmHwRegsPtr-\/>SDFLT1CMPHZ),}
+\DoxyCodeLine{00998\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{00999\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ zeroCrossThreshold,\ SDFM\_SDFLT1CMPHZ\_HLTZ\_OFS,\ SDFM\_SDFLT1CMPHZ\_HLTZ\_MASK);}
+\DoxyCodeLine{01000\ \}}
+\DoxyCodeLine{01001\ }
+\DoxyCodeLine{01012\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gaff9e90a17664414ad154896525ad3847}{DL\_SDFM\_selectCompEventSource}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{01013\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ga4040ac3b76039d8fd198d9b5a4ee9ae3}{DL\_SDFM\_COMP\_EVENT\_NUMBER}}\ compEventNum,}
+\DoxyCodeLine{01014\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gaac8b15bacc501e2f65d7d329f581a961}{DL\_SDFM\_COMP\_EVENT\_SOURCE}}\ compEventSource)}
+\DoxyCodeLine{01015\ \{}
+\DoxyCodeLine{01016\ \ \ \ \ uint16\_t\ shift\ =\ (compEventNum\ ==\ \mbox{\hyperlink{group__DL__SDFM_gga4040ac3b76039d8fd198d9b5a4ee9ae3a6eb770e4bd46fb6c431618cf44ff016c}{DL\_SDFM\_COMP\_EVENT\_1}})\ ?\ SDFM\_SDCPARM1\_CEVT1SEL\_OFS\ :\ SDFM\_SDCPARM1\_CEVT2SEL\_OFS;}
+\DoxyCodeLine{01017\ \ \ \ \ uint16\_t\ mask\ \ =\ (compEventNum\ ==\ \mbox{\hyperlink{group__DL__SDFM_gga4040ac3b76039d8fd198d9b5a4ee9ae3a6eb770e4bd46fb6c431618cf44ff016c}{DL\_SDFM\_COMP\_EVENT\_1}})\ ?\ SDFM\_SDCPARM1\_CEVT1SEL\_MASK\ :\ SDFM\_SDCPARM1\_CEVT2SEL\_MASK;}
+\DoxyCodeLine{01018\ }
+\DoxyCodeLine{01019\ \ \ \ \ \textcolor{comment}{/*\ Select\ source\ for\ selected\ comparator\ event\ */}}
+\DoxyCodeLine{01020\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(\&(sdfmHwRegsPtr-\/>SDCPARM1),}
+\DoxyCodeLine{01021\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{01022\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint16\_t)compEventSource,\ shift,\ mask);}
+\DoxyCodeLine{01023\ \}}
+\DoxyCodeLine{01024\ }
+\DoxyCodeLine{01034\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga57cef405aac1edcb2c1aef00b2bfe780}{DL\_SDFM\_selectCompEventHighSource}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{01035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ga51192882ca365f3ed9230cff4f47389a}{DL\_SDFM\_COMP\_EVENT\_HIGH\_SOURCE}}\ source)}
+\DoxyCodeLine{01036\ \{}
+\DoxyCodeLine{01037\ \ \ \ \ \textcolor{comment}{/*\ Set\ COMPHOUT\ source.\ source\ enum\ values\ (0x0/0x8)\ are\ already\ pre-\/shifted\ to\ their\ final}}
+\DoxyCodeLine{01038\ \textcolor{comment}{\ \ \ \ \ *\ bit\ position\ within\ CEVT1DIGFILTSEL,\ so\ the\ insert\ shift\ is\ 0\ here,\ not\ CEVT1DIGFILTSEL\_OFS}}
+\DoxyCodeLine{01039\ \textcolor{comment}{\ \ \ \ \ *\ (which\ would\ double-\/shift\ the\ value\ out\ of\ the\ field).\ */}}
+\DoxyCodeLine{01040\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(\&(sdfmHwRegsPtr-\/>SDCOMP1CTL),}
+\DoxyCodeLine{01041\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_ga36011bb7a380f4aefdb50200b97b175e}{DL\_SDFM\_DIGFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{01042\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint16\_t)source,\ 0U,\ SDFM\_SDCOMP1CTL\_CEVT1DIGFILTSEL\_MASK);}
+\DoxyCodeLine{01043\ \}}
+\DoxyCodeLine{01044\ }
+\DoxyCodeLine{01054\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga4058f44fd830e4ff129c7f951892aec0}{DL\_SDFM\_selectCompEventLowSource}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{01055\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ga88fcd04c85e92b3fd1b182a16760e88a}{DL\_SDFM\_COMP\_EVENT\_LOW\_SOURCE}}\ source)}
+\DoxyCodeLine{01056\ \{}
+\DoxyCodeLine{01057\ \ \ \ \ \textcolor{comment}{/*\ Set\ COMPLOUT\ source.\ source\ enum\ values\ (0x000/0x800)\ are\ already\ pre-\/shifted\ to\ their}}
+\DoxyCodeLine{01058\ \textcolor{comment}{\ \ \ \ \ *\ final\ bit\ position\ within\ CEVT2DIGFILTSEL,\ so\ the\ insert\ shift\ is\ 0\ here\ —\ see}}
+\DoxyCodeLine{01059\ \textcolor{comment}{\ \ \ \ \ *\ selectCompEventHighSource()\ for\ the\ same\ rationale.\ */}}
+\DoxyCodeLine{01060\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(\&(sdfmHwRegsPtr-\/>SDCOMP1CTL),}
+\DoxyCodeLine{01061\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_ga36011bb7a380f4aefdb50200b97b175e}{DL\_SDFM\_DIGFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{01062\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint16\_t)source,\ 0U,\ SDFM\_SDCOMP1CTL\_CEVT2DIGFILTSEL\_MASK);}
+\DoxyCodeLine{01063\ \}}
+\DoxyCodeLine{01064\ }
+\DoxyCodeLine{01073\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gaea564e3b342807d52d56e981c97ee63c}{DL\_SDFM\_initCompEventLowFilter}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{01074\ \{}
+\DoxyCodeLine{01075\ \ \ \ \ \textcolor{comment}{/*\ Initialize\ comparator\ event\ low\ filter.\ */}}
+\DoxyCodeLine{01076\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gabff4a41ed02af5db7eb0243afcec750e}{DL\_Common\_reg16SetBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDCOMP1EVT2FLTCTL),}
+\DoxyCodeLine{01077\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_ga36011bb7a380f4aefdb50200b97b175e}{DL\_SDFM\_DIGFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{01078\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint16\_t)SDFM\_SDCOMP1EVT2FLTCTL\_FILINIT\_MASK);}
+\DoxyCodeLine{01079\ \}}
+\DoxyCodeLine{01080\ }
+\DoxyCodeLine{01089\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gae3ae9e7a328b3e4ea8a83833f69dec88}{DL\_SDFM\_initCompEventHighFilter}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{01090\ \{}
+\DoxyCodeLine{01091\ \ \ \ \ \textcolor{comment}{/*\ Initialize\ comparator\ event\ high\ filter.\ */}}
+\DoxyCodeLine{01092\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gabff4a41ed02af5db7eb0243afcec750e}{DL\_Common\_reg16SetBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDCOMP1EVT1FLTCTL),}
+\DoxyCodeLine{01093\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_ga36011bb7a380f4aefdb50200b97b175e}{DL\_SDFM\_DIGFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{01094\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint16\_t)SDFM\_SDCOMP1EVT1FLTCTL\_FILINIT\_MASK);}
+\DoxyCodeLine{01095\ \}}
+\DoxyCodeLine{01096\ }
+\DoxyCodeLine{01106\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga297f77bbcdd862a3f539f64b0e727fa0}{DL\_SDFM\_lockCompEventFilterConfig}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{01107\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ lockConfig)}
+\DoxyCodeLine{01108\ \{}
+\DoxyCodeLine{01109\ \ \ \ \ \textcolor{comment}{/*\ Lock\ comparator\ event\ filter\ related\ configurations.\ */}}
+\DoxyCodeLine{01110\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gabff4a41ed02af5db7eb0243afcec750e}{DL\_Common\_reg16SetBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDCOMP1LOCK),}
+\DoxyCodeLine{01111\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_ga36011bb7a380f4aefdb50200b97b175e}{DL\_SDFM\_DIGFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),\ lockConfig);}
+\DoxyCodeLine{01112\ \}}
+\DoxyCodeLine{01113\ }
+\DoxyCodeLine{01122\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga9881ccbaf040585121b2c00c9907011f}{DL\_SDFM\_enableZeroCrossEdgeDetect}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{01123\ \{}
+\DoxyCodeLine{01124\ \ \ \ \ \textcolor{comment}{/*\ Set\ HZEN\ bit\ */}}
+\DoxyCodeLine{01125\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gabff4a41ed02af5db7eb0243afcec750e}{DL\_Common\_reg16SetBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDCPARM1),}
+\DoxyCodeLine{01126\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{01127\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SDFM\_SDCPARM1\_HZEN\_MASK);}
+\DoxyCodeLine{01128\ \}}
+\DoxyCodeLine{01129\ }
+\DoxyCodeLine{01138\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga5432858e0d13cdde72ac409e5ecc65dd}{DL\_SDFM\_disableZeroCrossEdgeDetect}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{01139\ \{}
+\DoxyCodeLine{01140\ \ \ \ \ \textcolor{comment}{/*\ Clear\ HZEN\ bit\ */}}
+\DoxyCodeLine{01141\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gad35f9ac4e404574390907d7099c8cee9}{DL\_Common\_reg16ClearBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDCPARM1),}
+\DoxyCodeLine{01142\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{01143\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SDFM\_SDCPARM1\_HZEN\_MASK);}
+\DoxyCodeLine{01144\ \}}
+\DoxyCodeLine{01145\ }
+\DoxyCodeLine{01157\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__SDFM_ga12e5e9f1ff618a4c59190e8f7cd5be89}{DL\_SDFM\_getZeroCrossTripStatus}}(\textcolor{keyword}{const}\ SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{01158\ \{}
+\DoxyCodeLine{01159\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__COMMON__AM13E232X_ga831fb670a603d89288dbba759637e0dc}{DL\_Common\_reg16CheckBit}}(\&(sdfmHwRegsPtr-\/>SDSTATUS),\ (uint16\_t)filterNumber));}
+\DoxyCodeLine{01160\ \}}
+\DoxyCodeLine{01161\ }
+\DoxyCodeLine{01170\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gafef82d1dde98fc316f63acf5051fce40}{DL\_SDFM\_clearZeroCrossTripStatus}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{01171\ \{}
+\DoxyCodeLine{01172\ \ \ \ \ \textcolor{comment}{/*\ Set\ SDCTL\ bit\ for\ filterNumber\ */}}
+\DoxyCodeLine{01173\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_ga6686f58e7588f288a03300b68c800956}{DL\_Common\_reg16SetBits}}(\&(sdfmHwRegsPtr-\/>SDCTL),\ ((uint16\_t)1U\ <<\ (uint16\_t)filterNumber));}
+\DoxyCodeLine{01174\ \}}
+\DoxyCodeLine{01175\ }
+\DoxyCodeLine{01189\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga9a40138fc4fc6e95cbf906a48a1c6ee3}{DL\_SDFM\_enableInterrupt}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{01190\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ intFlags)}
+\DoxyCodeLine{01191\ \{}
+\DoxyCodeLine{01192\ \ \ \ \ uint32\_t\ offset\ =\ ((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t);}
+\DoxyCodeLine{01193\ \ \ \ \ \textcolor{comment}{/*\ Low,\ high\ threshold,\ Modulator\ failure\ */}}
+\DoxyCodeLine{01194\ \ \ \ \ \textcolor{keywordflow}{if}\ ((intFlags\ \&\ (\mbox{\hyperlink{group__DL__SDFM_ga50130755acd684fefb80a4209286b086}{DL\_SDFM\_MODULATOR\_FAILURE\_INTERRUPT}}\ |\ \mbox{\hyperlink{group__DL__SDFM_gad87b050e47ace2e6e6317ecf810dbde5}{DL\_SDFM\_LOW\_LEVEL\_THRESHOLD\_INTERRUPT}}\ |}
+\DoxyCodeLine{01195\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ga4ab21e29fc9845fa59d722fa065b73c3}{DL\_SDFM\_HIGH\_LEVEL\_THRESHOLD\_INTERRUPT}}))\ !=\ 0U)}
+\DoxyCodeLine{01196\ \ \ \ \ \{}
+\DoxyCodeLine{01197\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gabff4a41ed02af5db7eb0243afcec750e}{DL\_Common\_reg16SetBitsWithOffset}}(}
+\DoxyCodeLine{01198\ \ \ \ \ \ \ \ \ \ \ \ \ \&(sdfmHwRegsPtr-\/>SDCPARM1),\ offset,}
+\DoxyCodeLine{01199\ \ \ \ \ \ \ \ \ \ \ \ \ (intFlags\ \&\ (\mbox{\hyperlink{group__DL__SDFM_ga50130755acd684fefb80a4209286b086}{DL\_SDFM\_MODULATOR\_FAILURE\_INTERRUPT}}\ |\ \mbox{\hyperlink{group__DL__SDFM_gad87b050e47ace2e6e6317ecf810dbde5}{DL\_SDFM\_LOW\_LEVEL\_THRESHOLD\_INTERRUPT}}\ |}
+\DoxyCodeLine{01200\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ga4ab21e29fc9845fa59d722fa065b73c3}{DL\_SDFM\_HIGH\_LEVEL\_THRESHOLD\_INTERRUPT}})));}
+\DoxyCodeLine{01201\ \ \ \ \ \}}
+\DoxyCodeLine{01202\ \ \ \ \ \textcolor{comment}{/*\ Data\ filter\ acknowledge\ interrupt\ */}}
+\DoxyCodeLine{01203\ \ \ \ \ \textcolor{keywordflow}{if}\ ((intFlags\ \&\ \mbox{\hyperlink{group__DL__SDFM_ga9f1aa6fb509b64d79260a62f81b8dae4}{DL\_SDFM\_DATA\_FILTER\_ACKNOWLEDGE\_INTERRUPT}})\ !=\ 0U)}
+\DoxyCodeLine{01204\ \ \ \ \ \{}
+\DoxyCodeLine{01205\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gabff4a41ed02af5db7eb0243afcec750e}{DL\_Common\_reg16SetBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDDFPARM1),\ offset,\ SDFM\_SDDFPARM1\_AE\_MASK);}
+\DoxyCodeLine{01206\ \ \ \ \ \}}
+\DoxyCodeLine{01207\ \ \ \ \ \textcolor{comment}{/*\ FIFO,\ FIFO\ overflow\ interrupt\ */}}
+\DoxyCodeLine{01208\ \ \ \ \ \textcolor{keywordflow}{if}\ ((intFlags\ \&\ (\mbox{\hyperlink{group__DL__SDFM_ga8e7858646571aaa469f6c9f6b8202f05}{DL\_SDFM\_FIFO\_INTERRUPT}}\ |\ \mbox{\hyperlink{group__DL__SDFM_ga20a0fba8b9e834744f1db368b7bc957f}{DL\_SDFM\_FIFO\_OVERFLOW\_INTERRUPT}}))\ !=\ 0U)}
+\DoxyCodeLine{01209\ \ \ \ \ \{}
+\DoxyCodeLine{01210\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gabff4a41ed02af5db7eb0243afcec750e}{DL\_Common\_reg16SetBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDFIFOCTL1),\ offset,}
+\DoxyCodeLine{01211\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (intFlags\ \&\ (\mbox{\hyperlink{group__DL__SDFM_ga8e7858646571aaa469f6c9f6b8202f05}{DL\_SDFM\_FIFO\_INTERRUPT}}\ |\ \mbox{\hyperlink{group__DL__SDFM_ga20a0fba8b9e834744f1db368b7bc957f}{DL\_SDFM\_FIFO\_OVERFLOW\_INTERRUPT}})));}
+\DoxyCodeLine{01212\ \ \ \ \ \}}
+\DoxyCodeLine{01213\ \}}
+\DoxyCodeLine{01214\ }
+\DoxyCodeLine{01228\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga15441a48ccb98ba51dc41fac2ba8e277}{DL\_SDFM\_disableInterrupt}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{01229\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ intFlags)}
+\DoxyCodeLine{01230\ \{}
+\DoxyCodeLine{01231\ \ \ \ \ uint32\_t\ offset\ =\ ((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t);}
+\DoxyCodeLine{01232\ \ \ \ \ \textcolor{comment}{/*\ Low,\ high\ threshold,\ modulator\ failure\ interrupts\ */}}
+\DoxyCodeLine{01233\ \ \ \ \ \textcolor{keywordflow}{if}\ ((intFlags\ \&\ (\mbox{\hyperlink{group__DL__SDFM_ga50130755acd684fefb80a4209286b086}{DL\_SDFM\_MODULATOR\_FAILURE\_INTERRUPT}}\ |\ \mbox{\hyperlink{group__DL__SDFM_gad87b050e47ace2e6e6317ecf810dbde5}{DL\_SDFM\_LOW\_LEVEL\_THRESHOLD\_INTERRUPT}}\ |}
+\DoxyCodeLine{01234\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ga4ab21e29fc9845fa59d722fa065b73c3}{DL\_SDFM\_HIGH\_LEVEL\_THRESHOLD\_INTERRUPT}}))\ !=\ 0U)}
+\DoxyCodeLine{01235\ \ \ \ \ \{}
+\DoxyCodeLine{01236\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gad35f9ac4e404574390907d7099c8cee9}{DL\_Common\_reg16ClearBitsWithOffset}}(}
+\DoxyCodeLine{01237\ \ \ \ \ \ \ \ \ \ \ \ \ \&(sdfmHwRegsPtr-\/>SDCPARM1),\ offset,}
+\DoxyCodeLine{01238\ \ \ \ \ \ \ \ \ \ \ \ \ (intFlags\ \&\ (\mbox{\hyperlink{group__DL__SDFM_ga50130755acd684fefb80a4209286b086}{DL\_SDFM\_MODULATOR\_FAILURE\_INTERRUPT}}\ |\ \mbox{\hyperlink{group__DL__SDFM_gad87b050e47ace2e6e6317ecf810dbde5}{DL\_SDFM\_LOW\_LEVEL\_THRESHOLD\_INTERRUPT}}\ |}
+\DoxyCodeLine{01239\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ga4ab21e29fc9845fa59d722fa065b73c3}{DL\_SDFM\_HIGH\_LEVEL\_THRESHOLD\_INTERRUPT}})));}
+\DoxyCodeLine{01240\ \ \ \ \ \}}
+\DoxyCodeLine{01241\ \ \ \ \ \textcolor{comment}{/*\ Data\ filter\ acknowledge\ interrupt\ */}}
+\DoxyCodeLine{01242\ \ \ \ \ \textcolor{keywordflow}{if}\ ((intFlags\ \&\ \mbox{\hyperlink{group__DL__SDFM_ga9f1aa6fb509b64d79260a62f81b8dae4}{DL\_SDFM\_DATA\_FILTER\_ACKNOWLEDGE\_INTERRUPT}})\ !=\ 0U)}
+\DoxyCodeLine{01243\ \ \ \ \ \{}
+\DoxyCodeLine{01244\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gad35f9ac4e404574390907d7099c8cee9}{DL\_Common\_reg16ClearBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDDFPARM1),\ offset,\ SDFM\_SDDFPARM1\_AE\_MASK);}
+\DoxyCodeLine{01245\ \ \ \ \ \}}
+\DoxyCodeLine{01246\ \ \ \ \ \textcolor{comment}{/*\ FIFO,\ FIFO\ overflow\ interrupt\ */}}
+\DoxyCodeLine{01247\ \ \ \ \ \textcolor{keywordflow}{if}\ ((intFlags\ \&\ (\mbox{\hyperlink{group__DL__SDFM_ga8e7858646571aaa469f6c9f6b8202f05}{DL\_SDFM\_FIFO\_INTERRUPT}}\ |\ \mbox{\hyperlink{group__DL__SDFM_ga20a0fba8b9e834744f1db368b7bc957f}{DL\_SDFM\_FIFO\_OVERFLOW\_INTERRUPT}}))\ !=\ 0U)}
+\DoxyCodeLine{01248\ \ \ \ \ \{}
+\DoxyCodeLine{01249\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gad35f9ac4e404574390907d7099c8cee9}{DL\_Common\_reg16ClearBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDFIFOCTL1),\ offset,}
+\DoxyCodeLine{01250\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (intFlags\ \&\ (\mbox{\hyperlink{group__DL__SDFM_ga8e7858646571aaa469f6c9f6b8202f05}{DL\_SDFM\_FIFO\_INTERRUPT}}\ |\ \mbox{\hyperlink{group__DL__SDFM_ga20a0fba8b9e834744f1db368b7bc957f}{DL\_SDFM\_FIFO\_OVERFLOW\_INTERRUPT}})));}
+\DoxyCodeLine{01251\ \ \ \ \ \}}
+\DoxyCodeLine{01252\ \}}
+\DoxyCodeLine{01253\ }
+\DoxyCodeLine{01261\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gaa6076f968a56d5966b41cb4ed30fa2b0}{DL\_SDFM\_enableMainInterrupt}}(SDFM\_Regs\ *sdfmHwRegsPtr)}
+\DoxyCodeLine{01262\ \{}
+\DoxyCodeLine{01263\ \ \ \ \ \textcolor{comment}{/*\ Set\ SDCTL\ MIE\ bit\ */}}
+\DoxyCodeLine{01264\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_ga6686f58e7588f288a03300b68c800956}{DL\_Common\_reg16SetBits}}(\&(sdfmHwRegsPtr-\/>SDCTL),\ SDFM\_SDCTL\_MIE\_MASK);}
+\DoxyCodeLine{01265\ \}}
+\DoxyCodeLine{01266\ }
+\DoxyCodeLine{01274\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga27ca8e5b9654c8f0f487cef8f9d7b8d3}{DL\_SDFM\_disableMainInterrupt}}(SDFM\_Regs\ *sdfmHwRegsPtr)}
+\DoxyCodeLine{01275\ \{}
+\DoxyCodeLine{01276\ \ \ \ \ \textcolor{comment}{/*\ Clear\ SDCTL\ MIE\ bit\ */}}
+\DoxyCodeLine{01277\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gaa272cf1ffe8b73c045a232e4230b70e5}{DL\_Common\_reg16ClearBits}}(\&(sdfmHwRegsPtr-\/>SDCTL),\ SDFM\_SDCTL\_MIE\_MASK);}
+\DoxyCodeLine{01278\ \}}
+\DoxyCodeLine{01279\ }
+\DoxyCodeLine{01288\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gaf3544c1ed68382a4fd53bee438f20fe3}{DL\_SDFM\_clearInterruptFlag}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ uint32\_t\ flag)}
+\DoxyCodeLine{01289\ \{}
+\DoxyCodeLine{01290\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_ga28301f76c53b643912da7c538f74e2c6}{ASSERT}}(((flag\ \&\ \string~\mbox{\hyperlink{group__DL__SDFM_ga84069f1c0a97a19bce8cd4f93ef30ac5}{DL\_SDFM\_ALL\_INTERRUPT\_FLAGS\_MASK}})\ ==\ 0U)\ \&\&\ (flag\ !=\ 0U));}
+\DoxyCodeLine{01291\ }
+\DoxyCodeLine{01292\ \ \ \ \ \textcolor{comment}{/*\ Write\ to\ SDIFLGCLR\ register\ */}}
+\DoxyCodeLine{01293\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gad466912b842be879d24be5cdb7244986}{DL\_Common\_regWr32}}(\&(sdfmHwRegsPtr-\/>SDIFLGCLR),\ flag);}
+\DoxyCodeLine{01294\ \}}
+\DoxyCodeLine{01295\ }
+\DoxyCodeLine{01305\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__SDFM_ga1d62a73724d6c5db93b02a1b28e9f448}{DL\_SDFM\_getIsrStatus}}(\textcolor{keyword}{const}\ SDFM\_Regs\ *sdfmHwRegsPtr)}
+\DoxyCodeLine{01306\ \{}
+\DoxyCodeLine{01307\ \ \ \ \ \textcolor{comment}{/*\ Read\ SDIFLG\ MIF\ */}}
+\DoxyCodeLine{01308\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__COMMON__AM13E232X_ga73fe6b949c79b925dd62eeb3ce1c5736}{DL\_Common\_reg32CheckBit}}(\&(sdfmHwRegsPtr-\/>SDIFLG),\ SDFM\_SDIFLG\_MIF\_OFS));}
+\DoxyCodeLine{01309\ \}}
+\DoxyCodeLine{01310\ }
+\DoxyCodeLine{01322\ \_\_STATIC\_INLINE\ uint32\_t\ \mbox{\hyperlink{group__DL__SDFM_ga9df57c04b3b331d5727e0d5f51c937ba}{DL\_SDFM\_getFilterData}}(\textcolor{keyword}{const}\ SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{01323\ \{}
+\DoxyCodeLine{01324\ \ \ \ \ \textcolor{comment}{/*\ Read\ SDDATA\ bits\ */}}
+\DoxyCodeLine{01325\ \ \ \ \ \textcolor{keywordflow}{return}\ (}
+\DoxyCodeLine{01326\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gafe3578bd87c022e73e636864848c2917}{DL\_Common\_regRd32WithOffset}}(\&(sdfmHwRegsPtr-\/>SDDATA1),\ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ 4U)));}
+\DoxyCodeLine{01327\ \}}
+\DoxyCodeLine{01328\ }
+\DoxyCodeLine{01339\ \_\_STATIC\_INLINE\ uint16\_t\ \mbox{\hyperlink{group__DL__SDFM_gac8d865741218fc1a646ba1d1f3ec6690}{DL\_SDFM\_getComparatorSincData}}(\textcolor{keyword}{const}\ SDFM\_Regs\ \ \ \ \ \ *sdfmHwRegsPtr,}
+\DoxyCodeLine{01340\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{01341\ \{}
+\DoxyCodeLine{01342\ \ \ \ \ \textcolor{comment}{/*\ Read\ SDCDATA\ */}}
+\DoxyCodeLine{01343\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__COMMON__AM13E232X_gadb5f6fd8ad27f5303191d9abb525bd3a}{DL\_Common\_regRd16WithOffset}}(\&(sdfmHwRegsPtr-\/>SDCDATA1),}
+\DoxyCodeLine{01344\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t))));}
+\DoxyCodeLine{01345\ \}}
+\DoxyCodeLine{01346\ }
+\DoxyCodeLine{01357\ \_\_STATIC\_INLINE\ \mbox{\hyperlink{group__DL__SDFM_ga9ecb16e2f65098d658b015f25ef6e699}{DL\_SDFM\_OUTPUT\_THRESHOLD\_STATUS}}\ \mbox{\hyperlink{group__DL__SDFM_ga2638930e47faf96b1cac1e1ff260d36f}{DL\_SDFM\_getThresholdStatus}}(\textcolor{keyword}{const}\ SDFM\_Regs\ \ \ \ \ \ *sdfmHwRegsPtr,}
+\DoxyCodeLine{01358\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{01359\ \{}
+\DoxyCodeLine{01360\ \ \ \ \ \textcolor{comment}{/*\ Read\ SDIFLG\ high/low\ threshold\ bits\ */}}
+\DoxyCodeLine{01361\ \ \ \ \ \textcolor{keywordflow}{return}\ ((\mbox{\hyperlink{group__DL__SDFM_ga9ecb16e2f65098d658b015f25ef6e699}{DL\_SDFM\_OUTPUT\_THRESHOLD\_STATUS}})(\mbox{\hyperlink{group__DL__COMMON__AM13E232X_gaf3ccc01b63903a0de0e43760341ac81c}{DL\_Common\_reg32FldExtract}}(}
+\DoxyCodeLine{01362\ \ \ \ \ \ \ \ \ \&(sdfmHwRegsPtr-\/>SDIFLG),\ (2U\ *\ (uint32\_t)filterNumber),\ (0x3U\ <<\ (2U\ *\ (uint32\_t)filterNumber)))));}
+\DoxyCodeLine{01363\ \}}
+\DoxyCodeLine{01364\ }
+\DoxyCodeLine{01375\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__SDFM_ga92ce38b59dffbfabfd6d6a28db97c8b7}{DL\_SDFM\_getModulatorStatus}}(\textcolor{keyword}{const}\ SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{01376\ \{}
+\DoxyCodeLine{01377\ \ \ \ \ \textcolor{comment}{/*\ Read\ SDIFLG\ MF1,\ MF2,\ MF3\ OR\ MF4\ bits\ */}}
+\DoxyCodeLine{01378\ \ \ \ \ \textcolor{keywordflow}{return}\ (!\mbox{\hyperlink{group__DL__COMMON__AM13E232X_ga73fe6b949c79b925dd62eeb3ce1c5736}{DL\_Common\_reg32CheckBit}}(\&(sdfmHwRegsPtr-\/>SDIFLG),\ ((uint32\_t)filterNumber\ +\ SDFM\_SDIFLG\_MF1\_OFS)));}
+\DoxyCodeLine{01379\ \}}
+\DoxyCodeLine{01380\ }
+\DoxyCodeLine{01391\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__SDFM_gaa413d4a565a6cef0852cc4d681182215}{DL\_SDFM\_getNewFilterDataStatus}}(\textcolor{keyword}{const}\ SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{01392\ \{}
+\DoxyCodeLine{01393\ \ \ \ \ \textcolor{comment}{/*\ Read\ SDIFLG\ AF1,\ AF2,\ AF3\ OR\ AF4\ bits\ */}}
+\DoxyCodeLine{01394\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__COMMON__AM13E232X_ga73fe6b949c79b925dd62eeb3ce1c5736}{DL\_Common\_reg32CheckBit}}(\&(sdfmHwRegsPtr-\/>SDIFLG),\ ((uint32\_t)filterNumber\ +\ SDFM\_SDIFLG\_AF1\_OFS)));}
+\DoxyCodeLine{01395\ \}}
+\DoxyCodeLine{01396\ }
+\DoxyCodeLine{01405\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gaf1b71fc57d01aec54a224049b8ffb42e}{DL\_SDFM\_enableWaitForSync}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{01406\ \{}
+\DoxyCodeLine{01407\ \ \ \ \ \textcolor{comment}{/*\ Set\ WTSYNCEN\ bit\ */}}
+\DoxyCodeLine{01408\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gabff4a41ed02af5db7eb0243afcec750e}{DL\_Common\_reg16SetBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDSYNC1),}
+\DoxyCodeLine{01409\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{01410\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SDFM\_SDSYNC1\_WTSYNCEN\_MASK);}
+\DoxyCodeLine{01411\ \}}
+\DoxyCodeLine{01412\ }
+\DoxyCodeLine{01421\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gafa945d446a978098f9468467402caf59}{DL\_SDFM\_disableWaitForSync}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{01422\ \{}
+\DoxyCodeLine{01423\ \ \ \ \ \textcolor{comment}{/*\ Clear\ WTSYNCEN\ bit\ */}}
+\DoxyCodeLine{01424\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gad35f9ac4e404574390907d7099c8cee9}{DL\_Common\_reg16ClearBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDSYNC1),}
+\DoxyCodeLine{01425\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{01426\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SDFM\_SDSYNC1\_WTSYNCEN\_MASK);}
+\DoxyCodeLine{01427\ \}}
+\DoxyCodeLine{01428\ }
+\DoxyCodeLine{01439\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DL__SDFM_ga05278a1aa5d4181753a3755257504f66}{DL\_SDFM\_getWaitForSyncStatus}}(\textcolor{keyword}{const}\ SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{01440\ \{}
+\DoxyCodeLine{01441\ \ \ \ \ \textcolor{comment}{/*\ Read\ WTSYNFLG\ bit\ */}}
+\DoxyCodeLine{01442\ \ \ \ \ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac2c46826ae9fbbc4efc0d3c921b640a3}{DL\_Common\_reg16CheckBitWithOffset}}(\&(sdfmHwRegsPtr-\/>SDSYNC1),}
+\DoxyCodeLine{01443\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{01444\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SDFM\_SDSYNC1\_WTSYNFLG\_OFS));}
+\DoxyCodeLine{01445\ \}}
+\DoxyCodeLine{01446\ }
+\DoxyCodeLine{01455\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga80025a6cbc1db1319c4774cc83b3f3e1}{DL\_SDFM\_clearWaitForSyncFlag}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber)}
+\DoxyCodeLine{01456\ \{}
+\DoxyCodeLine{01457\ \ \ \ \ \textcolor{comment}{/*\ Clear\ WTSYNCLR\ bit\ */}}
+\DoxyCodeLine{01458\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gabff4a41ed02af5db7eb0243afcec750e}{DL\_Common\_reg16SetBitsWithOffset}}(\&(sdfmHwRegsPtr-\/>SDSYNC1),}
+\DoxyCodeLine{01459\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{01460\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SDFM\_SDSYNC1\_WTSYNCLR\_MASK);}
+\DoxyCodeLine{01461\ \}}
+\DoxyCodeLine{01462\ }
+\DoxyCodeLine{01472\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga5744deff7c7496e20c84bd91ba646c5c}{DL\_SDFM\_setWaitForSyncClearMode}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{01473\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ga1119613b8592daeda08129dbccb1be64}{DL\_SDFM\_WAIT\_FOR\_SYNC\_CLEAR\_MODE}}\ syncClearMode)}
+\DoxyCodeLine{01474\ \{}
+\DoxyCodeLine{01475\ \ \ \ \ \textcolor{comment}{/*\ Write\ to\ WTSCLREN\ \ bit\ */}}
+\DoxyCodeLine{01476\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(\&(sdfmHwRegsPtr-\/>SDSYNC1),}
+\DoxyCodeLine{01477\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{01478\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint16\_t)syncClearMode,\ SDFM\_SDSYNC1\_WTSCLREN\_OFS,\ SDFM\_SDSYNC1\_WTSCLREN\_MASK);}
+\DoxyCodeLine{01479\ \}}
+\DoxyCodeLine{01480\ }
+\DoxyCodeLine{01491\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga2f25539ec1d1194a5ed61e55c768c329}{DL\_SDFM\_setPWMSyncSource}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{01492\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ga0b999d2a69aa0f2ece7c2d425e6c42df}{DL\_SDFM\_PWM\_SYNC\_SOURCE}}\ syncSource)}
+\DoxyCodeLine{01493\ \{}
+\DoxyCodeLine{01494\ \ \ \ \ \textcolor{comment}{/*\ Write\ to\ SYNCSEL\ bits\ */}}
+\DoxyCodeLine{01495\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(\&(sdfmHwRegsPtr-\/>SDSYNC1),}
+\DoxyCodeLine{01496\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{01497\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (uint16\_t)syncSource,\ SDFM\_SDSYNC1\_SYNCSEL\_OFS,\ SDFM\_SDSYNC1\_SYNCSEL\_MASK);}
+\DoxyCodeLine{01498\ \ \ \ \ \textcolor{comment}{/*\ Enable\ SDSYNC\ reset\ to\ data\ filter\ */}}
+\DoxyCodeLine{01499\ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_ga82735ce6e07813eb9e69ea9058123c22}{DL\_SDFM\_enableExternalReset}}(sdfmHwRegsPtr,\ filterNumber);}
+\DoxyCodeLine{01500\ \}}
+\DoxyCodeLine{01501\ }
+\DoxyCodeLine{01509\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga6a2a4c0c8dbff254ec577048da6a2917}{DL\_SDFM\_enableMainFilter}}(SDFM\_Regs\ *sdfmHwRegsPtr)}
+\DoxyCodeLine{01510\ \{}
+\DoxyCodeLine{01511\ \ \ \ \ \textcolor{comment}{/*\ Set\ SDMFILEN\ MFE\ bit\ */}}
+\DoxyCodeLine{01512\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_ga6686f58e7588f288a03300b68c800956}{DL\_Common\_reg16SetBits}}(\&(sdfmHwRegsPtr-\/>SDMFILEN),\ SDFM\_SDMFILEN\_MFE\_MASK);}
+\DoxyCodeLine{01513\ \}}
+\DoxyCodeLine{01514\ }
+\DoxyCodeLine{01522\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gadcddeb36dec32ac6c43740c1fb668ccc}{DL\_SDFM\_disableMainFilter}}(SDFM\_Regs\ *sdfmHwRegsPtr)}
+\DoxyCodeLine{01523\ \{}
+\DoxyCodeLine{01524\ \ \ \ \ \textcolor{comment}{/*\ Clear\ SDMFILEN\ MFE\ bit\ */}}
+\DoxyCodeLine{01525\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gaa272cf1ffe8b73c045a232e4230b70e5}{DL\_Common\_reg16ClearBits}}(\&(sdfmHwRegsPtr-\/>SDMFILEN),\ SDFM\_SDMFILEN\_MFE\_MASK);}
+\DoxyCodeLine{01526\ \}}
+\DoxyCodeLine{01527\ }
+\DoxyCodeLine{01537\ \_\_STATIC\_INLINE\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga2e0304b0044d51fdffa60952a272db9d}{DL\_SDFM\_setDataReadyInterruptSource}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{01538\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DL__SDFM_gafaa147517f6b61262ceeeb4b988da111}{DL\_SDFM\_DATA\_READY\_INTERRUPT\_SOURCE}}\ dataReadySource)}
+\DoxyCodeLine{01539\ \{}
+\DoxyCodeLine{01540\ \ \ \ \ \textcolor{comment}{/*\ Write\ to\ DRINTSEL\ */}}
+\DoxyCodeLine{01541\ \ \ \ \ \mbox{\hyperlink{group__DL__COMMON__AM13E232X_gac477fa0cb6fa6aa628041a39b7193d9b}{DL\_Common\_reg16FldInsertWithOffset}}(}
+\DoxyCodeLine{01542\ \ \ \ \ \ \ \ \ \&(sdfmHwRegsPtr-\/>SDFIFOCTL1),\ (((uint32\_t)filterNumber\ *\ \mbox{\hyperlink{group__DL__SDFM_gaa662880a3cd4c51b499315d1f5ee14ab}{DL\_SDFM\_SDFIL\_OFFSET}})\ /\ \textcolor{keyword}{sizeof}(uint16\_t)),}
+\DoxyCodeLine{01543\ \ \ \ \ \ \ \ \ (uint16\_t)dataReadySource,\ SDFM\_SDFIFOCTL1\_DRINTSEL\_OFS,\ SDFM\_SDFIFOCTL1\_DRINTSEL\_MASK);}
+\DoxyCodeLine{01544\ \}}
+\DoxyCodeLine{01545\ }
+\DoxyCodeLine{01570\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gaa6daed259678fdb25c613f101fe98643}{DL\_SDFM\_configComparator}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ uint16\_t\ config1,\ uint32\_t\ config2,\ uint16\_t\ config3);}
+\DoxyCodeLine{01571\ }
+\DoxyCodeLine{01602\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gace3bb4e2ce45c9a13191c9d85ab71a3e}{DL\_SDFM\_configEnhancedComparator}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ uint16\_t\ filterConfig,\ uint32\_t\ highLowThreshold1,}
+\DoxyCodeLine{01603\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ highLowThreshold2,\ uint16\_t\ zeroCrossThreshold);}
+\DoxyCodeLine{01604\ }
+\DoxyCodeLine{01626\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga3e0fed73f7e4c9bcc1ad8ffce041d919}{DL\_SDFM\_configDataFilter}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ uint16\_t\ config1,\ uint16\_t\ config2);}
+\DoxyCodeLine{01627\ }
+\DoxyCodeLine{01645\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga83be998a677eaceb0d8e1100ef7f6f07}{DL\_SDFM\_configZeroCrossComparator}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ uint16\_t\ config1,\ uint16\_t\ config2);}
+\DoxyCodeLine{01646\ }
+\DoxyCodeLine{01669\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gae931dd98133cfef662487fd19f266cdb}{DL\_SDFM\_configDataFilterFIFO}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ uint16\_t\ config1,\ uint16\_t\ config2);}
+\DoxyCodeLine{01670\ }
+\DoxyCodeLine{01681\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_gaafc212b9c5c54a9d1469b2642076c3fc}{DL\_SDFM\_configCompEventLowFilter}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{01682\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDL__SDFM__CompEventFilterConfig}{DL\_SDFM\_CompEventFilterConfig}}\ *config);}
+\DoxyCodeLine{01683\ }
+\DoxyCodeLine{01694\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DL__SDFM_ga22c2379aa002a3abeead9510abd47e8f}{DL\_SDFM\_configCompEventHighFilter}}(SDFM\_Regs\ *sdfmHwRegsPtr,\ \mbox{\hyperlink{group__DL__SDFM_gadd1cd1a5bbd1035f76cc084c20426787}{DL\_SDFM\_FILTER\_NUMBER}}\ filterNumber,}
+\DoxyCodeLine{01695\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{structDL__SDFM__CompEventFilterConfig}{DL\_SDFM\_CompEventFilterConfig}}\ *config);}
+\DoxyCodeLine{01696\ }
+\DoxyCodeLine{01697\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{01698\ \}}
+\DoxyCodeLine{01699\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01700\ }
+\DoxyCodeLine{01701\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ DL\_SDFM\_H\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{01702\ }
+
+\end{DoxyCode}

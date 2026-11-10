@@ -1,0 +1,74 @@
+# Delay API
+
+**Module:** **[Utils API](group__UTILS.md)**
+
+ [More...](#detailed-description)
+
+## Functions
+
+|                | Name           |
+| -------------- | -------------- |
+| void | **[Utils_Delay_Ms](group__UTILS__DELAY.md#function-utils-delay-ms)**(uint32_t ms)<br>Delay for the specified number of milliseconds.  |
+| void | **[Utils_Delay_Us](group__UTILS__DELAY.md#function-utils-delay-us)**(uint32_t us)<br>Delay for the specified number of microseconds.  |
+
+## Detailed Description
+
+
+This module provides microsecond and millisecond delay functions that work in both FreeRTOS and bare-metal environments.
+
+Notes,
+
+* Zero delay returns immediately without blocking. 
+
+
+## Functions Documentation
+
+### function Utils_Delay_Ms
+
+```
+void Utils_Delay_Ms(
+    uint32_t ms
+)
+```
+
+Delay for the specified number of milliseconds. 
+
+**Parameters**: 
+
+  * **ms** Number of milliseconds to delay 
+
+
+FreeRTOS,
+
+* Uses `vTaskDelay()` to yield to the scheduler for the delay period.
+* In case of freertos, the delay resolution is +/- 1 tick period (typically 1 ms). For example, a 100 ms delay can actually be anywhere between 99 ms and 101 ms.
+
+Bare-Metal,
+
+* Uses a busy-wait loop with CPU cycle counter.
+* On baremetal systems, CPU cycle counters are typically 32-bit, which limits the maximum achievable delay duration. The exact limit depends on the CPU clock frequency. For example, a 600 MHz CPU can support delays up to approximately 7 seconds.
+
+
+### function Utils_Delay_Us
+
+```
+void Utils_Delay_Us(
+    uint32_t us
+)
+```
+
+Delay for the specified number of microseconds. 
+
+**Parameters**: 
+
+  * **us** Number of microseconds to delay 
+
+
+Uses a busy-wait loop with CPU cycle counter for microsecond precision.
+
+Since this API uses a busy-wait loop even in case of FreeRTOS, use this only for very short delays (< 1 ms). Use [Utils_Delay_Ms()](group__UTILS__DELAY.md#function-utils-delay-ms) for longer delays.
+
+
+
+
+

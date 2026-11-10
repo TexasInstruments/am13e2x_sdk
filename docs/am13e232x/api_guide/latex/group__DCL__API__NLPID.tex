@@ -1,0 +1,438 @@
+\doxysubsection{DCL Non-\/\+Linear PID Controller Functions}
+\hypertarget{group__DCL__API__NLPID}{}\label{group__DCL__API__NLPID}\index{DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}}
+\doxysubsubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structDCL__NLPID__SPS}{DCL\+\_\+\+NLPID\+\_\+\+SPS}}
+\begin{DoxyCompactList}\small\item\em Defines the shadow \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} controller structure. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__DCL__API__NLPID_ga553e376aa26cf68abc47acb446b26f23}\label{group__DCL__API__NLPID_ga553e376aa26cf68abc47acb446b26f23} 
+\#define {\bfseries DCL\+\_\+\+DELTA\+\_\+\+MIN}~1.\+0e-\/04f
+\begin{DoxyCompactList}\small\item\em Sets the lower bound on the linear region semi-\/width. \end{DoxyCompactList}\item 
+\Hypertarget{group__DCL__API__NLPID_gafc26edd3a75d415b27e9ecd035877f7b}\label{group__DCL__API__NLPID_gafc26edd3a75d415b27e9ecd035877f7b} 
+\#define {\bfseries DCL\+\_\+\+GAMMA\+\_\+\+MAX}~100
+\begin{DoxyCompactList}\small\item\em Sets an upper bound on allowable controller gain, and therefore fixes the minimum linear region semi-\/width. \end{DoxyCompactList}\item 
+\Hypertarget{group__DCL__API__NLPID_ga154a4393767500cccf117173ef4c9f5a}\label{group__DCL__API__NLPID_ga154a4393767500cccf117173ef4c9f5a} 
+\#define {\bfseries NLPID\+\_\+\+SPS\+\_\+\+DEFAULTS}~    \{1.\+0f, 0.\+0f, 0.\+0f, 1.\+0f, 1.\+0f, 1.\+0f, 0.\+1f, 0.\+1f, 0.\+1f, 1.\+0f, 1.\+0f, 1.\+0f, 1.\+0f, 0.\+0f, 1.\+0f, -\/1.\+0f\}
+\begin{DoxyCompactList}\small\item\em Defines default values to initialize the \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} structure. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__DCL__API__NLPID_ga1f8b84a855f9b3b995d56fa3b5b7c862}{NLPID\+\_\+\+DEFAULTS}}
+\begin{DoxyCompactList}\small\item\em Defines default values to initialize the \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} structure. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__DCL__API__NLPID_gab51d62158ea068e33055ab7351a1ca93}{NLPID\+\_\+\+INT\+\_\+\+DEFAULTS}}
+\begin{DoxyCompactList}\small\item\em Macro for internal default values to initialize \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} Example\+: \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} nlpid\+\_\+ctrl = \{ .Kp = 1.\+0f, .Ki = 0.\+0f, ... .Umin = -\/1.\+0f, NLPID\+\_\+\+INT\+\_\+\+DEFAULTS \};. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}\label{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c} 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+struct \{\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries Kp}\\
+\>\>{\em Linear proportional gain. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries Ki}\\
+\>\>{\em Linear integral gain. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries Kd}\\
+\>\>{\em Linear derivative gain. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries alpha\_p}\\
+\>\>{\em P path non-\/linear exponent, default is 1. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries alpha\_i}\\
+\>\>{\em I path non-\/linear exponent, default is 1. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries alpha\_d}\\
+\>\>{\em D path non-\/linear exponent, default is 1. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries delta\_p}\\
+\>\>{\em P path linearized range, default is 0.1. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries delta\_i}\\
+\>\>{\em I path linearized range, default is 0.1. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries delta\_d}\\
+\>\>{\em D path linearized range, default is 0.1. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries gamma\_p}\\
+\>\>{\em P path gain limit, default is 1. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries gamma\_i}\\
+\>\>{\em I path gain limit, default is 1. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries gamma\_d}\\
+\>\>{\em D path gain limit, default is 1. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries c1}\\
+\>\>{\em D path low-\/pass filter coefficient 1, default is 1. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries c2}\\
+\>\>{\em D path low-\/pass filter coefficient 2, default is 0. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries Umax}\\
+\>\>{\em Upper saturation limit. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries Umin}\\
+\>\>{\em Lower saturation limit. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries d2}\\
+\>\>{\em D path low-\/pass filter storage (Kd \texorpdfstring{$\ast$}{*} c1) }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries d3}\\
+\>\>{\em D path low-\/pass filter storage (c2) }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries i7}\\
+\>\>{\em I path feedback storage. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries i16}\\
+\>\>{\em Saturation multiplier, ranges between 1\texorpdfstring{$\ast$}{*}lk \texorpdfstring{$\sim$}{\string~} 0, where 0 means fully saturated. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries i18}\\
+\>\>{\em No longer needed. }\\
+\>\mbox{\hyperlink{structDCL__NLPID__SPS}{DCL\_NLPID\_SPS}} \texorpdfstring{$\ast$}{*} {\bfseries sps}\\
+\>\>{\em updates controller parameter }\\
+\>\mbox{\hyperlink{structDCL__CSS}{DCL\_CSS}} \texorpdfstring{$\ast$}{*} {\bfseries css}\\
+\>\>{\em configuration \& debugging }\\
+\} {\bfseries DCL\_NLPID}\\
+
+\end{tabbing}\begin{DoxyCompactList}\small\item\em Defines the active \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} controller structure. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__NLPID_gabd8a5cebd2444c0ef740be43273c75bb}{DCL\+\_\+reset\+NLPID}} (\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}pid)
+\begin{DoxyCompactList}\small\item\em Resets NLPID internal storage data with interrupt protection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__NLPID_ga10c9a5f01b1232d140c230ecc6501533}{DCL\+\_\+force\+Update\+NLPID}} (\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}pid)
+\begin{DoxyCompactList}\small\item\em Loads NLPID tuning parameter from its SPS parameter without interrupt protection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__NLPID_ga05d0c7d93cc52dc71fe42d61c05945d3}{DCL\+\_\+update\+NLPIDNo\+Check}} (\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}pid)
+\begin{DoxyCompactList}\small\item\em Loads PID tuning parameter from its SPS parameter with interrupt protection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} bool \mbox{\hyperlink{group__DCL__API__NLPID_ga922db1fdec6e3de4dbd495631a39cab2}{DCL\+\_\+update\+NLPID}} (\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}pid)
+\begin{DoxyCompactList}\small\item\em A conditional update based on the update flag. If the update status is set, the function will update NLPID parameter from its SPS parameter and clear the status flag on completion. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__NLPID_ga86f19422b3f0d52dc1b5a1fb7d640aff}{DCL\+\_\+set\+NLPIDfilter\+BW}} (\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}pid, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} fc)
+\begin{DoxyCompactList}\small\item\em Loads the shadow derivative LP filter coefficients. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__NLPID_ga175b2675062b8d26ac722a44e5ddb482}{DCL\+\_\+set\+Active\+NLPIDfilter\+BW}} (\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}pid, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} fc, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} T)
+\begin{DoxyCompactList}\small\item\em Loads the NLPID derivative path filter active coefficients. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} \mbox{\hyperlink{group__DCL__API__NLPID_ga70fbbca9d4b70617dfd6b8e450561e0a}{DCL\+\_\+get\+NLPIDfilter\+BW}} (\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}pid)
+\begin{DoxyCompactList}\small\item\em Returns the derivative LP filter bandwidth in Hz. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} \mbox{\hyperlink{group__DCL__API__NLPID_ga5b51622b802cae2b3b6da1f5a901ce6f}{DCL\+\_\+get\+NLPIDgamma}} (\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} alpha, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} delta)
+\begin{DoxyCompactList}\small\item\em Returns the linearized region gain for specified (alpha,delta) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} \mbox{\hyperlink{group__DCL__API__NLPID_ga43e73a13e41ac5ef0bdedbab5821e3dd}{DCL\+\_\+get\+NLPIDdelta}} (\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} alpha, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} gamma)
+\begin{DoxyCompactList}\small\item\em Returns the semi-\/width of the linear gain region for specified (alpha,gamma) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__NLPID_ga96e26e760c4b58ae02de94fa8742b64e}{DCL\+\_\+set\+NLPIDgamma}} (\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}pid)
+\begin{DoxyCompactList}\small\item\em Computes the linearized gains for each path Note\+: active coefficients not update \doxylink{group__DCL__API__NLPID_ga922db1fdec6e3de4dbd495631a39cab2}{DCL\+\_\+update\+NLPID()} called. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__NLPID_gaab796b7de66def264719c8437c0d2e60}{DCL\+\_\+set\+Active\+NLPIDgamma}} (\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}pid)
+\begin{DoxyCompactList}\small\item\em Computes the linearized gains for each path and loads the parameters in the active NLPID structure. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga9423e77e1f4d74a5bf8a317ad62eaa6a}{\+\_\+\+DCL\+\_\+\+CRIT\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} \mbox{\hyperlink{group__DCL__API__NLPID_gab2bd6f1df516a41227f154b449d7c83e}{DCL\+\_\+run\+NLPIDParallel}} (\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}pid, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} rk, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} yk, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} lk)
+\begin{DoxyCompactList}\small\item\em Executes a parallel form non-\/linear PID controller. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga9423e77e1f4d74a5bf8a317ad62eaa6a}{\+\_\+\+DCL\+\_\+\+CRIT\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} \mbox{\hyperlink{group__DCL__API__NLPID_ga872356a00777dba7878a9d6970ce6a92}{DCL\+\_\+run\+NLPIDSeries}} (\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}pid, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} rk, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} yk, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} lk)
+\begin{DoxyCompactList}\small\item\em Executes a series form non-\/linear PID controller. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga9423e77e1f4d74a5bf8a317ad62eaa6a}{\+\_\+\+DCL\+\_\+\+CRIT\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} \mbox{\hyperlink{group__DCL__API__NLPID_ga6f4359618c521b1e167068edc5fd9a8a}{DCL\+\_\+run\+NLF}} (\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} x, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} alpha, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} delta)
+\begin{DoxyCompactList}\small\item\em Executes a basic non-\/linear control function. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Contains 32-\/bit non-\/linear PID controller with its related structures and functions 
+
+\doxysubsubsection{Macro Definition Documentation}
+\Hypertarget{group__DCL__API__NLPID_ga1f8b84a855f9b3b995d56fa3b5b7c862}\index{DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}!NLPID\_DEFAULTS@{NLPID\_DEFAULTS}}
+\index{NLPID\_DEFAULTS@{NLPID\_DEFAULTS}!DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{NLPID\_DEFAULTS}{NLPID\_DEFAULTS}}
+{\footnotesize\ttfamily \label{group__DCL__API__NLPID_ga1f8b84a855f9b3b995d56fa3b5b7c862} 
+\#define NLPID\+\_\+\+DEFAULTS}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \{1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 0.1f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 0.1f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 0.1f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ -\/1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \&(\mbox{\hyperlink{structDCL__NLPID__SPS}{DCL\_NLPID\_SPS}})\mbox{\hyperlink{group__DCL__API__NLPID_ga154a4393767500cccf117173ef4c9f5a}{NLPID\_SPS\_DEFAULTS}},\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \&(\mbox{\hyperlink{structDCL__CSS}{DCL\_CSS}})\mbox{\hyperlink{group__DCL__API__CSS_ga8cc8e449a418e8de122e088efce42306}{DCL\_CSS\_DEFAULTS}}\}}
+
+\end{DoxyCode}
+
+
+Defines default values to initialize the \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} structure. 
+
+\Hypertarget{group__DCL__API__NLPID_gab51d62158ea068e33055ab7351a1ca93}\index{DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}!NLPID\_INT\_DEFAULTS@{NLPID\_INT\_DEFAULTS}}
+\index{NLPID\_INT\_DEFAULTS@{NLPID\_INT\_DEFAULTS}!DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{NLPID\_INT\_DEFAULTS}{NLPID\_INT\_DEFAULTS}}
+{\footnotesize\ttfamily \label{group__DCL__API__NLPID_gab51d62158ea068e33055ab7351a1ca93} 
+\#define NLPID\+\_\+\+INT\+\_\+\+DEFAULTS}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ .d2\ =\ 0.0f,\ .d3\ =\ 0.0f,\ .i7\ =\ 0.0f,\ .i16\ =\ 1.0f,\ i18\ =\ 0.0f,\ .sps\ =\ \&(\mbox{\hyperlink{structDCL__PID__SPS}{DCL\_PID\_SPS}})\mbox{\hyperlink{group__DCL__API__PID_ga3d233feff1f5f69c3749e8d5afc75d52}{PID\_SPS\_DEFAULTS}},\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ .css\ =\ \&(\mbox{\hyperlink{structDCL__CSS}{DCL\_CSS}})\mbox{\hyperlink{group__DCL__API__CSS_ga8cc8e449a418e8de122e088efce42306}{DCL\_CSS\_DEFAULTS}}}
+
+\end{DoxyCode}
+
+
+Macro for internal default values to initialize \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} Example\+: \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} nlpid\+\_\+ctrl = \{ .Kp = 1.\+0f, .Ki = 0.\+0f, ... .Umin = -\/1.\+0f, NLPID\+\_\+\+INT\+\_\+\+DEFAULTS \};. 
+
+
+
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__DCL__API__NLPID_ga10c9a5f01b1232d140c230ecc6501533}\index{DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}!DCL\_forceUpdateNLPID@{DCL\_forceUpdateNLPID}}
+\index{DCL\_forceUpdateNLPID@{DCL\_forceUpdateNLPID}!DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_forceUpdateNLPID()}{DCL\_forceUpdateNLPID()}}
+{\footnotesize\ttfamily \label{group__DCL__API__NLPID_ga10c9a5f01b1232d140c230ecc6501533} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+force\+Update\+NLPID (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}}]{pid}{}\end{DoxyParamCaption})}
+
+
+
+Loads NLPID tuning parameter from its SPS parameter without interrupt protection. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the active \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} controller structure \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__NLPID_ga43e73a13e41ac5ef0bdedbab5821e3dd}\index{DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}!DCL\_getNLPIDdelta@{DCL\_getNLPIDdelta}}
+\index{DCL\_getNLPIDdelta@{DCL\_getNLPIDdelta}!DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_getNLPIDdelta()}{DCL\_getNLPIDdelta()}}
+{\footnotesize\ttfamily \label{group__DCL__API__NLPID_ga43e73a13e41ac5ef0bdedbab5821e3dd} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} DCL\+\_\+get\+NLPIDdelta (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{alpha}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{gamma}{}\end{DoxyParamCaption})}
+
+
+
+Returns the semi-\/width of the linear gain region for specified (alpha,gamma) 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em alpha} & The non-\/linear gain \\
+\hline
+\mbox{\texttt{ in}}  & {\em gamma} & The linear region gain \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The linear region semi-\/width 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__NLPID_ga70fbbca9d4b70617dfd6b8e450561e0a}\index{DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}!DCL\_getNLPIDfilterBW@{DCL\_getNLPIDfilterBW}}
+\index{DCL\_getNLPIDfilterBW@{DCL\_getNLPIDfilterBW}!DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_getNLPIDfilterBW()}{DCL\_getNLPIDfilterBW()}}
+{\footnotesize\ttfamily \label{group__DCL__API__NLPID_ga70fbbca9d4b70617dfd6b8e450561e0a} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} DCL\+\_\+get\+NLPIDfilter\+BW (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}}]{pid}{}\end{DoxyParamCaption})}
+
+
+
+Returns the derivative LP filter bandwidth in Hz. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} structure \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The filter bandwidth in Hz 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__NLPID_ga5b51622b802cae2b3b6da1f5a901ce6f}\index{DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}!DCL\_getNLPIDgamma@{DCL\_getNLPIDgamma}}
+\index{DCL\_getNLPIDgamma@{DCL\_getNLPIDgamma}!DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_getNLPIDgamma()}{DCL\_getNLPIDgamma()}}
+{\footnotesize\ttfamily \label{group__DCL__API__NLPID_ga5b51622b802cae2b3b6da1f5a901ce6f} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} DCL\+\_\+get\+NLPIDgamma (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{alpha}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{delta}{}\end{DoxyParamCaption})}
+
+
+
+Returns the linearized region gain for specified (alpha,delta) 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em alpha} & The non-\/linear gain \\
+\hline
+\mbox{\texttt{ in}}  & {\em delta} & The linear region semi-\/width \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The linear region gain (gamma) 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__NLPID_gabd8a5cebd2444c0ef740be43273c75bb}\index{DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}!DCL\_resetNLPID@{DCL\_resetNLPID}}
+\index{DCL\_resetNLPID@{DCL\_resetNLPID}!DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_resetNLPID()}{DCL\_resetNLPID()}}
+{\footnotesize\ttfamily \label{group__DCL__API__NLPID_gabd8a5cebd2444c0ef740be43273c75bb} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+reset\+NLPID (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}}]{pid}{}\end{DoxyParamCaption})}
+
+
+
+Resets NLPID internal storage data with interrupt protection. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} structure \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__NLPID_ga6f4359618c521b1e167068edc5fd9a8a}\index{DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}!DCL\_runNLF@{DCL\_runNLF}}
+\index{DCL\_runNLF@{DCL\_runNLF}!DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_runNLF()}{DCL\_runNLF()}}
+{\footnotesize\ttfamily \label{group__DCL__API__NLPID_ga6f4359618c521b1e167068edc5fd9a8a} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga9423e77e1f4d74a5bf8a317ad62eaa6a}{\+\_\+\+DCL\+\_\+\+CRIT\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} DCL\+\_\+run\+NLF (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{x}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{alpha}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{delta}{}\end{DoxyParamCaption})}
+
+
+
+Executes a basic non-\/linear control function. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em x} & The input variable \\
+\hline
+\mbox{\texttt{ in}}  & {\em alpha} & The non-\/linear exponent \\
+\hline
+\mbox{\texttt{ in}}  & {\em delta} & The linear region semi-\/width \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The non-\/linear output 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__NLPID_gab2bd6f1df516a41227f154b449d7c83e}\index{DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}!DCL\_runNLPIDParallel@{DCL\_runNLPIDParallel}}
+\index{DCL\_runNLPIDParallel@{DCL\_runNLPIDParallel}!DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_runNLPIDParallel()}{DCL\_runNLPIDParallel()}}
+{\footnotesize\ttfamily \label{group__DCL__API__NLPID_gab2bd6f1df516a41227f154b449d7c83e} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga9423e77e1f4d74a5bf8a317ad62eaa6a}{\+\_\+\+DCL\+\_\+\+CRIT\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} DCL\+\_\+run\+NLPIDParallel (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}}]{pid}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{rk}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{yk}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{lk}{}\end{DoxyParamCaption})}
+
+
+
+Executes a parallel form non-\/linear PID controller. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} structure \\
+\hline
+\mbox{\texttt{ in}}  & {\em rk} & The controller set-\/point reference \\
+\hline
+\mbox{\texttt{ in}}  & {\em yk} & The measured feedback value \\
+\hline
+\mbox{\texttt{ in}}  & {\em lk} & External output clamp flag \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The control effort 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__NLPID_ga872356a00777dba7878a9d6970ce6a92}\index{DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}!DCL\_runNLPIDSeries@{DCL\_runNLPIDSeries}}
+\index{DCL\_runNLPIDSeries@{DCL\_runNLPIDSeries}!DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_runNLPIDSeries()}{DCL\_runNLPIDSeries()}}
+{\footnotesize\ttfamily \label{group__DCL__API__NLPID_ga872356a00777dba7878a9d6970ce6a92} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga9423e77e1f4d74a5bf8a317ad62eaa6a}{\+\_\+\+DCL\+\_\+\+CRIT\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} DCL\+\_\+run\+NLPIDSeries (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}}]{pid}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{rk}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{yk}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{lk}{}\end{DoxyParamCaption})}
+
+
+
+Executes a series form non-\/linear PID controller. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} structure \\
+\hline
+\mbox{\texttt{ in}}  & {\em rk} & The controller set-\/point reference \\
+\hline
+\mbox{\texttt{ in}}  & {\em yk} & The measured feedback value \\
+\hline
+\mbox{\texttt{ in}}  & {\em lk} & External output clamp flag \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The control effort 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__NLPID_ga175b2675062b8d26ac722a44e5ddb482}\index{DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}!DCL\_setActiveNLPIDfilterBW@{DCL\_setActiveNLPIDfilterBW}}
+\index{DCL\_setActiveNLPIDfilterBW@{DCL\_setActiveNLPIDfilterBW}!DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_setActiveNLPIDfilterBW()}{DCL\_setActiveNLPIDfilterBW()}}
+{\footnotesize\ttfamily \label{group__DCL__API__NLPID_ga175b2675062b8d26ac722a44e5ddb482} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+set\+Active\+NLPIDfilter\+BW (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}}]{pid}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{fc}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{T}{}\end{DoxyParamCaption})}
+
+
+
+Loads the NLPID derivative path filter active coefficients. 
+
+\begin{DoxyNote}{Note}
+Note\+: new coefficients take effect immediately. SPS \& CSS contents are unaffected.
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} structure \\
+\hline
+\mbox{\texttt{ in}}  & {\em fc} & The desired filter bandwidth in Hz \\
+\hline
+\mbox{\texttt{ in}}  & {\em T} & The controller update rate in seconds \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__NLPID_gaab796b7de66def264719c8437c0d2e60}\index{DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}!DCL\_setActiveNLPIDgamma@{DCL\_setActiveNLPIDgamma}}
+\index{DCL\_setActiveNLPIDgamma@{DCL\_setActiveNLPIDgamma}!DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_setActiveNLPIDgamma()}{DCL\_setActiveNLPIDgamma()}}
+{\footnotesize\ttfamily \label{group__DCL__API__NLPID_gaab796b7de66def264719c8437c0d2e60} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+set\+Active\+NLPIDgamma (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}}]{pid}{}\end{DoxyParamCaption})}
+
+
+
+Computes the linearized gains for each path and loads the parameters in the active NLPID structure. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} structure \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__NLPID_ga86f19422b3f0d52dc1b5a1fb7d640aff}\index{DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}!DCL\_setNLPIDfilterBW@{DCL\_setNLPIDfilterBW}}
+\index{DCL\_setNLPIDfilterBW@{DCL\_setNLPIDfilterBW}!DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_setNLPIDfilterBW()}{DCL\_setNLPIDfilterBW()}}
+{\footnotesize\ttfamily \label{group__DCL__API__NLPID_ga86f19422b3f0d52dc1b5a1fb7d640aff} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+set\+NLPIDfilter\+BW (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}}]{pid}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{fc}{}\end{DoxyParamCaption})}
+
+
+
+Loads the shadow derivative LP filter coefficients. 
+
+\begin{DoxyNote}{Note}
+Note\+: active coefficients unchanged \doxylink{group__DCL__API__NLPID_ga922db1fdec6e3de4dbd495631a39cab2}{DCL\+\_\+update\+NLPID()} called
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} structure \\
+\hline
+\mbox{\texttt{ in}}  & {\em fc} & The desired filter bandwidth in Hz \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__NLPID_ga96e26e760c4b58ae02de94fa8742b64e}\index{DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}!DCL\_setNLPIDgamma@{DCL\_setNLPIDgamma}}
+\index{DCL\_setNLPIDgamma@{DCL\_setNLPIDgamma}!DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_setNLPIDgamma()}{DCL\_setNLPIDgamma()}}
+{\footnotesize\ttfamily \label{group__DCL__API__NLPID_ga96e26e760c4b58ae02de94fa8742b64e} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+set\+NLPIDgamma (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}}]{pid}{}\end{DoxyParamCaption})}
+
+
+
+Computes the linearized gains for each path Note\+: active coefficients not update \doxylink{group__DCL__API__NLPID_ga922db1fdec6e3de4dbd495631a39cab2}{DCL\+\_\+update\+NLPID()} called. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} structure \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__NLPID_ga922db1fdec6e3de4dbd495631a39cab2}\index{DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}!DCL\_updateNLPID@{DCL\_updateNLPID}}
+\index{DCL\_updateNLPID@{DCL\_updateNLPID}!DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_updateNLPID()}{DCL\_updateNLPID()}}
+{\footnotesize\ttfamily \label{group__DCL__API__NLPID_ga922db1fdec6e3de4dbd495631a39cab2} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} bool DCL\+\_\+update\+NLPID (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}}]{pid}{}\end{DoxyParamCaption})}
+
+
+
+A conditional update based on the update flag. If the update status is set, the function will update NLPID parameter from its SPS parameter and clear the status flag on completion. 
+
+\begin{DoxyNote}{Note}
+Note\+: Use \doxylink{group__DCL__API__CSS_ga967fb129e49b997769198570cc430744}{DCL\+\_\+set\+Update\+Status(pid)} to set the update status.
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} structure \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\textquotesingle{}true\textquotesingle{} if an update is applied, otherwise \textquotesingle{}false\textquotesingle{} 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__NLPID_ga05d0c7d93cc52dc71fe42d61c05945d3}\index{DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}!DCL\_updateNLPIDNoCheck@{DCL\_updateNLPIDNoCheck}}
+\index{DCL\_updateNLPIDNoCheck@{DCL\_updateNLPIDNoCheck}!DCL Non-\/Linear PID Controller Functions@{DCL Non-\/Linear PID Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_updateNLPIDNoCheck()}{DCL\_updateNLPIDNoCheck()}}
+{\footnotesize\ttfamily \label{group__DCL__API__NLPID_ga05d0c7d93cc52dc71fe42d61c05945d3} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+update\+NLPIDNo\+Check (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID}} \texorpdfstring{$\ast$}{*}}]{pid}{}\end{DoxyParamCaption})}
+
+
+
+Loads PID tuning parameter from its SPS parameter with interrupt protection. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pid} & Pointer to the \doxylink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\+\_\+\+NLPID} structure \\
+\hline
+\end{DoxyParams}

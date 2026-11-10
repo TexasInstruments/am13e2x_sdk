@@ -1,0 +1,795 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UART HAL API &mdash; AM13E232X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../_static/ti-logo.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="MATHLIB API" href="group__MATHLIB.html" />
+    <link rel="prev" title="SPI HAL API" href="group__SPI__HAL__AM13E232X.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            AM13E232X SDK User Guide v26.02.00
+              <img src="../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__BOARD__COMPONENTS.html">Board Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__COMPILER.html">Compiler specific types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__DCL__API__MODULE.html">Digital Control Library (DCL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__DL__AM13E232X.html">Driverlib (AM13E232X) APIs</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="group__HAL__AM13E232X.html">HAL (AM13E232X) API</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="group__I2C__HAL__AM13E232X.html">I2C HAL API</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__SPI__HAL__AM13E232X.html">SPI HAL API</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">UART HAL API</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#structures">Structures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#types">Types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#functions">Functions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#defines">Defines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#detailed-description">Detailed Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#types-documentation">Types Documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#functions-documentation">Functions Documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#macros-documentation">Macros Documentation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="group__MATHLIB.html">MATHLIB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__UTILS.html">Utils API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_classes.html">Structures</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">AM13E232X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index_groups.html">API Guide</a></li>
+          <li class="breadcrumb-item"><a href="group__HAL__AM13E232X.html">HAL (AM13E232X) API</a></li>
+      <li class="breadcrumb-item active">UART HAL API</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="uart-hal-api">
+<h1>UART HAL API<a class="headerlink" href="#uart-hal-api" title="Link to this heading"></a></h1>
+<p><strong>Module:</strong> <strong><a class="reference internal" href="group__HAL__AM13E232X.html"><span class="std std-doc">HAL (AM13E232X) API</span></a></strong></p>
+<p><a class="reference internal" href="#detailed-description"><span class="xref myst">More…</span></a></p>
+<section id="structures">
+<h2>Structures<a class="headerlink" href="#structures" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>struct</p></td>
+<td><p><strong><a class="reference internal" href="structUart__Hal__TxStatusType.html"><span class="std std-doc">Uart_Hal_TxStatusType</span></a></strong> <br>TX status.</p></td>
+</tr>
+<tr class="row-odd"><td><p>struct</p></td>
+<td><p><strong><a class="reference internal" href="structUart__Hal__RxStatusType.html"><span class="std std-doc">Uart_Hal_RxStatusType</span></a></strong> <br>RX status.</p></td>
+</tr>
+<tr class="row-even"><td><p>struct</p></td>
+<td><p><strong><a class="reference internal" href="structUart__Hal__InitParamsType.html"><span class="std std-doc">Uart_Hal_InitParamsType</span></a></strong> <br>UART HW initialization parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p>struct</p></td>
+<td><p><strong><a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a></strong> <br>UART HW instance structure. Should not be modified by application directly.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="types">
+<h2>Types<a class="headerlink" href="#types" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-uart-hal-paritytype"><span class="std std-ref">Uart_Hal_ParityType</span></a></strong> { UART_HAL_PARITY_NONE = 0U, UART_HAL_PARITY_EVEN = 1U, UART_HAL_PARITY_ODD = 2U, UART_HAL_PARITY_STICK_ONE = 3U, UART_HAL_PARITY_STICK_ZERO = 4U}<br>Parity type.</p></td>
+</tr>
+<tr class="row-odd"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-uart-hal-datasizetype"><span class="std std-ref">Uart_Hal_DataSizeType</span></a></strong> { UART_HAL_DATASIZE_5_BITS = 0U, UART_HAL_DATASIZE_6_BITS = 1U, UART_HAL_DATASIZE_7_BITS = 2U, UART_HAL_DATASIZE_8_BITS = 3U}<br>Size of data bits.</p></td>
+</tr>
+<tr class="row-even"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-uart-hal-stopbitstype"><span class="std std-ref">Uart_Hal_StopBitsType</span></a></strong> { UART_HAL_STOPBITS_ONE = 0U, UART_HAL_STOPBITS_TWO = 1U}<br>Number of stop bits.</p></td>
+</tr>
+<tr class="row-odd"><td><p>enum</p></td>
+<td><p><strong><a class="reference internal" href="#enum-uart-hal-statetype"><span class="std std-ref">Uart_Hal_StateType</span></a></strong> { UART_HAL_STATE_UNCONFIGURED, UART_HAL_STATE_READY, UART_HAL_STATE_TRANSMIT, UART_HAL_STATE_RECEIVE}<br>List of state of the module.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-initparamssetdefault"><span class="std std-ref">Uart_Hal_InitParamsSetDefault</span></a></strong>(<a class="reference internal" href="structUart__Hal__InitParamsType.html"><span class="std std-doc">Uart_Hal_InitParamsType</span></a> * paramsPtr)<br>Initialize params.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-init"><span class="std std-ref">Uart_Hal_Init</span></a></strong>(<a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr, const <a class="reference internal" href="structUart__Hal__InitParamsType.html"><span class="std std-doc">Uart_Hal_InitParamsType</span></a> * paramsPtr)<br>Initialize a UART HW instance.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-txpolling"><span class="std std-ref">Uart_Hal_TxPolling</span></a></strong>(<a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr, const <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a> * bufferPtr, <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a> sizeInBytes)<br>Tx a buffer of data in polling mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-rxpolling"><span class="std std-ref">Uart_Hal_RxPolling</span></a></strong>(<a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr, <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a> * bufferPtr, <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a> sizeInBytes)<br>Rx a buffer of data in polling mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-txinterrupt"><span class="std std-ref">Uart_Hal_TxInterrupt</span></a></strong>(<a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr, const <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a> * bufferPtr, <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a> sizeInBytes)<br>Tx a buffer of data in interrupt mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-rxinterrupt"><span class="std std-ref">Uart_Hal_RxInterrupt</span></a></strong>(<a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr, <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a> * bufferPtr, <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a> sizeInBytes)<br>Rx a buffer of data in interrupt mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-txdma"><span class="std std-ref">Uart_Hal_TxDma</span></a></strong>(<a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr, const <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a> * bufferPtr, <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a> sizeInBytes)<br>Tx a buffer of data in DMA mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-rxdma"><span class="std std-ref">Uart_Hal_RxDma</span></a></strong>(<a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr, <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a> * bufferPtr, <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a> sizeInBytes)<br>Rx a buffer of data in DMA mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-txabortdma"><span class="std std-ref">Uart_Hal_TxAbortDma</span></a></strong>(<a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr)<br>Abort TX operation. Only valid in DMA mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-rxabortdma"><span class="std std-ref">Uart_Hal_RxAbortDma</span></a></strong>(<a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr)<br>Abort RX operation. Only valid in DMA mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-txabort"><span class="std std-ref">Uart_Hal_TxAbort</span></a></strong>(<a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr)<br>Abort TX operation. Only valid in polling and interrupt mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-rxabort"><span class="std std-ref">Uart_Hal_RxAbort</span></a></strong>(<a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr)<br>Abort RX operation. Only valid in polling and interrupt mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-txcontinuepolling"><span class="std std-ref">Uart_Hal_TxContinuePolling</span></a></strong>(<a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr, <a class="reference internal" href="structUart__Hal__TxStatusType.html"><span class="std std-doc">Uart_Hal_TxStatusType</span></a> * statusPtr)<br>Continue TX polling and get transfer status. Only valid in polling mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-rxcontinuepolling"><span class="std std-ref">Uart_Hal_RxContinuePolling</span></a></strong>(<a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr, <a class="reference internal" href="structUart__Hal__RxStatusType.html"><span class="std std-doc">Uart_Hal_RxStatusType</span></a> * statusPtr)<br>Continue RX polling and get transfer status. Only valid in polling mode.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-gettxcurrentstate"><span class="std std-ref">Uart_Hal_GetTxCurrentState</span></a></strong>(const <a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr, <a class="reference internal" href="#enum-uart-hal-statetype"><span class="std std-ref">Uart_Hal_StateType</span></a> * statePtr)<br>Get the current TX state.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-getrxcurrentstate"><span class="std std-ref">Uart_Hal_GetRxCurrentState</span></a></strong>(const <a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr, <a class="reference internal" href="#enum-uart-hal-statetype"><span class="std std-ref">Uart_Hal_StateType</span></a> * statePtr)<br>Get the current RX state.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-getrxstatus"><span class="std std-ref">Uart_Hal_GetRxStatus</span></a></strong>(const <a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr, <a class="reference internal" href="structUart__Hal__RxStatusType.html"><span class="std std-doc">Uart_Hal_RxStatusType</span></a> * statusPtr)<br>Get the current RX transfer status.</p></td>
+</tr>
+<tr class="row-odd"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-txcompletecallback"><span class="std std-ref">Uart_Hal_TxCompleteCallback</span></a></strong>(<a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr, <a class="reference internal" href="structUart__Hal__TxStatusType.html"><span class="std std-doc">Uart_Hal_TxStatusType</span></a> * statusPtr, void * userArgsPtr)<br>Callback that is called when TX completes. Only valid in interrupt or DMA mode.</p></td>
+</tr>
+<tr class="row-even"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-rxcompletecallback"><span class="std std-ref">Uart_Hal_RxCompleteCallback</span></a></strong>(<a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr, <a class="reference internal" href="structUart__Hal__RxStatusType.html"><span class="std std-doc">Uart_Hal_RxStatusType</span></a> * statusPtr, void * userArgsPtr)<br>Callback that is called when RX completes. Only valid in interrupt or DMA mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-clearrxfifo"><span class="std std-ref">Uart_Hal_ClearRxFIFO</span></a></strong>(const <a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr)<br>Clear Rx FIFO.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-deinit"><span class="std std-ref">Uart_Hal_DeInit</span></a></strong>(<a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr)<br>De-initialize a UART HW instance.</p></td>
+</tr>
+<tr class="row-odd"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-interrupthandler"><span class="std std-ref">Uart_Hal_InterruptHandler</span></a></strong>(<a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr)<br>Interrupt handler.</p></td>
+</tr>
+<tr class="row-even"><td><p>void</p></td>
+<td><p><strong><a class="reference internal" href="#function-uart-hal-dmainterrupthandler"><span class="std std-ref">Uart_Hal_DmaInterruptHandler</span></a></strong>(<a class="reference internal" href="structUart__Hal__InstanceType.html"><span class="std std-doc">Uart_Hal_InstanceType</span></a> * instancePtr)<br>DMA interrupt handler.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="defines">
+<h2>Defines<a class="headerlink" href="#defines" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-uart-hal-error-none"><span class="std std-ref">UART_HAL_ERROR_NONE</span></a></strong> <br>No error.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-uart-hal-error-invalid-instance"><span class="std std-ref">UART_HAL_ERROR_INVALID_INSTANCE</span></a></strong> <br>Invalid instance pointer.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-uart-hal-error-invalid-params"><span class="std std-ref">UART_HAL_ERROR_INVALID_PARAMS</span></a></strong> <br>Invalid parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-uart-hal-error-unsupported-feature"><span class="std std-ref">UART_HAL_ERROR_UNSUPPORTED_FEATURE</span></a></strong> <br>Unsupported feature.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-uart-hal-error-hw-busy"><span class="std std-ref">UART_HAL_ERROR_HW_BUSY</span></a></strong> <br>Hardware busy.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-uart-hal-parity-type-count"><span class="std std-ref">UART_HAL_PARITY_TYPE_COUNT</span></a></strong> <br>Number of parity enum values.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-uart-hal-datasize-type-count"><span class="std std-ref">UART_HAL_DATASIZE_TYPE_COUNT</span></a></strong> <br>Number of data size enum values.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-uart-hal-stopbits-type-count"><span class="std std-ref">UART_HAL_STOPBITS_TYPE_COUNT</span></a></strong> <br>Number of stop bits enum values.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="detailed-description">
+<h2>Detailed Description<a class="headerlink" href="#detailed-description" title="Link to this heading"></a></h2>
+<p><strong>Note</strong>: All transfer APIs are non-blocking unless specified otherwise, i.e. they do not wait for the RX/TX operation to complete.</p>
+<p>For a given UART instance, the APIs to use depends on the TX or RX operation mode selected during <a class="reference internal" href="#function-uart-hal-init"><span class="std std-ref">Uart_Hal_Init()</span></a>. Only APIs valid in an operation mode should be used by the application, else behaviour is undefined.</p>
+<p>UART RX/TX APIs can be used in below operation modes</p>
+<ul class="simple">
+<li><p>Polling mode</p>
+<ul>
+<li><p>APIs to use for data transfer <a class="reference internal" href="#function-uart-hal-txpolling"><span class="std std-ref">Uart_Hal_TxPolling()</span></a>, <a class="reference internal" href="#function-uart-hal-rxpolling"><span class="std std-ref">Uart_Hal_RxPolling()</span></a>.</p></li>
+<li><p>APIs to use to cancel or abort a data transfer <a class="reference internal" href="#function-uart-hal-txabort"><span class="std std-ref">Uart_Hal_TxAbort()</span></a>, <a class="reference internal" href="#function-uart-hal-rxabort"><span class="std std-ref">Uart_Hal_RxAbort()</span></a></p></li>
+<li><p>APIs to use to check for transfer completion,</p>
+<ul>
+<li><p><a class="reference internal" href="#function-uart-hal-txcontinuepolling"><span class="std std-ref">Uart_Hal_TxContinuePolling()</span></a> or <a class="reference internal" href="#function-uart-hal-rxcontinuepolling"><span class="std std-ref">Uart_Hal_RxContinuePolling()</span></a> is called in polling mode to wait for completion of the transaction</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#function-uart-hal-interrupthandler"><span class="std std-ref">Uart_Hal_InterruptHandler()</span></a> MUST not be registered to CPU interrupt line</p></li>
+<li><p><a class="reference internal" href="#function-uart-hal-txcompletecallback"><span class="std std-ref">Uart_Hal_TxCompleteCallback()</span></a>, <a class="reference internal" href="#function-uart-hal-rxcompletecallback"><span class="std std-ref">Uart_Hal_RxCompleteCallback()</span></a>, are not called in this mode</p></li>
+</ul>
+</li>
+<li><p>Interrupt mode</p>
+<ul>
+<li><p>APIs to use for data transfer <a class="reference internal" href="#function-uart-hal-txinterrupt"><span class="std std-ref">Uart_Hal_TxInterrupt()</span></a>, <a class="reference internal" href="#function-uart-hal-rxinterrupt"><span class="std std-ref">Uart_Hal_RxInterrupt()</span></a></p></li>
+<li><p>APIs to use to cancel or abort a data transfer <a class="reference internal" href="#function-uart-hal-txabort"><span class="std std-ref">Uart_Hal_TxAbort()</span></a>, <a class="reference internal" href="#function-uart-hal-rxabort"><span class="std std-ref">Uart_Hal_RxAbort()</span></a></p></li>
+<li><p><a class="reference internal" href="#function-uart-hal-interrupthandler"><span class="std std-ref">Uart_Hal_InterruptHandler()</span></a> MUST be registered to CPU interrupt line</p></li>
+<li><p><a class="reference internal" href="#function-uart-hal-txcontinuepolling"><span class="std std-ref">Uart_Hal_TxContinuePolling()</span></a>, <a class="reference internal" href="#function-uart-hal-rxcontinuepolling"><span class="std std-ref">Uart_Hal_RxContinuePolling()</span></a> should NOT be used</p></li>
+<li><p>APIs to use to check for transfer completion,</p>
+<ul>
+<li><p><a class="reference internal" href="#function-uart-hal-txcompletecallback"><span class="std std-ref">Uart_Hal_TxCompleteCallback()</span></a> or <a class="reference internal" href="#function-uart-hal-rxcompletecallback"><span class="std std-ref">Uart_Hal_RxCompleteCallback()</span></a> is called when the transfer completes</p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p>DMA</p>
+<ul>
+<li><p>APIs to use for data transfer <a class="reference internal" href="#function-uart-hal-txdma"><span class="std std-ref">Uart_Hal_TxDma()</span></a>, <a class="reference internal" href="#function-uart-hal-rxdma"><span class="std std-ref">Uart_Hal_RxDma()</span></a></p></li>
+<li><p>APIs to use to cancel or abort a data transfer <a class="reference internal" href="#function-uart-hal-txabortdma"><span class="std std-ref">Uart_Hal_TxAbortDma()</span></a>, <a class="reference internal" href="#function-uart-hal-rxabortdma"><span class="std std-ref">Uart_Hal_RxAbortDma()</span></a></p></li>
+<li><p>APIs to use to check for transfer completion,</p>
+<ul>
+<li><p><a class="reference internal" href="#function-uart-hal-txcompletecallback"><span class="std std-ref">Uart_Hal_TxCompleteCallback()</span></a> or <a class="reference internal" href="#function-uart-hal-rxcompletecallback"><span class="std std-ref">Uart_Hal_RxCompleteCallback()</span></a> is called when the transfer completes</p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#function-uart-hal-interrupthandler"><span class="std std-ref">Uart_Hal_InterruptHandler()</span></a> MUST be registered to CPU interrupt line. In addition DMA interrupt handler MUST also be registered</p></li>
+<li><p><a class="reference internal" href="#function-uart-hal-txcontinuepolling"><span class="std std-ref">Uart_Hal_TxContinuePolling()</span></a>, <a class="reference internal" href="#function-uart-hal-rxcontinuepolling"><span class="std std-ref">Uart_Hal_RxContinuePolling()</span></a> should NOT be used</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="types-documentation">
+<h2>Types Documentation<a class="headerlink" href="#types-documentation" title="Link to this heading"></a></h2>
+<section id="enum-uart-hal-paritytype">
+<h3>enum Uart_Hal_ParityType<a class="headerlink" href="#enum-uart-hal-paritytype" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>UART_HAL_PARITY_NONE</p></td>
+<td><p>0U</p></td>
+<td><p>None Parity</p></td>
+</tr>
+<tr class="row-odd"><td><p>UART_HAL_PARITY_EVEN</p></td>
+<td><p>1U</p></td>
+<td><p>Even Parity</p></td>
+</tr>
+<tr class="row-even"><td><p>UART_HAL_PARITY_ODD</p></td>
+<td><p>2U</p></td>
+<td><p>Odd Parity</p></td>
+</tr>
+<tr class="row-odd"><td><p>UART_HAL_PARITY_STICK_ONE</p></td>
+<td><p>3U</p></td>
+<td><p>Sticky One Parity</p></td>
+</tr>
+<tr class="row-even"><td><p>UART_HAL_PARITY_STICK_ZERO</p></td>
+<td><p>4U</p></td>
+<td><p>Sticky Zero Parity</p></td>
+</tr>
+</tbody>
+</table>
+<p>Parity type.</p>
+</section>
+<section id="enum-uart-hal-datasizetype">
+<h3>enum Uart_Hal_DataSizeType<a class="headerlink" href="#enum-uart-hal-datasizetype" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>UART_HAL_DATASIZE_5_BITS</p></td>
+<td><p>0U</p></td>
+<td><p>5 Data Bits</p></td>
+</tr>
+<tr class="row-odd"><td><p>UART_HAL_DATASIZE_6_BITS</p></td>
+<td><p>1U</p></td>
+<td><p>6 Data Bits</p></td>
+</tr>
+<tr class="row-even"><td><p>UART_HAL_DATASIZE_7_BITS</p></td>
+<td><p>2U</p></td>
+<td><p>7 Data Bits</p></td>
+</tr>
+<tr class="row-odd"><td><p>UART_HAL_DATASIZE_8_BITS</p></td>
+<td><p>3U</p></td>
+<td><p>8 Data Bits</p></td>
+</tr>
+</tbody>
+</table>
+<p>Size of data bits.</p>
+</section>
+<section id="enum-uart-hal-stopbitstype">
+<h3>enum Uart_Hal_StopBitsType<a class="headerlink" href="#enum-uart-hal-stopbitstype" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>UART_HAL_STOPBITS_ONE</p></td>
+<td><p>0U</p></td>
+<td><p>1 Stop Bits</p></td>
+</tr>
+<tr class="row-odd"><td><p>UART_HAL_STOPBITS_TWO</p></td>
+<td><p>1U</p></td>
+<td><p>2 Stop Bits</p></td>
+</tr>
+</tbody>
+</table>
+<p>Number of stop bits.</p>
+</section>
+<section id="enum-uart-hal-statetype">
+<h3>enum Uart_Hal_StateType<a class="headerlink" href="#enum-uart-hal-statetype" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enumerator</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>UART_HAL_STATE_UNCONFIGURED</p></td>
+<td><p></p></td>
+<td><p>UART Module is unconfigured</p></td>
+</tr>
+<tr class="row-odd"><td><p>UART_HAL_STATE_READY</p></td>
+<td><p></p></td>
+<td><p>UART Module is initialized and ready for use</p></td>
+</tr>
+<tr class="row-even"><td><p>UART_HAL_STATE_TRANSMIT</p></td>
+<td><p></p></td>
+<td><p>UART Module is transmitting out the data</p></td>
+</tr>
+<tr class="row-odd"><td><p>UART_HAL_STATE_RECEIVE</p></td>
+<td><p></p></td>
+<td><p>UART Module is receiving data</p></td>
+</tr>
+</tbody>
+</table>
+<p>List of state of the module.</p>
+</section>
+</section>
+<section id="functions-documentation">
+<h2>Functions Documentation<a class="headerlink" href="#functions-documentation" title="Link to this heading"></a></h2>
+<section id="function-uart-hal-initparamssetdefault">
+<h3>function Uart_Hal_InitParamsSetDefault<a class="headerlink" href="#function-uart-hal-initparamssetdefault" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_InitParamsSetDefault</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InitParamsType</span> <span class="o">*</span> <span class="n">paramsPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Initialize params.</p>
+</section>
+<section id="function-uart-hal-init">
+<h3>function Uart_Hal_Init<a class="headerlink" href="#function-uart-hal-init" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_Init</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span><span class="p">,</span>
+    <span class="n">const</span> <span class="n">Uart_Hal_InitParamsType</span> <span class="o">*</span> <span class="n">paramsPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Initialize a UART HW instance.</p>
+</section>
+<section id="function-uart-hal-txpolling">
+<h3>function Uart_Hal_TxPolling<a class="headerlink" href="#function-uart-hal-txpolling" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_TxPolling</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span><span class="p">,</span>
+    <span class="n">const</span> <span class="n">uint8</span> <span class="o">*</span> <span class="n">bufferPtr</span><span class="p">,</span>
+    <span class="n">uint32</span> <span class="n">sizeInBytes</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Tx a buffer of data in polling mode.</p>
+</section>
+<section id="function-uart-hal-rxpolling">
+<h3>function Uart_Hal_RxPolling<a class="headerlink" href="#function-uart-hal-rxpolling" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_RxPolling</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span><span class="p">,</span>
+    <span class="n">uint8</span> <span class="o">*</span> <span class="n">bufferPtr</span><span class="p">,</span>
+    <span class="n">uint32</span> <span class="n">sizeInBytes</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Rx a buffer of data in polling mode.</p>
+</section>
+<section id="function-uart-hal-txinterrupt">
+<h3>function Uart_Hal_TxInterrupt<a class="headerlink" href="#function-uart-hal-txinterrupt" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_TxInterrupt</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span><span class="p">,</span>
+    <span class="n">const</span> <span class="n">uint8</span> <span class="o">*</span> <span class="n">bufferPtr</span><span class="p">,</span>
+    <span class="n">uint32</span> <span class="n">sizeInBytes</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Tx a buffer of data in interrupt mode.</p>
+</section>
+<section id="function-uart-hal-rxinterrupt">
+<h3>function Uart_Hal_RxInterrupt<a class="headerlink" href="#function-uart-hal-rxinterrupt" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_RxInterrupt</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span><span class="p">,</span>
+    <span class="n">uint8</span> <span class="o">*</span> <span class="n">bufferPtr</span><span class="p">,</span>
+    <span class="n">uint32</span> <span class="n">sizeInBytes</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Rx a buffer of data in interrupt mode.</p>
+</section>
+<section id="function-uart-hal-txdma">
+<h3>function Uart_Hal_TxDma<a class="headerlink" href="#function-uart-hal-txdma" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_TxDma</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span><span class="p">,</span>
+    <span class="n">const</span> <span class="n">uint8</span> <span class="o">*</span> <span class="n">bufferPtr</span><span class="p">,</span>
+    <span class="n">uint32</span> <span class="n">sizeInBytes</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Tx a buffer of data in DMA mode.</p>
+</section>
+<section id="function-uart-hal-rxdma">
+<h3>function Uart_Hal_RxDma<a class="headerlink" href="#function-uart-hal-rxdma" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_RxDma</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span><span class="p">,</span>
+    <span class="n">uint8</span> <span class="o">*</span> <span class="n">bufferPtr</span><span class="p">,</span>
+    <span class="n">uint32</span> <span class="n">sizeInBytes</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Rx a buffer of data in DMA mode.</p>
+</section>
+<section id="function-uart-hal-txabortdma">
+<h3>function Uart_Hal_TxAbortDma<a class="headerlink" href="#function-uart-hal-txabortdma" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_TxAbortDma</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Abort TX operation. Only valid in DMA mode.</p>
+</section>
+<section id="function-uart-hal-rxabortdma">
+<h3>function Uart_Hal_RxAbortDma<a class="headerlink" href="#function-uart-hal-rxabortdma" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_RxAbortDma</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Abort RX operation. Only valid in DMA mode.</p>
+</section>
+<section id="function-uart-hal-txabort">
+<h3>function Uart_Hal_TxAbort<a class="headerlink" href="#function-uart-hal-txabort" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_TxAbort</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Abort TX operation. Only valid in polling and interrupt mode.</p>
+</section>
+<section id="function-uart-hal-rxabort">
+<h3>function Uart_Hal_RxAbort<a class="headerlink" href="#function-uart-hal-rxabort" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_RxAbort</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Abort RX operation. Only valid in polling and interrupt mode.</p>
+</section>
+<section id="function-uart-hal-txcontinuepolling">
+<h3>function Uart_Hal_TxContinuePolling<a class="headerlink" href="#function-uart-hal-txcontinuepolling" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_TxContinuePolling</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span><span class="p">,</span>
+    <span class="n">Uart_Hal_TxStatusType</span> <span class="o">*</span> <span class="n">statusPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Continue TX polling and get transfer status. Only valid in polling mode.</p>
+<p>This function transmits remaining bytes to the FIFO and updates the status.</p>
+<p>If TX state is not UART_HAL_STATE_TRANSMIT, i.e. transmit is not in progress then UART_HAL_ERROR_UNSUPPORTED_FEATURE is returned.</p>
+</section>
+<section id="function-uart-hal-rxcontinuepolling">
+<h3>function Uart_Hal_RxContinuePolling<a class="headerlink" href="#function-uart-hal-rxcontinuepolling" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_RxContinuePolling</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span><span class="p">,</span>
+    <span class="n">Uart_Hal_RxStatusType</span> <span class="o">*</span> <span class="n">statusPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Continue RX polling and get transfer status. Only valid in polling mode.</p>
+<p>This function reads available data from the FIFO into the buffer and updates the status.</p>
+<p>If RX state is not UART_HAL_STATE_RECEIVE, i.e. receive is not in progress then UART_HAL_ERROR_UNSUPPORTED_FEATURE is returned.</p>
+</section>
+<section id="function-uart-hal-gettxcurrentstate">
+<h3>function Uart_Hal_GetTxCurrentState<a class="headerlink" href="#function-uart-hal-gettxcurrentstate" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_GetTxCurrentState</span><span class="p">(</span>
+    <span class="n">const</span> <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span><span class="p">,</span>
+    <span class="n">Uart_Hal_StateType</span> <span class="o">*</span> <span class="n">statePtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Get the current TX state.</p>
+</section>
+<section id="function-uart-hal-getrxcurrentstate">
+<h3>function Uart_Hal_GetRxCurrentState<a class="headerlink" href="#function-uart-hal-getrxcurrentstate" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_GetRxCurrentState</span><span class="p">(</span>
+    <span class="n">const</span> <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span><span class="p">,</span>
+    <span class="n">Uart_Hal_StateType</span> <span class="o">*</span> <span class="n">statePtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Get the current RX state.</p>
+</section>
+<section id="function-uart-hal-getrxstatus">
+<h3>function Uart_Hal_GetRxStatus<a class="headerlink" href="#function-uart-hal-getrxstatus" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_GetRxStatus</span><span class="p">(</span>
+    <span class="n">const</span> <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span><span class="p">,</span>
+    <span class="n">Uart_Hal_RxStatusType</span> <span class="o">*</span> <span class="n">statusPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Get the current RX transfer status.</p>
+</section>
+<section id="function-uart-hal-txcompletecallback">
+<h3>function Uart_Hal_TxCompleteCallback<a class="headerlink" href="#function-uart-hal-txcompletecallback" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">Uart_Hal_TxCompleteCallback</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span><span class="p">,</span>
+    <span class="n">Uart_Hal_TxStatusType</span> <span class="o">*</span> <span class="n">statusPtr</span><span class="p">,</span>
+    <span class="n">void</span> <span class="o">*</span> <span class="n">userArgsPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Callback that is called when TX completes. Only valid in interrupt or DMA mode.</p>
+</section>
+<section id="function-uart-hal-rxcompletecallback">
+<h3>function Uart_Hal_RxCompleteCallback<a class="headerlink" href="#function-uart-hal-rxcompletecallback" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">Uart_Hal_RxCompleteCallback</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span><span class="p">,</span>
+    <span class="n">Uart_Hal_RxStatusType</span> <span class="o">*</span> <span class="n">statusPtr</span><span class="p">,</span>
+    <span class="n">void</span> <span class="o">*</span> <span class="n">userArgsPtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Callback that is called when RX completes. Only valid in interrupt or DMA mode.</p>
+</section>
+<section id="function-uart-hal-clearrxfifo">
+<h3>function Uart_Hal_ClearRxFIFO<a class="headerlink" href="#function-uart-hal-clearrxfifo" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_ClearRxFIFO</span><span class="p">(</span>
+    <span class="n">const</span> <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Clear Rx FIFO.</p>
+</section>
+<section id="function-uart-hal-deinit">
+<h3>function Uart_Hal_DeInit<a class="headerlink" href="#function-uart-hal-deinit" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Uart_Hal_DeInit</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>De-initialize a UART HW instance.</p>
+<p>Disable the HW and any enabled interrupts at the UART HW. Interrupts at CPU should be disabled by the application before calling this API.</p>
+</section>
+<section id="function-uart-hal-interrupthandler">
+<h3>function Uart_Hal_InterruptHandler<a class="headerlink" href="#function-uart-hal-interrupthandler" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">Uart_Hal_InterruptHandler</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Interrupt handler.</p>
+<p>After <a class="reference internal" href="#function-uart-hal-init"><span class="std std-ref">Uart_Hal_Init()</span></a>, a function should be registered in NVIC which would then call this function. Do not register this function directly in NVIC. When polling is enabled as part of <a class="reference internal" href="#function-uart-hal-init"><span class="std std-ref">Uart_Hal_Init()</span></a>, the interrupt handler should not be registered.</p>
+<p>The interrupt handler will call one of below callbacks, depending on the conditions detected within the interrupt handler. The interrupt handler will also clear status and interrupt bits as needed for correct operation.</p>
+<p>In each of the callbacks, user arguments passed during initialization are passed back to the user.</p>
+<p>The callbacks need to be implemented by the application else there will be a linker error.</p>
+<p>The supported callbacks are,</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#function-uart-hal-txcompletecallback"><span class="std std-ref">Uart_Hal_TxCompleteCallback()</span></a></p></li>
+<li><p><a class="reference internal" href="#function-uart-hal-rxcompletecallback"><span class="std std-ref">Uart_Hal_RxCompleteCallback()</span></a></p></li>
+</ul>
+</section>
+<section id="function-uart-hal-dmainterrupthandler">
+<h3>function Uart_Hal_DmaInterruptHandler<a class="headerlink" href="#function-uart-hal-dmainterrupthandler" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">void</span> <span class="n">Uart_Hal_DmaInterruptHandler</span><span class="p">(</span>
+    <span class="n">Uart_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>DMA interrupt handler.</p>
+<p>After <a class="reference internal" href="#function-uart-hal-init"><span class="std std-ref">Uart_Hal_Init()</span></a>, a function should be registered in the DMA interrupt line in NVIC which would then call this function. Do not register this function directly in NVIC for the UART interrupt. This handler is specifically for DMA events related to UART.</p>
+<p>The handler will check the DMA status and call the appropriate UART HAL callback (Tx or Rx complete) if the DMA transfer was for UART data and has completed or encountered an error. The user arguments passed during <a class="reference internal" href="#function-uart-hal-init"><span class="std std-ref">Uart_Hal_Init()</span></a> are passed back to the user in the callback.</p>
+</section>
+</section>
+<section id="macros-documentation">
+<h2>Macros Documentation<a class="headerlink" href="#macros-documentation" title="Link to this heading"></a></h2>
+<section id="define-uart-hal-error-none">
+<h3>define UART_HAL_ERROR_NONE<a class="headerlink" href="#define-uart-hal-error-none" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define UART_HAL_ERROR_NONE (0)</span>
+</pre></div>
+</div>
+<p>No error.</p>
+</section>
+<section id="define-uart-hal-error-invalid-instance">
+<h3>define UART_HAL_ERROR_INVALID_INSTANCE<a class="headerlink" href="#define-uart-hal-error-invalid-instance" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define UART_HAL_ERROR_INVALID_INSTANCE (1)</span>
+</pre></div>
+</div>
+<p>Invalid instance pointer.</p>
+</section>
+<section id="define-uart-hal-error-invalid-params">
+<h3>define UART_HAL_ERROR_INVALID_PARAMS<a class="headerlink" href="#define-uart-hal-error-invalid-params" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define UART_HAL_ERROR_INVALID_PARAMS (2)</span>
+</pre></div>
+</div>
+<p>Invalid parameters.</p>
+</section>
+<section id="define-uart-hal-error-unsupported-feature">
+<h3>define UART_HAL_ERROR_UNSUPPORTED_FEATURE<a class="headerlink" href="#define-uart-hal-error-unsupported-feature" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define UART_HAL_ERROR_UNSUPPORTED_FEATURE (3)</span>
+</pre></div>
+</div>
+<p>Unsupported feature.</p>
+</section>
+<section id="define-uart-hal-error-hw-busy">
+<h3>define UART_HAL_ERROR_HW_BUSY<a class="headerlink" href="#define-uart-hal-error-hw-busy" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define UART_HAL_ERROR_HW_BUSY (4)</span>
+</pre></div>
+</div>
+<p>Hardware busy.</p>
+</section>
+<section id="define-uart-hal-parity-type-count">
+<h3>define UART_HAL_PARITY_TYPE_COUNT<a class="headerlink" href="#define-uart-hal-parity-type-count" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define UART_HAL_PARITY_TYPE_COUNT ((uint32)UART_HAL_PARITY_STICK_ZERO + 1U)</span>
+</pre></div>
+</div>
+<p>Number of parity enum values.</p>
+</section>
+<section id="define-uart-hal-datasize-type-count">
+<h3>define UART_HAL_DATASIZE_TYPE_COUNT<a class="headerlink" href="#define-uart-hal-datasize-type-count" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define UART_HAL_DATASIZE_TYPE_COUNT ((uint32)UART_HAL_DATASIZE_8_BITS + 1U)</span>
+</pre></div>
+</div>
+<p>Number of data size enum values.</p>
+</section>
+<section id="define-uart-hal-stopbits-type-count">
+<h3>define UART_HAL_STOPBITS_TYPE_COUNT<a class="headerlink" href="#define-uart-hal-stopbits-type-count" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define UART_HAL_STOPBITS_TYPE_COUNT ((uint32)UART_HAL_STOPBITS_TWO + 1U)</span>
+</pre></div>
+</div>
+<p>Number of stop bits enum values.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="group__SPI__HAL__AM13E232X.html" class="btn btn-neutral float-left" title="SPI HAL API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="group__MATHLIB.html" class="btn btn-neutral float-right" title="MATHLIB API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

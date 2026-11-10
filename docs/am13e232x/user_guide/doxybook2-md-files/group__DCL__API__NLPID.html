@@ -1,0 +1,585 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DCL Non-Linear PID Controller Functions &mdash; AM13E232X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../_static/ti-logo.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="DCL PID Controller Functions" href="group__DCL__API__PID.html" />
+    <link rel="prev" title="DCL PI2 (double integrator) Controller Functions" href="group__DCL__API__PI2.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            AM13E232X SDK User Guide v26.02.00
+              <img src="../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__BOARD__COMPONENTS.html">Board Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__COMPILER.html">Compiler specific types</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="group__DCL__API__MODULE.html">Digital Control Library (DCL)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__CLAMP.html">DCL Clamp Functions for Saturation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__CSS.html">DCL Common Support Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__MACRO.html">DCL Auxiliary Macros</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__STABILITY.html">DCL Polynomial Stability Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__ZPK3.html">DCL ZPK3 Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__COMMON.html">DCL Common Structures and Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__DF11.html">DCL Direct Form 1 1st Order Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__DF12.html">DCL Direct Form 1 2nd Order Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__DF13.html">DCL Direct Form 1 3rd Order Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__DF22.html">DCL Direct Form 2 2nd Order Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__DF23.html">DCL Direct Form 2 3rd Order Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__ERROR.html">DCL Error Handling Structures and Macros</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__FDLOG.html">DCL Floating Point Data Logging Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__GSM.html">DCL Gain Scheduler Module (GSM) Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__MLOG.html">DCL Multi-Channel Data Logger (mlog) Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__REFGEN.html">DCL Reference Generator Module (REFGEN) Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__TCM.html">DCL Transient Capture Module (TCM) Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__PI.html">DCL PI Controller Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__PI2.html">DCL PI2 (double integrator) Controller Functions</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">DCL Non-Linear PID Controller Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#structures">Structures</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#types">Types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#functions">Functions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#defines">Defines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#detailed-description">Detailed Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#types-documentation">Types Documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#functions-documentation">Functions Documentation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#macros-documentation">Macros Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__PID.html">DCL PID Controller Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__MODULE.html#defines">Defines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__MODULE.html#detailed-description">Detailed Description</a></li>
+<li class="toctree-l3"><a class="reference internal" href="group__DCL__API__MODULE.html#macros-documentation">Macros Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="group__DL__AM13E232X.html">Driverlib (AM13E232X) APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__HAL__AM13E232X.html">HAL (AM13E232X) API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__MATHLIB.html">MATHLIB API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__UTILS.html">Utils API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_classes.html">Structures</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">AM13E232X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index_groups.html">API Guide</a></li>
+          <li class="breadcrumb-item"><a href="group__DCL__API__MODULE.html">Digital Control Library (DCL)</a></li>
+      <li class="breadcrumb-item active">DCL Non-Linear PID Controller Functions</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="dcl-non-linear-pid-controller-functions">
+<h1>DCL Non-Linear PID Controller Functions<a class="headerlink" href="#dcl-non-linear-pid-controller-functions" title="Link to this heading"></a></h1>
+<p><strong>Module:</strong> <strong><a class="reference internal" href="group__DCL__API__MODULE.html"><span class="std std-doc">Digital Control Library (DCL)</span></a></strong></p>
+<p><a class="reference internal" href="#detailed-description"><span class="xref myst">More…</span></a></p>
+<section id="structures">
+<h2>Structures<a class="headerlink" href="#structures" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>struct</p></td>
+<td><p><strong><a class="reference internal" href="structDCL__NLPID__SPS.html"><span class="std std-doc">DCL_NLPID_SPS</span></a></strong> <br>Defines the shadow <a class="reference internal" href="#"><span class="xref myst">DCL_NLPID</span></a> controller structure.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="types">
+<h2>Types<a class="headerlink" href="#types" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>typedef <a class="reference internal" href="group__DCL__API__COMMON.html#define--dcl-volatile"><span class="std std-ref">_DCL_VOLATILE</span></a> struct</p></td>
+<td><p><strong><a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a></strong> <br>Defines the active <a class="reference internal" href="#"><span class="xref myst">DCL_NLPID</span></a> controller structure.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="group__DCL__API__COMMON.html#define--dcl-code-access"><span class="std std-ref">_DCL_CODE_ACCESS</span></a> void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dcl-resetnlpid"><span class="std std-ref">DCL_resetNLPID</span></a></strong>(<a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> * pid)<br>Resets NLPID internal storage data with interrupt protection.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__DCL__API__COMMON.html#define--dcl-code-access"><span class="std std-ref">_DCL_CODE_ACCESS</span></a> void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dcl-forceupdatenlpid"><span class="std std-ref">DCL_forceUpdateNLPID</span></a></strong>(<a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> * pid)<br>Loads NLPID tuning parameter from its SPS parameter without interrupt protection.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__DCL__API__COMMON.html#define--dcl-code-access"><span class="std std-ref">_DCL_CODE_ACCESS</span></a> void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dcl-updatenlpidnocheck"><span class="std std-ref">DCL_updateNLPIDNoCheck</span></a></strong>(<a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> * pid)<br>Loads PID tuning parameter from its SPS parameter with interrupt protection.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__DCL__API__COMMON.html#define--dcl-code-access"><span class="std std-ref">_DCL_CODE_ACCESS</span></a> bool</p></td>
+<td><p><strong><a class="reference internal" href="#function-dcl-updatenlpid"><span class="std std-ref">DCL_updateNLPID</span></a></strong>(<a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> * pid)<br>A conditional update based on the update flag. If the update status is set, the function will update NLPID parameter from its SPS parameter and clear the status flag on completion.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__DCL__API__COMMON.html#define--dcl-code-access"><span class="std std-ref">_DCL_CODE_ACCESS</span></a> void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dcl-setnlpidfilterbw"><span class="std std-ref">DCL_setNLPIDfilterBW</span></a></strong>(<a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> * pid, <a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a> fc)<br>Loads the shadow derivative LP filter coefficients.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__DCL__API__COMMON.html#define--dcl-code-access"><span class="std std-ref">_DCL_CODE_ACCESS</span></a> void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dcl-setactivenlpidfilterbw"><span class="std std-ref">DCL_setActiveNLPIDfilterBW</span></a></strong>(<a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> * pid, <a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a> fc, <a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a> T)<br>Loads the NLPID derivative path filter active coefficients.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__DCL__API__COMMON.html#define--dcl-code-access"><span class="std std-ref">_DCL_CODE_ACCESS</span></a><a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-dcl-getnlpidfilterbw"><span class="std std-ref">DCL_getNLPIDfilterBW</span></a></strong>(<a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> * pid)<br>Returns the derivative LP filter bandwidth in Hz.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__DCL__API__COMMON.html#define--dcl-code-access"><span class="std std-ref">_DCL_CODE_ACCESS</span></a><a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-dcl-getnlpidgamma"><span class="std std-ref">DCL_getNLPIDgamma</span></a></strong>(<a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a> alpha, <a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a> delta)<br>Returns the linearized region gain for specified (alpha,delta)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__DCL__API__COMMON.html#define--dcl-code-access"><span class="std std-ref">_DCL_CODE_ACCESS</span></a><a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-dcl-getnlpiddelta"><span class="std std-ref">DCL_getNLPIDdelta</span></a></strong>(<a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a> alpha, <a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a> gamma)<br>Returns the semi-width of the linear gain region for specified (alpha,gamma)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__DCL__API__COMMON.html#define--dcl-code-access"><span class="std std-ref">_DCL_CODE_ACCESS</span></a> void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dcl-setnlpidgamma"><span class="std std-ref">DCL_setNLPIDgamma</span></a></strong>(<a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> * pid)<br>Computes the linearized gains for each path Note: active coefficients not update <a class="reference internal" href="#function-dcl-updatenlpid"><span class="std std-ref">DCL_updateNLPID()</span></a> called.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__DCL__API__COMMON.html#define--dcl-code-access"><span class="std std-ref">_DCL_CODE_ACCESS</span></a> void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dcl-setactivenlpidgamma"><span class="std std-ref">DCL_setActiveNLPIDgamma</span></a></strong>(<a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> * pid)<br>Computes the linearized gains for each path and loads the parameters in the active NLPID structure.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__DCL__API__COMMON.html#define--dcl-crit-access"><span class="std std-ref">_DCL_CRIT_ACCESS</span></a><a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-dcl-runnlpidparallel"><span class="std std-ref">DCL_runNLPIDParallel</span></a></strong>(<a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> * pid, <a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a> rk, <a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a> yk, <a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a> lk)<br>Executes a parallel form non-linear PID controller.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__DCL__API__COMMON.html#define--dcl-crit-access"><span class="std std-ref">_DCL_CRIT_ACCESS</span></a><a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-dcl-runnlpidseries"><span class="std std-ref">DCL_runNLPIDSeries</span></a></strong>(<a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> * pid, <a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a> rk, <a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a> yk, <a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a> lk)<br>Executes a series form non-linear PID controller.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__DCL__API__COMMON.html#define--dcl-crit-access"><span class="std std-ref">_DCL_CRIT_ACCESS</span></a><a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-dcl-runnlf"><span class="std std-ref">DCL_runNLF</span></a></strong>(<a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a> x, <a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a> alpha, <a class="reference internal" href="group__DCL__API__COMMON.html#typedef-float32-t"><span class="std std-ref">float32_t</span></a> delta)<br>Executes a basic non-linear control function.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="defines">
+<h2>Defines<a class="headerlink" href="#defines" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dcl-delta-min"><span class="std std-ref">DCL_DELTA_MIN</span></a></strong> <br>Sets the lower bound on the linear region semi-width.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-dcl-gamma-max"><span class="std std-ref">DCL_GAMMA_MAX</span></a></strong> <br>Sets an upper bound on allowable controller gain, and therefore fixes the minimum linear region semi-width.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-nlpid-sps-defaults"><span class="std std-ref">NLPID_SPS_DEFAULTS</span></a></strong> <br>Defines default values to initialize the <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> structure.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-nlpid-defaults"><span class="std std-ref">NLPID_DEFAULTS</span></a></strong> <br>Defines default values to initialize the <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> structure.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-nlpid-int-defaults"><span class="std std-ref">NLPID_INT_DEFAULTS</span></a></strong> <br>Macro for internal default values to initialize <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> Example: <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> nlpid_ctrl = { .Kp = 1.0f, .Ki = 0.0f, … .Umin = -1.0f, NLPID_INT_DEFAULTS };.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="detailed-description">
+<h2>Detailed Description<a class="headerlink" href="#detailed-description" title="Link to this heading"></a></h2>
+<p>Contains 32-bit non-linear PID controller with its related structures and functions</p>
+</section>
+<section id="types-documentation">
+<h2>Types Documentation<a class="headerlink" href="#types-documentation" title="Link to this heading"></a></h2>
+<section id="typedef-dcl-nlpid">
+<h3>typedef DCL_NLPID<a class="headerlink" href="#typedef-dcl-nlpid" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">typedef</span> <span class="n">_DCL_VOLATILE</span> <span class="n">struct</span>  <span class="n">DCL_NLPID</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Defines the active <a class="reference internal" href="#"><span class="xref myst">DCL_NLPID</span></a> controller structure.</p>
+</section>
+</section>
+<section id="functions-documentation">
+<h2>Functions Documentation<a class="headerlink" href="#functions-documentation" title="Link to this heading"></a></h2>
+<section id="function-dcl-resetnlpid">
+<h3>function DCL_resetNLPID<a class="headerlink" href="#function-dcl-resetnlpid" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">_DCL_CODE_ACCESS</span> <span class="n">void</span> <span class="n">DCL_resetNLPID</span><span class="p">(</span>
+    <span class="n">DCL_NLPID</span> <span class="o">*</span> <span class="n">pid</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Resets NLPID internal storage data with interrupt protection.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pid</strong> Pointer to the <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> structure</p></li>
+</ul>
+</section>
+<section id="function-dcl-forceupdatenlpid">
+<h3>function DCL_forceUpdateNLPID<a class="headerlink" href="#function-dcl-forceupdatenlpid" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">_DCL_CODE_ACCESS</span> <span class="n">void</span> <span class="n">DCL_forceUpdateNLPID</span><span class="p">(</span>
+    <span class="n">DCL_NLPID</span> <span class="o">*</span> <span class="n">pid</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Loads NLPID tuning parameter from its SPS parameter without interrupt protection.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pid</strong> Pointer to the active <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> controller structure</p></li>
+</ul>
+</section>
+<section id="function-dcl-updatenlpidnocheck">
+<h3>function DCL_updateNLPIDNoCheck<a class="headerlink" href="#function-dcl-updatenlpidnocheck" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">_DCL_CODE_ACCESS</span> <span class="n">void</span> <span class="n">DCL_updateNLPIDNoCheck</span><span class="p">(</span>
+    <span class="n">DCL_NLPID</span> <span class="o">*</span> <span class="n">pid</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Loads PID tuning parameter from its SPS parameter with interrupt protection.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pid</strong> Pointer to the <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> structure</p></li>
+</ul>
+</section>
+<section id="function-dcl-updatenlpid">
+<h3>function DCL_updateNLPID<a class="headerlink" href="#function-dcl-updatenlpid" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">_DCL_CODE_ACCESS</span> <span class="nb">bool</span> <span class="n">DCL_updateNLPID</span><span class="p">(</span>
+    <span class="n">DCL_NLPID</span> <span class="o">*</span> <span class="n">pid</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>A conditional update based on the update flag. If the update status is set, the function will update NLPID parameter from its SPS parameter and clear the status flag on completion.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pid</strong> Pointer to the <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> structure</p></li>
+</ul>
+<p><strong>Return</strong>: ‘true’ if an update is applied, otherwise ‘false’</p>
+<p><strong>Note</strong>: Note: Use <a class="reference internal" href="group__DCL__API__CSS.html#define-dcl-setupdatestatus"><span class="std std-ref">DCL_setUpdateStatus(pid)</span></a> to set the update status.</p>
+</section>
+<section id="function-dcl-setnlpidfilterbw">
+<h3>function DCL_setNLPIDfilterBW<a class="headerlink" href="#function-dcl-setnlpidfilterbw" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">_DCL_CODE_ACCESS</span> <span class="n">void</span> <span class="n">DCL_setNLPIDfilterBW</span><span class="p">(</span>
+    <span class="n">DCL_NLPID</span> <span class="o">*</span> <span class="n">pid</span><span class="p">,</span>
+    <span class="n">float32_t</span> <span class="n">fc</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Loads the shadow derivative LP filter coefficients.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pid</strong> Pointer to the <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> structure</p></li>
+<li><p><strong>fc</strong> The desired filter bandwidth in Hz</p></li>
+</ul>
+<p><strong>Note</strong>: Note: active coefficients unchanged <a class="reference internal" href="#function-dcl-updatenlpid"><span class="std std-ref">DCL_updateNLPID()</span></a> called</p>
+</section>
+<section id="function-dcl-setactivenlpidfilterbw">
+<h3>function DCL_setActiveNLPIDfilterBW<a class="headerlink" href="#function-dcl-setactivenlpidfilterbw" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">_DCL_CODE_ACCESS</span> <span class="n">void</span> <span class="n">DCL_setActiveNLPIDfilterBW</span><span class="p">(</span>
+    <span class="n">DCL_NLPID</span> <span class="o">*</span> <span class="n">pid</span><span class="p">,</span>
+    <span class="n">float32_t</span> <span class="n">fc</span><span class="p">,</span>
+    <span class="n">float32_t</span> <span class="n">T</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Loads the NLPID derivative path filter active coefficients.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pid</strong> Pointer to the <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> structure</p></li>
+<li><p><strong>fc</strong> The desired filter bandwidth in Hz</p></li>
+<li><p><strong>T</strong> The controller update rate in seconds</p></li>
+</ul>
+<p><strong>Note</strong>: Note: new coefficients take effect immediately. SPS &amp; CSS contents are unaffected.</p>
+</section>
+<section id="function-dcl-getnlpidfilterbw">
+<h3>function DCL_getNLPIDfilterBW<a class="headerlink" href="#function-dcl-getnlpidfilterbw" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">_DCL_CODE_ACCESSfloat32_t</span> <span class="n">DCL_getNLPIDfilterBW</span><span class="p">(</span>
+    <span class="n">DCL_NLPID</span> <span class="o">*</span> <span class="n">pid</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Returns the derivative LP filter bandwidth in Hz.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pid</strong> Pointer to the <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> structure</p></li>
+</ul>
+<p><strong>Return</strong>: The filter bandwidth in Hz</p>
+</section>
+<section id="function-dcl-getnlpidgamma">
+<h3>function DCL_getNLPIDgamma<a class="headerlink" href="#function-dcl-getnlpidgamma" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">_DCL_CODE_ACCESSfloat32_t</span> <span class="n">DCL_getNLPIDgamma</span><span class="p">(</span>
+    <span class="n">float32_t</span> <span class="n">alpha</span><span class="p">,</span>
+    <span class="n">float32_t</span> <span class="n">delta</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Returns the linearized region gain for specified (alpha,delta)</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>alpha</strong> The non-linear gain</p></li>
+<li><p><strong>delta</strong> The linear region semi-width</p></li>
+</ul>
+<p><strong>Return</strong>: The linear region gain (gamma)</p>
+</section>
+<section id="function-dcl-getnlpiddelta">
+<h3>function DCL_getNLPIDdelta<a class="headerlink" href="#function-dcl-getnlpiddelta" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">_DCL_CODE_ACCESSfloat32_t</span> <span class="n">DCL_getNLPIDdelta</span><span class="p">(</span>
+    <span class="n">float32_t</span> <span class="n">alpha</span><span class="p">,</span>
+    <span class="n">float32_t</span> <span class="n">gamma</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Returns the semi-width of the linear gain region for specified (alpha,gamma)</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>alpha</strong> The non-linear gain</p></li>
+<li><p><strong>gamma</strong> The linear region gain</p></li>
+</ul>
+<p><strong>Return</strong>: The linear region semi-width</p>
+</section>
+<section id="function-dcl-setnlpidgamma">
+<h3>function DCL_setNLPIDgamma<a class="headerlink" href="#function-dcl-setnlpidgamma" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">_DCL_CODE_ACCESS</span> <span class="n">void</span> <span class="n">DCL_setNLPIDgamma</span><span class="p">(</span>
+    <span class="n">DCL_NLPID</span> <span class="o">*</span> <span class="n">pid</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Computes the linearized gains for each path Note: active coefficients not update <a class="reference internal" href="#function-dcl-updatenlpid"><span class="std std-ref">DCL_updateNLPID()</span></a> called.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pid</strong> Pointer to the <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> structure</p></li>
+</ul>
+</section>
+<section id="function-dcl-setactivenlpidgamma">
+<h3>function DCL_setActiveNLPIDgamma<a class="headerlink" href="#function-dcl-setactivenlpidgamma" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">_DCL_CODE_ACCESS</span> <span class="n">void</span> <span class="n">DCL_setActiveNLPIDgamma</span><span class="p">(</span>
+    <span class="n">DCL_NLPID</span> <span class="o">*</span> <span class="n">pid</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Computes the linearized gains for each path and loads the parameters in the active NLPID structure.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pid</strong> Pointer to the <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> structure</p></li>
+</ul>
+</section>
+<section id="function-dcl-runnlpidparallel">
+<h3>function DCL_runNLPIDParallel<a class="headerlink" href="#function-dcl-runnlpidparallel" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">_DCL_CRIT_ACCESSfloat32_t</span> <span class="n">DCL_runNLPIDParallel</span><span class="p">(</span>
+    <span class="n">DCL_NLPID</span> <span class="o">*</span> <span class="n">pid</span><span class="p">,</span>
+    <span class="n">float32_t</span> <span class="n">rk</span><span class="p">,</span>
+    <span class="n">float32_t</span> <span class="n">yk</span><span class="p">,</span>
+    <span class="n">float32_t</span> <span class="n">lk</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Executes a parallel form non-linear PID controller.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pid</strong> Pointer to the <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> structure</p></li>
+<li><p><strong>rk</strong> The controller set-point reference</p></li>
+<li><p><strong>yk</strong> The measured feedback value</p></li>
+<li><p><strong>lk</strong> External output clamp flag</p></li>
+</ul>
+<p><strong>Return</strong>: The control effort</p>
+</section>
+<section id="function-dcl-runnlpidseries">
+<h3>function DCL_runNLPIDSeries<a class="headerlink" href="#function-dcl-runnlpidseries" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">_DCL_CRIT_ACCESSfloat32_t</span> <span class="n">DCL_runNLPIDSeries</span><span class="p">(</span>
+    <span class="n">DCL_NLPID</span> <span class="o">*</span> <span class="n">pid</span><span class="p">,</span>
+    <span class="n">float32_t</span> <span class="n">rk</span><span class="p">,</span>
+    <span class="n">float32_t</span> <span class="n">yk</span><span class="p">,</span>
+    <span class="n">float32_t</span> <span class="n">lk</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Executes a series form non-linear PID controller.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>pid</strong> Pointer to the <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> structure</p></li>
+<li><p><strong>rk</strong> The controller set-point reference</p></li>
+<li><p><strong>yk</strong> The measured feedback value</p></li>
+<li><p><strong>lk</strong> External output clamp flag</p></li>
+</ul>
+<p><strong>Return</strong>: The control effort</p>
+</section>
+<section id="function-dcl-runnlf">
+<h3>function DCL_runNLF<a class="headerlink" href="#function-dcl-runnlf" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">_DCL_CRIT_ACCESSfloat32_t</span> <span class="n">DCL_runNLF</span><span class="p">(</span>
+    <span class="n">float32_t</span> <span class="n">x</span><span class="p">,</span>
+    <span class="n">float32_t</span> <span class="n">alpha</span><span class="p">,</span>
+    <span class="n">float32_t</span> <span class="n">delta</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Executes a basic non-linear control function.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>x</strong> The input variable</p></li>
+<li><p><strong>alpha</strong> The non-linear exponent</p></li>
+<li><p><strong>delta</strong> The linear region semi-width</p></li>
+</ul>
+<p><strong>Return</strong>: The non-linear output</p>
+</section>
+</section>
+<section id="macros-documentation">
+<h2>Macros Documentation<a class="headerlink" href="#macros-documentation" title="Link to this heading"></a></h2>
+<section id="define-dcl-delta-min">
+<h3>define DCL_DELTA_MIN<a class="headerlink" href="#define-dcl-delta-min" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DCL_DELTA_MIN 1.0e-04f</span>
+</pre></div>
+</div>
+<p>Sets the lower bound on the linear region semi-width.</p>
+</section>
+<section id="define-dcl-gamma-max">
+<h3>define DCL_GAMMA_MAX<a class="headerlink" href="#define-dcl-gamma-max" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define DCL_GAMMA_MAX 100</span>
+</pre></div>
+</div>
+<p>Sets an upper bound on allowable controller gain, and therefore fixes the minimum linear region semi-width.</p>
+</section>
+<section id="define-nlpid-sps-defaults">
+<h3>define NLPID_SPS_DEFAULTS<a class="headerlink" href="#define-nlpid-sps-defaults" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define NLPID_SPS_DEFAULTS     {1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.1f, 0.1f, 0.1f, 1.0f, 1.0f, 1.0f, 1.0f, 0.0f, 1.0f, -1.0f}</span>
+</pre></div>
+</div>
+<p>Defines default values to initialize the <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> structure.</p>
+</section>
+<section id="define-nlpid-defaults">
+<h3>define NLPID_DEFAULTS<a class="headerlink" href="#define-nlpid-defaults" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define NLPID_DEFAULTS     {1.0f,                               \</span>
+     <span class="mf">0.0</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="mf">0.0</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="mf">1.0</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="mf">1.0</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="mf">1.0</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="mf">0.1</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="mf">0.1</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="mf">0.1</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="mf">1.0</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="mf">1.0</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="mf">1.0</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="mf">1.0</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="mf">0.0</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="mf">1.0</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="o">-</span><span class="mf">1.0</span><span class="n">f</span><span class="p">,</span>                              \
+     <span class="mf">0.0</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="mf">0.0</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="mf">0.0</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="mf">1.0</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="mf">0.0</span><span class="n">f</span><span class="p">,</span>                               \
+     <span class="o">&amp;</span><span class="p">(</span><span class="n">DCL_NLPID_SPS</span><span class="p">)</span><span class="n">NLPID_SPS_DEFAULTS</span><span class="p">,</span> \
+     <span class="o">&amp;</span><span class="p">(</span><span class="n">DCL_CSS</span><span class="p">)</span><span class="n">DCL_CSS_DEFAULTS</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>Defines default values to initialize the <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> structure.</p>
+</section>
+<section id="define-nlpid-int-defaults">
+<h3>define NLPID_INT_DEFAULTS<a class="headerlink" href="#define-nlpid-int-defaults" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define NLPID_INT_DEFAULTS     .d2 = 0.0f, .d3 = 0.0f, .i7 = 0.0f, .i16 = 1.0f, i18 = 0.0f, .sps = &amp;(DCL_PID_SPS)PID_SPS_DEFAULTS, \</span>
+    <span class="o">.</span><span class="n">css</span> <span class="o">=</span> <span class="o">&amp;</span><span class="p">(</span><span class="n">DCL_CSS</span><span class="p">)</span><span class="n">DCL_CSS_DEFAULTS</span>
+</pre></div>
+</div>
+<p>Macro for internal default values to initialize <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> Example: <a class="reference internal" href="#typedef-dcl-nlpid"><span class="std std-ref">DCL_NLPID</span></a> nlpid_ctrl = { .Kp = 1.0f, .Ki = 0.0f, … .Umin = -1.0f, NLPID_INT_DEFAULTS };.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="group__DCL__API__PI2.html" class="btn btn-neutral float-left" title="DCL PI2 (double integrator) Controller Functions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="group__DCL__API__PID.html" class="btn btn-neutral float-right" title="DCL PID Controller Functions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+var searchData=
+[
+  ['sinf_5ftmu_0',['sinf_tmu',['../group__MATHLIB__FASTRTS.html#gaabbe27d2698333dc6dbac2df57e57172',1,'fastrts_tmu.h']]],
+  ['spi_5fhal_5fdeinit_1',['Spi_Hal_DeInit',['../group__SPI__HAL__AM13E232X.html#gab6d5531916bd1ac4fa8c586dd8664ca7',1,'Spi_Hal.h']]],
+  ['spi_5fhal_5fdiscardrxfifocontents_2',['Spi_Hal_DiscardRxFifoContents',['../group__SPI__HAL__AM13E232X.html#ga5ee6b53a69a32bd525c14ce353104712',1,'Spi_Hal.h']]],
+  ['spi_5fhal_5fdmainterrupthandler_3',['Spi_Hal_DmaInterruptHandler',['../group__SPI__HAL__AM13E232X.html#ga8457320526f18e8481ab3593bdb8a4b8',1,'Spi_Hal.h']]],
+  ['spi_5fhal_5ferrorcallback_4',['Spi_Hal_ErrorCallback',['../group__SPI__HAL__AM13E232X.html#ga8da71654178526c08f74b12e800e657d',1,'Spi_Hal.h']]],
+  ['spi_5fhal_5finit_5',['Spi_Hal_Init',['../group__SPI__HAL__AM13E232X.html#ga0340f7f24e321bdbc56b438f9171145e',1,'Spi_Hal.h']]],
+  ['spi_5fhal_5finitparamssetdefault_6',['Spi_Hal_InitParamsSetDefault',['../group__SPI__HAL__AM13E232X.html#ga8fef08d0293f3455fd3745607e4924aa',1,'Spi_Hal.h']]],
+  ['spi_5fhal_5finterrupthandler_7',['Spi_Hal_InterruptHandler',['../group__SPI__HAL__AM13E232X.html#gaf08228aa482b827fabbc8687e9ca7808',1,'Spi_Hal.h']]],
+  ['spi_5fhal_5freconfigure_8',['Spi_Hal_Reconfigure',['../group__SPI__HAL__AM13E232X.html#ga775248f0383d74a3d6d3ce03fd8dc1eb',1,'Spi_Hal.h']]],
+  ['spi_5fhal_5ftransferabort_9',['Spi_Hal_TransferAbort',['../group__SPI__HAL__AM13E232X.html#gaa503d35bd3050c62454631175d23a78a',1,'Spi_Hal.h']]],
+  ['spi_5fhal_5ftransferabortdma_10',['Spi_Hal_TransferAbortDma',['../group__SPI__HAL__AM13E232X.html#ga3746371dd50bddba4ecf0a5caa30550b',1,'Spi_Hal.h']]],
+  ['spi_5fhal_5ftransfercompletecallback_11',['Spi_Hal_TransferCompleteCallback',['../group__SPI__HAL__AM13E232X.html#ga3cb32749f40cab5fdddf1c05edcba4fc',1,'Spi_Hal.h']]],
+  ['spi_5fhal_5ftransfercontinuepolling_12',['Spi_Hal_TransferContinuePolling',['../group__SPI__HAL__AM13E232X.html#ga7fb3c889df0e806e6fdb35237e4c89d4',1,'Spi_Hal.h']]],
+  ['spi_5fhal_5ftransferdma_13',['Spi_Hal_TransferDma',['../group__SPI__HAL__AM13E232X.html#ga2cd1fe91d9f2e55a9262af1d75cd2842',1,'Spi_Hal.h']]],
+  ['spi_5fhal_5ftransferinterrupt_14',['Spi_Hal_TransferInterrupt',['../group__SPI__HAL__AM13E232X.html#ga0931352e9fba16ccde93fe84e9461b4b',1,'Spi_Hal.h']]],
+  ['spi_5fhal_5ftransferpolling_15',['Spi_Hal_TransferPolling',['../group__SPI__HAL__AM13E232X.html#ga82ccf91aae0f153cec7a3106d85f3ddd',1,'Spi_Hal.h']]],
+  ['sqrtf_5ftmu_16',['sqrtf_tmu',['../group__MATHLIB__FASTRTS.html#ga791755d22164a078a7a4c74bfc69bf26',1,'fastrts_tmu.h']]]
+];

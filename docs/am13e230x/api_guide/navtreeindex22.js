@@ -1,12 +1,5 @@
 var NAVTREEINDEX22 =
 {
-"group__M33__IAR__ARM__PLATFORM__TYPES.html#gafd522d6d66fd9147e4eb5335274ae670":[2,7,1,1,17],
-"group__M33__IAR__ARM__PLATFORM__TYPES.html#gaff2869eda256580acf5e432929d6fc02":[2,7,1,1,3],
-"group__M33__IAR__ARM__STD__TYPES.html":[2,7,1,2],
-"group__M33__IAR__ARM__STD__TYPES.html#ga06b00117603b302dddd3e5a16e355e60":[2,7,1,2,8],
-"group__M33__IAR__ARM__STD__TYPES.html#ga1d155fa7a571f569a380bb42b1947eb4":[2,7,1,2,1],
-"group__M33__IAR__ARM__STD__TYPES.html#ga1e7cc741c56207a8872ea58373276925":[2,7,1,2,2],
-"group__M33__IAR__ARM__STD__TYPES.html#ga3c103eafa7668bfafc26f1f24c2f43fb":[2,7,1,2,6],
 "group__M33__IAR__ARM__STD__TYPES.html#ga808bee8c3dec881fb329ccdb92c3bb68":[2,7,1,2,10],
 "group__M33__IAR__ARM__STD__TYPES.html#ga846b47c05a785a028a362b3047ea68a7":[2,7,1,2,5],
 "group__M33__IAR__ARM__STD__TYPES.html#ga8af80e97483f5b66d88b0803cca1f1d0":[2,7,1,2,4],
@@ -249,5 +242,12 @@ var NAVTREEINDEX22 =
 "group__MCAN__HAL__AM13E230X.html#ggadf9ec5c9e1e87b25444e46b1e28b0841a56bad0c68b8afac3d32ded28b54e28f4":[2,4,2,84,6],
 "group__MCAN__HAL__AM13E230X.html#ggadf9ec5c9e1e87b25444e46b1e28b0841a5c077ecf02a6ad07e7d447a14d57232b":[2,4,2,84,4],
 "group__MCAN__HAL__AM13E230X.html#ggadf9ec5c9e1e87b25444e46b1e28b0841a7fbfca63ddb98fa6530c314dacb8f6a6":[2,4,2,84,1],
-"group__MCAN__HAL__AM13E230X.html#ggadf9ec5c9e1e87b25444e46b1e28b0841a8f0920926ab979e895f20a9e56f808f8":[2,4,2,84,2]
+"group__MCAN__HAL__AM13E230X.html#ggadf9ec5c9e1e87b25444e46b1e28b0841a8f0920926ab979e895f20a9e56f808f8":[2,4,2,84,2],
+"group__MCAN__HAL__AM13E230X.html#ggadf9ec5c9e1e87b25444e46b1e28b0841acd44951023eb34d0e0b83f3e60787d46":[2,4,2,84,5],
+"group__MCAN__HAL__AM13E230X.html#ggadf9ec5c9e1e87b25444e46b1e28b0841ae41f5e8e54905152272c8eae8f0ad59a":[2,4,2,84,7],
+"group__MCAN__HAL__AM13E230X.html#ggaee9f4467fb6c3ebbe65a7eb461491d7fa977f21c80f18fed806cd0066f6ca6e57":[2,4,2,80,0],
+"group__MCAN__HAL__AM13E230X.html#ggaee9f4467fb6c3ebbe65a7eb461491d7fabede1e84543063f351aa6db94a7a4159":[2,4,2,80,1],
+"group__SPI__HAL__AM13E230X.html":[2,4,3],
+"group__SPI__HAL__AM13E230X.html#ga0340f7f24e321bdbc56b438f9171145e":[2,4,3,21],
+"group__SPI__HAL__AM13E230X.html#ga0931352e9fba16ccde93fe84e9461b4b":[2,4,3,30]
 };

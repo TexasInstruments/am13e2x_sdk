@@ -1,0 +1,196 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCS Debug Tips (AM13E2X) &mdash; AM13E232X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/ti-logo.png"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Release Notes" href="../release_notes/release_notes.html" />
+    <link rel="prev" title="Using SDK with TI Resource Explorer" href="tirex_build.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            AM13E232X SDK User Guide v26.02.00
+              <img src="../../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="getting_started.html">Getting Started</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#terms-and-abbreviations">Terms and Abbreviations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#getting-started-goals">Getting Started Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#getting-started-steps">Getting Started Steps</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="getting_started.html#additional-information-tips-faqs">Additional information, tips, FAQs</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">CCS Debug Tips (AM13E2X)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#supported-gel-functions">Supported GEL functions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#frequently-asked-questions">Frequently Asked Questions</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../doxybook2-md-files/index_groups.html">API Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">AM13E232X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="getting_started.html">Getting Started</a></li>
+      <li class="breadcrumb-item active">CCS Debug Tips (AM13E2X)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="ccs-debug-tips-am13e2x">
+<h1>CCS Debug Tips (AM13E2X)<a class="headerlink" href="#ccs-debug-tips-am13e2x" title="Link to this heading"></a></h1>
+<p>CCS provides various <strong>GEL scripts</strong> (available under the <strong>Scripts</strong> dropdown menu) that simplify hardware-level
+tasks during the debugs.</p>
+<a class="reference internal image-reference" href="../../_images/ccs_gel_scripts.png"><img alt="CCS Products (SDK)" class="align-center" src="../../_images/ccs_gel_scripts.png" style="width: 100%;" />
+</a>
+<p>To see the results of these scripts, open the GEL Output View via View -&gt; Console -&gt; GEL Output.</p>
+<section id="supported-gel-functions">
+<h2>Supported GEL functions<a class="headerlink" href="#supported-gel-functions" title="Link to this heading"></a></h2>
+<section id="reset-commands">
+<h3>Reset Commands<a class="headerlink" href="#reset-commands" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Issues various resets via software using the SYSCTL registers.</p></li>
+<li><p>Reset can also be issued by debugger by right-clicking on CORTEX_M33 under the Threads window and selecting the Reset
+option.</p></li>
+</ul>
+</section>
+<section id="dssm-debug-sub-system-mailbox-commands">
+<h3>DSSM (Debug Sub-System Mailbox) Commands<a class="headerlink" href="#dssm-debug-sub-system-mailbox-commands" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>These commands communicate directly with the BootROM. Use these for high-level recovery tasks (like Factory Resets).</p></li>
+<li><p>Refer to the device Technical Reference Manual (TRM) for details on specific mailbox commands.</p></li>
+<li><p>These often require an external reset. Monitor the GEL Output View for instructions.</p></li>
+</ul>
+</section>
+<section id="miscellaneous-commands">
+<h3>Miscellaneous Commands<a class="headerlink" href="#miscellaneous-commands" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Provides a snapshot of the configuration and status of various hardware modules.</p></li>
+<li><p>Detailed logs are printed to the GEL Output View.</p></li>
+</ul>
+</section>
+</section>
+<section id="frequently-asked-questions">
+<h2>Frequently Asked Questions<a class="headerlink" href="#frequently-asked-questions" title="Link to this heading"></a></h2>
+<section id="unable-to-connect-to-m33-core">
+<h3>Unable to connect to M33 core<a class="headerlink" href="#unable-to-connect-to-m33-core" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Issue a FactoryReset / MassErase using DSSM Commands.</p></li>
+<li><p>In case the script is stuck after “Attempting CS_DAP Connection”, follow the below steps. This is likely because
+the debugger connection is lost.</p>
+<ul>
+<li><p>Pull the BSL_INVOKE pin high and issue a power-on-reset. In case Launchpad is used, populate the jumper J11 and
+press the BSL_INV button.</p></li>
+<li><p>Issue FactoryReset / MassErase using DSSM Commands.</p></li>
+<li><p>Note : Keep the BSL pin high or the BSL button pressed from POR till DSSM command issue.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="device-stuck-in-default-handler">
+<h3>Device Stuck in Default Handler<a class="headerlink" href="#device-stuck-in-default-handler" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Run Get_Interrupt_Status script under Miscellaneous Commands. This gives a summary on CPU exception state,
+NMI/Fault status, and NVIC status.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tirex_build.html" class="btn btn-neutral float-left" title="Using SDK with TI Resource Explorer" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../release_notes/release_notes.html" class="btn btn-neutral float-right" title="Release Notes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

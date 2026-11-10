@@ -1,0 +1,178 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.13.2" xml:lang="en-US">
+  <compounddef id="arch__mpu__armv8_8h" kind="file" language="C++">
+    <compoundname>arch_mpu_armv8.h</compoundname>
+    <includes local="yes">stdint.h</includes>
+    <includes local="yes">stdbool.h</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>arch_mpu_armv8.h</label>
+        <link refid="arch__mpu__armv8_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>stdbool.h</label>
+      </node>
+      <node id="2">
+        <label>stdint.h</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structArch__MpuArmv8__RegionType" prot="public">Arch_MpuArmv8_RegionType</innerclass>
+    <sectiondef kind="user-defined">
+      <header>Error code for this module</header>
+      <description><para><anchor id="group__ARCH__MPU__ARMV8_1Arch_MpuArmv8_ErrorType"/></para>
+</description>
+      <member refid="group__ARCH__MPU__ARMV8_1ga8bcc15569d418b5beee3ca3dffccc055" kind="define"><name>ARCH_MPU_ARMV8_ERROR_NONE</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga216d416be7f9cb507672f4ca8680d479" kind="define"><name>ARCH_MPU_ARMV8_ERROR_INVALID_INSTANCE</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga6f8595c36cd66d3334658ea55a20040c" kind="define"><name>ARCH_MPU_ARMV8_ERROR_INVALID_PARAMS</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga2cf4e8753c7258d0acee9a8dd6c21879" kind="define"><name>ARCH_MPU_ARMV8_ERROR_UNSUPPORTED_FEATURE</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1gae217a7b4bc33409a1e0f3caa99661039" kind="define"><name>ARCH_MPU_ARMV8_ERROR_UNALIGNED_ADDRESS</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga7047694c859cead995622dd5493306e5" kind="define"><name>ARCH_MPU_ARMV8_ERROR_INVALID_REGION_SIZE</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1gac651a0b4d5225904880119d3c61ab68a" kind="define"><name>ARCH_MPU_ARMV8_ERROR_INVALID_ACCESS_PERM</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1gab4a95685627b69d6f0c1de990e8d8764" kind="define"><name>ARCH_MPU_ARMV8_ERROR_INVALID_SHAREABILITY</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1gad1e0dcab0497bc731b25ec7147f64997" kind="define"><name>ARCH_MPU_ARMV8_ERROR_INVALID_MEM_ATTR_IDX</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1gac9cf50a3b45105da87b82e2dc8caa1c6" kind="define"><name>ARCH_MPU_ARMV8_ERROR_INVALID_NUM_REGIONS</name></member>
+    </sectiondef>
+    <sectiondef kind="user-defined">
+      <header>OUTER attribute type bits [7:4]</header>
+      <member refid="group__ARCH__MPU__ARMV8_1gaf1fb9e098c9e0daa9a426b333a56954e" kind="define"><name>ARCH_MPU_ARMV8_MAIR_DEVICE</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga4bce27fb47c4fec9e6c0e6cabe3db033" kind="define"><name>ARCH_MPU_ARMV8_MAIR_OUTER_WT_TRANSIENT</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga3f415899a207e539ba23679a0764dcd8" kind="define"><name>ARCH_MPU_ARMV8_MAIR_OUTER_NON_CACHEABLE</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga2a27aa34e284d4fdbfcdaa9c13448609" kind="define"><name>ARCH_MPU_ARMV8_MAIR_OUTER_WB_TRANSIENT</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga74d3109f3d7756d6a3605bb57378e082" kind="define"><name>ARCH_MPU_ARMV8_MAIR_OUTER_WT_NON_TRANSIENT</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1gaa064aa285a6344724f322397967db0bd" kind="define"><name>ARCH_MPU_ARMV8_MAIR_OUTER_WB_NON_TRANSIENT</name></member>
+    </sectiondef>
+    <sectiondef kind="user-defined">
+      <header>DEVICE attribute bits [3:2]</header>
+      <description><para><simplesect kind="note"><para>valid only with <ref refid="group__ARCH__MPU__ARMV8_1gaf1fb9e098c9e0daa9a426b333a56954e" kindref="member">ARCH_MPU_ARMV8_MAIR_DEVICE</ref></para>
+</simplesect>
+<orderedlist>
+<listitem><para>Gathering (G/nG) Determines whether multiple accesses can be merged into a single bus transaction. nG: Number/size of accesses on the bus = number/size of accesses in code.</para>
+</listitem><listitem><para>Reordering (R/nR) Determines whether accesses to the same device can be reordered. nR: Accesses to the same IMPLEMENTATION DEFINED block size will appear on the bus in program order.</para>
+</listitem><listitem><para>Early Write Acknowledgment (E/nE) Indicates to the memory system whether a buffer can send acknowledgements. nE: The response should come from the end slave, not buffering in the interconnect.</para>
+</listitem></orderedlist>
+</para>
+<para>For R52 refer, <ulink url="https://developer.arm.com/documentation/102199/0001/Programmers-Model/Armv8-R-AArch32-architecture-concepts/Support-for-v8-memory-types">https://developer.arm.com/documentation/102199/0001/Programmers-Model/Armv8-R-AArch32-architecture-concepts/Support-for-v8-memory-types</ulink></para>
+<para>For Armv8-M (M33) refer, &quot;B7.12 Device memory attributes&quot; in Armv8-M Architecture Reference Manual - <ulink url="https://developer.arm.com/documentation/ddi0553/by">https://developer.arm.com/documentation/ddi0553/by</ulink> </para>
+</description>
+      <member refid="group__ARCH__MPU__ARMV8_1ga6c370162706a8bab4f989be932ee24a9" kind="define"><name>ARCH_MPU_ARMV8_MAIR_DEVICE_NGNRNE</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1gaebc702d9db87c70c538939fc77f50496" kind="define"><name>ARCH_MPU_ARMV8_MAIR_DEVICE_NGNRE</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga6c50d79818d7a565a06e8e37b8a9f4b4" kind="define"><name>ARCH_MPU_ARMV8_MAIR_DEVICE_NGRE</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1gac4a713b3fcba4fb9bc7cd4ccb12b7493" kind="define"><name>ARCH_MPU_ARMV8_MAIR_DEVICE_GRE</name></member>
+    </sectiondef>
+    <sectiondef kind="user-defined">
+      <header>INNER attribute type bits [3:0]</header>
+      <description><para><simplesect kind="note"><para>Valid only if <bold>NOT</bold> <ref refid="group__ARCH__MPU__ARMV8_1gaf1fb9e098c9e0daa9a426b333a56954e" kindref="member">ARCH_MPU_ARMV8_MAIR_DEVICE</ref> </para>
+</simplesect>
+</para>
+</description>
+      <member refid="group__ARCH__MPU__ARMV8_1ga4530d74e528294a613a7437ebdbcea5f" kind="define"><name>ARCH_MPU_ARMV8_MAIR_INNER_WT_TRANSIENT</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga4ed94b0df50d6e8c67d46f8b233ba6e6" kind="define"><name>ARCH_MPU_ARMV8_MAIR_INNER_NON_CACHEABLE</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga94e87bdeb42917d914b9eea688fa4f22" kind="define"><name>ARCH_MPU_ARMV8_MAIR_INNER_WB_TRANSIENT</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga61068ba48c7c428c969218fe711f2482" kind="define"><name>ARCH_MPU_ARMV8_MAIR_INNER_WT_NON_TRANSIENT</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1gabe44ae999df770c7fe9864bf158296e7" kind="define"><name>ARCH_MPU_ARMV8_MAIR_INNER_WB_NON_TRANSIENT</name></member>
+    </sectiondef>
+    <sectiondef kind="user-defined">
+      <header>OUTER allocation policy bits [5:4]</header>
+      <description><para><simplesect kind="note"><para>To be used with OUTER type if cacheable </para>
+</simplesect>
+</para>
+</description>
+      <member refid="group__ARCH__MPU__ARMV8_1ga75be371b1d349576f9c7a8b5a1860d19" kind="define"><name>ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_WRITE</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1gaec47387c1b77cbd2ad932156632bfff9" kind="define"><name>ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_READ</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1gaa45903d087ee99b6a728dd29b409c9df" kind="define"><name>ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_READ_WRITE</name></member>
+    </sectiondef>
+    <sectiondef kind="user-defined">
+      <header>INNER allocation policy bits [1:0]</header>
+      <description><para><simplesect kind="note"><para>To be used with INNER type if cacheable </para>
+</simplesect>
+</para>
+</description>
+      <member refid="group__ARCH__MPU__ARMV8_1gace2b1e96478477e55fc1f63118a02b53" kind="define"><name>ARCH_MPU_ARMV8_MAIR_INNER_ALLOC_WRITE</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga128827de45f34a2ae46adb8349ff7628" kind="define"><name>ARCH_MPU_ARMV8_MAIR_INNER_ALLOC_READ</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga903fd1fe44a30236831ddf87fd98b7da" kind="define"><name>ARCH_MPU_ARMV8_MAIR_INNER_ALLOC_READ_WRITE</name></member>
+    </sectiondef>
+    <sectiondef kind="user-defined">
+      <header>Memory attributes for pre-defined memory types</header>
+      <description><para><anchor id="group__ARCH__MPU__ARMV8_1Arch_MpuArmv8_PredefinedMemoryType"/></para>
+<para>These provide some commonly used memory attributes by combining various inner and outer memory attributes. </para>
+</description>
+      <member refid="group__ARCH__MPU__ARMV8_1gaca44f6f0e1d0b01dd5c4120d096b8668" kind="define"><name>ARCH_MPU_ARMV8_MEMORY_PERIPHERALS</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1gae731c54026c6e530512c53d35126cd75" kind="define"><name>ARCH_MPU_ARMV8_MEMORY_CACHED</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga14707aab6e75fd7f4d555eeba16e296a" kind="define"><name>ARCH_MPU_ARMV8_MEMORY_NON_CACHED</name></member>
+    </sectiondef>
+    <sectiondef kind="user-defined">
+      <header>Access permission attribute for MPU regions</header>
+      <description><para><anchor id="group__ARCH__MPU__ARMV8_1Arch_MpuArmv8_AccessPermType_"/></para>
+<para>For R52 refer, &quot;Table 4. AP[2:1] Data access permissions for EL1-controlled MPU&quot; in <ulink url="https://developer.arm.com/documentation/102199/0001/System-Control/AArch32-register-descriptions/Protection-Region-Base-Address-Register">https://developer.arm.com/documentation/102199/0001/System-Control/AArch32-register-descriptions/Protection-Region-Base-Address-Register</ulink></para>
+<para>For Armv8-M (M33) refer, &quot;D1.2.171 - MPU_RBAR, MPU Region Base Address Register - Field descriptions - AP[2:1], bits [2:1]&quot; in Armv8-M Architecture Reference Manual - <ulink url="https://developer.arm.com/documentation/ddi0553/by">https://developer.arm.com/documentation/ddi0553/by</ulink> </para>
+</description>
+      <member refid="group__ARCH__MPU__ARMV8_1gaa992572056fbc84d0623a0c31080f848" kind="define"><name>ARCH_MPU_ARMV8_ACCESS_PERM_RW_PRIV</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga369c90464157e5a5afc2a3407ee9cbed" kind="define"><name>ARCH_MPU_ARMV8_ACCESS_PERM_RW_ANY</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga0bdb0560a9e074e06fe5ae1afe474879" kind="define"><name>ARCH_MPU_ARMV8_ACCESS_PERM_RO_PRIV</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga015f64edfbe1bfe991e3cc5f0bcdd1a5" kind="define"><name>ARCH_MPU_ARMV8_ACCESS_PERM_RO_ANY</name></member>
+    </sectiondef>
+    <sectiondef kind="user-defined">
+      <header>Access permission attribute for EL2-controlled MPU regions</header>
+      <description><para><anchor id="group__ARCH__MPU__ARMV8_1Arch_MpuArmv8_El2AccessPermType_"/></para>
+<para>For R52 refer, &quot;Table 4. AP[2:1] Data access permissions for EL2-controlled MPU&quot; in <ulink url="https://developer.arm.com/documentation/102199/0001/System-Control/AArch32-register-descriptions/Hyp-Protection-Region-Base-Address-Register">https://developer.arm.com/documentation/102199/0001/System-Control/AArch32-register-descriptions/Hyp-Protection-Region-Base-Address-Register</ulink></para>
+<para><simplesect kind="note"><para>NA for Armv8-M (M33) </para>
+</simplesect>
+</para>
+</description>
+      <member refid="group__ARCH__MPU__ARMV8_1ga536255dc2d09286382f24b146e24c12e" kind="define"><name>ARCH_MPU_ARMV8_EL2_ACCESS_PERM_RW_EL2</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga43fc7bc6643ebd17320301b3a9ab53f3" kind="define"><name>ARCH_MPU_ARMV8_EL2_ACCESS_PERM_RW_ANY</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga6d1194cd051d184f462efacc05ba1f09" kind="define"><name>ARCH_MPU_ARMV8_EL2_ACCESS_PERM_RO_EL2</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga899041b9dabd892984af086e8c9d0e01" kind="define"><name>ARCH_MPU_ARMV8_EL2_ACCESS_PERM_RO_ANY</name></member>
+    </sectiondef>
+    <sectiondef kind="user-defined">
+      <header>Shareability attribute for Normal memory regions</header>
+      <description><para><anchor id="group__ARCH__MPU__ARMV8_1Arch_MpuArmv8_ShareabilityType_"/></para>
+<para>For R52 refer, &quot;Table 3. SH[1:0] field encoding for Normal memory&quot; in :-<itemizedlist>
+<listitem><para><ulink url="https://developer.arm.com/documentation/102199/0001/System-Control/AArch32-register-descriptions/Protection-Region-Base-Address-Register">https://developer.arm.com/documentation/102199/0001/System-Control/AArch32-register-descriptions/Protection-Region-Base-Address-Register</ulink></para>
+</listitem><listitem><para><ulink url="https://developer.arm.com/documentation/102199/0001/System-Control/AArch32-register-descriptions/Hyp-Protection-Region-Base-Address-Register">https://developer.arm.com/documentation/102199/0001/System-Control/AArch32-register-descriptions/Hyp-Protection-Region-Base-Address-Register</ulink></para>
+</listitem></itemizedlist>
+</para>
+<para>For Armv8-M (M33) refer, &quot;D1.2.171 - MPU_RBAR, MPU Region Base Address Register - Field descriptions - SH, bits [4:3]&quot; in Armv8-M Architecture Reference Manual - <ulink url="https://developer.arm.com/documentation/ddi0553/by">https://developer.arm.com/documentation/ddi0553/by</ulink></para>
+<para><simplesect kind="note"><para>Locations that are marked as Inner or Outer Shareable are treated as Non-cacheable, regardless of their cacheability attributes. </para>
+</simplesect>
+</para>
+</description>
+      <member refid="group__ARCH__MPU__ARMV8_1ga40c6db4fe33c424bead6e026eb6c2216" kind="define"><name>ARCH_MPU_ARMV8_SHAREABILITY_NONE</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1gaeb2eae5264c36293d7818305f1662908" kind="define"><name>ARCH_MPU_ARMV8_SHAREABILITY_OUTER</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga10871eee3d2c2f3e02053bbfb06f1f7a" kind="define"><name>ARCH_MPU_ARMV8_SHAREABILITY_INNER</name></member>
+    </sectiondef>
+    <sectiondef kind="user-defined">
+      <header>Armv8-R specific Functions</header>
+      <member refid="group__ARCH__MPU__ARMV8_1ga8de7f024e4ee2b409a5f482de72a20e1" kind="define"><name>Arch_MpuArmv8_El1ConfigMemoryAttributes</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga61a85ca0f6a59a529b17a22377f91289" kind="define"><name>Arch_MpuArmv8_El1ConfigRegions</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga9750ee8d2d9aa06d7fde28488534a19e" kind="define"><name>Arch_MpuArmv8_El1Enable</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga86aa41745681737c5932148f43bb289b" kind="define"><name>Arch_MpuArmv8_El1Disable</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1gae8bff399da30bdf390ff744508c16c15" kind="function"><name>Arch_MpuArmv8_El2ConfigMemoryAttributes</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga41e54358bb3cc61bd91c7bd3b2277dd9" kind="function"><name>Arch_MpuArmv8_El2ConfigRegions</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga386edf4c75566f5cd9094a0301d6b49d" kind="function"><name>Arch_MpuArmv8_El2Enable</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1gab21d6afb8b5a859cd971551ebb4ec51c" kind="function"><name>Arch_MpuArmv8_El2Disable</name></member>
+    </sectiondef>
+    <sectiondef kind="define">
+      <member refid="group__ARCH__MPU__ARMV8_1ga393b3e442fb5ff800d65f178a1e120aa" kind="define"><name>ARCH_MPU_ARMV8_ACCESS_PERM_MAX</name></member>
+    </sectiondef>
+    <sectiondef kind="typedef">
+      <member refid="group__ARCH__MPU__ARMV8_1gafb446ad27784d9970f9985a4b099e082" kind="typedef"><name>Arch_MpuArmv8_AccessPermType</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga21f31c035dd44799344c7aa4d6072168" kind="typedef"><name>Arch_MpuArmv8_ShareabilityType</name></member>
+    </sectiondef>
+    <sectiondef kind="func">
+      <member refid="group__ARCH__MPU__ARMV8_1gacbf64c7fb4395cdab0ec4343a40e38d5" kind="function"><name>Arch_MpuArmv8_ConfigMemoryAttributes</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga45f7f05e16f108f054afdda6ce6b96ba" kind="function"><name>Arch_MpuArmv8_ConfigRegions</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1ga5d8b61f350c9b54aa30c9394efeb280b" kind="function"><name>Arch_MpuArmv8_Enable</name></member>
+      <member refid="group__ARCH__MPU__ARMV8_1gab031645c2048e560794f491db264469a" kind="function"><name>Arch_MpuArmv8_Disable</name></member>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="/nightlybuilds/mcu_sdk/internal/jenkins/release_area/mcu_sdk/source/arch/include/arch_mpu_armv8.h"/>
+  </compounddef>
+</doxygen>

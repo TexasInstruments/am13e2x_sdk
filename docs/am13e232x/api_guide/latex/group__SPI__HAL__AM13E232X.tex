@@ -1,0 +1,502 @@
+\doxysubsection{SPI HAL API}
+\hypertarget{group__SPI__HAL__AM13E232X}{}\label{group__SPI__HAL__AM13E232X}\index{SPI HAL API@{SPI HAL API}}
+\doxysubsubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structSpi__Hal__InitParamsType}{Spi\+\_\+\+Hal\+\_\+\+Init\+Params\+Type}}
+\begin{DoxyCompactList}\small\item\em SPI HW initialization parameters. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structSpi__Hal__ReConfigParamsType}{Spi\+\_\+\+Hal\+\_\+\+Re\+Config\+Params\+Type}}
+\begin{DoxyCompactList}\small\item\em SPI HW reconfiguration parameters. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}}
+\begin{DoxyCompactList}\small\item\em SPI HW instance structure. Should not be modified by application directly. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structSpi__Hal__TransferStatusType}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Status\+Type}}
+\begin{DoxyCompactList}\small\item\em SPI Transfer status. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__SPI__HAL__AM13E232X_ga9ba57b102702a6feacdd656c23e6af86}\label{group__SPI__HAL__AM13E232X_ga9ba57b102702a6feacdd656c23e6af86} 
+\#define {\bfseries SPI\+\_\+\+HAL\+\_\+\+DMA\+\_\+\+ADDR\+\_\+\+ERROR\+\_\+\+MASK}~(1U $<$$<$ 31U)
+\begin{DoxyCompactList}\small\item\em DMA address error mask. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__SPI__HAL__AM13E232X_gae632d6dffabcbc8cd53422bde5377156}\label{group__SPI__HAL__AM13E232X_gae632d6dffabcbc8cd53422bde5377156} 
+enum \mbox{\hyperlink{group__SPI__HAL__AM13E232X_gae632d6dffabcbc8cd53422bde5377156}{Spi\+\_\+\+Hal\+\_\+\+Mode\+Type}} \{ {\bfseries SPI\+\_\+\+HAL\+\_\+\+MODE\+\_\+\+CONTROLLER}
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+MODE\+\_\+\+PERIPHERAL}
+ \}
+\begin{DoxyCompactList}\small\item\em SPI Mode. \end{DoxyCompactList}\item 
+\Hypertarget{group__SPI__HAL__AM13E232X_ga8d0f90a605b0298d15f2355d3c465712}\label{group__SPI__HAL__AM13E232X_ga8d0f90a605b0298d15f2355d3c465712} 
+enum \mbox{\hyperlink{group__SPI__HAL__AM13E232X_ga8d0f90a605b0298d15f2355d3c465712}{Spi\+\_\+\+Hal\+\_\+\+Data\+Width\+Type}} \{ \newline
+{\bfseries SPI\+\_\+\+HAL\+\_\+\+DATA\+\_\+\+WIDTH\+\_\+4} = 4U
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+DATA\+\_\+\+WIDTH\+\_\+5} = 5U
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+DATA\+\_\+\+WIDTH\+\_\+6} = 6U
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+DATA\+\_\+\+WIDTH\+\_\+7} = 7U
+, \newline
+{\bfseries SPI\+\_\+\+HAL\+\_\+\+DATA\+\_\+\+WIDTH\+\_\+8} = 8U
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+DATA\+\_\+\+WIDTH\+\_\+9} = 9U
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+DATA\+\_\+\+WIDTH\+\_\+10} = 10U
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+DATA\+\_\+\+WIDTH\+\_\+11} = 11U
+, \newline
+{\bfseries SPI\+\_\+\+HAL\+\_\+\+DATA\+\_\+\+WIDTH\+\_\+12} = 12U
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+DATA\+\_\+\+WIDTH\+\_\+13} = 13U
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+DATA\+\_\+\+WIDTH\+\_\+14} = 14U
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+DATA\+\_\+\+WIDTH\+\_\+15} = 15U
+, \newline
+{\bfseries SPI\+\_\+\+HAL\+\_\+\+DATA\+\_\+\+WIDTH\+\_\+16} = 16U
+ \}
+\begin{DoxyCompactList}\small\item\em SPI Data Size. \end{DoxyCompactList}\item 
+\Hypertarget{group__SPI__HAL__AM13E232X_ga318ea4ece2aa9d9262dfc392e7698d4f}\label{group__SPI__HAL__AM13E232X_ga318ea4ece2aa9d9262dfc392e7698d4f} 
+enum \mbox{\hyperlink{group__SPI__HAL__AM13E232X_ga318ea4ece2aa9d9262dfc392e7698d4f}{Spi\+\_\+\+Hal\+\_\+\+Frame\+Format\+Type}} \{ \newline
+{\bfseries SPI\+\_\+\+HAL\+\_\+\+FRAMEFORMAT\+\_\+\+MOTO\+\_\+3\+WIRE\+\_\+\+POL0\+\_\+\+PHA0}
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+FRAMEFORMAT\+\_\+\+MOTO\+\_\+3\+WIRE\+\_\+\+POL0\+\_\+\+PHA1}
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+FRAMEFORMAT\+\_\+\+MOTO\+\_\+3\+WIRE\+\_\+\+POL1\+\_\+\+PHA0}
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+FRAMEFORMAT\+\_\+\+MOTO\+\_\+3\+WIRE\+\_\+\+POL1\+\_\+\+PHA1}
+, \newline
+{\bfseries SPI\+\_\+\+HAL\+\_\+\+FRAMEFORMAT\+\_\+\+MOTO\+\_\+4\+WIRE\+\_\+\+POL0\+\_\+\+PHA0}
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+FRAMEFORMAT\+\_\+\+MOTO\+\_\+4\+WIRE\+\_\+\+POL0\+\_\+\+PHA1}
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+FRAMEFORMAT\+\_\+\+MOTO\+\_\+4\+WIRE\+\_\+\+POL1\+\_\+\+PHA0}
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+FRAMEFORMAT\+\_\+\+MOTO\+\_\+4\+WIRE\+\_\+\+POL1\+\_\+\+PHA1}
+, \newline
+{\bfseries SPI\+\_\+\+HAL\+\_\+\+FRAMEFORMAT\+\_\+\+TI}
+ \}
+\begin{DoxyCompactList}\small\item\em SPI Frame Format. \end{DoxyCompactList}\item 
+\Hypertarget{group__SPI__HAL__AM13E232X_gaa07d1b0b0ecedbc560474b4290aa1a94}\label{group__SPI__HAL__AM13E232X_gaa07d1b0b0ecedbc560474b4290aa1a94} 
+enum \mbox{\hyperlink{group__SPI__HAL__AM13E232X_gaa07d1b0b0ecedbc560474b4290aa1a94}{Spi\+\_\+\+Hal\+\_\+\+Bit\+Order\+Type}} \{ {\bfseries SPI\+\_\+\+HAL\+\_\+\+BITORDER\+\_\+\+MSB\+\_\+\+FIRST}
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+BITORDER\+\_\+\+LSB\+\_\+\+FIRST}
+ \}
+\begin{DoxyCompactList}\small\item\em SPI Bit Order. \end{DoxyCompactList}\item 
+\Hypertarget{group__SPI__HAL__AM13E232X_ga1a9a2b947c81590c4547d3e5eb09050e}\label{group__SPI__HAL__AM13E232X_ga1a9a2b947c81590c4547d3e5eb09050e} 
+enum \mbox{\hyperlink{group__SPI__HAL__AM13E232X_ga1a9a2b947c81590c4547d3e5eb09050e}{Spi\+\_\+\+Hal\+\_\+\+Parity\+Type}} \{ {\bfseries SPI\+\_\+\+HAL\+\_\+\+PARITY\+\_\+\+NONE}
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+PARITY\+\_\+\+ODD}
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+PARITY\+\_\+\+EVEN}
+ \}
+\begin{DoxyCompactList}\small\item\em SPI Parity. \end{DoxyCompactList}\item 
+\Hypertarget{group__SPI__HAL__AM13E232X_ga678ef06c8607ee0f0fe89c16fe494fac}\label{group__SPI__HAL__AM13E232X_ga678ef06c8607ee0f0fe89c16fe494fac} 
+enum \mbox{\hyperlink{group__SPI__HAL__AM13E232X_ga678ef06c8607ee0f0fe89c16fe494fac}{Spi\+\_\+\+Hal\+\_\+\+State\+Type}} \{ {\bfseries SPI\+\_\+\+HAL\+\_\+\+STATE\+\_\+\+UNCONFIGURED}
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+STATE\+\_\+\+READY}
+, {\bfseries SPI\+\_\+\+HAL\+\_\+\+STATE\+\_\+\+TRANSFER}
+ \}
+\begin{DoxyCompactList}\small\item\em SPI State. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__SPI__HAL__AM13E232X_ga8fef08d0293f3455fd3745607e4924aa}{Spi\+\_\+\+Hal\+\_\+\+Init\+Params\+Set\+Default}} (\mbox{\hyperlink{structSpi__Hal__InitParamsType}{Spi\+\_\+\+Hal\+\_\+\+Init\+Params\+Type}} \texorpdfstring{$\ast$}{*}params\+Ptr)
+\begin{DoxyCompactList}\small\item\em Initialize params. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__SPI__HAL__AM13E232X_ga0340f7f24e321bdbc56b438f9171145e}{Spi\+\_\+\+Hal\+\_\+\+Init}} (\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}instance\+Ptr, const \mbox{\hyperlink{structSpi__Hal__InitParamsType}{Spi\+\_\+\+Hal\+\_\+\+Init\+Params\+Type}} \texorpdfstring{$\ast$}{*}params\+Ptr)
+\begin{DoxyCompactList}\small\item\em Initialize a SPI HW instance. \end{DoxyCompactList}\item 
+\Hypertarget{group__SPI__HAL__AM13E232X_ga775248f0383d74a3d6d3ce03fd8dc1eb}\label{group__SPI__HAL__AM13E232X_ga775248f0383d74a3d6d3ce03fd8dc1eb} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} {\bfseries Spi\+\_\+\+Hal\+\_\+\+Reconfigure} (\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}instance\+Ptr, const \mbox{\hyperlink{structSpi__Hal__ReConfigParamsType}{Spi\+\_\+\+Hal\+\_\+\+Re\+Config\+Params\+Type}} \texorpdfstring{$\ast$}{*}params\+Ptr)
+\begin{DoxyCompactList}\small\item\em Reconfigure a SPI HW instance to interface with a peripheral device with different configuration. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__SPI__HAL__AM13E232X_gab6d5531916bd1ac4fa8c586dd8664ca7}{Spi\+\_\+\+Hal\+\_\+\+De\+Init}} (\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}instance\+Ptr)
+\begin{DoxyCompactList}\small\item\em De-\/initialize a SPI HW instance. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__SPI__HAL__AM13E232X_ga82ccf91aae0f153cec7a3106d85f3ddd}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Polling}} (\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}instance\+Ptr, void \texorpdfstring{$\ast$}{*}tx\+Buffer\+Ptr, void \texorpdfstring{$\ast$}{*}rx\+Buffer\+Ptr, \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}} size)
+\begin{DoxyCompactList}\small\item\em Transfers data in Polling mode. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__SPI__HAL__AM13E232X_ga7fb3c889df0e806e6fdb35237e4c89d4}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Continue\+Polling}} (\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}instance\+Ptr, \mbox{\hyperlink{structSpi__Hal__TransferStatusType}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Status\+Type}} \texorpdfstring{$\ast$}{*}status\+Ptr)
+\begin{DoxyCompactList}\small\item\em Continues the transfer of remaining bytes and gets transfer status in polling mode. Can be called only when interrupt mode is disabled. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__SPI__HAL__AM13E232X_ga0931352e9fba16ccde93fe84e9461b4b}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Interrupt}} (\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}instance\+Ptr, void \texorpdfstring{$\ast$}{*}tx\+Buffer\+Ptr, void \texorpdfstring{$\ast$}{*}rx\+Buffer\+Ptr, \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}} size)
+\begin{DoxyCompactList}\small\item\em Transfers data in Interrupt Mode. \end{DoxyCompactList}\item 
+\Hypertarget{group__SPI__HAL__AM13E232X_gaa503d35bd3050c62454631175d23a78a}\label{group__SPI__HAL__AM13E232X_gaa503d35bd3050c62454631175d23a78a} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} {\bfseries Spi\+\_\+\+Hal\+\_\+\+Transfer\+Abort} (\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}instance\+Ptr)
+\begin{DoxyCompactList}\small\item\em Abort Transfer operation. Only valid in polling and interrupt mode. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__SPI__HAL__AM13E232X_ga2cd1fe91d9f2e55a9262af1d75cd2842}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Dma}} (\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}instance\+Ptr, void \texorpdfstring{$\ast$}{*}tx\+Buffer\+Ptr, void \texorpdfstring{$\ast$}{*}rx\+Buffer\+Ptr, \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}} size)
+\begin{DoxyCompactList}\small\item\em Transfers data in DMA mode. \end{DoxyCompactList}\item 
+\Hypertarget{group__SPI__HAL__AM13E232X_ga3746371dd50bddba4ecf0a5caa30550b}\label{group__SPI__HAL__AM13E232X_ga3746371dd50bddba4ecf0a5caa30550b} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} {\bfseries Spi\+\_\+\+Hal\+\_\+\+Transfer\+Abort\+Dma} (\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}instance\+Ptr)
+\begin{DoxyCompactList}\small\item\em Abort Transfer operation. Only valid in DMA mode. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} \mbox{\hyperlink{group__SPI__HAL__AM13E232X_ga5ee6b53a69a32bd525c14ce353104712}{Spi\+\_\+\+Hal\+\_\+\+Discard\+Rx\+Fifo\+Contents}} (\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}instance\+Ptr, uint32\+\_\+t timeout\+Cpu\+Cycles)
+\begin{DoxyCompactList}\small\item\em Discard all RX FIFO contents. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__SPI__HAL__AM13E232X_ga3cb32749f40cab5fdddf1c05edcba4fc}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Complete\+Callback}} (\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}instance\+Ptr, void \texorpdfstring{$\ast$}{*}user\+Args\+Ptr)
+\begin{DoxyCompactList}\small\item\em Callback that is called when Transfer completes. Only valid in interrupt or DMA mode. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__SPI__HAL__AM13E232X_ga8da71654178526c08f74b12e800e657d}{Spi\+\_\+\+Hal\+\_\+\+Error\+Callback}} (\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}instance\+Ptr, \mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}} error\+Code\+Mask, void \texorpdfstring{$\ast$}{*}user\+Args\+Ptr)
+\begin{DoxyCompactList}\small\item\em Callback that is called in case of any Transfer error. Only valid in interrupt or DMA mode. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__SPI__HAL__AM13E232X_gaf08228aa482b827fabbc8687e9ca7808}{Spi\+\_\+\+Hal\+\_\+\+Interrupt\+Handler}} (\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}instance\+Ptr)
+\begin{DoxyCompactList}\small\item\em Interrupt handler. Needs to be called from the ISR registered in the device\textquotesingle{}s interrupt controller. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__SPI__HAL__AM13E232X_ga8457320526f18e8481ab3593bdb8a4b8}{Spi\+\_\+\+Hal\+\_\+\+Dma\+Interrupt\+Handler}} (\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}instance\+Ptr)
+\begin{DoxyCompactList}\small\item\em DMA interrupt handler. Needs to be called from the ISR registered in the device\textquotesingle{}s interrupt controller. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{SPI HAL module error codes}
+\label{group__SPI__HAL__AM13E232X_Spi_Hal_ErrorType}%
+\Hypertarget{group__SPI__HAL__AM13E232X_Spi_Hal_ErrorType}%
+
+
+All APIs in this module return below error codes \begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__SPI__HAL__AM13E232X_gafed589d5036863308cd0dcb8840cc461}\label{group__SPI__HAL__AM13E232X_gafed589d5036863308cd0dcb8840cc461} 
+\#define {\bfseries SPI\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE}~(0U)
+\begin{DoxyCompactList}\small\item\em No error. \end{DoxyCompactList}\item 
+\Hypertarget{group__SPI__HAL__AM13E232X_ga9be56ce0406ee1742ebaef42020a7d63}\label{group__SPI__HAL__AM13E232X_ga9be56ce0406ee1742ebaef42020a7d63} 
+\#define {\bfseries SPI\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+INVALID\+\_\+\+INSTANCE}~(1U)
+\begin{DoxyCompactList}\small\item\em Invalid instance pointer. \end{DoxyCompactList}\item 
+\Hypertarget{group__SPI__HAL__AM13E232X_ga49b5941d31a942b7a45102861f012f90}\label{group__SPI__HAL__AM13E232X_ga49b5941d31a942b7a45102861f012f90} 
+\#define {\bfseries SPI\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+INVALID\+\_\+\+PARAMS}~(2U)
+\begin{DoxyCompactList}\small\item\em Invalid parameters. \end{DoxyCompactList}\item 
+\Hypertarget{group__SPI__HAL__AM13E232X_ga7ec6e085d63e908527bc8db1f4bf4ee7}\label{group__SPI__HAL__AM13E232X_ga7ec6e085d63e908527bc8db1f4bf4ee7} 
+\#define {\bfseries SPI\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+UNSUPPORTED\+\_\+\+FEATURE}~(3U)
+\begin{DoxyCompactList}\small\item\em Unsupported feature. \end{DoxyCompactList}\item 
+\Hypertarget{group__SPI__HAL__AM13E232X_gaf6876cd91e347860433946aa3682d7ca}\label{group__SPI__HAL__AM13E232X_gaf6876cd91e347860433946aa3682d7ca} 
+\#define {\bfseries SPI\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+HW\+\_\+\+BUSY}~(4U)
+\begin{DoxyCompactList}\small\item\em Transfer fail since underlying HW was busy. \end{DoxyCompactList}\item 
+\Hypertarget{group__SPI__HAL__AM13E232X_ga900055f2e01da8fcdc2fb663b878e66b}\label{group__SPI__HAL__AM13E232X_ga900055f2e01da8fcdc2fb663b878e66b} 
+\#define {\bfseries SPI\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+TIMEOUT}~(5U)
+\begin{DoxyCompactList}\small\item\em Timeout while doing operation. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+\begin{DoxyNote}{Note}
+All transfer APIs are non-\/blocking unless specified otherwise, i.\+e they don\textquotesingle{}t wait for the RX/\+TX operation to complete.
+\end{DoxyNote}
+SPI Transfer APIs can be used in below operation modes
+\begin{DoxyItemize}
+\item Polling mode
+\begin{DoxyItemize}
+\item APIs to use for data transfer \doxylink{group__SPI__HAL__AM13E232X_ga82ccf91aae0f153cec7a3106d85f3ddd}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Polling}, Spi\+\_\+\+Hal\+\_\+\+Transfer\+Continue\+Polling.
+\item APIs to use to cancel or abort a data transfer \doxylink{group__SPI__HAL__AM13E232X_gaa503d35bd3050c62454631175d23a78a}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Abort}
+\item \doxylink{group__SPI__HAL__AM13E232X_gaf08228aa482b827fabbc8687e9ca7808}{Spi\+\_\+\+Hal\+\_\+\+Interrupt\+Handler} MUST not be registered to CPU interrupt line
+\item \doxylink{group__SPI__HAL__AM13E232X_ga3cb32749f40cab5fdddf1c05edcba4fc}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Complete\+Callback}, is not called in this mode
+\end{DoxyItemize}
+\item Interrupt mode
+\begin{DoxyItemize}
+\item APIs to use for data transfer \doxylink{group__SPI__HAL__AM13E232X_ga0931352e9fba16ccde93fe84e9461b4b}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Interrupt}
+\item APIs to use to cancel or abort a data transfer \doxylink{group__SPI__HAL__AM13E232X_gaa503d35bd3050c62454631175d23a78a}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Abort}
+\item Callback functions to be implemented by application -\/
+\begin{DoxyItemize}
+\item \doxylink{group__SPI__HAL__AM13E232X_ga3cb32749f40cab5fdddf1c05edcba4fc}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Complete\+Callback} is called when the transfer completes
+\item \doxylink{group__SPI__HAL__AM13E232X_ga8da71654178526c08f74b12e800e657d}{Spi\+\_\+\+Hal\+\_\+\+Error\+Callback} is called in case of any error during transfer
+\end{DoxyItemize}
+\item \doxylink{group__SPI__HAL__AM13E232X_gaf08228aa482b827fabbc8687e9ca7808}{Spi\+\_\+\+Hal\+\_\+\+Interrupt\+Handler} MUST be registered to CPU interrupt line
+\end{DoxyItemize}
+\item DMA mode
+\begin{DoxyItemize}
+\item APIs to use for data transfer \doxylink{group__SPI__HAL__AM13E232X_ga2cd1fe91d9f2e55a9262af1d75cd2842}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Dma}
+\item APIs to use to cancel or abort a data transfer \doxylink{group__SPI__HAL__AM13E232X_ga3746371dd50bddba4ecf0a5caa30550b}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Abort\+Dma}
+\item Callback functions to be implemented by application,
+\begin{DoxyItemize}
+\item \doxylink{group__SPI__HAL__AM13E232X_ga3cb32749f40cab5fdddf1c05edcba4fc}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Complete\+Callback} is called when the transfer completes
+\item \doxylink{group__SPI__HAL__AM13E232X_ga8da71654178526c08f74b12e800e657d}{Spi\+\_\+\+Hal\+\_\+\+Error\+Callback} is called in case of any error during transfer
+\end{DoxyItemize}
+\item \doxylink{group__SPI__HAL__AM13E232X_gaf08228aa482b827fabbc8687e9ca7808}{Spi\+\_\+\+Hal\+\_\+\+Interrupt\+Handler} MUST be registered to CPU interrupt line. In addition DMA interrupt handler MUST also be registered (TODO\+: review this statement. Should the SPI interrupt be registered?)
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+Parameter size is not in bytes, but multiples of datawidth configured. Application must make sure the input buffers are of type \doxylink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_gadde6aaee8457bee49c2a92621fe22b79}{uint8} in case datawidth \texorpdfstring{$<$}{<}= 8 and \doxylink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga05f6b0ae8f6a6e135b0e290c25fe0e4e}{uint16} in case datawidth \texorpdfstring{$>$}{>} 8. 
+\end{DoxyNote}
+
+\end{DoxyItemize}
+
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__SPI__HAL__AM13E232X_gab6d5531916bd1ac4fa8c586dd8664ca7}\index{SPI HAL API@{SPI HAL API}!Spi\_Hal\_DeInit@{Spi\_Hal\_DeInit}}
+\index{Spi\_Hal\_DeInit@{Spi\_Hal\_DeInit}!SPI HAL API@{SPI HAL API}}
+\doxysubsubsubsection{\texorpdfstring{Spi\_Hal\_DeInit()}{Spi\_Hal\_DeInit()}}
+{\footnotesize\ttfamily \label{group__SPI__HAL__AM13E232X_gab6d5531916bd1ac4fa8c586dd8664ca7} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} Spi\+\_\+\+Hal\+\_\+\+De\+Init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{instance\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+De-\/initialize a SPI HW instance. 
+
+Disable the HW and any enabled interrupts at the SPI HW. Interrupts at CPU should be disabled by the application before calling this API.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em instance\+Ptr} & Pointer to SPI HW instance\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{group__SPI__HAL__AM13E232X_gafed589d5036863308cd0dcb8840cc461}{SPI\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE} on success, otherwise error code \doxylink{group__SPI__HAL__AM13E232X_Spi_Hal_ErrorType}{Spi\+\_\+\+Hal\+\_\+\+Error\+Type} 
+\end{DoxyReturn}
+\Hypertarget{group__SPI__HAL__AM13E232X_ga5ee6b53a69a32bd525c14ce353104712}\index{SPI HAL API@{SPI HAL API}!Spi\_Hal\_DiscardRxFifoContents@{Spi\_Hal\_DiscardRxFifoContents}}
+\index{Spi\_Hal\_DiscardRxFifoContents@{Spi\_Hal\_DiscardRxFifoContents}!SPI HAL API@{SPI HAL API}}
+\doxysubsubsubsection{\texorpdfstring{Spi\_Hal\_DiscardRxFifoContents()}{Spi\_Hal\_DiscardRxFifoContents()}}
+{\footnotesize\ttfamily \label{group__SPI__HAL__AM13E232X_ga5ee6b53a69a32bd525c14ce353104712} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} Spi\+\_\+\+Hal\+\_\+\+Discard\+Rx\+Fifo\+Contents (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{instance\+Ptr}{, }\item[{uint32\+\_\+t}]{timeout\+Cpu\+Cycles}{}\end{DoxyParamCaption})}
+
+
+
+Discard all RX FIFO contents. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em instance\+Ptr} & Pointer to SPI HW instance \\
+\hline
+\mbox{\texttt{ in}}  & {\em timeout\+Cpu\+Cycles} & CPU cycles to prevent infinite loop. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__SPI__HAL__AM13E232X_ga8457320526f18e8481ab3593bdb8a4b8}\index{SPI HAL API@{SPI HAL API}!Spi\_Hal\_DmaInterruptHandler@{Spi\_Hal\_DmaInterruptHandler}}
+\index{Spi\_Hal\_DmaInterruptHandler@{Spi\_Hal\_DmaInterruptHandler}!SPI HAL API@{SPI HAL API}}
+\doxysubsubsubsection{\texorpdfstring{Spi\_Hal\_DmaInterruptHandler()}{Spi\_Hal\_DmaInterruptHandler()}}
+{\footnotesize\ttfamily \label{group__SPI__HAL__AM13E232X_ga8457320526f18e8481ab3593bdb8a4b8} 
+void Spi\+\_\+\+Hal\+\_\+\+Dma\+Interrupt\+Handler (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{instance\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+DMA interrupt handler. Needs to be called from the ISR registered in the device\textquotesingle{}s interrupt controller. 
+
+Application MUST register an ISR against the appropriate DMA interrupt number after \doxylink{group__SPI__HAL__AM13E232X_ga0340f7f24e321bdbc56b438f9171145e}{Spi\+\_\+\+Hal\+\_\+\+Init}. This function must be called as part of the ISR with the right parameters.
+
+The DMA interrupt handler will call one of below callbacks, depending on the conditions detected within the interrupt handler. The DMA interrupt handler will also clear status and interrupt bits as needed for correct operation.
+
+In each of the callbacks, user arguments passed during initialization are passed back to the user.
+
+The callbacks need to be implemented by the application. This driver provides weak definitions for these.
+
+The supported callbacks are,
+\begin{DoxyItemize}
+\item \doxylink{group__SPI__HAL__AM13E232X_ga3cb32749f40cab5fdddf1c05edcba4fc}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Complete\+Callback}
+\item \doxylink{group__SPI__HAL__AM13E232X_ga8da71654178526c08f74b12e800e657d}{Spi\+\_\+\+Hal\+\_\+\+Error\+Callback}
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em instance\+Ptr} & Pointer to SPI HW instance \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__SPI__HAL__AM13E232X_ga8da71654178526c08f74b12e800e657d}\index{SPI HAL API@{SPI HAL API}!Spi\_Hal\_ErrorCallback@{Spi\_Hal\_ErrorCallback}}
+\index{Spi\_Hal\_ErrorCallback@{Spi\_Hal\_ErrorCallback}!SPI HAL API@{SPI HAL API}}
+\doxysubsubsubsection{\texorpdfstring{Spi\_Hal\_ErrorCallback()}{Spi\_Hal\_ErrorCallback()}}
+{\footnotesize\ttfamily \label{group__SPI__HAL__AM13E232X_ga8da71654178526c08f74b12e800e657d} 
+void Spi\+\_\+\+Hal\+\_\+\+Error\+Callback (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{instance\+Ptr}{, }\item[{\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}}]{error\+Code\+Mask}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{user\+Args\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Callback that is called in case of any Transfer error. Only valid in interrupt or DMA mode. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em instance\+Ptr} & Pointer to SPI HW instance \\
+\hline
+\mbox{\texttt{ in}}  & {\em error\+Code\+Mask} & Error code mask indicating the type of error \\
+\hline
+\mbox{\texttt{ in}}  & {\em user\+Args\+Ptr} & Pointer to user arguments passed during initialization \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__SPI__HAL__AM13E232X_ga0340f7f24e321bdbc56b438f9171145e}\index{SPI HAL API@{SPI HAL API}!Spi\_Hal\_Init@{Spi\_Hal\_Init}}
+\index{Spi\_Hal\_Init@{Spi\_Hal\_Init}!SPI HAL API@{SPI HAL API}}
+\doxysubsubsubsection{\texorpdfstring{Spi\_Hal\_Init()}{Spi\_Hal\_Init()}}
+{\footnotesize\ttfamily \label{group__SPI__HAL__AM13E232X_ga0340f7f24e321bdbc56b438f9171145e} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} Spi\+\_\+\+Hal\+\_\+\+Init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{instance\+Ptr}{, }\item[{const \mbox{\hyperlink{structSpi__Hal__InitParamsType}{Spi\+\_\+\+Hal\+\_\+\+Init\+Params\+Type}} \texorpdfstring{$\ast$}{*}}]{params\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Initialize a SPI HW instance. 
+
+Initializes the SPI hardware instance with the provided configuration parameters. The function configures timing parameters, operating parameters and prepares hardware for transmission.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in,out}}  & {\em instance\+Ptr} & Pointer to SPI HW instance \\
+\hline
+\mbox{\texttt{ in}}  & {\em params\+Ptr} & Pointer to SPI HW initialization parameters\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{group__SPI__HAL__AM13E232X_gafed589d5036863308cd0dcb8840cc461}{SPI\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE} on success, otherwise error code \doxylink{group__SPI__HAL__AM13E232X_Spi_Hal_ErrorType}{Spi\+\_\+\+Hal\+\_\+\+Error\+Type} 
+\end{DoxyReturn}
+\Hypertarget{group__SPI__HAL__AM13E232X_ga8fef08d0293f3455fd3745607e4924aa}\index{SPI HAL API@{SPI HAL API}!Spi\_Hal\_InitParamsSetDefault@{Spi\_Hal\_InitParamsSetDefault}}
+\index{Spi\_Hal\_InitParamsSetDefault@{Spi\_Hal\_InitParamsSetDefault}!SPI HAL API@{SPI HAL API}}
+\doxysubsubsubsection{\texorpdfstring{Spi\_Hal\_InitParamsSetDefault()}{Spi\_Hal\_InitParamsSetDefault()}}
+{\footnotesize\ttfamily \label{group__SPI__HAL__AM13E232X_ga8fef08d0293f3455fd3745607e4924aa} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} Spi\+\_\+\+Hal\+\_\+\+Init\+Params\+Set\+Default (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpi__Hal__InitParamsType}{Spi\+\_\+\+Hal\+\_\+\+Init\+Params\+Type}} \texorpdfstring{$\ast$}{*}}]{params\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Initialize params. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ out}}  & {\em params\+Ptr} & Pointer to SPI HW initialization parameters\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{group__SPI__HAL__AM13E232X_gafed589d5036863308cd0dcb8840cc461}{SPI\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE} on success, otherwise error code \doxylink{group__SPI__HAL__AM13E232X_Spi_Hal_ErrorType}{Spi\+\_\+\+Hal\+\_\+\+Error\+Type} 
+\end{DoxyReturn}
+\Hypertarget{group__SPI__HAL__AM13E232X_gaf08228aa482b827fabbc8687e9ca7808}\index{SPI HAL API@{SPI HAL API}!Spi\_Hal\_InterruptHandler@{Spi\_Hal\_InterruptHandler}}
+\index{Spi\_Hal\_InterruptHandler@{Spi\_Hal\_InterruptHandler}!SPI HAL API@{SPI HAL API}}
+\doxysubsubsubsection{\texorpdfstring{Spi\_Hal\_InterruptHandler()}{Spi\_Hal\_InterruptHandler()}}
+{\footnotesize\ttfamily \label{group__SPI__HAL__AM13E232X_gaf08228aa482b827fabbc8687e9ca7808} 
+void Spi\+\_\+\+Hal\+\_\+\+Interrupt\+Handler (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{instance\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Interrupt handler. Needs to be called from the ISR registered in the device\textquotesingle{}s interrupt controller. 
+
+Application MUST register an ISR against the appropriate CPU interrupt number after \doxylink{group__SPI__HAL__AM13E232X_ga0340f7f24e321bdbc56b438f9171145e}{Spi\+\_\+\+Hal\+\_\+\+Init}. This function must be called as part of the ISR with the right parameters. When polling is enabled as part of \doxylink{group__SPI__HAL__AM13E232X_ga0340f7f24e321bdbc56b438f9171145e}{Spi\+\_\+\+Hal\+\_\+\+Init}, the interrupt handler should not be registered.
+
+The interrupt handler will call one of below callbacks, depending on the conditions detected within the interrupt handler. The interrupt handler will also clear status and interrupt bits as needed for correct operation.
+
+In each of the callbacks, user arguments passed during initialization are passed back to the user.
+
+The callbacks need to be implemented by the application. This driver provides weak definitions for these.
+
+The supported callbacks are,
+\begin{DoxyItemize}
+\item \doxylink{group__SPI__HAL__AM13E232X_ga3cb32749f40cab5fdddf1c05edcba4fc}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Complete\+Callback}
+\item \doxylink{group__SPI__HAL__AM13E232X_ga8da71654178526c08f74b12e800e657d}{Spi\+\_\+\+Hal\+\_\+\+Error\+Callback}
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em instance\+Ptr} & Pointer to SPI HW instance \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__SPI__HAL__AM13E232X_ga3cb32749f40cab5fdddf1c05edcba4fc}\index{SPI HAL API@{SPI HAL API}!Spi\_Hal\_TransferCompleteCallback@{Spi\_Hal\_TransferCompleteCallback}}
+\index{Spi\_Hal\_TransferCompleteCallback@{Spi\_Hal\_TransferCompleteCallback}!SPI HAL API@{SPI HAL API}}
+\doxysubsubsubsection{\texorpdfstring{Spi\_Hal\_TransferCompleteCallback()}{Spi\_Hal\_TransferCompleteCallback()}}
+{\footnotesize\ttfamily \label{group__SPI__HAL__AM13E232X_ga3cb32749f40cab5fdddf1c05edcba4fc} 
+void Spi\+\_\+\+Hal\+\_\+\+Transfer\+Complete\+Callback (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{instance\+Ptr}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{user\+Args\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Callback that is called when Transfer completes. Only valid in interrupt or DMA mode. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em instance\+Ptr} & Pointer to SPI HW instance \\
+\hline
+\mbox{\texttt{ in}}  & {\em user\+Args\+Ptr} & Pointer to user arguments passed during initialization \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__SPI__HAL__AM13E232X_ga7fb3c889df0e806e6fdb35237e4c89d4}\index{SPI HAL API@{SPI HAL API}!Spi\_Hal\_TransferContinuePolling@{Spi\_Hal\_TransferContinuePolling}}
+\index{Spi\_Hal\_TransferContinuePolling@{Spi\_Hal\_TransferContinuePolling}!SPI HAL API@{SPI HAL API}}
+\doxysubsubsubsection{\texorpdfstring{Spi\_Hal\_TransferContinuePolling()}{Spi\_Hal\_TransferContinuePolling()}}
+{\footnotesize\ttfamily \label{group__SPI__HAL__AM13E232X_ga7fb3c889df0e806e6fdb35237e4c89d4} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} Spi\+\_\+\+Hal\+\_\+\+Transfer\+Continue\+Polling (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{instance\+Ptr}{, }\item[{\mbox{\hyperlink{structSpi__Hal__TransferStatusType}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Status\+Type}} \texorpdfstring{$\ast$}{*}}]{status\+Ptr}{}\end{DoxyParamCaption})}
+
+
+
+Continues the transfer of remaining bytes and gets transfer status in polling mode. Can be called only when interrupt mode is disabled. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em instance\+Ptr} & Pointer to SPI HW instance \\
+\hline
+\mbox{\texttt{ in,out}}  & {\em status\+Ptr} & Pointer that stores the status of current transfer\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{group__SPI__HAL__AM13E232X_gafed589d5036863308cd0dcb8840cc461}{SPI\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE} on success, otherwise error code \doxylink{group__SPI__HAL__AM13E232X_Spi_Hal_ErrorType}{Spi\+\_\+\+Hal\+\_\+\+Error\+Type} 
+\end{DoxyReturn}
+\Hypertarget{group__SPI__HAL__AM13E232X_ga2cd1fe91d9f2e55a9262af1d75cd2842}\index{SPI HAL API@{SPI HAL API}!Spi\_Hal\_TransferDma@{Spi\_Hal\_TransferDma}}
+\index{Spi\_Hal\_TransferDma@{Spi\_Hal\_TransferDma}!SPI HAL API@{SPI HAL API}}
+\doxysubsubsubsection{\texorpdfstring{Spi\_Hal\_TransferDma()}{Spi\_Hal\_TransferDma()}}
+{\footnotesize\ttfamily \label{group__SPI__HAL__AM13E232X_ga2cd1fe91d9f2e55a9262af1d75cd2842} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} Spi\+\_\+\+Hal\+\_\+\+Transfer\+Dma (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{instance\+Ptr}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{tx\+Buffer\+Ptr}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{rx\+Buffer\+Ptr}{, }\item[{\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}}]{size}{}\end{DoxyParamCaption})}
+
+
+
+Transfers data in DMA mode. 
+
+Can transfer data in both Controller and Peripheral mode
+
+Depending on the transfer options, it can perform\+:
+\begin{DoxyItemize}
+\item Transmitting data
+\item Receiving data
+\item Both transmitting and receiving data
+\end{DoxyItemize}
+
+The function\+:
+\begin{DoxyItemize}
+\item Performs data transfer (TX and/or RX)
+\end{DoxyItemize}
+
+See also \doxylink{group__SPI__HAL__AM13E232X_ga3cb32749f40cab5fdddf1c05edcba4fc}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Complete\+Callback}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em instance\+Ptr} & Pointer to SPI HW instance \\
+\hline
+\mbox{\texttt{ in}}  & {\em tx\+Buffer\+Ptr} & Pointer to transfer buffer \\
+\hline
+\mbox{\texttt{ in}}  & {\em rx\+Buffer\+Ptr} & Pointer to receive buffer \\
+\hline
+\mbox{\texttt{ in}}  & {\em size} & Number of SPI frames to be transmitted\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\doxylink{group__SPI__HAL__AM13E232X_gafed589d5036863308cd0dcb8840cc461}{SPI\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE} on success, otherwise error code \doxylink{group__SPI__HAL__AM13E232X_Spi_Hal_ErrorType}{Spi\+\_\+\+Hal\+\_\+\+Error\+Type} 
+\end{DoxyReturn}
+\Hypertarget{group__SPI__HAL__AM13E232X_ga0931352e9fba16ccde93fe84e9461b4b}\index{SPI HAL API@{SPI HAL API}!Spi\_Hal\_TransferInterrupt@{Spi\_Hal\_TransferInterrupt}}
+\index{Spi\_Hal\_TransferInterrupt@{Spi\_Hal\_TransferInterrupt}!SPI HAL API@{SPI HAL API}}
+\doxysubsubsubsection{\texorpdfstring{Spi\_Hal\_TransferInterrupt()}{Spi\_Hal\_TransferInterrupt()}}
+{\footnotesize\ttfamily \label{group__SPI__HAL__AM13E232X_ga0931352e9fba16ccde93fe84e9461b4b} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} Spi\+\_\+\+Hal\+\_\+\+Transfer\+Interrupt (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{instance\+Ptr}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{tx\+Buffer\+Ptr}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{rx\+Buffer\+Ptr}{, }\item[{\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}}]{size}{}\end{DoxyParamCaption})}
+
+
+
+Transfers data in Interrupt Mode. 
+
+Can transfer data in both Controller and Peripheral mode
+
+Depending on the transfer options, it can perform\+:
+\begin{DoxyItemize}
+\item Transmitting data
+\item Receiving data
+\item Both transmitting and receiving data
+\end{DoxyItemize}
+
+The function\+:
+\begin{DoxyItemize}
+\item Performs data transfer (TX and/or RX)
+\end{DoxyItemize}
+
+The function returns immediately, and the transfer is handled asynchronously through interrupts. When the transfer is complete, the configured callback function will be invoked.
+
+See also \doxylink{group__SPI__HAL__AM13E232X_ga3cb32749f40cab5fdddf1c05edcba4fc}{Spi\+\_\+\+Hal\+\_\+\+Transfer\+Complete\+Callback}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em instance\+Ptr} & Pointer to SPI HW instance \\
+\hline
+\mbox{\texttt{ in}}  & {\em tx\+Buffer\+Ptr} & Pointer to transfer buffer. Can be NULL if only receiving data. When NULL, dummy data will be transmitted. \\
+\hline
+\mbox{\texttt{ in}}  & {\em rx\+Buffer\+Ptr} & Pointer to receive buffer. Can be NULL if only transmitting data. When NULL, received data will be discarded. \\
+\hline
+\mbox{\texttt{ in}}  & {\em size} & Number of SPI frames to be transmitted\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Either tx\+Buffer\+Ptr or rx\+Buffer\+Ptr must be non-\/\+NULL. Both cannot be NULL simultaneously.
+\end{DoxyNote}
+\begin{DoxyReturn}{Returns}
+\doxylink{group__SPI__HAL__AM13E232X_gafed589d5036863308cd0dcb8840cc461}{SPI\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE} on success, otherwise error code \doxylink{group__SPI__HAL__AM13E232X_Spi_Hal_ErrorType}{Spi\+\_\+\+Hal\+\_\+\+Error\+Type} 
+\end{DoxyReturn}
+\Hypertarget{group__SPI__HAL__AM13E232X_ga82ccf91aae0f153cec7a3106d85f3ddd}\index{SPI HAL API@{SPI HAL API}!Spi\_Hal\_TransferPolling@{Spi\_Hal\_TransferPolling}}
+\index{Spi\_Hal\_TransferPolling@{Spi\_Hal\_TransferPolling}!SPI HAL API@{SPI HAL API}}
+\doxysubsubsubsection{\texorpdfstring{Spi\_Hal\_TransferPolling()}{Spi\_Hal\_TransferPolling()}}
+{\footnotesize\ttfamily \label{group__SPI__HAL__AM13E232X_ga82ccf91aae0f153cec7a3106d85f3ddd} 
+\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga8e76cbfdff9b4cd3cb6ad4fa42206918}{sint32}} Spi\+\_\+\+Hal\+\_\+\+Transfer\+Polling (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structSpi__Hal__InstanceType}{Spi\+\_\+\+Hal\+\_\+\+Instance\+Type}} \texorpdfstring{$\ast$}{*}}]{instance\+Ptr}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{tx\+Buffer\+Ptr}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{rx\+Buffer\+Ptr}{, }\item[{\mbox{\hyperlink{group__M33__TI__ARM__CLANG__PLATFORM__TYPES_ga1134b580f8da4de94ca6b1de4d37975e}{uint32}}}]{size}{}\end{DoxyParamCaption})}
+
+
+
+Transfers data in Polling mode. 
+
+Can transfer data in both Controller and Peripheral mode
+
+Depending on the transfer options, it can perform\+:
+\begin{DoxyItemize}
+\item Transmitting data
+\item Receiving data
+\item Both transmitting and receiving data
+\end{DoxyItemize}
+
+The function\+:
+\begin{DoxyItemize}
+\item Performs data transfer (TX and/or RX)
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em instance\+Ptr} & Pointer to SPI HW instance \\
+\hline
+\mbox{\texttt{ in}}  & {\em tx\+Buffer\+Ptr} & Pointer to transfer buffer. Can be NULL if only receiving data. When NULL, dummy data will be transmitted. \\
+\hline
+\mbox{\texttt{ in}}  & {\em rx\+Buffer\+Ptr} & Pointer to receive buffer. Can be NULL if only transmitting data. When NULL, received data will be discarded. \\
+\hline
+\mbox{\texttt{ in}}  & {\em size} & Number of SPI frames to be transmitted\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Either tx\+Buffer\+Ptr or rx\+Buffer\+Ptr must be non-\/\+NULL. Both cannot be NULL simultaneously.
+\end{DoxyNote}
+\begin{DoxyReturn}{Returns}
+\doxylink{group__SPI__HAL__AM13E232X_gafed589d5036863308cd0dcb8840cc461}{SPI\+\_\+\+HAL\+\_\+\+ERROR\+\_\+\+NONE} on success, otherwise error code \doxylink{group__SPI__HAL__AM13E232X_Spi_Hal_ErrorType}{Spi\+\_\+\+Hal\+\_\+\+Error\+Type} 
+\end{DoxyReturn}

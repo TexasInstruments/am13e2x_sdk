@@ -1,0 +1,66 @@
+\doxysubsection{Delay API}
+\hypertarget{group__UTILS__DELAY}{}\label{group__UTILS__DELAY}\index{Delay API@{Delay API}}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{group__UTILS__DELAY_ga527f099ac1194ca6bd2ff0b2ddce3b3b}{Utils\+\_\+\+Delay\+\_\+\+Ms}} (uint32\+\_\+t ms)
+\begin{DoxyCompactList}\small\item\em Delay for the specified number of milliseconds. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{group__UTILS__DELAY_ga4207e088f15e693dc8ffae16ac05c69a}{Utils\+\_\+\+Delay\+\_\+\+Us}} (uint32\+\_\+t us)
+\begin{DoxyCompactList}\small\item\em Delay for the specified number of microseconds. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+This module provides microsecond and millisecond delay functions that work in both Free\+RTOS and bare-\/metal environments.
+
+Notes,
+\begin{DoxyItemize}
+\item Zero delay returns immediately without blocking. 
+\end{DoxyItemize}
+
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__UTILS__DELAY_ga527f099ac1194ca6bd2ff0b2ddce3b3b}\index{Delay API@{Delay API}!Utils\_Delay\_Ms@{Utils\_Delay\_Ms}}
+\index{Utils\_Delay\_Ms@{Utils\_Delay\_Ms}!Delay API@{Delay API}}
+\doxysubsubsubsection{\texorpdfstring{Utils\_Delay\_Ms()}{Utils\_Delay\_Ms()}}
+{\footnotesize\ttfamily \label{group__UTILS__DELAY_ga527f099ac1194ca6bd2ff0b2ddce3b3b} 
+void Utils\+\_\+\+Delay\+\_\+\+Ms (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{ms}{}\end{DoxyParamCaption})}
+
+
+
+Delay for the specified number of milliseconds. 
+
+Free\+RTOS,
+\begin{DoxyItemize}
+\item Uses {\ttfamily v\+Task\+Delay()} to yield to the scheduler for the delay period.
+\item In case of freertos, the delay resolution is +/-\/ 1 tick period (typically 1 ms). For example, a 100 ms delay can actually be anywhere between 99 ms and 101 ms.
+\end{DoxyItemize}
+
+Bare-\/\+Metal,
+\begin{DoxyItemize}
+\item Uses a busy-\/wait loop with CPU cycle counter.
+\item On baremetal systems, CPU cycle counters are typically 32-\/bit, which limits the maximum achievable delay duration. The exact limit depends on the CPU clock frequency. For example, a 600 MHz CPU can support delays up to approximately 7 seconds.
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em ms} & Number of milliseconds to delay \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__UTILS__DELAY_ga4207e088f15e693dc8ffae16ac05c69a}\index{Delay API@{Delay API}!Utils\_Delay\_Us@{Utils\_Delay\_Us}}
+\index{Utils\_Delay\_Us@{Utils\_Delay\_Us}!Delay API@{Delay API}}
+\doxysubsubsubsection{\texorpdfstring{Utils\_Delay\_Us()}{Utils\_Delay\_Us()}}
+{\footnotesize\ttfamily \label{group__UTILS__DELAY_ga4207e088f15e693dc8ffae16ac05c69a} 
+void Utils\+\_\+\+Delay\+\_\+\+Us (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{us}{}\end{DoxyParamCaption})}
+
+
+
+Delay for the specified number of microseconds. 
+
+Uses a busy-\/wait loop with CPU cycle counter for microsecond precision.
+
+Since this API uses a busy-\/wait loop even in case of Free\+RTOS, use this only for very short delays (\texorpdfstring{$<$}{<} 1 ms). Use \doxylink{group__UTILS__DELAY_ga527f099ac1194ca6bd2ff0b2ddce3b3b}{Utils\+\_\+\+Delay\+\_\+\+Ms()} for longer delays.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em us} & Number of microseconds to delay \\
+\hline
+\end{DoxyParams}

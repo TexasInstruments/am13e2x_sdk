@@ -1,0 +1,51 @@
+# Download, Install and Setup GCC
+
+This guide provides instructions for setting up the ARM GNU
+Toolchain (GCC) on both Windows and Linux operating systems.
+
+:::{note}
+GCC toolchain is only supported in command line build mode, see [](./sdk_build_cli_advanced.md)
+:::
+
+## Download and Install GCC toolchain
+
+::::{tabs}
+:::{group-tab} Windows
+
+1. Download the ARM GNU toolchain specified below
+
+   ```powershell
+
+     https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi.zip
+
+   ```
+
+2. Extract the toolchain at `C:/`
+   - It should look something like `C:\arm-gnu-toolchain-{version}-x86_64-arm-none-eabi\`
+
+:::
+
+:::{group-tab} Linux
+
+1. Download the ARM GNU toolchain specified below
+
+   ```bash
+   wget -P ~/Downloads/ https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi.tar.xz
+   ```
+
+2. Extract the toolchain as shown below
+
+   ```bash
+   tar -xf ~/Downloads/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi.tar.xz -C ~/
+   ```
+
+   This will create the folder `~/arm-gnu-toolchain-{version}-x86_64-arm-none-eabi/` containing all the toolchain files.
+
+:::
+::::
+
+## Build and debug with GCC toolchain
+
+- Follow the steps mentioned in [](./sdk_build_cli_advanced.md) to build using GCC toolchain and debug using
+  CCS project less debug
+  - In `imports_<device>.mk` keep the flag `{CPU}_GCC_ARM_BUILD_ENABLE` as `y`

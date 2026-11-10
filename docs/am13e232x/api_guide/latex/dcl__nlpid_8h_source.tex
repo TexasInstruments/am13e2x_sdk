@@ -1,0 +1,488 @@
+\doxysection{dcl\+\_\+nlpid.\+h}
+\hypertarget{dcl__nlpid_8h_source}{}\label{dcl__nlpid_8h_source}\index{dcl\_nlpid.h@{dcl\_nlpid.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ \ Copyright\ (C)\ Texas\ Instruments\ Incorporated}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ \ All\ rights\ reserved\ not\ granted\ herein.}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ \ Limited\ License.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ \ Texas\ Instruments\ Incorporated\ grants\ a\ world-\/wide,\ royalty-\/free,}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ \ non-\/exclusive\ license\ under\ copyrights\ and\ patents\ it\ now\ or\ hereafter}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ \ owns\ or\ controls\ to\ make,\ have\ made,\ use,\ import,\ offer\ to\ sell\ and\ sell\ ("{}Utilize"{})}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ \ this\ software\ subject\ to\ the\ terms\ herein.\ \ With\ respect\ to\ the\ foregoing\ patent}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ \ license,\ such\ license\ is\ granted\ \ solely\ to\ the\ extent\ that\ any\ such\ patent\ is\ necessary}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ \ to\ Utilize\ the\ software\ alone.\ \ The\ patent\ license\ shall\ not\ apply\ to\ any\ combinations\ which}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ \ include\ this\ software,\ other\ than\ combinations\ with\ devices\ manufactured\ by\ or\ for\ TI\ ("{}TI\ Devices"{}).}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ \ No\ hardware\ patent\ is\ licensed\ hereunder.}}
+\DoxyCodeLine{00015\ \textcolor{comment}{}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ \ Redistributions\ must\ preserve\ existing\ copyright\ notices\ and\ reproduce\ this\ license\ (including\ the}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ \ above\ copyright\ notice\ and\ the\ disclaimer\ and\ (if\ applicable)\ source\ code\ license\ limitations\ below)}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *\ \ in\ the\ documentation\ and/or\ other\ materials\ provided\ with\ the\ distribution}}
+\DoxyCodeLine{00019\ \textcolor{comment}{}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ \ Redistribution\ and\ use\ in\ binary\ form,\ without\ modification,\ are\ permitted\ provided\ that\ the\ following}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ \ conditions\ are\ met:}}
+\DoxyCodeLine{00022\ \textcolor{comment}{}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ \ \ \ -\/\ No\ reverse\ engineering,\ decompilation,\ or\ disassembly\ of\ this\ software\ is\ permitted\ with\ respect\ to\ any}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ \ \ \ \ \ \ software\ provided\ in\ binary\ form.}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ \ \ \ -\/\ Any\ redistribution\ and\ use\ are\ licensed\ by\ TI\ for\ use\ only\ with\ TI\ Devices.}}
+\DoxyCodeLine{00026\ \textcolor{comment}{\ *\ \ \ \ -\/\ Nothing\ shall\ obligate\ TI\ to\ provide\ you\ with\ source\ code\ for\ the\ software\ licensed\ and\ provided\ to\ you\ in}}
+\DoxyCodeLine{00027\ \textcolor{comment}{\ object\ code.}}
+\DoxyCodeLine{00028\ \textcolor{comment}{}}
+\DoxyCodeLine{00029\ \textcolor{comment}{\ *\ \ If\ software\ source\ code\ is\ provided\ to\ you,\ modification\ and\ redistribution\ of\ the\ source\ code\ are\ permitted}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ \ provided\ that\ the\ following\ conditions\ are\ met:}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ \ \ \ -\/\ any\ redistribution\ and\ use\ of\ the\ source\ code,\ including\ any\ resulting\ derivative\ works,\ are\ licensed\ by}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ *\ \ \ \ \ \ TI\ for\ use\ only\ with\ TI\ Devices.}}
+\DoxyCodeLine{00034\ \textcolor{comment}{\ *\ \ \ \ -\/\ any\ redistribution\ and\ use\ of\ any\ object\ code\ compiled\ from\ the\ source\ code\ and\ any\ resulting\ derivative}}
+\DoxyCodeLine{00035\ \textcolor{comment}{\ *\ \ \ \ \ \ works,\ are\ licensed\ by\ TI\ for\ use\ only\ with\ TI\ Devices.}}
+\DoxyCodeLine{00036\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00037\ \textcolor{comment}{\ *\ \ Neither\ the\ name\ of\ Texas\ Instruments\ Incorporated\ nor\ the\ names\ of\ its\ suppliers\ may\ be\ used\ to\ endorse\ or}}
+\DoxyCodeLine{00038\ \textcolor{comment}{\ *\ \ promote\ products\ derived\ from\ this\ software\ without\ specific\ prior\ written\ permission.}}
+\DoxyCodeLine{00039\ \textcolor{comment}{}}
+\DoxyCodeLine{00040\ \textcolor{comment}{\ *\ \ DISCLAIMER.}}
+\DoxyCodeLine{00041\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00042\ \textcolor{comment}{\ *\ \ THIS\ SOFTWARE\ IS\ PROVIDED\ BY\ TI\ AND\ TI'S\ LICENSORS\ "{}AS\ IS"{}\ AND\ ANY\ EXPRESS\ OR\ IMPLIED\ WARRANTIES,\ INCLUDING,}}
+\DoxyCodeLine{00043\ \textcolor{comment}{\ *\ \ BUT\ NOT\ LIMITED\ TO,\ THE\ IMPLIED\ WARRANTIES\ OF\ MERCHANTABILITY\ AND\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE\ ARE}}
+\DoxyCodeLine{00044\ \textcolor{comment}{\ DISCLAIMED.\ *\ \ IN\ NO\ EVENT\ SHALL\ TI\ AND\ TI'S\ LICENSORS\ BE\ LIABLE\ FOR\ ANY\ DIRECT,\ INDIRECT,\ INCIDENTAL,\ SPECIAL,}}
+\DoxyCodeLine{00045\ \textcolor{comment}{\ EXEMPLARY,\ OR\ *\ \ \ \ CONSEQUENTIAL\ DAMAGES\ (INCLUDING,\ BUT\ NOT\ LIMITED\ TO,\ PROCUREMENT\ OF\ SUBSTITUTE\ GOODS\ OR}}
+\DoxyCodeLine{00046\ \textcolor{comment}{\ SERVICES;\ LOSS\ OF\ USE,\ DATA,\ *\ OR\ PROFITS;\ OR\ BUSINESS\ INTERRUPTION)\ HOWEVER\ CAUSED\ AND\ ON\ ANY\ THEORY\ OF\ LIABILITY,}}
+\DoxyCodeLine{00047\ \textcolor{comment}{\ WHETHER\ IN\ CONTRACT,\ STRICT\ LIABILITY,\ *\ \ \ OR\ TORT\ (INCLUDING\ NEGLIGENCE\ OR\ OTHERWISE)\ ARISING\ IN\ ANY\ WAY\ OUT\ OF}}
+\DoxyCodeLine{00048\ \textcolor{comment}{\ THE\ USE\ OF\ THIS\ SOFTWARE,\ EVEN\ IF\ ADVISED\ OF\ THE\ *\ POSSIBILITY\ OF\ SUCH\ DAMAGE.}}
+\DoxyCodeLine{00049\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#ifndef\ \_DCL\_NLPID\_H\_}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#define\ \_DCL\_NLPID\_H\_}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00054\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#include\ <math.h>}}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#include\ "{}../dcl\_common.h"{}}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#define\ DCL\_DELTA\_MIN\ 1.0e-\/04f}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#define\ DCL\_GAMMA\_MAX\ 100}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00080\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }dcl\_nlpid\_sps}
+\DoxyCodeLine{00081\ \{}
+\DoxyCodeLine{00082\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{structDCL__NLPID__SPS_a9a4143f3828a31646b8f50dd2e6b6c22}{Kp}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00083\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{structDCL__NLPID__SPS_aeac8015603ba040cf1e6a2a2d884ae62}{Ki}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00084\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{structDCL__NLPID__SPS_a4ebff0f80442ddf948306615bd1990b8}{Kd}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00085\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{structDCL__NLPID__SPS_a833f176ca303d358e2fde1a25b00e8ea}{alpha\_p}};\ \ }
+\DoxyCodeLine{00086\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{structDCL__NLPID__SPS_a068e58db25f1982be8d99f54c0a1e5c9}{alpha\_i}};\ \ }
+\DoxyCodeLine{00087\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{structDCL__NLPID__SPS_a992b4b773b84e8a609c32bf0c633ec7f}{alpha\_d}};\ \ }
+\DoxyCodeLine{00088\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{structDCL__NLPID__SPS_a35fd863b01ef75adb03b3c7b01ecc9f2}{delta\_p}};\ \ }
+\DoxyCodeLine{00089\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{structDCL__NLPID__SPS_a30cdc9eeff298df1bea2a4d48fc73753}{delta\_i}};\ \ }
+\DoxyCodeLine{00090\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{structDCL__NLPID__SPS_ac6ba119c013baef2a05d30b01d7858cb}{delta\_d}};\ \ }
+\DoxyCodeLine{00091\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{structDCL__NLPID__SPS_a45303cb139e61083de391dfe7ac292c5}{gamma\_p}};\ \ }
+\DoxyCodeLine{00092\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{structDCL__NLPID__SPS_a62741432a003ea072107043926fad645}{gamma\_i}};\ \ }
+\DoxyCodeLine{00093\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{structDCL__NLPID__SPS_a063cbd8dbec37e6e3b55666b738bc3ad}{gamma\_d}};\ \ }
+\DoxyCodeLine{00094\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{structDCL__NLPID__SPS_a8f6a9751fca37b930bc73886e7144236}{c1}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00095\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{structDCL__NLPID__SPS_aaa40f52198635bb15033dc97c4f25825}{c2}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00096\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{structDCL__NLPID__SPS_a5cee544f2db8b7cfd132d3d452af617e}{Umax}};\ \ \ \ \ }
+\DoxyCodeLine{00097\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{structDCL__NLPID__SPS_a8fab58b509c6dcde6b26bae3cd5e3a9d}{Umin}};\ \ \ \ \ }
+\DoxyCodeLine{00098\ \}\ \mbox{\hyperlink{structDCL__NLPID__SPS}{DCL\_NLPID\_SPS}};}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#define\ NLPID\_SPS\_DEFAULTS\ \(\backslash\)}}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\ \ \ \ \{1.0f,\ 0.0f,\ 0.0f,\ 1.0f,\ 1.0f,\ 1.0f,\ 0.1f,\ 0.1f,\ 0.1f,\ 1.0f,\ 1.0f,\ 1.0f,\ 1.0f,\ 0.0f,\ 1.0f,\ -\/1.0f\}}}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00107\ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{group__DCL__API__COMMON_ga305f19a9176e1016b8b42a47f5c81863}{\_DCL\_VOLATILE}}\ \textcolor{keyword}{struct}}
+\DoxyCodeLine{00108\ \{}
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{comment}{/*\ controller\ parameter\ */}}
+\DoxyCodeLine{00110\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ Kp;\ \ \ \ \ \ \ }
+\DoxyCodeLine{00111\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ Ki;\ \ \ \ \ \ \ }
+\DoxyCodeLine{00112\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ Kd;\ \ \ \ \ \ \ }
+\DoxyCodeLine{00113\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ alpha\_p;\ \ }
+\DoxyCodeLine{00114\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ alpha\_i;\ \ }
+\DoxyCodeLine{00115\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ alpha\_d;\ \ }
+\DoxyCodeLine{00116\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ delta\_p;\ \ }
+\DoxyCodeLine{00117\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ delta\_i;\ \ }
+\DoxyCodeLine{00118\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ delta\_d;\ \ }
+\DoxyCodeLine{00119\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ gamma\_p;\ \ }
+\DoxyCodeLine{00120\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ gamma\_i;\ \ }
+\DoxyCodeLine{00121\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ gamma\_d;\ \ }
+\DoxyCodeLine{00122\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ c1;\ \ \ \ \ \ \ }
+\DoxyCodeLine{00123\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ c2;\ \ \ \ \ \ \ }
+\DoxyCodeLine{00124\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ Umax;\ \ \ \ \ }
+\DoxyCodeLine{00125\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ Umin;\ \ \ \ \ }
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{comment}{/*\ internal\ storage\ */}}
+\DoxyCodeLine{00128\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ d2;\ \ \ }
+\DoxyCodeLine{00129\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ d3;\ \ \ }
+\DoxyCodeLine{00130\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ i7;\ \ \ }
+\DoxyCodeLine{00131\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ i16;\ \ }
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ i18;\ \ }
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{comment}{/*\ miscellaneous\ */}}
+\DoxyCodeLine{00136\ \ \ \ \ \mbox{\hyperlink{structDCL__NLPID__SPS}{DCL\_NLPID\_SPS}}\ *sps;\ \ }
+\DoxyCodeLine{00137\ \ \ \ \ \mbox{\hyperlink{structDCL__CSS}{DCL\_CSS}}\ \ \ \ \ \ \ *css;\ \ }
+\DoxyCodeLine{00138\ \}\ \mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\_NLPID}};}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#define\ NLPID\_DEFAULTS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\ \ \ \ \{1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00148\ \textcolor{preprocessor}{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\ \ \ \ \ 0.1f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\ \ \ \ \ 0.1f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\ \ \ \ \ 0.1f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\ \ \ \ \ -\/1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00161\ \textcolor{preprocessor}{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\ \ \ \ \ 0.0f,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00164\ \textcolor{preprocessor}{\ \ \ \ \ \&(DCL\_NLPID\_SPS)NLPID\_SPS\_DEFAULTS,\ \(\backslash\)}}
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\ \ \ \ \ \&(DCL\_CSS)DCL\_CSS\_DEFAULTS\}}}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#define\ NLPID\_INT\_DEFAULTS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\ \ \ \ .d2\ =\ 0.0f,\ .d3\ =\ 0.0f,\ .i7\ =\ 0.0f,\ .i16\ =\ 1.0f,\ i18\ =\ 0.0f,\ .sps\ =\ \&(DCL\_PID\_SPS)PID\_SPS\_DEFAULTS,\ \(\backslash\)}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\ \ \ \ .css\ =\ \&(DCL\_CSS)DCL\_CSS\_DEFAULTS}}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00183\ \mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\_DCL\_CODE\_ACCESS}}}
+\DoxyCodeLine{00184\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DCL__API__NLPID_gabd8a5cebd2444c0ef740be43273c75bb}{DCL\_resetNLPID}}(\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\_NLPID}}\ *pid)}
+\DoxyCodeLine{00185\ \{}
+\DoxyCodeLine{00186\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_gaa37679ee32f45f1ef6e3b83fa4fda169}{dcl\_interrupt\_t}}\ ints;}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \ \ \ \ ints\ \ \ \ =\ \mbox{\hyperlink{group__DCL__API__COMMON_ga637ea8d697a32745113bcd2dae81baf6}{DCL\_disableInts}}();}
+\DoxyCodeLine{00189\ \ \ \ \ pid-\/>d2\ =\ pid-\/>d3\ =\ pid-\/>i7\ =\ 0.0f;}
+\DoxyCodeLine{00190\ \ \ \ \ pid-\/>i16\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ 1.0f;}
+\DoxyCodeLine{00191\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga938b1a5850e2560ab8d57889d796c0fe}{DCL\_restoreInts}}(ints);}
+\DoxyCodeLine{00192\ \}}
+\DoxyCodeLine{00193\ }
+\DoxyCodeLine{00198\ \mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\_DCL\_CODE\_ACCESS}}}
+\DoxyCodeLine{00199\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DCL__API__NLPID_ga10c9a5f01b1232d140c230ecc6501533}{DCL\_forceUpdateNLPID}}(\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\_NLPID}}\ *pid)}
+\DoxyCodeLine{00200\ \{}
+\DoxyCodeLine{00201\ \textcolor{preprocessor}{\#ifdef\ DCL\_ERROR\_HANDLING\_ENABLED}}
+\DoxyCodeLine{00202\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ tau\ \ \ \ \ \ \ =\ (2.0f\ -\/\ pid-\/>sps-\/>c1\ *\ pid-\/>css-\/>T)\ /\ (2.0f\ *\ pid-\/>sps-\/>c1);}
+\DoxyCodeLine{00203\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ ec2\ \ \ \ \ \ \ =\ pid-\/>sps-\/>c1\ *\ (pid-\/>css-\/>T\ -\/\ 2.0f\ *\ tau)\ /\ 2.0f;}
+\DoxyCodeLine{00204\ \ \ \ \ uint32\_t\ \ err\_code\ \ =\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00205\ \ \ \ \ err\_code\ \ \ \ \ \ \ \ \ \ \ |=\ ((pid-\/>sps-\/>c2\ <\ (ec2\ -\/\ \mbox{\hyperlink{group__DCL__API__MACRO_ga39399b564b4be9a87a1167dd4fa1680f}{DCL\_FPU32\_TOL}}))\ ||\ (pid-\/>sps-\/>c2\ >\ (ec2\ +\ \mbox{\hyperlink{group__DCL__API__MACRO_ga39399b564b4be9a87a1167dd4fa1680f}{DCL\_FPU32\_TOL}})))}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa650284ea390d4b3507deb560bb438faa}{dcl\_param\_invalid\_err}}}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00208\ \ \ \ \ err\_code\ \ \ \ \ \ \ \ \ \ \ |=\ (pid-\/>sps-\/>delta\_p\ <\ \mbox{\hyperlink{group__DCL__API__NLPID_ga553e376aa26cf68abc47acb446b26f23}{DCL\_DELTA\_MIN}})\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00209\ \ \ \ \ err\_code\ \ \ \ \ \ \ \ \ \ \ |=\ (pid-\/>sps-\/>delta\_i\ <\ \mbox{\hyperlink{group__DCL__API__NLPID_ga553e376aa26cf68abc47acb446b26f23}{DCL\_DELTA\_MIN}})\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00210\ \ \ \ \ err\_code\ \ \ \ \ \ \ \ \ \ \ |=\ (pid-\/>sps-\/>delta\_d\ <\ \mbox{\hyperlink{group__DCL__API__NLPID_ga553e376aa26cf68abc47acb446b26f23}{DCL\_DELTA\_MIN}})\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00211\ \ \ \ \ err\_code\ \ \ \ \ \ \ \ \ \ \ |=\ (pid-\/>sps-\/>Umax\ <=\ pid-\/>sps-\/>Umin)\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa650284ea390d4b3507deb560bb438faa}{dcl\_param\_invalid\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00212\ \ \ \ \ err\_code\ \ \ \ \ \ \ \ \ \ \ |=\ (pid-\/>css-\/>T\ <=\ 0.0f)\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00213\ \ \ \ \ err\_code\ |=}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ ((pid-\/>sps-\/>Kp\ <\ 0.0f)\ ||\ (pid-\/>sps-\/>Ki\ <\ 0.0f)\ ||\ (pid-\/>sps-\/>Kd\ <\ 0.0f))\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00215\ \ \ \ \ \textcolor{keywordflow}{if}\ (err\_code)}
+\DoxyCodeLine{00216\ \ \ \ \ \{}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga26dc269668e12620f009061edd7b6bf6}{DCL\_setError}}(pid,\ err\_code);}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga8c1cc84c29e10f740446677158d5f7d9}{DCL\_getErrorInfo}}(pid);}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga14c9becbd310004ddd3b5d36d0fbfc6b}{DCL\_runErrorHandler}}(pid);}
+\DoxyCodeLine{00220\ \ \ \ \ \}}
+\DoxyCodeLine{00221\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00223\ \ \ \ \ pid-\/>Kp\ \ \ \ \ \ =\ pid-\/>sps-\/>Kp;}
+\DoxyCodeLine{00224\ \ \ \ \ pid-\/>Ki\ \ \ \ \ \ =\ pid-\/>sps-\/>Ki;}
+\DoxyCodeLine{00225\ \ \ \ \ pid-\/>Kd\ \ \ \ \ \ =\ pid-\/>sps-\/>Kd;}
+\DoxyCodeLine{00226\ \ \ \ \ pid-\/>alpha\_p\ =\ pid-\/>sps-\/>alpha\_p;}
+\DoxyCodeLine{00227\ \ \ \ \ pid-\/>alpha\_i\ =\ pid-\/>sps-\/>alpha\_i;}
+\DoxyCodeLine{00228\ \ \ \ \ pid-\/>alpha\_d\ =\ pid-\/>sps-\/>alpha\_d;}
+\DoxyCodeLine{00229\ \ \ \ \ pid-\/>delta\_p\ =\ pid-\/>sps-\/>delta\_p;}
+\DoxyCodeLine{00230\ \ \ \ \ pid-\/>delta\_i\ =\ pid-\/>sps-\/>delta\_i;}
+\DoxyCodeLine{00231\ \ \ \ \ pid-\/>delta\_d\ =\ pid-\/>sps-\/>delta\_d;}
+\DoxyCodeLine{00232\ \ \ \ \ pid-\/>gamma\_p\ =\ pid-\/>sps-\/>gamma\_p;}
+\DoxyCodeLine{00233\ \ \ \ \ pid-\/>gamma\_i\ =\ pid-\/>sps-\/>gamma\_i;}
+\DoxyCodeLine{00234\ \ \ \ \ pid-\/>gamma\_d\ =\ pid-\/>sps-\/>gamma\_d;}
+\DoxyCodeLine{00235\ \ \ \ \ pid-\/>c1\ \ \ \ \ \ =\ pid-\/>sps-\/>c1;}
+\DoxyCodeLine{00236\ \ \ \ \ pid-\/>c2\ \ \ \ \ \ =\ pid-\/>sps-\/>c2;}
+\DoxyCodeLine{00237\ \ \ \ \ pid-\/>Umax\ \ \ \ =\ pid-\/>sps-\/>Umax;}
+\DoxyCodeLine{00238\ \ \ \ \ pid-\/>Umin\ \ \ \ =\ pid-\/>sps-\/>Umin;}
+\DoxyCodeLine{00239\ \}}
+\DoxyCodeLine{00240\ }
+\DoxyCodeLine{00245\ \mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\_DCL\_CODE\_ACCESS}}}
+\DoxyCodeLine{00246\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DCL__API__NLPID_ga05d0c7d93cc52dc71fe42d61c05945d3}{DCL\_updateNLPIDNoCheck}}(\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\_NLPID}}\ *pid)}
+\DoxyCodeLine{00247\ \{}
+\DoxyCodeLine{00248\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_gaa37679ee32f45f1ef6e3b83fa4fda169}{dcl\_interrupt\_t}}\ ints;}
+\DoxyCodeLine{00249\ }
+\DoxyCodeLine{00250\ \ \ \ \ ints\ =\ \mbox{\hyperlink{group__DCL__API__COMMON_ga637ea8d697a32745113bcd2dae81baf6}{DCL\_disableInts}}();}
+\DoxyCodeLine{00251\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__NLPID_ga10c9a5f01b1232d140c230ecc6501533}{DCL\_forceUpdateNLPID}}(pid);}
+\DoxyCodeLine{00252\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga938b1a5850e2560ab8d57889d796c0fe}{DCL\_restoreInts}}(ints);}
+\DoxyCodeLine{00253\ \}}
+\DoxyCodeLine{00254\ }
+\DoxyCodeLine{00263\ \mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\_DCL\_CODE\_ACCESS}}}
+\DoxyCodeLine{00264\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{group__DCL__API__NLPID_ga922db1fdec6e3de4dbd495631a39cab2}{DCL\_updateNLPID}}(\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\_NLPID}}\ *pid)}
+\DoxyCodeLine{00265\ \{}
+\DoxyCodeLine{00266\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{group__DCL__API__CSS_ga46dcbe91d69c30d3127ec026389d70f6}{DCL\_getUpdateStatus}}(pid))}
+\DoxyCodeLine{00267\ \ \ \ \ \{}
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__NLPID_ga05d0c7d93cc52dc71fe42d61c05945d3}{DCL\_updateNLPIDNoCheck}}(pid);}
+\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__CSS_gaa654d0d6646052bb94f8a6a53213078e}{DCL\_clearUpdateStatus}}(pid);}
+\DoxyCodeLine{00270\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00271\ \ \ \ \ \}}
+\DoxyCodeLine{00272\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00273\ \}}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00281\ \mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\_DCL\_CODE\_ACCESS}}}
+\DoxyCodeLine{00282\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DCL__API__NLPID_ga86f19422b3f0d52dc1b5a1fb7d640aff}{DCL\_setNLPIDfilterBW}}(\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\_NLPID}}\ *pid,\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ fc)}
+\DoxyCodeLine{00283\ \{}
+\DoxyCodeLine{00284\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ tau\ =\ 1.0f\ /\ (2.0f\ *\ \mbox{\hyperlink{group__DCL__API__MACRO_ga02b01cde332fa86c92d54802cce7f3d2}{CONST\_PI}}\ *\ fc);}
+\DoxyCodeLine{00285\ }
+\DoxyCodeLine{00286\ \textcolor{preprocessor}{\#ifdef\ DCL\_ERROR\_HANDLING\_ENABLED}}
+\DoxyCodeLine{00287\ \ \ \ \ uint32\_t\ err\_code\ \ =\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00288\ \ \ \ \ err\_code\ \ \ \ \ \ \ \ \ \ |=\ ((fc\ >=\ 1.0f\ /\ (2.0f\ *\ pid-\/>css-\/>T))\ ||\ (fc\ <=\ 0.0f))\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00289\ \ \ \ \ \textcolor{keywordflow}{if}\ (err\_code)}
+\DoxyCodeLine{00290\ \ \ \ \ \{}
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga26dc269668e12620f009061edd7b6bf6}{DCL\_setError}}(pid,\ err\_code);}
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga8c1cc84c29e10f740446677158d5f7d9}{DCL\_getErrorInfo}}(pid);}
+\DoxyCodeLine{00293\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga14c9becbd310004ddd3b5d36d0fbfc6b}{DCL\_runErrorHandler}}(pid);}
+\DoxyCodeLine{00294\ \ \ \ \ \}}
+\DoxyCodeLine{00295\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00296\ }
+\DoxyCodeLine{00297\ \ \ \ \ pid-\/>sps-\/>c1\ =\ 2.0f\ /\ (pid-\/>css-\/>T\ +\ 2.0f\ *\ tau);}
+\DoxyCodeLine{00298\ \ \ \ \ pid-\/>sps-\/>c2\ =\ (pid-\/>css-\/>T\ -\/\ 2.0f\ *\ tau)\ /\ (pid-\/>css-\/>T\ +\ 2.0f\ *\ tau);}
+\DoxyCodeLine{00299\ \}}
+\DoxyCodeLine{00300\ }
+\DoxyCodeLine{00309\ \mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\_DCL\_CODE\_ACCESS}}}
+\DoxyCodeLine{00310\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DCL__API__NLPID_ga175b2675062b8d26ac722a44e5ddb482}{DCL\_setActiveNLPIDfilterBW}}(\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\_NLPID}}\ *pid,\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ fc,\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ T)}
+\DoxyCodeLine{00311\ \{}
+\DoxyCodeLine{00312\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ tau;}
+\DoxyCodeLine{00313\ }
+\DoxyCodeLine{00314\ \textcolor{preprocessor}{\#ifdef\ DCL\_ERROR\_HANDLING\_ENABLED}}
+\DoxyCodeLine{00315\ \ \ \ \ uint32\_t\ err\_code\ \ =\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00316\ \ \ \ \ err\_code\ \ \ \ \ \ \ \ \ \ |=\ ((fc\ >=\ 1.0f\ /\ (2.0f\ *\ T))\ ||\ (fc\ <=\ 0.0f))\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00317\ \ \ \ \ \textcolor{keywordflow}{if}\ (err\_code)}
+\DoxyCodeLine{00318\ \ \ \ \ \{}
+\DoxyCodeLine{00319\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga26dc269668e12620f009061edd7b6bf6}{DCL\_setError}}(pid,\ err\_code);}
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga8c1cc84c29e10f740446677158d5f7d9}{DCL\_getErrorInfo}}(pid);}
+\DoxyCodeLine{00321\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga14c9becbd310004ddd3b5d36d0fbfc6b}{DCL\_runErrorHandler}}(pid);}
+\DoxyCodeLine{00322\ \ \ \ \ \}}
+\DoxyCodeLine{00323\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00324\ }
+\DoxyCodeLine{00325\ \ \ \ \ tau\ \ \ \ \ =\ 1.0f\ /\ (2.0f\ *\ \mbox{\hyperlink{group__DCL__API__MACRO_ga02b01cde332fa86c92d54802cce7f3d2}{CONST\_PI}}\ *\ fc);}
+\DoxyCodeLine{00326\ \ \ \ \ pid-\/>c1\ =\ 2.0f\ /\ (T\ +\ 2.0f\ *\ tau);}
+\DoxyCodeLine{00327\ \ \ \ \ pid-\/>c2\ =\ (T\ -\/\ 2.0f\ *\ tau)\ /\ (T\ +\ 2.0f\ *\ tau);}
+\DoxyCodeLine{00328\ \}}
+\DoxyCodeLine{00329\ }
+\DoxyCodeLine{00335\ \mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\_DCL\_CODE\_ACCESS}}}
+\DoxyCodeLine{00336\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{group__DCL__API__NLPID_ga70fbbca9d4b70617dfd6b8e450561e0a}{DCL\_getNLPIDfilterBW}}(\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\_NLPID}}\ *pid)}
+\DoxyCodeLine{00337\ \{}
+\DoxyCodeLine{00338\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ tau\ =\ ((2.0f\ -\/\ pid-\/>c1\ *\ pid-\/>css-\/>T)\ /\ (2.0f\ *\ pid-\/>c1));}
+\DoxyCodeLine{00339\ \ \ \ \ \textcolor{keywordflow}{return}\ (1.0f\ /\ (2.0f\ *\ \mbox{\hyperlink{group__DCL__API__MACRO_ga02b01cde332fa86c92d54802cce7f3d2}{CONST\_PI}}\ *\ tau));}
+\DoxyCodeLine{00340\ \}}
+\DoxyCodeLine{00341\ }
+\DoxyCodeLine{00348\ \mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\_DCL\_CODE\_ACCESS}}}
+\DoxyCodeLine{00349\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{group__DCL__API__NLPID_ga5b51622b802cae2b3b6da1f5a901ce6f}{DCL\_getNLPIDgamma}}(\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ alpha,\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ delta)}
+\DoxyCodeLine{00350\ \{}
+\DoxyCodeLine{00351\ \ \ \ \ \textcolor{keywordflow}{return}\ ((\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}})powf(delta,\ (alpha\ -\/\ 1.0f)));}
+\DoxyCodeLine{00352\ \}}
+\DoxyCodeLine{00353\ }
+\DoxyCodeLine{00360\ \mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\_DCL\_CODE\_ACCESS}}}
+\DoxyCodeLine{00361\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{group__DCL__API__NLPID_ga43e73a13e41ac5ef0bdedbab5821e3dd}{DCL\_getNLPIDdelta}}(\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ alpha,\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ gamma)}
+\DoxyCodeLine{00362\ \{}
+\DoxyCodeLine{00363\ \ \ \ \ \textcolor{keywordflow}{return}\ ((\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}})powf(gamma,\ (1.0f\ /\ (alpha\ -\/\ 1.0f))));}
+\DoxyCodeLine{00364\ \}}
+\DoxyCodeLine{00365\ }
+\DoxyCodeLine{00371\ \mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\_DCL\_CODE\_ACCESS}}}
+\DoxyCodeLine{00372\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DCL__API__NLPID_ga96e26e760c4b58ae02de94fa8742b64e}{DCL\_setNLPIDgamma}}(\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\_NLPID}}\ *pid)}
+\DoxyCodeLine{00373\ \{}
+\DoxyCodeLine{00374\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ xP\ =\ (\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}})powf(pid-\/>sps-\/>delta\_p,\ (pid-\/>sps-\/>alpha\_p\ -\/\ 1.0f));}
+\DoxyCodeLine{00375\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ xI\ =\ (\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}})powf(pid-\/>sps-\/>delta\_i,\ (pid-\/>sps-\/>alpha\_i\ -\/\ 1.0f));}
+\DoxyCodeLine{00376\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ xD\ =\ (\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}})powf(pid-\/>sps-\/>delta\_d,\ (pid-\/>sps-\/>alpha\_d\ -\/\ 1.0f));}
+\DoxyCodeLine{00377\ }
+\DoxyCodeLine{00378\ \textcolor{preprocessor}{\#ifdef\ DCL\_ERROR\_HANDLING\_ENABLED}}
+\DoxyCodeLine{00379\ \ \ \ \ uint32\_t\ err\_code\ \ =\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00380\ \ \ \ \ err\_code\ \ \ \ \ \ \ \ \ \ |=\ ((pid-\/>sps-\/>delta\_p\ >\ 1.0f)\ ||\ (pid-\/>sps-\/>delta\_p\ >\ 1.0f)\ ||\ (pid-\/>sps-\/>delta\_p\ >\ 1.0f))}
+\DoxyCodeLine{00381\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}}
+\DoxyCodeLine{00382\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00383\ \ \ \ \ err\_code\ \ \ \ \ \ \ \ \ \ |=\ (pid-\/>sps-\/>delta\_p\ <\ \mbox{\hyperlink{group__DCL__API__NLPID_ga553e376aa26cf68abc47acb446b26f23}{DCL\_DELTA\_MIN}})\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00384\ \ \ \ \ err\_code\ \ \ \ \ \ \ \ \ \ |=\ (pid-\/>sps-\/>delta\_i\ <\ \mbox{\hyperlink{group__DCL__API__NLPID_ga553e376aa26cf68abc47acb446b26f23}{DCL\_DELTA\_MIN}})\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00385\ \ \ \ \ err\_code\ \ \ \ \ \ \ \ \ \ |=\ (pid-\/>sps-\/>delta\_d\ <\ \mbox{\hyperlink{group__DCL__API__NLPID_ga553e376aa26cf68abc47acb446b26f23}{DCL\_DELTA\_MIN}})\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00386\ \ \ \ \ err\_code\ |=\ ((xP\ >\ \mbox{\hyperlink{group__DCL__API__NLPID_gafc26edd3a75d415b27e9ecd035877f7b}{DCL\_GAMMA\_MAX}})\ ||\ (xI\ >\ \mbox{\hyperlink{group__DCL__API__NLPID_gafc26edd3a75d415b27e9ecd035877f7b}{DCL\_GAMMA\_MAX}})\ ||\ (xD\ >\ \mbox{\hyperlink{group__DCL__API__NLPID_gafc26edd3a75d415b27e9ecd035877f7b}{DCL\_GAMMA\_MAX}}))\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00387\ \ \ \ \ \textcolor{keywordflow}{if}\ (err\_code)}
+\DoxyCodeLine{00388\ \ \ \ \ \{}
+\DoxyCodeLine{00389\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga26dc269668e12620f009061edd7b6bf6}{DCL\_setError}}(pid,\ err\_code);}
+\DoxyCodeLine{00390\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga8c1cc84c29e10f740446677158d5f7d9}{DCL\_getErrorInfo}}(pid);}
+\DoxyCodeLine{00391\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga14c9becbd310004ddd3b5d36d0fbfc6b}{DCL\_runErrorHandler}}(pid);}
+\DoxyCodeLine{00392\ \ \ \ \ \}}
+\DoxyCodeLine{00393\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00394\ }
+\DoxyCodeLine{00395\ \ \ \ \ pid-\/>sps-\/>gamma\_p\ =\ xP;}
+\DoxyCodeLine{00396\ \ \ \ \ pid-\/>sps-\/>gamma\_i\ =\ xI;}
+\DoxyCodeLine{00397\ \ \ \ \ pid-\/>sps-\/>gamma\_d\ =\ xD;}
+\DoxyCodeLine{00398\ \}}
+\DoxyCodeLine{00399\ }
+\DoxyCodeLine{00405\ \mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\_DCL\_CODE\_ACCESS}}}
+\DoxyCodeLine{00406\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{group__DCL__API__NLPID_gaab796b7de66def264719c8437c0d2e60}{DCL\_setActiveNLPIDgamma}}(\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\_NLPID}}\ *pid)}
+\DoxyCodeLine{00407\ \{}
+\DoxyCodeLine{00408\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ xP\ =\ (\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}})powf(pid-\/>delta\_p,\ (pid-\/>alpha\_p\ -\/\ 1.0f));}
+\DoxyCodeLine{00409\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ xI\ =\ (\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}})powf(pid-\/>delta\_i,\ (pid-\/>alpha\_i\ -\/\ 1.0f));}
+\DoxyCodeLine{00410\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ xD\ =\ (\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}})powf(pid-\/>delta\_d,\ (pid-\/>alpha\_d\ -\/\ 1.0f));}
+\DoxyCodeLine{00411\ }
+\DoxyCodeLine{00412\ \textcolor{preprocessor}{\#ifdef\ DCL\_ERROR\_HANDLING\_ENABLED}}
+\DoxyCodeLine{00413\ \ \ \ \ uint32\_t\ err\_code\ =\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00414\ \ \ \ \ err\_code\ |=}
+\DoxyCodeLine{00415\ \ \ \ \ \ \ \ \ ((pid-\/>delta\_p\ >\ 1.0f)\ ||\ (pid-\/>delta\_p\ >\ 1.0f)\ ||\ (pid-\/>delta\_p\ >\ 1.0f))\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00416\ \ \ \ \ err\_code\ |=\ (pid-\/>delta\_p\ <\ \mbox{\hyperlink{group__DCL__API__NLPID_ga553e376aa26cf68abc47acb446b26f23}{DCL\_DELTA\_MIN}})\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00417\ \ \ \ \ err\_code\ |=\ (pid-\/>delta\_i\ <\ \mbox{\hyperlink{group__DCL__API__NLPID_ga553e376aa26cf68abc47acb446b26f23}{DCL\_DELTA\_MIN}})\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00418\ \ \ \ \ err\_code\ |=\ (pid-\/>delta\_d\ <\ \mbox{\hyperlink{group__DCL__API__NLPID_ga553e376aa26cf68abc47acb446b26f23}{DCL\_DELTA\_MIN}})\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00419\ \ \ \ \ err\_code\ |=\ ((xP\ >\ \mbox{\hyperlink{group__DCL__API__NLPID_gafc26edd3a75d415b27e9ecd035877f7b}{DCL\_GAMMA\_MAX}})\ ||\ (xI\ >\ \mbox{\hyperlink{group__DCL__API__NLPID_gafc26edd3a75d415b27e9ecd035877f7b}{DCL\_GAMMA\_MAX}})\ ||\ (xD\ >\ \mbox{\hyperlink{group__DCL__API__NLPID_gafc26edd3a75d415b27e9ecd035877f7b}{DCL\_GAMMA\_MAX}}))\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00420\ \ \ \ \ \textcolor{keywordflow}{if}\ (err\_code)}
+\DoxyCodeLine{00421\ \ \ \ \ \{}
+\DoxyCodeLine{00422\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga26dc269668e12620f009061edd7b6bf6}{DCL\_setError}}(pid,\ err\_code);}
+\DoxyCodeLine{00423\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga8c1cc84c29e10f740446677158d5f7d9}{DCL\_getErrorInfo}}(pid);}
+\DoxyCodeLine{00424\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga14c9becbd310004ddd3b5d36d0fbfc6b}{DCL\_runErrorHandler}}(pid);}
+\DoxyCodeLine{00425\ \ \ \ \ \}}
+\DoxyCodeLine{00426\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00427\ }
+\DoxyCodeLine{00428\ \ \ \ \ pid-\/>gamma\_p\ =\ xP;}
+\DoxyCodeLine{00429\ \ \ \ \ pid-\/>gamma\_i\ =\ xI;}
+\DoxyCodeLine{00430\ \ \ \ \ pid-\/>gamma\_d\ =\ xD;}
+\DoxyCodeLine{00431\ \}}
+\DoxyCodeLine{00432\ }
+\DoxyCodeLine{00441\ \mbox{\hyperlink{group__DCL__API__COMMON_ga9423e77e1f4d74a5bf8a317ad62eaa6a}{\_DCL\_CRIT\_ACCESS}}}
+\DoxyCodeLine{00442\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{group__DCL__API__NLPID_gab2bd6f1df516a41227f154b449d7c83e}{DCL\_runNLPIDParallel}}(\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\_NLPID}}\ *pid,\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ rk,\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ yk,\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ lk)}
+\DoxyCodeLine{00443\ \{}
+\DoxyCodeLine{00444\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ v1,\ v2,\ v3,\ v4,\ v5,\ v8,\ v9,\ v10,\ v12,\ v13,\ v14;}
+\DoxyCodeLine{00445\ }
+\DoxyCodeLine{00446\ \ \ \ \ \textcolor{comment}{//\ pre-\/conditioning\ block}}
+\DoxyCodeLine{00447\ \ \ \ \ v1\ =\ (rk\ -\/\ yk)\ *\ 0.5f;}
+\DoxyCodeLine{00448\ \ \ \ \ v2\ =\ (v1\ <\ 0.0f)\ ?\ -\/1.0f\ :\ 1.0f;}
+\DoxyCodeLine{00449\ \ \ \ \ v3\ =\ fabsf(v1);}
+\DoxyCodeLine{00450\ }
+\DoxyCodeLine{00451\ \textcolor{preprocessor}{\#ifdef\ DCL\_ERROR\_HANDLING\_ENABLED}}
+\DoxyCodeLine{00452\ \ \ \ \ err\_code\ |=\ ((pid-\/>alpha\_p\ >=\ 2.0f)\ ||\ (pid-\/>alpha\_p\ <=\ 0.0f))\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00453\ \ \ \ \ err\_code\ |=\ ((pid-\/>alpha\_i\ >=\ 2.0f)\ ||\ (pid-\/>alpha\_i\ <=\ 0.0f))\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00454\ \ \ \ \ err\_code\ |=\ ((pid-\/>alpha\_d\ >=\ 2.0f)\ ||\ (pid-\/>alpha\_d\ <=\ 0.0f))\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00455\ \ \ \ \ err\_code\ |=\ (v3\ >\ 1.0f)\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa5cbc3e933e7b3c26c0ffd4413034f8f7}{dcl\_input\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00456\ \ \ \ \ \textcolor{keywordflow}{if}\ (err\_code)}
+\DoxyCodeLine{00457\ \ \ \ \ \{}
+\DoxyCodeLine{00458\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga26dc269668e12620f009061edd7b6bf6}{DCL\_setError}}(pid,\ err\_code);}
+\DoxyCodeLine{00459\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga8c1cc84c29e10f740446677158d5f7d9}{DCL\_getErrorInfo}}(pid);}
+\DoxyCodeLine{00460\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga14c9becbd310004ddd3b5d36d0fbfc6b}{DCL\_runErrorHandler}}(pid);}
+\DoxyCodeLine{00461\ \ \ \ \ \}}
+\DoxyCodeLine{00462\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00463\ }
+\DoxyCodeLine{00464\ \ \ \ \ \textcolor{comment}{//\ non-\/linear\ modules}}
+\DoxyCodeLine{00465\ \ \ \ \ v4\ =\ ((v3\ >\ pid-\/>delta\_p)\ ?\ (v2\ *\ (\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}})powf(v3,\ pid-\/>alpha\_p))\ :\ (v1\ *\ pid-\/>gamma\_p));}
+\DoxyCodeLine{00466\ \ \ \ \ v5\ =\ ((v3\ >\ pid-\/>delta\_i)\ ?\ (v2\ *\ (\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}})powf(v3,\ pid-\/>alpha\_i))\ :\ (v1\ *\ pid-\/>gamma\_i));}
+\DoxyCodeLine{00467\ \ \ \ \ v9\ =\ ((v3\ >\ pid-\/>delta\_d)\ ?\ (v2\ *\ (\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}})powf(v3,\ pid-\/>alpha\_d))\ :\ (v1\ *\ pid-\/>gamma\_d));}
+\DoxyCodeLine{00468\ }
+\DoxyCodeLine{00469\ \ \ \ \ \textcolor{comment}{//\ integral\ path}}
+\DoxyCodeLine{00470\ \ \ \ \ v8\ \ \ \ \ \ =\ (v5\ *\ pid-\/>Kp\ *\ pid-\/>Ki\ *\ pid-\/>i16)\ +\ pid-\/>i7;}
+\DoxyCodeLine{00471\ \ \ \ \ pid-\/>i7\ =\ v8;}
+\DoxyCodeLine{00472\ }
+\DoxyCodeLine{00473\ \ \ \ \ \textcolor{comment}{//\ derivative\ path}}
+\DoxyCodeLine{00474\ \ \ \ \ v10\ \ \ \ \ =\ v9\ *\ pid-\/>Kd\ *\ pid-\/>c1;}
+\DoxyCodeLine{00475\ \ \ \ \ v12\ \ \ \ \ =\ v10\ -\/\ pid-\/>d2\ -\/\ pid-\/>d3;}
+\DoxyCodeLine{00476\ \ \ \ \ pid-\/>d2\ =\ v10;}
+\DoxyCodeLine{00477\ \ \ \ \ pid-\/>d3\ =\ v12\ *\ pid-\/>c2;}
+\DoxyCodeLine{00478\ }
+\DoxyCodeLine{00479\ \ \ \ \ \textcolor{comment}{//\ output\ sum\ \&\ clamp}}
+\DoxyCodeLine{00480\ \ \ \ \ v13\ \ \ \ \ \ =\ (pid-\/>Kp\ *\ (v4\ +\ v12))\ +\ v8;}
+\DoxyCodeLine{00481\ \ \ \ \ v14\ \ \ \ \ \ =\ \mbox{\hyperlink{group__DCL__API__CLAMP_gaa6128d46d8a500dd06f5fa8c8ce9e614}{DCL\_runSat}}(v13,\ pid-\/>Umax,\ pid-\/>Umin);}
+\DoxyCodeLine{00482\ \ \ \ \ pid-\/>i16\ =\ (v14\ ==\ v13)\ ?\ lk\ :\ 0.0f;}
+\DoxyCodeLine{00483\ }
+\DoxyCodeLine{00484\ \textcolor{preprocessor}{\#ifdef\ DCL\_TESTPOINTS\_ENABLED}}
+\DoxyCodeLine{00485\ \ \ \ \ pid-\/>css-\/>tpt\ =\ v14;}
+\DoxyCodeLine{00486\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00487\ }
+\DoxyCodeLine{00488\ \textcolor{preprocessor}{\#ifdef\ DCL\_ERROR\_HANDLING\_ENABLED}}
+\DoxyCodeLine{00489\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__CSS_ga4e9a8b99474b788e78a78d58dab29505}{DCL\_clearControllerStatus}}(pid);}
+\DoxyCodeLine{00490\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00491\ }
+\DoxyCodeLine{00492\ \ \ \ \ \textcolor{keywordflow}{return}\ (v14);}
+\DoxyCodeLine{00493\ \}}
+\DoxyCodeLine{00494\ }
+\DoxyCodeLine{00503\ \mbox{\hyperlink{group__DCL__API__COMMON_ga9423e77e1f4d74a5bf8a317ad62eaa6a}{\_DCL\_CRIT\_ACCESS}}}
+\DoxyCodeLine{00504\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{group__DCL__API__NLPID_ga872356a00777dba7878a9d6970ce6a92}{DCL\_runNLPIDSeries}}(\mbox{\hyperlink{group__DCL__API__NLPID_ga57195e8540de1420f504573f2c8edf4c}{DCL\_NLPID}}\ *pid,\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ rk,\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ yk,\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ lk)}
+\DoxyCodeLine{00505\ \{}
+\DoxyCodeLine{00506\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ v1,\ v2,\ vd2,\ v3,\ vd3,\ v4,\ v5,\ v6,\ v8,\ v9,\ v15,\ v16,\ v17;}
+\DoxyCodeLine{00507\ }
+\DoxyCodeLine{00508\ \ \ \ \ \textcolor{comment}{//\ pre-\/conditioning\ block\ for\ P\ \&\ I}}
+\DoxyCodeLine{00509\ \ \ \ \ v1\ =\ (rk\ -\/\ yk)\ *\ 0.5f;}
+\DoxyCodeLine{00510\ \ \ \ \ v2\ =\ (v1\ <\ 0.0f)\ ?\ -\/1.0f\ :\ 1.0f;}
+\DoxyCodeLine{00511\ \ \ \ \ v3\ =\ fabsf(v1);}
+\DoxyCodeLine{00512\ }
+\DoxyCodeLine{00513\ \textcolor{preprocessor}{\#ifdef\ DCL\_ERROR\_HANDLING\_ENABLED}}
+\DoxyCodeLine{00514\ \ \ \ \ err\_code\ |=\ ((pid-\/>alpha\_p\ >=\ 2.0f)\ ||\ (pid-\/>alpha\_p\ <=\ 0.0f))\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00515\ \ \ \ \ err\_code\ |=\ ((pid-\/>alpha\_i\ >=\ 2.0f)\ ||\ (pid-\/>alpha\_i\ <=\ 0.0f))\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00516\ \ \ \ \ err\_code\ |=\ (v3\ >\ 1.0f)\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa5cbc3e933e7b3c26c0ffd4413034f8f7}{dcl\_input\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00517\ \ \ \ \ \textcolor{keywordflow}{if}\ (err\_code)}
+\DoxyCodeLine{00518\ \ \ \ \ \{}
+\DoxyCodeLine{00519\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga26dc269668e12620f009061edd7b6bf6}{DCL\_setError}}(pid,\ err\_code);}
+\DoxyCodeLine{00520\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga8c1cc84c29e10f740446677158d5f7d9}{DCL\_getErrorInfo}}(pid);}
+\DoxyCodeLine{00521\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga14c9becbd310004ddd3b5d36d0fbfc6b}{DCL\_runErrorHandler}}(pid);}
+\DoxyCodeLine{00522\ \ \ \ \ \}}
+\DoxyCodeLine{00523\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00524\ }
+\DoxyCodeLine{00525\ \ \ \ \ \textcolor{comment}{//\ P\ \&\ I\ non-\/linear\ modules}}
+\DoxyCodeLine{00526\ \ \ \ \ v4\ =\ ((v3\ >\ pid-\/>delta\_p)\ ?\ (v2\ *\ (\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}})powf(v3,\ pid-\/>alpha\_p))\ :\ (v1\ *\ pid-\/>gamma\_p));}
+\DoxyCodeLine{00527\ \ \ \ \ v5\ =\ ((v3\ >\ pid-\/>delta\_i)\ ?\ (v2\ *\ (\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}})powf(v3,\ pid-\/>alpha\_i))\ :\ (v1\ *\ pid-\/>gamma\_i));}
+\DoxyCodeLine{00528\ }
+\DoxyCodeLine{00529\ \ \ \ \ \textcolor{comment}{//\ D\ path\ non-\/linear\ block}}
+\DoxyCodeLine{00530\ \ \ \ \ vd2\ =\ (yk\ <\ 0.0f)\ ?\ -\/1.0f\ :\ 1.0f;}
+\DoxyCodeLine{00531\ \ \ \ \ vd3\ =\ fabsf(yk);}
+\DoxyCodeLine{00532\ }
+\DoxyCodeLine{00533\ \textcolor{preprocessor}{\#ifdef\ DCL\_ERROR\_HANDLING\_ENABLED}}
+\DoxyCodeLine{00534\ \ \ \ \ err\_code\ |=\ ((pid-\/>alpha\_d\ >=\ 2.0f)\ ||\ (pid-\/>alpha\_d\ <=\ 0.0f))\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa7e3b16aab74367641a9cd45ac9da9383}{dcl\_param\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00535\ \ \ \ \ err\_code\ |=\ (vd3\ >\ 1.0f)\ ?\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa5cbc3e933e7b3c26c0ffd4413034f8f7}{dcl\_input\_range\_err}}\ :\ \mbox{\hyperlink{group__DCL__API__ERROR_ggaa03c71213f89b846191f55f59b276e2aa48204a80680fc74c5e1fddf96fb9107b}{dcl\_none}};}
+\DoxyCodeLine{00536\ \ \ \ \ \textcolor{keywordflow}{if}\ (err\_code)}
+\DoxyCodeLine{00537\ \ \ \ \ \{}
+\DoxyCodeLine{00538\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga26dc269668e12620f009061edd7b6bf6}{DCL\_setError}}(pid,\ err\_code);}
+\DoxyCodeLine{00539\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga8c1cc84c29e10f740446677158d5f7d9}{DCL\_getErrorInfo}}(pid);}
+\DoxyCodeLine{00540\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__ERROR_ga14c9becbd310004ddd3b5d36d0fbfc6b}{DCL\_runErrorHandler}}(pid);}
+\DoxyCodeLine{00541\ \ \ \ \ \}}
+\DoxyCodeLine{00542\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00543\ }
+\DoxyCodeLine{00544\ \ \ \ \ v6\ =\ ((vd3\ >\ pid-\/>delta\_d)\ ?\ (vd2\ *\ (\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}})powf(vd3,\ pid-\/>alpha\_d))\ :\ (yk\ *\ pid-\/>gamma\_d));}
+\DoxyCodeLine{00545\ }
+\DoxyCodeLine{00546\ \ \ \ \ \textcolor{comment}{//\ integral\ path}}
+\DoxyCodeLine{00547\ \ \ \ \ v8\ \ \ \ \ \ =\ (v5\ *\ pid-\/>Kp\ *\ pid-\/>Ki\ *\ pid-\/>i16)\ +\ pid-\/>i7;}
+\DoxyCodeLine{00548\ \ \ \ \ pid-\/>i7\ =\ v8;}
+\DoxyCodeLine{00549\ }
+\DoxyCodeLine{00550\ \ \ \ \ \textcolor{comment}{//\ derivative\ path}}
+\DoxyCodeLine{00551\ \ \ \ \ v15\ \ \ \ \ =\ v6\ *\ pid-\/>Kd\ *\ pid-\/>c1;}
+\DoxyCodeLine{00552\ \ \ \ \ v16\ \ \ \ \ =\ v15\ -\/\ pid-\/>d2\ -\/\ pid-\/>d3;}
+\DoxyCodeLine{00553\ \ \ \ \ pid-\/>d2\ =\ v15;}
+\DoxyCodeLine{00554\ \ \ \ \ pid-\/>d3\ =\ v16\ *\ pid-\/>c2;}
+\DoxyCodeLine{00555\ }
+\DoxyCodeLine{00556\ \ \ \ \ \textcolor{comment}{//\ output\ sum\ \&\ clamp}}
+\DoxyCodeLine{00557\ \ \ \ \ v9\ \ \ \ \ \ \ =\ (pid-\/>Kp\ *\ (v4\ -\/\ v16))\ +\ v8;}
+\DoxyCodeLine{00558\ \ \ \ \ v17\ \ \ \ \ \ =\ \mbox{\hyperlink{group__DCL__API__CLAMP_gaa6128d46d8a500dd06f5fa8c8ce9e614}{DCL\_runSat}}(v9,\ pid-\/>Umax,\ pid-\/>Umin);}
+\DoxyCodeLine{00559\ \ \ \ \ pid-\/>i16\ =\ (v17\ ==\ v9)\ ?\ lk\ :\ 0.0f;}
+\DoxyCodeLine{00560\ }
+\DoxyCodeLine{00561\ \textcolor{preprocessor}{\#ifdef\ DCL\_TESTPOINTS\_ENABLED}}
+\DoxyCodeLine{00562\ \ \ \ \ pid-\/>css-\/>tpt\ =\ v17;}
+\DoxyCodeLine{00563\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00564\ }
+\DoxyCodeLine{00565\ \textcolor{preprocessor}{\#ifdef\ DCL\_ERROR\_HANDLING\_ENABLED}}
+\DoxyCodeLine{00566\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__CSS_ga4e9a8b99474b788e78a78d58dab29505}{DCL\_clearControllerStatus}}(pid);}
+\DoxyCodeLine{00567\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00568\ }
+\DoxyCodeLine{00569\ \ \ \ \ \textcolor{keywordflow}{return}\ (v17);}
+\DoxyCodeLine{00570\ \}}
+\DoxyCodeLine{00571\ }
+\DoxyCodeLine{00572\ \textcolor{comment}{//-\/-\/-\/\ Basic\ non-\/linear\ function\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00573\ }
+\DoxyCodeLine{00581\ \mbox{\hyperlink{group__DCL__API__COMMON_ga9423e77e1f4d74a5bf8a317ad62eaa6a}{\_DCL\_CRIT\_ACCESS}}}
+\DoxyCodeLine{00582\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ \mbox{\hyperlink{group__DCL__API__NLPID_ga6f4359618c521b1e167068edc5fd9a8a}{DCL\_runNLF}}(\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ x,\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ alpha,\ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ delta)}
+\DoxyCodeLine{00583\ \{}
+\DoxyCodeLine{00584\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ v2\ =\ (x\ <\ 0.0f)\ ?\ -\/1.0f\ :\ 1.0f;}
+\DoxyCodeLine{00585\ \ \ \ \ \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}}\ v3\ =\ fabsf(x);}
+\DoxyCodeLine{00586\ }
+\DoxyCodeLine{00587\ \ \ \ \ \textcolor{keywordflow}{return}\ ((v3\ >\ delta)\ ?\ (v2\ *\ (\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}})powf(v3,\ alpha))\ :\ (x\ *\ powf(delta,\ (alpha\ -\/\ 1.0f))));}
+\DoxyCodeLine{00588\ \}}
+\DoxyCodeLine{00589\ }
+\DoxyCodeLine{00591\ }
+\DoxyCodeLine{00592\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00593\ \}}
+\DoxyCodeLine{00594\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ extern\ "{}C"{}}}
+\DoxyCodeLine{00595\ }
+\DoxyCodeLine{00596\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ \_DCL\_NLPID\_H\_}}
+
+\end{DoxyCode}

@@ -1,0 +1,257 @@
+\doxysubsection{DCL PI2 (double integrator) Controller Functions}
+\hypertarget{group__DCL__API__PI2}{}\label{group__DCL__API__PI2}\index{DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}}
+\doxysubsubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structDCL__PI2__SPS}{DCL\+\_\+\+PI2\+\_\+\+SPS}}
+\begin{DoxyCompactList}\small\item\em Defines \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} shadow parameter set used for updating controller parameter. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__DCL__API__PI2_ga1b8d3b650bceda6617492d70226f6173}\label{group__DCL__API__PI2_ga1b8d3b650bceda6617492d70226f6173} 
+\#define {\bfseries PI2\+\_\+\+SPS\+\_\+\+DEFAULTS}~\{1.\+0f, 0.\+0f, 1.\+0f, -\/1.\+0f\}
+\begin{DoxyCompactList}\small\item\em Defines default values to initialize \doxylink{structDCL__PI2__SPS}{DCL\+\_\+\+PI2\+\_\+\+SPS}. \end{DoxyCompactList}\item 
+\Hypertarget{group__DCL__API__PI2_gab907e93aa03ebe9e5b3dbc82ec998041}\label{group__DCL__API__PI2_gab907e93aa03ebe9e5b3dbc82ec998041} 
+\#define {\bfseries PI2\+\_\+\+DEFAULTS}~    \{1.\+0f, 0.\+0f, 1.\+0f, -\/1.\+0f, 0.\+0f, 0.\+0f, 1.\+0f, 1.\+0f, \&(\mbox{\hyperlink{structDCL__PI2__SPS}{DCL\+\_\+\+PI2\+\_\+\+SPS}})\mbox{\hyperlink{group__DCL__API__PI2_ga1b8d3b650bceda6617492d70226f6173}{PI2\+\_\+\+SPS\+\_\+\+DEFAULTS}}, \&(\mbox{\hyperlink{structDCL__CSS}{DCL\+\_\+\+CSS}})\mbox{\hyperlink{group__DCL__API__CSS_ga8cc8e449a418e8de122e088efce42306}{DCL\+\_\+\+CSS\+\_\+\+DEFAULTS}}\}
+\begin{DoxyCompactList}\small\item\em Defines default values to initialize \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2}. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__DCL__API__PI2_ga9fbbbe92f7eab3e4397e3fcbe4c31b15}{PI2\+\_\+\+INT\+\_\+\+DEFAULTS}}
+\begin{DoxyCompactList}\small\item\em Macro for internal default values to initialize \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} Example\+: \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} pi2\+\_\+ctrl = \{ .Kp = 1.\+0f, .Ki = 0.\+0f, .Umax = 1.\+0f, .Umin = -\/1.\+0f, PI2\+\_\+\+INT\+\_\+\+DEFAULTS \};. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__DCL__API__PI2_gac1b8260e0da0fc899b09f4f64f408f24}{DCL\+\_\+init\+PI2}}()
+\begin{DoxyCompactList}\small\item\em Initialize \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} struct with default parameters Example\+: \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} pi2\+\_\+ctrl = \doxylink{group__DCL__API__PI2_gac1b8260e0da0fc899b09f4f64f408f24}{DCL\+\_\+init\+PI2()};. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__DCL__API__PI2_gae652bc4c7c9ad66e37dc5c4869ea747b}{DCL\+\_\+init\+PI2as\+Param}}(kp,  ki,  umax,  umin)
+\begin{DoxyCompactList}\small\item\em Initialize \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} struct with input controller parameters Example\+: DCL\+\_\+\+PI2\texorpdfstring{$\ast$}{*} pi2\+\_\+ctrl = DCL\+\_\+init\+PI2as\+Param(1.\+0f,0.\+0f,1.\+0f,-\/1.\+0f);. \end{DoxyCompactList}\item 
+\#define \mbox{\hyperlink{group__DCL__API__PI2_ga684bbe905f14b4b6ef7fc9b518f49037}{DCL\+\_\+init\+PI2as\+SPS}}(pi2\+\_\+ptr,  sps\+\_\+ptr)
+\begin{DoxyCompactList}\small\item\em Initialize \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} struct with sps parameters Example\+: \doxylink{structDCL__PI2__SPS}{DCL\+\_\+\+PI2\+\_\+\+SPS} pi2\+\_\+sps = \{ .Kp = , .Ki = , ...\}; \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} pi2\+\_\+ctrl; \doxylink{group__DCL__API__PI2_ga684bbe905f14b4b6ef7fc9b518f49037}{DCL\+\_\+init\+PI2as\+SPS(\&pi2\+\_\+ctrl,\&pi2\+\_\+sps)};. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}\label{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1} 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+struct \{\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries Kp}\\
+\>\>{\em Proportional gain. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries Ki}\\
+\>\>{\em Integral gain. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries Umax}\\
+\>\>{\em Upper saturation limit. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries Umin}\\
+\>\>{\em Lower saturation limit. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries i6}\\
+\>\>{\em Integrator 1 feedback storage. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries i9}\\
+\>\>{\em Integrator 2 feedback storage. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries i12}\\
+\>\>{\em Saturation 1 multiplier, 1 means no saturation and 0 means fully saturated. }\\
+\>\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\_t}} {\bfseries i13}\\
+\>\>{\em Saturation 2 multiplier, 1 means no saturation and 0 means fully saturated. }\\
+\>\mbox{\hyperlink{structDCL__PI2__SPS}{DCL\_PI2\_SPS}} \texorpdfstring{$\ast$}{*} {\bfseries sps}\\
+\>\>{\em updates controller parameter }\\
+\>\mbox{\hyperlink{structDCL__CSS}{DCL\_CSS}} \texorpdfstring{$\ast$}{*} {\bfseries css}\\
+\>\>{\em configuration \& debugging }\\
+\} {\bfseries DCL\_PI2}\\
+
+\end{tabbing}\begin{DoxyCompactList}\small\item\em \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} object for storing PI2 specific parameters PI2 -\/ PI controller with double integrators. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__PI2_ga14fc80864b829dc80addd37615317776}{DCL\+\_\+reset\+PI2}} (\mbox{\hyperlink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2}} \texorpdfstring{$\ast$}{*}pi2)
+\begin{DoxyCompactList}\small\item\em Resets PI2 internal storage data with interrupt protection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__PI2_gabef96420f77d9295aedb57c2d881671d}{DCL\+\_\+force\+Update\+PI2}} (\mbox{\hyperlink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2}} \texorpdfstring{$\ast$}{*}pi2)
+\begin{DoxyCompactList}\small\item\em Loads PI2 tuning parameter from its SPS parameter without interrupt protection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void \mbox{\hyperlink{group__DCL__API__PI2_ga47ca6989758d36d2def6d8562f51ecab}{DCL\+\_\+update\+PI2\+No\+Check}} (\mbox{\hyperlink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2}} \texorpdfstring{$\ast$}{*}pi2)
+\begin{DoxyCompactList}\small\item\em Loads PI2 tuning parameter from its SPS parameter with interrupt protection. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} bool \mbox{\hyperlink{group__DCL__API__PI2_ga10aa781d9bb3eeb99d05635fc54bab45}{DCL\+\_\+update\+PI2}} (\mbox{\hyperlink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2}} \texorpdfstring{$\ast$}{*}pi2)
+\begin{DoxyCompactList}\small\item\em A conditional update based on the update flag. If the update status is set, the function will update PI2 parameter from its SPS parameter and clear the status flag on completion. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga9423e77e1f4d74a5bf8a317ad62eaa6a}{\+\_\+\+DCL\+\_\+\+CRIT\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} \mbox{\hyperlink{group__DCL__API__PI2_ga12f56a18609511a106e864e90239640c}{DCL\+\_\+run\+PI2\+Series}} (\mbox{\hyperlink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2}} \texorpdfstring{$\ast$}{*}pi2, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} rk, \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} yk)
+\begin{DoxyCompactList}\small\item\em Executes an inline series form PI2 controller on the FPU32. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Contains PI2 (double integrator) controller with its related structures and functions 
+
+\doxysubsubsection{Macro Definition Documentation}
+\Hypertarget{group__DCL__API__PI2_gac1b8260e0da0fc899b09f4f64f408f24}\index{DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}!DCL\_initPI2@{DCL\_initPI2}}
+\index{DCL\_initPI2@{DCL\_initPI2}!DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_initPI2}{DCL\_initPI2}}
+{\footnotesize\ttfamily \label{group__DCL__API__PI2_gac1b8260e0da0fc899b09f4f64f408f24} 
+\#define DCL\+\_\+init\+PI2(\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\&(\mbox{\hyperlink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\_PI2}})\mbox{\hyperlink{group__DCL__API__PI2_gab907e93aa03ebe9e5b3dbc82ec998041}{PI2\_DEFAULTS}}}
+
+\end{DoxyCode}
+
+
+Initialize \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} struct with default parameters Example\+: \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} pi2\+\_\+ctrl = \doxylink{group__DCL__API__PI2_gac1b8260e0da0fc899b09f4f64f408f24}{DCL\+\_\+init\+PI2()};. 
+
+\begin{DoxyReturn}{Returns}
+A DCL\+\_\+\+PI2\texorpdfstring{$\ast$}{*} pointer 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__PI2_gae652bc4c7c9ad66e37dc5c4869ea747b}\index{DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}!DCL\_initPI2asParam@{DCL\_initPI2asParam}}
+\index{DCL\_initPI2asParam@{DCL\_initPI2asParam}!DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_initPI2asParam}{DCL\_initPI2asParam}}
+{\footnotesize\ttfamily \label{group__DCL__API__PI2_gae652bc4c7c9ad66e37dc5c4869ea747b} 
+\#define DCL\+\_\+init\+PI2as\+Param(\begin{DoxyParamCaption}\item[{}]{kp}{, }\item[{}]{ki}{, }\item[{}]{umax}{, }\item[{}]{umin}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \&(\mbox{\hyperlink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\_PI2}})\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ .Kp\ =\ kp,\ .Ki\ =\ ki,\ .Umax\ =\ umax,\ .Umin\ =\ umin,\ \mbox{\hyperlink{group__DCL__API__PI2_ga9fbbbe92f7eab3e4397e3fcbe4c31b15}{PI2\_INT\_DEFAULTS}}\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \}}
+
+\end{DoxyCode}
+
+
+Initialize \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} struct with input controller parameters Example\+: DCL\+\_\+\+PI2\texorpdfstring{$\ast$}{*} pi2\+\_\+ctrl = DCL\+\_\+init\+PI2as\+Param(1.\+0f,0.\+0f,1.\+0f,-\/1.\+0f);. 
+
+\begin{DoxyNote}{Note}
+Note\+: input parameter needs to be in the same order as listed in PI2\+\_\+\+SPS struct
+\end{DoxyNote}
+\begin{DoxyReturn}{Returns}
+A DCL\+\_\+\+PI2\texorpdfstring{$\ast$}{*} pointer 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__PI2_ga684bbe905f14b4b6ef7fc9b518f49037}\index{DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}!DCL\_initPI2asSPS@{DCL\_initPI2asSPS}}
+\index{DCL\_initPI2asSPS@{DCL\_initPI2asSPS}!DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_initPI2asSPS}{DCL\_initPI2asSPS}}
+{\footnotesize\ttfamily \label{group__DCL__API__PI2_ga684bbe905f14b4b6ef7fc9b518f49037} 
+\#define DCL\+\_\+init\+PI2as\+SPS(\begin{DoxyParamCaption}\item[{}]{pi2\+\_\+ptr}{, }\item[{}]{sps\+\_\+ptr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ (\{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \mbox{\hyperlink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\_PI2}}\ \ \ \ \ *new\_pi\ \ =\ (pi2\_ptr)\ ?\ pi2\_ptr\ :\ \mbox{\hyperlink{group__DCL__API__PI2_gac1b8260e0da0fc899b09f4f64f408f24}{DCL\_initPI2}}();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \mbox{\hyperlink{structDCL__PI2__SPS}{DCL\_PI2\_SPS}}\ *new\_sps\ =\ (sps\_ptr)\ ?\ sps\_ptr\ :\ \&(\mbox{\hyperlink{structDCL__PI2__SPS}{DCL\_PI2\_SPS}})\mbox{\hyperlink{group__DCL__API__PI2_ga1b8d3b650bceda6617492d70226f6173}{PI2\_SPS\_DEFAULTS}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ if\ (sps\_ptr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ *new\_pi\ =\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (\mbox{\hyperlink{group__DCL__API__PI_ga23e021cf102e93d083345e597b818bba}{DCL\_PI}})\{(new\_sps)-\/>Kp,\ (new\_sps)-\/>Ki,\ (new\_sps)-\/>Umax,\ \ \ \ \ \ \ (new\_sps)-\/>Umin,\ \ \ \ \ \ \ \ \ \ \ 0.0f,\ 0.0f,\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ 1.0f,\ \ \ \ \ \ \ \ \ \ (\mbox{\hyperlink{structDCL__PI__SPS}{DCL\_PI\_SPS}}\ *)new\_sps,\ \&(\mbox{\hyperlink{structDCL__CSS}{DCL\_CSS}})\mbox{\hyperlink{group__DCL__API__CSS_ga8cc8e449a418e8de122e088efce42306}{DCL\_CSS\_DEFAULTS}}\};\ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ new\_pi;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \})}
+
+\end{DoxyCode}
+
+
+Initialize \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} struct with sps parameters Example\+: \doxylink{structDCL__PI2__SPS}{DCL\+\_\+\+PI2\+\_\+\+SPS} pi2\+\_\+sps = \{ .Kp = , .Ki = , ...\}; \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} pi2\+\_\+ctrl; \doxylink{group__DCL__API__PI2_ga684bbe905f14b4b6ef7fc9b518f49037}{DCL\+\_\+init\+PI2as\+SPS(\&pi2\+\_\+ctrl,\&pi2\+\_\+sps)};. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pi2\+\_\+ptr} & DCL\+\_\+\+PI2\texorpdfstring{$\ast$}{*} pointer that needs to be initialized \\
+\hline
+\mbox{\texttt{ in}}  & {\em sps\+\_\+ptr} & DCL\+\_\+\+PI2\+\_\+\+SPS\texorpdfstring{$\ast$}{*} pointer with assigned parameters \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Returns DCL\+\_\+\+PI2\texorpdfstring{$\ast$}{*} with set sps parameters, default parameter will be used if sps\+\_\+ptr is not specified 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__PI2_ga9fbbbe92f7eab3e4397e3fcbe4c31b15}\index{DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}!PI2\_INT\_DEFAULTS@{PI2\_INT\_DEFAULTS}}
+\index{PI2\_INT\_DEFAULTS@{PI2\_INT\_DEFAULTS}!DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{PI2\_INT\_DEFAULTS}{PI2\_INT\_DEFAULTS}}
+{\footnotesize\ttfamily \label{group__DCL__API__PI2_ga9fbbbe92f7eab3e4397e3fcbe4c31b15} 
+\#define PI2\+\_\+\+INT\+\_\+\+DEFAULTS}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ .i6\ =\ 0.0f,\ .i9\ =\ 0.0f,\ .i12\ =\ 1.0f,\ .i13\ =\ 1.0f,\ .sps\ =\ \&(\mbox{\hyperlink{structDCL__PI2__SPS}{DCL\_PI2\_SPS}})\mbox{\hyperlink{group__DCL__API__PI2_ga1b8d3b650bceda6617492d70226f6173}{PI2\_SPS\_DEFAULTS}},\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ .css\ =\ \&(\mbox{\hyperlink{structDCL__CSS}{DCL\_CSS}})\mbox{\hyperlink{group__DCL__API__CSS_ga8cc8e449a418e8de122e088efce42306}{DCL\_CSS\_DEFAULTS}}}
+
+\end{DoxyCode}
+
+
+Macro for internal default values to initialize \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} Example\+: \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} pi2\+\_\+ctrl = \{ .Kp = 1.\+0f, .Ki = 0.\+0f, .Umax = 1.\+0f, .Umin = -\/1.\+0f, PI2\+\_\+\+INT\+\_\+\+DEFAULTS \};. 
+
+
+
+\doxysubsubsection{Function Documentation}
+\Hypertarget{group__DCL__API__PI2_gabef96420f77d9295aedb57c2d881671d}\index{DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}!DCL\_forceUpdatePI2@{DCL\_forceUpdatePI2}}
+\index{DCL\_forceUpdatePI2@{DCL\_forceUpdatePI2}!DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_forceUpdatePI2()}{DCL\_forceUpdatePI2()}}
+{\footnotesize\ttfamily \label{group__DCL__API__PI2_gabef96420f77d9295aedb57c2d881671d} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+force\+Update\+PI2 (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2}} \texorpdfstring{$\ast$}{*}}]{pi2}{}\end{DoxyParamCaption})}
+
+
+
+Loads PI2 tuning parameter from its SPS parameter without interrupt protection. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pi2} & Pointer to the \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} controller structure \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__PI2_ga14fc80864b829dc80addd37615317776}\index{DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}!DCL\_resetPI2@{DCL\_resetPI2}}
+\index{DCL\_resetPI2@{DCL\_resetPI2}!DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_resetPI2()}{DCL\_resetPI2()}}
+{\footnotesize\ttfamily \label{group__DCL__API__PI2_ga14fc80864b829dc80addd37615317776} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+reset\+PI2 (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2}} \texorpdfstring{$\ast$}{*}}]{pi2}{}\end{DoxyParamCaption})}
+
+
+
+Resets PI2 internal storage data with interrupt protection. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pi2} & Pointer to the \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} structure \\
+\hline
+\end{DoxyParams}
+\Hypertarget{group__DCL__API__PI2_ga12f56a18609511a106e864e90239640c}\index{DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}!DCL\_runPI2Series@{DCL\_runPI2Series}}
+\index{DCL\_runPI2Series@{DCL\_runPI2Series}!DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_runPI2Series()}{DCL\_runPI2Series()}}
+{\footnotesize\ttfamily \label{group__DCL__API__PI2_ga12f56a18609511a106e864e90239640c} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga9423e77e1f4d74a5bf8a317ad62eaa6a}{\+\_\+\+DCL\+\_\+\+CRIT\+\_\+\+ACCESS}} \mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}} DCL\+\_\+run\+PI2\+Series (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2}} \texorpdfstring{$\ast$}{*}}]{pi2}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{rk}{, }\item[{\mbox{\hyperlink{group__DCL__API__COMMON_ga4611b605e45ab401f02cab15c5e38715}{float32\+\_\+t}}}]{yk}{}\end{DoxyParamCaption})}
+
+
+
+Executes an inline series form PI2 controller on the FPU32. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pi2} & Pointer to the \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} structure \\
+\hline
+\mbox{\texttt{ in}}  & {\em rk} & The controller set-\/point reference \\
+\hline
+\mbox{\texttt{ in}}  & {\em yk} & The measured feedback \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The control effort 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__PI2_ga10aa781d9bb3eeb99d05635fc54bab45}\index{DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}!DCL\_updatePI2@{DCL\_updatePI2}}
+\index{DCL\_updatePI2@{DCL\_updatePI2}!DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_updatePI2()}{DCL\_updatePI2()}}
+{\footnotesize\ttfamily \label{group__DCL__API__PI2_ga10aa781d9bb3eeb99d05635fc54bab45} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} bool DCL\+\_\+update\+PI2 (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2}} \texorpdfstring{$\ast$}{*}}]{pi2}{}\end{DoxyParamCaption})}
+
+
+
+A conditional update based on the update flag. If the update status is set, the function will update PI2 parameter from its SPS parameter and clear the status flag on completion. 
+
+\begin{DoxyNote}{Note}
+Note\+: Use \doxylink{group__DCL__API__CSS_ga967fb129e49b997769198570cc430744}{DCL\+\_\+set\+Update\+Status(pi2)} to set the update status.
+\end{DoxyNote}
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pi2} & Pointer to the \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} controller structure \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\textquotesingle{}true\textquotesingle{} if an update is applied, otherwise \textquotesingle{}false\textquotesingle{} 
+\end{DoxyReturn}
+\Hypertarget{group__DCL__API__PI2_ga47ca6989758d36d2def6d8562f51ecab}\index{DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}!DCL\_updatePI2NoCheck@{DCL\_updatePI2NoCheck}}
+\index{DCL\_updatePI2NoCheck@{DCL\_updatePI2NoCheck}!DCL PI2 (double integrator) Controller Functions@{DCL PI2 (double integrator) Controller Functions}}
+\doxysubsubsubsection{\texorpdfstring{DCL\_updatePI2NoCheck()}{DCL\_updatePI2NoCheck()}}
+{\footnotesize\ttfamily \label{group__DCL__API__PI2_ga47ca6989758d36d2def6d8562f51ecab} 
+\mbox{\hyperlink{group__DCL__API__COMMON_ga6a7de2e65a5c693016cffcd93ee9c755}{\+\_\+\+DCL\+\_\+\+CODE\+\_\+\+ACCESS}} void DCL\+\_\+update\+PI2\+No\+Check (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2}} \texorpdfstring{$\ast$}{*}}]{pi2}{}\end{DoxyParamCaption})}
+
+
+
+Loads PI2 tuning parameter from its SPS parameter with interrupt protection. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{ in}}  & {\em pi2} & Pointer to the \doxylink{group__DCL__API__PI2_gab9db6e4aaa02094841e3e7e4de0ed4d1}{DCL\+\_\+\+PI2} controller structure \\
+\hline
+\end{DoxyParams}
