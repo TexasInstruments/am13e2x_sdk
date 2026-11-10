@@ -1,0 +1,74 @@
+
+
+
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "AM13E232x" --part "AM13E232N9" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ * @v2CliArgs --device "AM13E232N9" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ */
+
+
+/**
+ * Import the modules used in this configuration.
+ */
+const adc    = scripting.addModule("/drivers/adc", {}, false);
+const adc1   = adc.addInstance();
+const gpio   = scripting.addModule("/drivers/gpio", {}, false);
+const gpio1  = gpio.addInstance();
+const gpio2  = gpio.addInstance();
+const sysctl = scripting.addModule("/drivers/sysctl");
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+adc1.numberOfSOCs      = 16;
+adc1.enableSEQs        = true;
+adc1.numberOfSEQs      = 4;
+adc1.$name             = "APP_ADC";
+adc1.adcClockPrescaler    = "DL_ADC_CLOCK_DIVIDE_2_5";
+adc1.SOC0.channel      = "PA27";
+adc1.SOC1.channel      = "PA27";
+adc1.SOC2.channel      = "PA27";
+adc1.SOC3.channel      = "PA27";
+adc1.SOC4.channel      = "PA27";
+adc1.SOC5.channel      = "PA27";
+adc1.SOC6.channel      = "PA27";
+adc1.SOC7.channel      = "PA27";
+adc1.SOC8.channel      = "PA27";
+adc1.SOC9.channel      = "PA27";
+adc1.SOC10.channel     = "PA27";
+adc1.SOC11.channel     = "PA27";
+adc1.SOC12.channel     = "PA27";
+adc1.SOC13.channel     = "PA27";
+adc1.SOC14.channel     = "PA27";
+adc1.SOC15.channel     = "PA27";
+adc1.SEQ1.numberOfSOCs = 4;
+adc1.SEQ2.numberOfSOCs = 4;
+adc1.SEQ3.numberOfSOCs = 4;
+adc1.SEQ4.numberOfSOCs = 4;
+adc1.SEQ1.sampleWindow    = 19;
+adc1.SEQ2.sampleWindow    = 19;
+adc1.SEQ3.sampleWindow    = 19;
+adc1.SEQ4.sampleWindow    = 19;
+
+gpio1.$name                          = "GPIO_GRP_0";
+gpio1.associatedPins[0].$name        = "PASS_LED";
+gpio1.associatedPins[0].initialValue = "SET";
+gpio1.associatedPins[0].pin.$assign  = "PD1";
+
+gpio2.$name                          = "GPIO_GRP_1";
+gpio2.associatedPins[0].$name        = "FAIL_LED";
+gpio2.associatedPins[0].initialValue = "SET";
+gpio2.associatedPins[0].pin.$assign  = "PD0";
+
+sysctl.VREFSource = "DL_SYSCTL_VREF_INTERNAL_3_3_V";
+
+
+sysctl.clockProfile = "CONFIG_CLOCK_PROFILE_XTAL_SE_250";
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */

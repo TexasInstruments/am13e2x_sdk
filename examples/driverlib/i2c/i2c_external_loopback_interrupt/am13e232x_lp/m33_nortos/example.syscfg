@@ -1,0 +1,74 @@
+
+
+
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "AM13E232x" --part "AM13E232N9" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ * @v2CliArgs --device "AM13E232N9" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ */
+
+
+/**
+ * Import the modules used in this configuration.
+ */
+const config = scripting.addModule("/drivers/config");
+const i2c    = scripting.addModule("/drivers/i2c", {}, false);
+const i2c1   = i2c.addInstance();
+const i2c2   = i2c.addInstance();
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+i2c1.basicEnableController             = true;
+i2c1.$name                             = "APP_I2C_CONTROLLER";
+i2c1.advControllerRXFIFOTRIG           = "1_2_FULL";
+i2c1.advControllerTXFIFOTRIG           = "1_2_EMPTY";
+i2c1.registerInterrupt                 = true;
+i2c1.peripheral.$assign                = "UC2";
+i2c1.peripheral.sdaPin.$assign         = "PA22";
+i2c1.peripheral.sclPin.$assign         = "PA23";
+i2c1.sdaPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig0";
+i2c1.sdaPinConfig.hideOutputInversion  = scripting.forceWrite(false);
+i2c1.sdaPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+i2c1.sdaPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+i2c1.sdaPinConfig.enableConfig         = true;
+i2c1.sdaPinConfig.internalResistor     = "PULL_UP";
+i2c1.sclPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig1";
+i2c1.sclPinConfig.hideOutputInversion  = scripting.forceWrite(false);
+i2c1.sclPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+i2c1.sclPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+i2c1.sclPinConfig.enableConfig         = true;
+i2c1.sclPinConfig.internalResistor     = "PULL_UP";
+
+i2c2.$name                             = "APP_I2C_TARGET";
+i2c2.basicEnableTarget                 = true;
+i2c2.basicTargetAddress                = 0x3C;
+i2c2.advTargetRXFIFOTRIG               = "1_2_FULL";
+i2c2.advTargetTXFIFOTRIG               = "1_2_EMPTY";
+i2c2.registerInterrupt                 = true;
+i2c2.peripheral.$assign                = "UC1";
+i2c2.peripheral.sdaPin.$assign         = "PA8";
+i2c2.peripheral.sclPin.$assign         = "PD8";
+i2c2.sdaPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig2";
+i2c2.sdaPinConfig.hideOutputInversion  = scripting.forceWrite(false);
+i2c2.sdaPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+i2c2.sdaPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+i2c2.sdaPinConfig.enableConfig         = true;
+i2c2.sdaPinConfig.internalResistor     = "PULL_UP";
+i2c2.sclPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig3";
+i2c2.sclPinConfig.hideOutputInversion  = scripting.forceWrite(false);
+i2c2.sclPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+i2c2.sclPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+i2c2.sclPinConfig.enableConfig         = true;
+i2c2.sclPinConfig.internalResistor     = "PULL_UP";
+
+const sysctl        = scripting.addModule("/drivers/sysctl", {}, false);
+
+sysctl.clockProfile = "CONFIG_CLOCK_PROFILE_XTAL_SE_250";
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */

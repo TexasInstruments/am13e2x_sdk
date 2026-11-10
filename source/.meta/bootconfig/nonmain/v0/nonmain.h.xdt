@@ -1,4 +1,5 @@
 %%{
+    let NONMAIN = system.modules["/bootconfig/nonmain"];
     let options = system.getScript("/bootconfig/nonmain/v0/nonmain_defines.js")
     let common = system.getScript("/common")
 %%}
@@ -7,11 +8,14 @@
 
 `common.getTag("LICENSE_TAG", "2024")`
 
+#ifndef TI_SDK_BOOTCONFIG_H
+#define TI_SDK_BOOTCONFIG_H
+
+/* Add code ONLY IF Nonmain Module is added */
+% if(NONMAIN) {
+
 #include "stdint.h"
 #include "cmsis_compiler.h"
-
-#ifndef boot_config_h
-#define boot_config_h
 
 #if defined(__ti_version__) || defined(__TI_COMPILER_VERSION__)
 #define PLACE_IN_MEMORY(x) __attribute__((section(x))) __attribute__((retain))
@@ -337,4 +341,6 @@ typedef struct
 extern const bcUserCfg_t BCRConfig;
 extern const blUserCfg_t BSLConfig;
 
-#endif /* boot_config_h */
+% } /* if(NONMAIN) */
+
+#endif /* TI_SDK_BOOTCONFIG_H */

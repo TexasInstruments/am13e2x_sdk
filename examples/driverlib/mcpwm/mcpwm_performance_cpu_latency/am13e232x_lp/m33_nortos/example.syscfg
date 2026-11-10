@@ -1,0 +1,67 @@
+
+
+
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "AM13E232x" --part "AM13E232N9" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ * @v2CliArgs --device "AM13E232N9" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ */
+
+
+/**
+ * Import the modules used in this configuration.
+ */
+const config = scripting.addModule("/drivers/config");
+const gpio   = scripting.addModule("/drivers/gpio", {}, false);
+const gpio1  = gpio.addInstance();
+const gpio2  = gpio.addInstance();
+const mcpwm  = scripting.addModule("/drivers/mcpwm", {}, false);
+const mcpwm1 = mcpwm.addInstance();
+const sysctl = scripting.addModule("/drivers/sysctl");
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+gpio1.$name                          = "GPIO_GRP_0";
+gpio1.associatedPins[0].$name        = "PASS_LED";
+gpio1.associatedPins[0].initialValue = "SET";
+gpio1.associatedPins[0].pin.$assign = "PD0";
+
+gpio2.$name                          = "GPIO_GRP_1";
+gpio2.associatedPins[0].$name        = "FAIL_LED";
+gpio2.associatedPins[0].initialValue = "SET";
+gpio2.associatedPins[0].pin.$assign = "PD1";
+
+mcpwm1.$name                       = "APP_MCPWM";
+mcpwm1.mcpwmBase                   = "MCPWM2";
+mcpwm1.timeBase.$name              = "drivers_mcpwm_v0_mcpwm_timeBase0";
+mcpwm1.timeBase.counterMode        = "DL_MCPWM_COUNTER_MODE_UP";
+mcpwm1.timeBase.periodValue        = 19999;
+mcpwm1.timeBase.emulationMode      = "DL_MCPWM_EMULATION_FREE_RUN";
+mcpwm1.counterCompare.$name        = "drivers_mcpwm_v0_mcpwm_counterCompare0";
+mcpwm1.counterCompare.PWM1_CMPA    = 5000;
+mcpwm1.counterCompare.PWM1_CMPB    = 5000;
+mcpwm1.counterCompare.PWM2_CMPA    = 5000;
+mcpwm1.counterCompare.PWM2_CMPB    = 5000;
+mcpwm1.counterCompare.PWM3_CMPA    = 5000;
+mcpwm1.counterCompare.PWM3_CMPB    = 5000;
+mcpwm1.actionQualifier.$name       = "drivers_mcpwm_v0_mcpwm_actionQualifier0";
+mcpwm1.actionQualifier.PWM1A.$name = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents0";
+mcpwm1.actionQualifier.PWM1B.$name = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents1";
+mcpwm1.actionQualifier.PWM2A.$name = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents2";
+mcpwm1.actionQualifier.PWM2B.$name = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents3";
+mcpwm1.actionQualifier.PWM3A.$name = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents4";
+mcpwm1.actionQualifier.PWM3B.$name = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents5";
+mcpwm1.loadMode.$name              = "drivers_mcpwm_v0_mcpwm_loadMode0";
+
+sysctl.VREFSource         = "DL_SYSCTL_VREF_INTERNAL_3_3_V";
+sysctl.peripheral.$assign = "SYSCTL";
+
+sysctl.clockProfile = "CONFIG_CLOCK_PROFILE_XTAL_SE_250";
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */

@@ -5,7 +5,7 @@
 #
 
 # Valid values: folder names under source/device/
-TI_SDK_DEVICE?=am13e230x
+TI_SDK_DEVICE?=am13e232x
 
 #
 # IMPORTANT: you MUST do `make clean` and then build for changes to this flag to take effect

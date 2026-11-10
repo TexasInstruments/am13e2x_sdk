@@ -1,0 +1,77 @@
+
+
+
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "AM13E232x" --part "AM13E232N9" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ * @v2CliArgs --device "AM13E232N9" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ */
+
+
+/**
+ * Import the modules used in this configuration.
+ */
+const config     = scripting.addModule("/drivers/config");
+const ecap       = scripting.addModule("/drivers/ecap", {}, false);
+const ecap1      = ecap.addInstance();
+const gpio       = scripting.addModule("/drivers/gpio", {}, false);
+const gpio1      = gpio.addInstance();
+const gpio2      = gpio.addInstance();
+const gpio3      = gpio.addInstance();
+const inputxbar  = scripting.addModule("/drivers/inputxbar", {}, false);
+const inputxbar1 = inputxbar.addInstance();
+const mcpwm      = scripting.addModule("/drivers/mcpwm", {}, false);
+const mcpwm1     = mcpwm.addInstance();
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+ecap1.event2Polarity         = "DL_ECAP_EVENT_FALLING_EDGE";
+ecap1.event4Polarity         = "DL_ECAP_EVENT_FALLING_EDGE";
+ecap1.registerInterrupt      = true;
+ecap1.eventStop              = "DL_ECAP_EVENT_3";
+ecap1.interruptSourceCapture = ["DL_ECAP_ISR_SOURCE_CEVT3"];
+ecap1.emulationMode          = "DL_ECAP_EMULATION_FREE_RUN";
+ecap1.$name                  = "APP_ECAP";
+
+gpio1.$name                         = "GPIO_GRP_0";
+gpio1.associatedPins[0].$name       = "PASS_LED";
+gpio1.associatedPins[0].pin.$assign = "PD1";
+
+gpio2.$name                         = "GPIO_GRP_2";
+gpio2.associatedPins[0].direction   = "INPUT";
+gpio2.associatedPins[0].$name       = "GPIO_CAPTURE_SIGNAL";
+gpio2.associatedPins[0].pin.$assign = "PC31";
+
+gpio3.$name                         = "GPIO_GRP_1";
+gpio3.associatedPins[0].$name       = "FAIL_LED";
+gpio3.associatedPins[0].pin.$assign = "PD0";
+
+inputxbar1.$name         = "APP_INPUTXBAR";
+inputxbar1.inputxbarGpio = "GPIO95_PC31";
+
+mcpwm1.enablePWM2A                               = false;
+mcpwm1.enablePWM2B                               = false;
+mcpwm1.enablePWM3A                               = false;
+mcpwm1.enablePWM3B                               = false;
+mcpwm1.pinList                                   = ["1A"];
+mcpwm1.enablePWM1B                               = false;
+mcpwm1.$name                                     = "APP_MCPWM";
+mcpwm1.timeBase.$name                            = "drivers_mcpwm_v0_mcpwm_timeBase0";
+mcpwm1.timeBase.counterMode                      = "DL_MCPWM_COUNTER_MODE_UP";
+mcpwm1.timeBase.periodValue                      = 19999;
+mcpwm1.timeBase.emulationMode                    = "DL_MCPWM_EMULATION_FREE_RUN";
+mcpwm1.counterCompare.$name                      = "drivers_mcpwm_v0_mcpwm_counterCompare0";
+mcpwm1.counterCompare.PWM1_CMPA                  = 5000;
+mcpwm1.actionQualifier.$name                     = "drivers_mcpwm_v0_mcpwm_actionQualifier0";
+mcpwm1.actionQualifier.PWM1A.$name               = "drivers_mcpwm_v0_mcpwm_actionQualifierEvents0";
+mcpwm1.actionQualifier.PWM1A.actionAtZero        = "DL_MCPWM_AQ_OUTPUT_HIGH";
+mcpwm1.actionQualifier.PWM1A.actionAtCountUpCmpA = "DL_MCPWM_AQ_OUTPUT_LOW";
+mcpwm1.loadMode.$name                            = "drivers_mcpwm_v0_mcpwm_loadMode0";
+mcpwm1.peripheral["1A"].$assign                  = "PC15";
+
+const sysctl              = scripting.addModule("/drivers/sysctl", {}, false);
+sysctl.peripheral.$assign = "SYSCTL";
+sysctl.clockProfile = "CONFIG_CLOCK_PROFILE_XTAL_SE_250";
+

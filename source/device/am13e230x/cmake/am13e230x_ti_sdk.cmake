@@ -44,10 +44,16 @@ function(ti_sdk_get_sys_config_generated_files
 
     # returns the variables SYSCONFIG_OUTPUT_C_FILES, SYSCONFIG_OUTPUT_H_FILES set with the values to the caller
     set(SYSCONFIG_OUTPUT_C_FILES
-        ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_dl_config.c ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_hal_config.c ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_sysconfig.c
+        ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_dl_config.c
+        ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_hal_config.c
+        ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_sysconfig.c
+        ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_bootconfig.c
         PARENT_SCOPE)
     set(SYSCONFIG_OUTPUT_H_FILES
-        ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_dl_config.h ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_hal_config.h ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_sysconfig.h
+        ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_dl_config.h
+        ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_hal_config.h
+        ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_sysconfig.h
+        ${SYSCONFIG_OUTPUT_DIR}/ti_sdk_bootconfig.h
         PARENT_SCOPE)
 
 endfunction()
@@ -90,13 +96,6 @@ function(ti_sdk_sign_executable TARGET SIGNING_TYPE)
         message(FATAL_ERROR "ti_sdk_sign_executable: SESSION_PASSWORD required when SESSION is specified")
     endif()
 
-    if(NOT
-       TI_SDK_CGT
-       STREQUAL
-       "ti_arm_clang")
-        return()
-    endif()
-
     if(NOT SIGNING_TYPE)
         message(FATAL_ERROR "ti_sdk_sign_executable: SIGNING_TYPE parameter required (ROM or MCUBOOT)")
     endif()
@@ -133,24 +132,59 @@ function(ti_sdk_sign_executable TARGET SIGNING_TYPE)
             ${SIGN_SESSION_PASSWORD})
     endif()
 
+    # The signing command is the same for every toolchain, only the way the ELF is converted to/patched from the binary differs
     if(SIGNING_TYPE STREQUAL "ROM")
+        set(SIGN_COMMAND ${TI_CST_SIGN_BINARY} --device am13e230x sign-binary --binary ${BIN} ${SESSION_ARGS} --key-index ${SIGN_KEY_INDEX} --img-version ${SIGN_IMG_VERSION})
+    else()
+        set(SIGN_COMMAND ${TI_CST_SIGN_BINARY} --device am13e230x imgtool-sign ${SESSION_ARGS} --key-index ${SIGN_KEY_INDEX} --cmac 128 --img-version ${SIGN_IMG_VERSION} --align 1 --header-size 0x20
+                         --slot-size 0x30000 --pad-header ${BIN} ${SIGNED_BIN})
+    endif()
+
+    if(TI_SDK_CGT STREQUAL "iar_arm")
+        # IAR: ielftool has no --remove-section/--update-section, so the flow is: 1. ielftool cuts the image (slot start .. byte before the trailer, gaps filled with 0xFF) into a raw binary; the
+        # .header/.trailer placeholders are the global (non-static) App_SignatureHeader/App_SignatureTrailer arrays defined by the example, which lie outside that range. 2. ti_cst signs the binary and
+        # produces the header/trailer blobs. 3. ielftool --update_symbol writes the blobs back into the ELF (it only finds global symbols). __signed_image_start is exported by the signed ICF files and
+        # is the first byte after the signature header. ielftool ranges are inclusive; "+0xFFFFFFFFFFFFFFFF" is the documented way to subtract 1 from a symbol
+        set(IMAGE_RANGE "__signed_image_start-App_SignatureTrailer+0xFFFFFFFFFFFFFFFF")
+        set(PATCHED_ELF ${TARGET_DIR}/${TARGET}_patched.elf)
+        add_custom_command(TARGET ${TARGET}
+                           POST_BUILD
+                           COMMAND ${CMAKE_OBJCOPY} --fill 0xFF$<SEMICOLON>${IMAGE_RANGE} "--bin=${IMAGE_RANGE}" ${ELF_FILE} ${BIN}
+                           COMMAND ${SIGN_COMMAND}
+                           COMMAND ${CMAKE_OBJCOPY} ${ELF_FILE} ${PATCHED_ELF} --update_symbol "App_SignatureHeader,(${HEADER_BIN})" --update_symbol "App_SignatureTrailer,(${TRAILER_BIN})"
+                           COMMAND ${CMAKE_COMMAND} -E rename ${PATCHED_ELF} ${ELF_FILE}
+                           COMMAND ${CMAKE_COMMAND} -E remove ${BIN}
+                           VERBATIM)
+    elseif(TI_SDK_CGT STREQUAL "keil_arm_clang")
+        # Keil: fromelf cannot remove/update sections, so use llvm-objcopy (independent of the Arm toolchain) with the same flow as ti_arm_clang/gcc. armlink names the sections after the scatter file
+        # execution regions (ER_HEADER/ER_TRAILER).
+        unset(TI_SDK_LLVM_OBJCOPY CACHE)
+        find_program(TI_SDK_LLVM_OBJCOPY
+                     NAMES llvm-objcopy
+                           llvm-objcopy-18
+                           llvm-objcopy-19
+                           llvm-objcopy-17)
+        if(NOT TI_SDK_LLVM_OBJCOPY)
+            message(STATUS "keil_arm_clang ${SIGNING_TYPE} signing requires 'llvm-objcopy' which was not found. Skipping signing step.")
+            return()
+        endif()
+        add_custom_command(TARGET ${TARGET}
+                           POST_BUILD
+                           COMMAND ${TI_SDK_LLVM_OBJCOPY} --remove-section=ER_HEADER --remove-section=ER_TRAILER --gap-fill=0xFF -O binary ${ELF_FILE} ${BIN}
+                           COMMAND ${SIGN_COMMAND}
+                           COMMAND ${TI_SDK_LLVM_OBJCOPY} --update-section=ER_HEADER=${HEADER_BIN} ${ELF_FILE}
+                           COMMAND ${TI_SDK_LLVM_OBJCOPY} --update-section=ER_TRAILER=${TRAILER_BIN} ${ELF_FILE}
+                           COMMAND ${CMAKE_COMMAND} -E remove ${BIN}
+                           VERBATIM)
+    else()
+        # ti_arm_clang, gcc_arm
         add_custom_command(TARGET ${TARGET}
                            POST_BUILD
                            COMMAND ${CMAKE_OBJCOPY} --remove-section=.header --remove-section=.trailer --gap-fill=0xFF -O binary ${ELF_FILE} ${BIN}
-                           COMMAND ${TI_CST_SIGN_BINARY} --device am13e230x sign-binary --binary ${BIN} ${SESSION_ARGS} --key-index ${SIGN_KEY_INDEX}
+                           COMMAND ${SIGN_COMMAND}
                            COMMAND ${CMAKE_OBJCOPY} --update-section=.header=${HEADER_BIN} ${ELF_FILE}
                            COMMAND ${CMAKE_OBJCOPY} --update-section=.trailer=${TRAILER_BIN} ${ELF_FILE}
                            COMMAND ${CMAKE_COMMAND} -E remove ${BIN}
-                           COMMENT "Signing ${TARGET} (ROM)" DEPENDS ${SIGNING_KEY})
-    elseif(SIGNING_TYPE STREQUAL "MCUBOOT")
-        add_custom_command(TARGET ${TARGET}
-                           POST_BUILD
-                           COMMAND ${CMAKE_OBJCOPY} --remove-section=.header --remove-section=.trailer --gap-fill=0xFF -O binary ${ELF_FILE} ${BIN}
-                           COMMAND ${TI_CST_SIGN_BINARY} --device am13e230x imgtool-sign ${SESSION_ARGS} --key-index ${SIGN_KEY_INDEX} --cmac 128 --img-version ${SIGN_IMG_VERSION} --align 1
-                                   --header-size 0x20 --slot-size 0x30000 --pad-header ${BIN} ${SIGNED_BIN}
-                           COMMAND ${CMAKE_OBJCOPY} --update-section=.header=${HEADER_BIN} ${ELF_FILE}
-                           COMMAND ${CMAKE_OBJCOPY} --update-section=.trailer=${TRAILER_BIN} ${ELF_FILE}
-                           COMMAND ${CMAKE_COMMAND} -E remove ${BIN}
-                           COMMENT "Signing ${TARGET} (MCUBOOT)" DEPENDS ${SIGNING_KEY})
+                           VERBATIM)
     endif()
 endfunction()

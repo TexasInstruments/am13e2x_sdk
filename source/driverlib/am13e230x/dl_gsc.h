@@ -204,57 +204,6 @@ void DL_GSC_getMainFlashWriteProtectStatus(GSC_Regs* gsc, DL_GSC_MainFlashBank b
                                            uint32_t* sector1);
 
 /**
- * @brief Configure write protection for NONMAIN flash region
- *
- * Only bits 1-0 are active (bit 0 = sector 0, bit 1 = sector 1).
- *
- * @param[in] gsc       Pointer to the GSC peripheral register block
- * @param[in] bank      Flash bank to configure (DL_GSC_MAIN_FLASH_BANK_0 or BANK_1)
- * @param[in] sector0   Write protection mask (bits 1-0 active, R/W1S)
- * @param[in] sector1   Unused (NONMAIN has only 2 sectors per bank, pass 0)
- *
- * @note FPC_WEPROTNONMAIN is R/W1S: once set, bits cannot be cleared without reset.
- *
- * Example usage:
- * @code
- * // Protect both NONMAIN sectors of Bank 0
- * DL_GSC_configureNONMAINWriteProtect(gsc, DL_GSC_MAIN_FLASH_BANK_0, 0x3U, 0);
- * @endcode
- */
-void DL_GSC_configureNONMAINWriteProtect(GSC_Regs* gsc, DL_GSC_MainFlashBank bank, uint32_t sector0, uint32_t sector1);
-
-/**
- * @brief Get write protection status for NONMAIN flash region
- *
- * @param[in] gsc       Pointer to the GSC peripheral register block
- * @param[in] bank      Flash bank to check (DL_GSC_MAIN_FLASH_BANK_0 or BANK_1)
- * @param[out] sector0  Current FPC_WEPROTNONMAIN value (bits 1-0 active)
- * @param[out] sector1  Always returns 0 (NONMAIN has only 2 sectors per bank)
- *
- * For returned sector0 mask:
- * - 0: Sector is not write protected
- * - 1: Sector is write protected
- */
-void DL_GSC_getNONMAINWriteProtectStatus(GSC_Regs* gsc, DL_GSC_MainFlashBank bank, uint32_t* sector0,
-                                         uint32_t* sector1);
-
-/**
- * @brief Configure privilege access for Non-Main Flash (Bank 0)
- *
- * AM13E2x NONMAIN flash has 2 sectors per bank (4 KB total per bank).
- * Uses (Bank 0 only). Only bits 1-0 are active.
- * Reset value = 0x3 (both sectors privileged by default).
- *
- * @param[in] gsc       Pointer to the GSC peripheral register block
- * @param[in] privMask  Privilege mask (bits 1-0): 1 = privileged only, 0 = non-privileged allowed
- */
-__STATIC_INLINE void DL_GSC_configureNonMainFlashPrivilege(GSC_Regs* gsc, uint32_t privMask)
-{
-    // Only lowest 2 bits are used since NONMAIN Flash has 2 sectors per bank
-    gsc->FPC_NONMAIN_PRIVATTRIB0 = privMask & 0x3U;
-}
-
-/**
  * @brief Configure privilege attributes for main flash regions
  *
  * Configures FPC_PRIVATTRIBA (sectors 0-31)
@@ -360,46 +309,6 @@ void DL_GSC_setHideProtectionAccess(GSC_Regs* gsc, bool enable, uint8_t bank);
 __STATIC_INLINE void DL_GSC_enableHideProtectionMode(GSC_Regs* gsc)
 {
     gsc->FPC_HDPEN_CONTROL |= GSC_FPC_HDPEN_CONTROL_HDPEN_MASK;
-}
-
-/**
- * @brief Enable HDP access to NONMAIN region in Bank 0
- *
- * @param[in] gsc  Pointer to the GSC peripheral
- */
-__STATIC_INLINE void DL_GSC_enableNONMAINBank0HideProtectionAccess(GSC_Regs* gsc)
-{
-    gsc->FPC_NONMAIN0_HDPPROT_CONTROL &= ~GSC_FPC_NONMAIN0_HDPPROT_CONTROL_HDPROTACCDIS_MASK;
-}
-
-/**
- * @brief Disable HDP access to NONMAIN region in Bank 0
- *
- * @param[in] gsc  Pointer to the GSC peripheral
- */
-__STATIC_INLINE void DL_GSC_disableNONMAINBank0HideProtectionAccess(GSC_Regs* gsc)
-{
-    gsc->FPC_NONMAIN0_HDPPROT_CONTROL |= GSC_FPC_NONMAIN0_HDPPROT_CONTROL_HDPROTACCDIS_MASK;
-}
-
-/**
- * @brief Enable HDP access to NONMAIN region in Bank 1
- *
- * @param[in] gsc  Pointer to the GSC peripheral
- */
-__STATIC_INLINE void DL_GSC_enableNONMAINBank1HideProtectionAccess(GSC_Regs* gsc)
-{
-    gsc->FPC_NONMAIN1_HDPPROT_CONTROL &= ~GSC_FPC_NONMAIN1_HDPPROT_CONTROL_HDPROTACCDIS_MASK;
-}
-
-/**
- * @brief Disable HDP access to NONMAIN region in Bank 1
- *
- * @param[in] gsc  Pointer to the GSC peripheral
- */
-__STATIC_INLINE void DL_GSC_disableNONMAINBank1HideProtectionAccess(GSC_Regs* gsc)
-{
-    gsc->FPC_NONMAIN1_HDPPROT_CONTROL |= GSC_FPC_NONMAIN1_HDPPROT_CONTROL_HDPROTACCDIS_MASK;
 }
 
 /**

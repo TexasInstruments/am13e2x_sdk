@@ -89,15 +89,7 @@ typedef struct {
        uint32_t RESERVED4;
   __IO uint32_t FPC_HDPPROT_CONTROL;               /* !< (@ 0x0000104C) Flash Hide Protection Control Register */
   __IO uint32_t FPC_HDPEN_CONTROL;                 /* !< (@ 0x00001050) Flash Hide Protection Enable Control Register */
-  __IO uint32_t FPC_NONMAIN0_HDPPROT_CONTROL;      /* !< (@ 0x00001054) Flash NONMAIN Bank0 Hide Protection Control
-                                                      Register */
-  __IO uint32_t FPC_NONMAIN1_HDPPROT_CONTROL;      /* !< (@ 0x00001058) Flash NONMAIN Bank1 Hide Protection Control
-                                                      Register */
-  __IO uint32_t FPC_TRIM0_HDPPROT_CONTROL;         /* !< (@ 0x0000105C) Flash TRIM Bank0 Hide Protection Control Register */
-  __IO uint32_t FPC_TRIM1_HDPPROT_CONTROL;         /* !< (@ 0x00001060) Flash TRIM Bank1 Hide Protection Control Register */
-  __IO uint32_t FPC_ENGR0_HDPPROT_CONTROL;         /* !< (@ 0x00001064) Flash ENGR Bank0 Hide Protection Control Register */
-  __IO uint32_t FPC_ENGR1_HDPPROT_CONTROL;         /* !< (@ 0x00001068) Flash ENGR Bank1 Hide Protection Control Register */
-       uint32_t RESERVED5[38];
+       uint32_t RESERVED5[44];
   __IO uint32_t PPC_PRIVATTRIB_ADC;                /* !< (@ 0x00001104) Peripheral Privilege Access ADC */
        uint32_t RESERVED6;
   __IO uint32_t PPC_PRIVATTRIB_TIMER;              /* !< (@ 0x0000110C) Peripheral Privilege Access Timer */
@@ -151,24 +143,12 @@ typedef struct {
   __IO uint32_t FPC_PRIVATTRIBA1;                  /* !< (@ 0x00001404) Flash Privilege Attribute Register A1 */
   __IO uint32_t FPC_PRIVATTRIBB0;                  /* !< (@ 0x00001408) Flash Privilege Attribute Register B0 */
   __IO uint32_t FPC_PRIVATTRIBB1;                  /* !< (@ 0x0000140C) Flash Privilege Attribute Register B1 */
-  __IO uint32_t FPC_NONMAIN_PRIVATTRIB0;           /* !< (@ 0x00001410) Flash Non-Main Privilege Attribute Register B0 */
-  __IO uint32_t FPC_NONMAIN_PRIVATTRIB1;           /* !< (@ 0x00001414) Flash Non-Main Privilege Attribute Register B1 */
-  __IO uint32_t FPC_TRIM_PRIVATTRIB0;              /* !< (@ 0x00001418) Flash Trim Privilege Attribute Register B0 */
-  __IO uint32_t FPC_TRIM_PRIVATTRIB1;              /* !< (@ 0x0000141C) Flash Trim Privilege Attribute Register B1 */
-  __IO uint32_t FPC_ENGR_PRIVATTRIB0;              /* !< (@ 0x00001420) Flash Engr Privilege Attribute Register B0 */
-  __IO uint32_t FPC_ENGR_PRIVATTRIB1;              /* !< (@ 0x00001424) Flash Engr Privilege Attribute Register B1 */
-       uint32_t RESERVED30[118];
+       uint32_t RESERVED30[124];
   __IO uint32_t FPC_WEPROTA0;                      /* !< (@ 0x00001600) Flash Write Protect Attribute Register A0 */
   __IO uint32_t FPC_WEPROTA1;                      /* !< (@ 0x00001604) Flash Write Protect Attribute Register A1 */
   __IO uint32_t FPC_WEPROTB0;                      /* !< (@ 0x00001608) Flash Write Protect Attribute Register B0 */
   __IO uint32_t FPC_WEPROTB1;                      /* !< (@ 0x0000160C) Flash Write Protect Attribute Register B1 */
-  __IO uint32_t FPC_WEPROTNONMAIN0;                /* !< (@ 0x00001610) Flash Non-Main Write Protect Attribute Register B0 */
-  __IO uint32_t FPC_WEPROTNONMAIN1;                /* !< (@ 0x00001614) Flash Non-Main Write Protect Attribute Register B1 */
-  __IO uint32_t FPC_WEPROTTRIM0;                   /* !< (@ 0x00001618) Flash Trim Write Protect Attribute Register B0 */
-  __IO uint32_t FPC_WEPROTTRIM1;                   /* !< (@ 0x0000161C) Flash Trim Write Protect Attribute Register B1 */
-  __IO uint32_t FPC_WEPROTENGR0;                   /* !< (@ 0x00001620) Flash Engr Write Protect Attribute Register B0 */
-  __IO uint32_t FPC_WEPROTENGR1;                   /* !< (@ 0x00001624) Flash Engr Write Protect Attribute Register B1 */
-       uint32_t RESERVED31[118];
+       uint32_t RESERVED31[124];
   __IO uint32_t FPC_FLSEMREQ;                      /* !< (@ 0x00001800) Flash semaphore request register */
   __IO uint32_t FPC_FLSEMCLR;                      /* !< (@ 0x00001804) Flash semaphore release register */
   __IO uint32_t FPC_FLSEMSTAT;                     /* !< (@ 0x00001808) Flash semaphore statys registers */
@@ -197,12 +177,6 @@ typedef struct {
 #define GSC_FPC_HDPPROT1_CONFIG                  (0x00001044U)
 #define GSC_FPC_HDPPROT_CONTROL                  (0x0000104CU)
 #define GSC_FPC_HDPEN_CONTROL                    (0x00001050U)
-#define GSC_FPC_NONMAIN0_HDPPROT_CONTROL         (0x00001054U)
-#define GSC_FPC_NONMAIN1_HDPPROT_CONTROL         (0x00001058U)
-#define GSC_FPC_TRIM0_HDPPROT_CONTROL            (0x0000105CU)
-#define GSC_FPC_TRIM1_HDPPROT_CONTROL            (0x00001060U)
-#define GSC_FPC_ENGR0_HDPPROT_CONTROL            (0x00001064U)
-#define GSC_FPC_ENGR1_HDPPROT_CONTROL            (0x00001068U)
 #define GSC_PPC_PRIVATTRIB_ADC                   (0x00001104U)
 #define GSC_PPC_PRIVATTRIB_TIMER                 (0x0000110CU)
 #define GSC_PPC_PRIVATTRIB_UNICOMM               (0x00001114U)
@@ -232,22 +206,10 @@ typedef struct {
 #define GSC_FPC_PRIVATTRIBA1                     (0x00001404U)
 #define GSC_FPC_PRIVATTRIBB0                     (0x00001408U)
 #define GSC_FPC_PRIVATTRIBB1                     (0x0000140CU)
-#define GSC_FPC_NONMAIN_PRIVATTRIB0              (0x00001410U)
-#define GSC_FPC_NONMAIN_PRIVATTRIB1              (0x00001414U)
-#define GSC_FPC_TRIM_PRIVATTRIB0                 (0x00001418U)
-#define GSC_FPC_TRIM_PRIVATTRIB1                 (0x0000141CU)
-#define GSC_FPC_ENGR_PRIVATTRIB0                 (0x00001420U)
-#define GSC_FPC_ENGR_PRIVATTRIB1                 (0x00001424U)
 #define GSC_FPC_WEPROTA0                         (0x00001600U)
 #define GSC_FPC_WEPROTA1                         (0x00001604U)
 #define GSC_FPC_WEPROTB0                         (0x00001608U)
 #define GSC_FPC_WEPROTB1                         (0x0000160CU)
-#define GSC_FPC_WEPROTNONMAIN0                   (0x00001610U)
-#define GSC_FPC_WEPROTNONMAIN1                   (0x00001614U)
-#define GSC_FPC_WEPROTTRIM0                      (0x00001618U)
-#define GSC_FPC_WEPROTTRIM1                      (0x0000161CU)
-#define GSC_FPC_WEPROTENGR0                      (0x00001620U)
-#define GSC_FPC_WEPROTENGR1                      (0x00001624U)
 #define GSC_FPC_FLSEMREQ                         (0x00001800U)
 #define GSC_FPC_FLSEMCLR                         (0x00001804U)
 #define GSC_FPC_FLSEMSTAT                        (0x00001808U)
@@ -313,50 +275,6 @@ typedef struct {
 /* GSC_FPC_HDPEN_CONTROL[HDPEN] Bits */
 #define GSC_FPC_HDPEN_CONTROL_HDPEN_OFS          (0)                             /* !< HDPEN Offset */
 #define GSC_FPC_HDPEN_CONTROL_HDPEN_MASK         ((uint32_t)0x00000001U)         /* !< HDP mode enable */
-
-/* GSC_FPC_NONMAIN0_HDPPROT_CONTROL Bits */
-/* GSC_FPC_NONMAIN0_HDPPROT_CONTROL[HDPROTACCDIS] Bits */
-#define GSC_FPC_NONMAIN0_HDPPROT_CONTROL_HDPROTACCDIS_OFS (0)                             /* !< HDPROTACCDIS Offset */
-#define GSC_FPC_NONMAIN0_HDPPROT_CONTROL_HDPROTACCDIS_MASK ((uint32_t)0x00000003U)         /* !< HDP enable for NONMAIN region of
-                                                                                    Bank0 */
-
-/* GSC_FPC_NONMAIN1_HDPPROT_CONTROL Bits */
-/* GSC_FPC_NONMAIN1_HDPPROT_CONTROL[HDPROTACCDIS] Bits */
-#define GSC_FPC_NONMAIN1_HDPPROT_CONTROL_HDPROTACCDIS_OFS (0)                             /* !< HDPROTACCDIS Offset */
-#define GSC_FPC_NONMAIN1_HDPPROT_CONTROL_HDPROTACCDIS_MASK ((uint32_t)0x00000003U)         /* !< HDP enable for NONMAIN region of
-                                                                                    Bank1 */
-
-/* GSC_FPC_TRIM0_HDPPROT_CONTROL Bits */
-/* GSC_FPC_TRIM0_HDPPROT_CONTROL[HDPROTACCDIS] Bits */
-#define GSC_FPC_TRIM0_HDPPROT_CONTROL_HDPROTACCDIS_OFS (0)                             /* !< HDPROTACCDIS Offset */
-#define GSC_FPC_TRIM0_HDPPROT_CONTROL_HDPROTACCDIS_MASK ((uint32_t)0x00000001U)         /* !< HDP enable for TRIM region of Bank0 */
-/* GSC_FPC_TRIM0_HDPPROT_CONTROL[HDPROTACCDIS1] Bits */
-#define GSC_FPC_TRIM0_HDPPROT_CONTROL_HDPROTACCDIS1_OFS (1)                             /* !< HDPROTACCDIS1 Offset */
-#define GSC_FPC_TRIM0_HDPPROT_CONTROL_HDPROTACCDIS1_MASK ((uint32_t)0x00000002U)         /* !< Redundant */
-
-/* GSC_FPC_TRIM1_HDPPROT_CONTROL Bits */
-/* GSC_FPC_TRIM1_HDPPROT_CONTROL[HDPROTACCDIS] Bits */
-#define GSC_FPC_TRIM1_HDPPROT_CONTROL_HDPROTACCDIS_OFS (0)                             /* !< HDPROTACCDIS Offset */
-#define GSC_FPC_TRIM1_HDPPROT_CONTROL_HDPROTACCDIS_MASK ((uint32_t)0x00000001U)         /* !< HDP enable for TRIM region of Bank1 */
-/* GSC_FPC_TRIM1_HDPPROT_CONTROL[HDPROTACCDIS1] Bits */
-#define GSC_FPC_TRIM1_HDPPROT_CONTROL_HDPROTACCDIS1_OFS (1)                             /* !< HDPROTACCDIS1 Offset */
-#define GSC_FPC_TRIM1_HDPPROT_CONTROL_HDPROTACCDIS1_MASK ((uint32_t)0x00000002U)         /* !< Redundant */
-
-/* GSC_FPC_ENGR0_HDPPROT_CONTROL Bits */
-/* GSC_FPC_ENGR0_HDPPROT_CONTROL[HDPROTACCDIS] Bits */
-#define GSC_FPC_ENGR0_HDPPROT_CONTROL_HDPROTACCDIS_OFS (0)                             /* !< HDPROTACCDIS Offset */
-#define GSC_FPC_ENGR0_HDPPROT_CONTROL_HDPROTACCDIS_MASK ((uint32_t)0x00000001U)         /* !< HDP enable for ENGR region of Bank0 */
-/* GSC_FPC_ENGR0_HDPPROT_CONTROL[HDPROTACCDIS1] Bits */
-#define GSC_FPC_ENGR0_HDPPROT_CONTROL_HDPROTACCDIS1_OFS (1)                             /* !< HDPROTACCDIS1 Offset */
-#define GSC_FPC_ENGR0_HDPPROT_CONTROL_HDPROTACCDIS1_MASK ((uint32_t)0x00000002U)         /* !< Redundant */
-
-/* GSC_FPC_ENGR1_HDPPROT_CONTROL Bits */
-/* GSC_FPC_ENGR1_HDPPROT_CONTROL[HDPROTACCDIS] Bits */
-#define GSC_FPC_ENGR1_HDPPROT_CONTROL_HDPROTACCDIS_OFS (0)                             /* !< HDPROTACCDIS Offset */
-#define GSC_FPC_ENGR1_HDPPROT_CONTROL_HDPROTACCDIS_MASK ((uint32_t)0x00000001U)         /* !< HDP enable for ENGR region of Bank1 */
-/* GSC_FPC_ENGR1_HDPPROT_CONTROL[HDPROTACCDIS1] Bits */
-#define GSC_FPC_ENGR1_HDPPROT_CONTROL_HDPROTACCDIS1_OFS (1)                             /* !< HDPROTACCDIS1 Offset */
-#define GSC_FPC_ENGR1_HDPPROT_CONTROL_HDPROTACCDIS1_MASK ((uint32_t)0x00000002U)         /* !< Redundant */
 
 /* GSC_PPC_PRIVATTRIB_ADC Bits */
 /* GSC_PPC_PRIVATTRIB_ADC[PRIV_ADC0] Bits */
@@ -805,42 +723,6 @@ typedef struct {
 #define GSC_FPC_PRIVATTRIBB1_PRIV_PAGE_MASK      ((uint32_t)0x0000FFF0U)         /* !< Privilege access for higher sectors
                                                                                     of Bank1 */
 
-/* GSC_FPC_NONMAIN_PRIVATTRIB0 Bits */
-/* GSC_FPC_NONMAIN_PRIVATTRIB0[PRIV_PAGE] Bits */
-#define GSC_FPC_NONMAIN_PRIVATTRIB0_PRIV_PAGE_OFS (0)                             /* !< PRIV_PAGE Offset */
-#define GSC_FPC_NONMAIN_PRIVATTRIB0_PRIV_PAGE_MASK ((uint32_t)0x00000003U)         /* !< Privilege access for Nonmain region
-                                                                                    of Bank0 */
-
-/* GSC_FPC_NONMAIN_PRIVATTRIB1 Bits */
-/* GSC_FPC_NONMAIN_PRIVATTRIB1[PRIV_PAGE] Bits */
-#define GSC_FPC_NONMAIN_PRIVATTRIB1_PRIV_PAGE_OFS (0)                             /* !< PRIV_PAGE Offset */
-#define GSC_FPC_NONMAIN_PRIVATTRIB1_PRIV_PAGE_MASK ((uint32_t)0x00000003U)         /* !< Privilege access for Nonmain region
-                                                                                    of Bank1 */
-
-/* GSC_FPC_TRIM_PRIVATTRIB0 Bits */
-/* GSC_FPC_TRIM_PRIVATTRIB0[PRIV_PAGE] Bits */
-#define GSC_FPC_TRIM_PRIVATTRIB0_PRIV_PAGE_OFS   (0)                             /* !< PRIV_PAGE Offset */
-#define GSC_FPC_TRIM_PRIVATTRIB0_PRIV_PAGE_MASK  ((uint32_t)0x00000001U)         /* !< Privilege access for TRIM region of
-                                                                                    Bank0 */
-
-/* GSC_FPC_TRIM_PRIVATTRIB1 Bits */
-/* GSC_FPC_TRIM_PRIVATTRIB1[PRIV_PAGE] Bits */
-#define GSC_FPC_TRIM_PRIVATTRIB1_PRIV_PAGE_OFS   (0)                             /* !< PRIV_PAGE Offset */
-#define GSC_FPC_TRIM_PRIVATTRIB1_PRIV_PAGE_MASK  ((uint32_t)0x00000001U)         /* !< Privilege access for TRIM region of
-                                                                                    Bank1 */
-
-/* GSC_FPC_ENGR_PRIVATTRIB0 Bits */
-/* GSC_FPC_ENGR_PRIVATTRIB0[PRIV_PAGE] Bits */
-#define GSC_FPC_ENGR_PRIVATTRIB0_PRIV_PAGE_OFS   (0)                             /* !< PRIV_PAGE Offset */
-#define GSC_FPC_ENGR_PRIVATTRIB0_PRIV_PAGE_MASK  ((uint32_t)0x00000001U)         /* !< Privilege access for ENGR region of
-                                                                                    Bank0 */
-
-/* GSC_FPC_ENGR_PRIVATTRIB1 Bits */
-/* GSC_FPC_ENGR_PRIVATTRIB1[PRIV_PAGE] Bits */
-#define GSC_FPC_ENGR_PRIVATTRIB1_PRIV_PAGE_OFS   (0)                             /* !< PRIV_PAGE Offset */
-#define GSC_FPC_ENGR_PRIVATTRIB1_PRIV_PAGE_MASK  ((uint32_t)0x00000001U)         /* !< Privilege access for ENGR region of
-                                                                                    Bank1 */
-
 /* GSC_FPC_WEPROTA0 Bits */
 /* GSC_FPC_WEPROTA0[WEPROT_PAGE] Bits */
 #define GSC_FPC_WEPROTA0_WEPROT_PAGE_OFS         (0)                             /* !< WEPROT_PAGE Offset */
@@ -864,43 +746,6 @@ typedef struct {
 #define GSC_FPC_WEPROTB1_WEPROT_PAGE_OFS         (4)                             /* !< WEPROT_PAGE Offset */
 #define GSC_FPC_WEPROTB1_WEPROT_PAGE_MASK        ((uint32_t)0x0000FFF0U)         /* !< Erase/program protection for higher
                                                                                     sectors of Flash Bank1 */
-
-/* GSC_FPC_WEPROTNONMAIN0 Bits */
-/* GSC_FPC_WEPROTNONMAIN0[WEPROT_PAGE] Bits */
-#define GSC_FPC_WEPROTNONMAIN0_WEPROT_PAGE_OFS   (0)                             /* !< WEPROT_PAGE Offset */
-#define GSC_FPC_WEPROTNONMAIN0_WEPROT_PAGE_MASK  ((uint32_t)0x00000003U)         /* !< Erase/program protection for Flash
-                                                                                    NONMAIN region of Bank0 */
-
-/* GSC_FPC_WEPROTNONMAIN1 Bits */
-/* GSC_FPC_WEPROTNONMAIN1[WEPROT_PAGE] Bits */
-#define GSC_FPC_WEPROTNONMAIN1_WEPROT_PAGE_OFS   (0)                             /* !< WEPROT_PAGE Offset */
-#define GSC_FPC_WEPROTNONMAIN1_WEPROT_PAGE_MASK  ((uint32_t)0x00000003U)         /* !< Erase/program protection for Flash
-                                                                                    NONMAIN region of Bank1 */
-
-/* GSC_FPC_WEPROTTRIM0 Bits */
-/* GSC_FPC_WEPROTTRIM0[WEPROT_PAGE] Bits */
-#define GSC_FPC_WEPROTTRIM0_WEPROT_PAGE_OFS      (0)                             /* !< WEPROT_PAGE Offset */
-#define GSC_FPC_WEPROTTRIM0_WEPROT_PAGE_MASK     ((uint32_t)0x00000003U)         /* !< Erase/program protection for Flash
-                                                                                    TRIM region of Bank0 */
-
-/* GSC_FPC_WEPROTTRIM1 Bits */
-/* GSC_FPC_WEPROTTRIM1[WEPROT_PAGE] Bits */
-#define GSC_FPC_WEPROTTRIM1_WEPROT_PAGE_OFS      (0)                             /* !< WEPROT_PAGE Offset */
-#define GSC_FPC_WEPROTTRIM1_WEPROT_PAGE_MASK     ((uint32_t)0x00000003U)         /* !< Erase/program protection for Flash
-                                                                                    TRIM region of Bank1 */
-
-/* GSC_FPC_WEPROTENGR0 Bits */
-/* GSC_FPC_WEPROTENGR0[WEPROT_PAGE] Bits */
-#define GSC_FPC_WEPROTENGR0_WEPROT_PAGE_OFS      (0)                             /* !< WEPROT_PAGE Offset */
-#define GSC_FPC_WEPROTENGR0_WEPROT_PAGE_MASK     ((uint32_t)0x00000003U)         /* !< Erase/program protection for Flash
-                                                                                    ENGR region of Bank0 */
-
-/* GSC_FPC_WEPROTENGR1 Bits */
-/* GSC_FPC_WEPROTENGR1[WEPROT_PAGE] Bits */
-#define GSC_FPC_WEPROTENGR1_WEPROT_PAGE_OFS      (0)                             /* !< WEPROT_PAGE Offset */
-#define GSC_FPC_WEPROTENGR1_WEPROT_PAGE_MASK     ((uint32_t)0x00000003U)         /* !< Erase/program protection for Flash
-                                                                                    ENGR region of Bank1 */
-
 /* GSC_FPC_FLSEMREQ Bits */
 /* GSC_FPC_FLSEMREQ[REQ] Bits */
 #define GSC_FPC_FLSEMREQ_REQ_OFS                 (0)                             /* !< REQ Offset */

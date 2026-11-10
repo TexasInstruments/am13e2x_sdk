@@ -39,9 +39,9 @@
 /*                 Common App Definitions                                    */
 /* ========================================================================== */
 
-#define APP_I2C_TARGET_ADDRESS        0x50
-#define APP_I2C_CONTROLLER_INSTANCE   UC2_INST_PTR
-#define APP_I2C_TARGET_INSTANCE       UC1_INST_PTR
+#define APP_I2C_TARGET_ADDRESS        SYSCFG_HAL_UC1_TGT_ADDR
+#define APP_I2C_CONTROLLER_INSTANCE   (&SYSCFG_HAL_UC2_ControllerInstance)
+#define APP_I2C_TARGET_INSTANCE       (&SYSCFG_HAL_UC1_TargetInstance)
 #define APP_I2C_SPGSS_BASE            SPG0
 #define APP_I2C_SPGSS_LPBK_CONTROLLER (DL_SPGSS_LPBK0_CONTROLLER_UC2_)
 #define APP_I2C_SPGSS_LPBK_PERIPHERAL (DL_SPGSS_LPBK0_TARGET_UC1_)
@@ -70,11 +70,6 @@ static inline void App_I2c_ExternalLoopbackInit()
     loopbackConfig.target     = APP_I2C_SPGSS_LPBK_PERIPHERAL;
     DL_SPGSS_enableLoopback(APP_I2C_SPGSS_BASE);
     DL_SPGSS_setLoopbackConfig(APP_I2C_SPGSS_BASE, &loopbackConfig);
-}
-
-static inline void App_I2c_ExternalLoopbackDeInit(void)
-{
-    DL_SPGSS_disableLoopback(APP_I2C_SPGSS_BASE);
 }
 
 #endif  // APP_CFG_H

@@ -35,12 +35,13 @@
 #include "log.h"
 
 /* Syscfg includes */
-#include "boot_config.h"
+#include "ti_sdk_bootconfig.h"
+#include "ti_sdk_dl_config.h"
 
 /* ========================================================================== */
 /*                 Private Definitions and Macros                             */
 /* ========================================================================== */
-#define BSL_CONFIG ((blUserCfg_t *)0x60100C00)
+#define BSL_CONFIG ((blUserCfg_t *)BSL_CONFIG_BASE)
 
 /* ========================================================================== */
 /*                 Private Typedefs                                           */

@@ -1,0 +1,101 @@
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "AM13E230x" --part "AM13E230x" --package "LQFP64_G" --product "TI MCU SDK@26.02.00"
+ * @v2CliArgs --device "AM13E23019" --package "LQFP64_G" --product "TI MCU SDK@26.02.00"
+ * @versions {"tool":"1.28.0+4696"}
+ */
+
+/**
+ * Import the modules used in this configuration.
+ */
+const gpio       = scripting.addModule("/drivers/gpio");
+const gpio1      = gpio.addInstance();
+const gpio2      = gpio.addInstance();
+const interrupt  = scripting.addModule("/drivers/interrupt", {}, false);
+const interrupt1 = interrupt.addInstance();
+const sysctl     = scripting.addModule("/drivers/sysctl");
+const lin        = scripting.addModule("/hal_drivers/lin", {}, false);
+const lin1       = lin.addInstance();
+const lin2       = lin.addInstance();
+const uart       = scripting.addModule("/hal_drivers/uart", {}, false);
+const uart1      = uart.addInstance();
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+gpio1.$name                          = "GPIO_GRP_0";
+gpio1.associatedPins[0].$name        = "PASS_LED";
+gpio1.associatedPins[0].initialValue = "SET";
+gpio1.associatedPins[0].pin.$assign  = "PB0";
+
+gpio2.$name                          = "GPIO_GRP_1";
+gpio2.associatedPins[0].$name        = "FAIL_LED";
+gpio2.associatedPins[0].initialValue = "SET";
+gpio2.associatedPins[0].pin.$assign  = "PA5";
+
+interrupt1.$name     = "APP_LIN_TARGET_INT";
+interrupt1.intSource = "UC5_INT";
+
+sysctl.clockProfile = "CONFIG_CLOCK_PROFILE_SYSOSC_250";
+
+lin1.$name                            = "LinController";
+lin1.BaudRateBps                      = 50000;
+lin1.peripheral.$assign               = "UC2";
+lin1.peripheral.txPin.$assign         = "PA22";
+lin1.peripheral.rxPin.$assign         = "PA23";
+lin1.txPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig0";
+lin1.txPinConfig.direction            = scripting.forceWrite("OUTPUT");
+lin1.txPinConfig.hideOutputInversion  = scripting.forceWrite(false);
+lin1.txPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+lin1.txPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+lin1.txPinConfig.enableConfig         = true;
+lin1.txPinConfig.internalResistor     = "PULL_UP";
+lin1.txPinConfig.hiZ                  = "ENABLE";
+lin1.rxPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig1";
+lin1.rxPinConfig.hideOutputInversion  = scripting.forceWrite(false);
+lin1.rxPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+lin1.rxPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+lin1.rxPinConfig.enableConfig         = true;
+lin1.rxPinConfig.internalResistor     = "PULL_UP";
+
+lin2.$name                            = "LinTarget";
+lin2.OperatingMode                    = "LIN_HAL_MODE_TARGET";
+lin2.BaudRateBps                      = 50000;
+lin2.peripheral.$assign               = "UC5";
+lin2.peripheral.txPin.$assign         = "PA11";
+lin2.peripheral.rxPin.$assign         = "PB11";
+lin2.txPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig2";
+lin2.txPinConfig.direction            = scripting.forceWrite("OUTPUT");
+lin2.txPinConfig.hideOutputInversion  = scripting.forceWrite(false);
+lin2.txPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+lin2.txPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+lin2.txPinConfig.enableConfig         = true;
+lin2.txPinConfig.internalResistor     = "PULL_UP";
+lin2.txPinConfig.hiZ                  = "ENABLE";
+lin2.rxPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig3";
+lin2.rxPinConfig.hideOutputInversion  = scripting.forceWrite(false);
+lin2.rxPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+lin2.rxPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+lin2.rxPinConfig.enableConfig         = true;
+lin2.rxPinConfig.internalResistor     = "PULL_UP";
+
+uart1.$name             = "APP_UART_HAL_0";
+uart1.BaudRateBps       = 100000000000000;
+uart1.txPinConfig.$name = "drivers_gpio_v0_gpioPinConfig4";
+uart1.rxPinConfig.$name = "drivers_gpio_v0_gpioPinConfig5";
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */
+sysctl.debugPeripheral.$suggestSolution                  = "DEBUG";
+sysctl.debugPeripheral.DEBUG_TMS_SWDIO.$suggestSolution  = "PA13";
+sysctl.debugPeripheral.DEBUG_JTCK_SWCLK.$suggestSolution = "PA14";
+sysctl.debugPeripheral.DEBUG_JTDI.$suggestSolution       = "PA15";
+sysctl.debugPeripheral.DEBUG_JTDO_SWO.$suggestSolution   = "PA19";
+sysctl.peripheral.$suggestSolution                       = "SYSCTL";
+uart1.peripheral.$suggestSolution                        = "UC0";
+uart1.peripheral.txPin.$suggestSolution                  = "PA2";
+uart1.peripheral.rxPin.$suggestSolution                  = "PA10";

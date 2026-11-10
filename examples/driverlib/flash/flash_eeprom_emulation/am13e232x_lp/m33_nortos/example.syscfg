@@ -1,0 +1,48 @@
+
+
+
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "AM13E232x" --part "AM13E232N9" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ * @v2CliArgs --device "AM13E232N9" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ */
+
+
+/**
+ * Import the modules used in this configuration.
+ */
+const config = scripting.addModule("/drivers/config");
+
+/**
+ * CRCP peripheral used by the EEPROM emulation CRC interface (eeprom_itf_crc.c).
+ * SysConfig generates power-on and init code for this instance.
+ * EE_ITF_CRC_Init() re-applies the polynomial at every EE_Init call.
+ */
+const crcp  = scripting.addModule("/drivers/crcp", {}, false);
+const crcp1 = crcp.addInstance();
+crcp1.$name = "EEPROM_CRCP";
+
+/**
+ * GPIO for LED4 (RED) - blinks continuously on EEPROM error.
+ */
+const gpio  = scripting.addModule("/drivers/gpio", {}, false);
+const gpio1 = gpio.addInstance();
+gpio1.$name                         = "LED4";
+gpio1.associatedPins[0].$name       = "RED";
+gpio1.associatedPins[0].pin.$assign = "PD0";
+
+/**
+ * GPIO for LED5 (GREEN) - blinks continuously when test completes successfully.
+ */
+const gpio2 = gpio.addInstance();
+gpio2.$name                         = "LED5";
+gpio2.associatedPins[0].$name       = "GREEN";
+gpio2.associatedPins[0].pin.$assign = "PD1";
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+
+const sysctl = scripting.addModule("/drivers/sysctl");
+

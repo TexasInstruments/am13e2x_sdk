@@ -1,0 +1,76 @@
+%%{
+let common    = system.getScript("/common");
+let soc       = system.getScript('/soc/' + common.getSocName() + '/hal_drivers');
+let linPinmux = system.getScript("/hal_drivers/lin/lin_pinmux");
+let instances = args[0].$instances;
+let content   = args[1];
+%%}
+%
+% function printInitFunction(inst)
+% {
+SYSCONFIG_WEAK sint32 SYSCFG_HAL_`inst.$name`_Init(void)
+{
+    sint32                 retVal;
+    Lin_Hal_InitParamsType initParams;
+
+    (void)Lin_Hal_InitParamsSetDefault(&initParams);
+
+    initParams.HwRegsPtr      = SYSCFG_HAL_`inst.$name`_HWREGPTR;
+    initParams.OperatingMode  = SYSCFG_HAL_`inst.$name`_MODE;
+    initParams.BaudRateBps    = SYSCFG_HAL_`inst.$name`_BAUD_BPS;
+    initParams.InputClockHz   = SYSCFG_HAL_`inst.$name`_ICLK_HZ;
+
+    retVal = Lin_Hal_Init(&SYSCFG_HAL_`inst.$name`_Instance, &initParams);
+
+    return retVal;
+}
+% }
+%
+%%{
+if (instances.length == 0)
+    return;
+
+switch (content)
+{
+case "HalCPrvMacro":
+    break;
+case "HalCPrvTypedef":
+    break;
+case "HalCPrvFnxProto":
+    break;
+case "HalCVarDecl":
+    for (let i in instances)
+    {
+        let inst = instances[i];
+        print(`Lin_Hal_InstanceType SYSCFG_HAL_${inst.$name}_Instance;\n`);
+    }
+    break;
+case "HalCPinmuxConfig":
+    for (let i in instances)
+    {
+        let inst = instances[i];
+        print(common.getHalPinmuxCode(inst, linPinmux.getPinmuxPins(inst)));
+    }
+    break;
+case "HalCInitFxnCall":
+    for (let i in instances)
+    {
+        let inst = instances[i];
+        print(`SYSCFG_HAL_${inst.$name}_Init();\n`);
+    }
+    break;
+case "HalCPubFxnDef":
+    for (let i in instances)
+    {
+        let inst = instances[i];
+        print('\n');
+        printInitFunction(inst);
+    }
+    break;
+case "HalCPrivFxnDef":
+    break;
+case "HalCPrivCallback":
+    break;
+}
+
+%%}

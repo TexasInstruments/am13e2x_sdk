@@ -402,6 +402,8 @@
 
 #define FACTORYREGION_BASE     (0x60111000U)     /*!< Base address of OTP region */
 
+#define BCR_CONFIG_BASE        (0x60100800U)     /*!< Base address of Boot Configuration Routine */
+#define BSL_CONFIG_BASE        (0x60100C00U)     /*!< Base address of Bootstrap Loader */
 
 /*@}*/ /* end of group AM13E23_MemoryMap */
 

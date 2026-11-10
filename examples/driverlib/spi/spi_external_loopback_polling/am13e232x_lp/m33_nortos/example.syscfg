@@ -1,0 +1,82 @@
+
+
+
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "AM13E232x" --part "AM13E232N9" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ * @v2CliArgs --device "AM13E232N9" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ */
+
+
+/**
+ * Import the modules used in this configuration.
+ */
+const spi    = scripting.addModule("/drivers/spi", {}, false);
+const spi1   = spi.addInstance();
+const spi2   = spi.addInstance();
+const sysctl = scripting.addModule("/drivers/sysctl");
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+spi1.$name                              = "APP_SPI_CONTROLLER";
+spi1.targetBitRate                      = 500000;
+spi1.phase                              = "1";
+spi1.peripheral.$assign                 = "UC3";
+spi1.peripheral.sclkPin.$assign         = "PA23";
+spi1.peripheral.mosiPin.$assign         = "PA26";
+spi1.peripheral.misoPin.$assign         = "PA4";
+spi1.peripheral.cs0Pin.$assign          = "PA29";
+spi1.sclkPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig0";
+spi1.sclkPinConfig.direction            = scripting.forceWrite("OUTPUT");
+spi1.sclkPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+spi1.sclkPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+spi1.mosiPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig1";
+spi1.mosiPinConfig.direction            = scripting.forceWrite("OUTPUT");
+spi1.mosiPinConfig.hideOutputInversion  = scripting.forceWrite(false);
+spi1.mosiPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+spi1.mosiPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+spi1.misoPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig2";
+spi1.misoPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+spi1.misoPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+spi1.cs0PinConfig.$name                 = "drivers_gpio_v0_gpioPinConfig3";
+spi1.cs0PinConfig.direction             = scripting.forceWrite("OUTPUT");
+spi1.cs0PinConfig.hideOutputInversion   = scripting.forceWrite(false);
+spi1.cs0PinConfig.onlyInternalResistor  = scripting.forceWrite(false);
+spi1.cs0PinConfig.passedPeripheralType  = scripting.forceWrite("Digital");
+spi1.cs0PinConfig.enableConfig          = true;
+spi1.cs0PinConfig.internalResistor      = "PULL_UP";
+
+spi2.$name                              = "APP_SPI_PERIPHERAL";
+spi2.mode                               = "DL_SPI_MODE_PERIPHERAL";
+spi2.phase                              = "1";
+spi2.peripheral.$assign                 = "UC1";
+spi2.peripheral.sclkPin.$assign         = "PD8";
+spi2.peripheral.mosiPin.$assign         = "PD7";
+spi2.peripheral.misoPin.$assign         = "PD6";
+spi2.peripheral.cs0Pin.$assign          = "PD5";
+spi2.sclkPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig4";
+spi2.sclkPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+spi2.sclkPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+spi2.mosiPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig5";
+spi2.mosiPinConfig.hideOutputInversion  = scripting.forceWrite(false);
+spi2.mosiPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+spi2.mosiPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+spi2.misoPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig6";
+spi2.misoPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+spi2.misoPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+spi2.cs0PinConfig.$name                 = "drivers_gpio_v0_gpioPinConfig7";
+spi2.cs0PinConfig.hideOutputInversion   = scripting.forceWrite(false);
+spi2.cs0PinConfig.onlyInternalResistor  = scripting.forceWrite(false);
+spi2.cs0PinConfig.passedPeripheralType  = scripting.forceWrite("Digital");
+
+
+
+sysctl.clockProfile = "CONFIG_CLOCK_PROFILE_XTAL_SE_250";
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */

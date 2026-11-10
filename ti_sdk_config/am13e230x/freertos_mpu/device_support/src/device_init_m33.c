@@ -59,7 +59,7 @@
 /* ========================================================================== */
 
 void Device_LogStringPrintf(const char* str);
-void Device_LogCharPutchar(const char ch);
+void Device_LogCharPutChar(const char ch);
 
 /* ========================================================================== */
 /*                 Private Variable Declaration                               */
@@ -110,7 +110,7 @@ int32_t Device_InitSetupSw(void)
 {
     int32_t retVal = 0;
 
-    (void)LOG_REGISTER_OUTPUT(Device_LogStringPrintf, Device_LogCharPutchar);
+    (void)LOG_REGISTER_OUTPUT(Device_LogStringPrintf, Device_LogCharPutChar);
 
     return retVal;
 }
@@ -136,7 +136,7 @@ void Device_LogStringPrintf(const char* str)
 #endif
 }
 
-void Device_LogCharPutchar(const char ch)
+void Device_LogCharPutChar(const char ch)
 {
 #if !defined(__ARMCC_VERSION)
     (void)putchar(ch);

@@ -1,0 +1,73 @@
+%%{
+    let ESCSS = args[0];
+    let content = args[1];
+
+    let common = system.getScript("/common");
+    let escssPins = system.getScript("/drivers/escss/v0/escss_pins.js");
+
+    let ESC_SIGNALS = escssPins.ESC_SIGNALS;
+
+    let instances = ESCSS.$instances;
+    if (instances.length == 0) return;
+
+    switch(content) {
+        case "Define":
+            printDefine();
+            break;
+        default:
+            /* do nothing */
+            return;
+    }
+%%}
+%
+% function printDefine() {
+%   for (let i in instances) {
+%       let inst = instances[i];
+%       let resolved = [];
+%       for (let sigDesc of ESC_SIGNALS) {
+%           if (!escssPins.isSignalEnabled(inst, sigDesc)) {
+%               continue;
+%           }
+%           let iomux = escssPins.getIomuxMacros(inst, sigDesc);
+%           if (iomux !== undefined) {
+%               resolved.push({ sigDesc: sigDesc, iomux: iomux });
+%           }
+%       }
+/* EtherCAT clock settings, from the Clock Configuration group */
+%       let phyClkStr = "#define " + inst.$name + "_ECAT_PHY_CLK_ENABLE";
+%       let phyClkStr2 = "(" + inst.enableEcatPhyClk + ")";
+`phyClkStr.padEnd(48," ")+phyClkStr2.padStart(32," ")`
+%       let ecat100ClkStr = "#define " + inst.$name + "_ECAT_100_CLK_ENABLE";
+%       let ecat100ClkStr2 = "(" + inst.enableEcat100Clk + ")";
+`ecat100ClkStr.padEnd(48," ")+ecat100ClkStr2.padStart(32," ")`
+%       let dividerStr = "#define " + inst.$name + "_ECAT_CLK_DIVIDER";
+%       let dividerStr2 = "(" + inst.ecatClkDivider + ")";
+`dividerStr.padEnd(48," ")+dividerStr2.padStart(32," ")`
+%       if (resolved.length == 0) {
+%           continue;
+%       }
+
+/* Defines for `inst.$name` */
+%       for (let r of resolved) {
+%           let sigName = r.sigDesc.signal.replace("ESC_", "");
+%           let iomuxBase = inst.$name + "_IOMUX_" + sigName;
+%           let iomuxStr = "#define " + iomuxBase;
+%           let iomuxStr2 = "(" + r.iomux.pincm + ")";
+`iomuxStr.padEnd(48," ")+iomuxStr2.padStart(32," ")`
+%           let funcStr = "#define " + iomuxBase + "_FUNC";
+%           let funcStr2 = r.iomux.func;
+`funcStr.padEnd(48," ")+funcStr2.padStart(32," ")`
+%           /* Runtime GPIO access, e.g. DL_GPIO_writePinsVal(..._PORT, ..._PIN, val) */
+%           let gpioBase = inst.$name + "_" + sigName;
+%           let portStr = "#define " + gpioBase + "_PORT";
+%           let portStr2 = "(" + r.iomux.gpioPort + ")";
+`portStr.padEnd(48," ")+portStr2.padStart(32," ")`
+%           let portBaseStr = "#define " + gpioBase + "_PORT_BASE";
+%           let portBaseStr2 = "(" + r.iomux.gpioPortBase + ")";
+`portBaseStr.padEnd(48," ")+portBaseStr2.padStart(32," ")`
+%           let pinStr = "#define " + gpioBase + "_PIN";
+%           let pinStr2 = "(" + r.iomux.gpioPin + ")";
+`pinStr.padEnd(48," ")+pinStr2.padStart(32," ")`
+%       } // for (let r of resolved)
+%   } // for (let i in instances)
+% } // function printDefine

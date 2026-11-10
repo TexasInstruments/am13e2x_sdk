@@ -115,32 +115,6 @@ void DL_GSC_getMainFlashWriteProtectStatus(GSC_Regs* gsc, DL_GSC_MainFlashBank b
     }
 }
 
-void DL_GSC_configureNONMAINWriteProtect(GSC_Regs* gsc, DL_GSC_MainFlashBank bank, uint32_t sector0, uint32_t sector1)
-{
-    if (bank == DL_GSC_MAIN_FLASH_BANK_0)
-    {
-        gsc->FPC_WEPROTNONMAIN0 = sector0;
-    }
-    else
-    {
-        gsc->FPC_WEPROTNONMAIN1 = sector0;
-    }
-    (void)sector1;
-}
-
-void DL_GSC_getNONMAINWriteProtectStatus(GSC_Regs* gsc, DL_GSC_MainFlashBank bank, uint32_t* sector0, uint32_t* sector1)
-{
-    if (bank == DL_GSC_MAIN_FLASH_BANK_0)
-    {
-        *sector0 = gsc->FPC_WEPROTNONMAIN0;
-    }
-    else
-    {
-        *sector0 = gsc->FPC_WEPROTNONMAIN1;
-    }
-    *sector1 = 0U;
-}
-
 void DL_GSC_configureMainFlashPrivilege(GSC_Regs* gsc, DL_GSC_MainFlashBank bank, uint32_t sector0, uint32_t sector1)
 {
     if (bank == DL_GSC_MAIN_FLASH_BANK_0)

@@ -1,18 +1,24 @@
 %%{
     let NONMAIN = system.modules["/bootconfig/nonmain"];
-    let inst = NONMAIN.$static;
     let common = system.getScript("/common")
-
-    function toHex(value) {
-        return "0x" + value.toString(16).toUpperCase()
-    }
 %%}
 
 /* `common.getTag("AUTO_GENERATED_FILE_HEADER")` */
 
 `common.getTag("LICENSE_TAG", "2024")`
 
-#include "boot_config.h"
+#include "ti_sdk_bootconfig.h"
+
+/* Add code ONLY IF Nonmain Module is added */
+% if(NONMAIN) {
+
+%%{
+    let inst = NONMAIN.$static;
+
+    function toHex(value) {
+        return "0x" + value.toString(16).toUpperCase()
+    }
+%%}
 
 /* Bootcode configuration */
 
@@ -164,3 +170,4 @@ const blUserCfg_t BSLConfig =
 
     .CRC = `toHex(inst.bslCRC)`
 };
+% } /* if(NONMAIN) */

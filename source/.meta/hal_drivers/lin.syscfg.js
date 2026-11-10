@@ -1,0 +1,1 @@
+exports = system.getScript("/hal_drivers/lin/lin").getModule();

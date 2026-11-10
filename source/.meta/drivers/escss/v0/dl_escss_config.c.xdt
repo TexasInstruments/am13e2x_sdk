@@ -1,0 +1,71 @@
+%%{
+    let ESCSS = args[0];
+    let content = args[1];
+
+    let common = system.getScript("/common");
+    let escssPins = system.getScript("/drivers/escss/v0/escss_pins.js");
+
+    let ESC_SIGNALS = escssPins.ESC_SIGNALS;
+
+    let instances = ESCSS.$instances;
+    if (instances.length == 0) return;
+
+    switch(content){
+        case "Pinmux":
+            printPinmux();
+            break;
+        default:
+            /* do nothing */
+            return;
+            break;
+    }
+%%}
+%
+% function printPinmux(){
+%   for (let i in instances) {
+%       let inst = instances[i];
+%       for (let sigDesc of ESC_SIGNALS) {
+%           if (!escssPins.isSignalEnabled(inst, sigDesc)) {
+%               continue;
+%           }
+%           let iomux = escssPins.getIomuxMacros(inst, sigDesc);
+%           if (iomux === undefined) {
+%               continue;
+%           }
+%           let pinCfg = inst[sigDesc.res + "Config"];
+%           let isOutput = (pinCfg !== undefined) ? (pinCfg.direction === "OUTPUT")
+%                                                 : (sigDesc.dir === "output");
+%           let api = isOutput ? "DL_GPIO_initPeripheralOutputFunction"
+%                              : "DL_GPIO_initPeripheralInputFunction";
+%           let customCfg = (pinCfg !== undefined) && pinCfg.enableConfig;
+%           /* The output Features API carries Hi-Z itself; every other case needs a separate call */
+%           let separateHiZ = customCfg ? (!isOutput && (pinCfg.hiZ === "ENABLE")) : (sigDesc.hiZ === true);
+%           if (!customCfg) {
+    /* `sigDesc.signal` on `iomux.pin` */
+    `api`(`iomux.pincm`, `iomux.func`);
+%           } else {
+%               let features;
+%               if (isOutput) {
+%                   features = [
+%                       "DL_GPIO_INVERSION_" + pinCfg.invert,
+%                       "DL_GPIO_RESISTOR_" + pinCfg.internalResistor,
+%                       "DL_GPIO_DRIVE_STRENGTH_" + pinCfg.driveStrength,
+%                       "DL_GPIO_HIZ_" + pinCfg.hiZ,
+%                   ];
+%               } else {
+%                   features = [
+%                       "DL_GPIO_INVERSION_" + pinCfg.invert,
+%                       "DL_GPIO_RESISTOR_" + pinCfg.internalResistor,
+%                       "DL_GPIO_WAKEUP_" + pinCfg.wakeupLogic,
+%                   ];
+%               }
+    /* `sigDesc.signal` on `iomux.pin` */
+    `api`Features(`iomux.pincm`, `iomux.func`,
+        `features.join(", ")`);
+%           }
+%           if (separateHiZ) {
+    DL_GPIO_enableHiZ(`iomux.pincm`);
+%           }
+%       } // for (let sigDesc of ESC_SIGNALS)
+%   } // for (let i in instances)
+% } // printPinmux()

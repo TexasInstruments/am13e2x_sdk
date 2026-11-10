@@ -1,0 +1,1 @@
+add_subdirectory(networking/ethercat/examples/pdi_test/am13e232x_lp/m33_nortos)

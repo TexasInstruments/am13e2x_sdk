@@ -15,7 +15,7 @@ M33_KEIL_ARM_CLANG_BUILD_ENABLE?=n
 # ~~~
 # Tools versions
 # ~~~
-# Following defaults are based on "getToolsVersion" in ".project/device/project_am13e230x.js"
+# Following defaults are based on "getToolsVersion" in ".project/package/am13e2x.js"
 CCS_VERSION=ccs2100
 SYSCFG_VERSION=sysconfig_1.28.0
 

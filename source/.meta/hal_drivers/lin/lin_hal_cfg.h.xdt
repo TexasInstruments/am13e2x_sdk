@@ -1,0 +1,57 @@
+%%{
+let common    = system.getScript("/common");
+let linPinmux = system.getScript("/hal_drivers/lin/lin_pinmux");
+let instances = args[0].$instances;
+let content   = args[1];
+%%}
+%
+% function printHalHDefine(inst)
+% {
+/**
+ * Defines for `inst.$name`
+ */
+/* Hardware register pointer for LIN instance */
+#define SYSCFG_HAL_`inst.$name`_HWREGPTR   ((void *)(`common.getHwRegsPtr(inst)`))
+/* Operating mode setting */
+#define SYSCFG_HAL_`inst.$name`_MODE       (`inst.OperatingMode`)
+/* Baud rate in bits per second */
+#define SYSCFG_HAL_`inst.$name`_BAUD_BPS   (`inst.BaudRateBps`U)
+/* Input clock frequency in Hz */
+#define SYSCFG_HAL_`inst.$name`_ICLK_HZ    (`inst.InputClockHz`U)
+/* Pinmux defines */
+`common.getHalPinmuxDefines(linPinmux.getPinmuxPins(inst))`
+% }
+%
+%%{
+
+if (instances.length == 0) return;
+
+switch(content) {
+    case "HalStdInclude":
+        break;
+    case "HalHSdkInclude":
+        print("Lin_Hal.h\n");
+        break;
+    case "HalHDefine":
+        for (const inst of instances) {
+            printHalHDefine(inst);
+        }
+        break;
+    case "HalHTypedef":
+        break;
+    case "HalHVarDecl":
+        for (let i in instances) {
+            let inst = instances[i];
+            print(`extern Lin_Hal_InstanceType SYSCFG_HAL_${inst.$name}_Instance;\n`);
+        }
+        break;
+    case "HalHPubFxnDecl":
+        for (let i in instances) {
+            let inst = instances[i];
+            print(`SYSCONFIG_WEAK sint32 SYSCFG_HAL_${inst.$name}_Init(void);\n`);
+        }
+        break;
+    default:
+        break;
+}
+%%}

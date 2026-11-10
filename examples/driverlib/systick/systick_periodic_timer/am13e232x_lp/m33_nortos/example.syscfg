@@ -1,0 +1,41 @@
+
+
+
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "AM13E232x" --part "AM13E232N9" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ * @v2CliArgs --device "AM13E232N9" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ */
+
+
+/**
+ * Import the modules used in this configuration.
+ */
+const gpio    = scripting.addModule("/drivers/gpio", {}, false);
+const gpio1   = gpio.addInstance();
+const systick = scripting.addModule("/drivers/systick");
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+gpio1.$name                         = "GPIO_LEDS";
+gpio1.associatedPins[0].$name       = "LED1";
+gpio1.associatedPins[0].pin.$assign = "PD0";
+
+const sysctl = scripting.addModule("/drivers/sysctl", {}, false);
+
+systick.periodEnable    = true;
+systick.period          = 12500000;
+systick.interruptEnable = true;
+systick.registerInt     = true;
+systick.systickEnable   = true;
+
+
+sysctl.clockProfile = "CONFIG_CLOCK_PROFILE_XTAL_SE_250";
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */

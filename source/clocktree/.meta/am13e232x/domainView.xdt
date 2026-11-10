@@ -1,0 +1,13 @@
+%%{
+	const domains = _.chain(system.deviceData.clockTree.ipInstances).filter(ip => ip.name.includes("_domain")).map(ip => [ip.name, ip.modulePins]);
+%%}
+
+Domain | Modules
+--- | ---
+% for (var domain of domains) {
+% var temp = []
+% for (var modules of domain[1]) {
+% temp = temp.concat(modules.name)
+% }
+`domain[0].replace("_domain", "")` | `temp.join(", ")`
+% }

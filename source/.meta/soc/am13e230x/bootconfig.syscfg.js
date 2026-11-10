@@ -11,11 +11,13 @@ const moduleVer = {
 const templates = [
     {
         "name"          : "/bootconfig/nonmain/"+getModuleVer("nonmain")+"/nonmain.h.xdt",
-        "outputPath"    : "boot_config.h",
+        "outputPath"    : "ti_sdk_bootconfig.h",
+        "alwaysRun"     : true
     },
     {
         "name"          : "/bootconfig/nonmain/"+getModuleVer("nonmain")+"/nonmain.c.xdt",
-        "outputPath"    : "boot_config.c",
+        "outputPath"    : "ti_sdk_bootconfig.c",
+        "alwaysRun"     : true
     }
 ]
 

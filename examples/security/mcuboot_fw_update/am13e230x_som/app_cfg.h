@@ -44,21 +44,21 @@
 /* ========================================================================== */
 
 #ifdef ENABLE_SIGNING_ROM
-static const uint8_t App_McubootSignatureHeader[128] __attribute__((section(".header"), used)) = {
+const uint8_t App_SignatureHeader[128] __attribute__((section(".header"), used)) = {
     0x00U /* Dummy initialization — will be updated with actual header binary */
 };
 
-static const uint8_t App_McubootSignatureTrailer[44] __attribute__((section(".trailer"), used)) = {
+const uint8_t App_SignatureTrailer[44] __attribute__((section(".trailer"), used)) = {
     0x00U /* Dummy initialization — will be updated with actual trailer binary */
 };
 #endif
 
 #ifdef ENABLE_SIGNING_MCUBOOT
-static const uint8_t App_McubootSignatureHeader[32] __attribute__((section(".header"), used)) = {
+const uint8_t App_SignatureHeader[32] __attribute__((section(".header"), used)) = {
     0x00U /* Dummy initialization — will be updated with actual header binary */
 };
 
-static const uint8_t App_McubootSignatureTrailer[24] __attribute__((section(".trailer"), used)) = {
+const uint8_t App_SignatureTrailer[24] __attribute__((section(".trailer"), used)) = {
     0x00U /* Dummy initialization — will be updated with actual trailer binary */
 };
 #endif
@@ -131,11 +131,11 @@ static const uint8_t App_McubootSignatureTrailer[24] __attribute__((section(".tr
  * the actual signature data by the post-build signing step.
  */
 #ifdef ENABLE_SIGNING
-static const uint8_t App_SignatureHeader[128] __attribute__((section(".header"), used)) = {
+const uint8_t App_SignatureHeader[128] __attribute__((section(".header"), used)) = {
     0x00U /* Placeholder — replaced by post-build signing */
 };
 
-static const uint8_t App_SignatureTrailer[44] __attribute__((section(".trailer"), used)) = {
+const uint8_t App_SignatureTrailer[44] __attribute__((section(".trailer"), used)) = {
     0x00U /* Placeholder — replaced by post-build signing */
 };
 #endif

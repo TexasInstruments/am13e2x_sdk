@@ -1,0 +1,64 @@
+
+
+
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "AM13E232x" --part "AM13E232N9" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ * @v2CliArgs --device "AM13E232N9" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ */
+
+
+/**
+ * Import the modules used in this configuration.
+ */
+const interrupt  = scripting.addModule("/drivers/interrupt", {}, false);
+const interrupt1 = interrupt.addInstance();
+const interrupt2 = interrupt.addInstance();
+const interrupt3 = interrupt.addInstance();
+const sysctl     = scripting.addModule("/drivers/sysctl");
+const uart       = scripting.addModule("/hal_drivers/uart", {}, false);
+const uart1      = uart.addInstance();
+const uart2      = uart.addInstance();
+
+sysctl.clockProfile = "CONFIG_CLOCK_PROFILE_XTAL_SE_250";
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+interrupt1.$name     = "App_UartDma_DmaIrq";
+interrupt1.intSource = "DMA0_INT";
+
+interrupt2.$name     = "App_UartDma_TxUartIrq";
+interrupt2.intSource = "UC1_INT";
+
+interrupt3.intSource = "UC2_INT";
+interrupt3.$name     = "App_UartDma_RxUartIrq";
+
+
+uart1.$name                            = "UART_TX";
+uart1.TxDmaChannelSel                  = "DMA0_CH0";
+uart1.peripheral.$assign               = "UC1";
+uart1.txPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig0";
+uart1.txPinConfig.direction            = scripting.forceWrite("OUTPUT");
+uart1.txPinConfig.hideOutputInversion  = scripting.forceWrite(false);
+uart1.txPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+uart1.txPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+uart1.rxPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig1";
+uart1.rxPinConfig.hideOutputInversion  = scripting.forceWrite(false);
+uart1.rxPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+uart1.rxPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+
+uart2.$name                            = "UART_RX";
+uart2.RxDmaChannelSel                  = "DMA0_CH1";
+uart2.peripheral.$assign               = "UC2";
+uart2.txPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig2";
+uart2.txPinConfig.direction            = scripting.forceWrite("OUTPUT");
+uart2.txPinConfig.hideOutputInversion  = scripting.forceWrite(false);
+uart2.txPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+uart2.txPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+uart2.rxPinConfig.$name                = "drivers_gpio_v0_gpioPinConfig3";
+uart2.rxPinConfig.hideOutputInversion  = scripting.forceWrite(false);
+uart2.rxPinConfig.onlyInternalResistor = scripting.forceWrite(false);
+uart2.rxPinConfig.passedPeripheralType = scripting.forceWrite("Digital");
+

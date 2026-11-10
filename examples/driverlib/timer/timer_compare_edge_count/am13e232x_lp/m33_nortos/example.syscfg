@@ -1,0 +1,41 @@
+
+
+
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "AM13E232x" --part "AM13E232N9" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ * @v2CliArgs --device "AM13E232N9" --package "LQFP128" --product "AM13E2X SDK@26.02.00"
+ */
+
+
+/**
+ * Import the modules used in this configuration.
+ */
+const gpio          = scripting.addModule("/drivers/gpio");
+const gpio1         = gpio.addInstance();
+const sysctl        = scripting.addModule("/drivers/sysctl");
+const timerCompare  = scripting.addModule("/drivers/timerCompare", {}, false);
+const timerCompare1 = timerCompare.addInstance();
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+gpio1.$name                         = "GPIO_GRP_0";
+gpio1.associatedPins[0].$name       = "PIN_0";
+gpio1.associatedPins[0].pin.$assign = "PD7";
+
+timerCompare1.$name                      = "APP_TIMER_COMPARE_0";
+timerCompare1.profile                    = "count_rising_edges";
+timerCompare1.registerInterrupt          = true;
+timerCompare1.peripheral.$assign         = "TIMG12_0";
+timerCompare1.peripheral.ccp0Pin.$assign = "PA26";
+timerCompare1.ccp0PinConfig.$name        = "drivers_gpio_v0_gpioPinConfig0";
+
+sysctl.clockProfile = "CONFIG_CLOCK_PROFILE_XTAL_SE_250";
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */

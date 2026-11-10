@@ -41,7 +41,7 @@
 #include "app_cfg.h"
 
 /* Syscfg includes */
-#include "ti_sdk_dl_config.h"
+#include "ti_sdk_sysconfig.h"
 
 /* ========================================================================== */
 /*                 Private Definitions and Macros                             */
@@ -60,9 +60,6 @@
 /* ========================================================================== */
 /*                 Private Variable Declarations                              */
 /* ========================================================================== */
-
-static I2c_Hal_TargetInstanceType     App_I2c_TargetHandle;
-static I2c_Hal_ControllerInstanceType App_I2c_ControllerHandle;
 
 static uint8 App_I2c_ControllerTxBuffer[APP_I2C_BUFFER_SIZE_BYTES];
 static uint8 App_I2c_ControllerRxBuffer[APP_I2C_BUFFER_SIZE_BYTES];
@@ -84,10 +81,6 @@ static sint32  App_I2c_WaitForTransferCompletion(uint32 timeoutCount);
 static boolean App_I2c_VerifyTransferData(uint8 *txBufferPtr, uint8 *rxBufferPtr, uint32 sizeBytes,
                                           boolean isCipherMode);
 
-static sint32 App_I2c_Controller_Init(void);
-static sint32 App_I2c_Target_Init(void);
-static sint32 App_I2c_DeInit(void);
-
 static void App_I2c_ExampleInitialization(void);
 
 /* ========================================================================== */
@@ -106,13 +99,15 @@ int main(void)
 
     /*Initialize SYSCTL and Flash*/
 
-    SYSCFG_DL_init();
+    SYSCFG_Init();
 
-    status = App_I2c_Controller_Init();
-    LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Controller Initialization FAILED!\n");
+    Arch_Interrupt_Disable(APP_I2C_CONTROLLER_IRQ);
+    Arch_Interrupt_Clear(APP_I2C_CONTROLLER_IRQ);
+    Arch_Interrupt_Enable(APP_I2C_CONTROLLER_IRQ);
 
-    status = App_I2c_Target_Init();
-    LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Target Initialization FAILED!\n");
+    Arch_Interrupt_Disable(APP_I2C_TARGET_IRQ);
+    Arch_Interrupt_Clear(APP_I2C_TARGET_IRQ);
+    Arch_Interrupt_Enable(APP_I2C_TARGET_IRQ);
 
     App_I2c_ExampleInitialization();
 
@@ -130,7 +125,7 @@ int main(void)
     targetRxConfig.SizeInBytes     = APP_I2C_BUFFER_SIZE_BYTES;
     targetRxConfig.TransferOptions = I2C_HAL_TRANSFER_OPTION_READ | I2C_HAL_TRANSFER_OPTION_CLOCK_STRETCH_ENABLE;
 
-    status = I2c_Hal_TargetTransferInterrupt(&App_I2c_TargetHandle, &targetRxConfig);
+    status = I2c_Hal_TargetTransferInterrupt(APP_I2C_TARGET_INSTANCE, &targetRxConfig);
     LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Target Transfer Interrupt Failed");
 
     /* Setup controller transmitter */
@@ -141,7 +136,7 @@ int main(void)
     controllerTxConfig.TransferOptions =
         I2C_HAL_TRANSFER_OPTION_WRITE | I2C_HAL_TRANSFER_OPTION_START_ENABLE; /* No STOP to maintain bus control */
 
-    status = I2c_Hal_ControllerTransferInterrupt(&App_I2c_ControllerHandle, &controllerTxConfig);
+    status = I2c_Hal_ControllerTransferInterrupt(APP_I2C_CONTROLLER_INSTANCE, &controllerTxConfig);
     LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Controller Transfer Interrupt Failed");
 
     /* Wait for transfer to complete */
@@ -174,7 +169,7 @@ int main(void)
     targetTxConfig.SizeInBytes     = APP_I2C_BUFFER_SIZE_BYTES;
     targetTxConfig.TransferOptions = I2C_HAL_TRANSFER_OPTION_WRITE | I2C_HAL_TRANSFER_OPTION_CLOCK_STRETCH_ENABLE;
 
-    status = I2c_Hal_TargetTransferInterrupt(&App_I2c_TargetHandle, &targetTxConfig);
+    status = I2c_Hal_TargetTransferInterrupt(APP_I2C_TARGET_INSTANCE, &targetTxConfig);
     LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Target Repeat Transfer Interrupt Failed");
 
     controllerRxConfig.BufferPtr      = App_I2c_ControllerRxBuffer;
@@ -184,14 +179,12 @@ int main(void)
     controllerRxConfig.TransferOptions =
         I2C_HAL_TRANSFER_OPTION_READ | I2C_HAL_TRANSFER_OPTION_START_ENABLE | I2C_HAL_TRANSFER_OPTION_STOP_ENABLE;
 
-    status = I2c_Hal_ControllerTransferInterrupt(&App_I2c_ControllerHandle, &controllerRxConfig);
+    status = I2c_Hal_ControllerTransferInterrupt(APP_I2C_CONTROLLER_INSTANCE, &controllerRxConfig);
     LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Controller Repeat Transfer Interrupt Failed");
 
     /* Wait for the read transfer to complete */
     status = App_I2c_WaitForTransferCompletion(APP_I2C_TIMEOUT_COUNT);
     LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Wait For Transfer Completion Failed");
-
-    App_I2c_DeInit();
 
     /* Verify the data received matches the expected cipher-shifted data */
     transferSuccess = App_I2c_VerifyTransferData(App_I2c_ControllerTxBuffer, App_I2c_ControllerRxBuffer,
@@ -241,9 +234,9 @@ static sint32 App_I2c_WaitForTransferCompletion(uint32 timeoutCount)
         if (timeoutCount == 0)
         {
             /* Abort transfers on timeout */
-            I2c_Hal_ControllerTransferAbort(&App_I2c_ControllerHandle, APP_I2C_HW_BUSY_TIMEOUT_COUNT,
+            I2c_Hal_ControllerTransferAbort(APP_I2C_CONTROLLER_INSTANCE, APP_I2C_HW_BUSY_TIMEOUT_COUNT,
                                             &controllerStatus);
-            I2c_Hal_TargetTransferAbort(&App_I2c_TargetHandle, &targetStatus);
+            I2c_Hal_TargetTransferAbort(APP_I2C_TARGET_INSTANCE, &targetStatus);
             status = I2C_HAL_ERROR_TRANSFER;
             break;
         }
@@ -278,45 +271,6 @@ static boolean App_I2c_VerifyTransferData(uint8 *txBufferPtr, uint8 *rxBufferPtr
     return status;  // Return verification result
 }
 
-static sint32 App_I2c_Controller_Init(void)
-{
-    I2c_Hal_ControllerInitParamsType controllerInitParams;
-
-    /* Initialize controller with default parameters */
-    I2c_Hal_ControllerInitParamsSetDefault(&controllerInitParams);
-
-    controllerInitParams.HwRegsPtr   = APP_I2C_CONTROLLER_INSTANCE;
-    controllerInitParams.UserArgsPtr = NULL_PTR;
-    controllerInitParams.Speed       = I2C_HAL_SPEED_STANDARD;
-
-    sint32 status = I2c_Hal_ControllerInit(&App_I2c_ControllerHandle, &controllerInitParams);
-
-    Arch_Interrupt_Disable(APP_I2C_CONTROLLER_IRQ);
-    Arch_Interrupt_Clear(APP_I2C_CONTROLLER_IRQ);
-    Arch_Interrupt_Enable(APP_I2C_CONTROLLER_IRQ);
-
-    return status;
-}
-
-static sint32 App_I2c_Target_Init(void)
-{
-    I2c_Hal_TargetInitParamsType targetInitParams;
-
-    /* Initialize target with default parameters */
-    I2c_Hal_TargetInitParamsSetDefault(&targetInitParams);
-
-    targetInitParams.HwRegsPtr  = APP_I2C_TARGET_INSTANCE;
-    targetInitParams.OwnAddress = APP_I2C_TARGET_ADDRESS;
-
-    sint32 status = I2c_Hal_TargetInit(&App_I2c_TargetHandle, &targetInitParams);
-
-    Arch_Interrupt_Disable(APP_I2C_TARGET_IRQ);
-    Arch_Interrupt_Clear(APP_I2C_TARGET_IRQ);
-    Arch_Interrupt_Enable(APP_I2C_TARGET_IRQ);
-
-    return status;
-}
-
 static void App_I2c_ExampleInitialization(void)
 {
     App_I2c_ExternalLoopbackInit();
@@ -326,43 +280,24 @@ static void App_I2c_ExampleInitialization(void)
     App_I2c_InitializeBuffers(App_I2c_TargetTxBuffer, App_I2c_ControllerRxBuffer);
 }
 
-static sint32 App_I2c_DeInit(void)
-{
-    sint32 status = I2c_Hal_TargetDeInit(&App_I2c_TargetHandle);
-    LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Target De-Initialization FAILED!\n");
-
-    status = I2c_Hal_ControllerDeInit(&App_I2c_ControllerHandle);
-    LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Controller De-Initialization FAILED!\n");
-
-    Arch_Interrupt_Disable(APP_I2C_CONTROLLER_IRQ);
-    Arch_Interrupt_Clear(APP_I2C_CONTROLLER_IRQ);
-
-    Arch_Interrupt_Disable(APP_I2C_TARGET_IRQ);
-    Arch_Interrupt_Clear(APP_I2C_TARGET_IRQ);
-
-    App_I2c_ExternalLoopbackDeInit();
-
-    return status;
-}
-
 /* ========================================================================== */
 /*                 Interrupt Handlers and Callbacks                           */
 /* ========================================================================== */
 
 void App_I2c_ControllerIRQHandler(void)
 {
-    I2c_Hal_ControllerInterruptHandler(&App_I2c_ControllerHandle);
+    I2c_Hal_ControllerInterruptHandler(APP_I2C_CONTROLLER_INSTANCE);
 }
 
 void App_I2c_TargetIRQHandler(void)
 {
-    I2c_Hal_TargetInterruptHandler(&App_I2c_TargetHandle);
+    I2c_Hal_TargetInterruptHandler(APP_I2C_TARGET_INSTANCE);
 }
 
 void I2c_Hal_ControllerTransferCompleteCallback(I2c_Hal_ControllerInstanceType *controllerInstancePtr,
                                                 I2c_Hal_TransactionStatusType *transferStatusPtr, void *userArgsPtr)
 {
-    if (transferStatusPtr->IsTransferComplete && (controllerInstancePtr == &App_I2c_ControllerHandle) &&
+    if (transferStatusPtr->IsTransferComplete && (controllerInstancePtr == APP_I2C_CONTROLLER_INSTANCE) &&
         (controllerInstancePtr->UserArgsPtr == userArgsPtr))
     {
         App_I2c_ControllerTransferDone = TRUE;
@@ -376,7 +311,7 @@ void I2c_Hal_ControllerTransferCompleteCallback(I2c_Hal_ControllerInstanceType *
 void I2c_Hal_TargetTransferCompleteCallback(I2c_Hal_TargetInstanceType    *targetInstancePtr,
                                             I2c_Hal_TransactionStatusType *transferStatusPtr, void *userArgsPtr)
 {
-    if (transferStatusPtr->IsTransferComplete && (targetInstancePtr == &App_I2c_TargetHandle) &&
+    if (transferStatusPtr->IsTransferComplete && (targetInstancePtr == APP_I2C_TARGET_INSTANCE) &&
         (targetInstancePtr->UserArgsPtr == userArgsPtr))
     {
         App_I2c_TargetTransferDone = TRUE;
