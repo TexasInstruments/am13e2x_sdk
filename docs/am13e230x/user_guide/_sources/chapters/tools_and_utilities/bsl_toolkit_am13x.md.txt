@@ -1,10 +1,15 @@
-# AM13E230x BSL Toolkit - User Guide
+# {{TI_SDK_DEVICE_UPPERCASE}} BSL Toolkit - User Guide
 
 ## Overview
 
 The **BSL Toolkit** is a command-line utility for performing Bootstrap Loader (BSL)
-operations on AM13E230x TI MCUs. It enables device programming, memory verification,
+operations on {{TI_SDK_DEVICE_UPPERCASE}} TI MCUs. It enables device programming, memory verification,
 and factory reset through UART or I2C interfaces without requiring an external debugger.
+
+```{note}
+`am13e230x` is used as the device name in command examples below. Replace with other
+supported device names based on the device you are using.
+```
 
 ## Feature List
 
@@ -33,15 +38,23 @@ Interface Connection Method Backend Options
 The current support is enabled for UART through serial COM Ports.
 
 For I2C mode support via FT232H Chips, refer to
-[FT232H Setup Guide](bsl_toolkit_ftdi_am13e230x.md).
+[FT232H Setup Guide](bsl_toolkit_ftdi_am13x.md).
 
 ## Supported Devices
 
-The BSL Toolkit supports the following AM13E230x device variants:
+The BSL Toolkit supports the following {{TI_SDK_DEVICE_UPPERCASE}} device variants:
 
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
 - AM13E23017
 - AM13E23018
 - AM13E23019
+```
+
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e232x")
+- AM13E23218
+- AM13E23219
+- AM13E232N9
+```
 
 ## Installation
 
@@ -87,6 +100,14 @@ ti-bsl <cmd> [CMD OPTIONS] # Execute the command
 :::{note}
 During the BSL flow, you will be prompted to invoke the BSL if BSL is not active.
 Use any of the BSL invoking methods to invoke BSL and continue.
+
+```{ifconfig} SPHINX_TI_SDK_DEVICE in ("am13e230x")
+After a **manual** BSL invoke (no automated/FTDI invoke configured), the device may
+need a brief moment to fully initialize before it accepts commands. The toolkit
+automatically retries the first unlock once if it fails immediately after a manual
+invoke, so no action is required if you see a single retried unlock attempt.
+```
+
 :::
 
 ### Command Mode
@@ -157,7 +178,7 @@ and their available options.
 Configuration for the BSL Toolkit is stored in a TOML file located at
 `~/.bsl/bsl.toml` by default. This file contains:
 
-- **Device** - Target device variant (e.g., am13e230x)
+- **Device** - Target device variant (e.g., {{TI_SDK_DEVICE}})
 - **Transport** - Communication interface
   (UART via serial/FT232H or I2C via FT232H)
 - **Backend** - Protocol implementation for the transport

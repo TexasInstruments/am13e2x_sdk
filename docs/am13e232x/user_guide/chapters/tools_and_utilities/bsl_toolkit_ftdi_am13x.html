@@ -1,0 +1,365 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AM13E232X BSL Toolkit - FTDI Setup Guide &mdash; AM13E232X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/ti-logo.png"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Developer Guides" href="../developer_guides/developer_guides.html" />
+    <link rel="prev" title="AM13E232X BSL Toolkit - User Guide" href="bsl_toolkit_am13x.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            AM13E232X SDK User Guide v26.02.00
+              <img src="../../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="tools_and_utilities.html">Tools and Utilities</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="tools_and_utilities.html#overview">Overview</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="bsl_toolkit_am13x.html">AM13E232X BSL Toolkit - User Guide</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">AM13E232X BSL Toolkit - FTDI Setup Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#installation">Installation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#uart-mode-setup">UART Mode Setup</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#i2c-mode-setup">I2C Mode Setup</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ft232h-cbus-eeprom-configuration">FT232H CBUS EEPROM Configuration</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gpio-based-device-invoke-cbus">GPIO-Based Device Invoke (CBUS)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../doxybook2-md-files/index_groups.html">API Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">AM13E232X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="tools_and_utilities.html">Tools and Utilities</a></li>
+      <li class="breadcrumb-item active">AM13E232X BSL Toolkit - FTDI Setup Guide</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="am13e232x-bsl-toolkit-ftdi-setup-guide">
+<h1>AM13E232X BSL Toolkit - FTDI Setup Guide<a class="headerlink" href="#am13e232x-bsl-toolkit-ftdi-setup-guide" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>This guide covers setting up FTDI USB adapters for use with the BSL Toolkit.
+FTDI adapters enable communication with AM13E232X devices via <strong>UART</strong> or <strong>I2C</strong>
+interfaces, and provide <strong>GPIO-based device invoke</strong> capabilities.</p>
+<section id="supported-hardware">
+<h3>Supported Hardware<a class="headerlink" href="#supported-hardware" title="Link to this heading"></a></h3>
+<p>The BSL Toolkit currently supports the <strong>FT232H</strong> FTDI chip, which offers:</p>
+<ul class="simple">
+<li><p><strong>UART communication</strong></p></li>
+<li><p><strong>I2C communication</strong></p></li>
+<li><p><strong>GPIO pins</strong> for hardware-based device BSL Invoke sequences</p></li>
+</ul>
+</section>
+</section>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
+<section id="driver-installation">
+<h3>Driver Installation<a class="headerlink" href="#driver-installation" title="Link to this heading"></a></h3>
+<p>The FT232H can operate in two modes:</p>
+<ul class="simple">
+<li><p><strong>Normal Mode</strong> — Device appears as FTDI device (USB-to-Serial Converter)</p></li>
+<li><p><strong>USB Mode</strong> — Device is recognized as a USB device</p></li>
+</ul>
+</section>
+<section id="windows">
+<h3>Windows<a class="headerlink" href="#windows" title="Link to this heading"></a></h3>
+<section id="normal-mode">
+<h4>Normal Mode<a class="headerlink" href="#normal-mode" title="Link to this heading"></a></h4>
+<p><strong>Note:</strong> Supports only UART through the Virtual COM Port</p>
+</section>
+<section id="step-1-download-ftdi-vcp-drivers">
+<h4>Step 1: Download FTDI VCP Drivers<a class="headerlink" href="#step-1-download-ftdi-vcp-drivers" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Visit the <a class="reference external" href="https://ftdichip.com/drivers/vcp-drivers/">FTDI Drivers page</a></p></li>
+<li><p>Download the <strong>Virtual COM Port Drivers</strong> for Windows</p></li>
+<li><p>Extract the downloaded file</p></li>
+</ol>
+</section>
+<section id="step-2-install-drivers">
+<h4>Step 2: Install Drivers<a class="headerlink" href="#step-2-install-drivers" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Run the installer executable</p></li>
+<li><p>Follow the on-screen prompts</p></li>
+</ol>
+</section>
+<section id="step-3-verify-installation">
+<h4>Step 3: Verify Installation<a class="headerlink" href="#step-3-verify-installation" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Connect your FT232H to the Host Device</p></li>
+<li><p>Open <strong>Device Manager</strong></p></li>
+<li><p>Look for “Universal Serial Bus controllers” section</p></li>
+<li><p>Look for “USB Serial Converter” entry</p></li>
+</ol>
+</section>
+<section id="to-enable-the-vcp">
+<h4>To Enable the VCP<a class="headerlink" href="#to-enable-the-vcp" title="Link to this heading"></a></h4>
+<p>Enable the device to be recognised as a COM Port by setting the options in the
+Advanced tabs section of the properties of the device.</p>
+<p>Refer: <a class="reference external" href="https://learn.adafruit.com/adafruit-ft232h-breakout/serial-uart">FT232H - Serial UART</a></p>
+</section>
+<section id="usb-mode">
+<h4>USB Mode<a class="headerlink" href="#usb-mode" title="Link to this heading"></a></h4>
+<p>For the device to be recognised as a USB device.</p>
+<p>Refer: <a class="reference external" href="https://learn.adafruit.com/circuitpython-on-any-computer-with-ft232h/windows">FT232H - USB Device</a></p>
+<p>This mode allows the device to be used as a USB Device which the toolkit supports
+for I2C communication.</p>
+<p>To get the device URL in USB Mode:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">c</span> <span class="s2">&quot;from pyftdi.ftdi import Ftdi; print(Ftdi.list_devices())&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="linux">
+<h4>Linux<a class="headerlink" href="#linux" title="Link to this heading"></a></h4>
+<p>Documentation yet to be added.</p>
+</section>
+<section id="macos">
+<h4>macOS<a class="headerlink" href="#macos" title="Link to this heading"></a></h4>
+<p>Documentation yet to be added.</p>
+</section>
+</section>
+</section>
+<section id="uart-mode-setup">
+<h2>UART Mode Setup<a class="headerlink" href="#uart-mode-setup" title="Link to this heading"></a></h2>
+<p>UART mode uses the FT232H as a USB-to-UART bridge for direct serial communication
+and also using the COM Port backend.</p>
+<section id="hardware-connections-uart">
+<h3>Hardware Connections (UART)<a class="headerlink" href="#hardware-connections-uart" title="Link to this heading"></a></h3>
+<p>Connect the FT232H adapter to your AM13E232X device:</p>
+<p>FT232H Pin Description Device Connection
+<strong>RXD (D0)</strong> Receive BSL TX pin
+<strong>TXD (D1)</strong> Transmit BSL RX pin</p>
+<p>The Pin Connections are the same for both the backend modes.</p>
+<p>In the Normal mode, the device will appear as a COM Port if configured properly.
+The serial backend implementation in the Toolkit supports this mode.</p>
+<p>In the USB mode, when the device drivers are updated to libusb drivers, the device
+appears as a USB Device in the Device Manager. The ftdi backend implementation in
+the Toolkit supports this mode.</p>
+</section>
+</section>
+<section id="i2c-mode-setup">
+<h2>I2C Mode Setup<a class="headerlink" href="#i2c-mode-setup" title="Link to this heading"></a></h2>
+<p>I2C mode uses the FT232H as a USB-to-I2C bridge for I2C-based communication.</p>
+<section id="hardware-connections-i2c">
+<h3>Hardware Connections (I2C)<a class="headerlink" href="#hardware-connections-i2c" title="Link to this heading"></a></h3>
+<p>Connect the FT232H adapter to your AM13E232X device:</p>
+<p>FT232H Pin Description Device Connection
+<strong>SCL (D0)</strong> I2C Clock BSL SCL pin
+<strong>SDA (D1)</strong> I2C Data BSL SDA pin</p>
+<p>The Toolkit currently supports I2C Mode only when the device is recognised as a
+USB Device. The ftdi backend implementation in the Toolkit supports this mode.</p>
+</section>
+</section>
+<section id="ft232h-cbus-eeprom-configuration">
+<h2>FT232H CBUS EEPROM Configuration<a class="headerlink" href="#ft232h-cbus-eeprom-configuration" title="Link to this heading"></a></h2>
+<p>Before using GPIO invoke functionality, the FT232H EEPROM must be programmed to
+enable CBUS pins as I/O. By default, CBUS pins are in tri-state and cannot be used.</p>
+<section id="prerequisites-for-cbus-gpio">
+<h3>Prerequisites for CBUS GPIO<a class="headerlink" href="#prerequisites-for-cbus-gpio" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>CBUS pins are tri-state by default</strong> — They must be configured as I/O before use</p></li>
+<li><p><strong>FT-PROG utility required</strong> — FTDI provides this tool to program the EEPROM</p></li>
+</ul>
+</section>
+<section id="configure-cbus-using-ft-prog">
+<h3>Configure CBUS Using FT-PROG<a class="headerlink" href="#configure-cbus-using-ft-prog" title="Link to this heading"></a></h3>
+<section id="step-1-install-ft-prog-utility">
+<h4>Step 1: Install FT-PROG Utility<a class="headerlink" href="#step-1-install-ft-prog-utility" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Visit <a class="reference external" href="https://ftdichip.com/utilities/">FTDI Utilities</a></p></li>
+<li><p>Download <strong>FT_PROG - EEPROM Programming Utility</strong></p></li>
+<li><p>Run the installer and follow on-screen prompts</p></li>
+</ol>
+</section>
+<section id="step-2-open-ft-prog-and-detect-device">
+<h4>Step 2: Open FT-PROG and Detect Device<a class="headerlink" href="#step-2-open-ft-prog-and-detect-device" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Launch the FT-PROG application</p></li>
+<li><p>Click <strong>Scan and Parse</strong> in the Device tab</p></li>
+<li><p>Select your connected FT232H device</p></li>
+</ol>
+</section>
+<section id="step-3-enable-cbus-i-o-pins">
+<h4>Step 3: Enable CBUS I/O Pins<a class="headerlink" href="#step-3-enable-cbus-i-o-pins" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Navigate to <strong>Hardware Specific</strong> section</p></li>
+<li><p>Click on <strong>IO Controls</strong></p></li>
+<li><p>For FT232H, configure the following CBUS pins as I/O:</p>
+<ul class="simple">
+<li><p><strong>C5</strong> (CBUS5) — Used for NRST (device reset)</p></li>
+<li><p><strong>C6</strong> (CBUS6) — Used for BSL_INV (BSL invoke signal)</p></li>
+<li><p>C8 and C9 are also available if needed for other functions</p></li>
+</ul>
+</li>
+<li><p>Leave other pins in their default state</p></li>
+</ol>
+</section>
+<section id="step-4-program-eeprom">
+<h4>Step 4: Program EEPROM<a class="headerlink" href="#step-4-program-eeprom" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p>Click <strong>Program</strong> under the Device tab to write the configuration to the EEPROM</p></li>
+<li><p>Wait for confirmation message</p></li>
+<li><p>Disconnect and reconnect the FT232H to apply changes</p></li>
+</ol>
+<p>Once configured, the CBUS pins can be used for GPIO-based device invoke.</p>
+</section>
+</section>
+</section>
+<section id="gpio-based-device-invoke-cbus">
+<h2>GPIO-Based Device Invoke (CBUS)<a class="headerlink" href="#gpio-based-device-invoke-cbus" title="Link to this heading"></a></h2>
+<p>The FT232H provides CBUS GPIO pins that can control device reset and BSL invoke
+without manual presses.</p>
+<section id="how-gpio-invoke-works">
+<h3>How GPIO Invoke Works<a class="headerlink" href="#how-gpio-invoke-works" title="Link to this heading"></a></h3>
+<p>The BSL Toolkit uses the FT232H’s CBUS pins to automate the device reset and BSL
+entry sequence:</p>
+<ol class="arabic simple">
+<li><p><strong>NRST Pin</strong> — Asserts (pulls low) the device reset</p></li>
+<li><p><strong>BSL_INV Pin</strong> — Sets the BSL invoke signal (determines entry into BSL mode)</p></li>
+<li><p><strong>Release NRST</strong> — Releases reset; device enters BSL if BSL_INV was asserted</p></li>
+</ol>
+<p>This eliminates the need to manually press the reset button during each operation.</p>
+</section>
+<section id="cbus-pin-configuration-ft232h">
+<h3>CBUS Pin Configuration (FT232H)<a class="headerlink" href="#cbus-pin-configuration-ft232h" title="Link to this heading"></a></h3>
+<p>The FT232H has hardcoded CBUS pin assignments for BSL invoke:</p>
+<p>Signal CBUS Pin FT232H Physical Pin Usage
+<strong>NRST</strong> C5 CBUS5 Device Reset (active low)
+<strong>BSL_INV</strong> C6 CBUS6 BSL Invoke Signal (active high)</p>
+<p><strong>Note:</strong> These pins are fixed per chip and cannot be reconfigured.
+See “FT232H CBUS EEPROM Configuration” section above for EEPROM programming
+instructions.</p>
+</section>
+<section id="hardware-connections-for-gpio-invoke">
+<h3>Hardware Connections for GPIO Invoke<a class="headerlink" href="#hardware-connections-for-gpio-invoke" title="Link to this heading"></a></h3>
+<p>Connect the FT232H CBUS pins to your AM13E232X device:</p>
+<p>FT232H Description Device Connection
+<strong>CBUS5 (C5)</strong> Reset Signal MCU nRST pin (active low)
+<strong>CBUS6 (C6)</strong> BSL Invoke MCU BSL_INV pin (device-dependent)
+<strong>GND</strong> Ground MCU GND</p>
+<p><strong>Connection Example:</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>FT232H C5 (NRST)    → Device nRST pin
+FT232H C6 (BSL_INV) → Device BSL pin
+FT232H GND          → Device GND
+</pre></div>
+</div>
+<p><strong>NOTE</strong>: The BSL Invoke pin depends on the NON-MAIN Config.</p>
+<p><strong>No manual reset button press required!</strong></p>
+</section>
+<section id="enable-gpio-invoke-in-configuration">
+<h3>Enable GPIO Invoke in Configuration<a class="headerlink" href="#enable-gpio-invoke-in-configuration" title="Link to this heading"></a></h3>
+<p>When running <code class="docutils literal notranslate"><span class="pre">ti-bsl</span> <span class="pre">init</span></code>, select:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Invoke type: ftdi
+FTDI URL: ftdi://ftdi:232h/1 (default)
+</pre></div>
+</div>
+<p><strong>FTDI URL Format:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ftdi://ftdi:232h/1</span></code> — FT232H chip, device 1</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ftdi://0x403:0x6014/1</span></code> — Vendor/PID format (0x6014 = FT232H)</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="bsl_toolkit_am13x.html" class="btn btn-neutral float-left" title="AM13E232X BSL Toolkit - User Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../developer_guides/developer_guides.html" class="btn btn-neutral float-right" title="Developer Guides" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

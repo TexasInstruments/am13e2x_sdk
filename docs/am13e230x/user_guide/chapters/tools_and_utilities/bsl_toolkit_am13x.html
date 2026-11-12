@@ -1,0 +1,485 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AM13E230X BSL Toolkit - User Guide &mdash; AM13E230X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/ti-logo.png"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="AM13E230X BSL Toolkit - FTDI Setup Guide" href="bsl_toolkit_ftdi_am13x.html" />
+    <link rel="prev" title="OpenOCD Setup for AM13E230x" href="openocd_setup_am13e230x.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            AM13E230X SDK User Guide v26.02.00
+              <img src="../../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="tools_and_utilities.html">Tools and Utilities</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="tools_and_utilities.html#overview">Overview</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="openocd_setup_am13e230x.html">OpenOCD Setup for AM13E230x</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">AM13E230X BSL Toolkit - User Guide</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#feature-list">Feature List</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#supported-devices">Supported Devices</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#installation">Installation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#cli">CLI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#global-options">Global Options</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#device-services">Device Services</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bsl_toolkit_ftdi_am13x.html">AM13E230X BSL Toolkit - FTDI Setup Guide</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../doxybook2-md-files/index_groups.html">API Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">AM13E230X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="tools_and_utilities.html">Tools and Utilities</a></li>
+      <li class="breadcrumb-item active">AM13E230X BSL Toolkit - User Guide</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="am13e230x-bsl-toolkit-user-guide">
+<h1>AM13E230X BSL Toolkit - User Guide<a class="headerlink" href="#am13e230x-bsl-toolkit-user-guide" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>The <strong>BSL Toolkit</strong> is a command-line utility for performing Bootstrap Loader (BSL)
+operations on AM13E230X TI MCUs. It enables device programming, memory verification,
+and factory reset through UART or I2C interfaces without requiring an external debugger.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">am13e230x</span></code> is used as the device name in command examples below. Replace with other
+supported device names based on the device you are using.</p>
+</div>
+</section>
+<section id="feature-list">
+<h2>Feature List<a class="headerlink" href="#feature-list" title="Link to this heading"></a></h2>
+<section id="device-operations">
+<h3>Device Operations<a class="headerlink" href="#device-operations" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Query Device Information</strong> — Retrieve basic Device Information</p></li>
+<li><p><strong>Read Memory</strong> — Read from any memory address with configurable start address and length</p></li>
+<li><p><strong>Erase MAIN Flash</strong> — Perform mass erase of entire MAIN flash memory</p></li>
+<li><p><strong>Erase Memory Ranges</strong> — Selectively erase specific memory ranges (sector-aligned)</p></li>
+<li><p><strong>Program Firmware</strong> — Write firmware to MAIN flash</p></li>
+<li><p><strong>Factory Reset</strong> — Erase NON-MAIN and MAIN Flash and program NON-MAIN with
+non-main config</p></li>
+<li><p><strong>Change Baud Rate</strong> — Dynamically switch UART communication speed during session</p></li>
+<li><p><strong>Start Application</strong> — Exit BSL and boot into user application</p></li>
+</ul>
+</section>
+<section id="communication-interfaces">
+<h3>Communication Interfaces<a class="headerlink" href="#communication-interfaces" title="Link to this heading"></a></h3>
+<p>The tool supports UART and I2C. It can use different backends; for example,
+it can use the COM port provided by USB to UART converters,
+or use the FT232H chip as a USB device.</p>
+<p>Interface Connection Method Backend Options
+<strong>UART</strong> Direct COM ports (Windows, Linux, macOS) Serial COM Ports (native), FT232H (USB adapter)
+<strong>I2C</strong> FT232H USB-to-I2C adapter FT232H</p>
+<p>The current support is enabled for UART through serial COM Ports.</p>
+<p>For I2C mode support via FT232H Chips, refer to
+<a class="reference internal" href="bsl_toolkit_ftdi_am13x.html"><span class="std std-doc">FT232H Setup Guide</span></a>.</p>
+</section>
+</section>
+<section id="supported-devices">
+<h2>Supported Devices<a class="headerlink" href="#supported-devices" title="Link to this heading"></a></h2>
+<p>The BSL Toolkit supports the following AM13E230X device variants:</p>
+<ul class="simple">
+<li><p>AM13E23017</p></li>
+<li><p>AM13E23018</p></li>
+<li><p>AM13E23019</p></li>
+</ul>
+</section>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
+<section id="prerequisites">
+<h3>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Python 3.12 or higher</strong></p></li>
+<li><p><strong>Texas Instruments CCS (Code Composer Studio)</strong></p></li>
+</ul>
+<p>The tool does not support the building of main and non-main binaries.
+That is done through CCS.</p>
+</section>
+<section id="installation-via-pip">
+<h3>Installation via pip<a class="headerlink" href="#installation-via-pip" title="Link to this heading"></a></h3>
+<p>To install the BSL Toolkit:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>tools/am13e230x/ti_bsl_toolkit-x.x.x.whl
+</pre></div>
+</div>
+<p>This command installs the wheel file via pip.</p>
+</section>
+<section id="verify-installation">
+<h3>Verify Installation<a class="headerlink" href="#verify-installation" title="Link to this heading"></a></h3>
+<p>After installation, verify that the toolkit is properly installed:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>--version<span class="w">  </span><span class="c1"># Verify installation</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="cli">
+<h2>CLI<a class="headerlink" href="#cli" title="Link to this heading"></a></h2>
+<p>The BSL Toolkit provides a CLI for executing the BSL operations.</p>
+<section id="quick-start">
+<h3>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>--help<span class="w">              </span><span class="c1"># Show all commands and utilities</span>
+ti-bsl<span class="w"> </span>init<span class="w">                </span><span class="c1"># Setup the config file</span>
+ti-bsl<span class="w"> </span>&lt;cmd&gt;<span class="w"> </span>--help<span class="w">        </span><span class="c1"># Show detailed command help</span>
+ti-bsl<span class="w"> </span>&lt;cmd&gt;<span class="w"> </span><span class="o">[</span>CMD<span class="w"> </span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="c1"># Execute the command</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>During the BSL flow, you will be prompted to invoke the BSL if BSL is not active.
+Use any of the BSL invoking methods to invoke BSL and continue.</p>
+<p>After a <strong>manual</strong> BSL invoke (no automated/FTDI invoke configured), the device may
+need a brief moment to fully initialize before it accepts commands. The toolkit
+automatically retries the first unlock once if it fails immediately after a manual
+invoke, so no action is required if you see a single retried unlock attempt.</p>
+</div>
+</section>
+<section id="command-mode">
+<h3>Command Mode<a class="headerlink" href="#command-mode" title="Link to this heading"></a></h3>
+<p>Execute a single command and exit.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>info
+ti-bsl<span class="w"> </span>mass-erase
+</pre></div>
+</div>
+</section>
+<section id="interactive-mode-repl">
+<h3>Interactive Mode (REPL)<a class="headerlink" href="#interactive-mode-repl" title="Link to this heading"></a></h3>
+<p>Enter an interactive session with persistent device connection.
+Useful for multiple operations on the same device without reconnecting.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl
+bsl:am13e230x:uart&gt;<span class="w"> </span>info
+bsl:am13e230x:uart&gt;<span class="w"> </span>mass-erase
+bsl:am13e230x:uart&gt;<span class="w"> </span><span class="nb">exit</span>
+</pre></div>
+</div>
+<p>For executing commands in interactive mode, type only the commands.</p>
+</section>
+</section>
+<section id="global-options">
+<h2>Global Options<a class="headerlink" href="#global-options" title="Link to this heading"></a></h2>
+<p>The following global options are available with all BSL Toolkit commands:</p>
+<section id="configuration">
+<h3>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">-f,</span> <span class="pre">--config-file</span> <span class="pre">PATH</span></code> — Path to TOML configuration file
+(default: <code class="docutils literal notranslate"><span class="pre">~/.bsl/bsl.toml</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-c</span> <span class="pre">KEY</span> <span class="pre">VALUE</span></code> — Override any configuration value using dot-notation.
+Can be specified multiple times.</p></li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>-c<span class="w"> </span>transport.transport_type<span class="w"> </span>uart<span class="w"> </span><span class="se">\</span>
+<span class="w">       </span>-c<span class="w"> </span>transport.config.port<span class="w"> </span>COM3<span class="w"> </span><span class="se">\</span>
+<span class="w">       </span>flash-firmware<span class="w"> </span>firmware.bin
+</pre></div>
+</div>
+</section>
+<section id="logging">
+<h3>Logging<a class="headerlink" href="#logging" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--log-level</span> <span class="pre">[CRITICAL|ERROR|WARNING|INFO|DEBUG]</span></code> — Set logging level</p></li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>--log-level<span class="w"> </span>DEBUG<span class="w"> </span>info
+</pre></div>
+</div>
+</section>
+<section id="information">
+<h3>Information<a class="headerlink" href="#information" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--version</span></code> — Show the version and exit</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--help</span></code> — Show help message and exit</p></li>
+</ul>
+</section>
+</section>
+<section id="device-services">
+<h2>Device Services<a class="headerlink" href="#device-services" title="Link to this heading"></a></h2>
+<p>The services offered by BSL Toolkit are in the form of commands.
+Run <code class="docutils literal notranslate"><span class="pre">ti-bsl</span> <span class="pre">--help</span></code> for detailed usage information about each command
+and their available options.</p>
+<section id="id1">
+<h3>Configuration<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p>Configuration for the BSL Toolkit is stored in a TOML file located at
+<code class="docutils literal notranslate"><span class="pre">~/.bsl/bsl.toml</span></code> by default. This file contains:</p>
+<ul class="simple">
+<li><p><strong>Device</strong> - Target device variant (e.g., am13e230x)</p></li>
+<li><p><strong>Transport</strong> - Communication interface
+(UART via serial/FT232H or I2C via FT232H)</p></li>
+<li><p><strong>Backend</strong> - Protocol implementation for the transport</p></li>
+<li><p><strong>Invoke</strong> - Optional hardware reset method (GPIO via FT232H, manual prompts)</p></li>
+<li><p><strong>Runtime</strong> - Password file for protected operations</p></li>
+</ul>
+</section>
+<section id="initialize-configuration">
+<h3>Initialize Configuration<a class="headerlink" href="#initialize-configuration" title="Link to this heading"></a></h3>
+<p>Create or update the configuration file interactively:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>init
+</pre></div>
+</div>
+<p>This command will prompt for:</p>
+<ol class="arabic simple">
+<li><p>Device name</p></li>
+<li><p>Transport type</p></li>
+<li><p>Backend/interface</p></li>
+<li><p>Connection parameters</p></li>
+<li><p>Invoke method</p></li>
+<li><p>BSL Password file path</p></li>
+</ol>
+</section>
+<section id="override-configuration">
+<h3>Override Configuration<a class="headerlink" href="#override-configuration" title="Link to this heading"></a></h3>
+<p>Override any configuration value from the command line using <code class="docutils literal notranslate"><span class="pre">-c</span></code> flags:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>-c<span class="w"> </span>transport.config.port<span class="w"> </span>COM3<span class="w"> </span><span class="se">\</span>
+<span class="w">       </span>-c<span class="w"> </span>transport.config.baud_rate_bps<span class="w"> </span><span class="m">115200</span><span class="w"> </span><span class="se">\</span>
+<span class="w">       </span>flash-firmware<span class="w"> </span>firmware.bin
+</pre></div>
+</div>
+<p>Multiple <code class="docutils literal notranslate"><span class="pre">-c</span></code> flags can be chained to override multiple settings.</p>
+</section>
+<section id="get-device-information">
+<h3>Get Device Information<a class="headerlink" href="#get-device-information" title="Link to this heading"></a></h3>
+<p>Get basic information about the connected device.</p>
+<p><strong>Command Syntax:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>info
+</pre></div>
+</div>
+<p>For detailed options, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>info<span class="w"> </span>--help
+</pre></div>
+</div>
+</section>
+<section id="read-memory">
+<h3>Read Memory<a class="headerlink" href="#read-memory" title="Link to this heading"></a></h3>
+<p>Read memory from the readable memory regions of the device.</p>
+<p><strong>Command Syntax:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span><span class="nb">read</span><span class="w"> </span>--address<span class="w"> </span>0x0<span class="w"> </span>--length<span class="w"> </span><span class="m">256</span>
+</pre></div>
+</div>
+<p><strong>Optional Arguments:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--address</span> <span class="pre">MEMORY_ADDRESS</span></code> - Start address to read from (default: 0x0)</p></li>
+</ul>
+<p><strong>Required Arguments:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--length</span> <span class="pre">POSITIVE_INT</span></code> - Number of bytes to read</p></li>
+</ul>
+<p><strong>Output:</strong></p>
+<ul class="simple">
+<li><p>Hexadecimal dump of memory contents</p></li>
+</ul>
+<p>For detailed options, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span><span class="nb">read</span><span class="w"> </span>--help
+</pre></div>
+</div>
+</section>
+<section id="erase-main-flash-memory">
+<h3>Erase MAIN Flash Memory<a class="headerlink" href="#erase-main-flash-memory" title="Link to this heading"></a></h3>
+<p>Erase MAIN flash memory regions on the device.</p>
+<p><strong>Command Syntax:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>mass-erase
+</pre></div>
+</div>
+<p>For detailed options, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>mass-erase<span class="w"> </span>--help
+</pre></div>
+</div>
+</section>
+<section id="range-erase">
+<h3>Range Erase<a class="headerlink" href="#range-erase" title="Link to this heading"></a></h3>
+<p>Erase a specific memory range on the device.</p>
+<p><strong>Command Syntax:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>range-erase<span class="w"> </span>--start-address<span class="w"> </span>0x00000000<span class="w"> </span>--end-address<span class="w"> </span>0x00010000
+</pre></div>
+</div>
+<p><strong>Required Arguments:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--start-address</span> <span class="pre">MEMORY_ADDRESS</span></code> - Start address for erase range</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--end-address</span> <span class="pre">MEMORY_ADDRESS</span></code> - End address for erase range</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Memory ranges must be sector aligned. Ensure start and end addresses
+align to device sector boundaries.</p>
+</div>
+<p>For detailed options, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>range-erase<span class="w"> </span>--help
+</pre></div>
+</div>
+</section>
+<section id="flash-firmware">
+<h3>Flash Firmware<a class="headerlink" href="#flash-firmware" title="Link to this heading"></a></h3>
+<p>Flash firmware to MAIN Flash memory on the device.
+For NON-MAIN flash programming, use the factory-reset command.</p>
+<p><strong>Command Syntax:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>flash-firmware<span class="w"> </span>firmware.bin
+</pre></div>
+</div>
+<p><strong>Required Arguments:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">FILE</span></code> - Path to firmware binary file</p></li>
+</ul>
+<p>For detailed options, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>flash-firmware<span class="w"> </span>--help
+</pre></div>
+</div>
+</section>
+<section id="factory-reset">
+<h3>Factory Reset<a class="headerlink" href="#factory-reset" title="Link to this heading"></a></h3>
+<p>Perform a complete factory reset of the device by programming the
+NON-MAIN flash with provided firmware.</p>
+<p><strong>Command Syntax:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>factory-reset<span class="w"> </span>--firmware-file<span class="w"> </span>firmware.bin
+</pre></div>
+</div>
+<p><strong>Required Arguments:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--firmware-file</span> <span class="pre">PATH</span></code> - Path to factory firmware binary file</p></li>
+</ul>
+<p><strong>Optional Arguments:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">-pwd,</span> <span class="pre">--factory-reset-password</span> <span class="pre">PATH</span></code> - Path to factory reset password file</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-wp,</span> <span class="pre">--with-password</span></code> - Enable password-protected factory reset mode</p></li>
+</ul>
+<p>For detailed options, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>factory-reset<span class="w"> </span>--help
+</pre></div>
+</div>
+</section>
+<section id="change-uart-baud-rate">
+<h3>Change UART Baud Rate<a class="headerlink" href="#change-uart-baud-rate" title="Link to this heading"></a></h3>
+<p>Change UART communication baud rate for faster data transfer.</p>
+<p><strong>Command Syntax:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>change-baud-rate<span class="w"> </span>BAUD_RATE
+</pre></div>
+</div>
+<p><strong>Required Arguments:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">BAUD_RATE</span></code> - Target baud rate in bits per second</p></li>
+</ul>
+<p>For detailed options, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>change-baud-rate<span class="w"> </span>--help
+</pre></div>
+</div>
+</section>
+<section id="start-application">
+<h3>Start Application<a class="headerlink" href="#start-application" title="Link to this heading"></a></h3>
+<p>Start execution of the application firmware on the device after programming.</p>
+<p><strong>Command Syntax:</strong></p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>start-application
+</pre></div>
+</div>
+<p>For detailed options, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ti-bsl<span class="w"> </span>start-application<span class="w"> </span>--help
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This command starts the firmware execution and the MCU exits the BSL
+after executing the command.</p>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="openocd_setup_am13e230x.html" class="btn btn-neutral float-left" title="OpenOCD Setup for AM13E230x" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="bsl_toolkit_ftdi_am13x.html" class="btn btn-neutral float-right" title="AM13E230X BSL Toolkit - FTDI Setup Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
