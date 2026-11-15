@@ -1,5 +1,11 @@
 var NAVTREEINDEX26 =
 {
+"structDL__MCPWM__EventTriggerConfig.html":[2,3,18,10],
+"structDL__MCPWM__EventTriggerConfig.html#a30b404f26d235a0b4b5edc02b2bb42f0":[2,3,18,10,0],
+"structDL__MCPWM__EventTriggerConfig.html#a92929e54c1cacdefc94cb9a1d01c306f":[2,3,18,10,2],
+"structDL__MCPWM__EventTriggerConfig.html#a97225a2320da8516c3dacf589d9153d2":[2,3,18,10,1],
+"structDL__MCPWM__EventTriggerETConfig.html":[2,3,18,9],
+"structDL__MCPWM__EventTriggerETConfig.html#a122951a9a3df3aa74ba83793d30562ee":[2,3,18,9,1],
 "structDL__MCPWM__EventTriggerETConfig.html#aeda6a1ecfdb1c0b3a55f92ca19fe59f6":[2,3,18,9,0],
 "structDL__MCPWM__EventTriggerSOCPulseGeneratorConfig.html":[2,3,18,7],
 "structDL__MCPWM__EventTriggerSOCPulseGeneratorConfig.html#a2bf1e79a17d1a5e805f00bc052f1fcaa":[2,3,18,7,2],
@@ -243,11 +249,5 @@ var NAVTREEINDEX26 =
 "structI2c__Hal__TargetInstanceType.html#a58bad92d9294c45f39cc4cfecf70b5ed":[2,4,0,4,4],
 "structI2c__Hal__TargetInstanceType.html#a6aa2210bedf4537c69d5d888c2d36a09":[2,4,0,4,3],
 "structI2c__Hal__TargetInstanceType.html#aa29cc501578dac540b03620b8827ec0f":[2,4,0,4,1],
-"structI2c__Hal__TargetInstanceType.html#aac534cae2b64754abfb3e651ef31e923":[2,4,0,4,0],
-"structI2c__Hal__TargetInstanceType.html#ac4e533f0d128a688b88004419eaa6803":[2,4,0,4,2],
-"structI2c__Hal__TargetTransactionType.html":[2,4,0,5],
-"structI2c__Hal__TargetTransactionType.html#a11abc9793f8d0b959b5afe03487e6a3e":[2,4,0,5,2],
-"structI2c__Hal__TargetTransactionType.html#a3dabdeb1aa2a65f8616dc2d57b86290f":[2,4,0,5,0],
-"structI2c__Hal__TargetTransactionType.html#ae5f296f84a8a818a3895c765cb12e4ff":[2,4,0,5,1],
-"structI2c__Hal__TransactionStatusType.html":[2,4,0,6]
+"structI2c__Hal__TargetInstanceType.html#aac534cae2b64754abfb3e651ef31e923":[2,4,0,4,0]
 };

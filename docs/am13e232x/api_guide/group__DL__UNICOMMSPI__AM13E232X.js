@@ -125,6 +125,8 @@ var group__DL__UNICOMMSPI__AM13E232X =
     [ "DL_SPI_disable", "group__DL__UNICOMMSPI__AM13E232X.html#gab8eb70c964ca561a3fd779d2d9ab8b17", null ],
     [ "DL_SPI_disableDMAReceiveEvent", "group__DL__UNICOMMSPI__AM13E232X.html#ga2a497c9e4fe2c9465fe44601ab9c0481", null ],
     [ "DL_SPI_disableDMATransmitEvent", "group__DL__UNICOMMSPI__AM13E232X.html#ga975b68f2f84536ff77095e301f9f1620", null ],
+    [ "DL_SPI_disableFlushRXFIFO", "group__DL__UNICOMMSPI__AM13E232X.html#gacf6546797ff523e8a1187f0a9810b9d0", null ],
+    [ "DL_SPI_disableFlushTXFIFO", "group__DL__UNICOMMSPI__AM13E232X.html#ga1614da61989f36d8daab76fe56c54f8b", null ],
     [ "DL_SPI_disableInterrupt", "group__DL__UNICOMMSPI__AM13E232X.html#gad8814fe41646285ca3a52462542123a3", null ],
     [ "DL_SPI_disableLoopbackMode", "group__DL__UNICOMMSPI__AM13E232X.html#ga150a2f42a1cd8b47cda59db59a0fbc9c", null ],
     [ "DL_SPI_disablePeripheralAlignDataOnChipSelect", "group__DL__UNICOMMSPI__AM13E232X.html#ga34759d72074d4fe066e82c93408f8f0b", null ],

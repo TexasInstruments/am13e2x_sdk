@@ -60,6 +60,7 @@ var group__SPI__HAL__AM13E230X =
     [ "Spi_Hal_StateType", "group__SPI__HAL__AM13E230X.html#ga678ef06c8607ee0f0fe89c16fe494fac", null ],
     [ "Spi_Hal_DeInit", "group__SPI__HAL__AM13E230X.html#gab6d5531916bd1ac4fa8c586dd8664ca7", null ],
     [ "Spi_Hal_DiscardRxFifoContents", "group__SPI__HAL__AM13E230X.html#ga5ee6b53a69a32bd525c14ce353104712", null ],
+    [ "Spi_Hal_DiscardTxFifoContents", "group__SPI__HAL__AM13E230X.html#gaac1ccb9097ce56497ada99e0478da24e", null ],
     [ "Spi_Hal_DmaInterruptHandler", "group__SPI__HAL__AM13E230X.html#ga8457320526f18e8481ab3593bdb8a4b8", null ],
     [ "Spi_Hal_ErrorCallback", "group__SPI__HAL__AM13E230X.html#ga8da71654178526c08f74b12e800e657d", null ],
     [ "Spi_Hal_Init", "group__SPI__HAL__AM13E230X.html#ga0340f7f24e321bdbc56b438f9171145e", null ],

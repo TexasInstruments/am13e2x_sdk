@@ -419,9 +419,15 @@ Functions</h2></td></tr>
 <tr class="memitem:gad2d27ae91a1e59837deebb50c1983aba" id="r_gad2d27ae91a1e59837deebb50c1983aba"><td class="memItemLeft" align="right" valign="top">__STATIC_INLINE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gad2d27ae91a1e59837deebb50c1983aba">DL_SPI_flushTXFIFO</a> (<a class="el" href="structDL__UNICOMM__Inst__Regs.html">DL_UNICOMM_Inst_Regs</a> *unicomm)</td></tr>
 <tr class="memdesc:gad2d27ae91a1e59837deebb50c1983aba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flushes/removes all elements in the TX FIFO.  <br /></td></tr>
 <tr class="separator:gad2d27ae91a1e59837deebb50c1983aba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga1614da61989f36d8daab76fe56c54f8b" id="r_ga1614da61989f36d8daab76fe56c54f8b"><td class="memItemLeft" align="right" valign="top">__STATIC_INLINE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga1614da61989f36d8daab76fe56c54f8b">DL_SPI_disableFlushTXFIFO</a> (<a class="el" href="structDL__UNICOMM__Inst__Regs.html">DL_UNICOMM_Inst_Regs</a> *unicomm)</td></tr>
+<tr class="memdesc:ga1614da61989f36d8daab76fe56c54f8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">set IFLS.TXCLR bit back to 0  <br /></td></tr>
+<tr class="separator:ga1614da61989f36d8daab76fe56c54f8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:gac8ffab5eeac0853f5bdb98e313b90289" id="r_gac8ffab5eeac0853f5bdb98e313b90289"><td class="memItemLeft" align="right" valign="top">__STATIC_INLINE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gac8ffab5eeac0853f5bdb98e313b90289">DL_SPI_flushRXFIFO</a> (<a class="el" href="structDL__UNICOMM__Inst__Regs.html">DL_UNICOMM_Inst_Regs</a> *unicomm)</td></tr>
 <tr class="memdesc:gac8ffab5eeac0853f5bdb98e313b90289"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flushes/removes all elements in the RX FIFO.  <br /></td></tr>
 <tr class="separator:gac8ffab5eeac0853f5bdb98e313b90289"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gacf6546797ff523e8a1187f0a9810b9d0" id="r_gacf6546797ff523e8a1187f0a9810b9d0"><td class="memItemLeft" align="right" valign="top">__STATIC_INLINE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gacf6546797ff523e8a1187f0a9810b9d0">DL_SPI_disableFlushRXFIFO</a> (<a class="el" href="structDL__UNICOMM__Inst__Regs.html">DL_UNICOMM_Inst_Regs</a> *unicomm)</td></tr>
+<tr class="memdesc:gacf6546797ff523e8a1187f0a9810b9d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">sets IFLS.RXCLR back to 0  <br /></td></tr>
+<tr class="separator:gacf6546797ff523e8a1187f0a9810b9d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga75626470839269289e0b5df332fe70c3" id="r_ga75626470839269289e0b5df332fe70c3"><td class="memItemLeft" align="right" valign="top">__STATIC_INLINE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga75626470839269289e0b5df332fe70c3">DL_SPI_setBitRateSerialClockDivider</a> (<a class="el" href="structDL__UNICOMM__Inst__Regs.html">DL_UNICOMM_Inst_Regs</a> *unicomm, uint32_t SCR)</td></tr>
 <tr class="memdesc:ga75626470839269289e0b5df332fe70c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the SPI bit rate serial clock divider (SCR)  <br /></td></tr>
 <tr class="separator:ga75626470839269289e0b5df332fe70c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1033,6 +1039,56 @@ Functions</h2></td></tr>
 <p>Disables SPI interrupt from triggering the DMA transmit event. </p>
 <p>Disables the SPI interrupt as the condition to generate an event to directly trigger the DMA. This API configures the DMA_TRIG_TX register, which is the event publisher used for triggering the DMA to do a transmit data transfer.</p>
 <dl class="section note"><dt>Note</dt><dd>DMA_TRIG_TX only has one transmit interrupt source</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">unicomm</td><td>Pointer to the register overlay for the peripheral </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gacf6546797ff523e8a1187f0a9810b9d0" name="gacf6546797ff523e8a1187f0a9810b9d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacf6546797ff523e8a1187f0a9810b9d0">&#9670;&#160;</a></span>DL_SPI_disableFlushRXFIFO()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">__STATIC_INLINE void DL_SPI_disableFlushRXFIFO </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structDL__UNICOMM__Inst__Regs.html">DL_UNICOMM_Inst_Regs</a> *</td>          <td class="paramname"><span class="paramname"><em>unicomm</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>sets IFLS.RXCLR back to 0 </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">unicomm</td><td>Pointer to the register overlay for the peripheral </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga1614da61989f36d8daab76fe56c54f8b" name="ga1614da61989f36d8daab76fe56c54f8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1614da61989f36d8daab76fe56c54f8b">&#9670;&#160;</a></span>DL_SPI_disableFlushTXFIFO()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">__STATIC_INLINE void DL_SPI_disableFlushTXFIFO </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structDL__UNICOMM__Inst__Regs.html">DL_UNICOMM_Inst_Regs</a> *</td>          <td class="paramname"><span class="paramname"><em>unicomm</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>set IFLS.TXCLR bit back to 0 </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">unicomm</td><td>Pointer to the register overlay for the peripheral </td></tr>
@@ -3603,6 +3659,7 @@ false if peripheral wasn't reset </dd></dl>
 
 <p>Set the frame format to use. </p>
 <p>Configures the frame format to use for transactions. If you are using chip select you must use one of the Motorola 4 wire frame formats.</p>
+<dl class="section note"><dt>Note</dt><dd>The DL_SPI_FRAME_FORMAT_MOTO3_* formats only remove the CS signal from the Motorola 4-wire format. PICO and POCI remain separate, independent lines. This differs from industry-standard 3-wire SPI, which combines MOSI/MISO into a single half-duplex DATA line alongside CLK and CS. See TRM section 25.2.4.1 for details.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">unicomm</td><td>Pointer to the register overlay for the peripheral </td></tr>

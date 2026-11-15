@@ -1,5 +1,11 @@
 var NAVTREEINDEX27 =
 {
+"structI2c__Hal__TargetInstanceType.html#ac4e533f0d128a688b88004419eaa6803":[2,4,0,4,2],
+"structI2c__Hal__TargetTransactionType.html":[2,4,0,5],
+"structI2c__Hal__TargetTransactionType.html#a11abc9793f8d0b959b5afe03487e6a3e":[2,4,0,5,2],
+"structI2c__Hal__TargetTransactionType.html#a3dabdeb1aa2a65f8616dc2d57b86290f":[2,4,0,5,0],
+"structI2c__Hal__TargetTransactionType.html#ae5f296f84a8a818a3895c765cb12e4ff":[2,4,0,5,1],
+"structI2c__Hal__TransactionStatusType.html":[2,4,0,6],
 "structI2c__Hal__TransactionStatusType.html#a13310ed73fb242a9c76e157b3a3ec867":[2,4,0,6,0],
 "structI2c__Hal__TransactionStatusType.html#a3fc9514f8d183e8ca5274143bbad362a":[2,4,0,6,3],
 "structI2c__Hal__TransactionStatusType.html#aa0480a9e25371682484df2812876f12c":[2,4,0,6,2],
@@ -243,11 +249,5 @@ var NAVTREEINDEX27 =
 "structUart__Hal__InitParamsType.html#a43e4d30d3ccb8aa15a8f21d7b9981e86":[2,4,4,2,13],
 "structUart__Hal__InitParamsType.html#a7134a75e33fc6e7668af2b79d96881b7":[2,4,4,2,8],
 "structUart__Hal__InitParamsType.html#a7b3452bc20a1095d57efe105e706a235":[2,4,4,2,11],
-"structUart__Hal__InitParamsType.html#a92064cb994e7819d2f11779b2739b128":[2,4,4,2,3],
-"structUart__Hal__InitParamsType.html#aa0c3e7b29d9d253c9dc7519a51b5e87f":[2,4,4,2,2],
-"structUart__Hal__InitParamsType.html#aaf9dc316093641c34d7935c1c9cbd88f":[2,4,4,2,5],
-"structUart__Hal__InitParamsType.html#abf3eea30551b2e680b36341d8cf1efaa":[2,4,4,2,10],
-"structUart__Hal__InitParamsType.html#ae121b0b624efaada1e54e78d9b9d181f":[2,4,4,2,1],
-"structUart__Hal__InitParamsType.html#ae5a89172018132d068ccab04eca9d3b2":[2,4,4,2,0],
-"structUart__Hal__InitParamsType.html#ae84d39b26af1300bcc220d65ab1cb6bc":[2,4,4,2,9]
+"structUart__Hal__InitParamsType.html#a92064cb994e7819d2f11779b2739b128":[2,4,4,2,3]
 };

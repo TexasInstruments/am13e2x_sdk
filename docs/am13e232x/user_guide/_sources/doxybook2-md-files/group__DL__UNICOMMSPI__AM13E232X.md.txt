@@ -80,7 +80,9 @@
 | __STATIC_INLINE [DL_SPI_TX_FIFO_LEVEL](group__DL__UNICOMMSPI__AM13E232X.md#enum-dl-spi-tx-fifo-level) | **[DL_SPI_getTXFIFOThreshold](group__DL__UNICOMMSPI__AM13E232X.md#function-dl-spi-gettxfifothreshold)**([DL_UNICOMM_Inst_Regs](structDL__UNICOMM__Inst__Regs.md) * unicomm)<br>Get the TX FIFO interrupt threshold level.  |
 | __STATIC_INLINE [DL_SPI_RX_FIFO_LEVEL](group__DL__UNICOMMSPI__AM13E232X.md#enum-dl-spi-rx-fifo-level) | **[DL_SPI_getRXFIFOThreshold](group__DL__UNICOMMSPI__AM13E232X.md#function-dl-spi-getrxfifothreshold)**([DL_UNICOMM_Inst_Regs](structDL__UNICOMM__Inst__Regs.md) * unicomm)<br>Get the RX FIFO interrupt threshold level.  |
 | __STATIC_INLINE void | **[DL_SPI_flushTXFIFO](group__DL__UNICOMMSPI__AM13E232X.md#function-dl-spi-flushtxfifo)**([DL_UNICOMM_Inst_Regs](structDL__UNICOMM__Inst__Regs.md) * unicomm)<br>Flushes/removes all elements in the TX FIFO.  |
+| __STATIC_INLINE void | **[DL_SPI_disableFlushTXFIFO](group__DL__UNICOMMSPI__AM13E232X.md#function-dl-spi-disableflushtxfifo)**([DL_UNICOMM_Inst_Regs](structDL__UNICOMM__Inst__Regs.md) * unicomm)<br>set IFLS.TXCLR bit back to 0  |
 | __STATIC_INLINE void | **[DL_SPI_flushRXFIFO](group__DL__UNICOMMSPI__AM13E232X.md#function-dl-spi-flushrxfifo)**([DL_UNICOMM_Inst_Regs](structDL__UNICOMM__Inst__Regs.md) * unicomm)<br>Flushes/removes all elements in the RX FIFO.  |
+| __STATIC_INLINE void | **[DL_SPI_disableFlushRXFIFO](group__DL__UNICOMMSPI__AM13E232X.md#function-dl-spi-disableflushrxfifo)**([DL_UNICOMM_Inst_Regs](structDL__UNICOMM__Inst__Regs.md) * unicomm)<br>sets IFLS.RXCLR back to 0  |
 | __STATIC_INLINE void | **[DL_SPI_setBitRateSerialClockDivider](group__DL__UNICOMMSPI__AM13E232X.md#function-dl-spi-setbitrateserialclockdivider)**([DL_UNICOMM_Inst_Regs](structDL__UNICOMM__Inst__Regs.md) * unicomm, uint32_t SCR)<br>Set the SPI bit rate serial clock divider (SCR)  |
 | __STATIC_INLINE uint32_t | **[DL_SPI_getBitRateSerialClockDivider](group__DL__UNICOMMSPI__AM13E232X.md#function-dl-spi-getbitrateserialclockdivider)**([DL_UNICOMM_Inst_Regs](structDL__UNICOMM__Inst__Regs.md) * unicomm)<br>Get the SPI bit rate serial clock divider (SCR)  |
 | __STATIC_INLINE void | **[DL_SPI_transmitData8](group__DL__UNICOMMSPI__AM13E232X.md#function-dl-spi-transmitdata8)**([DL_UNICOMM_Inst_Regs](structDL__UNICOMM__Inst__Regs.md) * unicomm, uint8_t data)<br>Writes 8-bit data into the TX FIFO for transmit.  |
@@ -858,6 +860,8 @@ Set the frame format to use.
 
 **See**: [DL_SPI_init](group__DL__UNICOMMSPI__AM13E232X.md#function-dl-spi-init)
 
+**Note**: The DL_SPI_FRAME_FORMAT_MOTO3_* formats only remove the CS signal from the Motorola 4-wire format. PICO and POCI remain separate, independent lines. This differs from industry-standard 3-wire SPI, which combines MOSI/MISO into a single half-duplex DATA line alongside CLK and CS. See TRM section 25.2.4.1 for details.
+
 Configures the frame format to use for transactions. If you are using chip select you must use one of the Motorola 4 wire frame formats.
 
 
@@ -1322,6 +1326,21 @@ Flushes/removes all elements in the TX FIFO.
   * **unicomm** Pointer to the register overlay for the peripheral 
 
 
+### function DL_SPI_disableFlushTXFIFO
+
+```
+__STATIC_INLINE void DL_SPI_disableFlushTXFIFO(
+    DL_UNICOMM_Inst_Regs * unicomm
+)
+```
+
+set IFLS.TXCLR bit back to 0 
+
+**Parameters**: 
+
+  * **unicomm** Pointer to the register overlay for the peripheral 
+
+
 ### function DL_SPI_flushRXFIFO
 
 ```
@@ -1331,6 +1350,21 @@ __STATIC_INLINE void DL_SPI_flushRXFIFO(
 ```
 
 Flushes/removes all elements in the RX FIFO. 
+
+**Parameters**: 
+
+  * **unicomm** Pointer to the register overlay for the peripheral 
+
+
+### function DL_SPI_disableFlushRXFIFO
+
+```
+__STATIC_INLINE void DL_SPI_disableFlushRXFIFO(
+    DL_UNICOMM_Inst_Regs * unicomm
+)
+```
+
+sets IFLS.RXCLR back to 0 
 
 **Parameters**: 
 

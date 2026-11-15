@@ -1,5 +1,11 @@
 var NAVTREEINDEX30 =
 {
+"structDL__MCPWM__TimeBaseConfig.html#abd2260b12343fa3c84f091674f4fdb73":[2,3,19,0,4],
+"structDL__MCPWM__TimeBaseConfig.html#acbc8ae82a06b2925894160cc2476d4b6":[2,3,19,0,5],
+"structDL__MCPWM__TripZoneConfig.html":[2,3,19,5],
+"structDL__MCPWM__TripZoneConfig.html#a4e099a2260cf933f91f7f91045049791":[2,3,19,5,3],
+"structDL__MCPWM__TripZoneConfig.html#a7cad854ebce709e210148bdf99ae33db":[2,3,19,5,0],
+"structDL__MCPWM__TripZoneConfig.html#ab67ee8623add1d2c876995b2f230598d":[2,3,19,5,2],
 "structDL__MCPWM__TripZoneConfig.html#ad6fbc2eec6178b816f27e0e6e714622b":[2,3,19,5,1],
 "structDL__PGA__ChopperConfig.html":[2,3,20,1],
 "structDL__PGA__ChopperConfig.html#aab7e953616c00a4e4347e47a35f8fef8":[2,3,20,1,1],
@@ -243,11 +249,5 @@ var NAVTREEINDEX30 =
 "structSpi__Hal__ReConfigParamsType.html#a95b702c0b479b163c7798b79b3dbdb35":[2,4,1,1,3],
 "structSpi__Hal__ReConfigParamsType.html#ac9b15666aec1f08667107d71255708a9":[2,4,1,1,2],
 "structSpi__Hal__ReConfigParamsType.html#ad13118b62be84927f3a22f39e2e7f7cb":[2,4,1,1,1],
-"structSpi__Hal__ReConfigParamsType.html#aff4788db849d3b9f37828a11524cd9ec":[2,4,1,1,0],
-"structSpi__Hal__TransferStatusType.html":[2,4,1,3],
-"structSpi__Hal__TransferStatusType.html#a296df2c922acd09eec2026e53f65fe8b":[2,4,1,3,0],
-"structSpi__Hal__TransferStatusType.html#a603b6490cbb8a8c0baa84477eec17199":[2,4,1,3,1],
-"structSpi__Hal__TransferStatusType.html#adb744f41dd72337425f9cf944892b267":[2,4,1,3,2],
-"structSpi__Hal__TransferStatusType.html#ae15265f6c7dae97b511431408e4c7e9b":[2,4,1,3,3],
-"structStd__VersionInfoType.html":[2,7,0,2,0]
+"structSpi__Hal__ReConfigParamsType.html#aff4788db849d3b9f37828a11524cd9ec":[2,4,1,1,0]
 };

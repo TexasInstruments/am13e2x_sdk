@@ -222,16 +222,19 @@
 <tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#function-spi-hal-discardrxfifocontents"><span class="std std-ref">Spi_Hal_DiscardRxFifoContents</span></a></strong>(<a class="reference internal" href="structSpi__Hal__InstanceType.html"><span class="std std-doc">Spi_Hal_InstanceType</span></a> * instancePtr, uint32_t timeoutCpuCycles)<br>Discard all RX FIFO contents.</p></td>
 </tr>
-<tr class="row-odd"><td><p>void</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#function-spi-hal-discardtxfifocontents"><span class="std std-ref">Spi_Hal_DiscardTxFifoContents</span></a></strong>(<a class="reference internal" href="structSpi__Hal__InstanceType.html"><span class="std std-doc">Spi_Hal_InstanceType</span></a> * instancePtr, uint32_t timeoutCpuCycles)<br>Discard all TX FIFO contents.</p></td>
+</tr>
+<tr class="row-even"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-spi-hal-transfercompletecallback"><span class="std std-ref">Spi_Hal_TransferCompleteCallback</span></a></strong>(<a class="reference internal" href="structSpi__Hal__InstanceType.html"><span class="std std-doc">Spi_Hal_InstanceType</span></a> * instancePtr, void * userArgsPtr)<br>Callback that is called when Transfer completes. Only valid in interrupt or DMA mode.</p></td>
 </tr>
-<tr class="row-even"><td><p>void</p></td>
+<tr class="row-odd"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-spi-hal-errorcallback"><span class="std std-ref">Spi_Hal_ErrorCallback</span></a></strong>(<a class="reference internal" href="structSpi__Hal__InstanceType.html"><span class="std std-doc">Spi_Hal_InstanceType</span></a> * instancePtr, <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a> errorCodeMask, void * userArgsPtr)<br>Callback that is called in case of any Transfer error. Only valid in interrupt or DMA mode.</p></td>
 </tr>
-<tr class="row-odd"><td><p>void</p></td>
+<tr class="row-even"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-spi-hal-interrupthandler"><span class="std std-ref">Spi_Hal_InterruptHandler</span></a></strong>(<a class="reference internal" href="structSpi__Hal__InstanceType.html"><span class="std std-doc">Spi_Hal_InstanceType</span></a> * instancePtr)<br>Interrupt handler. Needs to be called from the ISR registered in the device’s interrupt controller.</p></td>
 </tr>
-<tr class="row-even"><td><p>void</p></td>
+<tr class="row-odd"><td><p>void</p></td>
 <td><p><strong><a class="reference internal" href="#function-spi-hal-dmainterrupthandler"><span class="std std-ref">Spi_Hal_DmaInterruptHandler</span></a></strong>(<a class="reference internal" href="structSpi__Hal__InstanceType.html"><span class="std std-doc">Spi_Hal_InstanceType</span></a> * instancePtr)<br>DMA interrupt handler. Needs to be called from the ISR registered in the device’s interrupt controller.</p></td>
 </tr>
 </tbody>
@@ -279,6 +282,7 @@
 <ul>
 <li><p>APIs to use for data transfer <a class="reference internal" href="#function-spi-hal-transferpolling"><span class="std std-ref">Spi_Hal_TransferPolling</span></a>, Spi_Hal_TransferContinuePolling.</p></li>
 <li><p>APIs to use to cancel or abort a data transfer <a class="reference internal" href="#function-spi-hal-transferabort"><span class="std std-ref">Spi_Hal_TransferAbort</span></a></p></li>
+<li><p>The Abort function essentially stops TX interrupt. Because of this, the TX and RX FIFOs may still have some bytes left. It is recommended to discard the contents of the RX FIFO (see Spi_Hal_DiscardRxFifoContents) before starting the next transfer, as this is more effective than discarding the FIFO after the abort. The TX FIFO can be discarded right after the transfer abort function runs.</p></li>
 <li><p><a class="reference internal" href="#function-spi-hal-interrupthandler"><span class="std std-ref">Spi_Hal_InterruptHandler</span></a> MUST not be registered to CPU interrupt line</p></li>
 <li><p><a class="reference internal" href="#function-spi-hal-transfercompletecallback"><span class="std std-ref">Spi_Hal_TransferCompleteCallback</span></a>, is not called in this mode</p></li>
 </ul>
@@ -729,7 +733,22 @@ Parameter size is not in bytes, but multiples of datawidth configured. Applicati
 <p><strong>Parameters</strong>:</p>
 <ul class="simple">
 <li><p><strong>instancePtr</strong> Pointer to SPI HW instance</p></li>
-<li><p><strong>timeoutCpuCycles</strong> CPU cycles to prevent infinite loop.</p></li>
+<li><p><strong>timeoutCpuCycles</strong> Timeout in CPU cycles</p></li>
+</ul>
+</section>
+<section id="function-spi-hal-discardtxfifocontents">
+<h3>function Spi_Hal_DiscardTxFifoContents<a class="headerlink" href="#function-spi-hal-discardtxfifocontents" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sint32</span> <span class="n">Spi_Hal_DiscardTxFifoContents</span><span class="p">(</span>
+    <span class="n">Spi_Hal_InstanceType</span> <span class="o">*</span> <span class="n">instancePtr</span><span class="p">,</span>
+    <span class="n">uint32_t</span> <span class="n">timeoutCpuCycles</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Discard all TX FIFO contents.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>instancePtr</strong> Pointer to SPI HW instance</p></li>
+<li><p><strong>timeoutCpuCycles</strong> Timeout in CPU cycles</p></li>
 </ul>
 </section>
 <section id="function-spi-hal-transfercompletecallback">

@@ -374,7 +374,13 @@
 <td><p><strong><a class="reference internal" href="#function-dl-spi-flushtxfifo"><span class="std std-ref">DL_SPI_flushTXFIFO</span></a></strong>(<a class="reference internal" href="structDL__UNICOMM__Inst__Regs.html"><span class="std std-doc">DL_UNICOMM_Inst_Regs</span></a> * unicomm)<br>Flushes/removes all elements in the TX FIFO.</p></td>
 </tr>
 <tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-spi-disableflushtxfifo"><span class="std std-ref">DL_SPI_disableFlushTXFIFO</span></a></strong>(<a class="reference internal" href="structDL__UNICOMM__Inst__Regs.html"><span class="std std-doc">DL_UNICOMM_Inst_Regs</span></a> * unicomm)<br>set IFLS.TXCLR bit back to 0</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-spi-flushrxfifo"><span class="std std-ref">DL_SPI_flushRXFIFO</span></a></strong>(<a class="reference internal" href="structDL__UNICOMM__Inst__Regs.html"><span class="std std-doc">DL_UNICOMM_Inst_Regs</span></a> * unicomm)<br>Flushes/removes all elements in the RX FIFO.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_INLINE void</p></td>
+<td><p><strong><a class="reference internal" href="#function-dl-spi-disableflushrxfifo"><span class="std std-ref">DL_SPI_disableFlushRXFIFO</span></a></strong>(<a class="reference internal" href="structDL__UNICOMM__Inst__Regs.html"><span class="std std-doc">DL_UNICOMM_Inst_Regs</span></a> * unicomm)<br>sets IFLS.RXCLR back to 0</p></td>
 </tr>
 <tr class="row-even"><td><p>__STATIC_INLINE void</p></td>
 <td><p><strong><a class="reference internal" href="#function-dl-spi-setbitrateserialclockdivider"><span class="std std-ref">DL_SPI_setBitRateSerialClockDivider</span></a></strong>(<a class="reference internal" href="structDL__UNICOMM__Inst__Regs.html"><span class="std std-doc">DL_UNICOMM_Inst_Regs</span></a> * unicomm, uint32_t SCR)<br>Set the SPI bit rate serial clock divider (SCR)</p></td>
@@ -1424,6 +1430,7 @@
 <li><p><strong>frameFormat</strong> Frame format to use. One of <a class="reference internal" href="#enum-dl-spi-frame-format"><span class="std std-ref">DL_SPI_FRAME_FORMAT</span></a>.</p></li>
 </ul>
 <p><strong>See</strong>: <a class="reference internal" href="#function-dl-spi-init"><span class="std std-ref">DL_SPI_init</span></a></p>
+<p><strong>Note</strong>: The DL_SPI_FRAME_FORMAT_MOTO3_* formats only remove the CS signal from the Motorola 4-wire format. PICO and POCI remain separate, independent lines. This differs from industry-standard 3-wire SPI, which combines MOSI/MISO into a single half-duplex DATA line alongside CLK and CS. See TRM section 25.2.4.1 for details.</p>
 <p>Configures the frame format to use for transactions. If you are using chip select you must use one of the Motorola 4 wire frame formats.</p>
 </section>
 <section id="function-dl-spi-getframeformat">
@@ -1795,6 +1802,19 @@
 <li><p><strong>unicomm</strong> Pointer to the register overlay for the peripheral</p></li>
 </ul>
 </section>
+<section id="function-dl-spi-disableflushtxfifo">
+<h3>function DL_SPI_disableFlushTXFIFO<a class="headerlink" href="#function-dl-spi-disableflushtxfifo" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_SPI_disableFlushTXFIFO</span><span class="p">(</span>
+    <span class="n">DL_UNICOMM_Inst_Regs</span> <span class="o">*</span> <span class="n">unicomm</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>set IFLS.TXCLR bit back to 0</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>unicomm</strong> Pointer to the register overlay for the peripheral</p></li>
+</ul>
+</section>
 <section id="function-dl-spi-flushrxfifo">
 <h3>function DL_SPI_flushRXFIFO<a class="headerlink" href="#function-dl-spi-flushrxfifo" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_SPI_flushRXFIFO</span><span class="p">(</span>
@@ -1803,6 +1823,19 @@
 </pre></div>
 </div>
 <p>Flushes/removes all elements in the RX FIFO.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>unicomm</strong> Pointer to the register overlay for the peripheral</p></li>
+</ul>
+</section>
+<section id="function-dl-spi-disableflushrxfifo">
+<h3>function DL_SPI_disableFlushRXFIFO<a class="headerlink" href="#function-dl-spi-disableflushrxfifo" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_INLINE</span> <span class="n">void</span> <span class="n">DL_SPI_disableFlushRXFIFO</span><span class="p">(</span>
+    <span class="n">DL_UNICOMM_Inst_Regs</span> <span class="o">*</span> <span class="n">unicomm</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>sets IFLS.RXCLR back to 0</p>
 <p><strong>Parameters</strong>:</p>
 <ul class="simple">
 <li><p><strong>unicomm</strong> Pointer to the register overlay for the peripheral</p></li>

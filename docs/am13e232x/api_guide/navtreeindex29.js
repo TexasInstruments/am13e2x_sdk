@@ -1,5 +1,11 @@
 var NAVTREEINDEX29 =
 {
+"structDL__MCAN__InitParams.html#ac1efa9e093e8a1787a30ea51e1e4555e":[2,3,18,4,2],
+"structDL__MCAN__InitParams.html#ac3c4857bdf9b9b9060ddc70d5d2ec5ec":[2,3,18,4,6],
+"structDL__MCAN__InitParams.html#acbb4f7b2373023e5c08b7da9767ad263":[2,3,18,4,9],
+"structDL__MCAN__MsgRAMConfigParams.html":[2,3,18,8],
+"structDL__MCAN__MsgRAMConfigParams.html#a060e6b014db8cabab131a6e233e2f92e":[2,3,18,8,20],
+"structDL__MCAN__MsgRAMConfigParams.html#a16d56169f0a1d304bc34b24b097a094f":[2,3,18,8,9],
 "structDL__MCAN__MsgRAMConfigParams.html#a1f47ad31a2caa94712f9d92fa3d1eb53":[2,3,18,8,13],
 "structDL__MCAN__MsgRAMConfigParams.html#a30321cee23a7bd0d06c92fb7628ef27d":[2,3,18,8,7],
 "structDL__MCAN__MsgRAMConfigParams.html#a3c05ece4abca6eb3a86fd516298c9bb8":[2,3,18,8,16],
@@ -243,11 +249,5 @@ var NAVTREEINDEX29 =
 "structDL__MCPWM__TimeBaseConfig.html#a560132bafe48bc959d4a89063e2e70d6":[2,3,19,0,9],
 "structDL__MCPWM__TimeBaseConfig.html#a744a5054c8c263541f1aa9bb63ef8eec":[2,3,19,0,1],
 "structDL__MCPWM__TimeBaseConfig.html#aa2891ea57a6df5124c469c6e5316a38b":[2,3,19,0,6],
-"structDL__MCPWM__TimeBaseConfig.html#abb2307d524021baf8142f4efcf67ea14":[2,3,19,0,0],
-"structDL__MCPWM__TimeBaseConfig.html#abd2260b12343fa3c84f091674f4fdb73":[2,3,19,0,4],
-"structDL__MCPWM__TimeBaseConfig.html#acbc8ae82a06b2925894160cc2476d4b6":[2,3,19,0,5],
-"structDL__MCPWM__TripZoneConfig.html":[2,3,19,5],
-"structDL__MCPWM__TripZoneConfig.html#a4e099a2260cf933f91f7f91045049791":[2,3,19,5,3],
-"structDL__MCPWM__TripZoneConfig.html#a7cad854ebce709e210148bdf99ae33db":[2,3,19,5,0],
-"structDL__MCPWM__TripZoneConfig.html#ab67ee8623add1d2c876995b2f230598d":[2,3,19,5,2]
+"structDL__MCPWM__TimeBaseConfig.html#abb2307d524021baf8142f4efcf67ea14":[2,3,19,0,0]
 };

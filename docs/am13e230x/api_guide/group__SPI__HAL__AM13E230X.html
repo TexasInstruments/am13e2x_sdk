@@ -254,6 +254,9 @@ Functions</h2></td></tr>
 <tr class="memitem:ga5ee6b53a69a32bd525c14ce353104712" id="r_ga5ee6b53a69a32bd525c14ce353104712"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#ga8e76cbfdff9b4cd3cb6ad4fa42206918">sint32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga5ee6b53a69a32bd525c14ce353104712">Spi_Hal_DiscardRxFifoContents</a> (<a class="el" href="structSpi__Hal__InstanceType.html">Spi_Hal_InstanceType</a> *instancePtr, uint32_t timeoutCpuCycles)</td></tr>
 <tr class="memdesc:ga5ee6b53a69a32bd525c14ce353104712"><td class="mdescLeft">&#160;</td><td class="mdescRight">Discard all RX FIFO contents.  <br /></td></tr>
 <tr class="separator:ga5ee6b53a69a32bd525c14ce353104712"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:gaac1ccb9097ce56497ada99e0478da24e" id="r_gaac1ccb9097ce56497ada99e0478da24e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#ga8e76cbfdff9b4cd3cb6ad4fa42206918">sint32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#gaac1ccb9097ce56497ada99e0478da24e">Spi_Hal_DiscardTxFifoContents</a> (<a class="el" href="structSpi__Hal__InstanceType.html">Spi_Hal_InstanceType</a> *instancePtr, uint32_t timeoutCpuCycles)</td></tr>
+<tr class="memdesc:gaac1ccb9097ce56497ada99e0478da24e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Discard all TX FIFO contents.  <br /></td></tr>
+<tr class="separator:gaac1ccb9097ce56497ada99e0478da24e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga3cb32749f40cab5fdddf1c05edcba4fc" id="r_ga3cb32749f40cab5fdddf1c05edcba4fc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ga3cb32749f40cab5fdddf1c05edcba4fc">Spi_Hal_TransferCompleteCallback</a> (<a class="el" href="structSpi__Hal__InstanceType.html">Spi_Hal_InstanceType</a> *instancePtr, void *userArgsPtr)</td></tr>
 <tr class="memdesc:ga3cb32749f40cab5fdddf1c05edcba4fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback that is called when Transfer completes. Only valid in interrupt or DMA mode.  <br /></td></tr>
 <tr class="separator:ga3cb32749f40cab5fdddf1c05edcba4fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -302,6 +305,7 @@ Functions</h2></td></tr>
 <li>Polling mode<ul>
 <li>APIs to use for data transfer <a class="el" href="#ga82ccf91aae0f153cec7a3106d85f3ddd">Spi_Hal_TransferPolling</a>, Spi_Hal_TransferContinuePolling.</li>
 <li>APIs to use to cancel or abort a data transfer <a class="el" href="#gaa503d35bd3050c62454631175d23a78a">Spi_Hal_TransferAbort</a></li>
+<li>The Abort function essentially stops TX interrupt. Because of this, the TX and RX FIFOs may still have some bytes left. It is recommended to discard the contents of the RX FIFO (see Spi_Hal_DiscardRxFifoContents) before starting the next transfer, as this is more effective than discarding the FIFO after the abort. The TX FIFO can be discarded right after the transfer abort function runs.</li>
 <li><a class="el" href="#gaf08228aa482b827fabbc8687e9ca7808">Spi_Hal_InterruptHandler</a> MUST not be registered to CPU interrupt line</li>
 <li><a class="el" href="#ga3cb32749f40cab5fdddf1c05edcba4fc">Spi_Hal_TransferCompleteCallback</a>, is not called in this mode</li>
 </ul>
@@ -381,7 +385,37 @@ Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">instancePtr</td><td>Pointer to SPI HW instance </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">timeoutCpuCycles</td><td>CPU cycles to prevent infinite loop. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">timeoutCpuCycles</td><td>Timeout in CPU cycles </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaac1ccb9097ce56497ada99e0478da24e" name="gaac1ccb9097ce56497ada99e0478da24e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaac1ccb9097ce56497ada99e0478da24e">&#9670;&#160;</a></span>Spi_Hal_DiscardTxFifoContents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#ga8e76cbfdff9b4cd3cb6ad4fa42206918">sint32</a> Spi_Hal_DiscardTxFifoContents </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structSpi__Hal__InstanceType.html">Spi_Hal_InstanceType</a> *</td>          <td class="paramname"><span class="paramname"><em>instancePtr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>timeoutCpuCycles</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Discard all TX FIFO contents. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">instancePtr</td><td>Pointer to SPI HW instance </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">timeoutCpuCycles</td><td>Timeout in CPU cycles </td></tr>
   </table>
   </dd>
 </dl>
