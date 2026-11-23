@@ -47,10 +47,16 @@ SYSCONFIG_WEAK void	SYSCFG_DL_INPUTXBAR_init()
 %
 %		// inputxbarGpio name (in case a GPIO is selected as source) will be of format GPIO00_PA0. Param to be used is 0
 %		if (src.startsWith("GPIO")){
+%           let gpioName = src.split("_")[1]
 %			src = src.split("_")[0].replace("GPIO","");
 %			if(src.startsWith("0")) src = src.slice(1);
+    DL_GPIO_setInputEnableBit(IOMUX_PINCM_`gpioName`, DL_GPIO_INPUT_ENABLE);
+%           if(inst.rawInput) {
+    DL_XBAR_enableRawInput(`src`);
+%           }
 %}
 	DL_XBAR_setInputXBAR(`inst.inputxbarInput`, `src`);
+
 %}
 
 %	for (let i in instances) {

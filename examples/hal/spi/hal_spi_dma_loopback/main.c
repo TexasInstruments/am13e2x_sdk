@@ -43,7 +43,7 @@
 #include "app_cfg.h"
 
 /* Syscfg includes */
-#include "ti_sdk_dl_config.h"
+#include "ti_sdk_sysconfig.h"
 
 #include "main.h"
 
@@ -56,9 +56,6 @@
 /* ========================================================================== */
 /*                 Private Variable Declarations                              */
 /* ========================================================================== */
-
-Spi_Hal_InstanceType App_SpiDma_ControllerHandle;
-Spi_Hal_InstanceType App_SpiDma_TargetHandle;
 
 static uint8 App_SpiDma_ControllerOutBuff[APP_SPI_DMA_BUFFER_SIZE_BYTES];
 static uint8 App_SpiDma_TargetInBuff[APP_SPI_DMA_BUFFER_SIZE_BYTES];
@@ -73,8 +70,6 @@ static volatile sint32 App_SpiDma_RxErrorCode;
 /*                 Private Function Prototypes                                */
 /* ========================================================================== */
 
-static sint32 App_SpiDma_Init(Spi_Hal_InstanceType *controllerInstancePtr, Spi_Hal_InstanceType *targetInstancePtr);
-static sint32 App_SpiDma_DeInit(Spi_Hal_InstanceType *controllerInstancePtr, Spi_Hal_InstanceType *targetInstancePtr);
 static sint32 App_SpiDma_StartReceive(Spi_Hal_InstanceType *instancePtr, uint8 *bufferPtr, uint32 sizeInBytes);
 static sint32 App_SpiDma_Transmit(Spi_Hal_InstanceType *instancePtr, const uint8 *bufferPtr, uint32 sizeInBytes);
 static sint32 App_SpiDma_WaitReceive(void);
@@ -95,8 +90,10 @@ int main(void)
     Device_Init();
     SYSCFG_DL_init();
 
-    apiStatus = App_SpiDma_Init(&App_SpiDma_ControllerHandle, &App_SpiDma_TargetHandle);
-    LOG_ASSERT(APP_SPI_DMA_FNX_PASS == apiStatus, "SPI DMA Init fail\r\n");
+    LOG_ASSERT(0U == SYSCFG_HAL_Init(), "SPI Init Fail");
+
+    /* Configure Loopback */
+    App_SpiDma_LoopbackInit();
 
     /* Fill TX buffer with an incrementing pattern */
     for (idx = 0U; idx < APP_SPI_DMA_BUFFER_SIZE_BYTES; idx++)
@@ -106,12 +103,12 @@ int main(void)
     }
 
     /* Arm RX DMA first (non-blocking) so no bytes are missed */
-    apiStatus =
-        App_SpiDma_StartReceive(&App_SpiDma_TargetHandle, App_SpiDma_TargetInBuff, APP_SPI_DMA_BUFFER_SIZE_BYTES);
+    apiStatus = App_SpiDma_StartReceive(&SYSCFG_HAL_APP_SPI_TARGET_Instance, App_SpiDma_TargetInBuff,
+                                        APP_SPI_DMA_BUFFER_SIZE_BYTES);
     LOG_ASSERT(APP_SPI_DMA_FNX_PASS == apiStatus, "SPI DMA Rx start fail\r\n");
 
-    apiStatus =
-        App_SpiDma_Transmit(&App_SpiDma_ControllerHandle, App_SpiDma_ControllerOutBuff, APP_SPI_DMA_BUFFER_SIZE_BYTES);
+    apiStatus = App_SpiDma_Transmit(&SYSCFG_HAL_APP_SPI_CONTROLLER_Instance, App_SpiDma_ControllerOutBuff,
+                                    APP_SPI_DMA_BUFFER_SIZE_BYTES);
     LOG_ASSERT(APP_SPI_DMA_FNX_PASS == apiStatus, "SPI DMA Tx fail\r\n");
 
     apiStatus = App_SpiDma_WaitReceive();
@@ -120,8 +117,8 @@ int main(void)
     LOG_ASSERT(0 == memcmp(App_SpiDma_ControllerOutBuff, App_SpiDma_TargetInBuff, APP_SPI_DMA_BUFFER_SIZE_BYTES),
                "Mismatch in RX and TX data\r\n");
 
-    apiStatus = App_SpiDma_DeInit(&App_SpiDma_ControllerHandle, &App_SpiDma_TargetHandle);
-    LOG_ASSERT(APP_SPI_DMA_FNX_PASS == apiStatus, "SPI DMA DeInit fail\r\n");
+    Spi_Hal_DeInit(&SYSCFG_HAL_APP_SPI_CONTROLLER_Instance);
+    Spi_Hal_DeInit(&SYSCFG_HAL_APP_SPI_TARGET_Instance);
 
     LOG("\r\n [SUMMARY] Example PASS !");
 
@@ -131,100 +128,6 @@ int main(void)
 /* ========================================================================== */
 /*                 Private Function Implementations                           */
 /* ========================================================================== */
-
-static sint32 App_SpiDma_Init(Spi_Hal_InstanceType *controllerInstancePtr, Spi_Hal_InstanceType *targetInstancePtr)
-{
-    sint32                 retVal;
-    sint32                 status;
-    Spi_Hal_InitParamsType controllerConfig;
-    Spi_Hal_InitParamsType targetConfig;
-
-    Spi_Hal_InitParamsSetDefault(&controllerConfig);
-    controllerConfig.HwRegsPtr     = APP_SPI_DMA_CONTROLLER_INSTANCE;
-    controllerConfig.Mode          = SPI_HAL_MODE_CONTROLLER;
-    controllerConfig.DataWidth     = SPI_HAL_DATA_WIDTH_8;
-    controllerConfig.TxDmaInstance = APP_SPI_DMA_DMA_INSTANCE;
-    controllerConfig.TxDmaChannel  = APP_SPI_DMA_TX_DMA_CHANNEL;
-
-    Spi_Hal_InitParamsSetDefault(&targetConfig);
-    targetConfig.HwRegsPtr     = APP_SPI_DMA_TARGET_INSTANCE;
-    targetConfig.Mode          = SPI_HAL_MODE_PERIPHERAL;
-    targetConfig.DataWidth     = SPI_HAL_DATA_WIDTH_8;
-    targetConfig.RxDmaInstance = APP_SPI_DMA_DMA_INSTANCE;
-    targetConfig.RxDmaChannel  = APP_SPI_DMA_RX_DMA_CHANNEL;
-
-    status = Spi_Hal_Init(controllerInstancePtr, &controllerConfig);
-    if (SPI_HAL_ERROR_NONE != status)
-    {
-        retVal = APP_SPI_DMA_FNX_FAIL;
-    }
-    else
-    {
-        status = Spi_Hal_Init(targetInstancePtr, &targetConfig);
-        if (SPI_HAL_ERROR_NONE != status)
-        {
-            retVal = APP_SPI_DMA_FNX_FAIL;
-        }
-        else
-        {
-            App_SpiDma_LoopbackInit();
-
-            Arch_Interrupt_Disable(APP_SPI_DMA_DMA_IRQn);
-            Arch_Interrupt_Clear(APP_SPI_DMA_DMA_IRQn);
-            Arch_Interrupt_RegisterHandler(APP_SPI_DMA_DMA_IRQn, App_SpiDma_DmaIrqHandler);
-            Arch_Interrupt_Enable(APP_SPI_DMA_DMA_IRQn);
-
-            Arch_Interrupt_Disable(APP_SPI_DMA_CONTROLLER_IRQn);
-            Arch_Interrupt_Clear(APP_SPI_DMA_CONTROLLER_IRQn);
-            Arch_Interrupt_RegisterHandler(APP_SPI_DMA_CONTROLLER_IRQn, App_SpiDma_ControllerIrqHandler);
-            Arch_Interrupt_Enable(APP_SPI_DMA_CONTROLLER_IRQn);
-
-            Arch_Interrupt_Disable(APP_SPI_DMA_TARGET_IRQn);
-            Arch_Interrupt_Clear(APP_SPI_DMA_TARGET_IRQn);
-            Arch_Interrupt_RegisterHandler(APP_SPI_DMA_TARGET_IRQn, App_SpiDma_TargetIrqHandler);
-            Arch_Interrupt_Enable(APP_SPI_DMA_TARGET_IRQn);
-
-            retVal = APP_SPI_DMA_FNX_PASS;
-        }
-    }
-
-    return retVal;
-}
-
-static sint32 App_SpiDma_DeInit(Spi_Hal_InstanceType *controllerInstancePtr, Spi_Hal_InstanceType *targetInstancePtr)
-{
-    sint32 retVal;
-    sint32 status;
-
-    Arch_Interrupt_Disable(APP_SPI_DMA_DMA_IRQn);
-    Arch_Interrupt_Clear(APP_SPI_DMA_DMA_IRQn);
-
-    Arch_Interrupt_Disable(APP_SPI_DMA_CONTROLLER_IRQn);
-    Arch_Interrupt_Clear(APP_SPI_DMA_CONTROLLER_IRQn);
-
-    Arch_Interrupt_Disable(APP_SPI_DMA_TARGET_IRQn);
-    Arch_Interrupt_Clear(APP_SPI_DMA_TARGET_IRQn);
-
-    App_SpiDma_LoopbackDeInit();
-
-    /* Ensure DMA channels are disabled before resetting SPI registers */
-    (void)Spi_Hal_TransferAbortDma(controllerInstancePtr);
-    (void)Spi_Hal_TransferAbortDma(targetInstancePtr);
-
-    status  = Spi_Hal_DeInit(controllerInstancePtr);
-    status |= Spi_Hal_DeInit(targetInstancePtr);
-
-    if (SPI_HAL_ERROR_NONE == status)
-    {
-        retVal = APP_SPI_DMA_FNX_PASS;
-    }
-    else
-    {
-        retVal = APP_SPI_DMA_FNX_FAIL;
-    }
-
-    return retVal;
-}
 
 static sint32 App_SpiDma_StartReceive(Spi_Hal_InstanceType *instancePtr, uint8 *bufferPtr, uint32 sizeInBytes)
 {
@@ -309,31 +212,21 @@ static sint32 App_SpiDma_WaitReceive(void)
 /*                 Interrupt Handlers and Callbacks                           */
 /* ========================================================================== */
 
-void App_SpiDma_ControllerIrqHandler(void)
+void APP_DMA_INT_Handler(void)
 {
-    Spi_Hal_InterruptHandler(&App_SpiDma_ControllerHandle);
-}
-
-void App_SpiDma_TargetIrqHandler(void)
-{
-    Spi_Hal_InterruptHandler(&App_SpiDma_TargetHandle);
-}
-
-void App_SpiDma_DmaIrqHandler(void)
-{
-    Spi_Hal_DmaInterruptHandler(&App_SpiDma_ControllerHandle);
-    Spi_Hal_DmaInterruptHandler(&App_SpiDma_TargetHandle);
+    Spi_Hal_DmaInterruptHandler(&SYSCFG_HAL_APP_SPI_CONTROLLER_Instance);
+    Spi_Hal_DmaInterruptHandler(&SYSCFG_HAL_APP_SPI_TARGET_Instance);
 }
 
 void Spi_Hal_TransferCompleteCallback(Spi_Hal_InstanceType *instancePtr, void *userArgsPtr)
 {
     (void)userArgsPtr;
 
-    if (instancePtr == &App_SpiDma_ControllerHandle)
+    if (instancePtr == &SYSCFG_HAL_APP_SPI_CONTROLLER_Instance)
     {
         App_SpiDma_TxComplete = TRUE;
     }
-    else if (instancePtr == &App_SpiDma_TargetHandle)
+    else if (instancePtr == &SYSCFG_HAL_APP_SPI_TARGET_Instance)
     {
         App_SpiDma_RxComplete = TRUE;
     }
@@ -346,12 +239,12 @@ void Spi_Hal_ErrorCallback(Spi_Hal_InstanceType *instancePtr, uint32 errorCodeMa
 {
     (void)userArgsPtr;
 
-    if (instancePtr == &App_SpiDma_ControllerHandle)
+    if (instancePtr == &SYSCFG_HAL_APP_SPI_CONTROLLER_Instance)
     {
         App_SpiDma_TxErrorCode = (sint32)errorCodeMask;
         App_SpiDma_TxComplete  = TRUE;
     }
-    else if (instancePtr == &App_SpiDma_TargetHandle)
+    else if (instancePtr == &SYSCFG_HAL_APP_SPI_TARGET_Instance)
     {
         App_SpiDma_RxErrorCode = (sint32)errorCodeMask;
         App_SpiDma_RxComplete  = TRUE;

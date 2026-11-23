@@ -43,7 +43,6 @@
 #include <dl_eqep.h>
 #include <dl_factoryregion.h>
 #include <dl_flashctl.h>
-#include <dl_flash.h>
 #include <dl_fri.h>
 #include <dl_gpio.h>
 #include <dl_gsc.h>

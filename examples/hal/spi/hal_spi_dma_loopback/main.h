@@ -48,9 +48,6 @@
 /*                 Extern Declarations                                        */
 /* ========================================================================== */
 
-extern Spi_Hal_InstanceType App_SpiDma_ControllerHandle;
-extern Spi_Hal_InstanceType App_SpiDma_TargetHandle;
-
 extern volatile boolean App_SpiDma_TxComplete;
 extern volatile boolean App_SpiDma_RxComplete;
 

@@ -36,7 +36,7 @@
 /* SDK includes */
 #include "device.h"
 #include "log.h"
-#include "dl_flash.h"
+#include "flashapi.h"
 
 /* Syscfg includes */
 #include "ti_sdk_dl_config.h"
@@ -101,15 +101,15 @@ int main(void)
     uint32_t                    sectorAddr;
     uint32_t                    numSector = 0U;
     uint32_t                    i;
-    DL_FLASH_EraseProgramParams flashParams;
+    FLASHAPI_EraseProgramParams flashParams;
 
     /* Call the Device Init and SYSCFG Init functions */
     Device_Init();
     SYSCFG_DL_init();
 
     /* Initialise flash parameters with defaults (doVerify = 0) */
-    status = DL_Flash_eraseProgramParamsSetDefault(&flashParams);
-    LOG_ASSERT(status == DL_FLASH_SUCCESS, "Flash init params failed with status: 0x%X\n", status);
+    status = FLASHAPI_eraseProgramParamsSetDefault(&flashParams);
+    LOG_ASSERT(status == FLASHAPI_SUCCESS, "Flash init params failed with status: 0x%X\n", status);
 
     /* Fill a buffer with data to program into the flash */
     for (i = 0U; i < APP_FLASH_BUFFER_SIZE_BYTES; i++)
@@ -118,39 +118,39 @@ int main(void)
     }
 
     /* Inactive Bank Erase */
-    status = DL_Flash_eraseBank(NVMNW_BANK1_MAIN_ADDRESS, &flashParams);
-    LOG_ASSERT(status == DL_FLASH_SUCCESS, "Bank erase failed with status: 0x%X\n", status);
+    status = FLASHAPI_eraseBank(NVMNW_BANK1_MAIN_ADDRESS, &flashParams);
+    LOG_ASSERT(status == FLASHAPI_SUCCESS, "Bank erase failed with status: 0x%X\n", status);
     LOG("Bank at address 0x%08X erased successfully\n\n", NVMNW_BANK1_MAIN_ADDRESS);
 
     /* Sector Programming (2KB) */
-    sectorAddr = NVMNW_BANK1_MAIN_ADDRESS + (DL_FLASH_SECTOR_SIZE * numSector);
-    status     = DL_Flash_program(sectorAddr, App_Flash_Buffer, programSize1, &flashParams);
-    LOG_ASSERT(status == DL_FLASH_SUCCESS, "Flash program failed with status: 0x%X\n", status);
+    sectorAddr = NVMNW_BANK1_MAIN_ADDRESS + (FLASHAPI_SECTOR_SIZE * numSector);
+    status     = FLASHAPI_program(sectorAddr, App_Flash_Buffer, programSize1, &flashParams);
+    LOG_ASSERT(status == FLASHAPI_SUCCESS, "Flash program failed with status: 0x%X\n", status);
     LOG("Successfully programmed %u bytes to address 0x%08X\n\n", programSize1, sectorAddr);
 
     /* Erase sector */
-    status = DL_Flash_eraseSector(sectorAddr, &flashParams);
-    LOG_ASSERT(status == DL_FLASH_SUCCESS, "Sector erase failed with status: 0x%X\n", status);
+    status = FLASHAPI_eraseSector(sectorAddr, &flashParams);
+    LOG_ASSERT(status == FLASHAPI_SUCCESS, "Sector erase failed with status: 0x%X\n", status);
     LOG("Sector at address 0x%08X erased successfully\n\n", sectorAddr);
 
     /* Byte-Level Programming */
-    status = DL_Flash_program(sectorAddr, App_Flash_Buffer, programSize2, &flashParams);
-    LOG_ASSERT(status == DL_FLASH_SUCCESS, "Flash program failed with status: 0x%X\n", status);
+    status = FLASHAPI_program(sectorAddr, App_Flash_Buffer, programSize2, &flashParams);
+    LOG_ASSERT(status == FLASHAPI_SUCCESS, "Flash program failed with status: 0x%X\n", status);
     LOG("Successfully programmed %u bytes to address 0x%08X\n\n", programSize2, sectorAddr);
 
     /* Erase sector */
-    status = DL_Flash_eraseSector(sectorAddr, &flashParams);
-    LOG_ASSERT(status == DL_FLASH_SUCCESS, "Sector erase failed with status: 0x%X\n", status);
+    status = FLASHAPI_eraseSector(sectorAddr, &flashParams);
+    LOG_ASSERT(status == FLASHAPI_SUCCESS, "Sector erase failed with status: 0x%X\n", status);
     LOG("Sector at address 0x%08X erased successfully\n\n", sectorAddr);
 
     /* Byte-Level Programming */
-    status = DL_Flash_program(sectorAddr, App_Flash_Buffer, programSize3, &flashParams);
-    LOG_ASSERT(status == DL_FLASH_SUCCESS, "Flash program failed with status: 0x%X\n", status);
+    status = FLASHAPI_program(sectorAddr, App_Flash_Buffer, programSize3, &flashParams);
+    LOG_ASSERT(status == FLASHAPI_SUCCESS, "Flash program failed with status: 0x%X\n", status);
     LOG("Successfully programmed %u bytes to address 0x%08X\n\n", programSize3, sectorAddr);
 
     /* Final erase */
-    status = DL_Flash_eraseSector(sectorAddr, &flashParams);
-    LOG_ASSERT(status == DL_FLASH_SUCCESS, "Sector erase failed with status: 0x%X\n", status);
+    status = FLASHAPI_eraseSector(sectorAddr, &flashParams);
+    LOG_ASSERT(status == FLASHAPI_SUCCESS, "Sector erase failed with status: 0x%X\n", status);
     LOG("Sector at address 0x%08X erased successfully\n\n", sectorAddr);
 
     LOG("Example PASS\n");

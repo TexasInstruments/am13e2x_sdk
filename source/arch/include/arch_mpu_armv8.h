@@ -171,17 +171,17 @@ extern "C" {
  * \name OUTER attribute type bits [7:4]
  */
 /** \brief (0b0000) Device  */
-#define ARCH_MPU_ARMV8_MAIR_DEVICE                 (0x0U << 4U)
+#define ARCH_MPU_ARMV8_MAIR_DEVICE                 (uint32_t)((uint32_t)0x0U << 4U)
 /** \brief (0b00RW) Normal Outer Write-Through transient (RW != 00) */
-#define ARCH_MPU_ARMV8_MAIR_OUTER_WT_TRANSIENT     (0x0U << 4U)
+#define ARCH_MPU_ARMV8_MAIR_OUTER_WT_TRANSIENT     (uint32_t)((uint32_t)0x0U << 4U)
 /** \brief (0b0100) Normal Outer Non-Cacheable */
-#define ARCH_MPU_ARMV8_MAIR_OUTER_NON_CACHEABLE    (0x4U << 4U)
+#define ARCH_MPU_ARMV8_MAIR_OUTER_NON_CACHEABLE    (uint32_t)((uint32_t)0x4U << 4U)
 /** \brief (0b01RW) Normal Outer Write-Back transient (RW != 00) */
-#define ARCH_MPU_ARMV8_MAIR_OUTER_WB_TRANSIENT     (0x4U << 4U)
+#define ARCH_MPU_ARMV8_MAIR_OUTER_WB_TRANSIENT     (uint32_t)((uint32_t)0x4U << 4U)
 /** \brief (0b10RW) Normal Outer Write-Through non-transient */
-#define ARCH_MPU_ARMV8_MAIR_OUTER_WT_NON_TRANSIENT (0x8U << 4U)
+#define ARCH_MPU_ARMV8_MAIR_OUTER_WT_NON_TRANSIENT (uint32_t)((uint32_t)0x8U << 4U)
 /** \brief (0b11RW) Normal Outer Write-Back non-transient */
-#define ARCH_MPU_ARMV8_MAIR_OUTER_WB_NON_TRANSIENT (0xCU << 4U)
+#define ARCH_MPU_ARMV8_MAIR_OUTER_WB_NON_TRANSIENT (uint32_t)((uint32_t)0xCU << 4U)
 /**
  * \name DEVICE attribute bits [3:2]
  *
@@ -207,13 +207,13 @@ extern "C" {
  * Armv8-M Architecture Reference Manual - https://developer.arm.com/documentation/ddi0553/by
  */
 /** \brief (0b00) Device-nGnRnE memory */
-#define ARCH_MPU_ARMV8_MAIR_DEVICE_NGNRNE          (0x0U << 2U)
+#define ARCH_MPU_ARMV8_MAIR_DEVICE_NGNRNE          (uint32_t)((uint32_t)0x0U << 2U)
 /** \brief (0b01) Device-nGnRE memory*/
-#define ARCH_MPU_ARMV8_MAIR_DEVICE_NGNRE           (0x1U << 2U)
+#define ARCH_MPU_ARMV8_MAIR_DEVICE_NGNRE           (uint32_t)((uint32_t)0x1U << 2U)
 /** \brief (0b10) Device-nGRE memory */
-#define ARCH_MPU_ARMV8_MAIR_DEVICE_NGRE            (0x2U << 2U)
+#define ARCH_MPU_ARMV8_MAIR_DEVICE_NGRE            (uint32_t)((uint32_t)0x2U << 2U)
 /** \brief (0b11) Device-GRE memory */
-#define ARCH_MPU_ARMV8_MAIR_DEVICE_GRE             (0x3U << 2U)
+#define ARCH_MPU_ARMV8_MAIR_DEVICE_GRE             (uint32_t)((uint32_t)0x3U << 2U)
 /**
  * \name INNER attribute type bits [3:0]
  *
@@ -235,11 +235,11 @@ extern "C" {
  * \note To be used with OUTER type if cacheable
  */
 /** \brief (0b01) Write allocate only (R=0, W=1) */
-#define ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_WRITE      (0x1U << 4U)
+#define ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_WRITE      (uint32_t)((uint32_t)0x1U << 4U)
 /** \brief (0b10) Read allocate only (R=1, W=0) */
-#define ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_READ       (0x2U << 4U)
+#define ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_READ       (uint32_t)((uint32_t)0x2U << 4U)
 /** \brief (0b11) Read/Write allocate (R=1, W=1) */
-#define ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_READ_WRITE (0x3U << 4U)
+#define ARCH_MPU_ARMV8_MAIR_OUTER_ALLOC_READ_WRITE (uint32_t)((uint32_t)0x3U << 4U)
 /**
  * \name INNER allocation policy bits [1:0]
  *

@@ -32,7 +32,7 @@
 
 #include <string.h>
 #include "eeprom_itf_flash.h"
-#include "dl_flash.h"
+#include "flashapi.h"
 
 /* Flash will be initialized as part of syscfg init */
 ee_itf_flash_status EE_ITF_FLASH_Init(void *f_object, ee_itf_flash_callback_t ee_callback)
@@ -45,11 +45,11 @@ ee_itf_flash_status EE_ITF_FLASH_Init(void *f_object, ee_itf_flash_callback_t ee
 
 ee_itf_flash_status EE_ITF_FLASH_WriteData(uint32_t address, uint8_t *p_data, uint16_t size)
 {
-    DL_FLASH_EraseProgramParams eraseProgramParams;
+    FLASHAPI_EraseProgramParams eraseProgramParams;
     ee_itf_flash_status         status = EE_ITF_FLASH_OK;
 
-    DL_Flash_eraseProgramParamsSetDefault(&eraseProgramParams);
-    if (DL_Flash_program(address, p_data, (uint32_t)size, &eraseProgramParams) != DL_FLASH_SUCCESS)
+    FLASHAPI_eraseProgramParamsSetDefault(&eraseProgramParams);
+    if (FLASHAPI_program(address, p_data, (uint32_t)size, &eraseProgramParams) != FLASHAPI_SUCCESS)
     {
         status = EE_ITF_FLASH_ERROR_WRITE;
     }
@@ -64,15 +64,15 @@ ee_itf_flash_status EE_ITF_FLASH_ReadData(uint32_t address, uint8_t *p_data, uin
 
 ee_itf_flash_status EE_ITF_FLASH_PageErase(uint32_t address, uint16_t nb_pages)
 {
-    DL_FLASH_EraseProgramParams eraseProgramParams;
+    FLASHAPI_EraseProgramParams eraseProgramParams;
     ee_itf_flash_status         status = EE_ITF_FLASH_OK;
 
-    DL_Flash_eraseProgramParamsSetDefault(&eraseProgramParams);
+    FLASHAPI_eraseProgramParamsSetDefault(&eraseProgramParams);
 
     for (uint16_t i = 0U; i < nb_pages; i++)
     {
-        uint32_t sector_addr = address + ((uint32_t)i * DL_FLASH_SECTOR_SIZE);
-        if (DL_Flash_eraseSector(sector_addr, &eraseProgramParams) != DL_FLASH_SUCCESS)
+        uint32_t sector_addr = address + ((uint32_t)i * FLASHAPI_SECTOR_SIZE);
+        if (FLASHAPI_eraseSector(sector_addr, &eraseProgramParams) != FLASHAPI_SUCCESS)
         {
             status = EE_ITF_FLASH_ERROR_ERASE;
             break;

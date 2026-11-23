@@ -39,13 +39,9 @@
 /*                 Common App Definitions                                    */
 /* ========================================================================== */
 
-#define APP_SPI_TARGET_INSTANCE        UC0_INST_PTR
-#define APP_SPI_CONTROLLER_INSTANCE    UC1_INST_PTR
-#define APP_SPI_SPGSS_BASE             SPG0
-#define APP_SPI_SPGSS_LPBK_TARGET      (DL_SPGSS_LPBK0_TARGET_UC0_)
-#define APP_SPI_SPGSS_LPBK_CONTROLLER  (DL_SPGSS_LPBK0_CONTROLLER_UC1_)
-#define APP_SPI_TARGET_IRQ             UC0_INT_IRQn
-#define App_Spi_TargetIRQHandler(void) UC0_IRQHandler(void)
+#define APP_SPI_SPGSS_BASE            SPG0
+#define APP_SPI_SPGSS_LPBK_TARGET     (DL_SPGSS_LPBK0_TARGET_UC0_)
+#define APP_SPI_SPGSS_LPBK_CONTROLLER (DL_SPGSS_LPBK0_CONTROLLER_UC1_)
 
 /* ========================================================================== */
 /*                 Common App Structures                                     */

@@ -142,7 +142,7 @@ Window to monitor and tune the motor controller at runtime:
 | <code>motorVars.motorSetsHandle->accelerationMax_Hzps</code> | Closed-loop max acceleration (Hz/s) (<code>float32_t</code>) |
 
 For a detailed description of all motor data structures and runtime setpoints, see the
-[Motor Data Structures](../../../../solutions/am13e230x/motor_control/mca_data_structures.md)
+[Motor Data Structures](../../../../solutions/am13e2x/motor_control/mca_data_structures.md)
 page.
 
 ## AM13E230X Peripheral Configuration
@@ -155,7 +155,7 @@ page.
 ## References
 
 - [DRV8323RH Product Page](https://www.ti.com/product/DRV8323RH)
-- [Motor Control Solution FAQ](../../../../solutions/am13e230x/motor_control/motor_control_solution_faq.md)
-- [Motor Control Architecture](../../../../solutions/am13e230x/motor_control/motor_control_architecture.md)
-- [Control Algorithms](../../../../solutions/am13e230x/motor_control/control_algorithms.md)
-- [Board Migration Guide](../../../../solutions/am13e230x/motor_control/mca_board_migration.md)
+- [Motor Control Solution FAQ](../../../../solutions/am13e2x/motor_control/motor_control_solution_faq.md)
+- [Motor Control Architecture](../../../../solutions/am13e2x/motor_control/motor_control_architecture.md)
+- [Control Algorithms](../../../../solutions/am13e2x/motor_control/control_algorithms.md)
+- [Board Migration Guide](../../../../solutions/am13e2x/motor_control/mca_board_migration.md)

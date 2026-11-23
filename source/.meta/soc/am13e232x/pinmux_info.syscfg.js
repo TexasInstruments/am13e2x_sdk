@@ -17,6 +17,15 @@ const PINMUX_INFO = {
             sdaPin: ["TX_SDA", "TX_SDA_PICO"],
             sclPin: ["RX_SCL", "RX_SCL_SCLK"]
         }
+    },
+    spi: {
+        interfaceName: "UCx",
+        interfaceNames: {
+            sclkPin: ["RX_SCL_SCLK"],
+            mosiPin: ["TX_SDA_PICO"],
+            misoPin: ["RTS_POCI"],
+            cs0Pin: ["CTS_CS0"]
+        }
     }
 };
 

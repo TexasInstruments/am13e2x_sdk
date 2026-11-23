@@ -31,12 +31,16 @@
  */
 
 #include "Lin_Hal.h"
-#include "app_cfg.h"
+#include "arch_counter.h"
 #include "arch_cpu_cfg.h"
-#include "arch_interrupt.h"
 #include "device.h"
 #include "log.h"
+#include "ti_sdk_sysconfig.h"
 #include <string.h>
+
+/* ========================================================================== */
+/*                 Private Definitions and Macros                             */
+/* ========================================================================== */
 
 #define APP_LIN_PAYLOAD_LENGTH_BYTES (8U)
 #define APP_LIN_WRITE_FRAME_ID       (0x12U)
@@ -44,175 +48,59 @@
 #define APP_LIN_TIMEOUT_MS           (100U)
 #define APP_LIN_API_FAILURE          (1)
 
+/* ========================================================================== */
+/*                 Private Typedefs                                           */
+/* ========================================================================== */
+
 typedef struct
 {
-    Lin_Hal_InstanceType Controller;
-    Lin_Hal_InstanceType Target;
-    uint8                ControllerTx[APP_LIN_PAYLOAD_LENGTH_BYTES];
-    uint8                ControllerRx[APP_LIN_PAYLOAD_LENGTH_BYTES];
-    uint8                TargetTx[APP_LIN_PAYLOAD_LENGTH_BYTES];
-    uint8                TargetRx[APP_LIN_PAYLOAD_LENGTH_BYTES];
-    volatile boolean     ControllerDone;
-    volatile boolean     TargetDone;
-    volatile uint32      ErrorMask;
+    uint8            ControllerTx[APP_LIN_PAYLOAD_LENGTH_BYTES];
+    uint8            ControllerRx[APP_LIN_PAYLOAD_LENGTH_BYTES];
+    uint8            TargetTx[APP_LIN_PAYLOAD_LENGTH_BYTES];
+    uint8            TargetRx[APP_LIN_PAYLOAD_LENGTH_BYTES];
+    volatile boolean ControllerDone;
+    volatile boolean TargetDone;
+    volatile uint32  ErrorMask;
 } App_Lin_ContextType;
+
+/* ========================================================================== */
+/*                 Private Variable Declarations                              */
+/* ========================================================================== */
 
 static App_Lin_ContextType App_Lin_Context;
 
-void App_Lin_TargetIRQHandler(void)
-{
-    Lin_Hal_InterruptHandler(&App_Lin_Context.Target);
-}
+/* ========================================================================== */
+/*                 Private Function Prototypes                                */
+/* ========================================================================== */
 
-void App_Lin_ControllerIRQHandler(void)
-{
-    Lin_Hal_InterruptHandler(&App_Lin_Context.Controller);
-}
+static sint32 App_Lin_Transfer(boolean transmit);
+static void App_Lin_RecordCompletion(Lin_Hal_InstanceType* instancePtr, const Lin_Hal_TransactionStatusType* statusPtr);
 
-void Lin_Hal_TargetHeaderReceivedCallback(Lin_Hal_InstanceType* instancePtr, Lin_Hal_TransferParamsType* paramsPtr,
-                                          void* userArgsPtr)
-{
-    if ((instancePtr == &App_Lin_Context.Target) && (userArgsPtr == &App_Lin_Context))
-    {
-        paramsPtr->DataLenBytes       = APP_LIN_PAYLOAD_LENGTH_BYTES;
-        paramsPtr->ContinueProcessing = TRUE;
-        if (paramsPtr->FrameId == APP_LIN_WRITE_FRAME_ID)
-        {
-            paramsPtr->EnableTransmit = FALSE;
-            paramsPtr->DataBufferPtr  = App_Lin_Context.TargetRx;
-        }
-        else if (paramsPtr->FrameId == APP_LIN_READ_FRAME_ID)
-        {
-            paramsPtr->EnableTransmit = TRUE;
-            paramsPtr->DataBufferPtr  = App_Lin_Context.TargetTx;
-        }
-        else
-        {
-            /* Reject frames outside this example's two-entry schedule. */
-            paramsPtr->ContinueProcessing = FALSE;
-        }
-    }
-}
-
-static void App_Lin_RecordCompletion(Lin_Hal_InstanceType* instancePtr, const Lin_Hal_TransactionStatusType* statusPtr,
-                                     void* userArgsPtr)
-{
-    if (userArgsPtr == &App_Lin_Context)
-    {
-        App_Lin_Context.ErrorMask |= statusPtr->ErrorCodeMask;
-        if (instancePtr == &App_Lin_Context.Target)
-        {
-            App_Lin_Context.TargetDone = statusPtr->IsTransferComplete;
-        }
-        else if (instancePtr == &App_Lin_Context.Controller)
-        {
-            App_Lin_Context.ControllerDone = statusPtr->IsTransferComplete;
-        }
-    }
-}
-
-void Lin_Hal_TxCompleteCallback(Lin_Hal_InstanceType* instancePtr, Lin_Hal_TransactionStatusType* statusPtr,
-                                void* userArgsPtr)
-{
-    App_Lin_RecordCompletion(instancePtr, statusPtr, userArgsPtr);
-}
-
-void Lin_Hal_RxCompleteCallback(Lin_Hal_InstanceType* instancePtr, Lin_Hal_TransactionStatusType* statusPtr,
-                                void* userArgsPtr)
-{
-    App_Lin_RecordCompletion(instancePtr, statusPtr, userArgsPtr);
-}
-
-void Lin_Hal_ErrorCallback(Lin_Hal_InstanceType* instancePtr, uint32 errorCodeMask, void* userArgsPtr)
-{
-    if ((userArgsPtr == &App_Lin_Context) &&
-        ((instancePtr == &App_Lin_Context.Controller) || (instancePtr == &App_Lin_Context.Target)))
-    {
-        App_Lin_Context.ErrorMask |= errorCodeMask;
-    }
-}
-
-static sint32 App_Lin_Transfer(boolean transmit)
-{
-    Lin_Hal_TransferParamsType params;
-    sint32                     status        = Lin_Hal_TransferParamsSetDefault(&params);
-    const uint32               timeoutCycles = (ARCH_CPU_CFG_FREQ_HZ / 1000U) * APP_LIN_TIMEOUT_MS;
-    uint32                     startCycles;
-
-    App_Lin_Context.ControllerDone = FALSE;
-    App_Lin_Context.TargetDone     = FALSE;
-    App_Lin_Context.ErrorMask      = 0U;
-    if (status == LIN_HAL_ERROR_NONE)
-    {
-        params.EnableTransmit     = transmit;
-        params.DataLenBytes       = APP_LIN_PAYLOAD_LENGTH_BYTES;
-        params.FrameId            = (transmit == TRUE) ? APP_LIN_WRITE_FRAME_ID : APP_LIN_READ_FRAME_ID;
-        params.DataBufferPtr      = (transmit == TRUE) ? App_Lin_Context.ControllerTx : App_Lin_Context.ControllerRx;
-        params.ContinueProcessing = FALSE;
-        status                    = Lin_Hal_ControllerTransferInterrupt(&App_Lin_Context.Controller, &params);
-    }
-    startCycles = DWT->CYCCNT;
-    while ((status == LIN_HAL_ERROR_NONE) && (App_Lin_Context.ErrorMask == 0U) &&
-           ((App_Lin_Context.ControllerDone == FALSE) || (App_Lin_Context.TargetDone == FALSE)))
-    {
-        if ((DWT->CYCCNT - startCycles) >= timeoutCycles)
-        {
-            status = APP_LIN_API_FAILURE;
-        }
-    }
-    if (App_Lin_Context.ErrorMask != 0U)
-    {
-        status = APP_LIN_API_FAILURE;
-    }
-    return status;
-}
+/* ========================================================================== */
+/*                 Main Function                                              */
+/* ========================================================================== */
 
 int main(void)
 {
-    Lin_Hal_InitParamsType params;
-    sint32                 status;
-    boolean                controllerInitialized = FALSE;
-    boolean                targetInitialized     = FALSE;
-    int                    result                = APP_LIN_API_FAILURE;
+    sint32 status;
+    int    result = APP_LIN_API_FAILURE;
 
     Device_Init();
-    App_Lin_BoardInit();
-    /* HAL BREAK and this application's timeout calculation use the same CPU
-     * clock. */
-    LOG_ASSERT(APP_LIN_CPU_CLOCK_HZ == ARCH_CPU_CFG_FREQ_HZ, "LIN CPU timing configuration mismatch");
-    CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
-    DWT->CTRL        |= DWT_CTRL_CYCCNTENA_Msk;
+    /* Clock, pinmux, interrupts and both LIN HAL instances are configured from example.syscfg. */
+    status = SYSCFG_Init();
+    /* Lin_Hal uses ARCH_CPU_CFG_FREQ_HZ to compute BREAK field timing via the DWT
+     * cycle counter. This assert catches a misconfiguration where the SysConfig
+     * CPU clock (CPUCLK_FREQ_HZ) differs from the value the HAL was compiled with,
+     * which would produce incorrect LIN bit timing and break detection failures. */
+    LOG_ASSERT(CPUCLK_FREQ_HZ == ARCH_CPU_CFG_FREQ_HZ, "LIN CPU timing configuration mismatch");
+    Arch_Counter_Init();
     for (uint32 index = 0U; index < APP_LIN_PAYLOAD_LENGTH_BYTES; index++)
     {
         App_Lin_Context.ControllerTx[index] = (uint8)(index + 1U);
         App_Lin_Context.TargetTx[index]     = (uint8)(index + 0x20U);
     }
-    status = Lin_Hal_InitParamsSetDefault(&params);
     if (status == LIN_HAL_ERROR_NONE)
     {
-        params.BaudRateBps    = APP_LIN_BAUD_RATE_BPS;
-        params.HwRegsPtr      = APP_LIN_CONTROLLER_INST;
-        params.InputClockHz   = APP_LIN_CONTROLLER_INST_FREQUENCY;
-        params.UserArgsPtr    = &App_Lin_Context;
-        status                = Lin_Hal_Init(&App_Lin_Context.Controller, &params);
-        controllerInitialized = (status == LIN_HAL_ERROR_NONE) ? TRUE : FALSE;
-    }
-    if (status == LIN_HAL_ERROR_NONE)
-    {
-        params.HwRegsPtr     = APP_LIN_TARGET_INST;
-        params.InputClockHz  = APP_LIN_TARGET_INST_FREQUENCY;
-        params.OperatingMode = LIN_HAL_MODE_TARGET;
-        status               = Lin_Hal_Init(&App_Lin_Context.Target, &params);
-        targetInitialized    = (status == LIN_HAL_ERROR_NONE) ? TRUE : FALSE;
-    }
-    if (status == LIN_HAL_ERROR_NONE)
-    {
-        Arch_Interrupt_Disable(APP_LIN_TARGET_IRQ);
-        Arch_Interrupt_Clear(APP_LIN_TARGET_IRQ);
-        Arch_Interrupt_Enable(APP_LIN_TARGET_IRQ);
-        Arch_Interrupt_Disable(APP_LIN_CONTROLLER_IRQ);
-        Arch_Interrupt_Clear(APP_LIN_CONTROLLER_IRQ);
-        Arch_Interrupt_Enable(APP_LIN_CONTROLLER_IRQ);
         status = App_Lin_Transfer(TRUE);
         if ((status == LIN_HAL_ERROR_NONE) &&
             (memcmp(App_Lin_Context.ControllerTx, App_Lin_Context.TargetRx, APP_LIN_PAYLOAD_LENGTH_BYTES) != 0))
@@ -235,21 +123,18 @@ int main(void)
             result = 0;
         }
     }
-    Arch_Interrupt_Disable(APP_LIN_TARGET_IRQ);
-    Arch_Interrupt_Clear(APP_LIN_TARGET_IRQ);
-    Arch_Interrupt_Disable(APP_LIN_CONTROLLER_IRQ);
-    Arch_Interrupt_Clear(APP_LIN_CONTROLLER_IRQ);
-    if (targetInitialized == TRUE)
+    /* SYSCFG_HAL_Init stops at the first failing instance, so only de-initialize instances that came up. */
+    if (SYSCFG_HAL_LinTarget_Instance.CurrentState != LIN_HAL_STATE_UNCONFIGURED)
     {
-        const sint32 deinitStatus = Lin_Hal_DeInit(&App_Lin_Context.Target);
+        const sint32 deinitStatus = Lin_Hal_DeInit(&SYSCFG_HAL_LinTarget_Instance);
         if (deinitStatus != LIN_HAL_ERROR_NONE)
         {
             result = APP_LIN_API_FAILURE;
         }
     }
-    if (controllerInitialized == TRUE)
+    if (SYSCFG_HAL_LinController_Instance.CurrentState != LIN_HAL_STATE_UNCONFIGURED)
     {
-        const sint32 deinitStatus = Lin_Hal_DeInit(&App_Lin_Context.Controller);
+        const sint32 deinitStatus = Lin_Hal_DeInit(&SYSCFG_HAL_LinController_Instance);
         if (deinitStatus != LIN_HAL_ERROR_NONE)
         {
             result = APP_LIN_API_FAILURE;
@@ -257,11 +142,129 @@ int main(void)
     }
     if (result == 0)
     {
+        DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
         LOG("\r\n [SUMMARY] Example PASS !\r\n");
     }
     else
     {
+        DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
         LOG("\r\n [SUMMARY] Example FAIL !\r\n");
     }
     return result;
+}
+
+/* ========================================================================== */
+/*                 Private Function Implementations                           */
+/* ========================================================================== */
+
+void APP_LIN_TARGET_INT_Handler(void)
+{
+    Lin_Hal_InterruptHandler(&SYSCFG_HAL_LinTarget_Instance);
+}
+
+void APP_LIN_CONTROLLER_INT_Handler(void)
+{
+    Lin_Hal_InterruptHandler(&SYSCFG_HAL_LinController_Instance);
+}
+
+void Lin_Hal_TargetHeaderReceivedCallback(Lin_Hal_InstanceType* instancePtr, Lin_Hal_TransferParamsType* paramsPtr,
+                                          void* userArgsPtr)
+{
+    (void)userArgsPtr;
+    if (instancePtr == &SYSCFG_HAL_LinTarget_Instance)
+    {
+        paramsPtr->DataLenBytes       = APP_LIN_PAYLOAD_LENGTH_BYTES;
+        paramsPtr->ContinueProcessing = TRUE;
+        if (paramsPtr->FrameId == APP_LIN_WRITE_FRAME_ID)
+        {
+            paramsPtr->EnableTransmit = FALSE;
+            paramsPtr->DataBufferPtr  = App_Lin_Context.TargetRx;
+        }
+        else if (paramsPtr->FrameId == APP_LIN_READ_FRAME_ID)
+        {
+            paramsPtr->EnableTransmit = TRUE;
+            paramsPtr->DataBufferPtr  = App_Lin_Context.TargetTx;
+        }
+        else
+        {
+            /* Reject frames outside this example's two-entry schedule. */
+            paramsPtr->ContinueProcessing = FALSE;
+        }
+    }
+}
+
+static void App_Lin_RecordCompletion(Lin_Hal_InstanceType* instancePtr, const Lin_Hal_TransactionStatusType* statusPtr)
+{
+    if (instancePtr == &SYSCFG_HAL_LinTarget_Instance)
+    {
+        App_Lin_Context.ErrorMask  |= statusPtr->ErrorCodeMask;
+        App_Lin_Context.TargetDone  = statusPtr->IsTransferComplete;
+    }
+    else if (instancePtr == &SYSCFG_HAL_LinController_Instance)
+    {
+        App_Lin_Context.ErrorMask      |= statusPtr->ErrorCodeMask;
+        App_Lin_Context.ControllerDone  = statusPtr->IsTransferComplete;
+    }
+    else
+    {
+        /* Ignore completions from instances this example does not own. */
+    }
+}
+
+void Lin_Hal_TxCompleteCallback(Lin_Hal_InstanceType* instancePtr, Lin_Hal_TransactionStatusType* statusPtr,
+                                void* userArgsPtr)
+{
+    (void)userArgsPtr;
+    App_Lin_RecordCompletion(instancePtr, statusPtr);
+}
+
+void Lin_Hal_RxCompleteCallback(Lin_Hal_InstanceType* instancePtr, Lin_Hal_TransactionStatusType* statusPtr,
+                                void* userArgsPtr)
+{
+    (void)userArgsPtr;
+    App_Lin_RecordCompletion(instancePtr, statusPtr);
+}
+
+void Lin_Hal_ErrorCallback(Lin_Hal_InstanceType* instancePtr, uint32 errorCodeMask, void* userArgsPtr)
+{
+    (void)userArgsPtr;
+    if ((instancePtr == &SYSCFG_HAL_LinController_Instance) || (instancePtr == &SYSCFG_HAL_LinTarget_Instance))
+    {
+        App_Lin_Context.ErrorMask |= errorCodeMask;
+    }
+}
+
+static sint32 App_Lin_Transfer(boolean transmit)
+{
+    Lin_Hal_TransferParamsType params;
+    sint32                     status        = Lin_Hal_TransferParamsSetDefault(&params);
+    const uint32               timeoutCycles = (ARCH_CPU_CFG_FREQ_HZ / 1000U) * APP_LIN_TIMEOUT_MS;
+    uint32                     startCycles;
+
+    App_Lin_Context.ControllerDone = FALSE;
+    App_Lin_Context.TargetDone     = FALSE;
+    App_Lin_Context.ErrorMask      = 0U;
+    if (status == LIN_HAL_ERROR_NONE)
+    {
+        params.EnableTransmit     = transmit;
+        params.DataLenBytes       = APP_LIN_PAYLOAD_LENGTH_BYTES;
+        params.FrameId            = (transmit == TRUE) ? APP_LIN_WRITE_FRAME_ID : APP_LIN_READ_FRAME_ID;
+        params.DataBufferPtr      = (transmit == TRUE) ? App_Lin_Context.ControllerTx : App_Lin_Context.ControllerRx;
+        params.ContinueProcessing = FALSE;
+        status                    = Lin_Hal_ControllerTransferInterrupt(&SYSCFG_HAL_LinController_Instance, &params);
+    }
+    startCycles = Arch_Counter_Read32();
+    while ((status == LIN_HAL_ERROR_NONE) && (App_Lin_Context.ErrorMask == 0U) &&
+           ((App_Lin_Context.ControllerDone == FALSE) || (App_Lin_Context.TargetDone == FALSE)))
+    {
+        if (Arch_Counter_CalcDiff32(startCycles, Arch_Counter_Read32()) >= timeoutCycles)
+        {
+            status = APP_LIN_API_FAILURE;
+        }
+    }
+    if (App_Lin_Context.ErrorMask != 0U)
+    {
+        status = APP_LIN_API_FAILURE;
+    }
+    return status;
 }

@@ -49,8 +49,11 @@ extern "C" {
 /*                 Public Definitions and Macros                              */
 /* ========================================================================== */
 
-/* CPU frequency in Hz (M33 core runs at 250 MHz) */
-#define ARCH_CPU_CFG_FREQ_HZ (250000000U)
+#define ARCH_CPU_CFG_FREQ_HZ (Arch_CpuCfg_FreqHz)
+
+#if !defined(__ASSEMBLER__) && !defined(__IAR_SYSTEMS_ASM__)
+extern const unsigned int Arch_CpuCfg_FreqHz;
+#endif
 
 /* ========================================================================== */
 /*                 Public Typedefs                                            */

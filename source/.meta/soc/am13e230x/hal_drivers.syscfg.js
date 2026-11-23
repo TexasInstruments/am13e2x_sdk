@@ -1,7 +1,8 @@
 const modulesList = [
     "/hal_drivers/uart",
     "/hal_drivers/i2c",
-    "/hal_drivers/lin"
+    "/hal_drivers/lin",
+    "/hal_drivers/spi",
 ]
 
 const templates = [

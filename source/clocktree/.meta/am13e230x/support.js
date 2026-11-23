@@ -4,12 +4,12 @@ var device = system.deviceData.device
 
 var AM13E230x_bc =
         [
-            { instName: "EXCLKSRC", pinName: "SYSPLLCLK0", name: "EXCLKSRC_to_SYSPLLCLK0" },
-            { instName: "EXCLKSRC", pinName: "SYSPLLCLK1", name: "EXCLKSRC_to_SYSPLLCLK1" },
-            { instName: "EXCLKSRC", pinName: "MCLKDIV4", name: "EXCLKSRC_to_MCLKDIV4" },
-            { instName: "EXCLKSRC", pinName: "HFCLK", name: "EXCLKSRC_to_HFCLK" },
-            { instName: "EXCLKSRC", pinName: "SYSOSC", name: "EXCLKSRC_to_SYSOSCCLK" },
-            { instName: "EXCLKSRC", pinName: "LFCLK", name: "EXCLKSRC_to_LFCLK" },
+            { instName: "EXCLKSRC", pinName: "SYSPLLCLK0", name: "SYSPLLCLK0_to_EXCLKSRC" },
+            { instName: "EXCLKSRC", pinName: "SYSPLLCLK1", name: "SYSPLLCLK1_to_EXCLKSRC" },
+            { instName: "EXCLKSRC", pinName: "MCLKDIV4", name: "MCLKDIV4_to_EXCLKSRC" },
+            { instName: "EXCLKSRC", pinName: "HFCLK", name: "HFCLK_to_EXCLKSRC" },
+            { instName: "EXCLKSRC", pinName: "SYSOSC", name: "SYSOSCCLK_to_EXCLKSRC" },
+            { instName: "EXCLKSRC", pinName: "LFCLK", name: "LFCLK_to_EXCLKSRC" },
         ]
 
 exports =

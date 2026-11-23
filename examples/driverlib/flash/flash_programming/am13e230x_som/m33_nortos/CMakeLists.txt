@@ -17,6 +17,7 @@ ti_sdk_add_syscfg_file(${TARGET} ${CMAKE_CURRENT_SOURCE_DIR}/example.syscfg)
 target_link_libraries(${TARGET} PRIVATE arch_${TI_SDK_CONFIG})
 target_link_libraries(${TARGET} PRIVATE cmsis_core)
 target_link_libraries(${TARGET} PRIVATE driverlib_${TI_SDK_CONFIG})
+target_link_libraries(${TARGET} PRIVATE flashapi_${TI_SDK_CONFIG})
 target_link_libraries(${TARGET} PRIVATE utils_nortos_${TI_SDK_CONFIG})
 target_link_libraries(${TARGET} PRIVATE ${TI_SDK_DEVICE})
 

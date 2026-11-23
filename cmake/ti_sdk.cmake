@@ -27,6 +27,7 @@ list(APPEND
      ${CMAKE_SOURCE_DIR}/source/driverlib
      ${CMAKE_SOURCE_DIR}/source/hal
      ${CMAKE_SOURCE_DIR}/source/kernel/freertos
+     ${CMAKE_SOURCE_DIR}/source/sdl
      ${CMAKE_SOURCE_DIR}/source/utils
      ${CMAKE_SOURCE_DIR}/ti_sdk_config/${TI_SDK_DEVICE})
 
@@ -87,15 +88,18 @@ function(ti_sdk_show_config)
     ti_sdk_show_variable(TI_SDK_INCLUDE_DCL)
     ti_sdk_show_variable(TI_SDK_INCLUDE_DRIVERLIB)
     ti_sdk_show_variable(TI_SDK_INCLUDE_EEPROM_EMULATION)
+    ti_sdk_show_variable(TI_SDK_INCLUDE_FLASHAPI)
     ti_sdk_show_variable(TI_SDK_INCLUDE_FREERTOS)
+    ti_sdk_show_variable(TI_SDK_INCLUDE_HAL)
     ti_sdk_show_variable(TI_SDK_INCLUDE_LWIP)
     ti_sdk_show_variable(TI_SDK_INCLUDE_LWIP_IF_CPSW)
-    ti_sdk_show_variable(TI_SDK_INCLUDE_HAL)
     ti_sdk_show_variable(TI_SDK_INCLUDE_MATHLIB_FASTRTS)
     ti_sdk_show_variable(TI_SDK_INCLUDE_MCAL)
     ti_sdk_show_variable(TI_SDK_INCLUDE_MCUBOOT)
     ti_sdk_show_variable(TI_SDK_INCLUDE_REALTIMELIB)
+    ti_sdk_show_variable(TI_SDK_INCLUDE_SDL)
     ti_sdk_show_variable(TI_SDK_INCLUDE_SOLUTION_MOTOR_CONTROL)
+    ti_sdk_show_variable(TI_SDK_INCLUDE_SOLUTION_ETHERCAT)
     ti_sdk_show_variable(TI_SDK_INCLUDE_TEMPLATES)
     ti_sdk_show_variable(TI_SDK_INCLUDE_TEST_IN_PACKAGE)
     message(STATUS "")

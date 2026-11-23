@@ -35,8 +35,7 @@
  * @defgroup DL_FLASHCTL_AM13E230X  Driverlib FLASHCTL API
  * @ingroup DL_AM13E230X
  *
- *  \note Recommend users to use \ref DL_FLASH_AM13E230X
- *        instead of this API
+ *  \note Recommend users to use the FLASHAPI library instead of this API
  *
  *  The Flash Controller Driver Library allows full configuration of
  *  the AM13E230X Non-Volatile memory system.
@@ -1016,8 +1015,8 @@ __STATIC_INLINE uint32_t DL_FlashCTL_getFlashSectorNumberInBank(NVMNW_Regs *flas
  *
  *  @return     Status of the semaphore acquisition
  *
- *  @retval     0x0U  Semaphore acquired successfully (DL_FLASH_SUCCESS)
- *  @retval     0xCU  Semaphore acquisition failed (DL_FLASH_SEM_ACQ_FAIL)
+ *  @retval     0x0U  Semaphore acquired successfully (FLASHAPI_SUCCESS)
+ *  @retval     0xCU  Semaphore acquisition failed (FLASHAPI_SEM_ACQ_FAIL)
  */
 __STATIC_INLINE uint32_t DL_FlashCTL_acquireFlashSemaphore(void)
 {
@@ -1048,8 +1047,8 @@ __STATIC_INLINE uint32_t DL_FlashCTL_acquireFlashSemaphore(void)
  *
  *  @return     Status of the semaphore release
  *
- *  @retval     0x0U  Semaphore released successfully (DL_FLASH_SUCCESS)
- *  @retval     0xDU  Semaphore release failed (DL_FLASH_SEM_REL_FAIL)
+ *  @retval     0x0U  Semaphore released successfully (FLASHAPI_SUCCESS)
+ *  @retval     0xDU  Semaphore release failed (FLASHAPI_SEM_REL_FAIL)
  */
 __STATIC_INLINE uint32_t DL_FlashCTL_releaseFlashSemaphore(void)
 {

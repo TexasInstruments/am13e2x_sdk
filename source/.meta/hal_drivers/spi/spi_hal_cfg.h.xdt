@@ -1,0 +1,112 @@
+%%{
+let common    = system.getScript("/common");
+let spiPinmux = system.getScript("/hal_drivers/spi/spi_pinmux");
+let instances = args[0].$instances;
+let content   = args[1];
+
+function getHwRegsPtr(inst)
+{
+    let hwRegsPtr = "NULL_PTR";
+    try
+    {
+        let peripheralName = inst.peripheral.$solution.peripheralName;
+        hwRegsPtr = peripheralName + "_INST_PTR";
+    }
+    catch (e)
+    {
+        /* peripheral not assigned yet, fall back to NULL_PTR */
+    }
+    return hwRegsPtr;
+}
+
+function getHalHDefine(inst)
+{
+    let defines = `
+/**
+ * Defines for ${inst.$name}
+ */
+/* Hardware register pointer for SPI instance */
+#define SYSCFG_HAL_${inst.$name}_HWREGPTR    ${getHwRegsPtr(inst)}
+/* SPI mode setting */
+#define SYSCFG_HAL_${inst.$name}_MODE        ${inst.Mode}
+/* Disable Tx, only applicable in peripheral mode */
+#define SYSCFG_HAL_${inst.$name}_RXONLY      ${(inst.Mode === "SPI_HAL_MODE_PERIPHERAL" && inst.RxOnly) ? "TRUE" : "FALSE"}
+/* Data width setting */
+#define SYSCFG_HAL_${inst.$name}_DATAWIDTH   ${inst.DataWidth}
+/* Frame format setting */
+#define SYSCFG_HAL_${inst.$name}_FRAMEFMT    ${inst.FrameFormat}
+/* Bit order setting */
+#define SYSCFG_HAL_${inst.$name}_BITORDER    ${inst.BitOrder}
+/* Parity setting */
+#define SYSCFG_HAL_${inst.$name}_PARITY      ${inst.Parity}
+/* Bit rate in bits per second */
+#define SYSCFG_HAL_${inst.$name}_BITRATE_HZ  ${inst.BitRateHz}U
+/* Input clock frequency in Hz (after clock divider) */
+#define SYSCFG_HAL_${inst.$name}_ICLK_HZ     ${inst.spiClkSourceFreq}U`;
+    if (inst.spiClkDiv !== undefined)
+    {
+        defines += `
+/* Clock divider ratio */
+#define SYSCFG_HAL_${inst.$name}_DIVRATIO    ${inst.spiClkDiv}`;
+    }
+    if (inst.RxDmaChannel !== undefined && inst.RxDmaChannel !== "None")
+    {
+        defines += `
+/* RX DMA instance identifier */
+#define SYSCFG_HAL_${inst.$name}_RXDMAINST   ${common.getDmaInstanceName(inst.RxDmaChannel)}
+/* RX DMA channel number */
+#define SYSCFG_HAL_${inst.$name}_RXDMACHN    ${common.getDmaChannelNum(inst.RxDmaChannel)}U`;
+    }
+    if (inst.TxDmaChannel !== undefined && inst.TxDmaChannel !== "None")
+    {
+        defines += `
+/* TX DMA instance identifier */
+#define SYSCFG_HAL_${inst.$name}_TXDMAINST   ${common.getDmaInstanceName(inst.TxDmaChannel)}
+/* TX DMA channel number */
+#define SYSCFG_HAL_${inst.$name}_TXDMACHN    ${common.getDmaChannelNum(inst.TxDmaChannel)}U`;
+    }
+    if (!inst.FrameFormat.includes("3WIRE"))
+    {
+        defines += `
+/* Chip-select in use */
+#define SYSCFG_HAL_${inst.$name}_CS0_USED    TRUE`;
+    }
+
+    defines += `
+/* Pinmux defines */
+${common.getHalPinmuxDefines(spiPinmux.getPinmuxPins(inst))}`;
+
+    return defines;
+}
+
+if (instances.length == 0) return;
+
+switch(content) {
+    case "HalStdInclude":
+        break;
+    case "HalHSdkInclude":
+        print("Spi_Hal.h\n");
+        break;
+    case "HalHDefine":
+        for (const inst of instances) {
+            print(getHalHDefine(inst));
+        }
+        break;
+    case "HalHTypedef":
+        break;
+    case "HalHVarDecl":
+        for (let i in instances) {
+            let inst = instances[i];
+            print(`extern Spi_Hal_InstanceType SYSCFG_HAL_${inst.$name}_Instance;\n`);
+        }
+        break;
+    case "HalHPubFxnDecl":
+        for (let i in instances) {
+            let inst = instances[i];
+            print(`sint32 SYSCFG_HAL_${inst.$name}_Init(void);\n`);
+        }
+        break;
+    default:
+        break;
+}
+%%}

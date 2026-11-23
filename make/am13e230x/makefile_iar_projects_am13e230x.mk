@@ -75,6 +75,7 @@ include examples/driverlib/ecap/ecap_apwm_generation/am13e230x_lp/m33_nortos/iar
 include examples/driverlib/ecap/ecap_apwm_generation/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/ecap/ecap_capture_pwm/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/ecap/ecap_capture_pwm/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/driverlib/epi/epi_sdram_read_write/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/eqep/eqep_frequency_measurement/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/eqep/eqep_frequency_measurement/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/driverlib/eqep/eqep_position_speed/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
@@ -185,6 +186,10 @@ include examples/kernel/freertos/task_switch/am13e230x_lp/m33_freertos/iar_arm/m
 include examples/kernel/freertos/task_switch/am13e230x_som/m33_freertos/iar_arm/makefile_iar_project.mk
 include examples/mathlib/fastrts/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/mathlib/fastrts/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/sdl/sdl_integrated/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/sdl/sdl_integrated/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/sdl/sdl_static_register_check/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
+include examples/sdl/sdl_static_register_check/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/security/mcuboot_boot_manager/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/security/mcuboot_boot_manager/am13e230x_som/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/security/mcuboot_fw_update/am13e230x_lp/m33_nortos/iar_arm/makefile_iar_project.mk

@@ -1,3 +1,7 @@
+if("${TI_SDK_CGT}" STREQUAL "keil_arm_clang")
+    return()
+endif()
+
 set(TI_SDK_CONFIG ti_sdk_cfg_default)
 
 set(TARGET ex_1sh_hall_sen_foc_drv8329a_lp)

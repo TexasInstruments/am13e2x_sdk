@@ -1,0 +1,154 @@
+
+/*
+ * Copyright (c) 2026, Texas Instruments Incorporated
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ *
+ * *  Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ * *  Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * *  Neither the name of Texas Instruments Incorporated nor the names of
+ *    its contributors may be used to endorse or promote products derived
+ *    from this software without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+ * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+ * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+ * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#include "Uart_Sdl.h"
+
+/* ========================================================================== */
+/*                 Private Definitions and Macros                             */
+/* ========================================================================== */
+
+/**
+ * \brief Maximum UART FIFO size
+ */
+#define UART_SDL_FIFO_MAX_SIZE (16U)
+
+/* ========================================================================== */
+/*                 Private Typedefs                                           */
+/* ========================================================================== */
+
+/* ========================================================================== */
+/*                 Private Function Prototype                                 */
+/* ========================================================================== */
+
+/* ========================================================================== */
+/*                 Private Variable Declaration                               */
+/* ========================================================================== */
+
+/* ========================================================================== */
+/*                 Public Functions                                           */
+/* ========================================================================== */
+
+Common_Sdl_StatusType Uart_Sdl_ExecuteLoopback(const Uart_Sdl_LoopbackCfgType *cfgPtr)
+{
+    Common_Sdl_StatusType retVal = SDL_STATUS_FAIL;
+
+    /* Validate input parameters */
+    if (cfgPtr != NULL_PTR)
+    {
+        uint32 txCount = 0U;
+        uint32 rxCount = 0U;
+        uint32 index;
+        bool   testResult = true;
+
+        uint8 txData[UART_SDL_FIFO_MAX_SIZE] = {0x03U, 0xFFU, 0x55U, 0xAAU, 0x0FU, 0xF0U, 0x33U, 0xCCU,
+                                                0x01U, 0x80U, 0x7FU, 0xFEU, 0x12U, 0x34U, 0x56U, 0x78U};
+
+        uint8 rxData[UART_SDL_FIFO_MAX_SIZE];
+
+        /* Initialize RX buffer */
+        for (index = 0U; index < UART_SDL_FIFO_MAX_SIZE; index++)
+        {
+            rxData[index] = 0U;
+        }
+
+        /* Interrupts are disabled since polling mode is used */
+        DL_UART_disableInterrupt(cfgPtr->base, 0xFFFFFFFF);
+
+        /* Enable loopback mode */
+        DL_UART_enableLoopbackMode(cfgPtr->base);
+
+        /* Transmit data through UART TX FIFO */
+        while ((txCount < UART_SDL_FIFO_MAX_SIZE) && (DL_UART_isTXFIFOFull(cfgPtr->base) == false))
+        {
+            DL_UART_transmitData(cfgPtr->base, txData[txCount]);
+            txCount++;
+        }
+
+        /* Receive data from UART RX FIFO */
+        while (rxCount < UART_SDL_FIFO_MAX_SIZE)
+        {
+            uint32 timeout = 10000;
+            bool   isDone  = false;
+
+            while (!isDone)
+            {
+                isDone = DL_UART_receiveDataCheck(cfgPtr->base, &rxData[rxCount]);
+                timeout--;
+                if (timeout == 0)
+                {
+                    break;
+                }
+            }
+            if (timeout == 0)
+            {
+                /* unable to read data due to timeout */
+                break;
+            }
+            rxCount++;
+        }
+
+        /* Disable loopback mode */
+        DL_UART_disableLoopbackMode(cfgPtr->base);
+
+        /* Compare transmitted and received data */
+        for (index = 0U; index < UART_SDL_FIFO_MAX_SIZE; index++)
+        {
+            if (txData[index] != rxData[index])
+            {
+                testResult = false;
+                break;
+            }
+        }
+
+        /* Drain any RX bytes, if any */
+        DL_UART_drainRXFIFO(cfgPtr->base, rxData, UART_SDL_FIFO_MAX_SIZE);
+
+        if (testResult == true)
+        {
+            retVal = SDL_STATUS_PASS;
+        }
+    }
+    return retVal;
+}
+
+/* ========================================================================== */
+/*                 Private Functions                                          */
+/* ========================================================================== */
+
+/* ========================================================================== */
+/*                 Private Callback Handlers                                  */
+/* ========================================================================== */
+
+/* ========================================================================== */
+/*                 Test/Debug/Other Sections                                  */
+/* ========================================================================== */

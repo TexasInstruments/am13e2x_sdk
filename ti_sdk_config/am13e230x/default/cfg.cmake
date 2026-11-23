@@ -1,4 +1,5 @@
 target_sources(${TARGET} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/device_support/src/device_init.c ${CMAKE_CURRENT_LIST_DIR}/device_support/src/device_init_${TI_SDK_CPU}.c)
+target_sources(${TARGET} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/arch_cfg/${TI_SDK_CPU}/arch_cpu_cfg.c)
 
 target_include_directories(${TARGET} PUBLIC ${CMAKE_CURRENT_LIST_DIR}/arch_cfg)
 target_include_directories(${TARGET} PUBLIC ${CMAKE_CURRENT_LIST_DIR}/arch_cfg/${TI_SDK_CPU})

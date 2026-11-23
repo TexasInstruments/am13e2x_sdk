@@ -37,8 +37,8 @@ extern "C" {
 #define FLASH_DEVICE_ID                   0U
 #define FLASH_ERASE_VALUE                 (0xFFFFFFFFU)
 #define FLASH_SECTOR_SIZE                                                                 \
-    (0x800U) /* This value should be same as the value of DL_FLASH_SECTOR_SIZE defined in \
-                source/driverlib/am13e230x/dl_flash.h */
+    (0x800U) /* This value should be same as the value of FLASHAPI_SECTOR_SIZE defined in \
+                source/libraries/flashapi/am13e230x/flashapi.h */
 
 struct flash_area
 {

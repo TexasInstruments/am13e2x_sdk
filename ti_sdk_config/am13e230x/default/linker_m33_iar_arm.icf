@@ -12,6 +12,10 @@ define symbol __ICFEDIT_region_FLASH_BANK0_start__ = 0x00000000;
 define symbol __ICFEDIT_region_FLASH_BANK0_end__   = 0x0003FFFF;
 define symbol __ICFEDIT_region_FLASH_BANK1_start__ = 0x00040000;
 define symbol __ICFEDIT_region_FLASH_BANK1_end__   = 0x0007FFFF;
+define symbol __ICFEDIT_region_EPI_SDRAM_CODE_start__ = 0x80000000;
+define symbol __ICFEDIT_region_EPI_SDRAM_CODE_end__   = 0x8000FFFF;  // 64 KB
+define symbol __ICFEDIT_region_EPI_SDRAM_DATA_start__ = 0x80020000;
+define symbol __ICFEDIT_region_EPI_SDRAM_DATA_end__   = 0x80020FFF;  // 4 KB
 
 
 // AM13E23018
@@ -32,7 +36,6 @@ define symbol __ICFEDIT_region_FLASH_BANK1_end__   = 0x0007FFFF;
 // define symbol __ICFEDIT_region_FLASH_BANK1_start__ = 0x00040000;
 // define symbol __ICFEDIT_region_FLASH_BANK1_end__   = 0x0004FFFF;
 
-
 /*-Sizes-*/
 define symbol __ICFEDIT_size_cstack__ = 0x1000;  /* 4KB stack */
 define symbol __ICFEDIT_size_heap__   = 0x1000;  /* 4KB heap */
@@ -48,10 +51,26 @@ define region FLASH_BANK1_region = mem:[from __ICFEDIT_region_FLASH_BANK1_start_
 define region FLASH_region = mem:[from __ICFEDIT_region_FLASH_BANK0_start__ to __ICFEDIT_region_FLASH_BANK0_end__] |
                              mem:[from __ICFEDIT_region_FLASH_BANK1_start__ to __ICFEDIT_region_FLASH_BANK1_end__];
 
+/* EPI-mapped SDRAM regions used by this example's .sdram_code / .sdram_data sections */
+define region EPI_SDRAM_CODE_region = mem:[from __ICFEDIT_region_EPI_SDRAM_CODE_start__ to __ICFEDIT_region_EPI_SDRAM_CODE_end__];
+define region EPI_SDRAM_DATA_region = mem:[from __ICFEDIT_region_EPI_SDRAM_DATA_start__ to __ICFEDIT_region_EPI_SDRAM_DATA_end__];
+
 /* Define blocks */
 define block CSTACK with alignment = 8, size = __ICFEDIT_size_cstack__ { };
 define block HEAP   with alignment = 8, size = __ICFEDIT_size_heap__   { };
 define block FLASH_CODE with alignment = 8 { readonly };
+
+initialize manually { section .sdram_code };
+place in EPI_SDRAM_CODE_region { section .sdram_code };
+place in FLASH_BANK0_region    { section .sdram_code_init };
+
+define image symbol sdram_code_loadstart = ADDR(.sdram_code_init);
+define image symbol sdram_code_loadsize  = SIZE(.sdram_code);
+define image symbol sdram_code_runstart  = ADDR(.sdram_code);
+define image symbol sdram_code_runsize   = SIZE(.sdram_code);
+
+do not initialize { section .sdram_data };
+place in EPI_SDRAM_DATA_region { section .sdram_data };
 
 /* Initialization */
 initialize by copy { readwrite };

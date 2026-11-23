@@ -120,14 +120,15 @@ void DL_ESCSS_initParamsSetDefault(DL_ESCSS_Config *config)
 void DL_ESCSS_init(ESCSS_Regs *escss, const DL_ESCSS_Config *config)
 {
     ASSERT(config != NULL);
-    ASSERT(config->waitStates <= DL_ESCSS_WAIT_STATES_MAX);
-    ASSERT(config->timeoutCount <= DL_ESCSS_TIMEOUT_COUNT_MAX);
-    ASSERT((uint32_t)config->latch0Source < DL_ESCSS_LATCH_SOURCE_TYPE_COUNT);
-    ASSERT((uint32_t)config->latch1Source < DL_ESCSS_LATCH_SOURCE_TYPE_COUNT);
-    ASSERT((config->interruptMask & ~DL_ESCSS_INTERRUPT_ALL) == 0U);
 
     if (config != NULL)
     {
+        ASSERT(config->waitStates <= DL_ESCSS_WAIT_STATES_MAX);
+        ASSERT(config->timeoutCount <= DL_ESCSS_TIMEOUT_COUNT_MAX);
+        ASSERT((uint32_t)config->latch0Source < DL_ESCSS_LATCH_SOURCE_TYPE_COUNT);
+        ASSERT((uint32_t)config->latch1Source < DL_ESCSS_LATCH_SOURCE_TYPE_COUNT);
+        ASSERT((config->interruptMask & ~DL_ESCSS_INTERRUPT_ALL) == 0U);
+
         uint32_t regVal;
 
         /*
@@ -226,15 +227,16 @@ void DL_ESCSS_ioConfigParamsSetDefault(DL_ESCSS_IOConfig *config)
 void DL_ESCSS_ioConfigInit(ESCSS_Regs *escss, const DL_ESCSS_IOConfig *config)
 {
     ASSERT(config != NULL);
-    ASSERT((uint32_t)config->phyPortCount < DL_ESCSS_PHY_PORT_COUNT_TYPE_COUNT);
-    ASSERT((uint32_t)config->eepromSize < DL_ESCSS_EEPROM_SIZE_TYPE_COUNT);
-    ASSERT(config->phyAddress <= DL_ESCSS_PHY_ADDRESS_MAX);
-    ASSERT(config->tx0ShiftConfig <= DL_ESCSS_TX0_SHIFT_CONFIG_MAX);
-    ASSERT(config->tx1ShiftConfig <= DL_ESCSS_TX1_SHIFT_CONFIG_MAX);
     ASSERT(!DL_ESCSS_isConfigRegistersLocked(escss));
 
     if (config != NULL)
     {
+        ASSERT((uint32_t)config->phyPortCount < DL_ESCSS_PHY_PORT_COUNT_TYPE_COUNT);
+        ASSERT((uint32_t)config->eepromSize < DL_ESCSS_EEPROM_SIZE_TYPE_COUNT);
+        ASSERT(config->phyAddress <= DL_ESCSS_PHY_ADDRESS_MAX);
+        ASSERT(config->tx0ShiftConfig <= DL_ESCSS_TX0_SHIFT_CONFIG_MAX);
+        ASSERT(config->tx1ShiftConfig <= DL_ESCSS_TX1_SHIFT_CONFIG_MAX);
+
         uint32_t                 regVal;
         ESCSS_CONFIG_Regs *const cfgRegs = DL_ESCSS_getConfigRegs(escss);
 

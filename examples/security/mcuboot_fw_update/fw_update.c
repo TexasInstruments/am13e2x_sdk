@@ -279,9 +279,9 @@ static sint32 FwUpdate_ProcessDataPacket(FwUpdate_InstanceType *instancePtr, con
             instancePtr->CurrentState = FW_UPDATE_STATE_DOWNLOADING;
             retVal                    = (sint32)FW_UPDATE_ERROR_NONE;
 
-            if (instancePtr->SectorBufferedBytesCount == DL_FLASH_SECTOR_SIZE)
+            if (instancePtr->SectorBufferedBytesCount == FLASHAPI_SECTOR_SIZE)
             {
-                retVal = FwUpdate_FlushSectorBuffer(instancePtr, DL_FLASH_SECTOR_SIZE);
+                retVal = FwUpdate_FlushSectorBuffer(instancePtr, FLASHAPI_SECTOR_SIZE);
                 if (retVal != (sint32)FW_UPDATE_ERROR_NONE)
                 {
                     instancePtr->CurrentState = FW_UPDATE_STATE_ERROR;
@@ -460,32 +460,32 @@ static sint32 FwUpdate_FlushSectorBuffer(FwUpdate_InstanceType *instancePtr, uin
 {
     sint32                      retVal      = -1;
     uint32                      flashStatus = 0U;
-    DL_FLASH_EraseProgramParams flashParams = {0};
+    FLASHAPI_EraseProgramParams flashParams = {0};
 
-    flashStatus = DL_Flash_eraseProgramParamsSetDefault(&flashParams);
-    if (flashStatus != DL_FLASH_SUCCESS)
+    flashStatus = FLASHAPI_eraseProgramParamsSetDefault(&flashParams);
+    if (flashStatus != FLASHAPI_SUCCESS)
     {
         retVal = FW_UPDATE_ERROR_DATA_WRITE_FAILED;
     }
     else
     {
-        flashStatus = DL_Flash_eraseSector(instancePtr->CurrentSectorAddressBytes, &flashParams);
-        if (flashStatus != DL_FLASH_SUCCESS)
+        flashStatus = FLASHAPI_eraseSector(instancePtr->CurrentSectorAddressBytes, &flashParams);
+        if (flashStatus != FLASHAPI_SUCCESS)
         {
             retVal = FW_UPDATE_ERROR_DATA_WRITE_FAILED;
         }
         else
         {
-            flashStatus = DL_Flash_program(instancePtr->CurrentSectorAddressBytes, instancePtr->SectorBufferBytes,
+            flashStatus = FLASHAPI_program(instancePtr->CurrentSectorAddressBytes, instancePtr->SectorBufferBytes,
                                            programLengthBytes, &flashParams);
-            if (flashStatus != DL_FLASH_SUCCESS)
+            if (flashStatus != FLASHAPI_SUCCESS)
             {
                 retVal = FW_UPDATE_ERROR_DATA_WRITE_FAILED;
             }
             else
             {
                 instancePtr->SectorBufferedBytesCount   = 0U;
-                instancePtr->CurrentSectorAddressBytes += DL_FLASH_SECTOR_SIZE;
+                instancePtr->CurrentSectorAddressBytes += FLASHAPI_SECTOR_SIZE;
                 retVal                                  = (sint32)FW_UPDATE_ERROR_NONE;
             }
         }

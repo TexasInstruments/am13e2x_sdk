@@ -32,8 +32,9 @@ Key features demonstrated:
 
 ## External Connections
 
-Currently the example uses SPGSS Level Internal loopback between unicomms
+This example uses the SPGSS inter-module internal loopback between unicomms, so no external
+wiring is required by default.
 
-    - UC0 is configured as the Target
-    - UC1 is configured as the Controller
-    - SPG0 provides the loopback connection between these instances
+If the unicomm instance used for the Controller or Target is changed, update the loopback
+macros in app_cfg.h to match. Alternatively, external loopback can
+be used instead by externally connecting the Controller and Target SPI pins.

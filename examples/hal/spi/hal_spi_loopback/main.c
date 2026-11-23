@@ -51,7 +51,7 @@
 #include "app_cfg.h"
 
 /* Syscfg includes */
-#include "ti_sdk_dl_config.h"
+#include "ti_sdk_sysconfig.h"
 
 /* ========================================================================== */
 /*                 Private Definitions and Macros                             */
@@ -66,21 +66,17 @@
 /*                 Private Variable Declarations                              */
 /* ========================================================================== */
 
-Spi_Hal_InstanceType App_Spi_ControllerHandle;
-Spi_Hal_InstanceType App_Spi_TargetHandle;
-volatile bool        App_Spi_TargetComplete;
-volatile sint32      App_Spi_TargetError;
-uint8_t              App_Spi_ControllerOutBuff[APP_BUFF_MAX_SIZE_BYTES];
-uint8_t              App_Spi_ControllerInBuff[APP_BUFF_MAX_SIZE_BYTES];
-uint8_t              App_Spi_TargetOutBuff[APP_BUFF_MAX_SIZE_BYTES];
-uint8_t              App_Spi_TargetInBuff[APP_BUFF_MAX_SIZE_BYTES];
+volatile bool   App_Spi_TargetComplete;
+volatile sint32 App_Spi_TargetError;
+uint8_t         App_Spi_ControllerOutBuff[APP_BUFF_MAX_SIZE_BYTES];
+uint8_t         App_Spi_ControllerInBuff[APP_BUFF_MAX_SIZE_BYTES];
+uint8_t         App_Spi_TargetOutBuff[APP_BUFF_MAX_SIZE_BYTES];
+uint8_t         App_Spi_TargetInBuff[APP_BUFF_MAX_SIZE_BYTES];
 
 /* ========================================================================== */
 /*                 Private Function Prototypes                                */
 /* ========================================================================== */
 
-static sint32 App_Spi_Init(Spi_Hal_InstanceType *controllerInstancePtr, Spi_Hal_InstanceType *targetInstancePtr);
-static sint32 App_Spi_DeInit(Spi_Hal_InstanceType *controllerInstancePtr, Spi_Hal_InstanceType *targetInstancePtr);
 static sint32 App_Spi_SendBuffer(Spi_Hal_InstanceType *instancePtr, uint16_t *outBufferPtr, uint16_t *inBufferPtr,
                                  uint16 sizeBytes);
 static sint32 App_Spi_ReceiveBufferStart(Spi_Hal_InstanceType *instancePtr, uint16_t *outBufferPtr,
@@ -94,14 +90,15 @@ static sint32 App_Spi_ReceiveBufferWait();
 int main(void)
 {
     sint32 apiStatus;
+    bool   overallPass = false;
 
     Device_Init();
-
-    /*Initialize SYSCTL and Flash*/
-
     SYSCFG_DL_init();
 
-    bool overallPass = false;
+    LOG_ASSERT(0U == SYSCFG_HAL_Init(), "SPI Init Fail");
+
+    /* Configure Loopback */
+    App_Spi_ExternalLoopbackInit();
 
     do
     {
@@ -110,14 +107,7 @@ int main(void)
             App_Spi_ControllerOutBuff[i] = (uint8_t)i;  // Test pattern
         }
 
-        apiStatus = App_Spi_Init(&App_Spi_ControllerHandle, &App_Spi_TargetHandle);
-        if (APP_API_STATUS_OK != apiStatus)
-        {
-            LOG("Failed to init\r\n");
-            break;
-        }
-
-        apiStatus = App_Spi_ReceiveBufferStart(&App_Spi_TargetHandle, (uint16_t *)App_Spi_TargetOutBuff,
+        apiStatus = App_Spi_ReceiveBufferStart(&SYSCFG_HAL_APP_SPI_TARGET_Instance, (uint16_t *)App_Spi_TargetOutBuff,
                                                (uint16_t *)App_Spi_TargetInBuff, APP_BUFF_MAX_SIZE_BYTES / 2);
         if (APP_API_STATUS_OK != apiStatus)
         {
@@ -125,7 +115,7 @@ int main(void)
             break;
         }
 
-        apiStatus = App_Spi_SendBuffer(&App_Spi_ControllerHandle, (uint16_t *)App_Spi_ControllerOutBuff,
+        apiStatus = App_Spi_SendBuffer(&SYSCFG_HAL_APP_SPI_CONTROLLER_Instance, (uint16_t *)App_Spi_ControllerOutBuff,
                                        (uint16_t *)App_Spi_ControllerInBuff, APP_BUFF_MAX_SIZE_BYTES / 2);
         if (APP_API_STATUS_OK != apiStatus)
         {
@@ -140,13 +130,6 @@ int main(void)
             break;
         }
 
-        apiStatus = App_Spi_DeInit(&App_Spi_ControllerHandle, &App_Spi_TargetHandle);
-        if (APP_API_STATUS_OK != apiStatus)
-        {
-            LOG("Failed deinit\r\n");
-            break;
-        }
-
         if (memcmp(App_Spi_ControllerOutBuff, App_Spi_TargetInBuff, APP_BUFF_MAX_SIZE_BYTES) != 0)
         {
             LOG("Data mismatch\r\n");
@@ -155,6 +138,9 @@ int main(void)
 
         overallPass = true;
     } while (0);
+
+    Spi_Hal_DeInit(&SYSCFG_HAL_APP_SPI_CONTROLLER_Instance);
+    Spi_Hal_DeInit(&SYSCFG_HAL_APP_SPI_TARGET_Instance);
 
     if (overallPass)
     {
@@ -171,70 +157,6 @@ int main(void)
 /* ========================================================================== */
 /*                 Private Function Implementations                           */
 /* ========================================================================== */
-
-static sint32 App_Spi_Init(Spi_Hal_InstanceType *controllerInstancePtr, Spi_Hal_InstanceType *targetInstancePtr)
-{
-    /*
-        controller will send data in polling mode
-        and target will receive the data in interrupt mode
-    */
-    sint32                 retVal;
-    sint32                 status;
-    Spi_Hal_InitParamsType controllerConfig;
-    Spi_Hal_InitParamsType targetConfig;
-
-    retVal = APP_API_STATUS_OK;
-    /* controller settings */
-    Spi_Hal_InitParamsSetDefault(&controllerConfig);
-    controllerConfig.HwRegsPtr = APP_SPI_CONTROLLER_INSTANCE;
-    controllerConfig.Mode      = SPI_HAL_MODE_CONTROLLER;
-
-    /* target settings */
-    Spi_Hal_InitParamsSetDefault(&targetConfig);
-    targetConfig.HwRegsPtr = APP_SPI_TARGET_INSTANCE;
-    targetConfig.Mode      = SPI_HAL_MODE_PERIPHERAL;
-
-    status = Spi_Hal_Init(controllerInstancePtr, &controllerConfig);
-    if (SPI_HAL_ERROR_NONE != status)
-    {
-        retVal = APP_API_STATUS_FAIL;
-    }
-    else
-    {
-        status = Spi_Hal_Init(targetInstancePtr, &targetConfig);
-        if (SPI_HAL_ERROR_NONE != status)
-        {
-            retVal = APP_API_STATUS_FAIL;
-        }
-        else
-        {
-            App_Spi_ExternalLoopbackInit();
-
-            Arch_Interrupt_Disable(APP_SPI_TARGET_IRQ);
-            Arch_Interrupt_Clear(APP_SPI_TARGET_IRQ);
-            Arch_Interrupt_Enable(APP_SPI_TARGET_IRQ);
-
-            retVal = APP_API_STATUS_OK;
-        }
-    }
-    return retVal;
-}
-
-static sint32 App_Spi_DeInit(Spi_Hal_InstanceType *controllerInstancePtr, Spi_Hal_InstanceType *targetInstancePtr)
-{
-    sint32 retVal;
-
-    Arch_Interrupt_Disable(APP_SPI_TARGET_IRQ);
-    Arch_Interrupt_Clear(APP_SPI_TARGET_IRQ);
-    App_Spi_ExternalLoopbackDeInit();
-
-    Spi_Hal_DeInit(controllerInstancePtr);
-    Spi_Hal_DeInit(targetInstancePtr);
-
-    retVal = APP_API_STATUS_OK;
-
-    return retVal;
-}
 
 static sint32 App_Spi_SendBuffer(Spi_Hal_InstanceType *instancePtr, uint16_t *outBufferPtr, uint16_t *inBufferPtr,
                                  uint16 sizeBytes)
@@ -323,16 +245,16 @@ static sint32 App_Spi_ReceiveBufferWait()
 /*                 Interrupt Handlers and Callbacks                           */
 /* ========================================================================== */
 
-void App_Spi_TargetIRQHandler(void)
+void APP_SPI_TARGET_INT_Handler(void)
 {
-    Spi_Hal_InterruptHandler(&App_Spi_TargetHandle);
+    Spi_Hal_InterruptHandler(&SYSCFG_HAL_APP_SPI_TARGET_Instance);
 }
 
 void Spi_Hal_TransferCompleteCallback(Spi_Hal_InstanceType *instancePtr, void *userArgsPtr)
 {
     (void)userArgsPtr;
 
-    if (instancePtr == &App_Spi_TargetHandle)
+    if (instancePtr == &SYSCFG_HAL_APP_SPI_TARGET_Instance)
     {
         App_Spi_TargetComplete = true;
         App_Spi_TargetError    = 0x0;
@@ -347,7 +269,7 @@ void Spi_Hal_ErrorCallback(Spi_Hal_InstanceType *instancePtr, uint32 errorCodeMa
 {
     (void)userArgsPtr;
 
-    if (instancePtr == &App_Spi_TargetHandle)
+    if (instancePtr == &SYSCFG_HAL_APP_SPI_TARGET_Instance)
     {
         App_Spi_TargetError = errorCodeMask;
     }

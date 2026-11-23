@@ -1448,6 +1448,19 @@ __STATIC_INLINE void DL_GPIO_resetPincmRegister(uint32_t pincmIndex)
     IOMUX->SECCFG.PINCM[pincmIndex] = 0;
 }
 
+/**
+ *  @brief Set pinmux configuration of given pinCM index
+ *
+ *  @param[in]  pincmIndex  The PINCM register index that maps to the target
+ *                          GPIO pin.
+ *  @param[in]  config      intended configuration
+ *
+ */
+__STATIC_INLINE void DL_GPIO_setPincmRegister(uint8_t pincmIndex, uint32_t config)
+{
+    IOMUX->SECCFG.PINCM[pincmIndex] = config;
+}
+
 #ifdef __cplusplus
 }
 #endif

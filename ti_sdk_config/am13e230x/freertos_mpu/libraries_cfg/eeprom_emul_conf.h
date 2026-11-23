@@ -37,7 +37,7 @@
 extern "C" {
 #endif
 
-#include "dl_flash.h"
+#include "flashapi.h"
 
 /* ========================================================================== */
 /*                 Public Definitions and Macros                              */
@@ -53,7 +53,7 @@ extern "C" {
 #define EE_FLASH_BASE_ADDRESS (NVMNW_BANK1_MAIN_ADDRESS)
 
 /* Flash sector size in bytes */
-#define EE_FLASH_PAGE_SIZE (DL_FLASH_SECTOR_SIZE)
+#define EE_FLASH_PAGE_SIZE (FLASHAPI_SECTOR_SIZE)
 
 /* First sector address used for EEPROM emulation */
 #define EE_START_PAGE_ADDRESS (0x0007E000U)

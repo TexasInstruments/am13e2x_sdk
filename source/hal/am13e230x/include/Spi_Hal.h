@@ -122,62 +122,94 @@ extern "C" {
 /*! @brief SPI Mode */
 typedef enum
 {
+    /** \brief Controller mode */
     SPI_HAL_MODE_CONTROLLER,
+    /** \brief Peripheral mode */
     SPI_HAL_MODE_PERIPHERAL
 } Spi_Hal_ModeType;
 
 /*! @brief SPI Data Size */
 typedef enum
 {
+    /** \brief 4-bit data width */
     SPI_HAL_DATA_WIDTH_4  = 4U,
+    /** \brief 5-bit data width */
     SPI_HAL_DATA_WIDTH_5  = 5U,
+    /** \brief 6-bit data width */
     SPI_HAL_DATA_WIDTH_6  = 6U,
+    /** \brief 7-bit data width */
     SPI_HAL_DATA_WIDTH_7  = 7U,
+    /** \brief 8-bit data width */
     SPI_HAL_DATA_WIDTH_8  = 8U,
+    /** \brief 9-bit data width */
     SPI_HAL_DATA_WIDTH_9  = 9U,
+    /** \brief 10-bit data width */
     SPI_HAL_DATA_WIDTH_10 = 10U,
+    /** \brief 11-bit data width */
     SPI_HAL_DATA_WIDTH_11 = 11U,
+    /** \brief 12-bit data width */
     SPI_HAL_DATA_WIDTH_12 = 12U,
+    /** \brief 13-bit data width */
     SPI_HAL_DATA_WIDTH_13 = 13U,
+    /** \brief 14-bit data width */
     SPI_HAL_DATA_WIDTH_14 = 14U,
+    /** \brief 15-bit data width */
     SPI_HAL_DATA_WIDTH_15 = 15U,
+    /** \brief 16-bit data width */
     SPI_HAL_DATA_WIDTH_16 = 16U
 } Spi_Hal_DataWidthType;
 
 /*! @brief SPI Frame Format */
 typedef enum
 {
-    SPI_HAL_FRAMEFORMAT_MOTO_3WIRE_POL0_PHA0,
-    SPI_HAL_FRAMEFORMAT_MOTO_3WIRE_POL0_PHA1,
-    SPI_HAL_FRAMEFORMAT_MOTO_3WIRE_POL1_PHA0,
-    SPI_HAL_FRAMEFORMAT_MOTO_3WIRE_POL1_PHA1,
+    /** \brief Motorola 4-wire frame format, clock polarity 0, clock phase 0 */
     SPI_HAL_FRAMEFORMAT_MOTO_4WIRE_POL0_PHA0,
+    /** \brief Motorola 4-wire frame format, clock polarity 0, clock phase 1 */
     SPI_HAL_FRAMEFORMAT_MOTO_4WIRE_POL0_PHA1,
+    /** \brief Motorola 4-wire frame format, clock polarity 1, clock phase 0 */
     SPI_HAL_FRAMEFORMAT_MOTO_4WIRE_POL1_PHA0,
+    /** \brief Motorola 4-wire frame format, clock polarity 1, clock phase 1 */
     SPI_HAL_FRAMEFORMAT_MOTO_4WIRE_POL1_PHA1,
+    /** \brief Motorola 3-wire (no CS pin) frame format, clock polarity 0, clock phase 0 */
+    SPI_HAL_FRAMEFORMAT_MOTO_3WIRE_POL0_PHA0,
+    /** \brief Motorola 3-wire (no CS pin) frame format, clock polarity 0, clock phase 1 */
+    SPI_HAL_FRAMEFORMAT_MOTO_3WIRE_POL0_PHA1,
+    /** \brief Motorola 3-wire (no CS pin) frame format, clock polarity 1, clock phase 0 */
+    SPI_HAL_FRAMEFORMAT_MOTO_3WIRE_POL1_PHA0,
+    /** \brief Motorola 3-wire (no CS pin) frame format, clock polarity 1, clock phase 1 */
+    SPI_HAL_FRAMEFORMAT_MOTO_3WIRE_POL1_PHA1,
+    /** \brief TI synchronous serial frame format */
     SPI_HAL_FRAMEFORMAT_TI
 } Spi_Hal_FrameFormatType;
 
 /*! @brief SPI Bit Order */
 typedef enum
 {
+    /** \brief MSB transferred first */
     SPI_HAL_BITORDER_MSB_FIRST,
+    /** \brief LSB transferred first */
     SPI_HAL_BITORDER_LSB_FIRST
 } Spi_Hal_BitOrderType;
 
 /*! @brief SPI Parity */
 typedef enum
 {
+    /** \brief No parity */
     SPI_HAL_PARITY_NONE,
+    /** \brief Odd parity */
     SPI_HAL_PARITY_ODD,
+    /** \brief Even parity */
     SPI_HAL_PARITY_EVEN
 } Spi_Hal_ParityType;
 
 /*! @brief SPI State */
 typedef enum
 {
+    /** \brief SPI instance has not been initialized/configured */
     SPI_HAL_STATE_UNCONFIGURED,
+    /** \brief SPI instance is initialized and ready for a transfer */
     SPI_HAL_STATE_READY,
+    /** \brief SPI instance has an ongoing transfer */
     SPI_HAL_STATE_TRANSFER,
 } Spi_Hal_StateType;
 

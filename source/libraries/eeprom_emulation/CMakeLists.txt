@@ -13,7 +13,7 @@ target_include_directories(${TARGET} PUBLIC core)
 target_include_directories(${TARGET} PRIVATE core/algo interface_crc interface_flash)
 
 if(${TI_SDK_INCLUDE_DRIVERLIB})
-    target_link_libraries(${TARGET} PUBLIC driverlib_${TI_SDK_CONFIG})
+    target_link_libraries(${TARGET} PUBLIC driverlib_${TI_SDK_CONFIG} flashapi_${TI_SDK_CONFIG})
 endif()
 
 ti_sdk_library_post_build_steps(${TARGET})

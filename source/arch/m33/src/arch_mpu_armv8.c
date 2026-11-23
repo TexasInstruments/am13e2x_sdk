@@ -192,7 +192,8 @@ static inline int32_t Arch_MpuArmv8_CheckRegionParamsM33(const Arch_MpuArmv8_Reg
         retVal = ARCH_MPU_ARMV8_ERROR_UNALIGNED_ADDRESS;
     }
     if ((regionPtr->SizeBytes == 0U) ||
-        ((regionPtr->SizeBytes % (1U << MPU_RBAR_BASE_Pos)) != 0U) ||        /* size multiple of 32 bytes */
+        /* size multiple of 32 bytes */
+        ((regionPtr->SizeBytes % (uint32_t)((uint32_t)1U << MPU_RBAR_BASE_Pos)) != 0U) ||
         (regionPtr->BaseAddr > (0xFFFFFFFFU - (regionPtr->SizeBytes - 1U)))) /* limit address overflow check */
     {
         retVal = ARCH_MPU_ARMV8_ERROR_INVALID_REGION_SIZE;

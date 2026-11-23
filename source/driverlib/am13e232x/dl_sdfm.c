@@ -248,19 +248,19 @@ void DL_SDFM_configCompEventLowFilter(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_N
         ASSERT(config->clkPrescale <= SDFM_SDCOMP1EVT1FLTCLKCTL_CLKPRESCALE_MASK);
         ASSERT(config->threshold > ((config->sampleWindow - 1U) / 2U));
 
-        uint32_t digFilOffset = ((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET) / sizeof(uint16_t);
-
+        volatile uint16_t *regPtr1 = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDCOMP1EVT2FLTCTL +
+                                                           ((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET));
+        volatile uint16_t *regPtr2 = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDCOMP1EVT2FLTCLKCTL +
+                                                           ((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET));
         /* Configure sample window & threshold. */
-        DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT2FLTCTL), digFilOffset,
-                                           (config->sampleWindow - 1U), SDFM_SDCOMP1EVT2FLTCTL_SAMPWIN_OFS,
-                                           SDFM_SDCOMP1EVT2FLTCTL_SAMPWIN_MASK);
-        DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT2FLTCTL), digFilOffset, config->threshold,
-                                           SDFM_SDCOMP1EVT2FLTCTL_THRESH_OFS, SDFM_SDCOMP1EVT2FLTCTL_THRESH_MASK);
+        DL_Common_reg16FldInsert(regPtr1, (config->sampleWindow - 1U), SDFM_SDCOMP1EVT2FLTCTL_SAMPWIN_OFS,
+                                 SDFM_SDCOMP1EVT2FLTCTL_SAMPWIN_MASK);
+        DL_Common_reg16FldInsert(regPtr1, config->threshold, SDFM_SDCOMP1EVT2FLTCTL_THRESH_OFS,
+                                 SDFM_SDCOMP1EVT2FLTCTL_THRESH_MASK);
 
         /* Configure clock pre-scale. */
-        DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT2FLTCLKCTL), digFilOffset, config->clkPrescale,
-                                           SDFM_SDCOMP1EVT2FLTCLKCTL_CLKPRESCALE_OFS,
-                                           SDFM_SDCOMP1EVT2FLTCLKCTL_CLKPRESCALE_MASK);
+        DL_Common_reg16FldInsert(regPtr2, config->clkPrescale, SDFM_SDCOMP1EVT2FLTCLKCTL_CLKPRESCALE_OFS,
+                                 SDFM_SDCOMP1EVT2FLTCLKCTL_CLKPRESCALE_MASK);
     }
 }
 
@@ -277,19 +277,19 @@ void DL_SDFM_configCompEventHighFilter(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_
         ASSERT(config->clkPrescale <= SDFM_SDCOMP1EVT1FLTCLKCTL_CLKPRESCALE_MASK);
         ASSERT(config->threshold > ((config->sampleWindow - 1U) / 2U));
 
-        uint32_t digFilOffset = ((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET) / sizeof(uint16_t);
-
+        volatile uint16_t *regPtr1 = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDCOMP1EVT1FLTCTL +
+                                                           ((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET));
+        volatile uint16_t *regPtr2 = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDCOMP1EVT1FLTCLKCTL +
+                                                           ((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET));
         /* Configure sample window & threshold. */
-        DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT1FLTCTL), digFilOffset,
-                                           (config->sampleWindow - 1U), SDFM_SDCOMP1EVT1FLTCTL_SAMPWIN_OFS,
-                                           SDFM_SDCOMP1EVT1FLTCTL_SAMPWIN_MASK);
-        DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT1FLTCTL), digFilOffset, config->threshold,
-                                           SDFM_SDCOMP1EVT1FLTCTL_THRESH_OFS, SDFM_SDCOMP1EVT1FLTCTL_THRESH_MASK);
+        DL_Common_reg16FldInsert(regPtr1, (config->sampleWindow - 1U), SDFM_SDCOMP1EVT1FLTCTL_SAMPWIN_OFS,
+                                 SDFM_SDCOMP1EVT1FLTCTL_SAMPWIN_MASK);
+        DL_Common_reg16FldInsert(regPtr1, config->threshold, SDFM_SDCOMP1EVT1FLTCTL_THRESH_OFS,
+                                 SDFM_SDCOMP1EVT1FLTCTL_THRESH_MASK);
 
         /* Configure clock pre-scale. */
-        DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT1FLTCLKCTL), digFilOffset, config->clkPrescale,
-                                           SDFM_SDCOMP1EVT1FLTCLKCTL_CLKPRESCALE_OFS,
-                                           SDFM_SDCOMP1EVT1FLTCLKCTL_CLKPRESCALE_MASK);
+        DL_Common_reg16FldInsert(regPtr2, config->clkPrescale, SDFM_SDCOMP1EVT1FLTCLKCTL_CLKPRESCALE_OFS,
+                                 SDFM_SDCOMP1EVT1FLTCLKCTL_CLKPRESCALE_MASK);
     }
 }
 

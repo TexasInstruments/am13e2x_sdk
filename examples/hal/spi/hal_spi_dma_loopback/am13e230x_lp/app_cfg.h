@@ -38,17 +38,6 @@
 /* ========================================================================== */
 /*                 Common App Definitions                                    */
 /* ========================================================================== */
-
-#define APP_SPI_DMA_CONTROLLER_INSTANCE (UC1_INST_PTR)
-#define APP_SPI_DMA_CONTROLLER_IRQn     (UC1_INT_IRQn)
-#define APP_SPI_DMA_TARGET_INSTANCE     (UC0_INST_PTR)
-#define APP_SPI_DMA_TARGET_IRQn         (UC0_INT_IRQn)
-
-#define APP_SPI_DMA_DMA_INSTANCE   (DMA0)
-#define APP_SPI_DMA_TX_DMA_CHANNEL (0U)
-#define APP_SPI_DMA_RX_DMA_CHANNEL (1U)
-#define APP_SPI_DMA_DMA_IRQn       (DMA0_INT_IRQn)
-
 #define APP_SPI_DMA_SPGSS_BASE            (SPG0)
 #define APP_SPI_DMA_SPGSS_LPBK_CONTROLLER (DL_SPGSS_LPBK0_CONTROLLER_UC1_)
 #define APP_SPI_DMA_SPGSS_LPBK_TARGET     (DL_SPGSS_LPBK0_TARGET_UC0_)

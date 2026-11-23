@@ -1,0 +1,102 @@
+%%{
+let common    = system.getScript("/common");
+let soc       = system.getScript('/soc/' + common.getSocName() + '/hal_drivers');
+let spiPinmux = system.getScript("/hal_drivers/spi/spi_pinmux");
+let instances = args[0].$instances;
+let content   = args[1];
+
+function getInitFunction(inst)
+{
+    var fnx = `SYSCONFIG_WEAK sint32 SYSCFG_HAL_${inst.$name}_Init(void)
+{
+    sint32                 retVal;
+    Spi_Hal_InitParamsType initParams;
+
+    /* Set default parameters */
+    (void)Spi_Hal_InitParamsSetDefault(&initParams);
+
+    /* Configure SPI parameters from board-specific config */
+    initParams.HwRegsPtr         = SYSCFG_HAL_${inst.$name}_HWREGPTR;
+    initParams.Mode              = SYSCFG_HAL_${inst.$name}_MODE;
+    initParams.RxOnly            = SYSCFG_HAL_${inst.$name}_RXONLY;
+    initParams.DataWidth         = SYSCFG_HAL_${inst.$name}_DATAWIDTH;
+    initParams.FrameFormat       = SYSCFG_HAL_${inst.$name}_FRAMEFMT;
+    initParams.BitOrder          = SYSCFG_HAL_${inst.$name}_BITORDER;
+    initParams.Parity            = SYSCFG_HAL_${inst.$name}_PARITY;
+    initParams.BitRateHz         = SYSCFG_HAL_${inst.$name}_BITRATE_HZ;
+    initParams.InputClockFreqHz  = SYSCFG_HAL_${inst.$name}_ICLK_HZ;`;
+    if (inst.spiClkDiv !== undefined)
+    {
+        fnx += `
+    initParams.ClockDivideRatio  = SYSCFG_HAL_${inst.$name}_DIVRATIO;`;
+    }
+    if (inst.RxDmaChannel !== undefined && inst.RxDmaChannel !== "None")
+    {
+        fnx += `
+    initParams.RxDmaInstance     = SYSCFG_HAL_${inst.$name}_RXDMAINST;
+    initParams.RxDmaChannel      = SYSCFG_HAL_${inst.$name}_RXDMACHN;`;
+    }
+    if (inst.TxDmaChannel !== undefined && inst.TxDmaChannel !== "None")
+    {
+        fnx += `
+    initParams.TxDmaInstance     = SYSCFG_HAL_${inst.$name}_TXDMAINST;
+    initParams.TxDmaChannel      = SYSCFG_HAL_${inst.$name}_TXDMACHN;`;
+    }
+    fnx += `
+
+    /* Initialize SPI HAL instance */
+    retVal = Spi_Hal_Init(&SYSCFG_HAL_${inst.$name}_Instance, &initParams);
+
+    return retVal;
+}
+    `;
+    return fnx;
+}
+
+if (instances.length == 0)
+    return;
+
+switch (content)
+{
+case "HalCPrvMacro":
+    break;
+case "HalCPrvTypedef":
+    break;
+case "HalCPrvFnxProto":
+    break;
+case "HalCVarDecl":
+    for (let i in instances)
+    {
+        let inst = instances[i];
+        print(`Spi_Hal_InstanceType SYSCFG_HAL_${inst.$name}_Instance;\n`);
+    }
+    break;
+case "HalCPinmuxConfig":
+    for (let i in instances)
+    {
+        let inst = instances[i];
+        print(common.getHalPinmuxCode(inst, spiPinmux.getPinmuxPins(inst)));
+    }
+    break;
+case "HalCInitFxnCall":
+    for (let i in instances)
+    {
+        let inst = instances[i];
+        print(`SYSCFG_HAL_${inst.$name}_Init();\n`);
+    }
+    break;
+case "HalCPubFxnDef":
+    for (let i in instances)
+    {
+        let inst = instances[i];
+        print('\n');
+        print(getInitFunction(inst));
+    }
+    break;
+case "HalCPrivFxnDef":
+    break;
+case "HalCPrivCallback":
+    break;
+}
+
+%%}

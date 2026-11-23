@@ -84,13 +84,22 @@
         </stack>
     </stacks>
 
+    <customBuildTools>
+        <customBuildTool atRoot="true" name="SysConfig"> <!-- Custom build tool for entire project-->
+            <fileExtensions>.syscfg</fileExtensions>
+            <command>$TI_AM13E230X_SYSCONFIG_CLI_CMD$ -o $PROJ_DIR$ -s "$TI_AM13E230X_SDK_INSTALL_DIR$/.metadata/product.json" --compiler iar $FILE_PATH$</command>
+            <output>
+                <path>SysConfig_Generated_Files.ipcf</path>
+            </output>
+            <hasPrio>true</hasPrio> <!-- true: run this tool before all other tools-->
+        </customBuildTool>
+    </customBuildTools>
 
     <files>
         <path copyTo="$PROJ_DIR$/main.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/hal/lin/hal_lin_loopback_polling/main.c</path>
-        <path copyTo="$PROJ_DIR$/am13e230x_lp/app_cfg.h">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/hal/lin/hal_lin_loopback_polling/am13e230x_lp/app_cfg.h</path>
-        <path copyTo="$PROJ_DIR$/am13e230x_lp/app_cfg.c">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/hal/lin/hal_lin_loopback_polling/am13e230x_lp/app_cfg.c</path>
 
 
+        <path copyTo="$PROJ_DIR$/example.syscfg">$TI_AM13E230X_SDK_INSTALL_DIR$/examples/hal/lin/hal_lin_loopback_polling/am13e230x_lp/m33_nortos/example.syscfg</path>
 
         <path copyTo="$PROJ_DIR$/linker_m33_iar_arm.icf">$TI_AM13E230X_SDK_INSTALL_DIR$/ti_sdk_config/am13e230x/default/linker_m33_iar_arm.icf</path>
     </files>

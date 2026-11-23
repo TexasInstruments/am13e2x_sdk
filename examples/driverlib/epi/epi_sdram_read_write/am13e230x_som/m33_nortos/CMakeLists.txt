@@ -1,7 +1,4 @@
-if("${TI_SDK_CGT}" STREQUAL "iar_arm")
-    return()
-endif()
-if("${TI_SDK_CGT}" STREQUAL "gcc_arm")
+if("${TI_SDK_CGT}" STREQUAL "keil_arm_clang")
     return()
 endif()
 

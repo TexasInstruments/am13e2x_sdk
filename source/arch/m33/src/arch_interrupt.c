@@ -49,7 +49,7 @@
  * Set to a mid-level priority based on number of priority bits implemented.
  * Lower numerical value means higher priority.
  * Application can change the priority of each interrupt using `Arch_Interrupt_SetPriority()`. */
-#define ARCH_INTERRUPT_M33_PRIORITY_DEFAULT (1U << (__NVIC_PRIO_BITS - 1U))
+#define ARCH_INTERRUPT_M33_PRIORITY_DEFAULT (uint32_t)((uint32_t)1U << (__NVIC_PRIO_BITS - 1U))
 
 /* Total no. of interrupts */
 #define ARCH_INTERRUPT_M33_NUM_INTERRUPTS \

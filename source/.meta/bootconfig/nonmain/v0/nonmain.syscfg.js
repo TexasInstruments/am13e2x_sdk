@@ -1107,9 +1107,7 @@ function validate(inst, validation) {
     /* XTAL frequency validation for Launchpad and controlSOM */
     if (inst.syspllSource === "BC_CFG_PLL_SOURCE_XTAL_20MHZ") {
         validation.logWarning(
-            "The Launchpad and ControlSOM comes with a 25MHz HFXT crystal. While 20MHz " +
-            "operation is supported by ROM, it does not match the hardware configuration " +
-            "of the Launchpad/ControlSOM. Please ensure this selection matches your hardware setup.",
+            "Please ensure this selection matches your hardware setup.",
             inst, "syspllSource"
         );
     }

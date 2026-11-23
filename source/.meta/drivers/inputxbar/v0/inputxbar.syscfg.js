@@ -153,6 +153,12 @@ let config = [
         }
     },
     {
+        name        : "rawInput",
+        displayName : "Enable Raw Input",
+        longDescription : 'When enabled, raw input signal from selected pad is used. \nWhen disabled, input signal processed through GPIO module is selected.\nNote : This selection must be common for all XBARs for a specific GPIO.',
+        default     : false
+    },
+    {
         name        : "inputxbarLock",
         displayName : "Input Lock",
         longDescription : 'When enabled, writes to the input source mux register for this channel are ignored. This is a hardware write-protect that cannot be cleared without a device reset.',
@@ -171,6 +177,23 @@ function onValidate(inst, validation)
     if(duplicatesResult.duplicates.includes(inst.inputxbarInput)) {
         validation.logError(
             "This instance is already in use!", inst, "inputxbarInput");
+    }
+
+    let isGpioSource = inst.inputxbarGpio.startsWith("GPIO");
+
+    if(inst.rawInput && !isGpioSource) {
+        validation.logError(
+            "Raw input can only be enabled when the input source is a GPIO", inst, "rawInput");
+    }
+
+    if(isGpioSource) {
+        let rawInputMismatch = inst.$module.$instances.some(x =>
+            x !== inst && x.inputxbarGpio === inst.inputxbarGpio && x.rawInput !== inst.rawInput);
+
+        if(rawInputMismatch) {
+            validation.logError(
+                "Raw input must be the same for all XBARs using this GPIO", inst, "rawInput");
+        }
     }
 
     validation.logInfo(connectedPeripherals.get(inst.inputxbarInput), inst, "inputxbarInput");

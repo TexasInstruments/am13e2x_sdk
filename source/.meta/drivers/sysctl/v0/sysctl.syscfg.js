@@ -72,13 +72,13 @@ let configClockProfile1 = {
 };
 
 let configClockProfile2 = {
-    name             : "CONFIG_CLOCK_PROFILE_XTAL_250", /* 250MHz MCLK, SYSPLL referenced from 25MHz XTAL */
+    name             : "CONFIG_CLOCK_PROFILE_XTAL_250", /* 250MHz MCLK, SYSPLL referenced from 20MHz XTAL */
     useHFCLK         : true,
     HFCLKSource      : "XTAL",
-    HFCLK_Freq_input : 25000000,
+    HFCLK_Freq_input : 20000000,
     SYSPLLSource     : "DL_SYSCTL_SYSPLL_REF_HFCLK",
     SYSPLL_Pdiv      : "DL_SYSCTL_SYSPLL_PDIV_1",
-    SYSPLL_Qdiv      : 20,
+    SYSPLL_Qdiv      : 25,
     SYSPLL_CLK0Div   : "DL_SYSCTL_SYSPLL_RDIVCLK0_DIV2",
     SYSPLL_CLK1Div   : "DL_SYSCTL_SYSPLL_RDIVCLK1_DIV2",
     HSCLKSource      : "DL_SYSCTL_HSCLK_SOURCE_SYSPLL",
@@ -115,13 +115,13 @@ let configClockProfile4 = {
 };
 
 let configClockProfile5 = {
-    name             : "CONFIG_CLOCK_PROFILE_XTAL_200", /* 200MHz MCLK, SYSPLL referenced from 25MHz XTAL */
+    name             : "CONFIG_CLOCK_PROFILE_XTAL_200", /* 200MHz MCLK, SYSPLL referenced from 20MHz XTAL */
     useHFCLK         : true,
     HFCLKSource      : "XTAL",
-    HFCLK_Freq_input : 25000000,
+    HFCLK_Freq_input : 20000000,
     SYSPLLSource     : "DL_SYSCTL_SYSPLL_REF_HFCLK",
     SYSPLL_Pdiv      : "DL_SYSCTL_SYSPLL_PDIV_1",
-    SYSPLL_Qdiv      : 16,
+    SYSPLL_Qdiv      : 20,
     SYSPLL_CLK0Div   : "DL_SYSCTL_SYSPLL_RDIVCLK0_DIV2",
     SYSPLL_CLK1Div   : "DL_SYSCTL_SYSPLL_RDIVCLK1_DIV2",
     HSCLKSource      : "DL_SYSCTL_HSCLK_SOURCE_SYSPLL",
@@ -178,6 +178,19 @@ function validate(inst, validation) {
     if(inst.SYSPLL_InputCLKFreqRange == "DL_SYSCTL_SYSPLL_INPUT_FREQ_OUT_OF_RANGE")
     {
         validation.logError("PLL Input Frequency is out of range", inst, 'SYSPLL_InputCLK_Freq')
+    }
+    if(inst.useHFCLK)
+    {
+        if(inst.HFCLKSource == "XTAL")
+        {
+            let minFreq = 10000000
+            let maxFreq = 20000000
+
+            if((inst.HFCLK_Freq_input < minFreq) || (inst.HFCLK_Freq_input > maxFreq))
+                validation.logWarning("Recommended range is " + minFreq + " - " + maxFreq, inst, "HFCLK_Freq_input")
+        }
+
+        validation.logInfo("Please ensure this selection matches the hardware setup", inst, "HFCLK_Freq_input")
     }
 }
 
@@ -506,7 +519,7 @@ function getHFCLKConfig() {
             name        : "useHFCLK",
             displayName : "Enable HFCLK",
             hidden      : false,
-            default     : true,
+            default     : false,
             onChange    : onChangeSetCustomClockProfile,
         },
         {
@@ -1404,10 +1417,10 @@ The Quick Clock Profile Options are:
     * SYSPLL PDIV /8, QDIV x125, SYSPLLCLK0/SYSPLLCLK1 divided by 2 (fVCO = 500MHz)
     * HSCLK sourced from SYSPLL, MCLK sourced from HSCLK
     * Resulting MCLK = 250MHz
-* **250MHz MCLK using 25Mhz XTAL**:
-    * HFCLK enabled, sourced from an external XTAL (default 25MHz)
+* **250MHz MCLK using 20Mhz XTAL**:
+    * HFCLK enabled, sourced from an external XTAL (default 20MHz)
     * SYSPLL referenced from HFCLK
-    * SYSPLL PDIV /1, QDIV x20, SYSPLLCLK0/SYSPLLCLK1 divided by 2 (fVCO = 500MHz)
+    * SYSPLL PDIV /1, QDIV x25, SYSPLLCLK0/SYSPLLCLK1 divided by 2 (fVCO = 500MHz)
     * HSCLK sourced from SYSPLL, MCLK sourced from HSCLK
     * Resulting MCLK = 250MHz
 * **250MHz MCLK using 25Mhz Oscillator (XTAL Single-ended mode)**:
@@ -1421,10 +1434,10 @@ The Quick Clock Profile Options are:
     * SYSPLL PDIV /8, QDIV x100, SYSPLLCLK0/SYSPLLCLK1 divided by 2 (fVCO = 400MHz)
     * HSCLK sourced from SYSPLL, MCLK sourced from HSCLK
     * Resulting MCLK = 200MHz
-* **200MHz MCLK using 25Mhz XTAL**:
-    * HFCLK enabled, sourced from an external XTAL (default 25MHz)
+* **200MHz MCLK using 20Mhz XTAL**:
+    * HFCLK enabled, sourced from an external XTAL (default 20MHz)
     * SYSPLL referenced from HFCLK
-    * SYSPLL PDIV /1, QDIV x16, SYSPLLCLK0/SYSPLLCLK1 divided by 2 (fVCO = 400MHz)
+    * SYSPLL PDIV /1, QDIV x20, SYSPLLCLK0/SYSPLLCLK1 divided by 2 (fVCO = 400MHz)
     * HSCLK sourced from SYSPLL, MCLK sourced from HSCLK
     * Resulting MCLK = 200MHz
 * **200MHz MCLK using 25Mhz Oscillator (XTAL Single-ended mode)**:
@@ -1439,10 +1452,10 @@ The Quick Clock Profile Options are:
                         default     : "CUSTOM",
                         options     : [
                             {name: "CONFIG_CLOCK_PROFILE_SYSOSC_250", displayName: "250MHz MCLK using SYSOSC"},
-                            {name: "CONFIG_CLOCK_PROFILE_XTAL_250", displayName: "250MHz MCLK using 25Mhz XTAL"},
+                            {name: "CONFIG_CLOCK_PROFILE_XTAL_250", displayName: "250MHz MCLK using 20Mhz XTAL"},
                             {name: "CONFIG_CLOCK_PROFILE_XTAL_SE_250", displayName: "250MHz MCLK using 25Mhz Oscillator (XTAL_SE)"},
                             {name: "CONFIG_CLOCK_PROFILE_SYSOSC_200", displayName: "200MHz MCLK using SYSOSC"},
-                            {name: "CONFIG_CLOCK_PROFILE_XTAL_200", displayName: "200MHz MCLK using 25Mhz XTAL"},
+                            {name: "CONFIG_CLOCK_PROFILE_XTAL_200", displayName: "200MHz MCLK using 20Mhz XTAL"},
                             {name: "CONFIG_CLOCK_PROFILE_XTAL_SE_200", displayName: "200MHz MCLK using 25Mhz Oscillator (XTAL_SE)"},
                             {name: "CUSTOM", displayName: "Custom"},
                         ],

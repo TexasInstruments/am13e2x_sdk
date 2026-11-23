@@ -1,5 +1,6 @@
 
 
+
 /**
  * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
  * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
@@ -11,14 +12,32 @@
 /**
  * Import the modules used in this configuration.
  */
-const sysctl = scripting.addModule("/drivers/sysctl");
+const sysctl = scripting.addModule("/drivers/sysctl", {}, false);
+const spi    = scripting.addModule("/hal_drivers/spi", {}, false);
+const spi1   = spi.addInstance();
+const spi2   = spi.addInstance();
 
 /**
  * Write custom configuration values to the imported modules.
  */
+spi1.$name               = "APP_SPI_CONTROLLER";
+spi1.peripheral.$assign  = "UC1";
+spi1.FrameFormat         = "SPI_HAL_FRAMEFORMAT_TI";
+spi1.DataWidth           = "SPI_HAL_DATA_WIDTH_16";
+spi1.sclkPinConfig.$name = "drivers_gpio_v0_gpioPinConfig0";
+spi1.mosiPinConfig.$name = "drivers_gpio_v0_gpioPinConfig1";
+spi1.misoPinConfig.$name = "drivers_gpio_v0_gpioPinConfig2";
+spi1.cs0PinConfig.$name  = "drivers_gpio_v0_gpioPinConfig3";
 
-/**
- * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
- * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
- * re-solve from scratch.
- */
+spi2.$name               = "APP_SPI_TARGET";
+spi2.peripheral.$assign  = "UC0";
+spi2.FrameFormat         = "SPI_HAL_FRAMEFORMAT_TI";
+spi2.Mode                = "SPI_HAL_MODE_PERIPHERAL";
+spi2.DataWidth           = "SPI_HAL_DATA_WIDTH_16";
+spi2.registerInterrupt   = true;
+spi2.sclkPinConfig.$name = "drivers_gpio_v0_gpioPinConfig4";
+spi2.mosiPinConfig.$name = "drivers_gpio_v0_gpioPinConfig5";
+spi2.misoPinConfig.$name = "drivers_gpio_v0_gpioPinConfig6";
+spi2.cs0PinConfig.$name  = "drivers_gpio_v0_gpioPinConfig7";
+
+

@@ -45,6 +45,8 @@ MEMORY
     RAM_C           : ORIGIN = 0x00C18000 , LENGTH = 0x8000     /* RAM Optimized for code execution. SRAM3 is mapped to C-BUS by default. */
     FLASH_BANK0     : ORIGIN = 0x00000000 , LENGTH = 0x40000
     FLASH_BANK1     : ORIGIN = 0x00040000 , LENGTH = 0x40000
+    EPI_SDRAM_CODE  : ORIGIN = 0x80000000 , LENGTH = 0x10000  /* EPI-mapped SDRAM code execution region (64 KB) */
+    EPI_SDRAM_DATA  : ORIGIN = 0x80020000 , LENGTH = 0x1000   /* EPI-mapped SDRAM uninitialized data region (4 KB) */
 
     /* AM13E23018 */
     /* RAM_S       : ORIGIN = 0x20000000 , LENGTH = 0x18000 */   /* RAM Optimized for data access */
@@ -117,6 +119,39 @@ SECTIONS
        . = ALIGN(0x8);
        __ramfunct_end__ = .;
     } > REGION_TEXT_RAM AT> REGION_TEXT
+
+    /*
+     * .sdram_code — code that runs from EPI-mapped SDRAM.
+     * LOAD address is in Flash (copied by memcpy in main after SDRAM init).
+     * RUN  address is in EPI_SDRAM_CODE .
+     * Linker symbols used by memcpy() in main.c:
+     *   sdram_code_loadstart : Flash address of section bytes
+     *   sdram_code_loadsize  : Size in bytes
+     *   sdram_code_runstart  : SDRAM run address
+     *   sdram_code_runsize   : Size at run time
+     */
+    .sdram_code : ALIGN(0x8) {
+        sdram_code_runstart = .;
+        KEEP (*(.sdram_code))
+        *(.sdram_code.*)
+        . = ALIGN(0x8);
+    } > EPI_SDRAM_CODE AT> FLASH_BANK0
+
+    sdram_code_loadstart = LOADADDR (.sdram_code);
+    sdram_code_loadsize  = SIZEOF (.sdram_code);
+    sdram_code_runsize   = SIZEOF (.sdram_code);
+
+    /*
+     * .sdram_data — uninitialized buffer in SDRAM .
+     * NOLOAD type means any global variables in this region
+     * are not initialized by the C run-time and application needs
+     * to initialize in code before using these globals
+     */
+    .sdram_data (NOLOAD) : ALIGN(0x8) {
+        *(.sdram_data)
+        *(.sdram_data.*)
+    } > EPI_SDRAM_DATA
+
 
     .rodata : {
         *(.rodata)

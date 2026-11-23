@@ -1,1 +1,4 @@
+add_subdirectory(motor_control/ufoc_lp_bxl/3sh_sen_less_foc_drv8323rh/am13e232x_lp/m33_nortos)
+# add_subdirectory(networking/ethercat/examples/cia402_solution/am13e232x_lp/m33_nortos) add_subdirectory(networking/ethercat/examples/cia402_solution_freertos/am13e232x_lp/m33_freertos)
+# add_subdirectory(networking/ethercat/examples/dc_echoback_solution/am13e232x_lp/m33_nortos) add_subdirectory(networking/ethercat/examples/echoback_solution/am13e232x_lp/m33_nortos)
 add_subdirectory(networking/ethercat/examples/pdi_test/am13e232x_lp/m33_nortos)

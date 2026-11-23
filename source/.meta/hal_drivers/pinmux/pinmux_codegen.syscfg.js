@@ -4,6 +4,13 @@
  * requirements, request GPIO pin-config submodules, and build SysConfig pinmuxRequirements(). */
 let pinmuxWrapper = system.getScript("/hal_drivers/pinmux/pinmux_wrapper");
 
+/* Resolve a pin spec's direction, which may be a fixed string or a function of the instance
+ * (e.g. SPI pins flip direction based on Controller vs Peripheral mode). */
+function getPinDirection(inst, spec)
+{
+    return (typeof spec.direction === "function") ? spec.direction(inst) : spec.direction;
+}
+
 /* Resolve one pin spec into the flat descriptor consumed by HAL codegen (pin.solution, pin.config, ...). */
 function getPinmuxPin(inst, spec)
 {
@@ -13,7 +20,7 @@ function getPinmuxPin(inst, spec)
         solution: solution,
         instanceName: inst.$name,
         pinName: spec.pinName,
-        direction: spec.direction,
+        direction: getPinDirection(inst, spec),
         peripheralType: spec.peripheralType || "Digital",
         openDrain: spec.openDrain || false,
         /* The GPIO pin-config submodule instance created by pushPinConfigInstances() below. */
@@ -49,7 +56,7 @@ function pushPinConfigInstances(inst, components, interfaceNames, pinSpecs)
         }
         pushFn(inst, components,
             spec.condition === undefined || spec.condition(inst), spec.resourceName, spec.pinName,
-            spec.pinDisplayName, spec.direction);
+            spec.pinDisplayName, getPinDirection(inst, spec));
     }
 }
 

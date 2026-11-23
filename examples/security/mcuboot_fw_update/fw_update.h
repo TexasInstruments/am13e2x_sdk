@@ -36,8 +36,8 @@
 /* Std_Types.h provides uint8, uint16, uint32, sint32, boolean, NULL_PTR, etc. */
 #include "Std_Types.h"
 
-/* DL_FLASH_SECTOR_SIZE - sector buffer is sized to exactly one flash sector */
-#include <dl_flash.h>
+/* FLASHAPI_SECTOR_SIZE - sector buffer is sized to exactly one flash sector */
+#include <flashapi.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -188,7 +188,7 @@ typedef struct __attribute__((packed))
                                                                       to match the wire SequenceNumber field, so
                                                                       images needing more than 255 DATA packets
                                                                       are supported */
-    uint8              SectorBufferBytes[DL_FLASH_SECTOR_SIZE]; /**< Accumulates DATA payloads;
+    uint8              SectorBufferBytes[FLASHAPI_SECTOR_SIZE]; /**< Accumulates DATA payloads;
                                                       flushed to flash one sector at a time */
     uint32             SectorBufferedBytesCount;                /**< Valid bytes currently held in SectorBufferBytes */
     uint32             CurrentSectorAddressBytes;               /**< Flash address SectorBufferBytes flushes to next */
@@ -204,7 +204,7 @@ typedef struct __attribute__((packed))
  * \param[out] instancePtr              Pointer to instance structure
  * \param[in]  targetFlashAddressBytes  Flash address where the new image will
  *                                      be written. Must be non-zero and
- *                                      aligned to DL_FLASH_SECTOR_SIZE.
+ *                                      aligned to FLASHAPI_SECTOR_SIZE.
  *
  * \return 0 on success, else error code on failure
  *

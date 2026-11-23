@@ -109,6 +109,11 @@ include examples/hal/uart/hal_uart_loopback/am13e232x_lp/m33_nortos/ti_arm_clang
 include examples/kernel/freertos/task_switch/am13e232x_lp/m33_freertos/ti_arm_clang/makefile_ccs_project.mk
 include examples/mathlib/fastrts/am13e232x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/security/security_empty/am13e232x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
+include solutions/motor_control/ufoc_lp_bxl/3sh_sen_less_foc_drv8323rh/am13e232x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
+# include solutions/networking/ethercat/examples/cia402_solution/am13e232x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
+# include solutions/networking/ethercat/examples/cia402_solution_freertos/am13e232x_lp/m33_freertos/ti_arm_clang/makefile_ccs_project.mk
+# include solutions/networking/ethercat/examples/dc_echoback_solution/am13e232x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
+# include solutions/networking/ethercat/examples/echoback_solution/am13e232x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include solutions/networking/ethercat/examples/pdi_test/am13e232x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 
 export: ## am13e232x: export all CCS projects

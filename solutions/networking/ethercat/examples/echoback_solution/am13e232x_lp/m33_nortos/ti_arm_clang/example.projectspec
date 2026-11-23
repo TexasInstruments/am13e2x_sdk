@@ -1,0 +1,115 @@
+<projectSpec>
+  <project
+        name="echoback_solution_am13e232x_lp_m33_nortos_ti_arm_clang"
+        device="AM13E232N9"
+        deviceCore="CORTEX_M33"
+        cgtVersion="5.1.1.LTS"
+        toolChain="TICLANG"
+        products="sysconfig;AM13E2X-SDK"
+        connection="TIXDS110_Connection.xml"
+        endianness="little"
+        outputFormat="ELF"
+        outputType="executable"
+        enableSysConfigTool="true"
+        compilerBuildOptions="
+            -mcpu=cortex-m33+cdecp0
+            -mthumb
+            -mfpu=fpv5-sp-d16
+            -mfloat-abi=hard
+            -g
+            -Wall
+            -Wextra
+            -Wtautological-unsigned-zero-compare
+            -Werror
+            -Werror-implicit-function-declaration
+            -Wno-unused-function
+            -Wno-unused-parameter
+            -Wno-parentheses-equality
+            -Wno-alloc-size
+            -Wno-missing-field-initializers
+            -Wno-tautological-pointer-compare
+            -I${COM_TI_AM13E232X_SDK_INSTALL_DIR}/source/compiler/m33_ti_arm_clang
+            -I${COM_TI_AM13E232X_SDK_INSTALL_DIR}/source/device/am13e232x/include
+            -I${COM_TI_AM13E232X_SDK_INSTALL_DIR}/source/device/am13e232x/include/hw
+            -I${COM_TI_AM13E232X_SDK_INSTALL_DIR}/ti_sdk_config/am13e232x/default/device_support/include
+            -I${COM_TI_AM13E232X_SDK_INSTALL_DIR}/source/arch/include
+            -I${COM_TI_AM13E232X_SDK_INSTALL_DIR}/source/arch/m33/include
+            -I${COM_TI_AM13E232X_SDK_INSTALL_DIR}/ti_sdk_config/am13e232x/default/arch_cfg
+            -I${COM_TI_AM13E232X_SDK_INSTALL_DIR}/ti_sdk_config/am13e232x/default/arch_cfg/m33
+            -I${COM_TI_AM13E232X_SDK_INSTALL_DIR}/source/cmsis/Core/Include
+            -I${COM_TI_AM13E232X_SDK_INSTALL_DIR}/source/driverlib/am13e232x
+            -I${COM_TI_AM13E232X_SDK_INSTALL_DIR}/source/utils/log/include
+            -I${COM_TI_AM13E232X_SDK_INSTALL_DIR}/ti_sdk_config/am13e232x/default/utils_cfg
+            -I${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src
+            -I${PROJECT_LOC}/am13e232x_lp/m33_nortos
+            -I${PROJECT_LOC}/am13e232x_lp
+            -I${PROJECT_LOC}/
+            -DETHERCAT_STACK
+        "
+        linkerBuildOptions="
+            -Wl,--diag_suppress=10063
+            -Wl,--rom_model
+            -Wl,--reread_libs
+            -Wl,--warn_sections
+            -Wl,--diag_error=10247
+            -i${COM_TI_AM13E232X_SDK_INSTALL_DIR}/build/am13e232x/lib/${ConfigName}
+            -i${COM_TI_AM13E232X_SDK_INSTALL_DIR}
+            -llibti_sdk_cfg_default_m33_ti_arm_clang.a
+            -llibarch_ti_sdk_cfg_default_m33_ti_arm_clang.a
+            -llibdriverlib_ti_sdk_cfg_default_m33_ti_arm_clang.a
+            -llibutils_nortos_ti_sdk_cfg_default_m33_ti_arm_clang.a
+            -llibam13e232x_m33_ti_arm_clang.a
+        "
+        >
+    <configuration name="Debug"
+        compilerBuildOptions="
+            -D_DEBUG
+        "
+        linkerBuildOptions="
+        "
+    />
+    <configuration name="Release"
+        compilerBuildOptions="
+            -O3
+            -ffast-math
+            -finline-functions
+        "
+        linkerBuildOptions="
+        "
+    />
+
+    <file path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/ti_sdk_config/am13e232x/default/linker_m33_ti_arm_clang.cmd"/>
+
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/ethercat_hooks.c" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/ethercat_hooks.h" targetDirectory="."/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/am13e232x_echoback.c" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/am13e232x_echoback.h" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/am13e232x_echobackobjects.h" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/am13e232x_hw.c" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/am13e232x_hw.h" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/am13e232x_system.c" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/am13e232x_system.h" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/applInterface.h" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/coeappl.c" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/coeappl.h" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/ecat_def.h" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/ecatappl.c" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/ecatappl.h" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/ecatcoe.c" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/ecatcoe.h" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/ecatslv.c" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/ecatslv.h" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/esc.h" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/mailbox.c" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/mailbox.h" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/objdef.c" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/objdef.h" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/sdoserv.c" targetDirectory="stack/Src"/>
+    <file action="copy" path="${COM_TI_AM13E232X_SDK_INSTALL_DIR}/solutions/networking/ethercat/examples/echoback_solution/stack/Src/sdoserv.h" targetDirectory="stack/Src"/>
+
+
+
+    <file action="copy" path="../ethercat_echoback.syscfg" openOnCreation="false" excludeFromBuild="false"/>
+
+  </project>
+</projectSpec>
