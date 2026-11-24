@@ -467,6 +467,24 @@ the new SDK. To revert to 200 MHz, see
 This change, coupled with default clock update to 250MHz, ensures that the default sample window
 aligns with 40ns as specified in Device Datasheet.</p></td>
 </tr>
+<tr class="row-even"><td><p>Flash</p></td>
+<td><p>Flash API reorganized to dedicated <code class="docutils literal notranslate"><span class="pre">flashapi</span></code> library</p></td>
+<td><p><strong>Major Change</strong> — High-level flash APIs moved to dedicated
+<code class="docutils literal notranslate"><span class="pre">flashapi</span></code> library. All API names, types, and macros renamed from
+<code class="docutils literal notranslate"><span class="pre">DL_FLASH_*</span></code> to <code class="docutils literal notranslate"><span class="pre">FLASHAPI_*</span></code>. Location: <code class="docutils literal notranslate"><span class="pre">source/driverlib/</span></code> →
+<code class="docutils literal notranslate"><span class="pre">source/libraries/flashapi/</span></code>. See [Flash Documentation]
+(…/…/driverlib/am13e2x/driverlib_flash.md). Key API changes:
+Include <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> → <code class="docutils literal notranslate"><span class="pre">flashapi.h</span></code>, Functions <code class="docutils literal notranslate"><span class="pre">DL_Flash_eraseBank()</span></code>
+→ <code class="docutils literal notranslate"><span class="pre">FLASHAPI_eraseBank()</span></code>, Types <code class="docutils literal notranslate"><span class="pre">DL_Flash_EraseProgramParams</span></code> →
+<code class="docutils literal notranslate"><span class="pre">FLASHAPI_EraseProgramParams</span></code>, Macros <code class="docutils literal notranslate"><span class="pre">DL_FLASH_SUCCESS</span></code> →
+<code class="docutils literal notranslate"><span class="pre">FLASHAPI_SUCCESS</span></code>. <strong>Breaking Change:</strong> All APIs require <code class="docutils literal notranslate"><span class="pre">paramsPtr</span></code>
+parameter of type <code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">FLASHAPI_EraseProgramParams</span> <span class="pre">*</span></code>.
+<strong>Migration:</strong> (1) Update include to <code class="docutils literal notranslate"><span class="pre">flashapi.h</span></code> (2) Declare
+<code class="docutils literal notranslate"><span class="pre">FLASHAPI_EraseProgramParams</span> <span class="pre">flashParams</span></code> (3) Initialize via
+<code class="docutils literal notranslate"><span class="pre">FLASHAPI_eraseProgramParamsSetDefault(&amp;flashParams)</span></code> (4) Call API
+with params pointer (5) Update error codes to <code class="docutils literal notranslate"><span class="pre">FLASHAPI_SUCCESS</span></code>.
+Low-level APIs (<code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code>, <code class="docutils literal notranslate"><span class="pre">dl_fri.h</span></code>) remain unchanged.</p></td>
+</tr>
 </tbody>
 </table>
 </section>

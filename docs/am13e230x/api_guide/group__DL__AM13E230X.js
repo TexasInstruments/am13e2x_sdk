@@ -11,7 +11,6 @@ var group__DL__AM13E230X =
     [ "Driverlib EPI API", "group__DL__EPI__AM13E230X.html", "group__DL__EPI__AM13E230X" ],
     [ "Driverlib EQEP API", "group__DL__EQEP__AM13E230X.html", "group__DL__EQEP__AM13E230X" ],
     [ "Driverlib FACTORYREGION API", "group__DL__FACTORYREGION__AM13E230X.html", "group__DL__FACTORYREGION__AM13E230X" ],
-    [ "Driverlib FLASH API", "group__DL__FLASH__AM13E230X.html", "group__DL__FLASH__AM13E230X" ],
     [ "Driverlib FLASHCTL API", "group__DL__FLASHCTL__AM13E230X.html", "group__DL__FLASHCTL__AM13E230X" ],
     [ "Driverlib FRI API", "group__DL__FRI__AM13E230X.html", "group__DL__FRI__AM13E230X" ],
     [ "Driverlib GPIO API", "group__DL__GPIO__AM13E230X.html", "group__DL__GPIO__AM13E230X" ],

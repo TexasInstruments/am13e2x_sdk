@@ -73,6 +73,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#download-and-install-keil">Download and Install Keil</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#install-llvm-llvm-objcopy">Install LLVM (llvm-objcopy)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id1">Install LLVM (<code class="docutils literal notranslate"><span class="pre">llvm-objcopy</span></code>)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#install-am13e232x-cmsis-pack">Install AM13E232X CMSIS-Pack</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#build-sdk-libraries">Build SDK Libraries</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#enabling-sysconfig-in-keil">Enabling SysConfig in Keil</a></li>
@@ -143,31 +144,35 @@
 </section>
 <section id="install-llvm-llvm-objcopy">
 <h2>Install LLVM (llvm-objcopy)<a class="headerlink" href="#install-llvm-llvm-objcopy" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">llvm-objcopy</span></code> is required to build the signed examples (signed ROM / MCUBOOT images) with Keil.
-The Arm Compiler’s <code class="docutils literal notranslate"><span class="pre">fromelf</span></code> cannot replace the signature header and trailer in the linked image,
-so the SDK uses <code class="docutils literal notranslate"><span class="pre">llvm-objcopy</span></code> for this step. It is not needed for unsigned builds.</p>
+</section>
+<section id="id1">
+<h2>Install LLVM (<code class="docutils literal notranslate"><span class="pre">llvm-objcopy</span></code>)<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">llvm-objcopy</span></code> is required to build the signed examples (signed ROM / MCUboot images) with Keil Studio.
+Arm Compiler’s <code class="docutils literal notranslate"><span class="pre">fromelf</span></code> utility cannot replace the signature header and trailer in the linked image,
+so the SDK uses <code class="docutils literal notranslate"><span class="pre">llvm-objcopy</span></code> during the post-build signing step. It is not needed for unsigned builds.</p>
 <ul class="simple">
-<li><p>Download and install LLVM from <a class="reference external" href="https://github.com/llvm/llvm-project/releases">https://github.com/llvm/llvm-project/releases</a>
-(the installer adds <code class="docutils literal notranslate"><span class="pre">llvm-objcopy.exe</span></code> to the <code class="docutils literal notranslate"><span class="pre">bin</span></code> folder of the LLVM installation).</p></li>
-<li><p>Ensure the <code class="docutils literal notranslate"><span class="pre">bin</span></code> folder of the LLVM installation, for example <code class="docutils literal notranslate"><span class="pre">C:\Program</span> <span class="pre">Files\LLVM\bin</span></code>,
-is in your <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p></li>
-<li><p>Confirm the installation from a new command prompt:</p></li>
+<li><p>In Visual Studio Code, open the Command Palette (<code class="docutils literal notranslate"><span class="pre">Ctrl+Shift+P</span></code> on Windows/Linux or <code class="docutils literal notranslate"><span class="pre">Cmd+Shift+P</span></code> on macOS) and
+run <strong>Arm Tools: Configure Arm Tools Environment</strong>.</p></li>
+<li><p>Select <strong>Arm Toolchain for Embedded</strong> (or <strong>LLVM Embedded Toolchain for Arm</strong>) and save the configuration.
+Keil Studio automatically downloads the toolchain and adds <code class="docutils literal notranslate"><span class="pre">llvm-objcopy</span></code> to the workspace <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p></li>
+<li><p>Confirm the installation in a new VS Code terminal:</p></li>
 </ul>
-<div class="highlight-batch notranslate"><div class="highlight"><pre><span></span>llvm-objcopy --version
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">llvm-objcopy --version</span>
 </pre></div>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>If <code class="docutils literal notranslate"><span class="pre">llvm-objcopy</span></code> is not found, the signed Keil examples are still built, but the signing step is skipped and
-the output is unsigned.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">llvm-objcopy</span></code> is not found, the signed Keil Studio examples are still built, but the signing step is skipped and
+the output remains unsigned.</p>
 </div>
 </section>
 <section id="install-am13e232x-cmsis-pack">
 <h2>Install AM13E232X CMSIS-Pack<a class="headerlink" href="#install-am13e232x-cmsis-pack" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>In uVision, select <strong>Project-&gt;Manage-&gt;Pack Installer</strong>.</p></li>
-<li><p>In the Pack Installer, select Texas Instruments devices and select the corresponding AM13x family.
-Download the CMSIS-Pack.</p></li>
+<li><p>Download or clone the files from here: <a class="reference external" href="https://bitbucket.itg.ti.com/projects/MCU-SDK/repos/mcu_device_support/browse">https://bitbucket.itg.ti.com/projects/MCU-SDK/repos/mcu_device_support/browse</a></p></li>
+<li><p>Inside Vscode open CMSIS view and press manage software components to manually add that pack
+or use cpackget add “C:\path\to\Vendor.Device_DFP.1.0.0.pack”
+or cpackget add TexasInstruments.AM13E230X_DFP.1.0.0.pack to load pack from public CMSIS pack index</p></li>
 </ul>
 </section>
 <section id="build-sdk-libraries">
@@ -204,9 +209,8 @@ To solve this, set the following environment variable <strong>before running mak
 <li><p><code class="docutils literal notranslate"><span class="pre">{SDK</span> <span class="pre">PATH}/tools/keil/sysconfig_{{TI_SDK_PACKAGE}}.bat</span></code></p></li>
 </ul>
 </li>
-<li><p>In Keil uVision, select <code class="docutils literal notranslate"><span class="pre">Tools</span> <span class="pre">&gt;</span> <span class="pre">Customize</span> <span class="pre">Tools</span> <span class="pre">Menu</span></code> from the menu. Click <code class="docutils literal notranslate"><span class="pre">Import</span></code> and point to the
-sysconfig_am13e2x_menu_import.cfg file</p></li>
-<li><p>The Tool will now appear on the menu.  It will be used to open the GUI as explained in <a class="reference internal" href="keil_build.html"><span class="std std-doc">Import, Build and Load Keil examples</span></a>.</p></li>
+<li><p>To open the Sysconfig GUI : Click on the .syscfg file in the project and it opens the sysconfig GUI in a pop up
+window.</p></li>
 </ul>
 </section>
 </section>

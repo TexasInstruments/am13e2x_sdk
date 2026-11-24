@@ -149,6 +149,7 @@ var group__DL__GPIO__AM13E232X =
     [ "DL_GPIO_setInterrupt", "group__DL__GPIO__AM13E232X.html#ga2c7c2101d27f3fee2137bed9b949a405", null ],
     [ "DL_GPIO_setOpenDrain", "group__DL__GPIO__AM13E232X.html#ga645e8fe0f4726410289560e31ee8491a", null ],
     [ "DL_GPIO_setPeripheralFunctionBits", "group__DL__GPIO__AM13E232X.html#ga0e8c016b6ad1f6b6c955928b785ed964", null ],
+    [ "DL_GPIO_setPincmRegister", "group__DL__GPIO__AM13E232X.html#ga4de30951a8946916321b78a5be94fd37", null ],
     [ "DL_GPIO_setPins", "group__DL__GPIO__AM13E232X.html#ga07e81fd73d684b9cc9eda0ed75a04334", null ],
     [ "DL_GPIO_setPinsInputFilter", "group__DL__GPIO__AM13E232X.html#ga8385e02270d7abcd17f8bb9e85df1622", null ],
     [ "DL_GPIO_setPinsPolarity", "group__DL__GPIO__AM13E232X.html#gaba4b8fc5ea011101266530fa67ba979f", null ],

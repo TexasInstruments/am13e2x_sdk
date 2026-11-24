@@ -1,5 +1,13 @@
 var NAVTREEINDEX31 =
 {
+"structSpi__Hal__InstanceType.html#aeecd6510da5ebeb021e1c815332f61ae":[2,4,1,2,12],
+"structSpi__Hal__InstanceType.html#afaec6148b8fe4db47176b44271a328f4":[2,4,1,2,4],
+"structSpi__Hal__ReConfigParamsType.html":[2,4,1,1],
+"structSpi__Hal__ReConfigParamsType.html#a78841397197f6963c4c4b357d87760b7":[2,4,1,1,4],
+"structSpi__Hal__ReConfigParamsType.html#a95b702c0b479b163c7798b79b3dbdb35":[2,4,1,1,3],
+"structSpi__Hal__ReConfigParamsType.html#ac9b15666aec1f08667107d71255708a9":[2,4,1,1,2],
+"structSpi__Hal__ReConfigParamsType.html#ad13118b62be84927f3a22f39e2e7f7cb":[2,4,1,1,1],
+"structSpi__Hal__ReConfigParamsType.html#aff4788db849d3b9f37828a11524cd9ec":[2,4,1,1,0],
 "structSpi__Hal__TransferStatusType.html":[2,4,1,3],
 "structSpi__Hal__TransferStatusType.html#a296df2c922acd09eec2026e53f65fe8b":[2,4,1,3,0],
 "structSpi__Hal__TransferStatusType.html#a603b6490cbb8a8c0baa84477eec17199":[2,4,1,3,1],

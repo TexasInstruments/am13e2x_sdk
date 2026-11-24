@@ -1,0 +1,902 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sensorless Drive Startup Sequence &mdash; AM13E232X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../../../../_static/ti-logo.png"/>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../../../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="Hall Sensor Calibration" href="hall_sensor_calibration.html" />
+    <link rel="prev" title="Control Algorithms" href="control_algorithms.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            AM13E232X SDK User Guide v26.02.00
+              <img src="../../../../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../solutions.html">Solutions</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../solutions.html#overview">Overview</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../am13e232x/ethercat/solutions_ethercat.html">Solutions - EtherCAT</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="solutions_motor_control.html">Solutions - Motor Control</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="control_algorithms.html">Control Algorithms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="motor_control_architecture.html">Motor Control Architecture</a></li>
+<li class="toctree-l4"><a class="reference internal" href="solutions_motor_control.html#examples">Examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../doxybook2-md-files/index_groups.html">API Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">AM13E232X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../solutions.html">Solutions</a></li>
+          <li class="breadcrumb-item"><a href="solutions_motor_control.html">Solutions - Motor Control</a></li>
+          <li class="breadcrumb-item"><a href="control_algorithms.html">Control Algorithms</a></li>
+      <li class="breadcrumb-item active">Sensorless Drive Startup Sequence</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="sensorless-drive-startup-sequence">
+<h1>Sensorless Drive Startup Sequence<a class="headerlink" href="#sensorless-drive-startup-sequence" title="Link to this heading"></a></h1>
+<p>Before a sensorless FOC drive can enter closed-loop control, the rotor position must be known
+or established. The startup sequence walks through the following steps:</p>
+<p><strong>Standard startup (motor at standstill):</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Initial Position Detection</strong> (Motor Align or IPD) — establishes the rotor angle at
+standstill. Motor Align applies a DC hold current; IPD uses pulse injection for more
+accurate detection on salient motors.</p></li>
+<li><p><strong>Open-Loop Ramp (Forced Angle)</strong> — accelerates the motor in open-loop to build sufficient
+back-EMF for the sensorless observer to lock on.</p></li>
+<li><p><strong>Closed-Loop Transition</strong> — the sensorless observer (FAST or ESMO) takes over once the
+motor reaches the open-loop to closed-loop transition speed threshold.</p></li>
+</ol>
+<p><strong>Alternative startup (motor already spinning — fans, blowers, high-inertia loads):</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Flying Start (ISD)</strong> — detects whether the rotor is already spinning and, if the speed
+is above the minimum threshold, transitions directly to closed-loop without a full restart.</p></li>
+</ol>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Algorithm</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="#motor-startup"><span class="xref myst">Motor Startup</span></a></p></td>
+<td><p>Initial position detection — Motor Align or IPD</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#open-loop-ramp-forced-angle"><span class="xref myst">Open-Loop Ramp</span></a></p></td>
+<td><p>Forced-angle ramp to build back-EMF before closed-loop transition</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#closed-loop-transition"><span class="xref myst">Closed-Loop Transition</span></a></p></td>
+<td><p>Estimator selection, closed-loop ramp rate, max current, and SVM mode</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#flying-start-initial-speed-detection"><span class="xref myst">Flying Start (ISD)</span></a></p></td>
+<td><p>Detect and resume from a spinning rotor without restart</p></td>
+</tr>
+</tbody>
+</table>
+<section id="motor-startup">
+<h2>Motor Startup<a class="headerlink" href="#motor-startup" title="Link to this heading"></a></h2>
+<p>Before the motor can be accelerated, the rotor’s initial angular position must be established.
+Two methods are available depending on the motor type and application requirements:</p>
+<ul class="simple">
+<li><p><strong>Motor Align</strong> — applies a DC hold current to force the rotor to a known angle. Simple and
+reliable; suitable for SPM motors or when a brief rotor movement at startup is acceptable.</p></li>
+<li><p><strong>IPD (Initial Position Detection)</strong> — uses high-frequency pulse injection to detect the
+rotor angle without moving it. Preferred for IPM motors or applications where rotor movement
+at startup is not acceptable.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Hall Sensor Users</strong>: If your motor uses Hall sensors for commutation feedback, see
+<a class="reference internal" href="hall_sensor_calibration.html"><span class="std std-doc">Hall Sensor Calibration</span></a> for automatic calibration of Hall
+transition angles. Hall calibration must be performed before the first motor startup to
+establish accurate forward and reverse angle tables.</p>
+</div>
+<section id="motor-align">
+<h3>Motor Align<a class="headerlink" href="#motor-align" title="Link to this heading"></a></h3>
+<p>Motor alignment is the simplest startup method. A fixed DC voltage vector is applied to the
+stator for a configurable duration, forcing the rotor to align with the applied field direction.
+Once alignment is complete, the rotor angle is known and the open-loop ramp can begin.</p>
+<section id="when-to-use">
+<h4>When to Use<a class="headerlink" href="#when-to-use" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>When a brief rotor movement at startup is acceptable.</p></li>
+<li><p>When the motor has low saliency (SPM motors) where IPD may be less effective.</p></li>
+<li><p>As a fallback when IPD is not required or not supported.</p></li>
+</ul>
+</section>
+<section id="configuration">
+<h4>Configuration<a class="headerlink" href="#configuration" title="Link to this heading"></a></h4>
+<p>Motor Align parameters are defined as macros in
+<a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+and stored in the <code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code> struct in
+<a class="reference download internal" download="" href="../../../../_downloads/3e7b63b9425b8539822d7d586a0973bd/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>.
+To configure for your motor, update the macro block for your motor and the struct initializer:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In motor_params.h — define per-motor alignment macros */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_ALIGN_CURRENT_A    (1.0f)   </span><span class="cm">/* DC hold current (A) */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_ALIGN_DELAY_sec    (5.0f)   </span><span class="cm">/* Hold duration (s) */</span>
+
+<span class="cm">/* In motor_params.c — populate the Motor_ParamsType struct */</span>
+<span class="p">.</span><span class="n">AlignCurrent_A</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_ALIGN_CURRENT_A</span><span class="p">,</span>
+<span class="p">.</span><span class="n">AlignDelay_sec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_ALIGN_DELAY_sec</span><span class="p">,</span>
+</pre></div>
+</div>
+</section>
+<section id="key-parameters">
+<h4>Key Parameters<a class="headerlink" href="#key-parameters" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter (<code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code> field)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Example (Teknic)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AlignCurrent_A</span></code></p></td>
+<td><p>DC current applied to hold the rotor in place</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code> A</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AlignDelay_sec</span></code></p></td>
+<td><p>Duration the alignment current is held</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5.0</span></code> s</p></td>
+</tr>
+</tbody>
+</table>
+<p>These are consumed by <code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">objSets</span><span class="o">-&gt;</span><span class="n">alignCurrent_A</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">AlignCurrent_A</span><span class="p">;</span>
+<span class="n">objSets</span><span class="o">-&gt;</span><span class="n">alignTimeDelay_cnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)(</span><span class="n">objUser</span><span class="o">-&gt;</span><span class="n">ctrlFreq_Hz</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">AlignDelay_sec</span><span class="p">);</span>
+<span class="n">obj</span><span class="o">-&gt;</span><span class="n">angleAlign_rad</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="n">obj</span><span class="o">-&gt;</span><span class="n">inputCtrl</span><span class="p">.</span><span class="n">flagEnableAlignment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The alignment duration <code class="docutils literal notranslate"><span class="pre">AlignDelay_sec</span></code> must be long enough for the rotor to fully settle.
+Too short a duration may leave the rotor at an incorrect angle, causing startup failure.
+A value of 5 seconds is used for the reference motors; reduce only if the load inertia is low.</p>
+</div>
+</section>
+<section id="watch-window-runtime-control">
+<h4>Watch Window — Runtime Control<a class="headerlink" href="#watch-window-runtime-control" title="Link to this heading"></a></h4>
+<p>In CCS or IAR, add the following expressions to the watch window to enable, disable, or
+tune Motor Align at runtime without rebuilding:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Watch Window Expression</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.inputCtrl.flagEnableAlignment</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Enable (<code class="docutils literal notranslate"><span class="pre">true</span></code>) or disable (<code class="docutils literal notranslate"><span class="pre">false</span></code>) alignment</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.inputCtrl.startupMode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STARTUP_Mode_e</span></code></p></td>
+<td><p>Set to <code class="docutils literal notranslate"><span class="pre">STARTUP_ALIGN</span></code> to force alignment mode</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorSetVars_M1.alignCurrent_A</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Adjust alignment hold current (A)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motorSetVars_M1.alignTimeDelay_cnt</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span></code></p></td>
+<td><p>Adjust alignment hold duration (ISR counts)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="initial-position-detection-ipd">
+<h3>Initial Position Detection (IPD)<a class="headerlink" href="#initial-position-detection-ipd" title="Link to this heading"></a></h3>
+<p>Initial Position Detection (IPD) is a technique used in sensorless Field-Oriented Control (FOC)
+to determine the rotor’s initial angular position before starting the motor. Without accurate
+initial position knowledge, the motor may produce incorrect torque or even rotate in the wrong
+direction at startup.</p>
+<p>The IPD algorithm implemented in this SDK uses high-frequency voltage pulse injection to detect
+the rotor position based on the inductance variation caused by magnetic saturation.</p>
+<section id="how-it-works">
+<h4>How It Works<a class="headerlink" href="#how-it-works" title="Link to this heading"></a></h4>
+<ol class="arabic simple">
+<li><p><strong>Pulse Injection</strong>: Short voltage pulses are injected in multiple stator vector (6 sectors)
+across the stator windings.</p></li>
+<li><p><strong>Current Response Measurement</strong>: The peak current response to each pulse is measured. The
+direction with the highest current response corresponds to the d-axis (rotor flux axis).</p></li>
+<li><p><strong>Position Estimation</strong>: The rotor angle is computed from the measured current responses using
+interpolation between the two highest-response sectors.</p></li>
+<li><p><strong>Polarity Detection</strong>: An additional pulse is used to distinguish between the N and S poles
+of the rotor magnet (180° ambiguity resolution).</p></li>
+</ol>
+</section>
+<section id="id1">
+<h4>Configuration<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
+<p>IPD parameters are defined as macros in
+<a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+and stored in the <code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code> struct in
+<a class="reference download internal" download="" href="../../../../_downloads/3e7b63b9425b8539822d7d586a0973bd/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In motor_params.h — define per-motor IPD macros */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_IPD_PULSE_CURRENT_A   (2.0f)  </span><span class="cm">/* Pulse current limit (A) */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_IPD_CYCLE_COUNT_MAX   (2U)    </span><span class="cm">/* Injection cycles per sector */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_IPD_TIMEOUT_FAULT_sec (5.0f)  </span><span class="cm">/* Fault timeout (s) */</span>
+
+<span class="cm">/* In motor_params.c — populate the Motor_ParamsType struct */</span>
+<span class="p">.</span><span class="n">IpdPulseCurrent_A</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_IPD_PULSE_CURRENT_A</span><span class="p">,</span>
+<span class="p">.</span><span class="n">IpdCycleCountMax</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_IPD_CYCLE_COUNT_MAX</span><span class="p">,</span>
+<span class="p">.</span><span class="n">IpdTimeoutFault_sec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_IPD_TIMEOUT_FAULT_sec</span><span class="p">,</span>
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h4>Key Parameters<a class="headerlink" href="#id2" title="Link to this heading"></a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter (<code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code> field)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Example (Teknic)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IpdPulseCurrent_A</span></code></p></td>
+<td><p>Peak current limit for each injection pulse</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.0</span></code> A</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">IpdCycleCountMax</span></code></p></td>
+<td><p>Number of injection cycles (repetitions per sector)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">IpdTimeoutFault_sec</span></code></p></td>
+<td><p>Fault timeout if IPD does not complete</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5.0</span></code> s</p></td>
+</tr>
+</tbody>
+</table>
+<p>These are consumed by <code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">inputCtrl</span><span class="p">.</span><span class="n">startupMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">STARTUP_IPD</span><span class="p">;</span>
+<span class="n">obj</span><span class="o">-&gt;</span><span class="n">ipdHandle</span><span class="o">-&gt;</span><span class="n">halInterface</span><span class="o">-&gt;</span><span class="n">halFOCDataHandle</span><span class="o">-&gt;</span><span class="n">ipdCurrentLimit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">IpdPulseCurrent_A</span><span class="p">;</span>
+<span class="n">objSets</span><span class="o">-&gt;</span><span class="n">ipdCycleCountMax</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">IpdCycleCountMax</span><span class="p">;</span>
+<span class="n">obj</span><span class="o">-&gt;</span><span class="n">ipdHandle</span><span class="o">-&gt;</span><span class="n">cycleCountMax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">objSets</span><span class="o">-&gt;</span><span class="n">ipdCycleCountMax</span><span class="p">;</span>
+<span class="n">obj</span><span class="o">-&gt;</span><span class="n">ipdHandle</span><span class="o">-&gt;</span><span class="n">noMotorFaultCount</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)(</span><span class="n">objUser</span><span class="o">-&gt;</span><span class="n">ctrlFreq_Hz</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">IpdTimeoutFault_sec</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="limitations">
+<h4>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p>IPD requires the motor to be at standstill.</p></li>
+<li><p>Performance depends on the motor’s saliency ratio (works best with IPM motors).</p></li>
+<li><p>High-frequency pulse injection may cause audible noise during detection.</p></li>
+</ul>
+</section>
+<section id="id3">
+<h4>Watch Window — Runtime Control<a class="headerlink" href="#id3" title="Link to this heading"></a></h4>
+<p>In CCS or IAR, add the following expressions to the watch window to enable, disable, or
+tune IPD at runtime without rebuilding:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Watch Window Expression</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.inputCtrl.startupMode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STARTUP_Mode_e</span></code></p></td>
+<td><p>Set to <code class="docutils literal notranslate"><span class="pre">STARTUP_IPD</span></code> to enable IPD, <code class="docutils literal notranslate"><span class="pre">STARTUP_ALIGN</span></code> for alignment</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motorSetVars_M1.ipdCycleCountMax</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint16_t</span></code></p></td>
+<td><p>Adjust number of injection cycles per sector</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="related-algorithms">
+<h4>Related Algorithms<a class="headerlink" href="#related-algorithms" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><a class="reference internal" href="#open-loop-ramp-forced-angle"><span class="xref myst">Open-Loop Ramp</span></a> — follows IPD to build back-EMF before
+closed-loop transition.</p></li>
+<li><p><a class="reference internal" href="control_advance_features.html#esmo-extended-sliding-mode-observer"><span class="std std-ref">ESMO</span></a> — used after the open-loop ramp for
+continuous sensorless angle estimation.</p></li>
+<li><p><a class="reference internal" href="control_advance_features.html#fast-observer-flux-angle-speed-torque"><span class="std std-ref">FAST Observer</span></a> — alternative sensorless
+estimator for running conditions.</p></li>
+</ul>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="open-loop-ramp-forced-angle">
+<h2>Open-Loop Ramp (Forced Angle)<a class="headerlink" href="#open-loop-ramp-forced-angle" title="Link to this heading"></a></h2>
+<p>After the initial rotor position is established (by Motor Align or IPD), the motor is
+accelerated in open-loop using a forced angle ramp. During this phase, the FOC controller
+applies a rotating voltage vector at a programmatically increasing angle, driving the rotor
+to follow. The purpose is to build sufficient back-EMF so that the sensorless observer (FAST
+or ESMO) can lock on to the rotor position before closed-loop control begins.</p>
+<section id="id4">
+<h3>How It Works<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>The open-loop ramp operates in two sub-states:</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">MOTOR_OL_START</span></code> — Speed and Angle Ramp:</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Open-Loop Current</strong>: A fixed torque current <code class="docutils literal notranslate"><span class="pre">OlTorqueCurrent_A</span></code> is applied to the q-axis
+to drive the rotor.</p></li>
+<li><p><strong>Speed Ramp</strong>: The speed trajectory (<code class="docutils literal notranslate"><span class="pre">TRAJ</span></code>) ramps the internal speed reference at
+<code class="docutils literal notranslate"><span class="pre">OlAccelRate_Hzps</span></code> (Hz/s). The angle generator integrates this speed to produce the
+forced stator angle each ISR tick.</p></li>
+<li><p><strong>Transition Trigger</strong>: Once the internal speed reference reaches <code class="docutils literal notranslate"><span class="pre">OlSpeedThr_Hz</span></code>, the
+state machine captures the angular difference between the forced angle and the observer
+angle, then moves to <code class="docutils literal notranslate"><span class="pre">MOTOR_OL_END</span></code>.</p></li>
+</ol>
+<p><strong><code class="docutils literal notranslate"><span class="pre">MOTOR_OL_END</span></code> — Smooth Angle Handover:</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Angle Blending</strong>: The difference between the forced angle and the observer angle is
+gradually reduced to zero. <code class="docutils literal notranslate"><span class="pre">OlThetaRampRate_dps</span></code> controls the step size of this blending
+— a smaller value gives a smoother but slower handover.</p></li>
+<li><p><strong>Closed-Loop Entry</strong>: Once the angular offset is negligible, the state machine switches
+to <code class="docutils literal notranslate"><span class="pre">MOTOR_CTRL_RUN</span></code> (closed-loop), using the observer angle directly.</p></li>
+</ol>
+</section>
+<section id="id5">
+<h3>Configuration<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>Open-loop ramp parameters are defined as macros in
+<a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+and stored in the <code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code> struct in
+<a class="reference download internal" download="" href="../../../../_downloads/3e7b63b9425b8539822d7d586a0973bd/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In motor_params.h — define per-motor open-loop ramp macros */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_OL_SPEED_THR_Hz        (30.0f)   </span><span class="cm">/* Speed threshold to trigger OL-&gt;CL handover (Hz) */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_OL_ACCEL_RATE_Hzps     (10.0f)   </span><span class="cm">/* Open-loop speed ramp rate (Hz/s) */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_OL_THETA_RAMP_RATE_dps (360.0f)  </span><span class="cm">/* Angle blending step at OL-&gt;CL transition (deg/s) */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_OL_TORQUE_CURRENT_A    (1.0f)    </span><span class="cm">/* Open-loop torque current (A) */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_FORCE_RUN_DELAY_sec    (1.0f)    </span><span class="cm">/* Hold time after transition (s) */</span>
+
+<span class="cm">/* In motor_params.c — populate the Motor_ParamsType struct */</span>
+<span class="p">.</span><span class="n">OlSpeedThr_Hz</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_OL_SPEED_THR_Hz</span><span class="p">,</span>
+<span class="p">.</span><span class="n">OlAccelRate_Hzps</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_OL_ACCEL_RATE_Hzps</span><span class="p">,</span>
+<span class="p">.</span><span class="n">OlThetaRampRate_dps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_OL_THETA_RAMP_RATE_dps</span><span class="p">,</span>
+<span class="p">.</span><span class="n">OlTorqueCurrent_A</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_OL_TORQUE_CURRENT_A</span><span class="p">,</span>
+<span class="p">.</span><span class="n">ForceRunDelay_sec</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_FORCE_RUN_DELAY_sec</span><span class="p">,</span>
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h3>Key Parameters<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter (<code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code> field)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Example (Teknic)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OlSpeedThr_Hz</span></code></p></td>
+<td><p>Electrical speed threshold that triggers OL→CL handover</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30.0</span></code> Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OlAccelRate_Hzps</span></code></p></td>
+<td><p>Open-loop speed ramp rate — controls how fast the angle ramps up</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10.0</span></code> Hz/s</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">OlThetaRampRate_dps</span></code></p></td>
+<td><p>Angle blending step rate during OL→CL transition (smaller = smoother)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">360.0</span></code> deg/s</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OlTorqueCurrent_A</span></code></p></td>
+<td><p>Torque current applied during open-loop ramp</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code> A</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ForceRunDelay_sec</span></code></p></td>
+<td><p>Hold time in forced-angle mode after reaching threshold</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code> s</p></td>
+</tr>
+</tbody>
+</table>
+<p>These are consumed by <code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">objSets</span><span class="o">-&gt;</span><span class="n">olSpeedThr</span><span class="w">             </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">OlSpeedThr_Hz</span><span class="p">;</span>
+<span class="n">objSets</span><span class="o">-&gt;</span><span class="n">accelerationStart_Hzps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">OlAccelRate_Hzps</span><span class="p">;</span>
+<span class="n">objSets</span><span class="o">-&gt;</span><span class="n">startCurrent_A</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">OlTorqueCurrent_A</span><span class="p">;</span>
+<span class="n">obj</span><span class="o">-&gt;</span><span class="n">angleOLStep_rad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">OlThetaRampRate_dps</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">MATH_TWO_PI</span><span class="p">)</span>
+<span class="w">                       </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">360.0f</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">objUser</span><span class="o">-&gt;</span><span class="n">ctrlFreq_Hz</span><span class="p">);</span>
+<span class="n">objSets</span><span class="o">-&gt;</span><span class="n">forceRunTimeDelay_cnt</span><span class="w">  </span><span class="o">=</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)(</span><span class="n">objUser</span><span class="o">-&gt;</span><span class="n">ctrlFreq_Hz</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">ForceRunDelay_sec</span><span class="p">);</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">OlSpeedThr_Hz</span></code> must be high enough for the sensorless observer to produce a reliable angle
+estimate. For ESMO, a minimum of 10–20% of rated electrical speed is recommended. For FAST,
+the threshold can be lower.</p>
+<p><code class="docutils literal notranslate"><span class="pre">OlAccelRate_Hzps</span></code> controls how quickly the motor accelerates during the open-loop ramp.
+Setting it too high may cause the rotor to lose synchronism; too low prolongs the startup time.</p>
+<p><code class="docutils literal notranslate"><span class="pre">OlThetaRampRate_dps</span></code> controls the smoothness of the angle handover from forced angle to
+observer angle at the end of the ramp. A smaller value gives a smoother transition but takes
+longer. A value of 360 deg/s is a good starting point for most motors.</p>
+</div>
+</section>
+<section id="id7">
+<h3>Watch Window — Runtime Control<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>In CCS or IAR, add the following expressions to the watch window to observe and tune the
+open-loop ramp at runtime without rebuilding:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Watch Window Expression</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.inputCtrl.flagEnableForceAngle</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> while in forced-angle open-loop mode</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.inputCtrl.flagEnableOpenLoopDebug</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">true</span></code> to hold in open-loop state for debug</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorSetVars_M1.olSpeedThr</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>OL→CL transition speed threshold (Hz)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motorSetVars_M1.accelerationStart_Hzps</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Open-loop acceleration rate (Hz/s)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorSetVars_M1.startCurrent_A</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Open-loop torque current (A)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id8">
+<h3>Related Algorithms<a class="headerlink" href="#id8" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#motor-align"><span class="xref myst">Motor Align</span></a> / <a class="reference internal" href="#initial-position-detection-ipd"><span class="xref myst">IPD</span></a> — precede the open-loop
+ramp to establish the initial rotor angle.</p></li>
+<li><p><a class="reference internal" href="control_advance_features.html#esmo-extended-sliding-mode-observer"><span class="std std-ref">ESMO</span></a> — takes over angle estimation after
+the ramp.</p></li>
+<li><p><a class="reference internal" href="control_advance_features.html#fast-observer-flux-angle-speed-torque"><span class="std std-ref">FAST Observer</span></a> — alternative observer that
+takes over after the ramp.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="closed-loop-transition">
+<h2>Closed-Loop Transition<a class="headerlink" href="#closed-loop-transition" title="Link to this heading"></a></h2>
+<p>Once the open-loop ramp completes and the sensorless observer has locked on to the rotor
+position, the drive transitions into closed-loop FOC. This section describes the parameters
+that govern the closed-loop entry and steady-state operation: estimator selection, closed-loop
+acceleration rate, maximum current, and SVM modulation mode.</p>
+<section id="id9">
+<h3>How It Works<a class="headerlink" href="#id9" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p><strong>Observer Lock-On</strong>: At the end of the open-loop ramp (<code class="docutils literal notranslate"><span class="pre">MOTOR_OL_END</span></code>), the angular
+difference between the forced angle and the observer angle is blended to zero. Once the
+offset is negligible, the state machine switches to <code class="docutils literal notranslate"><span class="pre">MOTOR_CTRL_RUN</span></code>.</p></li>
+<li><p><strong>Closed-Loop Speed Ramp</strong>: The speed trajectory (<code class="docutils literal notranslate"><span class="pre">TRAJ</span></code>) continues to ramp the speed
+reference at <code class="docutils literal notranslate"><span class="pre">ClAccelRate_Hzps</span></code> until the target speed is reached.</p></li>
+<li><p><strong>Current Limiting</strong>: The FOC current controllers enforce <code class="docutils literal notranslate"><span class="pre">RatedCurrent_A</span></code> as the maximum
+phase current throughout closed-loop operation.</p></li>
+<li><p><strong>SVM Modulation</strong>: The space vector modulator uses the configured <code class="docutils literal notranslate"><span class="pre">svmMode</span></code> to generate
+the PWM duty cycles. <code class="docutils literal notranslate"><span class="pre">SVM_COM_C</span></code> (common-mode injection) is the default and provides the
+best DC bus utilisation.</p></li>
+</ol>
+</section>
+<section id="estimator-method">
+<h3>Estimator Method<a class="headerlink" href="#estimator-method" title="Link to this heading"></a></h3>
+<p>The estimator used for closed-loop angle and speed estimation is selected at runtime via
+<code class="docutils literal notranslate"><span class="pre">inputCtrl.estimatorMode</span></code> in <code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In mtr1_init.c — select the sensorless observer */</span>
+<span class="n">obj</span><span class="o">-&gt;</span><span class="n">inputCtrl</span><span class="p">.</span><span class="n">estimatorMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ESTIMATOR_MODE_FAST</span><span class="p">;</span><span class="w">   </span><span class="cm">/* TI FAST observer (default) */</span>
+<span class="c1">// obj-&gt;inputCtrl.estimatorMode = ESTIMATOR_MODE_ESMO; /* Extended Sliding Mode Observer */</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ESTIMATOR_MODE_FAST</span></code></p></td>
+<td><p>TI proprietary FAST observer — flux, angle, speed, torque estimator. Recommended for most applications.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ESTIMATOR_MODE_ESMO</span></code></p></td>
+<td><p>Extended Sliding Mode Observer — lower computational cost, suitable for high-speed or cost-sensitive designs.</p></td>
+</tr>
+</tbody>
+</table>
+<p>See <a class="reference internal" href="control_advance_features.html#fast-observer-flux-angle-speed-torque"><span class="std std-ref">FAST Observer</span></a> and
+<a class="reference internal" href="control_advance_features.html#esmo-extended-sliding-mode-observer"><span class="std std-ref">ESMO</span></a> for detailed descriptions of each observer.</p>
+</section>
+<section id="id10">
+<h3>Configuration<a class="headerlink" href="#id10" title="Link to this heading"></a></h3>
+<p>Closed-loop transition parameters are defined in
+<a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+and <code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* motor_params.h — per-motor closed-loop tuning macros */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_CL_ACCEL_RATE_Hzps   (20.0f)   </span><span class="cm">/* Closed-loop speed ramp rate (Hz/s) */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_RATED_CURRENT_A       (2.2f)    </span><span class="cm">/* Maximum phase current (A) */</span>
+
+<span class="cm">/* user_mtr1.h — board-level voltage and modulation limits */</span>
+<span class="cp">#define USER_M1_MAX_VS_MAG_PU  (0.576f)   </span><span class="cm">/* Maximum Vs magnitude in per-unit (sets SVM headroom) */</span>
+<span class="cp">#define USER_M1_VD_SF          (0.95f)    </span><span class="cm">/* Vd scale factor (fraction of Vs budget reserved for d-axis) */</span>
+</pre></div>
+</div>
+<p>These are consumed by <code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Closed-loop acceleration rate */</span>
+<span class="n">objSets</span><span class="o">-&gt;</span><span class="n">accelerationMax_Hzps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">ClAccelRate_Hzps</span><span class="p">;</span>
+
+<span class="cm">/* Maximum current */</span>
+<span class="n">objSets</span><span class="o">-&gt;</span><span class="n">maxCurrent_A</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">RatedCurrent_A</span><span class="p">;</span>
+
+<span class="cm">/* SVM mode — SVM_COM_C uses common-mode injection for maximum DC bus utilisation */</span>
+<span class="n">obj</span><span class="o">-&gt;</span><span class="n">inputCtrl</span><span class="p">.</span><span class="n">svmMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SVM_COM_C</span><span class="p">;</span>
+
+<span class="cm">/* Vs magnitude limit (per-unit) */</span>
+<span class="n">objSets</span><span class="o">-&gt;</span><span class="n">overModulation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">USER_M1_MAX_VS_MAG_PU</span><span class="p">;</span>
+<span class="n">obj</span><span class="o">-&gt;</span><span class="n">VsRef_pu</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="mf">0.98f</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">USER_M1_MAX_VS_MAG_PU</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h3>Key Parameters<a class="headerlink" href="#id11" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Source</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ClAccelRate_Hzps</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code></p></td>
+<td><p>Closed-loop speed ramp rate after CL entry</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">20.0</span></code> Hz/s</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RatedCurrent_A</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code></p></td>
+<td><p>Maximum phase current enforced by the FOC current controllers</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.2</span></code> A</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">estimatorMode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></p></td>
+<td><p>Sensorless observer: <code class="docutils literal notranslate"><span class="pre">ESTIMATOR_MODE_FAST</span></code> or <code class="docutils literal notranslate"><span class="pre">ESTIMATOR_MODE_ESMO</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FAST</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svmMode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code></p></td>
+<td><p>Space vector modulation mode: <code class="docutils literal notranslate"><span class="pre">SVM_COM_C</span></code> (common-mode injection)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SVM_COM_C</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">USER_M1_MAX_VS_MAG_PU</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></p></td>
+<td><p>Maximum output voltage magnitude in per-unit — controls SVM headroom</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.576</span></code> pu</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">USER_M1_VD_SF</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code></p></td>
+<td><p>Fraction of the Vs budget reserved for the d-axis voltage</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.95</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">ClAccelRate_Hzps</span></code> controls how quickly the motor accelerates in closed-loop. Setting it too
+high may cause current saturation or instability during the ramp; too low prolongs the time to
+reach the target speed.</p>
+<p><code class="docutils literal notranslate"><span class="pre">USER_M1_MAX_VS_MAG_PU</span></code> determines the SVM modulation depth:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code> — pure sinewave, peak at 86.6% duty cycle. No current reconstruction needed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">0.5774</span></code> (1/√3) — pure sinewave, peak at 100% duty cycle. Current reconstruction needed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">0.6666</span></code> (2/3) — trapezoidal voltage waveform. Current reconstruction needed.</p></li>
+</ul>
+<p>The default value of <code class="docutils literal notranslate"><span class="pre">0.576</span></code> is a good compromise for single-shunt and three-shunt topologies.</p>
+</div>
+</section>
+<section id="id12">
+<h3>Watch Window — Runtime Control<a class="headerlink" href="#id12" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Watch Window Expression</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.inputCtrl.estimatorMode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">enum</span></code></p></td>
+<td><p>Active observer: <code class="docutils literal notranslate"><span class="pre">0</span></code> = FAST, <code class="docutils literal notranslate"><span class="pre">1</span></code> = ESMO</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.inputCtrl.svmMode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">enum</span></code></p></td>
+<td><p>SVM mode: <code class="docutils literal notranslate"><span class="pre">SVM_COM_C</span></code> = common-mode injection</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorSetVars_M1.accelerationMax_Hzps</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Closed-loop speed ramp rate (Hz/s)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motorSetVars_M1.maxCurrent_A</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Maximum phase current limit (A)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorSetVars_M1.overModulation</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Vs magnitude limit in per-unit</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id13">
+<h3>Related Algorithms<a class="headerlink" href="#id13" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#open-loop-ramp-forced-angle"><span class="xref myst">Open-Loop Ramp</span></a> — precedes the closed-loop transition.</p></li>
+<li><p><a class="reference internal" href="control_advance_features.html#fast-observer-flux-angle-speed-torque"><span class="std std-ref">FAST Observer</span></a> — default estimator for closed-loop
+angle and speed.</p></li>
+<li><p><a class="reference internal" href="control_advance_features.html#esmo-extended-sliding-mode-observer"><span class="std std-ref">ESMO</span></a> — alternative estimator for closed-loop
+operation.</p></li>
+<li><p><a class="reference internal" href="control_advance_features.html#field-weakening-fwc"><span class="std std-ref">Field Weakening</span></a> — extends the operating speed range above
+base speed.</p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="flying-start-initial-speed-detection">
+<h2>Flying Start (Initial Speed Detection)<a class="headerlink" href="#flying-start-initial-speed-detection" title="Link to this heading"></a></h2>
+<p>Flying Start, also called Initial Speed Detection (ISD), allows the drive to start a motor
+that is already spinning — for example, a fan or blower that is coasting after a power
+interruption or a brief stop command. Instead of forcing the rotor to stop and restart from
+zero, the drive detects the existing rotor speed and, if it is above the minimum threshold,
+transitions directly into closed-loop control without a full restart sequence.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>ISD is supported without voltage sensing.</strong> The speed detection relies entirely on the
+sensorless observer (FAST or ESMO) using only phase current measurements. No DC bus voltage
+sensing or back-EMF voltage measurement is required for flying start operation.</p>
+</div>
+<section id="id14">
+<h3>How It Works<a class="headerlink" href="#id14" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p><strong>Detection Phase</strong> (<code class="docutils literal notranslate"><span class="pre">MOTOR_SEEK_POS</span></code> state): When <code class="docutils literal notranslate"><span class="pre">flagEnableFlyingStart</span></code> is <code class="docutils literal notranslate"><span class="pre">true</span></code>, the
+state machine enters the <code class="docutils literal notranslate"><span class="pre">MOTOR_SEEK_POS</span></code> state at startup instead of immediately
+commanding alignment or IPD. The sensorless observer runs passively, estimating the rotor
+speed from the back-EMF induced by the spinning rotor.</p></li>
+<li><p><strong>Speed Check</strong>: After the detection time (<code class="docutils literal notranslate"><span class="pre">flyingStartTimeDelay_cnt</span></code> ISR counts), the
+estimated speed is compared against the minimum threshold <code class="docutils literal notranslate"><span class="pre">speedFlyingStart_Hz</span></code>.</p></li>
+<li><p><strong>Flying Start Decision</strong>:</p>
+<ul class="simple">
+<li><p>If <code class="docutils literal notranslate"><span class="pre">speedAbs_Hz</span> <span class="pre">&gt;</span> <span class="pre">speedFlyingStart_Hz</span></code>: the drive transitions directly to closed-loop
+control, synchronising to the spinning rotor.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">speedAbs_Hz</span> <span class="pre">≤</span> <span class="pre">speedFlyingStart_Hz</span></code>: the rotor is considered stopped; the drive
+falls through to the normal startup sequence (Motor Align or IPD → Open-Loop Ramp).</p></li>
+</ul>
+</li>
+</ol>
+<p>The detection logic is implemented in
+<a class="reference internal" href="#../../../../../../../../solutions/motor_control/common_files/app_lib/source/application.c"><span class="xref myst"><code class="docutils literal notranslate"><span class="pre">application.c</span></code></span></a> via
+<code class="docutils literal notranslate"><span class="pre">StateMachine_handleFlyingStart()</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* Simplified flying start decision in application.c */</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">statusVars</span><span class="p">.</span><span class="n">stateRunTimeCnt</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">motorSetsHandle</span><span class="o">-&gt;</span><span class="n">flyingStartTimeDelay_cnt</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">statusVars</span><span class="p">.</span><span class="n">speedAbs_Hz</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">motorSetsHandle</span><span class="o">-&gt;</span><span class="n">speedFlyingStart_Hz</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="cm">/* Rotor is spinning fast enough — go directly to closed-loop */</span>
+<span class="w">        </span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">motorState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_CL_RUNNING</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="cm">/* Rotor is stopped or too slow — fall through to normal startup */</span>
+<span class="w">        </span><span class="n">obj</span><span class="o">-&gt;</span><span class="n">motorState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_ALIGNMENT</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id15">
+<h3>When to Use<a class="headerlink" href="#id15" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Fan and blower loads</strong> with high rotational inertia that coast for several seconds after
+a stop command or power interruption.</p></li>
+<li><p>Applications where a full stop-and-restart cycle would cause mechanical stress or
+unacceptable delay.</p></li>
+<li><p>Systems where the motor may be driven by the load (windmilling) and must be caught on the fly.</p></li>
+</ul>
+</section>
+<section id="id16">
+<h3>Configuration<a class="headerlink" href="#id16" title="Link to this heading"></a></h3>
+<p>Flying Start parameters are defined as macros in
+<a class="reference download internal" download="" href="../../../../_downloads/bc74834054cf607f66c4b85eaffff30d/motor_params.h"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.h</span></code></span></a>
+and stored in the <code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code> struct in
+<a class="reference download internal" download="" href="../../../../_downloads/3e7b63b9425b8539822d7d586a0973bd/motor_params.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">motor_params.c</span></code></span></a>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* In motor_params.h — define per-motor flying start macros */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_FLYING_START_MIN_SPEED_Hz  (3.0f)   </span><span class="cm">/* Min speed to detect (Hz) */</span>
+<span class="cp">#define MOTOR_&lt;NAME&gt;_FLYING_START_DELAY_sec     (0.5f)   </span><span class="cm">/* Detection window (s) */</span>
+
+<span class="cm">/* In motor_params.c — populate the Motor_ParamsType struct */</span>
+<span class="p">.</span><span class="n">FlyingStartMinSpeed_Hz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_FLYING_START_MIN_SPEED_Hz</span><span class="p">,</span>
+<span class="p">.</span><span class="n">FlyingStartDelay_sec</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">MOTOR_</span><span class="o">&lt;</span><span class="n">NAME</span><span class="o">&gt;</span><span class="n">_FLYING_START_DELAY_sec</span><span class="p">,</span>
+</pre></div>
+</div>
+</section>
+<section id="id17">
+<h3>Key Parameters<a class="headerlink" href="#id17" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter (<code class="docutils literal notranslate"><span class="pre">Motor_ParamsType</span></code> field)</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Example (Panasonic Blower)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FlyingStartMinSpeed_Hz</span></code></p></td>
+<td><p>Minimum electrical speed to consider the rotor spinning</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3.0</span></code> Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FlyingStartDelay_sec</span></code></p></td>
+<td><p>Detection window — how long to observe before deciding</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.5</span></code> s</p></td>
+</tr>
+</tbody>
+</table>
+<p>These are consumed by <code class="docutils literal notranslate"><span class="pre">mtr1_init.c</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">objSets</span><span class="o">-&gt;</span><span class="n">speedFlyingStart_Hz</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">FlyingStartMinSpeed_Hz</span><span class="p">;</span>
+<span class="n">objSets</span><span class="o">-&gt;</span><span class="n">flyingStartTimeDelay_cnt</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)(</span><span class="n">objUser</span><span class="o">-&gt;</span><span class="n">ctrlFreq_Hz</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">motorParams</span><span class="o">-&gt;</span><span class="n">FlyingStartDelay_sec</span><span class="p">);</span>
+<span class="n">obj</span><span class="o">-&gt;</span><span class="n">inputCtrl</span><span class="p">.</span><span class="n">flagEnableFlyingStart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">FlyingStartMinSpeed_Hz</span></code> should be set above the noise floor of the speed estimator at
+standstill. A value of 3–5 Hz is typical. Setting it too low may cause false detections
+when the rotor is stationary. <code class="docutils literal notranslate"><span class="pre">FlyingStartDelay_sec</span></code> should be long enough for the observer
+to produce a stable speed estimate — 0.5 s is a good starting point for most fan loads.</p>
+</div>
+</section>
+<section id="id18">
+<h3>Watch Window — Runtime Control<a class="headerlink" href="#id18" title="Link to this heading"></a></h3>
+<p>In CCS or IAR, add the following expressions to the watch window to enable, disable, or
+tune Flying Start at runtime without rebuilding:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Watch Window Expression</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.inputCtrl.flagEnableFlyingStart</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>Enable (<code class="docutils literal notranslate"><span class="pre">true</span></code>) or disable (<code class="docutils literal notranslate"><span class="pre">false</span></code>) flying start</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motorSetVars_M1.speedFlyingStart_Hz</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Minimum speed threshold for detection (Hz)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motorSetVars_M1.flyingStartTimeDelay_cnt</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">uint32_t</span></code></p></td>
+<td><p>Detection window in ISR counts</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motorVars_M1.outVars.speed_Hz</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>Observed rotor speed during detection phase (Hz)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id19">
+<h3>Related Algorithms<a class="headerlink" href="#id19" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="#motor-align"><span class="xref myst">Motor Align</span></a> / <a class="reference internal" href="#initial-position-detection-ipd"><span class="xref myst">IPD</span></a> — used as fallback
+when the rotor is found to be stationary after the detection window.</p></li>
+<li><p><a class="reference internal" href="control_advance_features.html#fast-observer-flux-angle-speed-torque"><span class="std std-ref">FAST Observer</span></a> — provides the speed estimate
+used during the detection phase.</p></li>
+<li><p><a class="reference internal" href="control_advance_features.html#esmo-extended-sliding-mode-observer"><span class="std std-ref">ESMO</span></a> — alternative observer for speed
+detection.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="control_algorithms.html" class="btn btn-neutral float-left" title="Control Algorithms" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="hall_sensor_calibration.html" class="btn btn-neutral float-right" title="Hall Sensor Calibration" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

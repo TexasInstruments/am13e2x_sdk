@@ -34,14 +34,14 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "deprecated.html",
-"group__DCL__API__COMMON.html#ga28deca07cbefaa5f608e8d398dc489e1",
-"group__DCL__API__PID.html#ga202c66c1314ce6dd95951098ab1dfbb0",
-"group__DL__ADC__AM13E230X.html#ggaa224486942d83e394db067b239732ff0a04d519e3a99fa88d4d130a94c299efb3",
-"group__DL__CMPSS__LITE__AM13E230X.html#gafb715ba21a008c33fce65cacbc358fb7",
-"group__DL__DMA__AM13E230X.html#gga47fa723f4c41a95958c81bbb5bcb694ca53ee2e888160b72ba2d1fa0e7398cc0a",
-"group__DL__EPI__AM13E230X.html#ga3ffa1c5ddb178f867a4132a9ec5b74c2",
-"group__DL__FACTORYREGION__AM13E230X.html#ga0278a888be1980c09171f3bf99b59a89",
-"group__DL__GPIO__AM13E230X.html#ga3414e5cb738b0057a526ab685597b6dc",
+"group__DAP.html#gabc70405fc071028ad6b8308cbfed4dbf",
+"group__DCL__API__PI.html#ga93ea4ff258cdc3ed206a64a11c447990",
+"group__DL__ADC__AM13E230X.html#gga8628d3934e0e0a3779c9aa088259d616a8bcaff5b015c861d2285ae71453ebbf2",
+"group__DL__CMPSS__LITE__AM13E230X.html#gab2e3f873fa7ab124105277a0a24342bf",
+"group__DL__DMA__AM13E230X.html#gga1da0bf5384dbbd60633b008428a834c7acbd116f07e83262dbe960ece88b9019e",
+"group__DL__ECAP__AM13E230X.html#ggaf8b52a341dc93a4dcab0f0357cfa6ff7a84d2874d08cbb5e7d939ed76d75dc9ee",
+"group__DL__EQEP__AM13E230X.html#ggad549de2bdebe46cd2ae09d888d6b8cffa46f1665e74af7f370caa30950bd6c10c",
+"group__DL__GPIO__AM13E230X.html#ga36b74dc3dff078c50f0367886b98b110",
 "group__DL__GSC__AM13E230X.html#gga75b944b88f134c41a50c97903fae1abba39876ece144c7e41cec926ec4291e5c2",
 "group__DL__MCAN__AM13E230X.html#gacd71bb576db176ee6f2154bbec666acb",
 "group__DL__MCPWM__AM13E230X.html#gaf0048712a0be846b691248b2f9da9b85",
@@ -55,13 +55,13 @@ var NAVTREEINDEX =
 "group__DL__UNICOMMUART__AM13E230X.html#ga0a6a5c6e36a43a5876c16c642d03f171",
 "group__DL__UNICOMMUART__AM13E230X.html#gac0663acdfc94dff1cde12d1aa1c5ec04",
 "group__DL__XBAR__AM13E230X.html#ga1363cddd96d7b75b2f040f96eae4bb65",
-"group__M33__IAR__ARM__STD__TYPES.html",
-"group__MCAN__HAL__AM13E230X.html#ggaee9f4467fb6c3ebbe65a7eb461491d7fa977f21c80f18fed806cd0066f6ca6e57",
-"structDL__ADC__CoreConfig.html#ac86c31a458b304cbb27b673ded3f4db3",
-"structDL__MCAN__ECCConfigParams.html",
-"structDL__MCPWM__EventTriggerConfig.html",
-"structI2c__Hal__TargetInstanceType.html#ac4e533f0d128a688b88004419eaa6803",
-"structUart__Hal__InitParamsType.html#aa0c3e7b29d9d253c9dc7519a51b5e87f"
+"group__M33__IAR__ARM__PLATFORM__TYPES.html#gafd522d6d66fd9147e4eb5335274ae670",
+"group__MCAN__HAL__AM13E230X.html#ggadf9ec5c9e1e87b25444e46b1e28b0841acd44951023eb34d0e0b83f3e60787d46",
+"structDCL__PI2__SPS.html#a616e709f983f761b444422573990abca",
+"structDL__EQEP__UtimeConfig.html#a46a224bc184fabf41d5e44b80a30a625",
+"structDL__MCPWM__ActionQualifierConfig.html#ad67c6c407a83354e3e6ca91a3a840569",
+"structGpio__Sdl__LoopbackCfgType.html",
+"structSpi__Hal__InstanceType.html#a0956ced74833ac16fb32086d13d1851b"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

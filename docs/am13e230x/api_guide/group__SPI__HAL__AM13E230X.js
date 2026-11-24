@@ -52,12 +52,50 @@ var group__SPI__HAL__AM13E230X =
     [ "SPI_HAL_ERROR_NONE", "group__SPI__HAL__AM13E230X.html#gafed589d5036863308cd0dcb8840cc461", null ],
     [ "SPI_HAL_ERROR_TIMEOUT", "group__SPI__HAL__AM13E230X.html#ga900055f2e01da8fcdc2fb663b878e66b", null ],
     [ "SPI_HAL_ERROR_UNSUPPORTED_FEATURE", "group__SPI__HAL__AM13E230X.html#ga7ec6e085d63e908527bc8db1f4bf4ee7", null ],
-    [ "Spi_Hal_BitOrderType", "group__SPI__HAL__AM13E230X.html#gaa07d1b0b0ecedbc560474b4290aa1a94", null ],
-    [ "Spi_Hal_DataWidthType", "group__SPI__HAL__AM13E230X.html#ga8d0f90a605b0298d15f2355d3c465712", null ],
-    [ "Spi_Hal_FrameFormatType", "group__SPI__HAL__AM13E230X.html#ga318ea4ece2aa9d9262dfc392e7698d4f", null ],
-    [ "Spi_Hal_ModeType", "group__SPI__HAL__AM13E230X.html#gae632d6dffabcbc8cd53422bde5377156", null ],
-    [ "Spi_Hal_ParityType", "group__SPI__HAL__AM13E230X.html#ga1a9a2b947c81590c4547d3e5eb09050e", null ],
-    [ "Spi_Hal_StateType", "group__SPI__HAL__AM13E230X.html#ga678ef06c8607ee0f0fe89c16fe494fac", null ],
+    [ "Spi_Hal_BitOrderType", "group__SPI__HAL__AM13E230X.html#gaa07d1b0b0ecedbc560474b4290aa1a94", [
+      [ "SPI_HAL_BITORDER_MSB_FIRST", "group__SPI__HAL__AM13E230X.html#ggaa07d1b0b0ecedbc560474b4290aa1a94a475eba74533d2ba846e83a96f3bf2697", null ],
+      [ "SPI_HAL_BITORDER_LSB_FIRST", "group__SPI__HAL__AM13E230X.html#ggaa07d1b0b0ecedbc560474b4290aa1a94a10353d558ee52c14cdbb5fca0f8942d5", null ]
+    ] ],
+    [ "Spi_Hal_DataWidthType", "group__SPI__HAL__AM13E230X.html#ga8d0f90a605b0298d15f2355d3c465712", [
+      [ "SPI_HAL_DATA_WIDTH_4", "group__SPI__HAL__AM13E230X.html#gga8d0f90a605b0298d15f2355d3c465712a361ade0fbd95908794aa1e79077ec977", null ],
+      [ "SPI_HAL_DATA_WIDTH_5", "group__SPI__HAL__AM13E230X.html#gga8d0f90a605b0298d15f2355d3c465712aef74e00a1b98d6800a26918047fcf6ea", null ],
+      [ "SPI_HAL_DATA_WIDTH_6", "group__SPI__HAL__AM13E230X.html#gga8d0f90a605b0298d15f2355d3c465712a6d655c23a5864fd6e8910f5cdc447510", null ],
+      [ "SPI_HAL_DATA_WIDTH_7", "group__SPI__HAL__AM13E230X.html#gga8d0f90a605b0298d15f2355d3c465712a7576b92d1523b89f59102714221a456b", null ],
+      [ "SPI_HAL_DATA_WIDTH_8", "group__SPI__HAL__AM13E230X.html#gga8d0f90a605b0298d15f2355d3c465712aeb72d70e37eb983189bc8496da0329de", null ],
+      [ "SPI_HAL_DATA_WIDTH_9", "group__SPI__HAL__AM13E230X.html#gga8d0f90a605b0298d15f2355d3c465712af1c9f9d0e6d64067444e0b3d439dcf75", null ],
+      [ "SPI_HAL_DATA_WIDTH_10", "group__SPI__HAL__AM13E230X.html#gga8d0f90a605b0298d15f2355d3c465712a08e0436beb55cef6759a05b3f9a34d7e", null ],
+      [ "SPI_HAL_DATA_WIDTH_11", "group__SPI__HAL__AM13E230X.html#gga8d0f90a605b0298d15f2355d3c465712a641393a6f72f6845d16c37d057597d9f", null ],
+      [ "SPI_HAL_DATA_WIDTH_12", "group__SPI__HAL__AM13E230X.html#gga8d0f90a605b0298d15f2355d3c465712aa614fae1ad1853dc21213fbb1f7660a6", null ],
+      [ "SPI_HAL_DATA_WIDTH_13", "group__SPI__HAL__AM13E230X.html#gga8d0f90a605b0298d15f2355d3c465712af7990bc6642afcd2540a9abe5b71dff3", null ],
+      [ "SPI_HAL_DATA_WIDTH_14", "group__SPI__HAL__AM13E230X.html#gga8d0f90a605b0298d15f2355d3c465712af580a4061a3946d5c8199adb13333537", null ],
+      [ "SPI_HAL_DATA_WIDTH_15", "group__SPI__HAL__AM13E230X.html#gga8d0f90a605b0298d15f2355d3c465712a421646f846cb066fb21789e37ef3af70", null ],
+      [ "SPI_HAL_DATA_WIDTH_16", "group__SPI__HAL__AM13E230X.html#gga8d0f90a605b0298d15f2355d3c465712a7b868a662af8586d9e3898098895c13b", null ]
+    ] ],
+    [ "Spi_Hal_FrameFormatType", "group__SPI__HAL__AM13E230X.html#ga318ea4ece2aa9d9262dfc392e7698d4f", [
+      [ "SPI_HAL_FRAMEFORMAT_MOTO_4WIRE_POL0_PHA0", "group__SPI__HAL__AM13E230X.html#gga318ea4ece2aa9d9262dfc392e7698d4fa852719c8e2e63cd2e82fd27e292ef1ed", null ],
+      [ "SPI_HAL_FRAMEFORMAT_MOTO_4WIRE_POL0_PHA1", "group__SPI__HAL__AM13E230X.html#gga318ea4ece2aa9d9262dfc392e7698d4fa25e487503cf5355d4253b2ef4c72b3ee", null ],
+      [ "SPI_HAL_FRAMEFORMAT_MOTO_4WIRE_POL1_PHA0", "group__SPI__HAL__AM13E230X.html#gga318ea4ece2aa9d9262dfc392e7698d4fab3d0d29b5fe8cde2d2a1ff5a7cdaa034", null ],
+      [ "SPI_HAL_FRAMEFORMAT_MOTO_4WIRE_POL1_PHA1", "group__SPI__HAL__AM13E230X.html#gga318ea4ece2aa9d9262dfc392e7698d4fa00e67b340d8593ba88326d91067b8204", null ],
+      [ "SPI_HAL_FRAMEFORMAT_MOTO_3WIRE_POL0_PHA0", "group__SPI__HAL__AM13E230X.html#gga318ea4ece2aa9d9262dfc392e7698d4fafcc43a9bcd5a0955667b17e53adae945", null ],
+      [ "SPI_HAL_FRAMEFORMAT_MOTO_3WIRE_POL0_PHA1", "group__SPI__HAL__AM13E230X.html#gga318ea4ece2aa9d9262dfc392e7698d4fa9b4543720a973b76f32af24ca691e180", null ],
+      [ "SPI_HAL_FRAMEFORMAT_MOTO_3WIRE_POL1_PHA0", "group__SPI__HAL__AM13E230X.html#gga318ea4ece2aa9d9262dfc392e7698d4fa1a61010a006c3aaf5bb5630fd224575e", null ],
+      [ "SPI_HAL_FRAMEFORMAT_MOTO_3WIRE_POL1_PHA1", "group__SPI__HAL__AM13E230X.html#gga318ea4ece2aa9d9262dfc392e7698d4fa5f613a171753abc0e03ba706621fa56a", null ],
+      [ "SPI_HAL_FRAMEFORMAT_TI", "group__SPI__HAL__AM13E230X.html#gga318ea4ece2aa9d9262dfc392e7698d4fad436d7054b337e941d49fd414fba6605", null ]
+    ] ],
+    [ "Spi_Hal_ModeType", "group__SPI__HAL__AM13E230X.html#gae632d6dffabcbc8cd53422bde5377156", [
+      [ "SPI_HAL_MODE_CONTROLLER", "group__SPI__HAL__AM13E230X.html#ggae632d6dffabcbc8cd53422bde5377156accbf7039ba715b3ac8d10848b409de62", null ],
+      [ "SPI_HAL_MODE_PERIPHERAL", "group__SPI__HAL__AM13E230X.html#ggae632d6dffabcbc8cd53422bde5377156a72f59a010bf7cf8923f5c9fe771bc470", null ]
+    ] ],
+    [ "Spi_Hal_ParityType", "group__SPI__HAL__AM13E230X.html#ga1a9a2b947c81590c4547d3e5eb09050e", [
+      [ "SPI_HAL_PARITY_NONE", "group__SPI__HAL__AM13E230X.html#gga1a9a2b947c81590c4547d3e5eb09050ea586496d78769377771b2ee5b379b406b", null ],
+      [ "SPI_HAL_PARITY_ODD", "group__SPI__HAL__AM13E230X.html#gga1a9a2b947c81590c4547d3e5eb09050eac3356fac62a3595d9e21ee44cd945ebc", null ],
+      [ "SPI_HAL_PARITY_EVEN", "group__SPI__HAL__AM13E230X.html#gga1a9a2b947c81590c4547d3e5eb09050eaa4393cf0eae4faf7279de20366146632", null ]
+    ] ],
+    [ "Spi_Hal_StateType", "group__SPI__HAL__AM13E230X.html#ga678ef06c8607ee0f0fe89c16fe494fac", [
+      [ "SPI_HAL_STATE_UNCONFIGURED", "group__SPI__HAL__AM13E230X.html#gga678ef06c8607ee0f0fe89c16fe494facae65182a952610574bdaaa5c4f5c5e3f5", null ],
+      [ "SPI_HAL_STATE_READY", "group__SPI__HAL__AM13E230X.html#gga678ef06c8607ee0f0fe89c16fe494faca8d55e6904bf4f237f2fe952aa77d5496", null ],
+      [ "SPI_HAL_STATE_TRANSFER", "group__SPI__HAL__AM13E230X.html#gga678ef06c8607ee0f0fe89c16fe494faca6470c7ff3565aa5860577ae47eac211d", null ]
+    ] ],
     [ "Spi_Hal_DeInit", "group__SPI__HAL__AM13E230X.html#gab6d5531916bd1ac4fa8c586dd8664ca7", null ],
     [ "Spi_Hal_DiscardRxFifoContents", "group__SPI__HAL__AM13E230X.html#ga5ee6b53a69a32bd525c14ce353104712", null ],
     [ "Spi_Hal_DiscardTxFifoContents", "group__SPI__HAL__AM13E230X.html#gaac1ccb9097ce56497ada99e0478da24e", null ],

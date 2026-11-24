@@ -1,0 +1,716 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3-Shunt FOC (DRV8323RH) - AM13E232X Peripheral Configuration &mdash; AM13E232X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../../../_static/ti-logo.png"/>
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="API Guide" href="../../../doxybook2-md-files/index_groups.html" />
+    <link rel="prev" title="3-Shunt Sensorless FOC motor control solution using the DRV8323RH gate driver" href="generated_files/3sh_sen_less_foc_drv8323rh/README.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            AM13E232X SDK User Guide v26.02.00
+              <img src="../../../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../../solutions/solutions.html">Solutions</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="../../solutions/solutions.html#overview">Overview</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../../solutions/am13e232x/ethercat/solutions_ethercat.html">Solutions - EtherCAT</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="../../solutions/am13e2x/motor_control/solutions_motor_control.html">Solutions - Motor Control</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../../solutions/am13e2x/motor_control/control_algorithms.html">Control Algorithms</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../solutions/am13e2x/motor_control/motor_control_architecture.html">Motor Control Architecture</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../../solutions/am13e2x/motor_control/solutions_motor_control.html#examples">Examples</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../doxybook2-md-files/index_groups.html">API Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">AM13E232X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../solutions/solutions.html">Solutions</a></li>
+          <li class="breadcrumb-item"><a href="../../solutions/am13e2x/motor_control/solutions_motor_control.html">Solutions - Motor Control</a></li>
+          <li class="breadcrumb-item"><a href="3sh_sen_less_foc_drv8323rh_index.html">3-Shunt Sensorless FOC — DRV8323RH</a></li>
+      <li class="breadcrumb-item active">3-Shunt FOC (DRV8323RH) - AM13E232X Peripheral Configuration</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="shunt-foc-drv8323rh-am13e232x-peripheral-configuration">
+<h1>3-Shunt FOC (DRV8323RH) - AM13E232X Peripheral Configuration<a class="headerlink" href="#shunt-foc-drv8323rh-am13e232x-peripheral-configuration" title="Link to this heading"></a></h1>
+<p>This page documents how the AM13E232X peripherals are configured by SysConfig
+(<a class="reference download internal" download="" href="../../../_downloads/d2f3f476d78e34ca362b0fb8ff145edd/3sh_sen_less_foc_drv8323rh_am13e232x.syscfg"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">3sh_sen_less_foc_drv8323rh_am13e232x.syscfg</span></code></span></a>)
+for the LP-AM13E232X + BOOSTXL-DRV8323RH combination.</p>
+<p>All values below are taken from that <code class="docutils literal notranslate"><span class="pre">.syscfg</span></code> file. Pin names are MCU pin names as assigned in
+SysConfig. If you change the <code class="docutils literal notranslate"><span class="pre">.syscfg</span></code>, this page must be updated to match.</p>
+<p>The software handles that bind these SysConfig instances to the FOC library are set in
+<a class="reference download internal" download="" href="../../../_downloads/a6cb168eddbf51dd120bfcac42a685f6/system_config.c"><span class="xref download myst"><code class="docutils literal notranslate"><span class="pre">system_config.c</span></code></span></a>.</p>
+<section id="system-level-signal-flow">
+<h2>System-Level Signal Flow<a class="headerlink" href="#system-level-signal-flow" title="Link to this heading"></a></h2>
+<div class="graphviz"><object data="../../../_images/graphviz-18ad1f57fdb04ca5d5f3906d3fba1e3ae2310f2c.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph overview {
+    graph [fontname=&quot;helvetica&quot; rankdir=LR];
+    node  [fontname=&quot;helvetica&quot; margin=&quot;0.15&quot;];
+    edge  [fontname=&quot;helvetica&quot; fontsize=9];
+
+    node [shape=cds style=filled fillcolor=&quot;#A0FFA0&quot;];
+        PINS_I [label=&quot;Current sense pins\nPA30 / PB27 / PB28&quot;]
+        PINS_V [label=&quot;Voltage sense pins\nPA27 / PB30 / PA29 / PC7&quot;]
+        PINS_PWM [label=&quot;PWM pins\nPC10 - PC15&quot;]
+        PIN_NF [label=&quot;nFAULT\nPA26&quot;]
+
+    node [shape=rectangle style=filled fillcolor=&quot;#A0A0FF&quot;];
+        ADC  [label=&quot;ADC0 / ADC1 / ADC2&quot;]
+        PWM  [label=&quot;MCPWM0\nUp-Down&quot;]
+        CMP  [label=&quot;CMPSS0/1/2\nOC protection&quot;]
+        ECAP [label=&quot;ECAP\nIPD capture&quot;]
+
+    node [shape=rectangle style=filled fillcolor=&quot;#FFA0A0&quot;];
+        XBAR [label=&quot;INPUTXBAR /\nPWMXBAR /\nOUTPUTXBAR&quot;]
+
+    PINS_I -&gt; ADC
+    PINS_V -&gt; ADC
+    PWM -&gt; PINS_PWM
+    PWM -&gt; ADC [label=&quot;SOCA trigger&quot; style=dashed]
+    PINS_I -&gt; CMP
+    PIN_NF -&gt; XBAR
+    CMP -&gt; XBAR
+    XBAR -&gt; PWM [label=&quot;TripZone&quot;]
+    XBAR -&gt; ECAP
+}</p></object></div>
+</section>
+<hr class="docutils" />
+<section id="mcpwm0-three-phase-pwm-generation">
+<h2>1. MCPWM0 — Three-Phase PWM Generation<a class="headerlink" href="#mcpwm0-three-phase-pwm-generation" title="Link to this heading"></a></h2>
+<p><strong>SysConfig instance:</strong> <code class="docutils literal notranslate"><span class="pre">MTR1_MCPWM_BASE</span></code> → peripheral <code class="docutils literal notranslate"><span class="pre">MCPWM0</span></code></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Counter mode</p></td>
+<td><p>Up-Down (centre-aligned), <code class="docutils literal notranslate"><span class="pre">DL_MCPWM_COUNTER_MODE_UP_DOWN</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Time-base period</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">periodValue</span> <span class="pre">=</span> <span class="pre">12500</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Dead-band RED</p></td>
+<td><p>25 time-base cycles</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dead-band FED</p></td>
+<td><p>12 time-base cycles</p></td>
+</tr>
+<tr class="row-even"><td><p>FED polarity</p></td>
+<td><p>Active-low</p></td>
+</tr>
+<tr class="row-odd"><td><p>ADC SOC-A trigger</p></td>
+<td><p>Counter up, CmpC (<code class="docutils literal notranslate"><span class="pre">DL_MCPWM_SOC_TBCTR_U_CMPC</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Trip action</p></td>
+<td><p>Force A and B low (<code class="docutils literal notranslate"><span class="pre">DL_MCPWM_TZ_ACTION_LOW</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>One-shot trip sources</p></td>
+<td><p>OST1, OST2, OST3</p></td>
+</tr>
+<tr class="row-even"><td><p>Emulation mode</p></td>
+<td><p>Free-run</p></td>
+</tr>
+</tbody>
+</table>
+<p>The PWM frequency follows from the time-base clock and <code class="docutils literal notranslate"><span class="pre">periodValue</span></code>. The motor-control
+software also uses <code class="docutils literal notranslate"><span class="pre">USER_M1_PWM_FREQ_kHz</span></code> in <code class="docutils literal notranslate"><span class="pre">user_mtr1.h</span></code> / <code class="docutils literal notranslate"><span class="pre">user_motor.h</span></code> to compute its
+timing; keep the <code class="docutils literal notranslate"><span class="pre">.syscfg</span></code> period and that macro consistent.</p>
+<section id="pwm-pin-mapping">
+<h3>PWM Pin Mapping<a class="headerlink" href="#pwm-pin-mapping" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>PWM Output</p></th>
+<th class="head"><p>AM13E232X Pin</p></th>
+<th class="head"><p>DRV8323RH Signal</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MCPWM0 1A (Phase A High)</p></td>
+<td><p>PC15</p></td>
+<td><p>INHA</p></td>
+</tr>
+<tr class="row-odd"><td><p>MCPWM0 1B (Phase A Low)</p></td>
+<td><p>PC14</p></td>
+<td><p>INLA</p></td>
+</tr>
+<tr class="row-even"><td><p>MCPWM0 2A (Phase B High)</p></td>
+<td><p>PC11</p></td>
+<td><p>INHB</p></td>
+</tr>
+<tr class="row-odd"><td><p>MCPWM0 2B (Phase B Low)</p></td>
+<td><p>PC10</p></td>
+<td><p>INLB</p></td>
+</tr>
+<tr class="row-even"><td><p>MCPWM0 3A (Phase C High)</p></td>
+<td><p>PC13</p></td>
+<td><p>INHC</p></td>
+</tr>
+<tr class="row-odd"><td><p>MCPWM0 3B (Phase C Low)</p></td>
+<td><p>PC12</p></td>
+<td><p>INLC</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<hr class="docutils" />
+<section id="adc-current-and-voltage-sensing">
+<h2>2. ADC — Current and Voltage Sensing<a class="headerlink" href="#adc-current-and-voltage-sensing" title="Link to this heading"></a></h2>
+<p>All three ADC instances are triggered by <code class="docutils literal notranslate"><span class="pre">MCPWM0_SOCA</span></code> (<code class="docutils literal notranslate"><span class="pre">DL_ADC_TRIGGER_MCPWM0_SOCA</span></code>) with a
+sample window of 19, so the phase currents and voltages are sampled at the PWM centre point.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Signal Name</p></th>
+<th class="head"><p>ADC Instance</p></th>
+<th class="head"><p>SOC</p></th>
+<th class="head"><p>AM13E232X Pin</p></th>
+<th class="head"><p>AIN Channel</p></th>
+<th class="head"><p>Measurement</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MTR1_IW_SEN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ADC_0</span></code></p></td>
+<td><p>SOC0</p></td>
+<td><p>PA30</p></td>
+<td><p>AIN32</p></td>
+<td><p>Phase W current</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MTR1_VU_SEN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ADC_0</span></code></p></td>
+<td><p>SOC1</p></td>
+<td><p>PA27</p></td>
+<td><p>AIN29</p></td>
+<td><p>Phase U voltage</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MTR1_IV_SEN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ADC_1</span></code></p></td>
+<td><p>SOC0</p></td>
+<td><p>PB27</p></td>
+<td><p>AIN37</p></td>
+<td><p>Phase V current</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MTR1_VV_SEN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ADC_1</span></code></p></td>
+<td><p>SOC1</p></td>
+<td><p>PB30</p></td>
+<td><p>AIN40</p></td>
+<td><p>Phase V voltage</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MTR1_IU_SEN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ADC_2</span></code></p></td>
+<td><p>SOC0</p></td>
+<td><p>PB28</p></td>
+<td><p>AIN38</p></td>
+<td><p>Phase U current</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MTR1_VW_SEN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ADC_2</span></code></p></td>
+<td><p>SOC1</p></td>
+<td><p>PA29</p></td>
+<td><p>AIN31</p></td>
+<td><p>Phase W voltage</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MTR1_VDC_SEN</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ADC_2</span></code></p></td>
+<td><p>SOC2</p></td>
+<td><p>PC7</p></td>
+<td><p>AIN19</p></td>
+<td><p>DC bus voltage</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ADC_0</span></code> does not set <code class="docutils literal notranslate"><span class="pre">adcBase</span></code> in the <code class="docutils literal notranslate"><span class="pre">.syscfg</span></code> (SysConfig default), <code class="docutils literal notranslate"><span class="pre">ADC_1</span></code> is <code class="docutils literal notranslate"><span class="pre">ADC1</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ADC_2</span></code> is <code class="docutils literal notranslate"><span class="pre">ADC2</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ADC_0</span></code> INT1 is registered as the FOC interrupt, named <code class="docutils literal notranslate"><span class="pre">motor1CtrlISR</span></code>, with priority 0.
+The <code class="docutils literal notranslate"><span class="pre">.syscfg</span></code> sets <code class="docutils literal notranslate"><span class="pre">enable</span> <span class="pre">=</span> <span class="pre">false</span></code> for this interrupt, so it is not enabled by the
+SysConfig-generated initialization.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ADC_1</span></code> and <code class="docutils literal notranslate"><span class="pre">ADC_2</span></code> each enable post-processing block <code class="docutils literal notranslate"><span class="pre">PPB1</span></code>.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="cmpss-hardware-overcurrent-protection">
+<h2>3. CMPSS — Hardware Overcurrent Protection<a class="headerlink" href="#cmpss-hardware-overcurrent-protection" title="Link to this heading"></a></h2>
+<p>Three CMPSS-Lite instances use the high comparator only. The negative input is the internal
+DAC (initial value <strong>1800</strong>) and the positive input is the phase-current pin.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>SysConfig Name</p></th>
+<th class="head"><p>CMPSS Instance</p></th>
+<th class="head"><p>Positive Input Pin</p></th>
+<th class="head"><p>Phase Current</p></th>
+<th class="head"><p>Filter</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MTR1_CMPSS_U_BASE</span></code></p></td>
+<td><p>CMPSS0 (default)</p></td>
+<td><p>PB28</p></td>
+<td><p>U (<code class="docutils literal notranslate"><span class="pre">MTR1_IU_SEN</span></code>)</p></td>
+<td><p>prescale 1, window 8, threshold 8</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MTR1_CMPSS_V_BASE</span></code></p></td>
+<td><p>CMPSS1</p></td>
+<td><p>PB27</p></td>
+<td><p>V (<code class="docutils literal notranslate"><span class="pre">MTR1_IV_SEN</span></code>)</p></td>
+<td><p>prescale 1, window 8, threshold 8</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MTR1_CMPSS_W_BASE</span></code></p></td>
+<td><p>CMPSS2</p></td>
+<td><p>PA30</p></td>
+<td><p>W (<code class="docutils literal notranslate"><span class="pre">MTR1_IW_SEN</span></code>)</p></td>
+<td><p>prescale 1, window 8, threshold 8</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>Trip source is the filtered output (<code class="docutils literal notranslate"><span class="pre">DL_CMPSSLITE_TRIP_FILTER</span></code>), inverted.</p></li>
+<li><p>Asynchronous output is enabled on all three high filters.</p></li>
+<li><p>The low DAC of <code class="docutils literal notranslate"><span class="pre">MTR1_CMPSS_W_BASE</span></code> (CMPSS2) is routed to the pin as an analog output
+(<code class="docutils literal notranslate"><span class="pre">lowDAC.enableDACOUT</span> <span class="pre">=</span> <span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">PA4</span></code> / AIN10). This is used by the DAC plotting feature
+described in the Motor Parameter Tuning guide.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="crossbar-inputxbar-pwmxbar-outputxbar">
+<h2>4. Crossbar (INPUTXBAR / PWMXBAR / OUTPUTXBAR)<a class="headerlink" href="#crossbar-inputxbar-pwmxbar-outputxbar" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Crossbar</p></th>
+<th class="head"><p>SysConfig Name</p></th>
+<th class="head"><p>Source</p></th>
+<th class="head"><p>Destination</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>INPUTXBAR1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MTR1_STOP_ACTION</span></code></p></td>
+<td><p>Driven low (<code class="docutils literal notranslate"><span class="pre">DL_XBAR_DRIVE_LOW</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MTR_STOP_INPUT</span></code> (PWMXBAR, <code class="docutils literal notranslate"><span class="pre">DL_XBAR_PWM_INPUTXBAR1</span></code>)</p></td>
+<td><p>Software motor stop</p></td>
+</tr>
+<tr class="row-odd"><td><p>INPUTXBAR2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MTR1_nFAULT_TRIP</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GPIO26_PA26</span></code> (nFAULT)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MTR1_GD_nFAULT_XBAR_INP</span></code> (PWMXBAR, trip <code class="docutils literal notranslate"><span class="pre">DL_XBAR_TRIP2</span></code>)</p></td>
+<td><p>Gate driver fault trip</p></td>
+</tr>
+<tr class="row-even"><td><p>PWMXBAR</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MTR1_CMP_nFAULT_XBAR_INP</span></code></p></td>
+<td><p>CMPSS0/1/2 CTRIPH, inverted</p></td>
+<td><p>Trip <code class="docutils literal notranslate"><span class="pre">DL_XBAR_TRIP3</span></code></p></td>
+<td><p>Hardware overcurrent trip</p></td>
+</tr>
+<tr class="row-odd"><td><p>OUTPUTXBAR5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IPD_ECAP_INPUT</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DL_XBAR_OUT_CMPSS0_CTRIPOUTH</span></code></p></td>
+<td><p>ECAP input and pin PA11</p></td>
+<td><p>IPD pulse capture</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Software mapping</strong> in <code class="docutils literal notranslate"><span class="pre">system_config.c</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="p">.</span><span class="n">pwmCfg</span><span class="p">.</span><span class="n">MotorStoptripInputXBARSource</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DL_XBAR_INPUT1</span><span class="w">           </span><span class="cm">/* INPUTXBAR1 */</span>
+<span class="p">.</span><span class="n">pwmCfg</span><span class="p">.</span><span class="n">MotorStopTZSource</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="n">DL_MCPWM_TZ_SIGNAL_OST1</span>
+<span class="p">.</span><span class="n">pwmCfg</span><span class="p">.</span><span class="n">GateDriverFaultTZSource</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">DL_MCPWM_TZ_SIGNAL_OST2</span>
+<span class="p">.</span><span class="n">pwmCfg</span><span class="p">.</span><span class="n">overCurrentTZSouce</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="n">DL_MCPWM_TZ_SIGNAL_OST3</span>
+</pre></div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="ecap-ipd-pulse-capture">
+<h2>5. ECAP — IPD Pulse Capture<a class="headerlink" href="#ecap-ipd-pulse-capture" title="Link to this heading"></a></h2>
+<p><strong>SysConfig instance:</strong> <code class="docutils literal notranslate"><span class="pre">IPD_CAPTURE</span></code>
+<strong>Software handle:</strong> <code class="docutils literal notranslate"><span class="pre">halFOCConfig_M1.ecapIPDConfig.base</span> <span class="pre">=</span> <span class="pre">IPD_CAPTURE_BASE</span></code></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Input source</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DL_ECAP_INPUT_OUTPUTXBAR5</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Reset counters</p></td>
+<td><p>Enabled</p></td>
+</tr>
+<tr class="row-even"><td><p>Sync-out</p></td>
+<td><p>Disabled (<code class="docutils literal notranslate"><span class="pre">DL_ECAP_SYNC_OUT_DISABLED</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Capture event</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">DL_ECAP_EVENT_1</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="gpio-gate-driver-control-and-diagnostics">
+<h2>6. GPIO — Gate Driver Control and Diagnostics<a class="headerlink" href="#gpio-gate-driver-control-and-diagnostics" title="Link to this heading"></a></h2>
+<p><strong>SysConfig group:</strong> <code class="docutils literal notranslate"><span class="pre">MTR1_GATE_DRIVER</span></code></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>GPIO Name</p></th>
+<th class="head"><p>Pin</p></th>
+<th class="head"><p>Direction</p></th>
+<th class="head"><p>Notes</p></th>
+<th class="head"><p>DRV8323RH Signal</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GATE_EN_GPIO</span></code></p></td>
+<td><p>PB31</p></td>
+<td><p>Output</p></td>
+<td><p>Initial value SET, pull-up</p></td>
+<td><p>ENABLE</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nFAULT_GPIO</span></code></p></td>
+<td><p>PA26</p></td>
+<td><p>Input</p></td>
+<td><p>Standard-drive IO structure</p></td>
+<td><p>nFAULT</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GATE_MODE_GPIO</span></code></p></td>
+<td><p>PB7</p></td>
+<td><p>Output</p></td>
+<td><p>Pull-down</p></td>
+<td><p>MODE</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GATE_GAIN_GPIO</span></code></p></td>
+<td><p>PD5</p></td>
+<td><p>Input</p></td>
+<td><p></p></td>
+<td><p>GAIN</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GATE_CAL_GPIO</span></code></p></td>
+<td><p>PC31</p></td>
+<td><p>Output</p></td>
+<td><p></p></td>
+<td><p>CAL</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>SysConfig group:</strong> <code class="docutils literal notranslate"><span class="pre">MTR1_FOC_CTRL</span></code></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>GPIO Name</p></th>
+<th class="head"><p>Pin</p></th>
+<th class="head"><p>Direction</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">FAULT_OUTPUT_GPIO</span></code></p></td>
+<td><p>PB6</p></td>
+<td><p>Output</p></td>
+<td><p>Fault indicator output</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ISR_TIMING</span></code></p></td>
+<td><p>PA23</p></td>
+<td><p>Output</p></td>
+<td><p>ISR timing measurement (toggled in the FOC ISR)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="uart-serial-data-plot">
+<h2>7. UART — Serial Data Plot<a class="headerlink" href="#uart-serial-data-plot" title="Link to this heading"></a></h2>
+<p><strong>SysConfig instance:</strong> <code class="docutils literal notranslate"><span class="pre">SERIAL_DATA_PLOT</span></code> → <code class="docutils literal notranslate"><span class="pre">UC1</span></code></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Baud rate</p></td>
+<td><p>10 000 000 bps</p></td>
+</tr>
+<tr class="row-odd"><td><p>Oversampling</p></td>
+<td><p>8x</p></td>
+</tr>
+<tr class="row-even"><td><p>FIFO</p></td>
+<td><p>Enabled</p></td>
+</tr>
+<tr class="row-odd"><td><p>TX pin</p></td>
+<td><p>PA0</p></td>
+</tr>
+<tr class="row-even"><td><p>RX pin</p></td>
+<td><p>PA1</p></td>
+</tr>
+</tbody>
+</table>
+<p>Used for high-speed streaming of motor variables to a serial plotter during development and
+tuning. See the Motor Parameter Tuning guide for the packet format.</p>
+</section>
+<hr class="docutils" />
+<section id="system-clock">
+<h2>8. System Clock<a class="headerlink" href="#system-clock" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Clock profile</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CONFIG_CLOCK_PROFILE_XTAL_SE_250</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>VREF source</p></td>
+<td><p>Internal 3.3 V (<code class="docutils literal notranslate"><span class="pre">DL_SYSCTL_VREF_INTERNAL_3_3_V</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>Debug pins</p></td>
+<td><p>PA13 (SWDIO), PA14 (SWCLK), PA15 (TDI), PA19 (SWO)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Crystal input</p></td>
+<td><p>PC16 (X1)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="complete-pin-summary">
+<h2>Complete Pin Summary<a class="headerlink" href="#complete-pin-summary" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>AM13E232X Pin</p></th>
+<th class="head"><p>Signal Name</p></th>
+<th class="head"><p>Peripheral</p></th>
+<th class="head"><p>Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PA0</p></td>
+<td><p>UART TX</p></td>
+<td><p>UC1</p></td>
+<td><p>Serial plot TX</p></td>
+</tr>
+<tr class="row-odd"><td><p>PA1</p></td>
+<td><p>UART RX</p></td>
+<td><p>UC1</p></td>
+<td><p>Serial plot RX</p></td>
+</tr>
+<tr class="row-even"><td><p>PA4</p></td>
+<td><p>CMPSS2 DAC-L out</p></td>
+<td><p>CMPSS2</p></td>
+<td><p>DAC analog output</p></td>
+</tr>
+<tr class="row-odd"><td><p>PA11</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IPD_ECAP_INPUT</span></code></p></td>
+<td><p>OUTPUTXBAR5</p></td>
+<td><p>IPD async trip output</p></td>
+</tr>
+<tr class="row-even"><td><p>PA23</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ISR_TIMING</span></code></p></td>
+<td><p>GPIO</p></td>
+<td><p>ISR timing toggle</p></td>
+</tr>
+<tr class="row-odd"><td><p>PA26</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nFAULT_GPIO</span></code> / INPUTXBAR2</p></td>
+<td><p>GPIO + XBAR</p></td>
+<td><p>DRV8323RH nFAULT</p></td>
+</tr>
+<tr class="row-even"><td><p>PA27</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MTR1_VU_SEN</span></code></p></td>
+<td><p>ADC_0 SOC1</p></td>
+<td><p>Phase U voltage</p></td>
+</tr>
+<tr class="row-odd"><td><p>PA29</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MTR1_VW_SEN</span></code></p></td>
+<td><p>ADC_2 SOC1</p></td>
+<td><p>Phase W voltage</p></td>
+</tr>
+<tr class="row-even"><td><p>PA30</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MTR1_IW_SEN</span></code> / CMPSS2 positive</p></td>
+<td><p>ADC_0 SOC0 / CMPSS2</p></td>
+<td><p>Phase W current + OC</p></td>
+</tr>
+<tr class="row-odd"><td><p>PB6</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FAULT_OUTPUT_GPIO</span></code></p></td>
+<td><p>GPIO</p></td>
+<td><p>Fault indicator</p></td>
+</tr>
+<tr class="row-even"><td><p>PB7</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GATE_MODE_GPIO</span></code></p></td>
+<td><p>GPIO</p></td>
+<td><p>DRV8323RH MODE</p></td>
+</tr>
+<tr class="row-odd"><td><p>PB27</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MTR1_IV_SEN</span></code> / CMPSS1 positive</p></td>
+<td><p>ADC_1 SOC0 / CMPSS1</p></td>
+<td><p>Phase V current + OC</p></td>
+</tr>
+<tr class="row-even"><td><p>PB28</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MTR1_IU_SEN</span></code> / CMPSS0 positive</p></td>
+<td><p>ADC_2 SOC0 / CMPSS0</p></td>
+<td><p>Phase U current + OC</p></td>
+</tr>
+<tr class="row-odd"><td><p>PB30</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MTR1_VV_SEN</span></code></p></td>
+<td><p>ADC_1 SOC1</p></td>
+<td><p>Phase V voltage</p></td>
+</tr>
+<tr class="row-even"><td><p>PB31</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GATE_EN_GPIO</span></code></p></td>
+<td><p>GPIO</p></td>
+<td><p>DRV8323RH ENABLE</p></td>
+</tr>
+<tr class="row-odd"><td><p>PC7</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MTR1_VDC_SEN</span></code></p></td>
+<td><p>ADC_2 SOC2</p></td>
+<td><p>DC bus voltage</p></td>
+</tr>
+<tr class="row-even"><td><p>PC10</p></td>
+<td><p>MCPWM0 2B</p></td>
+<td><p>MCPWM0</p></td>
+<td><p>Phase B Low</p></td>
+</tr>
+<tr class="row-odd"><td><p>PC11</p></td>
+<td><p>MCPWM0 2A</p></td>
+<td><p>MCPWM0</p></td>
+<td><p>Phase B High</p></td>
+</tr>
+<tr class="row-even"><td><p>PC12</p></td>
+<td><p>MCPWM0 3B</p></td>
+<td><p>MCPWM0</p></td>
+<td><p>Phase C Low</p></td>
+</tr>
+<tr class="row-odd"><td><p>PC13</p></td>
+<td><p>MCPWM0 3A</p></td>
+<td><p>MCPWM0</p></td>
+<td><p>Phase C High</p></td>
+</tr>
+<tr class="row-even"><td><p>PC14</p></td>
+<td><p>MCPWM0 1B</p></td>
+<td><p>MCPWM0</p></td>
+<td><p>Phase A Low</p></td>
+</tr>
+<tr class="row-odd"><td><p>PC15</p></td>
+<td><p>MCPWM0 1A</p></td>
+<td><p>MCPWM0</p></td>
+<td><p>Phase A High</p></td>
+</tr>
+<tr class="row-even"><td><p>PC31</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GATE_CAL_GPIO</span></code></p></td>
+<td><p>GPIO</p></td>
+<td><p>DRV8323RH CAL</p></td>
+</tr>
+<tr class="row-odd"><td><p>PD5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GATE_GAIN_GPIO</span></code></p></td>
+<td><p>GPIO</p></td>
+<td><p>DRV8323RH GAIN</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="generated_files/3sh_sen_less_foc_drv8323rh/README.html" class="btn btn-neutral float-left" title="3-Shunt Sensorless FOC motor control solution using the DRV8323RH gate driver" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../../doxybook2-md-files/index_groups.html" class="btn btn-neutral float-right" title="API Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

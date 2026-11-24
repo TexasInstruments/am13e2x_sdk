@@ -59,7 +59,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../sbom/sbom.html">Software Bill of Materials</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../driverlib.html">Driverlib</a><ul class="current">
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Flash</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#dl-flash-flash-recommended">dl_flash — Flash (Recommended)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#flashapi-flash-recommended">flashapi — Flash (Recommended)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#when-to-use">When to use</a></li>
 </ul>
 </li>
@@ -127,9 +127,9 @@ interface configuration.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><strong>Flash</strong></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flashapi.h</span></code></p></td>
 <td><p>High-level flash erase and program operations (recommended)</p></td>
-<td><p><strong><a class="reference internal" href="../../../doxybook2-md-files/group__DL__FLASH__AM13E230X.html"><span class="std std-doc">FLASH API Guide</span></a></strong></p></td>
+<td><p><strong><a class="reference internal" href="#../../../doxybook2-md-files/group__DL__FLASH__AM13E230X.md"><span class="xref myst">FLASH API Guide</span></a></strong></p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>FlashCTL</strong></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code></p></td>
@@ -144,8 +144,8 @@ interface configuration.</p>
 </tbody>
 </table>
 <hr class="docutils" />
-<section id="dl-flash-flash-recommended">
-<h2>dl_flash — Flash (Recommended)<a class="headerlink" href="#dl-flash-flash-recommended" title="Link to this heading"></a></h2>
+<section id="flashapi-flash-recommended">
+<h2>flashapi — Flash (Recommended)<a class="headerlink" href="#flashapi-flash-recommended" title="Link to this heading"></a></h2>
 <p>The Flash module is the <strong>recommended high-level</strong> interface for flash erase and program
 operations. It wraps the FlashCTL APIs and handles address validation, semaphore
 acquisition/release, sector unprotection, ECC generation, and post-operation verification
@@ -161,7 +161,7 @@ automatically.</p>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> only supports programming the <strong>MAIN flash bank</strong>. To program the non-main flash
+<p><code class="docutils literal notranslate"><span class="pre">flashapi.h</span></code> only supports programming the <strong>MAIN flash bank</strong>. To program the non-main flash
 bank, use the lower-level <code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code> APIs directly.</p>
 </div>
 </section>
@@ -176,7 +176,7 @@ parameters such as address, byte-enable masks, data registers, ECC overrides, an
 sector/bank protection.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>TI recommends using the higher-level <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> APIs for most use cases.
+<p>TI recommends using the higher-level <code class="docutils literal notranslate"><span class="pre">flashapi.h</span></code> APIs for most use cases.
 Use <code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code> only when you need fine-grained control that the high-level
 APIs do not provide.</p>
 </div>
@@ -186,16 +186,16 @@ APIs do not provide.</p>
 <ul class="simple">
 <li><p>The flash semaphore <strong>must be acquired</strong> before the first FlashCTL API call and
 <strong>released</strong> at the end of the flash code sequence.</p></li>
-<li><p>The higher-level <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> APIs <strong>internally acquire and release</strong> the flash
+<li><p>The higher-level <code class="docutils literal notranslate"><span class="pre">flashapi.h</span></code> APIs <strong>internally acquire and release</strong> the flash
 semaphore on every call.</p></li>
 <li><p><strong>FlashCTL only:</strong> When exclusively using <code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code> APIs, acquire the flash
 semaphore once at the start of the flash code sequence and release it at the end of
 the flash code sequence.</p></li>
-<li><p><strong>Intermixing <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> and <code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code>:</strong> Each <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> API call
+<li><p><strong>Intermixing <code class="docutils literal notranslate"><span class="pre">flashapi.h</span></code> and <code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code>:</strong> Each <code class="docutils literal notranslate"><span class="pre">flashapi.h</span></code> API call
 internally releases the flash semaphore upon return. When a <code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code> call
-follows a <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> call, the flash semaphore <strong>must be re-acquired</strong> before the
+follows a <code class="docutils literal notranslate"><span class="pre">flashapi.h</span></code> call, the flash semaphore <strong>must be re-acquired</strong> before the
 <code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code> call. This rule applies at every point in the code sequence where a
-<code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code> call is preceded by a <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> call.</p></li>
+<code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code> call is preceded by a <code class="docutils literal notranslate"><span class="pre">flashapi.h</span></code> call.</p></li>
 </ul>
 </div>
 <hr class="docutils" />
