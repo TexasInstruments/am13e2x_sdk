@@ -323,7 +323,7 @@ int main()
 
     /* Enable internal loopback for verification
        Monitor the MCPWM pin using GPIO. Enable IOMUX INENA in order to loopback MCPWM signal to GPIO */
-    DL_GPIO_setInputEnableBit(IOMUX_PINCM_PB3, DL_GPIO_INPUT_ENABLE);
+    DL_GPIO_setInputEnableBit(APP_MCPWM_1A_GPIO_NUM, DL_GPIO_INPUT_ENABLE);
 
     /* Enable ECAP timestamp capture */
     DL_ECAP_startCounter(APP_ECAP_PWMA_CAPTURE_INST);

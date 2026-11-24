@@ -47,9 +47,9 @@
 /*                 Private Definitions and Macros                             */
 /* ========================================================================== */
 
-#define APP_I2C_BUFFER_SIZE_BYTES     16
-#define APP_I2C_TIMEOUT_COUNT         100000
-#define APP_I2C_MODULO_BASE           256U
+#define APP_I2C_BUFFER_SIZE_BYTES     (20U)
+#define APP_I2C_TIMEOUT_COUNT         (0x10000U)
+#define APP_I2C_MODULO_BASE           (256U)
 #define APP_I2C_HW_BUSY_TIMEOUT_COUNT (10000U)
 
 #define APP_I2C_CIPHER_MODE_COMPARISON_TRUE  (1U)
@@ -89,11 +89,14 @@ static void App_I2c_ExampleInitialization(void);
 
 int main(void)
 {
-    sint32                            status = I2C_HAL_ERROR_NONE;
-    I2c_Hal_ControllerTransactionType controllerTxConfig, controllerRxConfig;
-    I2c_Hal_TargetTransactionType     targetRxConfig, targetTxConfig;
-    boolean                           transferSuccess = FALSE;
-    int                               returnStatus    = 0;
+    I2c_Hal_ControllerTransactionType controllerRxConfig;
+    I2c_Hal_ControllerTransactionType controllerTxConfig;
+    I2c_Hal_TargetTransactionType     targetRxConfig;
+    I2c_Hal_TargetTransactionType     targetTxConfig;
+
+    sint32  status          = I2C_HAL_ERROR_NONE;
+    boolean transferSuccess = FALSE;
+    int     returnStatus    = 0;
 
     Device_Init();
 
@@ -120,13 +123,12 @@ int main(void)
     App_I2c_ControllerTransferError = FALSE;
     App_I2c_TargetTransferError     = FALSE;
 
-    /* Setup target receiver */
     targetRxConfig.BufferPtr       = App_I2c_TargetRxBuffer;
     targetRxConfig.SizeInBytes     = APP_I2C_BUFFER_SIZE_BYTES;
-    targetRxConfig.TransferOptions = I2C_HAL_TRANSFER_OPTION_READ | I2C_HAL_TRANSFER_OPTION_CLOCK_STRETCH_ENABLE;
+    targetRxConfig.TransferOptions = I2C_HAL_TARGET_TRANSFER_OPTION_RX;
 
-    status = I2c_Hal_TargetTransferInterrupt(APP_I2C_TARGET_INSTANCE, &targetRxConfig);
-    LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Target Transfer Interrupt Failed");
+    status = I2c_Hal_TargetTransferStart(APP_I2C_TARGET_INSTANCE, &targetRxConfig);
+    LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Target Transfer Start Failed");
 
     /* Setup controller transmitter */
     controllerTxConfig.BufferPtr      = App_I2c_ControllerTxBuffer;
@@ -142,6 +144,13 @@ int main(void)
     /* Wait for transfer to complete */
     status = App_I2c_WaitForTransferCompletion(APP_I2C_TIMEOUT_COUNT);
     LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Wait For Transfer Completion Failed");
+
+    /*  Abort to logically finish the current transaction. */
+    status = I2c_Hal_TargetTransferAbort(APP_I2C_TARGET_INSTANCE, NULL_PTR);
+    LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Target Abort Fail");
+
+    status = I2c_Hal_ControllerTransferAbort(APP_I2C_CONTROLLER_INSTANCE, APP_I2C_HW_BUSY_TIMEOUT_COUNT, NULL_PTR);
+    LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Controller Abort Fail");
 
     /* Verify the target received the correct data */
     transferSuccess = App_I2c_VerifyTransferData(App_I2c_ControllerTxBuffer, App_I2c_TargetRxBuffer,
@@ -167,10 +176,10 @@ int main(void)
 
     targetTxConfig.BufferPtr       = App_I2c_TargetTxBuffer;
     targetTxConfig.SizeInBytes     = APP_I2C_BUFFER_SIZE_BYTES;
-    targetTxConfig.TransferOptions = I2C_HAL_TRANSFER_OPTION_WRITE | I2C_HAL_TRANSFER_OPTION_CLOCK_STRETCH_ENABLE;
+    targetTxConfig.TransferOptions = I2C_HAL_TARGET_TRANSFER_OPTION_TX;
 
-    status = I2c_Hal_TargetTransferInterrupt(APP_I2C_TARGET_INSTANCE, &targetTxConfig);
-    LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Target Repeat Transfer Interrupt Failed");
+    status = I2c_Hal_TargetTransferStart(APP_I2C_TARGET_INSTANCE, &targetTxConfig);
+    LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Target Repeat Transfer Start Failed");
 
     controllerRxConfig.BufferPtr      = App_I2c_ControllerRxBuffer;
     controllerRxConfig.SizeInBytes    = APP_I2C_BUFFER_SIZE_BYTES;
@@ -185,6 +194,13 @@ int main(void)
     /* Wait for the read transfer to complete */
     status = App_I2c_WaitForTransferCompletion(APP_I2C_TIMEOUT_COUNT);
     LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Wait For Transfer Completion Failed");
+
+    /*  Abort to logically finish the current transaction. */
+    status = I2c_Hal_TargetTransferAbort(APP_I2C_TARGET_INSTANCE, NULL_PTR);
+    LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Target Abort Fail");
+
+    status = I2c_Hal_ControllerTransferAbort(APP_I2C_CONTROLLER_INSTANCE, APP_I2C_HW_BUSY_TIMEOUT_COUNT, NULL_PTR);
+    LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "I2C Controller Abort Fail");
 
     /* Verify the data received matches the expected cipher-shifted data */
     transferSuccess = App_I2c_VerifyTransferData(App_I2c_ControllerTxBuffer, App_I2c_ControllerRxBuffer,
@@ -215,7 +231,7 @@ static void App_I2c_CipherShiftData(uint8 *dataPtr, uint32 sizeBytes)
     /* Simple cipher: Shift each byte by its position in the array */
     for (uint32 i = 0; i < sizeBytes; i++)
     {
-        dataPtr[i] = APP_I2C_SHIFT_DATA(dataPtr, i, APP_I2C_MODULO_BASE);
+        dataPtr[i] = (uint8)(APP_I2C_SHIFT_DATA(dataPtr, i, APP_I2C_MODULO_BASE));
     }
 }
 
@@ -234,9 +250,13 @@ static sint32 App_I2c_WaitForTransferCompletion(uint32 timeoutCount)
         if (timeoutCount == 0)
         {
             /* Abort transfers on timeout */
-            I2c_Hal_ControllerTransferAbort(APP_I2C_CONTROLLER_INSTANCE, APP_I2C_HW_BUSY_TIMEOUT_COUNT,
-                                            &controllerStatus);
-            I2c_Hal_TargetTransferAbort(APP_I2C_TARGET_INSTANCE, &targetStatus);
+            status = I2c_Hal_ControllerTransferAbort(APP_I2C_CONTROLLER_INSTANCE, APP_I2C_HW_BUSY_TIMEOUT_COUNT,
+                                                     &controllerStatus);
+            LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "Error in controller transfer abort.\n");
+
+            status = I2c_Hal_TargetTransferAbort(APP_I2C_TARGET_INSTANCE, &targetStatus);
+            LOG_ASSERT(status == I2C_HAL_ERROR_NONE, "Error in target transfer abort.\n");
+
             status = I2C_HAL_ERROR_TRANSFER;
             break;
         }
@@ -297,30 +317,15 @@ void App_I2c_TargetIRQHandler(void)
 void I2c_Hal_ControllerTransferCompleteCallback(I2c_Hal_ControllerInstanceType *controllerInstancePtr,
                                                 I2c_Hal_TransactionStatusType *transferStatusPtr, void *userArgsPtr)
 {
-    if (transferStatusPtr->IsTransferComplete && (controllerInstancePtr == APP_I2C_CONTROLLER_INSTANCE) &&
-        (controllerInstancePtr->UserArgsPtr == userArgsPtr))
-    {
-        App_I2c_ControllerTransferDone = TRUE;
-    }
-    else
-    {
-        App_I2c_ControllerTransferError = TRUE;
-    }
+    (void)controllerInstancePtr;
+    (void)userArgsPtr;
+
+    App_I2c_ControllerTransferDone = TRUE;
 }
 
-void I2c_Hal_TargetTransferCompleteCallback(I2c_Hal_TargetInstanceType    *targetInstancePtr,
-                                            I2c_Hal_TransactionStatusType *transferStatusPtr, void *userArgsPtr)
-{
-    if (transferStatusPtr->IsTransferComplete && (targetInstancePtr == APP_I2C_TARGET_INSTANCE) &&
-        (targetInstancePtr->UserArgsPtr == userArgsPtr))
-    {
-        App_I2c_TargetTransferDone = TRUE;
-    }
-    else
-    {
-        App_I2c_TargetTransferError = TRUE;
-    }
-}
+/* Note: The I2C HAL Tx underflow handling intentionally re-submits the same TX buffer when the
+ * controller requests more bytes than originally provided (extra SCL clocks). This is expected
+ * behavior for target mode where the same data should repeat if the controller continues clocking. */
 
 void I2c_Hal_ControllerErrorCallback(I2c_Hal_ControllerInstanceType *controllerInstancePtr,
                                      I2c_Hal_TransactionStatusType *transferStatusPtr, void *userArgsPtr)
@@ -334,14 +339,48 @@ void I2c_Hal_ControllerErrorCallback(I2c_Hal_ControllerInstanceType *controllerI
     I2c_Hal_ControllerTransferAbort(controllerInstancePtr, APP_I2C_HW_BUSY_TIMEOUT_COUNT, &controllerStatus);
 }
 
-void I2c_Hal_TargetErrorCallback(I2c_Hal_TargetInstanceType    *targetInstancePtr,
-                                 I2c_Hal_TransactionStatusType *transferStatusPtr, void *userArgsPtr)
+void I2c_Hal_TargetTxCompleteCallback(I2c_Hal_TargetInstanceType *targetInstancePtr, const uint8 *txBufferPtr,
+                                      uint32 txSizeBytes, I2c_Hal_TargetCompleteEventType event, void *userArgsPtr)
 {
-    I2c_Hal_TransactionStatusType targetStatus;
-
+    (void)targetInstancePtr;
+    (void)txBufferPtr;
+    (void)txSizeBytes;
     (void)userArgsPtr;
-    (void)transferStatusPtr;
+
+    if (I2C_HAL_TARGET_COMPLETE_EVENT_TX_UNDERFLOW == event)
+    {
+        I2c_Hal_TargetSubmitTxBuffer(targetInstancePtr, txBufferPtr, txSizeBytes);
+    }
+    else
+    {
+        App_I2c_TargetTransferDone  = TRUE;
+        App_I2c_TargetTransferError = FALSE;
+    }
+}
+
+void I2c_Hal_TargetRxCompleteCallback(I2c_Hal_TargetInstanceType *targetInstancePtr, uint8 *rxBufferPtr,
+                                      uint32 rxSizeBytes, I2c_Hal_TargetCompleteEventType event, void *userArgsPtr)
+{
+    (void)targetInstancePtr;
+    (void)rxBufferPtr;
+    (void)rxSizeBytes;
+    (void)userArgsPtr;
+
+    if (I2C_HAL_TARGET_COMPLETE_EVENT_RX_OVERFLOW == event)
+    {
+        I2c_Hal_TargetSubmitRxBuffer(targetInstancePtr, rxBufferPtr, rxSizeBytes);
+    }
+    else
+    {
+        App_I2c_TargetTransferDone  = TRUE;
+        App_I2c_TargetTransferError = FALSE;
+    }
+}
+
+void I2c_Hal_TargetErrorCallback(I2c_Hal_TargetInstanceType *targetInstancePtr, uint32 errorCodeMask, void *userArgsPtr)
+{
+    (void)userArgsPtr;
+    (void)errorCodeMask;
 
     App_I2c_TargetTransferError = TRUE;
-    I2c_Hal_TargetTransferAbort(targetInstancePtr, &targetStatus);
 }

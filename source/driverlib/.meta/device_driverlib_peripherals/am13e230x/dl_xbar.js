@@ -157,11 +157,11 @@ let DL_XBAR_PWMXBARSource = [
     {name: "DL_XBAR_PWM_CPU_HALTED", displayName: "XBAR PWM CPU HALTED"},
 ]
 let DL_XBAR_SyncOutSource = [
-    {name: "DL_XBAR_SYNCOUT_PWM0", displayName: "XBAR SYNCOUT PWM0"},
-    {name: "DL_XBAR_SYNCOUT_PWM1", displayName: "XBAR SYNCOUT PWM1"},
-    {name: "DL_XBAR_SYNCOUT_PWM2", displayName: "XBAR SYNCOUT PWM2"},
-    {name: "DL_XBAR_SYNCOUT_PWM3", displayName: "XBAR SYNCOUT PWM3"},
-    {name: "DL_XBAR_SYNCOUT_PWM4", displayName: "XBAR SYNCOUT PWM4"},
+    {name: "DL_XBAR_SYNCOUT_MCPWM0", displayName: "XBAR SYNCOUT MCPWM0"},
+    {name: "DL_XBAR_SYNCOUT_MCPWM1", displayName: "XBAR SYNCOUT MCPWM1"},
+    {name: "DL_XBAR_SYNCOUT_MCPWM2", displayName: "XBAR SYNCOUT MCPWM2"},
+    {name: "DL_XBAR_SYNCOUT_MCPWM3", displayName: "XBAR SYNCOUT MCPWM3"},
+    {name: "DL_XBAR_SYNCOUT_MCPWM4", displayName: "XBAR SYNCOUT MCPWM4"},
     {name: "DL_XBAR_SYNCOUT_ECAP0", displayName: "XBAR SYNCOUT ECAP0"},
     {name: "DL_XBAR_SYNCOUT_ECAP1", displayName: "XBAR SYNCOUT ECAP1"},
 ]
@@ -170,11 +170,11 @@ let DL_XBAR_INPUT = [
     {name: "DL_XBAR_DRIVE_LOW", displayName: "'0' will be driven to the destination"},
 ]
 let DL_XBAR_ADCSOCOUT = [
-    {name: "DL_XBAR_ADCSOCOUT_PWM0", displayName: "Enable PWM0SOCA/B for ADCSOCA/B"},
-    {name: "DL_XBAR_ADCSOCOUT_PWM1", displayName: "Enable PWM1SOCA/B for ADCSOCA/B"},
-    {name: "DL_XBAR_ADCSOCOUT_PWM2", displayName: "Enable PWM2SOCA/B for ADCSOCA/B"},
-    {name: "DL_XBAR_ADCSOCOUT_PWM3", displayName: "Enable PWM3SOCA/B for ADCSOCA/B"},
-    {name: "DL_XBAR_ADCSOCOUT_PWM4", displayName: "Enable PWM4SOCA/B for ADCSOCA/B"},
+    {name: "DL_XBAR_ADCSOCOUT_MCPWM0", displayName: "Enable MCPWM0SOCA/B for ADCSOCA/B"},
+    {name: "DL_XBAR_ADCSOCOUT_MCPWM1", displayName: "Enable MCPWM1SOCA/B for ADCSOCA/B"},
+    {name: "DL_XBAR_ADCSOCOUT_MCPWM2", displayName: "Enable MCPWM2SOCA/B for ADCSOCA/B"},
+    {name: "DL_XBAR_ADCSOCOUT_MCPWM3", displayName: "Enable MCPWM3SOCA/B for ADCSOCA/B"},
+    {name: "DL_XBAR_ADCSOCOUT_MCPWM4", displayName: "Enable MCPWM4SOCA/B for ADCSOCA/B"},
 ]
 module.exports = {
     DL_XBAR_InputNum,

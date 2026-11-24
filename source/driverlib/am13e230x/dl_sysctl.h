@@ -205,15 +205,15 @@ typedef enum
     /*! @brief */
     DL_SYSCTL_PWREN_ECAP1  = 0x14240004U,
     /*! @brief */
-    DL_SYSCTL_PWREN_PWM0   = 0x14240005U,
+    DL_SYSCTL_PWREN_MCPWM0 = 0x14240005U,
     /*! @brief */
-    DL_SYSCTL_PWREN_PWM1   = 0x14240006U,
+    DL_SYSCTL_PWREN_MCPWM1 = 0x14240006U,
     /*! @brief */
-    DL_SYSCTL_PWREN_PWM2   = 0x14240007U,
+    DL_SYSCTL_PWREN_MCPWM2 = 0x14240007U,
     /*! @brief */
-    DL_SYSCTL_PWREN_PWM3   = 0x14240008U,
+    DL_SYSCTL_PWREN_MCPWM3 = 0x14240008U,
     /*! @brief */
-    DL_SYSCTL_PWREN_PWM4   = 0x14240009U,
+    DL_SYSCTL_PWREN_MCPWM4 = 0x14240009U,
     /*! @brief */
     DL_SYSCTL_PWREN_CMPSS0 = 0x1424000AU,
     /*! @brief */
@@ -254,15 +254,15 @@ typedef enum
     /*! @brief */
     DL_SYSCTL_RESET_ECAP1  = 0x14280004U,
     /*! @brief */
-    DL_SYSCTL_RESET_PWM0   = 0x14280005U,
+    DL_SYSCTL_RESET_MCPWM0 = 0x14280005U,
     /*! @brief */
-    DL_SYSCTL_RESET_PWM1   = 0x14280006U,
+    DL_SYSCTL_RESET_MCPWM1 = 0x14280006U,
     /*! @brief */
-    DL_SYSCTL_RESET_PWM2   = 0x14280007U,
+    DL_SYSCTL_RESET_MCPWM2 = 0x14280007U,
     /*! @brief */
-    DL_SYSCTL_RESET_PWM3   = 0x14280008U,
+    DL_SYSCTL_RESET_MCPWM3 = 0x14280008U,
     /*! @brief */
-    DL_SYSCTL_RESET_PWM4   = 0x14280009U,
+    DL_SYSCTL_RESET_MCPWM4 = 0x14280009U,
     /*! @brief */
     DL_SYSCTL_RESET_CMPSS0 = 0x1428000AU,
     /*! @brief */

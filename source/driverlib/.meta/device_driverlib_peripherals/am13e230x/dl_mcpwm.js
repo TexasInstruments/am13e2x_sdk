@@ -58,11 +58,11 @@ let DL_MCPWM_SYNC_IN_PULSE_SOURCE = [
     {name: "DL_MCPWM_SYNC_IN_PULSE_SRC_INPUTXBAR6", displayName: "Sync-in source is INPUTXBAR6"},
     {name: "DL_MCPWM_SYNC_IN_PULSE_SRC_ECAP0_SYNCOUT", displayName: "Sync-in source is ECAP0_SYNCOUT"},
     {name: "DL_MCPWM_SYNC_IN_PULSE_SRC_ECAP1_SYNCOUT", displayName: "Sync-in source is ECAP1_SYNCOUT"},
-    {name: "DL_MCPWM_SYNC_IN_PULSE_SRC_PWM0_SYNCOUT", displayName: "Sync-in source is PWM0_SYNCOUT"},
-    {name: "DL_MCPWM_SYNC_IN_PULSE_SRC_PWM1_SYNCOUT", displayName: "Sync-in source is PWM1_SYNCOUT"},
-    {name: "DL_MCPWM_SYNC_IN_PULSE_SRC_PWM2_SYNCOUT", displayName: "Sync-in source is PWM2_SYNCOUT"},
-    {name: "DL_MCPWM_SYNC_IN_PULSE_SRC_PWM3_SYNCOUT", displayName: "Sync-in source is PWM3_SYNCOUT"},
-    {name: "DL_MCPWM_SYNC_IN_PULSE_SRC_PWM4_SYNCOUT", displayName: "Sync-in source is PWM4_SYNCOUT"},
+    {name: "DL_MCPWM_SYNC_IN_PULSE_SRC_MCPWM0_SYNCOUT", displayName: "Sync-in source is MCPWM0_SYNCOUT"},
+    {name: "DL_MCPWM_SYNC_IN_PULSE_SRC_MCPWM1_SYNCOUT", displayName: "Sync-in source is MCPWM1_SYNCOUT"},
+    {name: "DL_MCPWM_SYNC_IN_PULSE_SRC_MCPWM2_SYNCOUT", displayName: "Sync-in source is MCPWM2_SYNCOUT"},
+    {name: "DL_MCPWM_SYNC_IN_PULSE_SRC_MCPWM3_SYNCOUT", displayName: "Sync-in source is MCPWM3_SYNCOUT"},
+    {name: "DL_MCPWM_SYNC_IN_PULSE_SRC_MCPWM4_SYNCOUT", displayName: "Sync-in source is MCPWM4_SYNCOUT"},
 ]
 let DL_MCPWM_COUNTER_COMPARE_MODULE = [
     {name: "DL_MCPWM_COUNTER_COMPARE_1A", displayName: "Counter compare 1A"},

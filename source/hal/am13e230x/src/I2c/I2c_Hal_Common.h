@@ -28,9 +28,6 @@ sint32 I2c_Hal_ControllerTransferSetup(I2c_Hal_ControllerInstanceType*          
                                        const I2c_Hal_ControllerTransactionType* controllerTransactionPtr,
                                        I2c_Hal_TransactionStatusType* transferStatusPtr, bool isInterruptMode);
 
-sint32 I2c_Hal_TargetTransferSetup(I2c_Hal_TargetInstanceType*          targetInstancePtr,
-                                   const I2c_Hal_TargetTransactionType* targetTransactionPtr,
-                                   I2c_Hal_TransactionStatusType* transferStatusPtr, bool isInterruptMode);
 #ifdef __cplusplus
 }
 #endif

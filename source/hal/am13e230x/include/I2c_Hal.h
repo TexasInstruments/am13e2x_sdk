@@ -1,6 +1,6 @@
 
 /*
- * Copyright (c) 2025, Texas Instruments Incorporated
+ * Copyright (c) 2026, Texas Instruments Incorporated
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -44,25 +44,23 @@
  *
  * I2C transfer APIs can be used in below operation modes
  * - Polling mode
- *   - APIs to use for data transfer \ref I2c_Hal_ControllerTransferPolling, \ref I2c_Hal_TargetTransferPolling.
+ *   - APIs to use for controller data transfer \ref I2c_Hal_ControllerTransferPolling.
+ *   - Polling mode is not supported, when I2C is operating as a Target
  *   - APIs to use to check for transfer completion,
- *     - \ref I2c_Hal_ControllerTransferContinuePolling or \ref I2c_Hal_TargetTransferContinuePolling is called in
- * polling mode to wait for completion of the transaction
+ *     - \ref I2c_Hal_ControllerTransferContinuePolling is called to wait for the transaction to complete
  *   - \ref I2c_Hal_ControllerInterruptHandler must not be registered to CPU interrupt line
- *   - \ref I2c_Hal_ControllerTransferCompleteCallback, \ref I2c_Hal_TargetTransferCompleteCallback are not called
+ *   - \ref I2c_Hal_ControllerTransferCompleteCallback and, \ref I2c_Hal_ControllerErrorCallback are not called
  *     in this mode
  *
  * - Interrupt mode
- *   - APIs to use for data transfer \ref I2c_Hal_ControllerTransferInterrupt, \ref I2c_Hal_TargetTransferInterrupt
- *   - APIs to use to check for transfer completion,
- *     - \ref I2c_Hal_ControllerTransferCompleteCallback or \ref I2c_Hal_TargetTransferCompleteCallback is called
- *       when the transfer completes
+ *   - APIs to use for data transfer \ref I2c_Hal_ControllerTransferInterrupt, \ref I2c_Hal_TargetTransferStart
+ *   - \ref I2c_Hal_ControllerTransferCompleteCallback, \ref I2c_Hal_TargetTxCompleteCallback or
+ *     \ref I2c_Hal_TargetRxCompleteCallback is called when the transfer completes
  *   - \ref I2c_Hal_ControllerErrorCallback, \ref I2c_Hal_TargetErrorCallback are called in case of any error during
  *     transfer
  *   - \ref I2c_Hal_ControllerInterruptHandler or \ref I2c_Hal_TargetInterruptHandler must be called as part of the
  *     ISR registered to CPU interrupt line
- *   - \ref I2c_Hal_ControllerTransferContinuePolling, \ref I2c_Hal_TargetTransferContinuePolling should NOT be used
- *
+ *   - \ref I2c_Hal_ControllerTransferContinuePolling should NOT be used
  *
  * @{
  */
@@ -151,6 +149,12 @@ extern "C" {
 /** \brief Target Transmit FIFO Underflow Error */
 #define I2C_HAL_TRANSFER_ERROR_TARGET_TXFIFO_UNDERFLOW (0x00000400U)
 
+/** \brief Target has no RX buffer to store received data */
+#define I2C_HAL_TRANSFER_ERROR_TARGET_NO_RX_BUFFER (0x00000800U)
+
+/** \brief Target has no TX buffer to transmit data */
+#define I2C_HAL_TRANSFER_ERROR_TARGET_NO_TX_BUFFER (0x00001000U)
+
 /** \brief Unspecified error */
 #define I2C_HAL_TRANSFER_ERROR_UNSPECIFIED (0x08000000U)
 
@@ -183,7 +187,20 @@ extern "C" {
 
 /** \brief Enable Packet Error Checking (PEC) */
 #define I2C_HAL_TRANSFER_OPTION_PEC_ENABLE (0x00000020U)
+/** @} */
 
+/**
+ *
+ * \anchor I2c_Hal_TargetTransferOptionsType
+ * \name I2C Target transfer options
+ *
+ * @{
+ */
+/** \brief Transmit operation */
+#define I2C_HAL_TARGET_TRANSFER_OPTION_TX (0x00000040U)
+
+/** \brief Receive operation */
+#define I2C_HAL_TARGET_TRANSFER_OPTION_RX (0x00000080U)
 /** @} */
 
 /**
@@ -202,10 +219,6 @@ extern "C" {
 
 /** @} */
 
-/* ========================================================================== */
-/*                 Private Definitions                                            */
-/* ========================================================================== */
-
 /** \brief Controller transmit transfer options */
 #define I2C_HAL_TRANSFER_OPTION_CONTROLLER_TX_DEFAULT \
     (I2C_HAL_TRANSFER_OPTION_START_ENABLE | I2C_HAL_TRANSFER_OPTION_STOP_ENABLE | I2C_HAL_TRANSFER_OPTION_WRITE)
@@ -215,12 +228,10 @@ extern "C" {
     (I2C_HAL_TRANSFER_OPTION_START_ENABLE | I2C_HAL_TRANSFER_OPTION_STOP_ENABLE | I2C_HAL_TRANSFER_OPTION_READ)
 
 /** \brief Target transmit transfer options */
-#define I2C_HAL_TRANSFER_OPTION_TARGET_TX_DEFAULT \
-    (I2C_HAL_TRANSFER_OPTION_WRITE | I2C_HAL_TRANSFER_OPTION_CLOCK_STRETCH_ENABLE)
+#define I2C_HAL_TRANSFER_OPTION_TARGET_TX_DEFAULT (I2C_HAL_TARGET_TRANSFER_OPTION_TX)
 
 /** \brief Target receive transfer options */
-#define I2C_HAL_TRANSFER_OPTION_TARGET_RX_DEFAULT \
-    (I2C_HAL_TRANSFER_OPTION_READ | I2C_HAL_TRANSFER_OPTION_CLOCK_STRETCH_ENABLE)
+#define I2C_HAL_TRANSFER_OPTION_TARGET_RX_DEFAULT (I2C_HAL_TARGET_TRANSFER_OPTION_RX)
 
 /* ========================================================================== */
 /*                 Public Typedefs                                            */
@@ -233,7 +244,9 @@ typedef enum
 {
     I2C_HAL_STATE_UNCONFIGURED = 0U, /**< Instance not initialized or disabled */
     I2C_HAL_STATE_READY        = 1U, /**< Instance initialized and ready for use */
-    I2C_HAL_STATE_TRANSFER     = 2U, /**< Data transfer is ongoing */
+    I2C_HAL_STATE_RX           = 2U, /**< I2C instance is receiving data */
+    I2C_HAL_STATE_TX           = 3U, /**< I2C instance is transmitting data */
+    I2C_HAL_STATE_TRANSFER     = 4U, /**< I2C instance is performing some transfer */
 } I2c_Hal_StateType;
 
 /**
@@ -261,9 +274,20 @@ typedef enum
  */
 typedef enum
 {
+    I2C_HAL_OPERATING_MODE_NONE,     /**< I2C Operating Mode is not set yet */
     I2C_HAL_OPERATING_MODE_TRANSMIT, /**< I2C Transmit Mode */
     I2C_HAL_OPERATING_MODE_RECEIVE   /**< I2C Receive Mode */
 } I2c_Hal_OperatingModeType;
+
+/**
+ * \brief I2C Target completion event types
+ */
+typedef enum
+{
+    I2C_HAL_TARGET_COMPLETE_EVENT_STOP = 0U,   /**< Completion due to STOP condition detected */
+    I2C_HAL_TARGET_COMPLETE_EVENT_RX_OVERFLOW, /**< Completion due to RX overflow (buffer full) */
+    I2C_HAL_TARGET_COMPLETE_EVENT_TX_UNDERFLOW /**< Completion due to TX underflow (buffer empty) */
+} I2c_Hal_TargetCompleteEventType;
 
 /**
  * \brief I2C Controller initialization parameters
@@ -316,14 +340,27 @@ typedef struct
 } I2c_Hal_ControllerTransactionType;
 
 /**
+ * \brief  I2C Target transaction parameters
+ */
+typedef struct
+{
+    uint32 TransferOptions; /**< Target Transfer options, see I2c_Hal_TargetTransferOptionsType */
+    uint8 *BufferPtr;       /**< Pointer to data buffer */
+    uint32 SizeInBytes;     /**< Size of the buffer in bytes */
+} I2c_Hal_TargetTransactionType;
+
+/**
  * \brief I2C Target initialization parameters
  */
 typedef struct
 {
-    DL_UNICOMM_Inst_Regs *HwRegsPtr;   /**< Pointer to I2C HW registers */
-    DL_I2CT_ClockConfig   ClockConfig; /**< Clock configuration */
-    uint16                OwnAddress;  /**< Own address (for target mode) */
-    void                 *UserArgsPtr; /**< Pointer to custom user Argument */
+    DL_UNICOMM_Inst_Regs      *HwRegsPtr; /**< Pointer to I2C HW registers */
+    /** \brief Timeout Count A value. Timeout period = TcntA * (1 / I2C clock frequency). Unit: I2C clock cycles. */
+    uint8_t                    TcntA;
+    DL_I2CT_ClockConfig        ClockConfig;    /**< Clock configuration */
+    uint16                     OwnAddress;     /**< Own address (for target mode) */
+    I2c_Hal_AddressingModeType AddressingMode; /**< Addressing mode (7-bit or 10-bit) */
+    void                      *UserArgsPtr;    /**< Pointer to custom user Argument */
 } I2c_Hal_TargetInitParamsType;
 
 /**
@@ -335,31 +372,38 @@ typedef struct
 typedef struct
 {
     /** \brief Pointer to I2C HW registers */
-    DL_UNICOMM_Inst_Regs     *HwRegsPtr;
+    DL_UNICOMM_Inst_Regs *HwRegsPtr;
     /** \brief Pointer to custom user Argument */
-    void                     *UserArgsPtr;
+    void                 *UserArgsPtr;
     /** \brief Current state of I2C HAL */
-    I2c_Hal_StateType         CurrentState;
-    /** \brief  Current Mode of I2C Instance */
-    I2c_Hal_OperatingModeType CurrentMode;
-    /** \brief Holds pointer to the Transfer buffer */
-    uint8                    *BufferPtr;
+    I2c_Hal_StateType     CurrentState;
+    /** \brief Holds pointer to the Transmit buffer */
+    const uint8          *TxBufferPtr;
     /** \brief Size of data that needs to be Transfered */
-    uint32                    SizeInBytes;
+    uint32                TxSizeInBytes;
     /** \brief Holds the remaining bytes to be Transfered  */
-    uint32                    RemainingSizeInBytes;
-
+    uint32                TxRemainingSizeInBytes;
+    /** \brief TX underflow notification enable
+        \note This is set to TRUE initially. When a callback occurs on TX underflow in target
+        mode, the flag is set to FALSE. If buffer is updated in the callback, the transfer
+        continues; otherwise 0x00 bytes are sent. The notification is re-enabled by calling
+        I2c_Hal_TargetSubmitTxBuffer() for the next transfer. */
+    boolean               TxUnderflowNotify;
+    /** \brief Holds pointer to the Receive buffer */
+    uint8                *RxBufferPtr;
+    /** \brief Size of data that needs to be Transfered */
+    uint32                RxSizeInBytes;
+    /** \brief Holds the remaining bytes to be Transfered  */
+    uint32                RxRemainingSizeInBytes;
+    /** \brief RX overflow notification enable
+        \note This is set to TRUE initially. When a callback occurs on RX overflow in target
+        mode, the flag is set to FALSE. If buffer is updated in the callback, the transfer
+        continues; otherwise received data is discarded. The notification is re-enabled by calling
+        I2c_Hal_TargetSubmitRxBuffer() for the next transfer. */
+    boolean               RxOverflowNotify;
+    /** \brief Timeout Count A value */
+    uint8_t               TcntA;
 } I2c_Hal_TargetInstanceType;
-
-/**
- * \brief  I2C Target transaction parameters
- */
-typedef struct
-{
-    uint32 TransferOptions; /**< Target Transfer options, see I2c_Hal_TransferOptionsType */
-    uint8 *BufferPtr;       /**< Pointer to data buffer */
-    uint32 SizeInBytes;     /**< Size of the buffer in bytes */
-} I2c_Hal_TargetTransactionType;
 
 /**
  * \brief Transfer status, used by both controller and target APIs
@@ -481,7 +525,7 @@ sint32 I2c_Hal_ControllerTransferInterrupt(I2c_Hal_ControllerInstanceType       
  * is complete.
  *
  * \param[in]  controllerInstancePtr  Pointer to the controller instance
- * \param[out] transferStatusPtr  Pointer to status structure, updated with:
+ * \param[out] transferStatusPtr  Pointer to transfer status structure
  *
  * \return I2C_HAL_ERROR_NONE if operation completed successfully, otherwise an appropriate error code
  */
@@ -604,49 +648,73 @@ sint32 I2c_Hal_TargetInit(I2c_Hal_TargetInstanceType *targetInstancePtr, const I
 sint32 I2c_Hal_GetTargetCurrentState(const I2c_Hal_TargetInstanceType *targetInstancePtr, I2c_Hal_StateType *statePtr);
 
 /**
- * \brief Performs a transfer operation in target mode using polling
+ * \brief Setup the Target transmit buffer
  *
- * This function prepares the I2C target to perform a transfer operation using polling:
- * - Receiving data from a controller or
- * - Sending data to a controller
+ * This function configures the transmit buffer for the I2C target. The target will use this buffer
+ * to send data when the controller performs a read operation. This function should be called:
+ * - Within I2c_Hal_TargetTxCompleteCallback() to provide additional data when buffer is exhausted
+ * - To update TX buffer between transactions
  *
- * \return I2C_HAL_ERROR_NONE if operation completed successfully, otherwise an appropriate error code
+ * \param[in] targetInstancePtr Pointer to the I2C target instance
+ * \param[in] bufferPtr Pointer to the transmit data buffer
+ * \param[in] sizeInBytes Size of the transmit buffer in bytes
+ *
+ * \return I2C_HAL_ERROR_NONE if successful, otherwise an error code
+ *
+ * \note If controller requests more bytes than available in buffer and no new buffer is provided,
+ *       dummy 0x00 bytes will be transmitted and I2c_Hal_TargetErrorCallback() will be called
  */
-sint32 I2c_Hal_TargetTransferPolling(I2c_Hal_TargetInstanceType    *targetInstancePtr,
-                                     I2c_Hal_TargetTransactionType *targetTransactionPtr);
+sint32 I2c_Hal_TargetSubmitTxBuffer(I2c_Hal_TargetInstanceType *targetInstancePtr, const uint8 *bufferPtr,
+                                    uint32 sizeInBytes);
 
 /**
- * \brief Performs a transfer operation in target mode using interrupts
+ * \brief Setup the Target receive buffer
  *
- * This function prepares the I2C target to perform a transfer operation:
- * - Receiving data from a controller
- * - Sending data to a controller
+ * This function configures the receive buffer for the I2C target. The target will use this buffer
+ * to store data when the controller performs a write operation. This function should be called:
+ * - Before calling I2c_Hal_TargetTransferStart() to prepare initial RX buffer
+ * - Within I2c_Hal_TargetRxCompleteCallback() to provide additional buffer when previous buffer is full
  *
- * It configures the appropriate buffer and sets up the hardware to handle
- * the incoming or outgoing transfer through interrupts. The function returns
- * immediately, and the transfer is processed asynchronously when the target
- * is addressed by a controller.
+ * \param[in] targetInstancePtr Pointer to the I2C target instance
+ * \param[in] bufferPtr Pointer to the receive data buffer
+ * \param[in] sizeInBytes Size of the receive buffer in bytes
  *
- * When the transfer is complete (STOP condition received), the configured
- * callback function will be invoked.
+ * \return I2C_HAL_ERROR_NONE if successful, otherwise an error code
  *
- * \ref I2c_Hal_TargetTransferCompleteCallback
- *
- * \return I2C_HAL_ERROR_NONE if operation setup successfully, otherwise an appropriate error code
+ * \note If controller sends more bytes than buffer can hold and no additional buffer is provided,
+ *       excess data will be discarded and I2c_Hal_TargetErrorCallback() will be called with RX_OVERFLOW error.
  */
-sint32 I2c_Hal_TargetTransferInterrupt(I2c_Hal_TargetInstanceType    *targetInstancePtr,
-                                       I2c_Hal_TargetTransactionType *targetTransactionPtr);
+sint32 I2c_Hal_TargetSubmitRxBuffer(I2c_Hal_TargetInstanceType *targetInstancePtr, uint8 *bufferPtr,
+                                    uint32 sizeInBytes);
 
 /**
- * \brief Get Target Transaction Status. Only valid in polling mode.
+ * \brief Setup the Target
  *
- * This function retrieves the current status of an ongoing or completed
- * Target transfer operation.
+ * This function enables interrupts making the Target ready to respond to any Controller request.
+ * The application must select the transfer direction by setting either:
+ *   - I2C_HAL_TARGET_TRANSFER_OPTION_TX for transmit (target sends data to controller)
+ *   - I2C_HAL_TARGET_TRANSFER_OPTION_RX for receive (target receives data from controller)
+ * The default behavior (if neither option is specified) is to not participate in data transfer.
+ *
+ * \param[in] targetInstancePtr  Pointer to the target instance
+ * \param[in] targetTransactionPtr  Pointer to the target transaction parameters
  *
  * \return I2C_HAL_ERROR_NONE if operation completed successfully, otherwise an appropriate error code
+ * \retval I2C_HAL_ERROR_HW_BUSY if the target instance is not in READY state
  */
-sint32 I2c_Hal_TargetTransferContinuePolling(I2c_Hal_TargetInstanceType    *targetInstancePtr,
-                                             I2c_Hal_TransactionStatusType *transferStatusPtr);
+sint32 I2c_Hal_TargetTransferStart(I2c_Hal_TargetInstanceType    *targetInstancePtr,
+                                   I2c_Hal_TargetTransactionType *targetTransactionPtr);
+/**
+ * \brief Stop the Target transfer
+ *
+ * This function disables all the enabled interrupts and puts the
+ * state to ready.
+ *
+ * \param[in] targetInstancePtr  Pointer to the I2C target instance
+ *
+ * \return I2C_HAL_ERROR_NONE if successful, otherwise an error code
+ */
+sint32 I2c_Hal_TargetTransferStop(I2c_Hal_TargetInstanceType *targetInstancePtr);
 
 /**
  * \brief I2C Target interrupt handler
@@ -661,15 +729,18 @@ sint32 I2c_Hal_TargetTransferContinuePolling(I2c_Hal_TargetInstanceType    *targ
  * within the interrupt handler. The interrupt handler will also clear status and interrupt bits
  * as needed for correct operation.
  *
+ * \note The target hardware disables the interrupt lines internally when the ISR is invoked.
+ * The interrupt handler must clear the interrupt status before returning.
+ *
  * In each of the callbacks, user arguments passed during initialization are passed back to the
  * user.
  *
- * The callbacks need to be implemented by the application else there will be a linker error.
- *
  * The Supported callbacks are,
  *
- * - \ref I2c_Hal_TargetAddressMatchCallback
- * - \ref I2c_Hal_TargetTransferCompleteCallback
+ * - \ref I2c_Hal_TargetRxStartCallback
+ * - \ref I2c_Hal_TargetRxCompleteCallback
+ * - \ref I2c_Hal_TargetTxStartCallback
+ * - \ref I2c_Hal_TargetTxCompleteCallback
  * - \ref I2c_Hal_TargetErrorCallback
  *
  * \param[in] targetInstancePtr  Pointer to the target instance
@@ -692,6 +763,15 @@ sint32 I2c_Hal_TargetDeInit(I2c_Hal_TargetInstanceType *targetInstancePtr);
 /**
  * \brief Aborts an ongoing Target transaction
  *
+ * This API aborts an ongoing transaction by disabling all the enabled interrupts,
+ * flushing TX and RX FIFO, reseting the fields in the handle and setting the state
+ * to ready state.
+ *
+ * The status of the current transfer is populated in transferStatusPtr.
+ *
+ * NOTE: no completion callbacks are called and remaining bytes is sum of TX and RX
+ * remaining bytes.
+ *
  * \param[in] targetInstancePtr  Pointer to the target instance
  * \param[out] transferStatusPtr  Pointer to transfer status structure
  *
@@ -708,38 +788,89 @@ sint32 I2c_Hal_TargetTransferAbort(I2c_Hal_TargetInstanceType    *targetInstance
  * \note These callbacks must be implemented by the application.
  * Weak implementations are provided to avoid linker errors.
  */
-/**
- * \brief I2C Target address match callback handler
- *
- * This function is called internally by the I2C HAL when the target receives an address match event.
- * It handles the address match condition by determining the requested transfer direction
- * and preparing the target hardware for the subsequent data transfer phase.
- * This callback is essential for target mode operation as it initiates the appropriate
- * response based on whether the controller wants to read from or write to the target.
- *
- * \param[in] targetInstancePtr Pointer to the I2C target instance handle
- * \param[in] isTransferDirectionRead Indicates whether the controller wants to read from (1) or write to (0) the target
- * \param[in] matchedAddress The matched address value, useful for multi-address targets
- * \param[in] userArgsPtr User-provided data pointer passed during callback registration
- *
- * \return I2C_HAL_ERROR_NONE if address match handled successfully, otherwise an appropriate error code
- */
-
-sint32 I2c_Hal_TargetAddressMatchCallback(I2c_Hal_TargetInstanceType *targetInstancePtr,
-                                          boolean isTransferDirectionRead, uint16 matchedAddress, void *userArgsPtr);
 
 /**
- * \brief I2C Target transfer complete callback. Only valid in interrupt mode.
+ * \brief I2C Target RX start callback.
  *
+ * This function is called when target RX operation starts (controller writing to target).
+ * Called on first RX_FULL interrupt after STOP condition.
+ * Application can prepare for incoming data if needed.
+ *
+ * \param[in] targetInstancePtr Pointer to the I2C target instance
+ * \param[in] userArgsPtr User-provided argument pointer
  */
-void I2c_Hal_TargetTransferCompleteCallback(I2c_Hal_TargetInstanceType    *targetInstancePtr,
-                                            I2c_Hal_TransactionStatusType *transferStatusPtr, void *userArgsPtr);
+void I2c_Hal_TargetRxStartCallback(I2c_Hal_TargetInstanceType *targetInstancePtr, void *userArgsPtr);
 
 /**
- * \brief Callback for any error in target mode. Only valid in interrupt.
+ * \brief I2C Target RX complete callback.
+ *
+ * This function is called when target RX operation completes.
+ * Called in two scenarios:
+ * 1. On STOP condition - RX transfer completed normally (event = I2C_HAL_TARGET_COMPLETE_EVENT_STOP)
+ *    This event can also occur as a consequence of a Repeat Start condition when the direction changes.
+ * 2. On RX buffer overflow - all bytes received, buffer full (event = I2C_HAL_TARGET_COMPLETE_EVENT_RX_OVERFLOW)
+ *
+ * Application should process received data and optionally call I2c_Hal_TargetSubmitRxBuffer()
+ * to provide new buffer for continued reception.
+ *
+ * \param[in] targetInstancePtr Pointer to the I2C target instance
+ * \param[in] rxBufferPtr Pointer to RX data buffer containing received data
+ * \param[in] rxSizeBytes Number of bytes actually received
+ * \param[in] event Completion event type (see \ref I2c_Hal_TargetCompleteEventType)
+ * \param[in] userArgsPtr User-provided argument pointer
  */
-void I2c_Hal_TargetErrorCallback(I2c_Hal_TargetInstanceType    *targetInstancePtr,
-                                 I2c_Hal_TransactionStatusType *transferStatusPtr, void *userArgsPtr);
+void I2c_Hal_TargetRxCompleteCallback(I2c_Hal_TargetInstanceType *targetInstancePtr, uint8 *rxBufferPtr,
+                                      uint32 rxSizeBytes, I2c_Hal_TargetCompleteEventType event, void *userArgsPtr);
+
+/**
+ * \brief I2C Target TX start callback.
+ *
+ * This function is called when target TX operation is about to start.
+ * Application can use this callback to prepare for transmitting data.
+ *
+ * \param[in] targetInstancePtr Pointer to the I2C target instance
+ * \param[in] userArgsPtr User-provided argument pointer
+ */
+void I2c_Hal_TargetTxStartCallback(I2c_Hal_TargetInstanceType *targetInstancePtr, void *userArgsPtr);
+
+/**
+ * \brief I2C Target TX complete callback.
+ *
+ * This function is called when target TX operation completes.
+ * Called in two scenarios:
+ * 1. On STOP condition - TX transfer completed normally (event = I2C_HAL_TARGET_COMPLETE_EVENT_STOP)
+ * 2. On TX buffer underflow - controller requests more data but TX FIFO is empty and no new buffer
+ *    has been provided (event = I2C_HAL_TARGET_COMPLETE_EVENT_TX_UNDERFLOW)
+ *    In this case, 0x00 bytes are transmitted until a new buffer is submitted or STOP is received.
+ *
+ * Application can process completion, reuse TX buffer, and optionally call
+ * I2c_Hal_TargetSubmitTxBuffer() to provide new buffer for continued transmission.
+ *
+ * \param[in] targetInstancePtr Pointer to the I2C target instance
+ * \param[in] txBufferPtr Pointer to TX data buffer that was transmitted
+ * \param[in] txSizeBytes Number of bytes actually transmitted
+ * \param[in] event Completion event type (see \ref I2c_Hal_TargetCompleteEventType)
+ * \param[in] userArgsPtr User-provided argument pointer
+ */
+void I2c_Hal_TargetTxCompleteCallback(I2c_Hal_TargetInstanceType *targetInstancePtr, const uint8 *txBufferPtr,
+                                      uint32 txSizeBytes, I2c_Hal_TargetCompleteEventType event, void *userArgsPtr);
+
+/**
+ * \brief I2C Target error callback.
+ *
+ * This function is called when an error occurs during target operation.
+ * When this callback is invoked:
+ * 1. No completion callbacks (TX or RX) are issued for the aborted transfer
+ * 2. Both TX and RX FIFOs are flushed
+ * 3. The remainingSizeBytes parameter in the transfer status gives the combined
+ *    TX + RX count of bytes that were not transferred
+ *
+ * \param[in] targetInstancePtr Pointer to the I2C target instance
+ * \param[in] errorCodeMask Error code bitmask (see \ref I2c_Hal_TransferErrorType)
+ * \param[in] userArgsPtr User-provided argument pointer
+ */
+void I2c_Hal_TargetErrorCallback(I2c_Hal_TargetInstanceType *targetInstancePtr, uint32 errorCodeMask,
+                                 void *userArgsPtr);
 
 #ifdef __cplusplus
 }

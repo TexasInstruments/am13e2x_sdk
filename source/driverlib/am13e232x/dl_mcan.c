@@ -414,6 +414,30 @@ int32_t DL_MCAN_init(MCAN_Regs *mcan, const DL_MCAN_InitParams *initParams)
     return status;
 }
 
+int32_t DL_MCAN_setTDC(MCAN_Regs *mcan, bool enable, uint32_t tdco, uint32_t tdcf)
+{
+    int32_t status;
+
+    if ((tdco > DL_MCAN_TDCR_TDCO_MAX) || (tdcf > DL_MCAN_TDCR_TDCF_MAX))
+    {
+        status = DL_STATUS_FAIL;
+    }
+    else
+    {
+        DL_MCAN_writeProtectedRegAccessUnlock(mcan);
+
+        HW_WR_FIELD32(&mcan->MCANSS.MCAN.MCAN_TDCR, MCAN_TDCR_TDCO, tdco);
+        HW_WR_FIELD32(&mcan->MCANSS.MCAN.MCAN_TDCR, MCAN_TDCR_TDCF, tdcf);
+        HW_WR_FIELD32(&mcan->MCANSS.MCAN.MCAN_DBTP, MCAN_DBTP_TDC, (uint32_t)enable);
+
+        DL_MCAN_writeProtectedRegAccessLock(mcan);
+
+        status = DL_STATUS_OK;
+    }
+
+    return status;
+}
+
 int32_t DL_MCAN_config(MCAN_Regs *mcan, const DL_MCAN_ConfigParams *configParams)
 {
     int32_t status;

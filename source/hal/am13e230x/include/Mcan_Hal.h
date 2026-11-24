@@ -52,7 +52,6 @@ extern "C" {
 
 #include "Std_Types.h"
 #include "hw_mcan.h"
-#include "hw_memmap.h"
 
 /* ========================================================================== */
 /*                 Public Definitions and Macros                              */
@@ -129,7 +128,7 @@ extern "C" {
 #define MCAN_HAL_INTR_SRC_TX_CANCEL_FINISH        (MCAN_IR_TCF_MASK)
 /** \brief Default TX interrupt mask */
 #define MCAN_HAL_INTR_SRC_TX_DEFAULT \
-    ((uint32)(MCAN_HAL_INTR_SRC_TX_EVENT_FIFO_NEW_ENTRY | MCAN_HAL_INTR_SRC_TX_EVENT_FIFO_ELEM_LOST))
+    ((uint32)(MCAN_HAL_INTR_SRC_TX_EVENT_FIFO_NEW_ENTRY | MCAN_HAL_INTR_SRC_TX_CANCEL_FINISH))
 /** @} */
 
 /**
@@ -158,9 +157,9 @@ extern "C" {
 /** \brief Message Stored to Dedicated RX Buffer */
 #define MCAN_HAL_INTR_SRC_RX_DEDICATED_BUF     (MCAN_IR_DRX_MASK)
 /** \brief Default RX interrupt mask */
-#define MCAN_HAL_INTR_SRC_RX_DEFAULT                                                     \
-    ((uint32)(MCAN_HAL_INTR_SRC_RX_FIFO0_NEW_MSG | MCAN_HAL_INTR_SRC_RX_FIFO0_MSG_LOST | \
-              MCAN_HAL_INTR_SRC_RX_FIFO1_NEW_MSG | MCAN_HAL_INTR_SRC_RX_FIFO1_MSG_LOST))
+#define MCAN_HAL_INTR_SRC_RX_DEFAULT                                                    \
+    ((uint32)(MCAN_HAL_INTR_SRC_RX_FIFO0_NEW_MSG | MCAN_HAL_INTR_SRC_RX_FIFO1_NEW_MSG | \
+              MCAN_HAL_INTR_SRC_RX_HIGH_PRIORITY_MSG | MCAN_HAL_INTR_SRC_RX_DEDICATED_BUF))
 /** @} */
 
 /**
@@ -169,31 +168,34 @@ extern "C" {
  * @{
  */
 /** \brief Error Passive state change */
-#define MCAN_HAL_INTR_SRC_ERR_ERROR_PASSIVE    (MCAN_IR_EP_MASK)
+#define MCAN_HAL_INTR_SRC_ERR_ERROR_PASSIVE       (MCAN_IR_EP_MASK)
 /** \brief Warning Status change */
-#define MCAN_HAL_INTR_SRC_ERR_WARNING          (MCAN_IR_EW_MASK)
+#define MCAN_HAL_INTR_SRC_ERR_WARNING             (MCAN_IR_EW_MASK)
 /** \brief Bus Off state change */
-#define MCAN_HAL_INTR_SRC_ERR_BUS_OFF          (MCAN_IR_BO_MASK)
+#define MCAN_HAL_INTR_SRC_ERR_BUS_OFF             (MCAN_IR_BO_MASK)
 /** \brief Watchdog Interrupt */
-#define MCAN_HAL_INTR_SRC_ERR_WATCHDOG         (MCAN_IR_WDI_MASK)
+#define MCAN_HAL_INTR_SRC_ERR_WATCHDOG            (MCAN_IR_WDI_MASK)
 /** \brief Protocol Error in Arbitration Phase */
-#define MCAN_HAL_INTR_SRC_ERR_PROTOCOL_ARB     (MCAN_IR_PEA_MASK)
+#define MCAN_HAL_INTR_SRC_ERR_PROTOCOL_ARB        (MCAN_IR_PEA_MASK)
 /** \brief Protocol Error in Data Phase */
-#define MCAN_HAL_INTR_SRC_ERR_PROTOCOL_DATA    (MCAN_IR_PED_MASK)
+#define MCAN_HAL_INTR_SRC_ERR_PROTOCOL_DATA       (MCAN_IR_PED_MASK)
 /** \brief Access to Reserved Address */
-#define MCAN_HAL_INTR_SRC_ERR_RESERVED_ADDR    (MCAN_IR_ARA_MASK)
+#define MCAN_HAL_INTR_SRC_ERR_RESERVED_ADDR       (MCAN_IR_ARA_MASK)
 /** \brief Message RAM Access Failure */
-#define MCAN_HAL_INTR_SRC_ERR_MSG_RAM_ACCESS   (MCAN_IR_MRAF_MASK)
+#define MCAN_HAL_INTR_SRC_ERR_MSG_RAM_ACCESS      (MCAN_IR_MRAF_MASK)
 /** \brief Timeout Occurred */
-#define MCAN_HAL_INTR_SRC_ERR_TIMEOUT          (MCAN_IR_TOO_MASK)
+#define MCAN_HAL_INTR_SRC_ERR_TIMEOUT             (MCAN_IR_TOO_MASK)
 /** \brief Timestamp Wraparound */
-#define MCAN_HAL_INTR_SRC_ERR_TIMESTAMP_WRAP   (MCAN_IR_TSW_MASK)
+#define MCAN_HAL_INTR_SRC_ERR_TIMESTAMP_WRAP      (MCAN_IR_TSW_MASK)
 /** \brief Error Logging Overflow */
-#define MCAN_HAL_INTR_SRC_ERR_LOGGING_OVERFLOW (MCAN_IR_ELO_MASK)
+#define MCAN_HAL_INTR_SRC_ERR_LOGGING_OVERFLOW    (MCAN_IR_ELO_MASK)
+/** \brief Bit Error Uncorrected */
+#define MCAN_HAL_INTR_SRC_ERR_BIT_ERR_UNCORRECTED (MCAN_IR_BEU_MASK)
 /** \brief Default error interrupt mask */
 #define MCAN_HAL_INTR_SRC_ERR_DEFAULT                                                                               \
     ((uint32)(MCAN_HAL_INTR_SRC_ERR_BUS_OFF | MCAN_HAL_INTR_SRC_ERR_ERROR_PASSIVE | MCAN_HAL_INTR_SRC_ERR_WARNING | \
-              MCAN_HAL_INTR_SRC_ERR_MSG_RAM_ACCESS))
+              MCAN_HAL_INTR_SRC_ERR_MSG_RAM_ACCESS | MCAN_HAL_INTR_SRC_RX_FIFO0_MSG_LOST |                          \
+              MCAN_HAL_INTR_SRC_RX_FIFO1_MSG_LOST | MCAN_HAL_INTR_SRC_TX_EVENT_FIFO_ELEM_LOST))
 /** @} */
 
 /**
@@ -319,14 +321,42 @@ typedef enum
 } Mcan_Hal_MsgDirectionType;
 
 /**
- * @brief CAN RX FIFO Selection Type
+ * @brief CAN RX Source Type
+ *
+ * Identifies the RX hardware source passed to the
+ * \ref Mcan_Hal_RxIndicationCallbackType callback and used in Mcan_Hal_RxFifoDequeue().
+ *
+ * When used in Mcan_Hal_RxFifoDequeue(), only \ref MCAN_HAL_RX_FIFO_0 and
+ * \ref MCAN_HAL_RX_FIFO_1 are valid.
+ *
+ * When passed to the RX indication callback:
+ * - \ref MCAN_HAL_RX_FIFO_0 / \ref MCAN_HAL_RX_FIFO_1 :
+ *   Call Mcan_Hal_RxFifoDequeue() with the same source to read the frame.
+ * - \ref MCAN_HAL_RX_DEDICATED_BUF :
+ *   Call Mcan_Hal_RxBufPoll() to find which buffer index has new data,
+ *   then call Mcan_Hal_RxDedicatedBufDequeue() for each returned index.
+ * - \ref MCAN_HAL_RX_HIGH_PRIORITY :
+ *   A high-priority frame has been received. Call Mcan_Hal_GetHighPriorityMsgStatus()
+ *   to find where it was stored (FIFO 0, FIFO 1, or dedicated buffer), then call the
+ *   appropriate read function. The normal FIFO or dedicated buffer callback will also
+ *   fire for the same frame — the application must ensure the frame is read exactly once.
+ *   Typical use: read the frame immediately in the HPM callback and skip the subsequent
+ *   FIFO callback, or use the HPM callback only to set a priority flag and let the
+ *   normal FIFO callback do the actual read.
  */
 typedef enum
 {
     /** \brief RX FIFO 0 */
-    MCAN_HAL_RX_FIFO_0 = 0U,
+    MCAN_HAL_RX_FIFO_0        = 0U,
     /** \brief RX FIFO 1 */
-    MCAN_HAL_RX_FIFO_1
+    MCAN_HAL_RX_FIFO_1        = 1U,
+    /** \brief Dedicated RX buffer — new message stored (MCAN_IR.DRX).
+     *         Call Mcan_Hal_RxBufPoll() to find which buffer index has new data. */
+    MCAN_HAL_RX_DEDICATED_BUF = 2U,
+    /** \brief High Priority Message (MCAN_IR.HPM) — a frame matching a high-priority
+     *         filter has been received. Call Mcan_Hal_GetHighPriorityMsgStatus() to
+     *         find the storage location. The normal FIFO or buffer callback also fires. */
+    MCAN_HAL_RX_HIGH_PRIORITY = 3U
 } Mcan_Hal_RxFifoType;
 
 /**
@@ -440,6 +470,21 @@ typedef enum
     MCAN_HAL_NON_MATCHING_REJECT       = 2U
 } Mcan_Hal_NonMatchingFrameHandlingType;
 
+/**
+ * \brief Loopback mode selection
+ *
+ * Controls which loopback mode is activated
+ */
+typedef enum
+{
+    /** \brief No loopback — normal bus operation */
+    MCAN_HAL_LOOPBACK_NONE     = 0U,
+    /** \brief Internal loopback — TX connected to RX internally */
+    MCAN_HAL_LOOPBACK_INTERNAL = 1U,
+    /** \brief External loopback — TX connected to RX via bus; frames visible on bus */
+    MCAN_HAL_LOOPBACK_EXTERNAL = 2U
+} Mcan_Hal_LoopbackModeType;
+
 /* -------------------------------------------------------------------------- */
 /*                 CAN Instance Structures                                    */
 /* -------------------------------------------------------------------------- */
@@ -452,14 +497,50 @@ struct Mcan_Hal_MessageParamsType_s;
 /**
  * @brief CAN RX Indication callback function pointer type
  *
- * Called when a CAN message is successfully received.
+ * Called from Mcan_Hal_InterruptHandler_Line0() (interrupt mode) or
+ * Mcan_Hal_RxFifoPoll() (non-interrupt mode) when a CAN message is received.
+ * The \p rxSource parameter identifies where the frame was stored:
  *
- * \param[in] instancePtr     Pointer to CAN HW instance
- * \param[in] rxFifo          RX FIFO that received the message (FIFO 0 or FIFO 1)
- * \param[in] userArgsPtr     Pointer to user arguments
+ * - \ref MCAN_HAL_RX_FIFO_0 / \ref MCAN_HAL_RX_FIFO_1 :
+ *   Call Mcan_Hal_RxFifoDequeue() with the same source to read the frame.
+ * - \ref MCAN_HAL_RX_DEDICATED_BUF :
+ *   Call Mcan_Hal_RxBufPoll() to find which buffer index has new data,
+ *   then call Mcan_Hal_RxDedicatedBufDequeue() for each returned index.
+ * - \ref MCAN_HAL_RX_HIGH_PRIORITY :
+ *   A high-priority frame has been received (MCAN_IR.HPM). Call
+ *   Mcan_Hal_GetHighPriorityMsgStatus() to find the storage location, then call
+ *   the appropriate read function. The normal FIFO or buffer callback will also fire
+ *   for the same frame — ensure the frame is read exactly once.
+ *
+ * \param[in] instancePtr  Pointer to CAN HW instance
+ * \param[in] rxSource     RX source identifying where the message was stored
+ * \param[in] userArgsPtr  Pointer to user arguments
  */
 typedef void (*Mcan_Hal_RxIndicationCallbackType)(struct Mcan_Hal_InstanceType_s *instancePtr,
-                                                  Mcan_Hal_RxFifoType rxFifo, void *userArgsPtr);
+                                                  Mcan_Hal_RxFifoType rxSource, void *userArgsPtr);
+
+/**
+ * @brief CAN Dedicated RX Buffer indication callback function pointer type
+ *
+ * Called from Mcan_Hal_InterruptHandler_Line0() when MCAN_IR.DRX fires (one or more
+ * dedicated RX buffers have new data). The \p ndatLow and \p ndatHigh parameters carry
+ * the full MCAN_NDAT1 and MCAN_NDAT2 register values captured at interrupt time, so the
+ * application can determine which buffer indices have new data without an extra register
+ * read.
+ *
+ * Bit N of \p ndatLow corresponds to dedicated RX buffer N (0-31).
+ * Bit N of \p ndatHigh corresponds to dedicated RX buffer N+32 (32-63).
+ *
+ * For each set bit, call Mcan_Hal_RxDedicatedBufDequeue() with the corresponding buffer
+ * index to read the frame and clear the NDAT flag.
+ *
+ * \param[in] instancePtr  Pointer to CAN HW instance
+ * \param[in] ndatLow      MCAN_NDAT1 value — new-data flags for buffers 0-31
+ * \param[in] ndatHigh     MCAN_NDAT2 value — new-data flags for buffers 32-63
+ * \param[in] userArgsPtr  Pointer to user arguments
+ */
+typedef void (*Mcan_Hal_RxDedicatedBufCallbackType)(struct Mcan_Hal_InstanceType_s *instancePtr, uint32 ndatLow,
+                                                    uint32 ndatHigh, void *userArgsPtr);
 
 /**
  * @brief CAN TX Confirmation callback function pointer type
@@ -474,7 +555,7 @@ typedef void (*Mcan_Hal_TxConfirmationCallbackType)(struct Mcan_Hal_InstanceType
 /**
  * @brief CAN Error/Status confirmation callback function pointer type
  *
- * Called from Mcan_Hal_InterruptHandler() when one or more error or status
+ * Called from Mcan_Hal_InterruptHandler_Line0() when one or more error or status
  * interrupt sources (MCAN_IR register) are pending and enabled.
  * The MCAN_IR value has already been cleared before this callback is invoked.
  *
@@ -633,6 +714,9 @@ typedef struct Mcan_Hal_MessageParamsType_s
     uint8                     TxBufferIndex;
     /** \brief TX Buffer type selection - FIFO, Queue, or Dedicated */
     Mcan_Hal_TxBufferType     TxBufferType;
+    /** \brief RX source — output only: identifies where the received frame was stored.
+     *         Set by Mcan_Hal_RxFifoDequeue() and Mcan_Hal_RxDedicatedBufDequeue() on return. */
+    Mcan_Hal_RxFifoType       RxSource;
     /** \brief Accepted Non-Matching Frame flag - RX only: TRUE if frame did not match any filter */
     boolean                   AcceptedNonMatchingFrame;
     /** \brief Filter Index - RX only: index of the matching filter element
@@ -658,6 +742,10 @@ typedef struct
     /** \brief TX FIFO/Queue size
      *         Total dedicated + FIFO/Queue must not exceed MCAN_HAL_TX_BUFFER_MAX (32). */
     uint8                               TxFifoSize;
+    /** \brief TX FIFO/Queue operating mode
+     *         FALSE (default): TX FIFO — messages transmitted in FIFO order.
+     *         TRUE            : TX Queue — hardware transmits highest-priority message first. */
+    boolean                             TxQueueMode;
     /** \brief TX Buffer element data field size in bytes
      *         For Classic CAN (MaxMsgFormat=CLASSIC): fixed at 8 bytes.
      *         For CAN FD (MaxMsgFormat=FD): choose 8, 12, 16, 20, 24, 32, 48, or 64. */
@@ -671,7 +759,7 @@ typedef struct
      *         POLLING   — use Mcan_Hal_CheckTxConfirmationPoll() to detect TX completion.
      *         INTERRUPT — TX Event FIFO new entry fires the TxConfirmationCb callback. */
     Mcan_Hal_ProcessingModeType         TxProcessingMode;
-    /** \brief TX Confirmation callback — called from Mcan_Hal_InterruptHandler() when a frame
+    /** \brief TX Confirmation callback — called from Mcan_Hal_InterruptHandler_Line0() when a frame
      *         has been successfully transmitted */
     Mcan_Hal_TxConfirmationCallbackType TxConfirmationCb;
     /** \brief TX interrupt enable mask. OR \ref MCAN_HAL_INTR_SRC_TX macros to select which
@@ -702,7 +790,8 @@ typedef struct
     uint8                                 StdFilterCount;
     /** \brief Number of Extended ID filters (0-64) */
     uint8                                 ExtFilterCount;
-    /** \brief RX FIFO 0 size (0-64). Set to 0 to disable RX FIFO 0. */
+    /** \brief RX FIFO 0 Size — count of message elements the FIFO can hold (0-64).
+     *         Set to 0 to disable RX FIFO 0. */
     uint8                                 RxFifo0Size;
     /** \brief RX FIFO 0 element data field size in bytes.
      *         For Classic CAN (MaxMsgFormat=CLASSIC): fixed at 8 bytes.
@@ -712,7 +801,8 @@ typedef struct
     Mcan_Hal_RxFifoModeType               RxFifo0Mode;
     /** \brief RX FIFO 0 watermark level (0=disabled) */
     uint8                                 RxFifo0Watermark;
-    /** \brief RX FIFO 1 size (0-64). Set to 0 to disable RX FIFO 1. */
+    /** \brief RX FIFO 1 Size — count of message elements the FIFO can hold (0-64).
+     *         Set to 0 to disable RX FIFO 1. */
     uint8                                 RxFifo1Size;
     /** \brief RX FIFO 1 element data field size in bytes.
      *         For Classic CAN (MaxMsgFormat=CLASSIC): fixed at 8 bytes.
@@ -742,9 +832,14 @@ typedef struct
     uint32                                ExtendedIdMask;
     /** \brief RX FIFO processing mode: polling or interrupt */
     Mcan_Hal_ProcessingModeType           RxProcessingMode;
-    /** \brief RX Indication callback — called from Mcan_Hal_InterruptHandler() when a frame
-     *         has been received */
+    /** \brief RX Indication callback — called from Mcan_Hal_InterruptHandler_Line0() when a frame
+     *         is received into RX FIFO 0, RX FIFO 1. */
     Mcan_Hal_RxIndicationCallbackType     RxIndicationCb;
+    /** \brief Dedicated RX buffer indication callback — called from Mcan_Hal_InterruptHandler_Line0()
+     *         when MCAN_IR.DRX fires. Passes the full MCAN_NDAT1 (ndatLow) and MCAN_NDAT2 (ndatHigh)
+     *         bitmasks.
+     *         Set to NULL_PTR to ignore dedicated RX buffer events. */
+    Mcan_Hal_RxDedicatedBufCallbackType   RxDedicatedBufCb;
     /** \brief RX interrupt enable mask. OR \ref MCAN_HAL_INTR_SRC_RX macros to select which
      *         RX interrupt sources are enabled. Use \ref MCAN_HAL_INTR_SRC_RX_DEFAULT for the
      *         recommended set. Set to 0U to disable all RX interrupts. */
@@ -755,23 +850,66 @@ typedef struct
 typedef struct
 {
     /** \brief Pointer to CAN HW registers - MCAN base address. */
-    void                      *HwRegsPtr;
+    void                       *HwRegsPtr;
     /** \brief Pointer to user arguments, returned back to user when any CAN callback is called */
-    void                      *UserArgsPtr;
+    void                       *UserArgsPtr;
     /** \brief Maximum message format supported by this instance (Classic or FD).
      *         Configures MCAN_CCCR.FDOE and MCAN_CCCR.BRSE bits */
-    Mcan_Hal_MsgFormatType     MaxMsgFormat;
+    Mcan_Hal_MsgFormatType      MaxMsgFormat;
     /** \brief TX queue, buffer, and callback configuration */
-    Mcan_Hal_TxConfigType      TxConfig;
+    Mcan_Hal_TxConfigType       TxConfig;
     /** \brief RX FIFO, buffer, filter, global filter, and callback configuration */
-    Mcan_Hal_RxConfigType      RxConfig;
-    /** \brief Error/status callback — called from Mcan_Hal_InterruptHandler() when one or more
+    Mcan_Hal_RxConfigType       RxConfig;
+    /** \brief Error/status callback — called from Mcan_Hal_InterruptHandler_Line0() when one or more
      *         error/status interrupt sources (MCAN_IR) are pending. Only called when non-NULL. */
-    Mcan_Hal_ErrorCallbackType ErrorCb;
+    Mcan_Hal_ErrorCallbackType  ErrorCb;
+    /** \brief Error processing mode set during Mcan_Hal_Init */
+    Mcan_Hal_ProcessingModeType ErrorProcessingMode;
     /** \brief Error interrupt enable mask. OR \ref MCAN_HAL_INTR_SRC_ERR macros to select which
      *         error/status interrupt sources are enabled. Use \ref MCAN_HAL_INTR_SRC_ERR_DEFAULT
      *         for the recommended set. Set to 0U to disable all error interrupts. */
-    uint32                     ErrorIntrMask;
+    uint32                      ErrorIntrMask;
+    /** \brief Timestamp counter prescaler
+     *         Timestamp increments every (TimestampPrescaler + 1) CAN bit periods.
+     *         0 (default) = increment every CAN bit period. */
+    uint8                       TimestampPrescaler;
+    /** \brief Enable the MCAN timeout counter
+     *         When TRUE, MCAN_IR.TOO fires when the counter reaches 0.
+     *         FALSE (default): timeout counter disabled. */
+    boolean                     TimeoutEnable;
+    /** \brief Timeout counter preload value
+     *         Counter counts down from this value. Only used when TimeoutEnable=TRUE. */
+    uint16                      TimeoutPreload;
+    /** \brief Emulation/debug suspend mode (MCANSS_CTRL.DBGSUSP_FREE).
+     *         FALSE (default): MCAN stops immediately when debugger asserts
+     *                          suspend (DBGSUSP_FREE=0).
+     *         TRUE : When suspend is asserted, an internal clock-stop request is issued; MCAN finishes all pending TX
+     * frames, waits for bus idle, then sets MCAN_CCCR.INIT=1. */
+    boolean                     EmulationEnable;
+    /** \brief Edge Filtering during Bus Integration (MCAN_CCCR.EFBI).
+     *         FALSE (default): Edge filtering disabled.
+     *         TRUE : Two consecutive dominant time quanta required to detect an edge for hard synchronization. */
+    boolean                     EdgeFilteringEnable;
+    /** \brief Protocol Exception Handling Disable (MCAN_CCCR.PXHD).
+     *         FALSE (default): Protocol exception handling enabled — MCAN enters integrating state
+     *                          on protocol exception.
+     *         TRUE : Protocol exception handling disabled — MCAN transmits an error frame on protocol exception. */
+    boolean                     ProtocolExceptionHandlingDisable;
+    /** \brief Wakeup Request Enable (MCANSS_CTRL.WAKEUPREQEN).
+     *         FALSE (default) : Wakeup request disabled.
+     *         TRUE : MCAN generates a wakeup request when the RX pin is dominant
+     *                          (logical 0) during clock-stop mode. */
+    boolean                     WakeupRequestEnable;
+    /** \brief Auto-Wakeup Enable (MCANSS_CTRL.AUTOWAKEUP).
+     *         FALSE (default) : Auto-wakeup disabled.
+     *         TRUE : After clock-stop removal, MCAN automatically clears
+     *                          MCAN_CCCR.INIT to resume operation. Requires WakeupRequestEnable=TRUE. */
+    boolean                     AutoWakeupEnable;
+    /** \brief Message RAM Watchdog Counter preload value (MCAN_RWD.WDC, range 0x00-0xFF).
+     *         The watchdog monitors the Message RAM READY signal. A value of 0 (default) disables
+     *         the watchdog. When non-zero, the counter starts on each Message RAM access and fires
+     *         MCAN_IR.WDI if the RAM does not respond before the counter reaches zero. */
+    uint8                       WatchdogCounterPreload;
 } Mcan_Hal_InitParamsType;
 
 /**
@@ -805,23 +943,27 @@ typedef struct
 typedef struct
 {
     /** \brief Data Bit Rate Prescaler (DBRP: 0-31; hardware adds 1) */
-    uint8 Prescaler;
+    uint8   Prescaler;
     /** \brief Data Time Segment Before Sample Point (DTSEG1: 0-31; hardware adds 1,
      *         sum of Prop_Seg + Phase_Seg1) */
-    uint8 TimeSegment1;
+    uint8   TimeSegment1;
     /** \brief Data Time Segment After Sample Point (DTSEG2: 0-15; hardware adds 1,
      *         Phase_Seg2) */
-    uint8 TimeSegment2;
+    uint8   TimeSegment2;
     /** \brief Data Resynchronization Jump Width (DSJW: 0-15; hardware adds 1) */
-    uint8 SyncJumpWidth;
+    uint8   SyncJumpWidth;
     /** \brief TDC Offset — Secondary Sampling Point offset (MCAN_TDCR.TDCO), range [0-127] mtq.
      *         Used to adjust the SSP position inside the received bit.
-     *         TDC is automatically enabled (MCAN_DBTP.TDC=1) when TdcOffset > 0, and disabled
-     *         when TdcOffset == 0. Recommended for data phase bit rates > 1 Mbps. */
-    uint8 TdcOffset;
+     *         Recommended for data phase bit rates > 1 Mbps. */
+    uint8   TdcOffset;
     /** \brief TDC Filter Window Length (MCAN_TDCR.TDCF), range [0-127] mtq.
      *         Defines minimum SSP position to filter dominant glitches. Set to 0 to disable. */
-    uint8 TdcFilterWindowLength;
+    uint8   TdcFilterWindowLength;
+    /** \brief Enable Transmitter Delay Compensation (MCAN_DBTP.TDC).
+     *         FALSE (default): TDC disabled
+     *         TRUE : TDC enabled
+     *         (SSP = measured delay + 0 offset). */
+    boolean TdcEnable;
 } Mcan_Hal_DataPhaseTimingType;
 
 /** \brief CAN bit rate parameters */
@@ -1002,12 +1144,30 @@ typedef struct Mcan_Hal_InstanceType_s
     Mcan_Hal_ProcessingModeType         TxProcessingMode;
     /** \brief RX FIFO processing mode; mirrors Mcan_Hal_InitParamsType::RxProcessingMode set during Mcan_Hal_Init */
     Mcan_Hal_ProcessingModeType         RxProcessingMode;
-    /** \brief RX Indication callback - called on successful message reception */
+    /** \brief Error processing mode; mirrors Mcan_Hal_InitParamsType::ErrorProcessingMode set during Mcan_Hal_Init */
+    Mcan_Hal_ProcessingModeType         ErrorProcessingMode;
+    /** \brief RX Indication callback - called on FIFO 0/1 new message */
     Mcan_Hal_RxIndicationCallbackType   RxIndicationCb;
+    /** \brief Dedicated RX buffer callback - called on MCAN_IR.DRX with NDAT1/NDAT2 bitmasks */
+    Mcan_Hal_RxDedicatedBufCallbackType RxDedicatedBufCb;
     /** \brief TX Confirmation callback - called on successful message transmission */
     Mcan_Hal_TxConfirmationCallbackType TxConfirmationCb;
     /** \brief Error/status callback - called when error/status interrupt sources fire */
     Mcan_Hal_ErrorCallbackType          ErrorCb;
+    /** \brief TX interrupt enable mask (MCAN_IR bits) */
+    uint32                              TxIntrMask;
+    /** \brief RX interrupt enable mask (MCAN_IR bits) */
+    uint32                              RxIntrMask;
+    /** \brief Error interrupt enable mask (MCAN_IR bits) */
+    uint32                              ErrorIntrMask;
+    /** \brief Number of dedicated TX buffers allocated in message RAM (mirrors TxConfig.TxBufNum) */
+    uint8                               TxBufNum;
+    /** \brief TX FIFO/Queue size allocated in message RAM (mirrors TxConfig.TxFifoSize). */
+    uint8                               TxFifoSize;
+    /** \brief Number of Standard ID filter slots allocated in message RAM (mirrors RxConfig.StdFilterCount) */
+    uint8                               StdFilterCount;
+    /** \brief Number of Extended ID filter slots allocated in message RAM (mirrors RxConfig.ExtFilterCount) */
+    uint8                               ExtFilterCount;
 
 } Mcan_Hal_InstanceType;
 
@@ -1023,19 +1183,6 @@ typedef struct Mcan_Hal_InstanceType_s
  * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
  */
 sint32 Mcan_Hal_InitParamsSetDefault(Mcan_Hal_InitParamsType *paramsPtr);
-
-/**
- * \brief Initializes the CAN Message Parameters with Default Values
- *
- * Sets all fields of the Mcan_Hal_MessageParamsType structure to their default values.
- * This function should be called before configuring specific message parameters.
- *
- * \param[out] msgParamsPtr Pointer to CAN message parameters
- *
- * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
- *         \ref MCAN_HAL_ERROR_INVALID_PARAM_POINTER if msgParamsPtr is NULL
- */
-sint32 Mcan_Hal_MessageParamsSetDefault(Mcan_Hal_MessageParamsType *msgParamsPtr);
 
 /**
  * \brief Initialize a CAN HW instance
@@ -1105,118 +1252,104 @@ sint32 Mcan_Hal_GetMsgRamLayout(const Mcan_Hal_InstanceType *instancePtr, Mcan_H
 /**
  * \brief Start CAN protocol operation
  *
- * Configures message RAM with default settings (if not already configured), then transitions
- * CAN controller from SW_INIT mode to Normal operational mode by clearing MCAN_CCCR.INIT.
- * After this call, the controller is actively monitoring the CAN bus and can transmit/receive messages.
- * Instance state transitions to START.
+ * Transitions the CAN controller from SW_INIT mode to Normal operational mode by clearing
+ * MCAN_CCCR.INIT. After this call, the controller is actively monitoring the CAN bus and
+ * can transmit/receive messages. Instance state transitions to START.
  *
- * \pre Controller must be in INITIALIZED or STOP state (after Mcan_Hal_Init() and Mcan_Hal_SetBaudrate())
+ * \pre Controller must be in STOP state (after \ref Mcan_Hal_SetBaudrate())
  *
  * \param[in] instancePtr Pointer to CAN HW instance
  *
  * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
  *         \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
+ *         \ref MCAN_HAL_ERROR_INVALID_STATE if controller is not in STOP state
  */
 sint32 Mcan_Hal_Start(Mcan_Hal_InstanceType *instancePtr);
 
 /**
- * \brief Stop CAN protocol operation gracefully
+ * \brief Stop CAN protocol operation (immediate)
  *
- * Requests a graceful stop by setting MCAN_CCCR.INIT=1. The controller finishes any
- * ongoing transmission before stopping. Poll Mcan_Hal_GetStopStatus() until the
- * controller is fully stopped before reconfiguring or de-initializing the instance.
- * Instance state transitions to STOP.
+ * Sets MCAN_CCCR.INIT=1 directly to enter SW_INIT mode. Any frame currently being
+ * transmitted is aborted immediately. Instance state transitions to STOP.
+ *
+ * \note This is an **immediate stop**
+ *       For a graceful stop (finish current frame before stopping), use the
+ *       clock-stop request mechanism:
+ *       1. Set MCAN_CCCR.CSR=1 (via DL_MCAN directly
+ *       2. Poll Mcan_Hal_GetStopStatus() until it returns TRUE
+ *          (hardware sets MCAN_CCCR.INIT=1 and MCAN_CCCR.CSA=1 when done)
+ *       3. Call Mcan_Hal_Stop() to update the HAL state to STOP
  *
  * \param[in] instancePtr Pointer to CAN HW instance
  *
  * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
  *         \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
- *
- * \note This function is non-blocking. Use Mcan_Hal_GetStopStatus() to poll for completion.
- *       Use Mcan_Hal_ImmediateStop() if immediate shutdown is required.
+ *         \ref MCAN_HAL_ERROR_INVALID_STATE if controller is in UNCONFIGURED state
  */
 sint32 Mcan_Hal_Stop(Mcan_Hal_InstanceType *instancePtr);
 
 /**
- * \brief Get whether the CAN controller has completed its stop sequence
+ * \brief Check whether the CAN controller has stopped
  *
- * Returns whether the controller has completed stopping after Mcan_Hal_Stop() or
- * Mcan_Hal_ImmediateStop() was called. Poll this API until it returns TRUE before
- * reconfiguring or de-initializing the instance.
+ * Reads MCAN_CCCR.INIT to determine if the controller is in SW_INIT mode (stopped).
+ * Returns TRUE when MCAN_CCCR.INIT=1, FALSE when MCAN_CCCR.INIT=0 (normal operation).
+ *
+ * Use this after requesting a graceful stop (MCAN_CCCR.CSR=1) to poll until the
+ * hardware has finished pending transmissions and entered SW_INIT mode. After this
+ * returns TRUE, call Mcan_Hal_Stop() to update the HAL state.
  *
  * \param[in]  instancePtr Pointer to CAN HW instance
- * \param[out] isStopPtr   Pointer to boolean; set to TRUE when the controller is stopped
- *                         (MCAN_CCCR.INIT=1), FALSE otherwise
+ * \param[out] isStopPtr   Pointer to boolean; set to TRUE when MCAN_CCCR.INIT=1 (stopped),
+ *                         FALSE when MCAN_CCCR.INIT=0 (running)
  *
  * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
  *         \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
  *         \ref MCAN_HAL_ERROR_INVALID_PARAM_POINTER if isStopPtr is NULL
+ *         \ref MCAN_HAL_ERROR_INVALID_STATE if controller is in UNCONFIGURED state
  */
 sint32 Mcan_Hal_GetStopStatus(const Mcan_Hal_InstanceType *instancePtr, boolean *isStopPtr);
 
 /**
- * \brief Stop CAN protocol operation immediately
+ * \brief Protocol-level reset of the CAN controller
  *
- * Stops the CAN protocol operation immediately by setting MCAN_CCCR.INIT=1 without
- * waiting for ongoing transmissions to complete.
- * Instance state transitions to STOP.
+ * Performs a CAN protocol reset by toggling MCAN_CCCR.INIT (SW_INIT → Normal).
+ * This resets the CAN protocol state machine and error counters, and causes the
+ * controller to re-synchronize to the bus after detecting 11 consecutive recessive bits.
  *
- * \param[in] instancePtr Pointer to CAN HW instance
- *
- * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
- *         \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
- */
-sint32 Mcan_Hal_ImmediateStop(Mcan_Hal_InstanceType *instancePtr);
-
-/**
- * \brief Reset CAN controller
- *
- * Performs a software reset of the CAN controller by toggling MCAN_CCCR.INIT,
- * resetting all state machines. Can only be called when the controller is stopped.
+ * \note This is a **protocol-only reset**. It does NOT clear filter lists, message RAM
+ *       configuration, TX/RX FIFO/buffer layouts, or interrupt settings. To perform a
+ *       full peripheral reset (clearing all configuration), call Mcan_Hal_DeInit()
+ *       followed by Mcan_Hal_Init().
  *
  * \param[in] instancePtr Pointer to CAN HW instance
  *
  * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
  *         \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
+ *         \ref MCAN_HAL_ERROR_INVALID_STATE if controller is not in INITIALIZED or STOP state
  */
 sint32 Mcan_Hal_Reset(const Mcan_Hal_InstanceType *instancePtr);
 
 /**
- * \brief Enable CAN test mode
+ * \brief Configure CAN loopback mode
  *
- * Enables the CAN controller test mode by setting MCAN_CCCR.TEST=1, which grants
- * write access to the MCAN_TEST register.
+ * Configures the MCAN controller loopback mode. When \ref MCAN_HAL_LOOPBACK_INTERNAL is
+ * selected, MCAN_CCCR.TEST=1, MCAN_TEST.LBCK=1, and MCAN_CCCR.MON=1 are set — every
+ * transmitted frame is received by this node without appearing on the external CAN bus.
+ * When \ref MCAN_HAL_LOOPBACK_EXTERNAL is selected, MCAN_CCCR.TEST=1 and MCAN_TEST.LBCK=1
+ * are set — transmitted frames appear on the bus and are also received by this node.
+ * When \ref MCAN_HAL_LOOPBACK_NONE is selected, all loopback and test bits are cleared.
  *
- * \pre CAN controller must be in SW_INIT mode (MCAN_CCCR.INIT=1 and CCE=1)
+ * \pre CAN controller must not be in \ref MCAN_HAL_STATE_START (must be stopped or initialized)
  *
  * \param[in] instancePtr Pointer to CAN HW instance
+ * \param[in] mode        Loopback mode: \ref MCAN_HAL_LOOPBACK_NONE,
+ *                        \ref MCAN_HAL_LOOPBACK_INTERNAL, or \ref MCAN_HAL_LOOPBACK_EXTERNAL
  *
  * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
  *         \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
+ *         \ref MCAN_HAL_ERROR_INVALID_STATE if controller is in \ref MCAN_HAL_STATE_START
  */
-sint32 Mcan_Hal_EnableTestMode(const Mcan_Hal_InstanceType *instancePtr);
-
-/**
- * \brief Enable or disable CAN internal loopback mode
- *
- * Controls the MCAN_TEST.LBCK bit to connect (or disconnect) the TX output
- * internally to the RX input. When enabled with MCAN_CCCR.MON=1 (internal loopback),
- * every transmitted frame is received by this node without appearing on the external CAN bus.
- * When enabled without MON (external loopback), transmitted frames appear on the bus and
- * are also received by this node.
- *
- * \pre Test mode must be enabled via Mcan_Hal_EnableTestMode() before calling this function.
- * \pre CAN controller must be in SW_INIT mode (MCAN_CCCR.INIT=1 and CCE=1)
- *
- * \param[in] instancePtr Pointer to CAN HW instance
- * \param[in] enable      TRUE to enable loopback (set MCAN_TEST.LBCK),
- *                        FALSE to disable loopback (clear MCAN_TEST.LBCK)
- *
- * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
- *         \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
- *         \ref MCAN_HAL_ERROR_INVALID_STATE if test mode is not enabled or controller is started
- */
-sint32 Mcan_Hal_ConfigureLoopbackMode(const Mcan_Hal_InstanceType *instancePtr, boolean enable);
+sint32 Mcan_Hal_ConfigureLoopbackMode(const Mcan_Hal_InstanceType *instancePtr, Mcan_Hal_LoopbackModeType mode);
 
 /**
  * \brief Get CAN protocol controller status
@@ -1269,6 +1402,19 @@ sint32 Mcan_Hal_GetHighPriorityMsgStatus(const Mcan_Hal_InstanceType        *ins
                                          Mcan_Hal_HighPriorityMsgStatusType *statusPtr);
 
 /**
+ * \brief Initializes the CAN Message Parameters with Default Values
+ *
+ * Sets all fields of the Mcan_Hal_MessageParamsType structure to their default values.
+ * This function should be called before configuring specific message parameters.
+ *
+ * \param[out] msgParamsPtr Pointer to CAN message parameters
+ *
+ * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
+ *         \ref MCAN_HAL_ERROR_INVALID_PARAM_POINTER if msgParamsPtr is NULL
+ */
+sint32 Mcan_Hal_MessageParamsSetDefault(Mcan_Hal_MessageParamsType *msgParamsPtr);
+
+/**
  * \brief Transmit a CAN message
  *
  * Queues a CAN message for transmission via the specified TX buffer type (FIFO, Queue, or Dedicated buffer).
@@ -1299,11 +1445,12 @@ sint32 Mcan_Hal_Tx(Mcan_Hal_InstanceType *instancePtr, const Mcan_Hal_MessagePar
  * Successful cancellation is signaled by MCAN_TXBCF and interrupt MCAN_IR.TCF.
  *
  * \param[in] instancePtr  Pointer to CAN HW instance
- * \param[in] bufferIndex  TX buffer index to cancel (0-31)
+ * \param[in] bufferIndex  TX buffer index to cancel (0 to TxBufNum+TxFifoSize-1, must not be a TX FIFO slot
  *
  * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
  *         \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
- *         \ref MCAN_HAL_ERROR_INVALID_PARAMS if bufferIndex > 31
+ *         \ref MCAN_HAL_ERROR_INVALID_PARAMS if bufferIndex >= MCAN_HAL_TX_BUFFER_MAX or
+ *              bufferIndex refers to a TX FIFO slot (not a dedicated buffer or queue buffer)
  */
 sint32 Mcan_Hal_CancelTxBuffer(Mcan_Hal_InstanceType *instancePtr, uint8 bufferIndex);
 
@@ -1323,13 +1470,37 @@ sint32 Mcan_Hal_CancelTxBuffer(Mcan_Hal_InstanceType *instancePtr, uint8 bufferI
 sint32 Mcan_Hal_GetTxFifoStatus(Mcan_Hal_InstanceType *instancePtr, Mcan_Hal_TxFifoStatusType *statusPtr);
 
 /**
+ * \brief Get TX buffer transmission status bitmask (MCAN_TXBTO)
+ *
+ * Reads the MCAN_TXBTO (Tx Buffer Transmission Occurred) register and returns the
+ * bitmask in \p txBtoMaskPtr. Each bit N corresponds to TX buffer N (0-31):
+ * - Bit N = 1: buffer N has successfully transmitted a frame
+ * - Bit N = 0: buffer N has not transmitted since the last CCE cycle
+ *
+ * \note MCAN_TXBTO bits are cleared when MCAN_CCCR.CCE is set (configuration mode).
+ *       For TX FIFO operation, use Mcan_Hal_TxEventFifoDequeue() with MessageMarker
+ *       instead, since FIFO buffers are reused and the buffer index is not meaningful.
+ *
+ * \param[in]  instancePtr  Pointer to CAN HW instance
+ * \param[out] txBtoMaskPtr Pointer to receive the MCAN_TXBTO bitmask (bits 0-31,
+ *                          one bit per TX buffer). Must not be NULL.
+ *
+ * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
+ *         \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
+ *         \ref MCAN_HAL_ERROR_INVALID_PARAM_POINTER if txBtoMaskPtr is NULL
+ */
+sint32 Mcan_Hal_GetTxBufTransmissionStatus(const Mcan_Hal_InstanceType *instancePtr, uint32 *txBtoMaskPtr);
+
+/**
  * \brief Check TX Confirmation status (polling mode)
  *
  * Checks the TX Event FIFO new entry flag (MCAN_IR.TEFN) to determine whether
  * the controller has successfully transmitted a frame. Returns MCAN_HAL_FIFO_EMPTY
  * when no transmission has completed yet.
- * Use Mcan_Hal_TxEventFifoDequeue() to retrieve the TX event details after this returns
- * MCAN_HAL_ERROR_NONE.
+ * Use Mcan_Hal_TxEventFifoDequeue() to retrieve the TX event details after this returns MCAN_HAL_ERROR_NONE.
+ *
+ * \note For dedicated TX buffer status without the TX Event FIFO, use
+ *       Mcan_Hal_GetTxBufTransmissionStatus() to read MCAN_TXBTO directly.
  *
  * \param[in]  instancePtr          Pointer to CAN HW instance
  * \param[out] isTransferCompletePtr Pointer to store transfer completion status
@@ -1360,31 +1531,34 @@ sint32 Mcan_Hal_CheckTxConfirmationPoll(const Mcan_Hal_InstanceType *instancePtr
 sint32 Mcan_Hal_TxEventFifoDequeue(Mcan_Hal_InstanceType *instancePtr, Mcan_Hal_TxEventFifoElementType *txEventElemPtr);
 
 /**
- * \brief Check whether a CAN frame has been received (polling mode)
+ * \brief Check RX FIFOs for pending received frames and invoke the RX indication callback
  *
- * Checks the RX FIFO new message flags (MCAN_IR.RF0N / MCAN_IR.RF1N) to determine
- * which RX FIFOs have received at least one frame.
- * Returns MCAN_HAL_ERROR_NONE when at least one FIFO has data, or MCAN_HAL_FIFO_EMPTY
- * when neither FIFO has a pending frame.
- * Use Mcan_Hal_RxFifoDequeue() to read the received frame.
+ * Reads MCAN_IR.RF0N and MCAN_IR.RF1N. For each active FIFO (FIFO 0 checked before
+ * FIFO 1), clears the interrupt flag and invokes the registered RxIndicationCb with
+ * the corresponding \ref MCAN_HAL_RX_FIFO_0 or \ref MCAN_HAL_RX_FIFO_1 source.
+ * The callback must call Mcan_Hal_RxFifoDequeue() to read the frame.
+ * Returns \ref MCAN_HAL_FIFO_EMPTY immediately if neither FIFO has data.
  *
  * \param[in] instancePtr Pointer to CAN HW instance
  *
- * \return \ref MCAN_HAL_ERROR_NONE if at least one RX FIFO has a received frame
- * \return \ref MCAN_HAL_FIFO_EMPTY if no frame has been received
+ * \return \ref MCAN_HAL_ERROR_NONE if at least one RX FIFO had a received frame
+ * \return \ref MCAN_HAL_FIFO_EMPTY if no RX FIFO has pending data
  * \return \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
  */
-sint32 Mcan_Hal_RxPoll(Mcan_Hal_InstanceType *instancePtr);
+sint32 Mcan_Hal_RxFifoPoll(Mcan_Hal_InstanceType *instancePtr);
 
 /**
- * \brief Dequeue one RX frame from the specified RX FIFO and invoke the RX indication callback
+ * \brief Dequeue one RX frame from the specified RX FIFO
  *
- * Reads one frame from the specified RX FIFO into mhParamsPtr and transferParamsPtr,
- * advances the FIFO get index (MCAN_RXFnA), and invokes the RX indication callback
- * registered during Mcan_Hal_Init(). Usable from both ISR and polling contexts.
+ * Reads one frame from the specified RX FIFO into msgParamsPtr and transferParamsPtr,
+ * and advances the FIFO get index (MCAN_RXFnA).
+ *
+ * \note Only \ref MCAN_HAL_RX_FIFO_0 and \ref MCAN_HAL_RX_FIFO_1 are valid for rxFifo.
+ *       For dedicated RX buffers, use Mcan_Hal_RxDedicatedBufDequeue() instead.
  *
  * \param[in]    instancePtr       Pointer to CAN HW instance
- * \param[in]    rxFifo            RX FIFO to dequeue from (FIFO 0 or FIFO 1)
+ * \param[in]    rxFifo            RX FIFO to dequeue from (\ref MCAN_HAL_RX_FIFO_0 or
+ *                                 \ref MCAN_HAL_RX_FIFO_1)
  * \param[inout] msgParamsPtr      Pointer to message parameters; populated with received
  *                                 frame header fields on return
  * \param[inout] transferParamsPtr Pointer to transfer parameters; DataBufferPtr must point
@@ -1395,37 +1569,73 @@ sint32 Mcan_Hal_RxPoll(Mcan_Hal_InstanceType *instancePtr);
  *         \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
  *         \ref MCAN_HAL_ERROR_INVALID_PARAM_POINTER if msgParamsPtr or transferParamsPtr is NULL
  *         \ref MCAN_HAL_FIFO_EMPTY if the specified RX FIFO is empty
- *         \ref MCAN_HAL_ERROR_INVALID_PARAMS if caller buffer too small for received frame
  */
 sint32 Mcan_Hal_RxFifoDequeue(Mcan_Hal_InstanceType *instancePtr, Mcan_Hal_RxFifoType rxFifo,
                               Mcan_Hal_MessageParamsType *msgParamsPtr, Mcan_Hal_TransferParamsType *transferParamsPtr);
 
 /**
- * \brief Read CAN message from a dedicated RX buffer
+ * \brief Find the next dedicated RX buffer with new data
  *
- * Reads a received message from the specified dedicated RX buffer in the Message RAM.
+ * Scans MCAN_NDAT1 (buffers 0-31) then MCAN_NDAT2 (buffers 32-63) and returns the
+ * lowest-indexed buffer with its new-data flag set. Call this from within the
+ * Mcan_Hal_RxDedicatedBufCallbackType to find which buffer indices have new data,
+ * then call Mcan_Hal_RxDedicatedBufDequeue() for each set bit. Call in a loop until
+ * \ref MCAN_HAL_FIFO_EMPTY when using polling mode.
  *
- * \param[in]    instancePtr      Pointer to CAN HW instance
- * \param[in]    bufferIndex      Dedicated RX buffer index (0 to MCAN_HAL_RX_BUFFER_MAX-1)
- * \param[out]   msgParamsPtr     Pointer to message parameters (filled with received message info)
- * \param[inout] transferParamsPtr Input: DataLenBytes = buffer size; Output: actual received length
+ * \note The buffer index returned corresponds to the RxBufferIndex configured in the
+ *       filter element (Mcan_Hal_RxFilterElementType::RxBufferIndex) during
+ *       Mcan_Hal_AddOrUpdateRxFilterElement().
  *
- * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
- *         \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
- *         \ref MCAN_HAL_ERROR_INVALID_PARAM_POINTER if msgParamsPtr or transferParamsPtr is NULL
- *         \ref MCAN_HAL_ERROR_INVALID_PARAMS if bufferIndex >= MCAN_HAL_RX_BUFFER_MAX or buffer too small
+ * \param[in]  instancePtr    Pointer to CAN HW instance
+ * \param[out] bufferIndexPtr Pointer to receive the buffer index (0 to
+ *                            MCAN_HAL_RX_BUFFER_MAX-1) of the next buffer with new data.
+ *                            Must not be NULL.
+ *
+ * \return \ref MCAN_HAL_ERROR_NONE if a dedicated RX buffer with new data was found
+ * \return \ref MCAN_HAL_FIFO_EMPTY if no dedicated RX buffer has new data
+ * \return \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
+ * \return \ref MCAN_HAL_ERROR_INVALID_PARAM_POINTER if bufferIndexPtr is NULL
  */
-sint32 Mcan_Hal_ReadRxBuffer(Mcan_Hal_InstanceType *instancePtr, uint8 bufferIndex,
-                             Mcan_Hal_MessageParamsType *msgParamsPtr, Mcan_Hal_TransferParamsType *transferParamsPtr);
+sint32 Mcan_Hal_RxBufPoll(Mcan_Hal_InstanceType *instancePtr, uint8 *bufferIndexPtr);
 
 /**
- * \brief Add or overwrite an RX filter element
+ * \brief Read a CAN message from a dedicated RX buffer and clear its NDAT flag
+ *
+ * Reads the received message from the specified dedicated RX buffer in the Message RAM,
+ * populates msgParamsPtr and transferParamsPtr, and clears the corresponding MCAN_NDAT1/2
+ * new-data flag.
+ *
+ * In polling mode, call after Mcan_Hal_RxBufPoll() returns a buffer index.
+ * In interrupt mode, call for each set bit in the ndatLow/ndatHigh bitmasks passed to
+ * Mcan_Hal_RxDedicatedBufCallbackType.
+ *
+ * \note The NDAT flag must be set before calling this function. If the NDAT flag is not
+ *       set, the buffer may contain stale data and this function returns
+ *       \ref MCAN_HAL_FIFO_EMPTY without reading.
+ *
+ * \param[in]    instancePtr       Pointer to CAN HW instance
+ * \param[in]    bufferIndex       Dedicated RX buffer index (0 to MCAN_HAL_RX_BUFFER_MAX-1)
+ * \param[out]   msgParamsPtr      Pointer to message parameters (filled with received message info)
+ * \param[inout] transferParamsPtr Pointer to transfer parameters; DataBufferPtr must point to
+ *                                 a buffer large enough to hold the received payload
+ *
+ * \return \ref MCAN_HAL_ERROR_NONE on success
+ * \return \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
+ * \return \ref MCAN_HAL_ERROR_INVALID_PARAM_POINTER if msgParamsPtr or transferParamsPtr is NULL
+ * \return \ref MCAN_HAL_ERROR_INVALID_PARAMS if bufferIndex >= MCAN_HAL_RX_BUFFER_MAX
+ * \return \ref MCAN_HAL_FIFO_EMPTY if the NDAT flag for bufferIndex is not set (no new data)
+ */
+sint32 Mcan_Hal_RxDedicatedBufDequeue(Mcan_Hal_InstanceType *instancePtr, uint8 bufferIndex,
+                                      Mcan_Hal_MessageParamsType  *msgParamsPtr,
+                                      Mcan_Hal_TransferParamsType *transferParamsPtr);
+
+/**
+ * \brief Add or update an RX filter element
  *
  * Writes an RX filter element at the index specified by filterElementPtr->FilterIndex.
+ * This function both adds new filter elements and overwrites existing ones.
  * For standard ID filters: FilterIndex must be 0 to (MCAN_HAL_RX_STD_FILTER_ELEMENT_MAX - 1).
- * For extended ID filters (UseExtendedID=TRUE): FilterIndex must be 0 to
- * (MCAN_HAL_RX_EXT_FILTER_ELEMENT_MAX - 1).
- * Filter elements can be added or updated at runtime while the IP is in operation.
+ * For extended ID filters (UseExtendedID=TRUE): FilterIndex must be 0 to (MCAN_HAL_RX_EXT_FILTER_ELEMENT_MAX - 1).
  *
  * Filter Type Configuration:
  * - RANGE (0): For standard ID: sfid2 >= ID >= sfid1; For extended: efid2 >= ID >= efid1
@@ -1435,107 +1645,89 @@ sint32 Mcan_Hal_ReadRxBuffer(Mcan_Hal_InstanceType *instancePtr, uint8 bufferInd
  *
  * \param[in] instancePtr      Pointer to CAN HW instance
  * \param[in] filterElementPtr Pointer to filter element configuration; FilterIndex selects
- *                             the slot to write (0-127 for standard, 0-63 for extended)
+ *                             the slot to write (0 to StdFilterCount-1 for standard,
+ *                             0 to ExtFilterCount-1 for extended)
  *
  * \return \ref MCAN_HAL_ERROR_NONE on success
  * \return \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
  * \return \ref MCAN_HAL_ERROR_INVALID_PARAM_POINTER if filterElementPtr is NULL
  * \return \ref MCAN_HAL_ERROR_INVALID_PARAMS if FilterIndex is out of range for the ID type
- *         or FilterType is invalid
  */
-sint32 Mcan_Hal_AddRxFilterElement(Mcan_Hal_InstanceType              *instancePtr,
-                                   const Mcan_Hal_RxFilterElementType *filterElementPtr);
-
-/**
- * \brief Update an existing RX filter element at runtime
- *
- * Overwrites the configuration of an existing filter element at the specified index
- * without changing the filter count. Can be used to modify filter parameters
- * (e.g. change ID, mask, accept/reject action) while the IP is in operation.
- *
- * \param[in] instancePtr      Pointer to CAN HW instance
- * \param[in] filterIndex      Index of the filter element to update (0-based)
- * \param[in] filterElementPtr Pointer to the new filter parameters
- *
- * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
- *         \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
- *         \ref MCAN_HAL_ERROR_INVALID_PARAM_POINTER if filterElementPtr is NULL
- *         \ref MCAN_HAL_ERROR_INVALID_PARAMS if filterIndex is out of range
- */
-sint32 Mcan_Hal_UpdateRxFilterElement(Mcan_Hal_InstanceType *instancePtr, uint8 filterIndex,
-                                      const Mcan_Hal_RxFilterElementType *filterElementPtr);
+sint32 Mcan_Hal_AddOrUpdateRxFilterElement(Mcan_Hal_InstanceType              *instancePtr,
+                                           const Mcan_Hal_RxFilterElementType *filterElementPtr);
 
 /**
  * \brief Clear RX filter element
  *
- * Clears/removes an RX filter element at the specified index. This disables the filter
- * and resets its configuration. The filter element can be reconfigured later using
- * Mcan_Hal_AddRxFilterElement().
+ * Clears/removes an RX filter element
  *
  * Filter elements can be cleared anytime while the IP is in operation.
  *
- * \param[in] instancePtr Pointer to CAN HW instance
- * \param[in] filterIndex Filter element index to clear (0 to MCAN_HAL_RX_FILTER_ELEMENT_MAX-1)
+ * \param[in] instancePtr     Pointer to CAN HW instance
+ * \param[in] filterElementPtr Pointer to filter element; only FilterIndex and UseExtendedID
+ *                             are used to identify which filter slot to clear
  *
  * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
  *         \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
- *         \ref MCAN_HAL_ERROR_INVALID_PARAMS if filterIndex is out of range
+ *         \ref MCAN_HAL_ERROR_INVALID_PARAM_POINTER if filterElementPtr is NULL
+ *         \ref MCAN_HAL_ERROR_INVALID_PARAMS if FilterIndex is out of range for the filter list
  */
-sint32 Mcan_Hal_ClearRxFilterElement(Mcan_Hal_InstanceType *instancePtr, uint8 filterIndex);
+sint32 Mcan_Hal_ClearRxFilterElement(Mcan_Hal_InstanceType              *instancePtr,
+                                     const Mcan_Hal_RxFilterElementType *filterElementPtr);
 
 /**
- * \brief Enable/Disable Interrupt Line
+ * \brief Enable CAN interrupts
  *
- * Enables or disables an interrupt line at the controller level via MCAN_ILE register.
+ * Enables MCAN interrupt sources and interrupt lines based on the processing modes
+ * configured during Mcan_Hal_Init(). Called automatically by Mcan_Hal_Init().
+ *
+ * All interrupt sources are routed to interrupt Line 0
+ *
+ * \note MCAN0_INT_IRQn is connected to MCAN interrupt Line 0 only.
+ *       Line 1 has no CPU IRQ connection on this device. All interrupt sources
+ *       must therefore be routed to Line 0
  *
  * \param[in] instancePtr Pointer to CAN HW instance
- * \param[in] line        Interrupt line number (0 or 1)
- * \param[in] enable      TRUE to enable, FALSE to disable
  *
  * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
  *         \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
- *         \ref MCAN_HAL_ERROR_INVALID_PARAMS if line > 1
+ *         \ref MCAN_HAL_ERROR_INVALID_STATE if controller is in UNCONFIGURED state
  */
-sint32 Mcan_Hal_EnableInterruptLine(Mcan_Hal_InstanceType *instancePtr, uint8 line, boolean enable);
+sint32 Mcan_Hal_EnableInterrupts(const Mcan_Hal_InstanceType *instancePtr);
 
 /**
- * \brief CAN Interrupt Handler (INT0 line)
+ * \brief Disable CAN interrupts
  *
- * Main interrupt handler for MCAN INT0 line. Processes all pending interrupts from the
- * CAN controller and invokes registered callbacks for RX messages, TX confirmations,
- * and error/status events.
+ * Disables MCAN interrupt sources and interrupt lines that were enabled by
+ * Mcan_Hal_EnableInterrupts(). Mirrors the enable logic exactly.
  *
- * \pre This function must be called from the CAN INT0 interrupt service routine (ISR)
- * \pre Interrupts are enabled automatically by Mcan_Hal_Init() using the TxIntrMask,
- *      RxIntrMask, and ErrorIntrMask fields in the initialization parameters.
+ * \param[in] instancePtr Pointer to CAN HW instance
+ *
+ * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
+ *         \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
+ *         \ref MCAN_HAL_ERROR_INVALID_STATE if controller is in UNCONFIGURED state
+ */
+sint32 Mcan_Hal_DisableInterrupts(const Mcan_Hal_InstanceType *instancePtr);
+
+/**
+ * \brief CAN Interrupt Handler
+ *
+ * Processes all pending MCAN interrupt sources routed to Line 0 and invokes the
+ * registered callbacks: TX confirmation, RX indication, and error/status events.
+ *
+ * MCAN0_INT_IRQn is connected to Line 0 only. All interrupt sources
+ * (TX, RX, error) are routed to Line 0 by Mcan_Hal_EnableInterrupts()
+ *
+ * \pre Must be called from the MCAN CPU interrupt service routine (ISR).
+ * \pre Interrupts are enabled automatically by Mcan_Hal_Init() via Mcan_Hal_EnableInterrupts().
  * \pre Callbacks must be provided in Mcan_Hal_TxConfigType, Mcan_Hal_RxConfigType, and
- *      Mcan_Hal_InitParamsType before calling Mcan_Hal_Init()
+ *      Mcan_Hal_InitParamsType before calling Mcan_Hal_Init().
  *
  * \param[in] instancePtr Pointer to CAN HW instance
  *
- * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
- *
- * \warning If callbacks are NULL, they will be safely skipped without errors.
+ * \note If callbacks are NULL, the corresponding events are silently discarded.
  */
-sint32 Mcan_Hal_InterruptHandler(Mcan_Hal_InstanceType *instancePtr);
-
-/**
- * \brief CAN Interrupt Handler for MCAN Interrupt Line 1
- *
- * ISR wrapper for MCAN interrupt line 1. Connect this to the CPU interrupt
- * for MCAN_IRQ_INT1 in the NVIC/interrupt controller.
- *
- * \pre This function must be called from the CAN INT1 interrupt service routine
- * \pre Callbacks must be registered before enabling interrupts
- *
- * \param[in] instancePtr Pointer to CAN HW instance
- *
- * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code
- *
- * \note For single interrupt line operation, only use Mcan_Hal_InterruptHandler()
- *       and leave INT1 unconnected.
- */
-sint32 Mcan_Hal_InterruptHandler_Line1(Mcan_Hal_InstanceType *instancePtr);
+void Mcan_Hal_InterruptHandler_Line0(Mcan_Hal_InstanceType *instancePtr);
 
 #ifdef __cplusplus
 }

@@ -46,6 +46,8 @@
 /* ========================================================================== */
 Common_Sdl_StatusType App_Gpio_Sdl_LoopbackTest();
 Common_Sdl_StatusType App_Uart_Sdl_LoopbackTest();
+Common_Sdl_StatusType App_Dma_Sdl_SoftwareTriggerChannel();
+
 /* ========================================================================== */
 /*                 Public Variable Declaration                               */
 /* ========================================================================== */

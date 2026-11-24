@@ -56,9 +56,9 @@ Demonstrates continuous interrupt generation where the interrupt flag is NOT cle
       Instance  : APP_ADC0
          Sequencers  : 2
          SEQ1        :
-           SOCs      : SOC0 - CH15
+           SOCs      : SOC0 - same channel as SOC1
          SEQ2        :
-           SOCs      : SOC1 - CH15
+           SOCs      : SOC1 - same channel as SOC0
          Interrupts  :
            INT1      : Enabled
            INT2      : Enabled
@@ -67,7 +67,7 @@ Demonstrates continuous interrupt generation where the interrupt flag is NOT cle
        Instance  : APP_ADC1
          Sequencers  : 1
          SEQ1        :
-           SOCs      : SOC0 - CH12
+           SOCs      : SOC0 - different channel from APP_ADC0
          Interrupts  :
            Offset    : 2 (early interrupt)
            INT1      : Enabled
@@ -97,4 +97,15 @@ Demonstrates continuous interrupt generation where the interrupt flag is NOT cle
 
 ## External connections
 
-FILL ME
+::::{tabs}
+:::{group-tab} AM13E232X LAUNCHPAD
+
+Analog signal input to ADC pin
+
+- Connect: BoosterPack header J3 pin 23 to Analog signal from an external source
+
+LED Details:
+PASS LED (LED8), FAIL LED (LED7)
+
+:::
+::::

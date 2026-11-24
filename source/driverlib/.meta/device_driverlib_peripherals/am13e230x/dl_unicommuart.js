@@ -47,7 +47,6 @@ let DL_UART_MODE = [
     {name: "DL_UART_MODE_IDLE_LINE", displayName: "Idle Line mode"},
     {name: "DL_UART_MODE_ADDR_9_BIT", displayName: "9 Bit Address mode"},
     {name: "DL_UART_MODE_SMART_CARD", displayName: "ISO7816 Smart Card Support mode"},
-    {name: "DL_UART_MODE_DALI", displayName: "DALI mode"},
 ]
 let DL_UART_DIRECTION = [
     {name: "DL_UART_DIRECTION_TX", displayName: "Transmitter"},

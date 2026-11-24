@@ -70,6 +70,15 @@ int main()
     retVal = App_Adc_StaticRegisterCheck();
     LOG_ASSERT(retVal == SDL_STATUS_PASS, "ADC static register check failed");
 
+    retVal = App_Eqep_StaticRegisterCheck();
+    LOG_ASSERT(retVal == SDL_STATUS_PASS, "EQEP static register check failed");
+
+    retVal = App_Flash_StaticRegisterCheck();
+    LOG_ASSERT(retVal == SDL_STATUS_PASS, "FLASH static register check failed");
+
+    retVal = App_Sysctl_StaticRegisterCheck();
+    LOG_ASSERT(retVal == SDL_STATUS_PASS, "SYSCTL static register check failed");
+
     return 0;
 }
 

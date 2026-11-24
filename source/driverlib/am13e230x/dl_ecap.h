@@ -277,25 +277,25 @@ typedef enum
 typedef enum
 {
     /*! Sync-in source is DISABLE */
-    DL_ECAP_SYNC_IN_PULSE_SRC_DISABLE       = 0U,
+    DL_ECAP_SYNC_IN_PULSE_SRC_DISABLE        = 0U,
     /*! Sync-in source is INPUTXBAR5 */
-    DL_ECAP_SYNC_IN_PULSE_SRC_INPUTXBAR5    = 1U,
+    DL_ECAP_SYNC_IN_PULSE_SRC_INPUTXBAR5     = 1U,
     /*! Sync-in source is INPUTXBAR6 */
-    DL_ECAP_SYNC_IN_PULSE_SRC_INPUTXBAR6    = 2U,
+    DL_ECAP_SYNC_IN_PULSE_SRC_INPUTXBAR6     = 2U,
     /*! Sync-in source is ECAP0_SYNCOUT */
-    DL_ECAP_SYNC_IN_PULSE_SRC_ECAP0_SYNCOUT = 3U,
+    DL_ECAP_SYNC_IN_PULSE_SRC_ECAP0_SYNCOUT  = 3U,
     /*! Sync-in source is ECAP1_SYNCOUT */
-    DL_ECAP_SYNC_IN_PULSE_SRC_ECAP1_SYNCOUT = 4U,
-    /*! Sync-in source is PWM0_SYNCOUT */
-    DL_ECAP_SYNC_IN_PULSE_SRC_PWM0_SYNCOUT  = 5U,
-    /*! Sync-in source is PWM1_SYNCOUT */
-    DL_ECAP_SYNC_IN_PULSE_SRC_PWM1_SYNCOUT  = 6U,
-    /*! Sync-in source is PWM2_SYNCOUT */
-    DL_ECAP_SYNC_IN_PULSE_SRC_PWM2_SYNCOUT  = 7U,
-    /*! Sync-in source is PWM3_SYNCOUT */
-    DL_ECAP_SYNC_IN_PULSE_SRC_PWM3_SYNCOUT  = 8U,
-    /*! Sync-in source is PWM4_SYNCOUT */
-    DL_ECAP_SYNC_IN_PULSE_SRC_PWM4_SYNCOUT  = 9U,
+    DL_ECAP_SYNC_IN_PULSE_SRC_ECAP1_SYNCOUT  = 4U,
+    /*! Sync-in source is MCPWM0_SYNCOUT */
+    DL_ECAP_SYNC_IN_PULSE_SRC_MCPWM0_SYNCOUT = 5U,
+    /*! Sync-in source is MCPWM1_SYNCOUT */
+    DL_ECAP_SYNC_IN_PULSE_SRC_MCPWM1_SYNCOUT = 6U,
+    /*! Sync-in source is MCPWM2_SYNCOUT */
+    DL_ECAP_SYNC_IN_PULSE_SRC_MCPWM2_SYNCOUT = 7U,
+    /*! Sync-in source is MCPWM3_SYNCOUT */
+    DL_ECAP_SYNC_IN_PULSE_SRC_MCPWM3_SYNCOUT = 8U,
+    /*! Sync-in source is MCPWM4_SYNCOUT */
+    DL_ECAP_SYNC_IN_PULSE_SRC_MCPWM4_SYNCOUT = 9U,
 } DL_ECAP_SYNC_IN_PULSE_SRC;
 
 /*! @brief ECAP operating modes */

@@ -129,7 +129,7 @@ exports = {
 					{
 						name: "freq",
 						displayName: "Frequency (MHz)",
-						default: 25,
+						default: 20,
 						readOnly: false
 					},
 					{

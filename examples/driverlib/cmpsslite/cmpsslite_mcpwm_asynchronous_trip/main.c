@@ -276,7 +276,7 @@ int main()
     App_Status.timestampDifference           = 0;
 
     /* Enable input buffer on PWM output pin so INPUTXBAR can read it */
-    DL_GPIO_setInputEnableBit(IOMUX_PINCM_PB3, DL_GPIO_INPUT_ENABLE);
+    DL_GPIO_setInputEnableBit(APP_MCPWM_1A_GPIO_NUM, DL_GPIO_INPUT_ENABLE);
 
     /* Enable the TBCLK (Time Base Clock) for MCPWM */
     DL_MCPWM_enableTBCLK();

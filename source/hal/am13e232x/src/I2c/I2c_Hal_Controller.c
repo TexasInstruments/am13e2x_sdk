@@ -289,11 +289,15 @@ sint32 I2c_Hal_ControllerTransferAbort(I2c_Hal_ControllerInstanceType* controlle
 #endif /* I2C_HAL_CFG_ERROR_CHECK == STD_ON */
     if (I2C_HAL_ERROR_NONE == status)
     {
-        transferStatusPtr->SizeInBytes = controllerInstancePtr->SizeInBytes;
-        transferStatusPtr->RemainingSizeInBytes =
-            controllerInstancePtr->SizeInBytes;  // Return the Transasction to original state
-        transferStatusPtr->BufferPtr     = controllerInstancePtr->BufferPtr;
-        transferStatusPtr->ErrorCodeMask = I2C_HAL_TRANSFER_ERROR_NONE;
+        if (NULL_PTR != transferStatusPtr)
+        {
+            transferStatusPtr->SizeInBytes = controllerInstancePtr->SizeInBytes;
+            transferStatusPtr->RemainingSizeInBytes =
+                controllerInstancePtr->SizeInBytes;  // Return the Transasction to original state
+            transferStatusPtr->BufferPtr          = controllerInstancePtr->BufferPtr;
+            transferStatusPtr->ErrorCodeMask      = I2C_HAL_TRANSFER_ERROR_NONE;
+            transferStatusPtr->IsTransferComplete = FALSE;
+        }
 
         // Disable all the interrupts and Reset the Controller to return to Bus Idle
 
@@ -307,8 +311,7 @@ sint32 I2c_Hal_ControllerTransferAbort(I2c_Hal_ControllerInstanceType* controlle
 
         DL_I2CC_resetTransfer(controllerInstancePtr->HwRegsPtr);
 
-        controllerInstancePtr->CurrentState   = I2C_HAL_STATE_READY;
-        transferStatusPtr->IsTransferComplete = FALSE;
+        controllerInstancePtr->CurrentState = I2C_HAL_STATE_READY;
 
         volatile uint32 hardwareBusyTimeoutCycles = timeoutCount;
 
@@ -324,8 +327,11 @@ sint32 I2c_Hal_ControllerTransferAbort(I2c_Hal_ControllerInstanceType* controlle
             {
                 if (hardwareBusyTimeoutCycles == 0)
                 {
-                    transferStatusPtr->ErrorCodeMask = I2C_HAL_TRANSFER_ERROR_BUS_BUSY;
-                    status                           = I2C_HAL_ERROR_HW_BUSY;
+                    if (NULL_PTR != transferStatusPtr)
+                    {
+                        transferStatusPtr->ErrorCodeMask = I2C_HAL_TRANSFER_ERROR_BUS_BUSY;
+                    }
+                    status = I2C_HAL_ERROR_HW_BUSY;
                     break;
                 }
                 hardwareBusyTimeoutCycles--;

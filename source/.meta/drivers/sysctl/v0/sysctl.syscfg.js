@@ -852,7 +852,7 @@ function getLFOSCConfig()
         {
             name: "LFOSC_Freq",
             displayName: "LFOSC Frequency",
-            default: 32000,
+            default: 32768,
             readOnly: true,
         }
     ]
@@ -1267,7 +1267,7 @@ In each of these, the CPU will turn off but some subset of peripherals can remai
 The severity of the power state goes:
 * **SLEEP**: Same as corresponding run mode but CPU disabled
 * **STOP**: SLEEP plus PD1 peripherals are disabled and in retention max PD0 frequency is 4MHz
-* **STANDBY**: STOP plus max PD0 frequency now 32KHz and SYSOSC always disabled.
+* **STANDBY**: STOP plus max PD0 frequency (now LFCLK frequency) and SYSOSC always disabled.
 Additionally, higher numbers save more power by disabling more features`,
             default: "SLEEP",
             options: [{

@@ -39,7 +39,7 @@ Validation:
       Instance  : APP_ADC
          Sequencers  : 1
          SEQ1        :
-           SOCs      : SOC0 to 15. All for CH15
+           SOCs      : SOC0 to 15. All on the same channel
          Interrupts  :
            INT1      : Enabled. Src-SOC15
 
@@ -54,4 +54,15 @@ Validation:
 
 ## External connections
 
-FILL ME
+::::{tabs}
+:::{group-tab} AM13E232X LAUNCHPAD
+
+Analog signal input to ADC pin
+
+- Connect: BoosterPack header J3 pin 23 to Analog signal from an external source
+
+LED Details:
+PASS LED (LED8), FAIL LED (LED7)
+
+:::
+::::

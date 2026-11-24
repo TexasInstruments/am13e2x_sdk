@@ -474,6 +474,15 @@ function pinmuxRequirements(inst) {
     }];
 }
 
+function onValidate(inst, validation)
+{
+    if(common.getMCLKFreq() != 200000000) {
+        validation.logError(
+            "MCLK must be set to 200MHz if Ethercat is in use! Please update the clock settings in SYSCTL Tab.", inst, "");
+    }
+}
+
+
 /*
  *  ===================== ESCSS MODULE ===========================
  *  Define the ESCSS properties and methods
@@ -485,6 +494,7 @@ let escss_module = {
 `,
     defaultInstanceName: "APP_ESCSS_",
     config: escssConfig,
+    validate:  onValidate,
 
     pinmuxRequirements: pinmuxRequirements,
     moduleInstances: moduleInstances,

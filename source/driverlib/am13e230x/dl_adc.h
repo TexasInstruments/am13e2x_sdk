@@ -321,25 +321,25 @@ typedef enum
 typedef enum
 {
     /*! ADC Syncin is DISABLE */
-    DL_ADC_SYNCIN_DISABLE       = 0U,
+    DL_ADC_SYNCIN_DISABLE        = 0U,
     /*! ADC Syncin is INPUTXBAR5 */
-    DL_ADC_SYNCIN_INPUTXBAR5    = 1U,
+    DL_ADC_SYNCIN_INPUTXBAR5     = 1U,
     /*! ADC Syncin is INPUTXBAR6 */
-    DL_ADC_SYNCIN_INPUTXBAR6    = 2U,
+    DL_ADC_SYNCIN_INPUTXBAR6     = 2U,
     /*! ADC Syncin is ECAP0_SYNCOUT */
-    DL_ADC_SYNCIN_ECAP0_SYNCOUT = 3U,
+    DL_ADC_SYNCIN_ECAP0_SYNCOUT  = 3U,
     /*! ADC Syncin is ECAP1_SYNCOUT */
-    DL_ADC_SYNCIN_ECAP1_SYNCOUT = 4U,
-    /*! ADC Syncin is PWM0_SYNCPER */
-    DL_ADC_SYNCIN_PWM0_SYNCPER  = 5U,
-    /*! ADC Syncin is PWM1_SYNCPER */
-    DL_ADC_SYNCIN_PWM1_SYNCPER  = 6U,
-    /*! ADC Syncin is PWM2_SYNCPER */
-    DL_ADC_SYNCIN_PWM2_SYNCPER  = 7U,
-    /*! ADC Syncin is PWM3_SYNCPER */
-    DL_ADC_SYNCIN_PWM3_SYNCPER  = 8U,
-    /*! ADC Syncin is PWM4_SYNCPER */
-    DL_ADC_SYNCIN_PWM4_SYNCPER  = 9U,
+    DL_ADC_SYNCIN_ECAP1_SYNCOUT  = 4U,
+    /*! ADC Syncin is MCPWM0_SYNCPER */
+    DL_ADC_SYNCIN_MCPWM0_SYNCPER = 5U,
+    /*! ADC Syncin is MCPWM1_SYNCPER */
+    DL_ADC_SYNCIN_MCPWM1_SYNCPER = 6U,
+    /*! ADC Syncin is MCPWM2_SYNCPER */
+    DL_ADC_SYNCIN_MCPWM2_SYNCPER = 7U,
+    /*! ADC Syncin is MCPWM3_SYNCPER */
+    DL_ADC_SYNCIN_MCPWM3_SYNCPER = 8U,
+    /*! ADC Syncin is MCPWM4_SYNCPER */
+    DL_ADC_SYNCIN_MCPWM4_SYNCPER = 9U,
 } DL_ADC_PPB_SYNC_INPUT;
 
 /*! @brief ADC SOC Seqeunce preemt */
@@ -361,26 +361,26 @@ typedef enum
     DL_ADC_TRIGGER_TIMG4_0_GEN_EVENT0  = 1,
     DL_ADC_TRIGGER_TIMG12_0_GEN_EVENT0 = 3,
     DL_ADC_TRIGGER_INPUTXBAR5          = 5,
-    DL_ADC_TRIGGER_PWM0_SOCA           = 6,
-    DL_ADC_TRIGGER_PWM0_SOCB           = 7,
-    DL_ADC_TRIGGER_PWM0_SOCC           = 8,
-    DL_ADC_TRIGGER_PWM0_SOCD           = 9,
-    DL_ADC_TRIGGER_PWM1_SOCA           = 10,
-    DL_ADC_TRIGGER_PWM1_SOCB           = 11,
-    DL_ADC_TRIGGER_PWM1_SOCC           = 12,
-    DL_ADC_TRIGGER_PWM1_SOCD           = 13,
-    DL_ADC_TRIGGER_PWM2_SOCA           = 14,
-    DL_ADC_TRIGGER_PWM2_SOCB           = 15,
-    DL_ADC_TRIGGER_PWM2_SOCC           = 16,
-    DL_ADC_TRIGGER_PWM2_SOCD           = 17,
-    DL_ADC_TRIGGER_PWM3_SOCA           = 18,
-    DL_ADC_TRIGGER_PWM3_SOCB           = 19,
-    DL_ADC_TRIGGER_PWM3_SOCC           = 20,
-    DL_ADC_TRIGGER_PWM3_SOCD           = 21,
-    DL_ADC_TRIGGER_PWM4_SOCA           = 22,
-    DL_ADC_TRIGGER_PWM4_SOCB           = 23,
-    DL_ADC_TRIGGER_PWM4_SOCC           = 24,
-    DL_ADC_TRIGGER_PWM4_SOCD           = 25,
+    DL_ADC_TRIGGER_MCPWM0_SOCA         = 6,
+    DL_ADC_TRIGGER_MCPWM0_SOCB         = 7,
+    DL_ADC_TRIGGER_MCPWM0_SOCC         = 8,
+    DL_ADC_TRIGGER_MCPWM0_SOCD         = 9,
+    DL_ADC_TRIGGER_MCPWM1_SOCA         = 10,
+    DL_ADC_TRIGGER_MCPWM1_SOCB         = 11,
+    DL_ADC_TRIGGER_MCPWM1_SOCC         = 12,
+    DL_ADC_TRIGGER_MCPWM1_SOCD         = 13,
+    DL_ADC_TRIGGER_MCPWM2_SOCA         = 14,
+    DL_ADC_TRIGGER_MCPWM2_SOCB         = 15,
+    DL_ADC_TRIGGER_MCPWM2_SOCC         = 16,
+    DL_ADC_TRIGGER_MCPWM2_SOCD         = 17,
+    DL_ADC_TRIGGER_MCPWM3_SOCA         = 18,
+    DL_ADC_TRIGGER_MCPWM3_SOCB         = 19,
+    DL_ADC_TRIGGER_MCPWM3_SOCC         = 20,
+    DL_ADC_TRIGGER_MCPWM3_SOCD         = 21,
+    DL_ADC_TRIGGER_MCPWM4_SOCA         = 22,
+    DL_ADC_TRIGGER_MCPWM4_SOCB         = 23,
+    DL_ADC_TRIGGER_MCPWM4_SOCC         = 24,
+    DL_ADC_TRIGGER_MCPWM4_SOCD         = 25,
     DL_ADC_TRIGGER_ADC0_INT1           = 26,
     DL_ADC_TRIGGER_ADC1_INT1           = 27,
     DL_ADC_TRIGGER_ADC2_INT1           = 28,

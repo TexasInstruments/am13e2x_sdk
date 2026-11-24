@@ -68,6 +68,7 @@
 #define SYSCTL_SECCFG_OFS                        ((uint32_t)0x00003000U)
 #define SYSCTL_SOCLOCK_OFS                       ((uint32_t)0x00001000U)
 
+
 /** @addtogroup SYSCTL_SECCFG
   @{
 */
@@ -83,7 +84,6 @@ typedef struct {
 } SYSCTL_SECCFG_Regs;
 
 /*@}*/ /* end of group SYSCTL_SECCFG */
-
 
 /** @addtogroup SYSCTL_SOCLOCK
   @{
@@ -223,7 +223,7 @@ typedef struct {
 typedef struct {
        uint32_t RESERVED0[1024];
   SYSCTL_SOCLOCK_Regs  SOCLOCK;                           /* !< (@ 0x00001000) SYSCTL SOCLOCK Region */
-       uint32_t RESERVED1[1748];
+       uint32_t RESERVED1[1745];
   SYSCTL_SECCFG_Regs  SECCFG;                            /* !< (@ 0x00003000) SYSCTL SECCFG Region */
 } SYSCTL_Regs;
 
@@ -332,6 +332,7 @@ typedef struct {
 #define SYSCTL_INITDONE                          (0x00003060U)
 
 
+
 #if defined ( __CC_ARM )
 #pragma no_anon_unions
 #endif
@@ -339,7 +340,6 @@ typedef struct {
 /******************************************************************************
 * SYSCTL Register Control Bits
 ******************************************************************************/
-
 
 /* SYSCTL_FLBANKSWPPOLICY Bits */
 /* SYSCTL_FLBANKSWPPOLICY[KEY] Bits */
@@ -400,7 +400,6 @@ typedef struct {
                                                                                     unwritten a timeout will occur if not
                                                                                     blocked */
 #define SYSCTL_INITDONE_PASS_TRUE                ((uint32_t)0x00000001U)         /* !< INITCODE PASS */
-
 
 /* SYSCTL_IIDX Bits */
 /* SYSCTL_IIDX[STAT] Bits */
@@ -1497,6 +1496,7 @@ typedef struct {
 #define SYSCTL_RSTCAUSE_ID_BOOTEXNRST            ((uint32_t)0x0000000CU)         /* !< NRST triggered BOOTRST (<1s hold) */
 #define SYSCTL_RSTCAUSE_ID_BOOTSW                ((uint32_t)0x0000000DU)         /* !< Software triggered BOOTRST */
 #define SYSCTL_RSTCAUSE_ID_BOOTWWDT0             ((uint32_t)0x0000000EU)         /* !< WWDT0 violation */
+#define SYSCTL_RSTCAUSE_ID_BOOTECATRESETOUT      ((uint32_t)0x0000000FU)         /* !< Reset out from EthercatSS */
 #define SYSCTL_RSTCAUSE_ID_SYSBSLEXIT            ((uint32_t)0x00000010U)         /* !< BSL exit */
 #define SYSCTL_RSTCAUSE_ID_SYSBSLENTRY           ((uint32_t)0x00000011U)         /* !< BSL entry */
 #define SYSCTL_RSTCAUSE_ID_SYSFLASHECC           ((uint32_t)0x00000014U)         /* !< Flash uncorrectable ECC error */

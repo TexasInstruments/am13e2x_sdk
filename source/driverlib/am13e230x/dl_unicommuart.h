@@ -688,8 +688,6 @@ typedef enum
     DL_UART_MODE_ADDR_9_BIT = UNICOMMUART_CTL0_MODE_ADDR9BIT,
     /*! ISO7816 Smart Card Support mode */
     DL_UART_MODE_SMART_CARD = UNICOMMUART_CTL0_MODE_SMART,
-    /*! DALI mode */
-    DL_UART_MODE_DALI       = UNICOMMUART_CTL0_MODE_DALI
 } DL_UART_MODE;
 
 /*! @brief UART Transfer Direction */

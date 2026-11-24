@@ -120,9 +120,9 @@ void App_Log_ExampleInfo()
     LOG("\r\n  Instance  : APP_ADC0");
     LOG("\r\n    Sequencers  : 2");
     LOG("\r\n    SEQ1        :");
-    LOG("\r\n      SOCs      : SOC0 - CH15");
+    LOG("\r\n      SOCs      : SOC0 - same channel as SOC1");
     LOG("\r\n    SEQ2        :");
-    LOG("\r\n      SOCs      : SOC1 - CH15");
+    LOG("\r\n      SOCs      : SOC1 - same channel as SOC0");
     LOG("\r\n    Interrupts  : ");
     LOG("\r\n      INT1      : Enabled");
     LOG("\r\n      INT2      : Enabled");
@@ -131,7 +131,7 @@ void App_Log_ExampleInfo()
     LOG("\r\n  Instance  : APP_ADC1");
     LOG("\r\n    Sequencers  : 1");
     LOG("\r\n    SEQ1        :");
-    LOG("\r\n      SOCs      : SOC0 - CH12");
+    LOG("\r\n      SOCs      : SOC0 - different channel from APP_ADC0");
     LOG("\r\n    Interrupts  : ");
     LOG("\r\n      Offset    : 2 (early interrupt)");
     LOG("\r\n      INT1      : Enabled");

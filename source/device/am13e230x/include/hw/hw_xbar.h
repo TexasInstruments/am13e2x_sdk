@@ -913,35 +913,35 @@ typedef struct {
 
 /* XBAR_ADCSOCOUTSELECT Bits */
 /* XBAR_ADCSOCOUTSELECT[PWM0SOCAEN] Bits */
-#define XBAR_ADCSOCOUTSELECT_PWM0SOCAEN_OFS      (0)                             /* !< PWM0SOCAEN Offset */
-#define XBAR_ADCSOCOUTSELECT_PWM0SOCAEN_MASK     ((uint32_t)0x00000001U)         /* !< PWM0SOCAEN Enable for ADCSOCAOn */
+#define XBAR_ADCSOCOUTSELECT_MCPWM0SOCAEN_OFS      (0)                             /* !< PWM0SOCAEN Offset */
+#define XBAR_ADCSOCOUTSELECT_MCPWM0SOCAEN_MASK     ((uint32_t)0x00000001U)         /* !< PWM0SOCAEN Enable for ADCSOCAOn */
 /* XBAR_ADCSOCOUTSELECT[PWM1SOCAEN] Bits */
-#define XBAR_ADCSOCOUTSELECT_PWM1SOCAEN_OFS      (1)                             /* !< PWM1SOCAEN Offset */
-#define XBAR_ADCSOCOUTSELECT_PWM1SOCAEN_MASK     ((uint32_t)0x00000002U)         /* !< PWM1SOCAEN Enable for ADCSOCAOn */
+#define XBAR_ADCSOCOUTSELECT_MCPWM1SOCAEN_OFS      (1)                             /* !< PWM1SOCAEN Offset */
+#define XBAR_ADCSOCOUTSELECT_MCPWM1SOCAEN_MASK     ((uint32_t)0x00000002U)         /* !< PWM1SOCAEN Enable for ADCSOCAOn */
 /* XBAR_ADCSOCOUTSELECT[PWM2SOCAEN] Bits */
-#define XBAR_ADCSOCOUTSELECT_PWM2SOCAEN_OFS      (2)                             /* !< PWM2SOCAEN Offset */
-#define XBAR_ADCSOCOUTSELECT_PWM2SOCAEN_MASK     ((uint32_t)0x00000004U)         /* !< PWM2SOCAEN Enable for ADCSOCAOn */
+#define XBAR_ADCSOCOUTSELECT_MCPWM2SOCAEN_OFS      (2)                             /* !< PWM2SOCAEN Offset */
+#define XBAR_ADCSOCOUTSELECT_MCPWM2SOCAEN_MASK     ((uint32_t)0x00000004U)         /* !< PWM2SOCAEN Enable for ADCSOCAOn */
 /* XBAR_ADCSOCOUTSELECT[PWM3SOCAEN] Bits */
-#define XBAR_ADCSOCOUTSELECT_PWM3SOCAEN_OFS      (3)                             /* !< PWM3SOCAEN Offset */
-#define XBAR_ADCSOCOUTSELECT_PWM3SOCAEN_MASK     ((uint32_t)0x00000008U)         /* !< PWM3SOCAEN Enable for ADCSOCAOn */
+#define XBAR_ADCSOCOUTSELECT_MCPWM3SOCAEN_OFS      (3)                             /* !< PWM3SOCAEN Offset */
+#define XBAR_ADCSOCOUTSELECT_MCPWM3SOCAEN_MASK     ((uint32_t)0x00000008U)         /* !< PWM3SOCAEN Enable for ADCSOCAOn */
 /* XBAR_ADCSOCOUTSELECT[PWM4SOCAEN] Bits */
-#define XBAR_ADCSOCOUTSELECT_PWM4SOCAEN_OFS      (4)                             /* !< PWM4SOCAEN Offset */
-#define XBAR_ADCSOCOUTSELECT_PWM4SOCAEN_MASK     ((uint32_t)0x00000010U)         /* !< PWM4SOCAEN Enable for ADCSOCAOn */
+#define XBAR_ADCSOCOUTSELECT_MCPWM4SOCAEN_OFS      (4)                             /* !< PWM4SOCAEN Offset */
+#define XBAR_ADCSOCOUTSELECT_MCPWM4SOCAEN_MASK     ((uint32_t)0x00000010U)         /* !< PWM4SOCAEN Enable for ADCSOCAOn */
 /* XBAR_ADCSOCOUTSELECT[PWM0SOCBEN] Bits */
-#define XBAR_ADCSOCOUTSELECT_PWM0SOCBEN_OFS      (16)                            /* !< PWM0SOCBEN Offset */
-#define XBAR_ADCSOCOUTSELECT_PWM0SOCBEN_MASK     ((uint32_t)0x00010000U)         /* !< PWM0SOCBEN Enable for ADCSOCBOn */
+#define XBAR_ADCSOCOUTSELECT_MCPWM0SOCBEN_OFS      (16)                            /* !< PWM0SOCBEN Offset */
+#define XBAR_ADCSOCOUTSELECT_MCPWM0SOCBEN_MASK     ((uint32_t)0x00010000U)         /* !< PWM0SOCBEN Enable for ADCSOCBOn */
 /* XBAR_ADCSOCOUTSELECT[PWM1SOCBEN] Bits */
-#define XBAR_ADCSOCOUTSELECT_PWM1SOCBEN_OFS      (17)                            /* !< PWM1SOCBEN Offset */
-#define XBAR_ADCSOCOUTSELECT_PWM1SOCBEN_MASK     ((uint32_t)0x00020000U)         /* !< PWM1SOCBEN Enable for ADCSOCBOn */
+#define XBAR_ADCSOCOUTSELECT_MCPWM1SOCBEN_OFS      (17)                            /* !< PWM1SOCBEN Offset */
+#define XBAR_ADCSOCOUTSELECT_MCPWM1SOCBEN_MASK     ((uint32_t)0x00020000U)         /* !< PWM1SOCBEN Enable for ADCSOCBOn */
 /* XBAR_ADCSOCOUTSELECT[PWM2SOCBEN] Bits */
-#define XBAR_ADCSOCOUTSELECT_PWM2SOCBEN_OFS      (18)                            /* !< PWM2SOCBEN Offset */
-#define XBAR_ADCSOCOUTSELECT_PWM2SOCBEN_MASK     ((uint32_t)0x00040000U)         /* !< PWM2SOCBEN Enable for ADCSOCBOn */
+#define XBAR_ADCSOCOUTSELECT_MCPWM2SOCBEN_OFS      (18)                            /* !< PWM2SOCBEN Offset */
+#define XBAR_ADCSOCOUTSELECT_MCPWM2SOCBEN_MASK     ((uint32_t)0x00040000U)         /* !< PWM2SOCBEN Enable for ADCSOCBOn */
 /* XBAR_ADCSOCOUTSELECT[PWM3SOCBEN] Bits */
-#define XBAR_ADCSOCOUTSELECT_PWM3SOCBEN_OFS      (19)                            /* !< PWM3SOCBEN Offset */
-#define XBAR_ADCSOCOUTSELECT_PWM3SOCBEN_MASK     ((uint32_t)0x00080000U)         /* !< PWM3SOCBEN Enable for ADCSOCBOn */
+#define XBAR_ADCSOCOUTSELECT_MCPWM3SOCBEN_OFS      (19)                            /* !< PWM3SOCBEN Offset */
+#define XBAR_ADCSOCOUTSELECT_MCPWM3SOCBEN_MASK     ((uint32_t)0x00080000U)         /* !< PWM3SOCBEN Enable for ADCSOCBOn */
 /* XBAR_ADCSOCOUTSELECT[PWM4SOCBEN] Bits */
-#define XBAR_ADCSOCOUTSELECT_PWM4SOCBEN_OFS      (20)                            /* !< PWM4SOCBEN Offset */
-#define XBAR_ADCSOCOUTSELECT_PWM4SOCBEN_MASK     ((uint32_t)0x00100000U)         /* !< PWM4SOCBEN Enable for ADCSOCBOn */
+#define XBAR_ADCSOCOUTSELECT_MCPWM4SOCBEN_OFS      (20)                            /* !< PWM4SOCBEN Offset */
+#define XBAR_ADCSOCOUTSELECT_MCPWM4SOCBEN_MASK     ((uint32_t)0x00100000U)         /* !< PWM4SOCBEN Enable for ADCSOCBOn */
 
 /* XBAR_SYNCSOCLOCK Bits */
 /* XBAR_SYNCSOCLOCK[SYNCSELECT] Bits */

@@ -41,7 +41,7 @@ until the device exits STOP mode.
 In STANDBY mode, Power Domain 1 (PD1) is powered down, disabling the CPU, DMA,
 SRAM, FLASH, PLL, XTAL, and PD1 peripherals while retaining their state. The VDDC
 supply voltage is reduced to 10%, and active PD0 peripherals operate at a maximum
-frequency of 32 kHz, clocked by LFOSC. High-speed oscillators including SYSPLL,
+frequency of 32.768 kHz, clocked by LFOSC. High-speed oscillators including SYSPLL,
 XTAL, HFCLK_IN, and SYSOSC are disabled. A GPIO can trigger device wakeup from
 this mode.
 

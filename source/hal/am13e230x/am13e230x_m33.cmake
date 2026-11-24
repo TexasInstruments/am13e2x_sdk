@@ -4,5 +4,7 @@ target_sources(${TARGET} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src/I2c/I2c_Hal_Commo
 target_sources(${TARGET} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src/I2c/I2c_Hal_Controller.c)
 target_sources(${TARGET} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src/I2c/I2c_Hal_Target.c)
 target_sources(${TARGET} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src/Lin/Lin_Hal.c)
+target_sources(${TARGET} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src/Mcan/Mcan_Hal.c)
+target_sources(${TARGET} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src/Mcan/Mcan_Hal_MH.c)
 target_sources(${TARGET} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src/Spi/Spi_Hal.c)
 target_sources(${TARGET} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src/Uart/Uart_Hal.c)

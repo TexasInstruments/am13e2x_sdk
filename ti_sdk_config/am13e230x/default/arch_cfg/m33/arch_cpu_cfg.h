@@ -37,23 +37,12 @@
 extern "C" {
 #endif
 
-/* Device includes */
-
-/* NOTE:
- * DO NOT INCLUDE any other header files here.
- * This file contains generic macros to be used across .c and assembly(.S) files
- * If we add any other header files here, we may get build failures in assembly(.S) files on certain toolchains
- */
+#include "stdint.h"
+#include "arch_cpu_cfg_asm.h"
 
 /* ========================================================================== */
 /*                 Public Definitions and Macros                              */
 /* ========================================================================== */
-
-#define ARCH_CPU_CFG_FREQ_HZ (Arch_CpuCfg_FreqHz)
-
-#if !defined(__ASSEMBLER__) && !defined(__IAR_SYSTEMS_ASM__)
-extern const unsigned int Arch_CpuCfg_FreqHz;
-#endif
 
 /* ========================================================================== */
 /*                 Public Typedefs                                            */
@@ -62,6 +51,8 @@ extern const unsigned int Arch_CpuCfg_FreqHz;
 /* ========================================================================== */
 /*                 Public Functions                                           */
 /* ========================================================================== */
+
+uint32_t Arch_CpuCfg_GetFreqHz(void);
 
 #ifdef __cplusplus
 }

@@ -31,6 +31,12 @@
 %       for(let i of Object.keys(inst.counterCompare).filter(x => !x.startsWith("$"))) {
 `(nameStr + "_" + i).padEnd(40, " ") + inst.counterCompare[i].toString().padStart(40," ")`
 %       }
+%       for (let pin of inst.pinList) {
+%           /* devicePinName is of format PA18: GPIO number = port index (A=0..D=3) * 32 + pin within port */
+%           let devicePinName = inst.peripheral[pin].$solution.devicePinName
+%           let gpioNum       = (devicePinName.charCodeAt(1) - "A".charCodeAt(0)) * 32 + parseInt(devicePinName.slice(2))
+`(nameStr + "_" + pin + "_GPIO_NUM").padEnd(40, " ") + (gpioNum.toString() + "U").padStart(40," ")`
+%       }
 %   }
 %}
 % function printDeclare() {

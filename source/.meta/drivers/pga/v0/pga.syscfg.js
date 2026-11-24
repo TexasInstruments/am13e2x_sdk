@@ -206,10 +206,15 @@ let config = [
                 }
             },
             {
+                /* Not user selectable. Closes the internal gain feedback path (PGA_OUT_EN_INTGAIN) when the PGA output
+                 * is on the external pin without the low-pass filter. Without it the feedback loop is open and the
+                 * output saturates. Standalone mode uses external feedback so it is left disabled. */
                 name        : "pgaOutIntEn",
-                displayName : "Enable PGA_OUT_INT",
-                description : "PGA_OUT_INT is routed to ADC",
                 default     : false,
+                hidden      : true,
+                getValue    : (inst) => {
+                    return inst.pgaOutEn && !inst.enableFilter && inst.modeSelection != "StandaloneMode"
+                }
             },
             {
                 name        : "pgaOutEn",
@@ -574,7 +579,8 @@ function updateDotDataBase(mod, dataBase){
             dataBase.addConnection(signalName, gpioName)
         }
 
-        if(inst.pgaOutIntEn) {
+        /* PGA_OUT_INT connects the amplifier output internally to the ADC / CMPSS channel (not in Standalone mode) */
+        if(inst.modeSelection != "StandaloneMode") {
             let signalName  = pgaName + "_OUT_INT"
 
             dataBase.addSignal(signalName)

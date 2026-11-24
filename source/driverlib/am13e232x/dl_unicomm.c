@@ -51,11 +51,10 @@ const DL_UNICOMM_Inst_Regs UC1_Inst = {
 };
 
 const DL_UNICOMM_Inst_Regs UC2_Inst = {
-    .inst = ((UNICOMM_Regs *)UNICOMM2_BASE),
-    .uart = ((UNICOMMUART_Regs *)UC2_UART_BASE),
-    .i2cc = ((UNICOMMI2CC_Regs *)UC2_I2CC_BASE),
-    .i2ct = ((UNICOMMI2CT_Regs *)UC2_I2CT_BASE),
-
+    .inst      = ((UNICOMM_Regs *)UNICOMM2_BASE),
+    .uart      = ((UNICOMMUART_Regs *)UC2_UART_BASE),
+    .i2cc      = ((UNICOMMI2CC_Regs *)UC2_I2CC_BASE),
+    .i2ct      = ((UNICOMMI2CT_Regs *)UC2_I2CT_BASE),
     .fixedMode = false,
 };
 

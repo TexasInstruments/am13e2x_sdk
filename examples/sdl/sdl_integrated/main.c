@@ -72,7 +72,12 @@ int main()
     LOG_ASSERT(retVal == SDL_STATUS_PASS, "GPIO internal loopback test failed");
 
     retVal = App_Uart_Sdl_LoopbackTest();
-    LOG_ASSERT(retVal == SDL_STATUS_PASS, "UART Internal Loopback Test Failed");
+    LOG_ASSERT(retVal == SDL_STATUS_PASS, "UART internal loopback test failed");
+
+    retVal = App_Dma_Sdl_SoftwareTriggerChannel();
+    LOG_ASSERT(retVal == SDL_STATUS_PASS, "DMA software trigger channel test failed");
+
+    LOG("Example PASS \n");
 
     return 0;
 }

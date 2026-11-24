@@ -67,26 +67,18 @@ typedef struct
 
 /*! @brief  Configuration struct for Unicomm0 Registers. */
 extern const DL_UNICOMM_Inst_Regs UC0_Inst;
-
 /*! @brief  Configuration struct for Unicomm1 Registers. */
-
 extern const DL_UNICOMM_Inst_Regs UC1_Inst;
 /*! @brief  Configuration struct for Unicomm2 Registers. */
-
 extern const DL_UNICOMM_Inst_Regs UC2_Inst;
-
 /*! @brief  Configuration struct for Unicomm3 Registers. */
-
 extern const DL_UNICOMM_Inst_Regs UC3_Inst;
-
 /*! @brief  Configuration struct for Unicomm4 Registers. */
 extern const DL_UNICOMM_Inst_Regs UC4_Inst;
-
 /*! @brief  Configuration struct for Unicomm5 Registers. */
 extern const DL_UNICOMM_Inst_Regs UC5_Inst;
 
 /* Non-Const static pointers for Legacy compatibility */
-
 static DL_UNICOMM_Inst_Regs *UC0_INST_PTR = (DL_UNICOMM_Inst_Regs *)&UC0_Inst;
 static DL_UNICOMM_Inst_Regs *UC1_INST_PTR = (DL_UNICOMM_Inst_Regs *)&UC1_Inst;
 static DL_UNICOMM_Inst_Regs *UC2_INST_PTR = (DL_UNICOMM_Inst_Regs *)&UC2_Inst;
@@ -95,11 +87,9 @@ static DL_UNICOMM_Inst_Regs *UC4_INST_PTR = (DL_UNICOMM_Inst_Regs *)&UC4_Inst;
 static DL_UNICOMM_Inst_Regs *UC5_INST_PTR = (DL_UNICOMM_Inst_Regs *)&UC5_Inst;
 
 /*! @brief DL_UNICOMM_COMMON_DELAY_CYCLES */
-
 #define DL_UNICOMM_COMMON_DELAY_CYCLES (20U)
 
 /*! @brief DL_UNICOMM_IP_MODE_SEL */
-
 typedef enum
 {
     /*! Select UART functionality */

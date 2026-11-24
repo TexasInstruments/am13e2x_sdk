@@ -97,7 +97,7 @@ void App_Log_ExampleInfo()
     LOG("\r\n  Instance  : APP_ADC");
     LOG("\r\n    Sequencers  : 1");
     LOG("\r\n    SEQ1        :");
-    LOG("\r\n      SOCs      : SOC0 to 15. All for CH15");
+    LOG("\r\n      SOCs      : SOC0 to 15. All on the same channel");
     LOG("\r\n    Interrupts  : ");
     LOG("\r\n      INT1      : Enabled. Src-SOC15");
     LOG("\r\n");

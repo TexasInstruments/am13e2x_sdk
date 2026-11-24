@@ -8,6 +8,9 @@ add_executable(${TARGET})
 
 target_sources(${TARGET} PRIVATE ../../main.c)
 target_sources(${TARGET} PRIVATE ../../adc_static_register_check.c)
+target_sources(${TARGET} PRIVATE ../../eqep_static_register_check.c)
+target_sources(${TARGET} PRIVATE ../../flash_static_register_check.c)
+target_sources(${TARGET} PRIVATE ../../sysctl_static_register_check.c)
 
 target_include_directories(${TARGET} PRIVATE .)
 target_include_directories(${TARGET} PRIVATE ..)

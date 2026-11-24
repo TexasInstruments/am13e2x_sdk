@@ -21,6 +21,8 @@ let Mcan_Hal_MsgDirectionType = [
 let Mcan_Hal_RxFifoType = [
     {name: "MCAN_HAL_RX_FIFO_0", displayName: "RX FIFO 0"},
     {name: "MCAN_HAL_RX_FIFO_1", displayName: "RX FIFO 1"},
+    {name: "MCAN_HAL_RX_DEDICATED_BUF", displayName: "Dedicated RX buffer — new message stored (MCAN_IR.DRX)"},
+    {name: "MCAN_HAL_RX_HIGH_PRIORITY", displayName: "High Priority Message (MCAN_IR.HPM) — a frame matching a high-priority filter has been received"},
 ]
 let Mcan_Hal_RxFifoModeType = [
     {name: "MCAN_HAL_RX_FIFO_MODE_BLOCKING", displayName: "Blocking mode (default): new messages are rejected when FIFO is full"},
@@ -61,6 +63,11 @@ let Mcan_Hal_NonMatchingFrameHandlingType = [
     {name: "MCAN_HAL_NON_MATCHING_ACCEPT_FIFO0", displayName: "Accept non-matching frames into RX FIFO 0"},
     {name: "MCAN_HAL_NON_MATCHING_ACCEPT_FIFO1", displayName: "Accept non-matching frames into RX FIFO 1"},
     {name: "MCAN_HAL_NON_MATCHING_REJECT", displayName: "Reject non-matching frames"},
+]
+let Mcan_Hal_LoopbackModeType = [
+    {name: "MCAN_HAL_LOOPBACK_NONE", displayName: "No loopback — normal bus operation"},
+    {name: "MCAN_HAL_LOOPBACK_INTERNAL", displayName: "Internal loopback — TX connected to RX internally"},
+    {name: "MCAN_HAL_LOOPBACK_EXTERNAL", displayName: "External loopback — TX connected to RX via bus; frames visible on bus"},
 ]
 let Mcan_Hal_RxFilterType = [
     {name: "MCAN_HAL_RX_FILTER_TYPE_RANGE", displayName: "Range filter: sfid2 >= ID >= sfid1 for standard, efid2 >= ID >= efid1 for extended"},
@@ -117,6 +124,7 @@ let MCAN_HAL_INTR_SRC_ERR = [
     {name: "MCAN_HAL_INTR_SRC_ERR_TIMEOUT", displayName: "Timeout Occurred"},
     {name: "MCAN_HAL_INTR_SRC_ERR_TIMESTAMP_WRAP", displayName: "Timestamp Wraparound"},
     {name: "MCAN_HAL_INTR_SRC_ERR_LOGGING_OVERFLOW", displayName: "Error Logging Overflow"},
+    {name: "MCAN_HAL_INTR_SRC_ERR_BIT_ERR_UNCORRECTED", displayName: "Bit Error Uncorrected"},
     {name: "MCAN_HAL_INTR_SRC_ERR_DEFAULT", displayName: "Default error interrupt mask"},
 ]
 let Mcan_Hal_RxFilterElementLimits = [
@@ -146,6 +154,7 @@ module.exports = {
     Mcan_Hal_ProtocolErrorType,
     Mcan_Hal_ActivityStateType,
     Mcan_Hal_NonMatchingFrameHandlingType,
+    Mcan_Hal_LoopbackModeType,
     Mcan_Hal_RxFilterType,
     Mcan_Hal_ErrorType,
     Mcan_Hal_MsgLenLimits,

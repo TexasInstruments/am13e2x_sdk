@@ -1802,6 +1802,21 @@ uint32_t DL_MCAN_getOpMode(const MCAN_Regs *mcan);
 int32_t DL_MCAN_init(MCAN_Regs *mcan, const DL_MCAN_InitParams *initParams);
 
 /**
+ *  @brief   Configure Transmitter Delay Compensation (TDC)
+ *
+ *  Writes MCAN_DBTP.TDC (enable/disable) and MCAN_TDCR.TDCO/TDCF without
+ *  touching any other CCCR or DBTP fields. Must be called while CCCR.CCE=1.
+ *
+ *  @param[in]  mcan    Pointer to the register overlay for the peripheral
+ *  @param[in]  enable  true to enable TDC (MCAN_DBTP.TDC=1), false to disable
+ *  @param[in]  tdco    TDC Offset (MCAN_TDCR.TDCO, 0-127 mtq)
+ *  @param[in]  tdcf    TDC Filter Window Length (MCAN_TDCR.TDCF, 0-127 mtq)
+ *
+ *  @return  DL_STATUS_OK on success, DL_STATUS_FAIL if tdco or tdcf exceed 127
+ */
+int32_t DL_MCAN_setTDC(MCAN_Regs *mcan, bool enable, uint32_t tdco, uint32_t tdcf);
+
+/**
  *  @brief   This API will configure MCAN module.
  *
  *  @param[in]  mcan          Pointer to the register overlay for the peripheral

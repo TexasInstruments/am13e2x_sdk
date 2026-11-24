@@ -307,7 +307,7 @@ function MCPWM_AQ_DB_Connections(pwmName, aq, db, pin, dbOut, dataBase) {
 function updateDotDataBase(mod, dataBase)
 {
     for(let pwm of mod.$instances) {
-        let pwmName   = pwm.peripheral.$solution.peripheralName.replace("MCPWM","PWM")
+        let pwmName   = pwm.peripheral.$solution.peripheralName
 
         dataBase.addPeripheralName(pwmName, pwm.$name, "TB Freq=" + pwm.timeBase.tbClkFreq_display + ", PWM Freq=" + pwm.timeBase.pwmFreq)
         for(let pin of pwm.pinList) {

@@ -43,7 +43,8 @@ cmpsslite1.syncSourceL             = "DL_CMPSSLITE_SYNCSOURCE_MCPWM2_SYNCPER";
 cmpsslite1.cmpssliteBase           = "CMPSS3";
 cmpsslite1.highComp.nMuxSel        = "DAC";
 cmpsslite1.highComp.invert         = true;
-cmpsslite1.highComp.pMuxSel        = "PA16";
+cmpsslite1.highComp.pMuxSel        = "PC7";
+cmpsslite1.highComp.peripheral.AIN19.$assign = "PC7";
 cmpsslite1.highDAC.initialDacValue = 2048;
 
 cmpsslite2.cmpssliteBase       = "CMPSS2";
@@ -90,7 +91,7 @@ gpio2.associatedPins[0].pin.$assign  = "PD1";
 
 inputxbar1.$name          = "APP_INPUTXBAR_MCPWM";
 inputxbar1.inputxbarInput = "DL_XBAR_INPUT10";
-inputxbar1.inputxbarGpio  = "GPIO35_PB3";
+inputxbar1.inputxbarGpio  = "GPIO18_PA18";
 
 mcpwm1.pinList                                   = ["1A","1B"];
 mcpwm1.enablePWM2A                               = false;
@@ -127,7 +128,8 @@ mcpwm1.tripZone.$name                            = "drivers_mcpwm_v0_mcpwm_tripZ
 mcpwm1.tripZone.oneShotSource                    = ["DL_MCPWM_TZ_SIGNAL_OST1"];
 mcpwm1.tripZone.actionOnA                        = "DL_MCPWM_TZ_ACTION_LOW";
 mcpwm1.tripZone.actionOnB                        = "DL_MCPWM_TZ_ACTION_LOW";
-
+mcpwm1.peripheral["1A"].$assign                  = "PA18";
+mcpwm1.peripheral["1B"].$assign                  = "PD3";
 
 pwmxbar1.$name         = "APP_PWMXBAR";
 pwmxbar1.sourceSignals = ["DL_XBAR_PWM_CMPSS3_CTRIPH"];

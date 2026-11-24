@@ -45,7 +45,9 @@
 /*                 Public Function Prototype                                 */
 /* ========================================================================== */
 Common_Sdl_StatusType App_Adc_StaticRegisterCheck();
-
+Common_Sdl_StatusType App_Eqep_StaticRegisterCheck();
+Common_Sdl_StatusType App_Flash_StaticRegisterCheck();
+Common_Sdl_StatusType App_Sysctl_StaticRegisterCheck();
 /* ========================================================================== */
 /*                 Public Variable Declaration                               */
 /* ========================================================================== */

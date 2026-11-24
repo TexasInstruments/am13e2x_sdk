@@ -16,8 +16,8 @@ M33_KEIL_ARM_CLANG_BUILD_ENABLE?=n
 # Tools versions
 # ~~~
 # Following defaults are based on "getToolsVersion" in ".project/package/am13e2x.js"
-CCS_VERSION=ccs2100
-SYSCFG_VERSION=sysconfig_1.28.0
+CCS_VERSION=ccs2110
+SYSCFG_VERSION=sysconfig_1.29.1
 
 TI_ARM_CLANG_TOOLCHAIN_VERSION=ti-cgt-armllvm_5.1.1.LTS
 IAR_ARM_TOOLCHAIN_VERSION=9.70.1

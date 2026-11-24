@@ -35,4 +35,15 @@ that no timer interrupts are missed.
 
 ## External connections
 
-FILL ME
+::::{tabs}
+:::{group-tab} AM13E232X LAUNCHPAD
+
+Analog signal input to ADC pin
+
+- Connect: BoosterPack header J3 pin 23 to Analog signal from an external source
+
+LED Details:
+PASS LED (LED8), FAIL LED (LED7)
+
+:::
+::::

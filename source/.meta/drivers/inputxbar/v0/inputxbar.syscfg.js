@@ -194,6 +194,9 @@ function onValidate(inst, validation)
             validation.logError(
                 "Raw input must be the same for all XBARs using this GPIO", inst, "rawInput");
         }
+
+        validation.logInfo(
+                "The pin must be configured as input", inst, "inputxbarGpio");
     }
 
     validation.logInfo(connectedPeripherals.get(inst.inputxbarInput), inst, "inputxbarInput");

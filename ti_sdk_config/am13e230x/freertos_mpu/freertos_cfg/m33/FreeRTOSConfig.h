@@ -42,7 +42,11 @@
 extern "C" {
 #endif
 
+#if defined(__ASSEMBLER__) || defined(__IAR_SYSTEMS_ASM__)
+#include "arch_cpu_cfg_asm.h"
+#else
 #include "arch_cpu_cfg.h"
+#endif
 
 /* Set portOPTIMIZE_FOR_LATENCY when most optimized task switching latency is needed.
  * This will disable tracing, stats, assert and other error checks.

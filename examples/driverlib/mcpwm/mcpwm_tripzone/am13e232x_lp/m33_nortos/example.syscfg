@@ -67,16 +67,16 @@ gpio3.$name                          = "APP_TZ_GPIO";
 gpio3.associatedPins.create(2);
 gpio3.associatedPins[0].direction    = "INPUT";
 gpio3.associatedPins[0].$name        = "TRIP_IN";
-gpio3.associatedPins[0].pin.$assign  = "PA24";
+gpio3.associatedPins[0].pin.$assign  = "PD8";
 gpio3.associatedPins[1].initialValue = "SET";
 gpio3.associatedPins[1].$name        = "TRIP_GEN";
-gpio3.associatedPins[1].pin.$assign  = "PB2";
+gpio3.associatedPins[1].pin.$assign  = "PC13";
 
 inputxbar1.$name         = "APP_INPUTXBAR_TRIP_INPUT";
-inputxbar1.inputxbarGpio = "GPIO24_PA24";
+inputxbar1.inputxbarGpio = "GPIO104_PD8";
 
 inputxbar2.inputxbarInput = "DL_XBAR_INPUT10";
-inputxbar2.inputxbarGpio  = "GPIO35_PB3";
+inputxbar2.inputxbarGpio  = "GPIO18_PA18";
 inputxbar2.$name          = "APP_INPUTXBAR_MCPWM";
 
 mcpwm1.pinList                                   = ["1A","1B"];
@@ -111,7 +111,8 @@ mcpwm1.tripZone.actionOnB                        = "DL_MCPWM_TZ_ACTION_LOW";
 mcpwm1.tripZone.oneShotSource                    = ["DL_MCPWM_TZ_SIGNAL_OST1"];
 mcpwm1.eventTrigger.$name                        = "drivers_mcpwm_v0_mcpwm_eventTrigger0";
 mcpwm1.eventTrigger.intSources                   = ["DL_MCPWM_INT_TZ_OST"];
-
+mcpwm1.peripheral["1A"].$assign                  = "PA18";
+mcpwm1.peripheral["1B"].$assign                  = "PD3";
 
 pwmxbar1.sourceSignals = ["DL_XBAR_PWM_INPUTXBAR1"];
 pwmxbar1.$name         = "APP_PWMXBAR";

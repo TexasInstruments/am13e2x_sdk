@@ -1,6 +1,6 @@
 
 /*
- * Copyright (c) 2025, Texas Instruments Incorporated
+ * Copyright (c) 2026, Texas Instruments Incorporated
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -32,546 +32,570 @@
  */
 
 #include "I2c_Hal.h"
-#include "I2c_Hal_Common.h"
 
 /* ========================================================================== */
-/*                 Private Definitions and Macros                             */
+/*                           Private Macros                                   */
 /* ========================================================================== */
 
-#define I2C_HAL_TARGET_INTR_MASK \
-    (DL_I2CT_INTERRUPT_RXFIFO_TRIGGER | DL_I2CT_INTERRUPT_TXFIFO_TRIGGER | DL_I2CT_INTERRUPT_STOP)
-
-#define I2C_HAL_TARGET_DEFAULT_ADDRESS (0x50)
-
-#define I2C_HAL_TARGET_INTR_ERROR_MASK \
-    (DL_I2CT_INTERRUPT_TIMEOUT_A | DL_I2CT_INTERRUPT_RXFIFO_OVERFLOW | DL_I2CT_INTERRUPT_TXFIFO_UNDERFLOW)
-
-/* ========================================================================== */
-/*                 Private Typedefs                                           */
-/* ========================================================================== */
+#define I2C_HAL_TARGET_DEFAULT_ADDRESS (0x50U)
+#define I2C_HAL_TARGET_DEFAULT_TX_BYTE (0x00U)
+#define I2C_HAL_TARGET_INTR_MASK                                                                    \
+    (DL_I2CT_INTERRUPT_RXFIFO_TRIGGER | DL_I2CT_INTERRUPT_TXFIFO_TRIGGER | DL_I2CT_INTERRUPT_STOP | \
+     DL_I2CT_INTERRUPT_TIMEOUT_A | DL_I2CT_INTERRUPT_RXFIFO_OVERFLOW | DL_I2CT_INTERRUPT_TXFIFO_UNDERFLOW)
+#define I2C_HAL_TARGET_DEFAULT_TCNTA (0x0FU)
 
 /* ========================================================================== */
-/*                 Private Function Prototype                                 */
+/*                       Private Function Prototypes                          */
 /* ========================================================================== */
 
-static sint32 I2c_Hal_TargetProcessRemainingBytes(I2c_Hal_TargetInstanceType*    targetInstancePtr,
-                                                  I2c_Hal_TransactionStatusType* transferStatusPtr);
-static sint32 I2c_Hal_TargetErrorProcessing(I2c_Hal_TargetInstanceType*    targetInstancePtr,
-                                            I2c_Hal_TransactionStatusType* transferStatusPtr);
+static uint32 I2c_Hal_TargetErrorProcessing(DL_UNICOMM_Inst_Regs *unicomm);
+static void   I2c_Hal_TargetTxStart(I2c_Hal_TargetInstanceType *targetInstancePtr);
+static void   I2c_Hal_TargetTxStop(I2c_Hal_TargetInstanceType *targetInstancePtr);
+static void   I2c_Hal_TargetTxData(I2c_Hal_TargetInstanceType *targetInstancePtr);
+static void   I2c_Hal_TargetRxStart(I2c_Hal_TargetInstanceType *targetInstancePtr);
+static void   I2c_Hal_TargetRxStop(I2c_Hal_TargetInstanceType *targetInstancePtr);
+static void   I2c_Hal_TargetRxData(I2c_Hal_TargetInstanceType *targetInstancePtr);
 
 /* ========================================================================== */
-/*                 Private Variable Declaration                               */
+/*                           Public Functions                                 */
 /* ========================================================================== */
 
-/* ========================================================================== */
-/*                 Public Functions                                           */
-/* ========================================================================== */
-
-sint32 I2c_Hal_TargetInitParamsSetDefault(I2c_Hal_TargetInitParamsType* paramsPtr)
+sint32 I2c_Hal_TargetInitParamsSetDefault(I2c_Hal_TargetInitParamsType *paramsPtr)
 {
-    sint32 status;
-    status = I2C_HAL_ERROR_NONE;
+    sint32 status = I2C_HAL_ERROR_NONE;
+
 #if I2C_HAL_CFG_ERROR_CHECK == STD_ON
-    if (NULL_PTR == paramsPtr)
+    if (paramsPtr == NULL_PTR)
     {
         status = I2C_HAL_ERROR_INVALID_PARAMS;
     }
 #endif /* I2C_HAL_CFG_ERROR_CHECK == STD_ON */
 
-    if (I2C_HAL_ERROR_NONE == status)
+    if (status == I2C_HAL_ERROR_NONE)
     {
+        paramsPtr->HwRegsPtr               = NULL_PTR;
         paramsPtr->ClockConfig.clockSel    = DL_I2CT_CLOCK_BUSCLK;
         paramsPtr->ClockConfig.divideRatio = DL_I2CT_CLOCK_DIVIDE_1;
+        paramsPtr->OwnAddress              = I2C_HAL_TARGET_DEFAULT_ADDRESS;
+        paramsPtr->AddressingMode          = I2C_HAL_ADDRESSING_MODE_7BIT;
         paramsPtr->UserArgsPtr             = NULL_PTR;
-        paramsPtr->HwRegsPtr               = NULL_PTR;
-        paramsPtr->OwnAddress              = I2C_HAL_TARGET_DEFAULT_ADDRESS; /* Default address 0x50 */
+        paramsPtr->TcntA                   = I2C_HAL_TARGET_DEFAULT_TCNTA;
     }
-
     return status;
 }
 
-sint32 I2c_Hal_TargetInit(I2c_Hal_TargetInstanceType* targetInstancePtr, const I2c_Hal_TargetInitParamsType* paramsPtr)
+sint32 I2c_Hal_TargetInit(I2c_Hal_TargetInstanceType *targetInstancePtr, const I2c_Hal_TargetInitParamsType *paramsPtr)
 {
-    sint32 status;
-    uint16 ownAddress = 0;
-    status            = I2C_HAL_ERROR_NONE;
+    sint32 status = I2C_HAL_ERROR_NONE;
+
 #if I2C_HAL_CFG_ERROR_CHECK == STD_ON
-    if (NULL_PTR == paramsPtr || NULL_PTR == targetInstancePtr)
+    if ((targetInstancePtr == NULL_PTR) || (paramsPtr == NULL_PTR))
     {
         status = I2C_HAL_ERROR_INVALID_PARAMS;
     }
 #endif /* I2C_HAL_CFG_ERROR_CHECK == STD_ON */
 
-    if (I2C_HAL_ERROR_NONE == status)
+    if (status == I2C_HAL_ERROR_NONE)
     {
-        targetInstancePtr->HwRegsPtr            = paramsPtr->HwRegsPtr;
-        targetInstancePtr->UserArgsPtr          = paramsPtr->UserArgsPtr;
-        ownAddress                              = paramsPtr->OwnAddress;
-        targetInstancePtr->BufferPtr            = NULL_PTR;
-        targetInstancePtr->SizeInBytes          = 0;
-        targetInstancePtr->RemainingSizeInBytes = 0;
+        targetInstancePtr->HwRegsPtr              = paramsPtr->HwRegsPtr;
+        targetInstancePtr->UserArgsPtr            = paramsPtr->UserArgsPtr;
+        targetInstancePtr->TcntA                  = paramsPtr->TcntA;
+        targetInstancePtr->TxBufferPtr            = NULL_PTR;
+        targetInstancePtr->TxSizeInBytes          = 0U;
+        targetInstancePtr->TxRemainingSizeInBytes = 0U;
+        targetInstancePtr->TxUnderflowNotify      = TRUE;
+        targetInstancePtr->RxBufferPtr            = NULL_PTR;
+        targetInstancePtr->RxSizeInBytes          = 0U;
+        targetInstancePtr->RxRemainingSizeInBytes = 0U;
+        targetInstancePtr->RxOverflowNotify       = TRUE;
 
         DL_I2CT_reset(targetInstancePtr->HwRegsPtr);
 
-        if (FALSE == DL_I2CT_isPowerEnabled(targetInstancePtr->HwRegsPtr))
+        if (DL_I2CT_isPowerEnabled(targetInstancePtr->HwRegsPtr) == FALSE)
         {
             DL_I2CT_enablePower(targetInstancePtr->HwRegsPtr);
         }
 
         DL_UNICOMM_setIPMode(targetInstancePtr->HwRegsPtr, DL_UNICOMM_I2C_TARGET);
-
         DL_I2CT_disable(targetInstancePtr->HwRegsPtr);
+        DL_I2CT_disableInterrupt(targetInstancePtr->HwRegsPtr, I2C_HAL_TARGET_INTR_MASK);
+        DL_I2CT_clearInterruptStatus(targetInstancePtr->HwRegsPtr, I2C_HAL_TARGET_INTR_MASK);
+        DL_I2CT_setClockConfig(targetInstancePtr->HwRegsPtr, (DL_I2CT_ClockConfig *)&paramsPtr->ClockConfig);
 
-        DL_I2CT_ClockConfig clockConfig = {.clockSel = DL_I2CT_CLOCK_BUSCLK, .divideRatio = DL_I2CT_CLOCK_DIVIDE_1};
-        DL_I2CT_setClockConfig(targetInstancePtr->HwRegsPtr, &(clockConfig));
-        // Set its own address
-
-        DL_I2CT_setOwnAddress(targetInstancePtr->HwRegsPtr, ownAddress);
-
-        // Clear the Communication Channels
-
+        /* Note: 10-bit addressing mode is not currently supported in target mode.
+         * Only 7-bit addressing is supported. */
+        DL_I2CT_setOwnAddress(targetInstancePtr->HwRegsPtr, paramsPtr->OwnAddress);
         DL_I2CT_flushTXFIFO(targetInstancePtr->HwRegsPtr);
         DL_I2CT_flushRXFIFO(targetInstancePtr->HwRegsPtr);
-
-        // Disable Interrupts
-
-        DL_I2CT_disableInterrupt(targetInstancePtr->HwRegsPtr,
-                                 DL_I2CT_INTERRUPT_RXFIFO_TRIGGER | DL_I2CT_INTERRUPT_TXFIFO_TRIGGER);
-
-        // Set FIFO Thresholds
-
-        DL_I2CT_setTXFIFOThreshold(targetInstancePtr->HwRegsPtr, DL_I2CT_TX_FIFO_LEVEL_1_2_EMPTY);
-        DL_I2CT_setRXFIFOThreshold(targetInstancePtr->HwRegsPtr, DL_I2CT_RX_FIFO_LEVEL_1_2_FULL);
-
+        DL_I2CT_setRXFIFOThreshold(targetInstancePtr->HwRegsPtr, DL_I2CT_RX_FIFO_LEVEL_NOT_EMPTY);
+        DL_I2CT_setTXFIFOThreshold(targetInstancePtr->HwRegsPtr, DL_I2CT_TX_FIFO_LEVEL_EMPTY);
+        DL_I2CT_setTimeoutACount(targetInstancePtr->HwRegsPtr, targetInstancePtr->TcntA);
         DL_I2CT_enableTimeoutA(targetInstancePtr->HwRegsPtr);
-
         DL_I2CT_enable(targetInstancePtr->HwRegsPtr);
 
         targetInstancePtr->CurrentState = I2C_HAL_STATE_READY;
+    }
+    return status;
+}
+
+sint32 I2c_Hal_TargetSubmitTxBuffer(I2c_Hal_TargetInstanceType *targetInstancePtr, const uint8 *bufferPtr,
+                                    uint32 sizeInBytes)
+{
+    sint32 status = I2C_HAL_ERROR_NONE;
+
+#if I2C_HAL_CFG_ERROR_CHECK == STD_ON
+    if ((targetInstancePtr == NULL_PTR) || (bufferPtr == NULL_PTR))
+    {
+        status = I2C_HAL_ERROR_INVALID_PARAMS;
+    }
+#endif /* I2C_HAL_CFG_ERROR_CHECK == STD_ON */
+
+    if (status == I2C_HAL_ERROR_NONE)
+    {
+        targetInstancePtr->TxBufferPtr            = bufferPtr;
+        targetInstancePtr->TxSizeInBytes          = sizeInBytes;
+        targetInstancePtr->TxRemainingSizeInBytes = sizeInBytes;
+        targetInstancePtr->TxUnderflowNotify      = TRUE;
+    }
+
+    return status;
+}
+
+sint32 I2c_Hal_TargetSubmitRxBuffer(I2c_Hal_TargetInstanceType *targetInstancePtr, uint8 *bufferPtr, uint32 sizeInBytes)
+{
+    sint32 status = I2C_HAL_ERROR_NONE;
+
+#if I2C_HAL_CFG_ERROR_CHECK == STD_ON
+    if ((targetInstancePtr == NULL_PTR) || (bufferPtr == NULL_PTR))
+    {
+        status = I2C_HAL_ERROR_INVALID_PARAMS;
+    }
+#endif /* I2C_HAL_CFG_ERROR_CHECK == STD_ON */
+
+    if (status == I2C_HAL_ERROR_NONE)
+    {
+        targetInstancePtr->RxBufferPtr            = bufferPtr;
+        targetInstancePtr->RxSizeInBytes          = sizeInBytes;
+        targetInstancePtr->RxRemainingSizeInBytes = sizeInBytes;
+        targetInstancePtr->RxOverflowNotify       = TRUE;
+    }
+
+    return status;
+}
+
+sint32 I2c_Hal_TargetTransferStart(I2c_Hal_TargetInstanceType    *targetInstancePtr,
+                                   I2c_Hal_TargetTransactionType *targetTransactionPtr)
+{
+    sint32 status = I2C_HAL_ERROR_NONE;
+
+#if I2C_HAL_CFG_ERROR_CHECK == STD_ON
+    if (targetInstancePtr == NULL_PTR)
+    {
+        status = I2C_HAL_ERROR_INVALID_PARAMS;
+    }
+
+    if ((status == I2C_HAL_ERROR_NONE) &&
+        (targetTransactionPtr == NULL_PTR || targetTransactionPtr->BufferPtr == NULL_PTR))
+    {
+        status = I2C_HAL_ERROR_INVALID_PARAMS;
+    }
+#endif /* I2C_HAL_CFG_ERROR_CHECK == STD_ON */
+
+    if (status == I2C_HAL_ERROR_NONE)
+    {
+        if (targetInstancePtr->CurrentState == I2C_HAL_STATE_READY)
+        {
+            DL_I2CT_disableInterrupt(targetInstancePtr->HwRegsPtr, I2C_HAL_TARGET_INTR_MASK);
+
+            /* Flush RX and TX buffer of any prev transaction stale/garbage data */
+            DL_I2CT_flushTXFIFO(targetInstancePtr->HwRegsPtr);
+            DL_I2CT_flushRXFIFO(targetInstancePtr->HwRegsPtr);
+
+            if ((targetTransactionPtr->TransferOptions & I2C_HAL_TARGET_TRANSFER_OPTION_TX) != 0)
+            {
+                I2c_Hal_TargetSubmitTxBuffer(targetInstancePtr, targetTransactionPtr->BufferPtr,
+                                             targetTransactionPtr->SizeInBytes);
+                /*
+                    NOTE: this is a workaround. For the case when controller request data and target is to TX,
+                    IP expects some data already in the TXFIFO otherwise it does not sends any interrupts.
+                */
+                I2c_Hal_TargetTxData(targetInstancePtr);
+            }
+            else if ((targetTransactionPtr->TransferOptions & I2C_HAL_TARGET_TRANSFER_OPTION_RX) != 0)
+            {
+                I2c_Hal_TargetSubmitRxBuffer(targetInstancePtr, targetTransactionPtr->BufferPtr,
+                                             targetTransactionPtr->SizeInBytes);
+            }
+
+            DL_I2CT_clearInterruptStatus(targetInstancePtr->HwRegsPtr, I2C_HAL_TARGET_INTR_MASK);
+            DL_I2CT_enableInterrupt(targetInstancePtr->HwRegsPtr, I2C_HAL_TARGET_INTR_MASK);
+        }
+        else
+        {
+            status = I2C_HAL_ERROR_HW_BUSY;
+        }
+    }
+
+    return status;
+}
+
+sint32 I2c_Hal_TargetTransferStop(I2c_Hal_TargetInstanceType *targetInstancePtr)
+{
+    sint32 status = I2C_HAL_ERROR_NONE;
+
+#if I2C_HAL_CFG_ERROR_CHECK == STD_ON
+    if (targetInstancePtr == NULL_PTR)
+    {
+        status = I2C_HAL_ERROR_INVALID_PARAMS;
+    }
+#endif /* I2C_HAL_CFG_ERROR_CHECK == STD_ON */
+
+    if (status == I2C_HAL_ERROR_NONE)
+    {
+        DL_I2CT_disableInterrupt(targetInstancePtr->HwRegsPtr, I2C_HAL_TARGET_INTR_MASK);
+        DL_I2CT_clearInterruptStatus(targetInstancePtr->HwRegsPtr, I2C_HAL_TARGET_INTR_MASK);
         targetInstancePtr->CurrentState = I2C_HAL_STATE_READY;
     }
 
     return status;
 }
 
-sint32 I2c_Hal_TargetTransferPolling(I2c_Hal_TargetInstanceType*    targetInstancePtr,
-                                     I2c_Hal_TargetTransactionType* targetTransactionPtr)
+sint32 I2c_Hal_GetTargetCurrentState(const I2c_Hal_TargetInstanceType *targetInstancePtr, I2c_Hal_StateType *statePtr)
 {
-    I2c_Hal_TransactionStatusType transferStatus;
-    sint32 status = I2c_Hal_TargetTransferSetup(targetInstancePtr, targetTransactionPtr, &transferStatus, false);
-
-    if (I2C_HAL_ERROR_NONE == status)
-    {
-        status = I2c_Hal_TargetProcessRemainingBytes(targetInstancePtr, &transferStatus);
-    }
-
-    return status;
-}
-
-sint32 I2c_Hal_TargetTransferInterrupt(I2c_Hal_TargetInstanceType*    targetInstancePtr,
-                                       I2c_Hal_TargetTransactionType* targetTransactionPtr)
-{
-    I2c_Hal_TransactionStatusType transferStatus;
-    sint32 status = I2c_Hal_TargetTransferSetup(targetInstancePtr, targetTransactionPtr, &transferStatus, true);
-
-    if (I2C_HAL_ERROR_NONE == status)
-    {
-        status = I2c_Hal_TargetProcessRemainingBytes(targetInstancePtr, &transferStatus);
-    }
-
-    return status;
-}
-
-sint32 I2c_Hal_TargetTransferContinuePolling(I2c_Hal_TargetInstanceType*    targetInstancePtr,
-                                             I2c_Hal_TransactionStatusType* transferStatusPtr)
-{
-    sint32 status;
-    status = I2C_HAL_ERROR_NONE;
+    sint32 status = I2C_HAL_ERROR_NONE;
 
 #if I2C_HAL_CFG_ERROR_CHECK == STD_ON
-    if (NULL_PTR == targetInstancePtr || NULL_PTR == transferStatusPtr)
+    if ((targetInstancePtr == NULL_PTR) || (statePtr == NULL_PTR))
     {
         status = I2C_HAL_ERROR_INVALID_PARAMS;
     }
 #endif /* I2C_HAL_CFG_ERROR_CHECK == STD_ON */
-    if (I2C_HAL_ERROR_NONE == status)
-    {
-        status = I2c_Hal_TargetProcessRemainingBytes(targetInstancePtr, transferStatusPtr);
 
-        if (I2C_HAL_ERROR_NONE == status)
-        {
-            transferStatusPtr->SizeInBytes          = targetInstancePtr->SizeInBytes;
-            transferStatusPtr->RemainingSizeInBytes = targetInstancePtr->RemainingSizeInBytes;
-            transferStatusPtr->BufferPtr            = targetInstancePtr->BufferPtr;
-
-            if (transferStatusPtr->IsTransferComplete)
-            {
-                targetInstancePtr->CurrentState = I2C_HAL_STATE_READY;
-            }
-        }
-    }
-    return status;
-}
-
-sint32 I2c_Hal_GetTargetCurrentState(const I2c_Hal_TargetInstanceType* targetInstancePtr,
-                                     I2c_Hal_StateType*                currentStatePtr)
-{
-    sint32 status;
-    status = I2C_HAL_ERROR_NONE;
-#if I2C_HAL_CFG_ERROR_CHECK == STD_ON
-    if (NULL_PTR == targetInstancePtr || NULL_PTR == currentStatePtr)
+    if (status == I2C_HAL_ERROR_NONE)
     {
-        status = I2C_HAL_ERROR_INVALID_PARAMS;
-    }
-#endif /* I2C_HAL_CFG_ERROR_CHECK == STD_ON */
-    if (I2C_HAL_ERROR_NONE == status)
-    {
-        *currentStatePtr = targetInstancePtr->CurrentState;
+        *statePtr = targetInstancePtr->CurrentState;
     }
 
     return status;
 }
 
-sint32 I2c_Hal_TargetTransferAbort(I2c_Hal_TargetInstanceType*    targetInstancePtr,
-                                   I2c_Hal_TransactionStatusType* transferStatusPtr)
+sint32 I2c_Hal_TargetDeInit(I2c_Hal_TargetInstanceType *targetInstancePtr)
 {
-    sint32 status;
-    status = I2C_HAL_ERROR_NONE;
+    sint32 status = I2C_HAL_ERROR_NONE;
 
 #if I2C_HAL_CFG_ERROR_CHECK == STD_ON
-    if (NULL_PTR == targetInstancePtr)
+    if (targetInstancePtr == NULL_PTR)
     {
         status = I2C_HAL_ERROR_INVALID_PARAMS;
     }
 #endif /* I2C_HAL_CFG_ERROR_CHECK == STD_ON */
-    if (I2C_HAL_ERROR_NONE == status)
-    {
-        transferStatusPtr->SizeInBytes = targetInstancePtr->SizeInBytes;
-        transferStatusPtr->RemainingSizeInBytes =
-            targetInstancePtr->SizeInBytes;  // Return the Transasction to original state
-        transferStatusPtr->BufferPtr     = targetInstancePtr->BufferPtr;
-        transferStatusPtr->ErrorCodeMask = I2C_HAL_TRANSFER_ERROR_NONE;
 
-        // Disable all the interrupts and Reset the Controller to return to Bus Idle
-
-        DL_I2CT_disableInterrupt(targetInstancePtr->HwRegsPtr,
-                                 I2C_HAL_TARGET_INTR_MASK | I2C_HAL_TARGET_INTR_ERROR_MASK);
-        DL_I2CT_clearInterruptStatus(targetInstancePtr->HwRegsPtr,
-                                     I2C_HAL_TARGET_INTR_MASK | I2C_HAL_TARGET_INTR_ERROR_MASK);
-
-        /* Flush existing State */
-
-        DL_I2CT_flushRXFIFO(targetInstancePtr->HwRegsPtr);
-        DL_I2CT_flushTXFIFO(targetInstancePtr->HwRegsPtr);
-
-        targetInstancePtr->CurrentState       = I2C_HAL_STATE_READY;
-        transferStatusPtr->IsTransferComplete = FALSE;
-    }
-
-    return status;
-}
-
-sint32 I2c_Hal_TargetDeInit(I2c_Hal_TargetInstanceType* targetInstancePtr)
-{
-    sint32 status;
-    status = I2C_HAL_ERROR_NONE;
-#if I2C_HAL_CFG_ERROR_CHECK == STD_ON
-    if (NULL_PTR == targetInstancePtr)
-    {
-        status = I2C_HAL_ERROR_INVALID_PARAMS;
-    }
-#endif /* I2C_HAL_CFG_ERROR_CHECK == STD_ON */
-    if (I2C_HAL_ERROR_NONE == status)
+    if (status == I2C_HAL_ERROR_NONE)
     {
         DL_I2CT_disableInterrupt(targetInstancePtr->HwRegsPtr, I2C_HAL_TARGET_INTR_MASK);
-
         DL_I2CT_disable(targetInstancePtr->HwRegsPtr);
         DL_UNICOMM_disablePower(targetInstancePtr->HwRegsPtr);
         DL_UNICOMM_reset(targetInstancePtr->HwRegsPtr);
-
         targetInstancePtr->CurrentState = I2C_HAL_STATE_UNCONFIGURED;
     }
     return status;
 }
-/* ========================================================================== */
-/*                 Private Functions                                          */
-/* ========================================================================== */
 
-static sint32 I2c_Hal_TargetProcessRemainingBytes(I2c_Hal_TargetInstanceType*    targetInstancePtr,
-                                                  I2c_Hal_TransactionStatusType* transferStatusPtr)
+sint32 I2c_Hal_TargetTransferAbort(I2c_Hal_TargetInstanceType    *targetInstancePtr,
+                                   I2c_Hal_TransactionStatusType *transferStatusPtr)
 {
-    sint32                status = I2C_HAL_ERROR_NONE;
-    DL_UNICOMM_Inst_Regs* unicomm;
-    boolean               isReceiveMode;
-    uint32                errorCodeMask = I2C_HAL_TRANSFER_ERROR_NONE;
+    sint32 status = I2C_HAL_ERROR_NONE;
 
-    unicomm = targetInstancePtr->HwRegsPtr;
-
-    uint32 targetMode = targetInstancePtr->CurrentMode;
-    switch (targetMode)
+#if I2C_HAL_CFG_ERROR_CHECK == STD_ON
+    if (targetInstancePtr == NULL_PTR)
     {
-        case I2C_HAL_OPERATING_MODE_RECEIVE:
-            isReceiveMode = TRUE;
-            break;
-        case I2C_HAL_OPERATING_MODE_TRANSMIT:
-            isReceiveMode = FALSE;
-            break;
-        default:
-            status = I2C_HAL_ERROR_INVALID_PARAMS;
-            break;
+        status = I2C_HAL_ERROR_INVALID_PARAMS;
     }
-    if (I2C_HAL_ERROR_NONE == status)
+#endif /* I2C_HAL_CFG_ERROR_CHECK == STD_ON */
+
+    if (status == I2C_HAL_ERROR_NONE)
     {
-        // Update error code in transfer status
-        transferStatusPtr->ErrorCodeMask = errorCodeMask;
+        DL_I2CT_disableInterrupt(targetInstancePtr->HwRegsPtr, I2C_HAL_TARGET_INTR_MASK);
+        DL_I2CT_flushTXFIFO(targetInstancePtr->HwRegsPtr);
+        DL_I2CT_flushRXFIFO(targetInstancePtr->HwRegsPtr);
 
-        status = I2c_Hal_TargetErrorProcessing(targetInstancePtr, transferStatusPtr);
-
-        if (transferStatusPtr->ErrorCodeMask != I2C_HAL_TRANSFER_ERROR_NONE)
+        if (NULL_PTR != transferStatusPtr)
         {
-            status = I2C_HAL_ERROR_TRANSFER;
-        }
-
-        if (I2C_HAL_ERROR_NONE == status)
-        {
-            // Default transfer completion to false
+            transferStatusPtr->ErrorCodeMask      = I2C_HAL_TRANSFER_ERROR_ABORT;
             transferStatusPtr->IsTransferComplete = FALSE;
-
-            if (isReceiveMode)
-            {
-                // RECEIVE mode (Target receiving data)
-
-                if (!DL_I2CT_isRXFIFOEmpty(unicomm) && targetInstancePtr->RemainingSizeInBytes > 0)
-                {
-                    uint8* currentBufferPtr = targetInstancePtr->BufferPtr + (targetInstancePtr->SizeInBytes -
-                                                                              targetInstancePtr->RemainingSizeInBytes);
-
-                    uint8* rxBufferEndPtr =
-                        targetInstancePtr->BufferPtr + targetInstancePtr->SizeInBytes;  // Expected Bytes to be received
-
-                    while (!DL_I2CT_isRXFIFOEmpty(unicomm) && targetInstancePtr->RemainingSizeInBytes > 0 &&
-                           currentBufferPtr < rxBufferEndPtr)
-                    {
-                        *currentBufferPtr = DL_I2CT_receiveData(unicomm);
-                        currentBufferPtr++;
-                        targetInstancePtr->RemainingSizeInBytes--;
-                    }
-                }
-
-                // Update transaction status
-                transferStatusPtr->RemainingSizeInBytes = targetInstancePtr->RemainingSizeInBytes;
-
-                // Check for stop or completion
-                boolean isStopDetected = DL_I2CT_getRawInterruptStatus(unicomm, DL_I2CT_INTERRUPT_STOP);
-                if (isStopDetected)
-                {
-                    DL_I2CT_clearInterruptStatus(unicomm, DL_I2CT_INTERRUPT_STOP);
-                }
-
-                // Transfer is complete if all bytes received
-                transferStatusPtr->IsTransferComplete = (targetInstancePtr->RemainingSizeInBytes == 0);
-            }
-            else
-            {
-                // TRANSMIT mode (Target sending data)
-                uint8* txBufferEndPtr = targetInstancePtr->BufferPtr + targetInstancePtr->SizeInBytes;
-
-                uint8* currentBufferPtr = targetInstancePtr->BufferPtr +
-                                          (targetInstancePtr->SizeInBytes - targetInstancePtr->RemainingSizeInBytes);
-
-                if (targetInstancePtr->RemainingSizeInBytes > 0 && currentBufferPtr < txBufferEndPtr)
-                {
-                    uint32 filledBytes =
-                        DL_I2CT_fillTXFIFO(unicomm, currentBufferPtr, targetInstancePtr->RemainingSizeInBytes);
-
-                    targetInstancePtr->RemainingSizeInBytes -= filledBytes;
-                }
-
-                // Update transaction status
-                transferStatusPtr->RemainingSizeInBytes = targetInstancePtr->RemainingSizeInBytes;
-
-                // Check for stop or completion
-                boolean isStopDetected = DL_I2CT_getRawInterruptStatus(unicomm, DL_I2CT_INTERRUPT_STOP);
-                if (isStopDetected)
-                {
-                    DL_I2CT_clearInterruptStatus(unicomm, DL_I2CT_INTERRUPT_STOP);
-                }
-
-                // Transfer is complete if stop is detected or all bytes sent
-                transferStatusPtr->IsTransferComplete =
-                    (isStopDetected && targetInstancePtr->RemainingSizeInBytes == 0) ||
-                    (targetInstancePtr->RemainingSizeInBytes == 0 && DL_I2CT_isTXFIFOEmpty(unicomm));
-            }
-
-            // Update state if transfer is complete
-            if (transferStatusPtr->IsTransferComplete)
-            {
-                targetInstancePtr->CurrentState = I2C_HAL_STATE_READY;
-            }
+            transferStatusPtr->RemainingSizeInBytes =
+                targetInstancePtr->TxRemainingSizeInBytes + targetInstancePtr->RxRemainingSizeInBytes;
         }
+
+        targetInstancePtr->TxBufferPtr            = NULL_PTR;
+        targetInstancePtr->TxSizeInBytes          = 0U;
+        targetInstancePtr->TxRemainingSizeInBytes = 0U;
+        targetInstancePtr->RxBufferPtr            = NULL_PTR;
+        targetInstancePtr->RxSizeInBytes          = 0U;
+        targetInstancePtr->RxRemainingSizeInBytes = 0U;
+        targetInstancePtr->CurrentState           = I2C_HAL_STATE_READY;
     }
+
     return status;
 }
 
-sint32 I2c_Hal_TargetErrorProcessing(I2c_Hal_TargetInstanceType*    targetInstancePtr,
-                                     I2c_Hal_TransactionStatusType* transferStatusPtr)
+/* ========================================================================== */
+/*                          Interrupt Handler                                 */
+/* ========================================================================== */
+
+void I2c_Hal_TargetInterruptHandler(I2c_Hal_TargetInstanceType *targetInstancePtr)
 {
-    sint32 status;
-    status = I2C_HAL_ERROR_NONE;
-    DL_UNICOMM_Inst_Regs* unicomm;
-
-#if I2C_HAL_CFG_ERROR_CHECK == STD_ON
-    if (NULL_PTR == targetInstancePtr)
+    if (targetInstancePtr != NULL_PTR)
     {
-        status = I2C_HAL_ERROR_INVALID_PARAMS;
-    }
-#endif /* I2C_HAL_CFG_ERROR_CHECK == STD_ON */
+        DL_UNICOMM_Inst_Regs *unicomm       = targetInstancePtr->HwRegsPtr;
+        uint32                errorCodeMask = I2c_Hal_TargetErrorProcessing(unicomm);
 
-    if (I2C_HAL_ERROR_NONE == status)
-    {
-        uint32 errorMask          = I2C_HAL_TRANSFER_ERROR_NONE;
-        unicomm                   = targetInstancePtr->HwRegsPtr;
-        uint32 rawInterruptStatus = DL_I2CT_getRawInterruptStatus(unicomm, I2C_HAL_TARGET_INTR_ERROR_MASK);
-        if (rawInterruptStatus & DL_I2CT_INTERRUPT_TIMEOUT_A)
+        if (errorCodeMask != I2C_HAL_TRANSFER_ERROR_NONE)
         {
-            DL_I2CT_clearInterruptStatus(unicomm, DL_I2CT_INTERRUPT_TIMEOUT_A);
-            errorMask |= I2C_HAL_TRANSFER_ERROR_CLOCK_LOW_TIMEOUT;
+            targetInstancePtr->CurrentState = I2C_HAL_STATE_READY;
+            I2c_Hal_TargetErrorCallback(targetInstancePtr, errorCodeMask, targetInstancePtr->UserArgsPtr);
         }
-        if (rawInterruptStatus & DL_I2CT_INTERRUPT_RXFIFO_OVERFLOW)
+        else
         {
-            DL_I2CT_clearInterruptStatus(unicomm, DL_I2CT_INTERRUPT_RXFIFO_OVERFLOW);
-            errorMask |= I2C_HAL_TRANSFER_ERROR_TARGET_RXFIFO_OVERFLOW;
-        }
-        if (rawInterruptStatus & DL_I2CT_INTERRUPT_TXFIFO_UNDERFLOW)
-        {
-            DL_I2CT_clearInterruptStatus(unicomm, DL_I2CT_INTERRUPT_TXFIFO_UNDERFLOW);
-            errorMask |= I2C_HAL_TRANSFER_ERROR_TARGET_TXFIFO_UNDERFLOW;
-        }
-        transferStatusPtr->ErrorCodeMask = errorMask;
-    }
-    return status;
-}
-
-/* ========================================================================== /
-                        / Private Callback Handlers /
-/ ========================================================================== */
-
-void I2c_Hal_TargetInterruptHandler(I2c_Hal_TargetInstanceType* targetInstancePtr)
-{
-    sint32                        status;
-    uint32                        interruptStatus;
-    DL_UNICOMM_Inst_Regs*         unicomm;
-    I2c_Hal_TransactionStatusType transferStatus;
-
-    status = I2C_HAL_ERROR_NONE;
-
-#if I2C_HAL_CFG_ERROR_CHECK == STD_ON
-    if (NULL_PTR == targetInstancePtr)
-    {
-        status = I2C_HAL_ERROR_INVALID_PARAMS;
-    }
-#endif /* I2C_HAL_CFG_ERROR_CHECK == STD_ON */
-
-    if (I2C_HAL_ERROR_NONE == status)
-    {
-        transferStatus.RemainingSizeInBytes = targetInstancePtr->RemainingSizeInBytes;
-        unicomm                             = targetInstancePtr->HwRegsPtr;
-        interruptStatus                     = DL_I2CT_getPendingInterrupt(unicomm);
-        switch (interruptStatus)
-        {
-            case DL_I2CT_IIDX_TXFIFO_TRIGGER:
-                if (targetInstancePtr->RemainingSizeInBytes > 0)
-                {
-                    status = I2c_Hal_TargetProcessRemainingBytes(targetInstancePtr, &transferStatus);
-                    if (I2C_HAL_ERROR_NONE != status)
-                    {
-                        I2c_Hal_TargetErrorCallback(targetInstancePtr, &transferStatus, targetInstancePtr->UserArgsPtr);
-                        break;
-                    }
-                }
-                if (targetInstancePtr->RemainingSizeInBytes == 0)
-                {
-                    DL_I2CT_disableInterrupt(unicomm, DL_I2CT_INTERRUPT_TXFIFO_TRIGGER);
-                }
-                break;
-
-            case DL_I2CT_IIDX_RXFIFO_TRIGGER:
-
-                if (I2C_HAL_OPERATING_MODE_RECEIVE == targetInstancePtr->CurrentMode)
-                {
-                    status = I2c_Hal_TargetProcessRemainingBytes(targetInstancePtr, &transferStatus);
-                    if (I2C_HAL_ERROR_NONE != status)
-                    {
-                        I2c_Hal_TargetErrorCallback(targetInstancePtr, &transferStatus, targetInstancePtr->UserArgsPtr);
-                        break;
-                    }
-                }
-
-                if (transferStatus.RemainingSizeInBytes == 0)
-                {
-                    DL_I2CT_disableInterrupt(unicomm, DL_I2CT_INTERRUPT_RXFIFO_TRIGGER);
-                }
-                break;
-
-            case DL_I2CT_IIDX_STOP:
-                // Transaction Complete, Stop condition detected
-                //  Process whatever is left and Reset/Disable Start and Stop conditions
-
-                status = I2c_Hal_TargetProcessRemainingBytes(targetInstancePtr, &transferStatus);
-                if (I2C_HAL_ERROR_NONE != status)
-                {
-                    I2c_Hal_TargetErrorCallback(targetInstancePtr, &transferStatus, targetInstancePtr->UserArgsPtr);
+            switch (DL_I2CT_getPendingInterrupt(unicomm))
+            {
+                case DL_I2CT_IIDX_RXFIFO_TRIGGER:
+                    I2c_Hal_TargetTxStop(targetInstancePtr);
+                    I2c_Hal_TargetRxStart(targetInstancePtr);
+                    I2c_Hal_TargetRxData(targetInstancePtr);
                     break;
-                }
 
-                DL_I2CT_disableInterrupt(unicomm, DL_I2CT_INTERRUPT_STOP);
+                case DL_I2CT_IIDX_TXFIFO_TRIGGER:
+                    I2c_Hal_TargetRxStop(targetInstancePtr);
+                    I2c_Hal_TargetTxStart(targetInstancePtr);
+                    I2c_Hal_TargetTxData(targetInstancePtr);
+                    break;
 
-                if (transferStatus.RemainingSizeInBytes == 0)
-                {
-                    // Transfer is Over, All Bytes Processed
-                    DL_I2CT_disableInterrupt(unicomm,
-                                             DL_I2CT_INTERRUPT_TXFIFO_TRIGGER | DL_I2CT_INTERRUPT_RXFIFO_TRIGGER);
+                case DL_I2CT_IIDX_STOP:
+                    I2c_Hal_TargetRxStop(targetInstancePtr);
+                    I2c_Hal_TargetTxStop(targetInstancePtr);
+                    break;
 
-                    I2c_Hal_TargetTransferCompleteCallback(targetInstancePtr, &transferStatus,
-                                                           targetInstancePtr->UserArgsPtr);
-                }
-
-                break;
-
-            default:
-                break;
+                default:
+                    break;
+            }
         }
     }
 }
 
 /* ========================================================================== */
-/*                       Private Callback Handlers                            */
+/*                          Private Functions                                 */
 /* ========================================================================== */
 
-__WEAK sint32 I2c_Hal_TargetAddressMatchCallback(I2c_Hal_TargetInstanceType* targetInstancePtr,
-                                                 boolean isTransferDirectionRead, uint16 matchedAddress,
-                                                 void* userArgsPtr)
+static uint32 I2c_Hal_TargetErrorProcessing(DL_UNICOMM_Inst_Regs *unicomm)
 {
-    (void)targetInstancePtr;
-    (void)isTransferDirectionRead;
-    (void)matchedAddress;
-    (void)userArgsPtr;
+    uint32 errorMask          = I2C_HAL_TRANSFER_ERROR_NONE;
+    uint32 rawInterruptStatus = DL_I2CT_getRawInterruptStatus(
+        unicomm, DL_I2CT_INTERRUPT_TIMEOUT_A | DL_I2CT_INTERRUPT_RXFIFO_OVERFLOW | DL_I2CT_INTERRUPT_TXFIFO_UNDERFLOW);
 
-    return I2C_HAL_ERROR_NONE;
+    if ((rawInterruptStatus & DL_I2CT_INTERRUPT_TIMEOUT_A) != 0U)
+    {
+        DL_I2CT_clearInterruptStatus(unicomm, DL_I2CT_INTERRUPT_TIMEOUT_A);
+        errorMask |= I2C_HAL_TRANSFER_ERROR_CLOCK_LOW_TIMEOUT;
+    }
+
+    if ((rawInterruptStatus & DL_I2CT_INTERRUPT_RXFIFO_OVERFLOW) != 0U)
+    {
+        DL_I2CT_clearInterruptStatus(unicomm, DL_I2CT_INTERRUPT_RXFIFO_OVERFLOW);
+        errorMask |= I2C_HAL_TRANSFER_ERROR_TARGET_RXFIFO_OVERFLOW;
+    }
+
+    if ((rawInterruptStatus & DL_I2CT_INTERRUPT_TXFIFO_UNDERFLOW) != 0U)
+    {
+        DL_I2CT_clearInterruptStatus(unicomm, DL_I2CT_INTERRUPT_TXFIFO_UNDERFLOW);
+        errorMask |= I2C_HAL_TRANSFER_ERROR_TARGET_TXFIFO_UNDERFLOW;
+    }
+
+    return errorMask;
 }
 
-__WEAK void I2c_Hal_TargetTransferCompleteCallback(I2c_Hal_TargetInstanceType*    targetInstancePtr,
-                                                   I2c_Hal_TransactionStatusType* transferStatusPtr, void* userArgsPtr)
+static void I2c_Hal_TargetRxStart(I2c_Hal_TargetInstanceType *targetInstancePtr)
+{
+    if (targetInstancePtr->CurrentState == I2C_HAL_STATE_READY)
+    {
+        targetInstancePtr->CurrentState     = I2C_HAL_STATE_RX;
+        targetInstancePtr->RxOverflowNotify = TRUE;
+
+        I2c_Hal_TargetRxStartCallback(targetInstancePtr, targetInstancePtr->UserArgsPtr);
+    }
+}
+
+static void I2c_Hal_TargetRxStop(I2c_Hal_TargetInstanceType *targetInstancePtr)
+{
+    if (targetInstancePtr->CurrentState == I2C_HAL_STATE_RX)
+    {
+        uint8 *rxBufferPtr     = targetInstancePtr->RxBufferPtr;
+        uint32 rxBytesReceived = (targetInstancePtr->RxSizeInBytes > targetInstancePtr->RxRemainingSizeInBytes)
+                                     ? (targetInstancePtr->RxSizeInBytes - targetInstancePtr->RxRemainingSizeInBytes)
+                                     : 0U;
+
+        targetInstancePtr->RxBufferPtr            = NULL_PTR;
+        targetInstancePtr->RxSizeInBytes          = 0U;
+        targetInstancePtr->RxRemainingSizeInBytes = 0U;
+
+        I2c_Hal_TargetRxCompleteCallback(targetInstancePtr, rxBufferPtr, rxBytesReceived,
+                                         I2C_HAL_TARGET_COMPLETE_EVENT_STOP, targetInstancePtr->UserArgsPtr);
+
+        targetInstancePtr->CurrentState = I2C_HAL_STATE_READY;
+    }
+}
+
+static void I2c_Hal_TargetRxData(I2c_Hal_TargetInstanceType *targetInstancePtr)
+{
+    DL_UNICOMM_Inst_Regs *unicomm = targetInstancePtr->HwRegsPtr;
+    uint8                 rxByte  = DL_I2CT_receiveData(unicomm);
+
+    if ((targetInstancePtr->RxBufferPtr != NULL_PTR) && (targetInstancePtr->RxRemainingSizeInBytes > 0U))
+    {
+        uint32 offset = targetInstancePtr->RxSizeInBytes - targetInstancePtr->RxRemainingSizeInBytes;
+        targetInstancePtr->RxBufferPtr[offset] = rxByte;
+        targetInstancePtr->RxRemainingSizeInBytes--;
+
+        if (targetInstancePtr->RxRemainingSizeInBytes == 0U)
+        {
+            uint8 *rxBufferPtr     = targetInstancePtr->RxBufferPtr;
+            uint32 rxBytesReceived = targetInstancePtr->RxSizeInBytes;
+
+            targetInstancePtr->RxBufferPtr            = NULL_PTR;
+            targetInstancePtr->RxSizeInBytes          = 0U;
+            targetInstancePtr->RxRemainingSizeInBytes = 0U;
+
+            I2c_Hal_TargetRxCompleteCallback(targetInstancePtr, rxBufferPtr, rxBytesReceived,
+                                             I2C_HAL_TARGET_COMPLETE_EVENT_RX_OVERFLOW, targetInstancePtr->UserArgsPtr);
+        }
+    }
+    else
+    {
+        if (targetInstancePtr->RxOverflowNotify == TRUE)
+        {
+            targetInstancePtr->RxOverflowNotify = FALSE;
+            uint32 errorMask                    = (targetInstancePtr->RxBufferPtr == NULL_PTR)
+                                                      ? I2C_HAL_TRANSFER_ERROR_TARGET_NO_RX_BUFFER
+                                                      : I2C_HAL_TRANSFER_ERROR_TARGET_RXFIFO_OVERFLOW;
+            I2c_Hal_TargetErrorCallback(targetInstancePtr, errorMask, targetInstancePtr->UserArgsPtr);
+        }
+    }
+}
+
+static void I2c_Hal_TargetTxStart(I2c_Hal_TargetInstanceType *targetInstancePtr)
+{
+    if (targetInstancePtr->CurrentState == I2C_HAL_STATE_READY)
+    {
+        targetInstancePtr->CurrentState      = I2C_HAL_STATE_TX;
+        targetInstancePtr->TxUnderflowNotify = TRUE;
+
+        I2c_Hal_TargetTxStartCallback(targetInstancePtr, targetInstancePtr->UserArgsPtr);
+    }
+}
+
+static void I2c_Hal_TargetTxStop(I2c_Hal_TargetInstanceType *targetInstancePtr)
+{
+    if (targetInstancePtr->CurrentState == I2C_HAL_STATE_TX)
+    {
+        const uint8 *txBufferPtr        = targetInstancePtr->TxBufferPtr;
+        uint32       txBytesTransmitted = (targetInstancePtr->TxSizeInBytes > targetInstancePtr->TxRemainingSizeInBytes)
+                                              ? (targetInstancePtr->TxSizeInBytes - targetInstancePtr->TxRemainingSizeInBytes)
+                                              : 0U;
+
+        targetInstancePtr->TxBufferPtr            = NULL_PTR;
+        targetInstancePtr->TxSizeInBytes          = 0U;
+        targetInstancePtr->TxRemainingSizeInBytes = 0U;
+
+        I2c_Hal_TargetTxCompleteCallback(targetInstancePtr, txBufferPtr, txBytesTransmitted,
+                                         I2C_HAL_TARGET_COMPLETE_EVENT_STOP, targetInstancePtr->UserArgsPtr);
+
+        targetInstancePtr->CurrentState = I2C_HAL_STATE_READY;
+    }
+}
+
+static void I2c_Hal_TargetTxData(I2c_Hal_TargetInstanceType *targetInstancePtr)
+{
+    DL_UNICOMM_Inst_Regs *unicomm = targetInstancePtr->HwRegsPtr;
+
+    if ((targetInstancePtr->TxBufferPtr != NULL_PTR) && (targetInstancePtr->TxRemainingSizeInBytes > 0U))
+    {
+        uint32 offset = targetInstancePtr->TxSizeInBytes - targetInstancePtr->TxRemainingSizeInBytes;
+        uint8  txByte = targetInstancePtr->TxBufferPtr[offset];
+        targetInstancePtr->TxRemainingSizeInBytes--;
+
+        DL_I2CT_transmitData(unicomm, txByte);
+
+        if (targetInstancePtr->TxRemainingSizeInBytes == 0U)
+        {
+            const uint8 *txBuffer           = targetInstancePtr->TxBufferPtr;
+            uint32       txBytesTransmitted = targetInstancePtr->TxSizeInBytes;
+
+            targetInstancePtr->TxBufferPtr   = NULL_PTR;
+            targetInstancePtr->TxSizeInBytes = 0U;
+
+            I2c_Hal_TargetTxCompleteCallback(targetInstancePtr, txBuffer, txBytesTransmitted,
+                                             I2C_HAL_TARGET_COMPLETE_EVENT_TX_UNDERFLOW,
+                                             targetInstancePtr->UserArgsPtr);
+        }
+    }
+    else
+    {
+        uint8 txByte = I2C_HAL_TARGET_DEFAULT_TX_BYTE;
+        DL_I2CT_transmitData(unicomm, txByte);
+
+        if (targetInstancePtr->TxUnderflowNotify == TRUE)
+        {
+            targetInstancePtr->TxUnderflowNotify = FALSE;
+            uint32 errorMask                     = (targetInstancePtr->TxBufferPtr == NULL_PTR)
+                                                       ? I2C_HAL_TRANSFER_ERROR_TARGET_NO_TX_BUFFER
+                                                       : I2C_HAL_TRANSFER_ERROR_TARGET_TXFIFO_UNDERFLOW;
+            I2c_Hal_TargetErrorCallback(targetInstancePtr, errorMask, targetInstancePtr->UserArgsPtr);
+        }
+    }
+}
+
+/* ========================================================================== */
+/*                       Weak Callback Implementations                        */
+/* ========================================================================== */
+
+__WEAK void I2c_Hal_TargetRxStartCallback(I2c_Hal_TargetInstanceType *targetInstancePtr, void *userArgsPtr)
 {
     (void)targetInstancePtr;
-    (void)transferStatusPtr;
     (void)userArgsPtr;
 }
 
-__WEAK void I2c_Hal_TargetErrorCallback(I2c_Hal_TargetInstanceType*    targetInstancePtr,
-                                        I2c_Hal_TransactionStatusType* transferStatusPtr, void* userArgsPtr)
+__WEAK void I2c_Hal_TargetRxCompleteCallback(I2c_Hal_TargetInstanceType *targetInstancePtr, uint8 *rxBufferPtr,
+                                             uint32 rxSizeInBytes, I2c_Hal_TargetCompleteEventType event,
+                                             void *userArgsPtr)
 {
     (void)targetInstancePtr;
-    (void)transferStatusPtr;
+    (void)rxBufferPtr;
+    (void)rxSizeInBytes;
+    (void)event;
+    (void)userArgsPtr;
+}
+
+__WEAK void I2c_Hal_TargetTxStartCallback(I2c_Hal_TargetInstanceType *targetInstancePtr, void *userArgsPtr)
+{
+    (void)targetInstancePtr;
+    (void)userArgsPtr;
+}
+
+__WEAK void I2c_Hal_TargetTxCompleteCallback(I2c_Hal_TargetInstanceType *targetInstancePtr, const uint8 *txBufferPtr,
+                                             uint32 txSizeInBytes, I2c_Hal_TargetCompleteEventType event,
+                                             void *userArgsPtr)
+{
+    (void)targetInstancePtr;
+    (void)txBufferPtr;
+    (void)txSizeInBytes;
+    (void)event;
+    (void)userArgsPtr;
+}
+
+__WEAK void I2c_Hal_TargetErrorCallback(I2c_Hal_TargetInstanceType *targetInstancePtr, uint32 errorCodeMask,
+                                        void *userArgsPtr)
+{
+    (void)targetInstancePtr;
+    (void)errorCodeMask;
     (void)userArgsPtr;
 }

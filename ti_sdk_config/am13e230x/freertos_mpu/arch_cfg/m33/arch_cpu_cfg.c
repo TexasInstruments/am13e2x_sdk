@@ -49,4 +49,15 @@
 /*                 Public Variable Definition                                 */
 /* ========================================================================== */
 
-__WEAK const unsigned int Arch_CpuCfg_FreqHz = 250000000U;
+/* ========================================================================== */
+/*                 Public Functions                                           */
+/* ========================================================================== */
+
+/*
+ * This is a weak default;
+ * SysConfig (sysctl module) provides a strong override based on the configured clock tree.
+ */
+__WEAK uint32_t Arch_CpuCfg_GetFreqHz(void)
+{
+    return 250000000U;
+}

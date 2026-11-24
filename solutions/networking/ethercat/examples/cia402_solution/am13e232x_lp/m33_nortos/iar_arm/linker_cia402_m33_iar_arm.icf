@@ -54,4 +54,7 @@ place in FLASH_region { block FLASH_CODE };
 place at end of RAM_S_region { block CSTACK };
 
 /* Place readwrite data and heap in RAM */
-place in RAM_region { readwrite, block HEAP };
+place in RAM_S_region { readwrite, block HEAP };
+
+/* Place all __ramfunc code (.textrw) in RAM_C_region */
+place in RAM_C_region { section .textrw };

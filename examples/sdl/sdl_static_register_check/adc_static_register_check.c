@@ -34,8 +34,8 @@
 #include "ti_sdk_dl_config.h"
 
 /* SDK includes */
-#include "dl_adc.h"
 #include "Adc_Sdl.h"
+#include "dl_adc.h"
 
 /* ========================================================================== */
 /*                 Private Definitions and Macros                             */
@@ -84,7 +84,7 @@ Common_Sdl_StatusType App_Adc_StaticRegisterCheck()
         {
             if (goldenCrc == crcOut.crcOut)
             {
-                /* set ADCCTL1 and ADCCTL2 register and check CRC*/
+                /* Modify a static register value to show that CRC check will fail*/
                 DL_ADC_setInterruptPulseMode(APP_ADC_0_INST, DL_ADC_PULSE_END_OF_CONV);
                 DL_ADC_setPrescaler(APP_ADC_0_INST, DL_ADC_CLOCK_DIVIDE_4_0);
 
@@ -92,7 +92,7 @@ Common_Sdl_StatusType App_Adc_StaticRegisterCheck()
 
                 if (retVal == SDL_STATUS_PASS)
                 {
-                    /* CRC should be different after changing ADCCTL1 and ADCCTL2. */
+                    /* CRC should be different since a static register value was changed */
                     if (goldenCrc != crcOut.crcOut)
                     {
                         retVal = SDL_STATUS_PASS;

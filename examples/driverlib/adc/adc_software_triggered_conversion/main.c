@@ -95,13 +95,13 @@ void App_Log_ExampleInfo()
     LOG("\r\n  Instance  : APP_ADC0");
     LOG("\r\n    Sequencers  : 4");
     LOG("\r\n    SEQ1        :");
-    LOG("\r\n      SOCs      : SOC0 to SOC3 - CH15 for all");
+    LOG("\r\n      SOCs      : SOC0 to SOC3 - same channel for all");
     LOG("\r\n    SEQ2        :");
-    LOG("\r\n      SOCs      : SOC4 to SOC7 - CH15 for all");
+    LOG("\r\n      SOCs      : SOC4 to SOC7 - same channel for all");
     LOG("\r\n    SEQ3        :");
-    LOG("\r\n      SOCs      : SOC8 to SOC11 - CH15 for all");
+    LOG("\r\n      SOCs      : SOC8 to SOC11 - same channel for all");
     LOG("\r\n    SEQ4        :");
-    LOG("\r\n      SOCs      : SOC12 to SOC15 - CH15 for all");
+    LOG("\r\n      SOCs      : SOC12 to SOC15 - same channel for all");
     LOG("\r\n    Interrupts  : ");
     LOG("\r\n      INT1      : Disabled");
     LOG("\r\n      INT2      : Disabled");

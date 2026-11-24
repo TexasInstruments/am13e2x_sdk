@@ -35,7 +35,7 @@
 
 void DL_SYSCTL_configSYSPLL(DL_SYSCTL_SYSPLLConfig *config)
 {
-    ASSERT((config->qDiv > 0U) && (config->qDiv < 128U));
+    ASSERT((config->qDiv > 0U) && (config->qDiv < 127U));
 
     /* PLL configurations are retained in lower reset levels. Set default
      * behavior of disabling the PLL to keep a consistent behavior regardless

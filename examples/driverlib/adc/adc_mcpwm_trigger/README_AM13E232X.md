@@ -35,4 +35,20 @@ Validation:
 
 ## External connections
 
-FILL ME
+::::{tabs}
+:::{group-tab} AM13E232X LAUNCHPAD
+
+Analog signal input to ADC pin
+
+- Connect: BoosterPack header J3 pin 23 to Analog signal from an external source
+
+PWM outputs (optional, for probing)
+
+- MCPWM 1A: BoosterPack header J4 pin 40 (PC15)
+- MCPWM 1B: BoosterPack header J4 pin 39 (PC14)
+
+LED Details:
+PASS LED (LED8), FAIL LED (LED7)
+
+:::
+::::

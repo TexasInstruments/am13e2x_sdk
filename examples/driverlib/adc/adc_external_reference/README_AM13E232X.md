@@ -29,13 +29,13 @@ Validation:
       Instance  : APP_ADC0
          Sequencers  : 4
          SEQ1        :
-           SOCs      : SOC0 to SOC3 - CH15 for all
+           SOCs      : SOC0 to SOC3 - same channel for all
          SEQ2        :
-           SOCs      : SOC4 to SOC7 - CH15 for all
+           SOCs      : SOC4 to SOC7 - same channel for all
          SEQ3        :
-           SOCs      : SOC8 to SOC11 - CH15 for all
+           SOCs      : SOC8 to SOC11 - same channel for all
          SEQ4        :
-           SOCs      : SOC12 to SOC15 - CH15 for all
+           SOCs      : SOC12 to SOC15 - same channel for all
          Interrupts  :
            INT1      : Disabled
            INT2      : Disabled
@@ -47,4 +47,16 @@ Validation:
 
 ## External connections
 
-FILL ME
+::::{tabs}
+:::{group-tab} AM13E232X LAUNCHPAD
+
+Analog signal input and external reference voltage
+
+- Connect: BoosterPack header J3 pin 23 to Analog signal from an external source
+- Connect: BoosterPack header J7 pin 2 to external reference voltage (2.5V or 3.3V)
+
+LED Details:
+PASS LED (LED8), FAIL LED (LED7)
+
+:::
+::::

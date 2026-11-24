@@ -46,6 +46,9 @@
 #define APP_I2C_SPGSS_LPBK_CONTROLLER (DL_SPGSS_LPBK0_CONTROLLER_UC2_)
 #define APP_I2C_SPGSS_LPBK_PERIPHERAL (DL_SPGSS_LPBK0_TARGET_UC1_)
 
+#define App_I2c_TargetIRQHandler(void) UC1_IRQHandler(void)
+#define APP_I2C_TARGET_IRQ             UC1_INT_IRQn
+
 /* ========================================================================== */
 /*                 Common App Structures                                     */
 /* ========================================================================== */

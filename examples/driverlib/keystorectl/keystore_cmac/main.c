@@ -58,12 +58,15 @@ int main(void)
 {
     App_Aes_Init();
 
-    App_Aes_GenerateCmacSubkeys(App_Aes_K1, App_Aes_K2);
+    if (DL_SYSCTL_isINITDONEIssued())
+    {
+        App_Aes_GenerateCmacSubkeys(App_Aes_K1, App_Aes_K2);
 
-    App_Aes_CMAC_GenerateTag_Polling(App_Aes_K1, App_Aes_K2, App_Aes_Message, APP_AES_MESSAGE_SIZE_BYTES,
-                                     App_Aes_Mac_Polling);
+        App_Aes_CMAC_GenerateTag_Polling(App_Aes_K1, App_Aes_K2, App_Aes_Message, APP_AES_MESSAGE_SIZE_BYTES,
+                                         App_Aes_Mac_Polling);
 
-    App_Aes_VerifyMAC(App_Aes_ExpectedMac, App_Aes_Mac_Polling, "Polling");
+        App_Aes_VerifyMAC(App_Aes_ExpectedMac, App_Aes_Mac_Polling, "Polling");
+    }
 
     App_Aes_DeInit();
 

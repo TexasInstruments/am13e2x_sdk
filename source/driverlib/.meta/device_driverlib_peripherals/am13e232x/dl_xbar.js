@@ -25,10 +25,6 @@ let DL_XBAR_InputNum = [
     {name: "DL_XBAR_INPUT22", displayName: "XBAR_INPUT22 - Connected to EQEP1B"},
     {name: "DL_XBAR_INPUT23", displayName: "XBAR_INPUT23 - Connected to EQEP1I"},
     {name: "DL_XBAR_INPUT24", displayName: "XBAR_INPUT24 - Connected to EQEP1S"},
-    {name: "DL_XBAR_INPUT25", displayName: "XBAR_INPUT25 - Connected to EQEP2A"},
-    {name: "DL_XBAR_INPUT26", displayName: "XBAR_INPUT26 - Connected to EQEP2B"},
-    {name: "DL_XBAR_INPUT27", displayName: "XBAR_INPUT27 - Connected to EQEP2I"},
-    {name: "DL_XBAR_INPUT28", displayName: "XBAR_INPUT28 - Connected to EQEP2S"},
 ]
 let DL_XBAR_OutputNum = [
     {name: "DL_XBAR_OUTPUT1", displayName: "XBAR OUTPUT1"},
@@ -187,11 +183,15 @@ let DL_XBAR_PWMXBARSource = [
     {name: "DL_XBAR_PWM_ECAT_SYNC1", displayName: "XBAR PWM ECAT SYNC1"},
 ]
 let DL_XBAR_SyncOutSource = [
-    {name: "DL_XBAR_SYNCOUT_PWM0", displayName: "XBAR SYNCOUT PWM0"},
-    {name: "DL_XBAR_SYNCOUT_PWM1", displayName: "XBAR SYNCOUT PWM1"},
-    {name: "DL_XBAR_SYNCOUT_PWM2", displayName: "XBAR SYNCOUT PWM2"},
-    {name: "DL_XBAR_SYNCOUT_PWM3", displayName: "XBAR SYNCOUT PWM3"},
-    {name: "DL_XBAR_SYNCOUT_PWM4", displayName: "XBAR SYNCOUT PWM4"},
+    {name: "DL_XBAR_SYNCOUT_MCPWM0", displayName: "XBAR SYNCOUT MCPWM0"},
+    {name: "DL_XBAR_SYNCOUT_MCPWM1", displayName: "XBAR SYNCOUT MCPWM1"},
+    {name: "DL_XBAR_SYNCOUT_MCPWM2", displayName: "XBAR SYNCOUT MCPWM2"},
+    {name: "DL_XBAR_SYNCOUT_EPWM0", displayName: "XBAR SYNCOUT EPWM0"},
+    {name: "DL_XBAR_SYNCOUT_EPWM1", displayName: "XBAR SYNCOUT EPWM1"},
+    {name: "DL_XBAR_SYNCOUT_EPWM2", displayName: "XBAR SYNCOUT EPWM2"},
+    {name: "DL_XBAR_SYNCOUT_EPWM3", displayName: "XBAR SYNCOUT EPWM3"},
+    {name: "DL_XBAR_SYNCOUT_EPWM4", displayName: "XBAR SYNCOUT EPWM4"},
+    {name: "DL_XBAR_SYNCOUT_EPWM5", displayName: "XBAR SYNCOUT EPWM5"},
     {name: "DL_XBAR_SYNCOUT_ECAP0", displayName: "XBAR SYNCOUT ECAP0"},
     {name: "DL_XBAR_SYNCOUT_ECAP1", displayName: "XBAR SYNCOUT ECAP1"},
 ]
@@ -200,11 +200,15 @@ let DL_XBAR_INPUT = [
     {name: "DL_XBAR_DRIVE_LOW", displayName: "'0' will be driven to the destination"},
 ]
 let DL_XBAR_ADCSOCOUT = [
-    {name: "DL_XBAR_ADCSOCOUT_PWM0", displayName: "Enable PWM0SOCA/B for ADCSOCA/B"},
-    {name: "DL_XBAR_ADCSOCOUT_PWM1", displayName: "Enable PWM1SOCA/B for ADCSOCA/B"},
-    {name: "DL_XBAR_ADCSOCOUT_PWM2", displayName: "Enable PWM2SOCA/B for ADCSOCA/B"},
-    {name: "DL_XBAR_ADCSOCOUT_PWM3", displayName: "Enable PWM3SOCA/B for ADCSOCA/B"},
-    {name: "DL_XBAR_ADCSOCOUT_PWM4", displayName: "Enable PWM4SOCA/B for ADCSOCA/B"},
+    {name: "DL_XBAR_ADCSOCOUT_MCPWM0", displayName: "Enable MCPWM0SOCA/B for ADCSOCA/B"},
+    {name: "DL_XBAR_ADCSOCOUT_MCPWM1", displayName: "Enable MCPWM1SOCA/B for ADCSOCA/B"},
+    {name: "DL_XBAR_ADCSOCOUT_MCPWM2", displayName: "Enable MCPWM2SOCA/B for ADCSOCA/B"},
+    {name: "DL_XBAR_ADCSOCOUT_EPWM0", displayName: "Enable EPWM0SOCA/B for ADCSOCA/B"},
+    {name: "DL_XBAR_ADCSOCOUT_EPWM1", displayName: "Enable EPWM1SOCA/B for ADCSOCA/B"},
+    {name: "DL_XBAR_ADCSOCOUT_EPWM2", displayName: "Enable EPWM2SOCA/B for ADCSOCA/B"},
+    {name: "DL_XBAR_ADCSOCOUT_EPWM3", displayName: "Enable EPWM3SOCA/B for ADCSOCA/B"},
+    {name: "DL_XBAR_ADCSOCOUT_EPWM4", displayName: "Enable EPWM4SOCA/B for ADCSOCA/B"},
+    {name: "DL_XBAR_ADCSOCOUT_EPWM5", displayName: "Enable EPWM5SOCA/B for ADCSOCA/B"},
 ]
 module.exports = {
     DL_XBAR_InputNum,

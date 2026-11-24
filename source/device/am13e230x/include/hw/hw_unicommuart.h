@@ -1115,7 +1115,6 @@ typedef struct {
                                                                                     the STP2 bit in UARTLCRH is ignored
                                                                                     and the number of stop bits is forced
                                                                                     to 2. */
-#define UNICOMMUART_CTL0_MODE_DALI               ((uint32_t)0x00000500U)         /* !< DALI Mode: */
 /* UNICOMMUART_CTL0[TXD_OUT] Bits */
 #define UNICOMMUART_CTL0_TXD_OUT_OFS             (6)                             /* !< TXD_OUT Offset */
 #define UNICOMMUART_CTL0_TXD_OUT_MASK            ((uint32_t)0x00000040U)         /* !< TXD Pin Control Value */

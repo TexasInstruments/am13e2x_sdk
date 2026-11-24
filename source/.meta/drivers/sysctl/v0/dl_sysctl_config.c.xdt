@@ -173,8 +173,10 @@
 %
 % function printFunction(){
 /* CPU frequency in Hz derived from SYSCTL MCLK */
-extern const unsigned int Arch_CpuCfg_FreqHz;
-const unsigned int Arch_CpuCfg_FreqHz = `Math.round(Common.getMCLKFreq())`U;
+uint32_t Arch_CpuCfg_GetFreqHz(void)
+{
+    return `Math.round(Common.getMCLKFreq())`U;
+}
 
 static const DL_SYSCTL_SYSPLLConfig gSYSPLLConfig = {
     .sysPLLRef   = `SYSPLLSource`,

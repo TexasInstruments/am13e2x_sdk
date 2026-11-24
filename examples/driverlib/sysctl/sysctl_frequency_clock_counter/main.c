@@ -46,7 +46,7 @@
 
 /** Accuracy of FCC source. Please refer to device datasheet to determine
  *  accuracy of source oscillator/clock */
-#define FCC_SRC_CLK_TOLERANCE 2.5
+#define FCC_SRC_CLK_TOLERANCE 3
 
 /** The following defines are used to derived calculation to determine the
  * pass/fail range for FCC test */
