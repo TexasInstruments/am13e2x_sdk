@@ -212,6 +212,7 @@
 <li class="toctree-l3"><a class="reference internal" href="structDap__Link__TxInstanceType.html">Dap_Link_TxInstanceType</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDap__PipelineConfigType.html">Dap_PipelineConfigType</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDap__StreamingContextType.html">Dap_StreamingContextType</a></li>
+<li class="toctree-l3"><a class="reference internal" href="structDma__Sdl__ConfigType.html">Dma_Sdl_ConfigType</a></li>
 <li class="toctree-l3"><a class="reference internal" href="unionFASTRTS__TMU__FloatUInt32.html">FASTRTS_TMU_FloatUInt32</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structGpio__Sdl__LoopbackCfgType.html">Gpio_Sdl_LoopbackCfgType</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structHdc3020__Hal__DataType.html">Hdc3020_Hal_DataType</a></li>
@@ -321,10 +322,40 @@
 <td><p><strong><a class="reference internal" href="#variable-rxconfig"><span class="std std-ref">RxConfig</span></a></strong> <br>RX FIFO, buffer, filter, global filter, and callback configuration.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="group__MCAN__HAL__AM13E230X.html#typedef-mcan-hal-errorcallbacktype"><span class="std std-ref">Mcan_Hal_ErrorCallbackType</span></a></p></td>
-<td><p><strong><a class="reference internal" href="#variable-errorcb"><span class="std std-ref">ErrorCb</span></a></strong> <br>Error/status callback — called from <a class="reference internal" href="#"><span class="xref myst">Mcan_Hal_InterruptHandler()</span></a> when one or more error/status interrupt sources (MCAN_IR) are pending. Only called when non-NULL.</p></td>
+<td><p><strong><a class="reference internal" href="#variable-errorcb"><span class="std std-ref">ErrorCb</span></a></strong> <br>Error/status callback — called from <a class="reference internal" href="#"><span class="xref myst">Mcan_Hal_InterruptHandler_Line0()</span></a> when one or more error/status interrupt sources (MCAN_IR) are pending. Only called when non-NULL.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="group__MCAN__HAL__AM13E230X.html#enum-mcan-hal-processingmodetype"><span class="std std-ref">Mcan_Hal_ProcessingModeType</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-errorprocessingmode"><span class="std std-ref">ErrorProcessingMode</span></a></strong> <br>Error processing mode set during Mcan_Hal_Init.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#variable-errorintrmask"><span class="std std-ref">ErrorIntrMask</span></a></strong> <br>Error interrupt enable mask. OR [MCAN_HAL_INTR_SRC_ERR] macros to select which error/status interrupt sources are enabled. Use <a class="reference internal" href="#"><span class="xref myst">MCAN_HAL_INTR_SRC_ERR_DEFAULT</span></a> for the recommended set. Set to 0U to disable all error interrupts.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-timestampprescaler"><span class="std std-ref">TimestampPrescaler</span></a></strong> <br>Timestamp counter prescaler Timestamp increments every (TimestampPrescaler + 1) CAN bit periods. 0 (default) = increment every CAN bit period.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-boolean"><span class="std std-ref">boolean</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-timeoutenable"><span class="std std-ref">TimeoutEnable</span></a></strong> <br>Enable the MCAN timeout counter When TRUE, MCAN_IR.TOO fires when the counter reaches 0. FALSE (default): timeout counter disabled.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint16"><span class="std std-ref">uint16</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-timeoutpreload"><span class="std std-ref">TimeoutPreload</span></a></strong> <br>Timeout counter preload value Counter counts down from this value. Only used when TimeoutEnable=TRUE.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-boolean"><span class="std std-ref">boolean</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-emulationenable"><span class="std std-ref">EmulationEnable</span></a></strong> <br>Emulation/debug suspend mode (MCANSS_CTRL.DBGSUSP_FREE). FALSE (default): MCAN stops immediately when debugger asserts suspend (DBGSUSP_FREE=0). TRUE : When suspend is asserted, an internal clock-stop request is issued; MCAN finishes all pending TX frames, waits for bus idle, then sets MCAN_CCCR.INIT=1.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-boolean"><span class="std std-ref">boolean</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-edgefilteringenable"><span class="std std-ref">EdgeFilteringEnable</span></a></strong> <br>Edge Filtering during Bus Integration (MCAN_CCCR.EFBI). FALSE (default): Edge filtering disabled. TRUE : Two consecutive dominant time quanta required to detect an edge for hard synchronization.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-boolean"><span class="std std-ref">boolean</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-protocolexceptionhandlingdisable"><span class="std std-ref">ProtocolExceptionHandlingDisable</span></a></strong> <br>Protocol Exception Handling Disable (MCAN_CCCR.PXHD). FALSE (default): Protocol exception handling enabled — MCAN enters integrating state on protocol exception. TRUE : Protocol exception handling disabled — MCAN transmits an error frame on protocol exception.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-boolean"><span class="std std-ref">boolean</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-wakeuprequestenable"><span class="std std-ref">WakeupRequestEnable</span></a></strong> <br>Wakeup Request Enable (MCANSS_CTRL.WAKEUPREQEN). FALSE (default) : Wakeup request disabled. TRUE : MCAN generates a wakeup request when the RX pin is dominant (logical 0) during clock-stop mode.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-boolean"><span class="std std-ref">boolean</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-autowakeupenable"><span class="std std-ref">AutoWakeupEnable</span></a></strong> <br>Auto-Wakeup Enable (MCANSS_CTRL.AUTOWAKEUP). FALSE (default) : Auto-wakeup disabled. TRUE : After clock-stop removal, MCAN automatically clears MCAN_CCCR.INIT to resume operation. Requires WakeupRequestEnable=TRUE.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-watchdogcounterpreload"><span class="std std-ref">WatchdogCounterPreload</span></a></strong> <br>Message RAM Watchdog Counter preload value (MCAN_RWD.WDC, range 0x00-0xFF). The watchdog monitors the Message RAM READY signal. A value of 0 (default) disables the watchdog. When non-zero, the counter starts on each Message RAM access and fires MCAN_IR.WDI if the RAM does not respond before the counter reaches zero.</p></td>
 </tr>
 </tbody>
 </table>
@@ -371,7 +402,14 @@
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Mcan_Hal_ErrorCallbackType</span><span class="w"> </span><span class="n">ErrorCb</span><span class="p">;</span>
 </pre></div>
 </div>
-<p>Error/status callback — called from <a class="reference internal" href="#"><span class="xref myst">Mcan_Hal_InterruptHandler()</span></a> when one or more error/status interrupt sources (MCAN_IR) are pending. Only called when non-NULL.</p>
+<p>Error/status callback — called from <a class="reference internal" href="#"><span class="xref myst">Mcan_Hal_InterruptHandler_Line0()</span></a> when one or more error/status interrupt sources (MCAN_IR) are pending. Only called when non-NULL.</p>
+</section>
+<section id="variable-errorprocessingmode">
+<h3>variable ErrorProcessingMode<a class="headerlink" href="#variable-errorprocessingmode" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Mcan_Hal_ProcessingModeType</span><span class="w"> </span><span class="n">ErrorProcessingMode</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Error processing mode set during Mcan_Hal_Init.</p>
 </section>
 <section id="variable-errorintrmask">
 <h3>variable ErrorIntrMask<a class="headerlink" href="#variable-errorintrmask" title="Link to this heading"></a></h3>
@@ -379,6 +417,69 @@
 </pre></div>
 </div>
 <p>Error interrupt enable mask. OR [MCAN_HAL_INTR_SRC_ERR] macros to select which error/status interrupt sources are enabled. Use <a class="reference internal" href="#"><span class="xref myst">MCAN_HAL_INTR_SRC_ERR_DEFAULT</span></a> for the recommended set. Set to 0U to disable all error interrupts.</p>
+</section>
+<section id="variable-timestampprescaler">
+<h3>variable TimestampPrescaler<a class="headerlink" href="#variable-timestampprescaler" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">uint8</span><span class="w"> </span><span class="n">TimestampPrescaler</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Timestamp counter prescaler Timestamp increments every (TimestampPrescaler + 1) CAN bit periods. 0 (default) = increment every CAN bit period.</p>
+</section>
+<section id="variable-timeoutenable">
+<h3>variable TimeoutEnable<a class="headerlink" href="#variable-timeoutenable" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">boolean</span><span class="w"> </span><span class="n">TimeoutEnable</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Enable the MCAN timeout counter When TRUE, MCAN_IR.TOO fires when the counter reaches 0. FALSE (default): timeout counter disabled.</p>
+</section>
+<section id="variable-timeoutpreload">
+<h3>variable TimeoutPreload<a class="headerlink" href="#variable-timeoutpreload" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">uint16</span><span class="w"> </span><span class="n">TimeoutPreload</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Timeout counter preload value Counter counts down from this value. Only used when TimeoutEnable=TRUE.</p>
+</section>
+<section id="variable-emulationenable">
+<h3>variable EmulationEnable<a class="headerlink" href="#variable-emulationenable" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">boolean</span><span class="w"> </span><span class="n">EmulationEnable</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Emulation/debug suspend mode (MCANSS_CTRL.DBGSUSP_FREE). FALSE (default): MCAN stops immediately when debugger asserts suspend (DBGSUSP_FREE=0). TRUE : When suspend is asserted, an internal clock-stop request is issued; MCAN finishes all pending TX frames, waits for bus idle, then sets MCAN_CCCR.INIT=1.</p>
+</section>
+<section id="variable-edgefilteringenable">
+<h3>variable EdgeFilteringEnable<a class="headerlink" href="#variable-edgefilteringenable" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">boolean</span><span class="w"> </span><span class="n">EdgeFilteringEnable</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Edge Filtering during Bus Integration (MCAN_CCCR.EFBI). FALSE (default): Edge filtering disabled. TRUE : Two consecutive dominant time quanta required to detect an edge for hard synchronization.</p>
+</section>
+<section id="variable-protocolexceptionhandlingdisable">
+<h3>variable ProtocolExceptionHandlingDisable<a class="headerlink" href="#variable-protocolexceptionhandlingdisable" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">boolean</span><span class="w"> </span><span class="n">ProtocolExceptionHandlingDisable</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Protocol Exception Handling Disable (MCAN_CCCR.PXHD). FALSE (default): Protocol exception handling enabled — MCAN enters integrating state on protocol exception. TRUE : Protocol exception handling disabled — MCAN transmits an error frame on protocol exception.</p>
+</section>
+<section id="variable-wakeuprequestenable">
+<h3>variable WakeupRequestEnable<a class="headerlink" href="#variable-wakeuprequestenable" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">boolean</span><span class="w"> </span><span class="n">WakeupRequestEnable</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Wakeup Request Enable (MCANSS_CTRL.WAKEUPREQEN). FALSE (default) : Wakeup request disabled. TRUE : MCAN generates a wakeup request when the RX pin is dominant (logical 0) during clock-stop mode.</p>
+</section>
+<section id="variable-autowakeupenable">
+<h3>variable AutoWakeupEnable<a class="headerlink" href="#variable-autowakeupenable" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">boolean</span><span class="w"> </span><span class="n">AutoWakeupEnable</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Auto-Wakeup Enable (MCANSS_CTRL.AUTOWAKEUP). FALSE (default) : Auto-wakeup disabled. TRUE : After clock-stop removal, MCAN automatically clears MCAN_CCCR.INIT to resume operation. Requires WakeupRequestEnable=TRUE.</p>
+</section>
+<section id="variable-watchdogcounterpreload">
+<h3>variable WatchdogCounterPreload<a class="headerlink" href="#variable-watchdogcounterpreload" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">uint8</span><span class="w"> </span><span class="n">WatchdogCounterPreload</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Message RAM Watchdog Counter preload value (MCAN_RWD.WDC, range 0x00-0xFF). The watchdog monitors the Message RAM READY signal. A value of 0 (default) disables the watchdog. When non-zero, the counter starts on each Message RAM access and fires MCAN_IR.WDI if the RAM does not respond before the counter reaches zero.</p>
 </section>
 </section>
 </section>

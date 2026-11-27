@@ -212,6 +212,7 @@
 <li class="toctree-l3"><a class="reference internal" href="structDap__Link__TxInstanceType.html">Dap_Link_TxInstanceType</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDap__PipelineConfigType.html">Dap_PipelineConfigType</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDap__StreamingContextType.html">Dap_StreamingContextType</a></li>
+<li class="toctree-l3"><a class="reference internal" href="structDma__Sdl__ConfigType.html">Dma_Sdl_ConfigType</a></li>
 <li class="toctree-l3"><a class="reference internal" href="unionFASTRTS__TMU__FloatUInt32.html">FASTRTS_TMU_FloatUInt32</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structGpio__Sdl__LoopbackCfgType.html">Gpio_Sdl_LoopbackCfgType</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structHdc3020__Hal__DataType.html">Hdc3020_Hal_DataType</a></li>
@@ -313,7 +314,7 @@
 <td><p><strong><a class="reference internal" href="#variable-extfiltercount"><span class="std std-ref">ExtFilterCount</span></a></strong> <br>Number of Extended ID filters (0-64)</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
-<td><p><strong><a class="reference internal" href="#variable-rxfifo0size"><span class="std std-ref">RxFifo0Size</span></a></strong> <br>RX FIFO 0 size (0-64). Set to 0 to disable RX FIFO 0.</p></td>
+<td><p><strong><a class="reference internal" href="#variable-rxfifo0size"><span class="std std-ref">RxFifo0Size</span></a></strong> <br>RX FIFO 0 Size — count of message elements the FIFO can hold (0-64). Set to 0 to disable RX FIFO 0.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#variable-rxfifo0elemsize"><span class="std std-ref">RxFifo0ElemSize</span></a></strong> <br>RX FIFO 0 element data field size in bytes. For Classic CAN (MaxMsgFormat=CLASSIC): fixed at 8 bytes. For CAN FD (MaxMsgFormat=FD): choose 8, 12, 16, 20, 24, 32, 48, or 64.</p></td>
@@ -325,7 +326,7 @@
 <td><p><strong><a class="reference internal" href="#variable-rxfifo0watermark"><span class="std std-ref">RxFifo0Watermark</span></a></strong> <br>RX FIFO 0 watermark level (0=disabled)</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
-<td><p><strong><a class="reference internal" href="#variable-rxfifo1size"><span class="std std-ref">RxFifo1Size</span></a></strong> <br>RX FIFO 1 size (0-64). Set to 0 to disable RX FIFO 1.</p></td>
+<td><p><strong><a class="reference internal" href="#variable-rxfifo1size"><span class="std std-ref">RxFifo1Size</span></a></strong> <br>RX FIFO 1 Size — count of message elements the FIFO can hold (0-64). Set to 0 to disable RX FIFO 1.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#variable-rxfifo1elemsize"><span class="std std-ref">RxFifo1ElemSize</span></a></strong> <br>RX FIFO 1 element data field size in bytes. For Classic CAN (MaxMsgFormat=CLASSIC): fixed at 8 bytes. For CAN FD (MaxMsgFormat=FD): choose 8, 12, 16, 20, 24, 32, 48, or 64.</p></td>
@@ -361,9 +362,12 @@
 <td><p><strong><a class="reference internal" href="#variable-rxprocessingmode"><span class="std std-ref">RxProcessingMode</span></a></strong> <br>RX FIFO processing mode: polling or interrupt.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="group__MCAN__HAL__AM13E230X.html#typedef-mcan-hal-rxindicationcallbacktype"><span class="std std-ref">Mcan_Hal_RxIndicationCallbackType</span></a></p></td>
-<td><p><strong><a class="reference internal" href="#variable-rxindicationcb"><span class="std std-ref">RxIndicationCb</span></a></strong> <br>RX Indication callback — called from <a class="reference internal" href="#"><span class="xref myst">Mcan_Hal_InterruptHandler()</span></a> when a frame has been received.</p></td>
+<td><p><strong><a class="reference internal" href="#variable-rxindicationcb"><span class="std std-ref">RxIndicationCb</span></a></strong> <br>RX Indication callback — called from <a class="reference internal" href="#"><span class="xref myst">Mcan_Hal_InterruptHandler_Line0()</span></a> when a frame is received into RX FIFO 0, RX FIFO 1.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__MCAN__HAL__AM13E230X.html#typedef-mcan-hal-rxdedicatedbufcallbacktype"><span class="std std-ref">Mcan_Hal_RxDedicatedBufCallbackType</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-rxdedicatedbufcb"><span class="std std-ref">RxDedicatedBufCb</span></a></strong> <br>Dedicated RX buffer indication callback — called from <a class="reference internal" href="#"><span class="xref myst">Mcan_Hal_InterruptHandler_Line0()</span></a> when MCAN_IR.DRX fires. Passes the full MCAN_NDAT1 (ndatLow) and MCAN_NDAT2 (ndatHigh) bitmasks. Set to NULL_PTR to ignore dedicated RX buffer events.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#variable-rxintrmask"><span class="std std-ref">RxIntrMask</span></a></strong> <br>RX interrupt enable mask. OR [MCAN_HAL_INTR_SRC_RX] macros to select which RX interrupt sources are enabled. Use <a class="reference internal" href="#"><span class="xref myst">MCAN_HAL_INTR_SRC_RX_DEFAULT</span></a> for the recommended set. Set to 0U to disable all RX interrupts.</p></td>
 </tr>
 </tbody>
@@ -399,7 +403,7 @@
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">uint8</span><span class="w"> </span><span class="n">RxFifo0Size</span><span class="p">;</span>
 </pre></div>
 </div>
-<p>RX FIFO 0 size (0-64). Set to 0 to disable RX FIFO 0.</p>
+<p>RX FIFO 0 Size — count of message elements the FIFO can hold (0-64). Set to 0 to disable RX FIFO 0.</p>
 </section>
 <section id="variable-rxfifo0elemsize">
 <h3>variable RxFifo0ElemSize<a class="headerlink" href="#variable-rxfifo0elemsize" title="Link to this heading"></a></h3>
@@ -427,7 +431,7 @@
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">uint8</span><span class="w"> </span><span class="n">RxFifo1Size</span><span class="p">;</span>
 </pre></div>
 </div>
-<p>RX FIFO 1 size (0-64). Set to 0 to disable RX FIFO 1.</p>
+<p>RX FIFO 1 Size — count of message elements the FIFO can hold (0-64). Set to 0 to disable RX FIFO 1.</p>
 </section>
 <section id="variable-rxfifo1elemsize">
 <h3>variable RxFifo1ElemSize<a class="headerlink" href="#variable-rxfifo1elemsize" title="Link to this heading"></a></h3>
@@ -511,7 +515,14 @@
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Mcan_Hal_RxIndicationCallbackType</span><span class="w"> </span><span class="n">RxIndicationCb</span><span class="p">;</span>
 </pre></div>
 </div>
-<p>RX Indication callback — called from <a class="reference internal" href="#"><span class="xref myst">Mcan_Hal_InterruptHandler()</span></a> when a frame has been received.</p>
+<p>RX Indication callback — called from <a class="reference internal" href="#"><span class="xref myst">Mcan_Hal_InterruptHandler_Line0()</span></a> when a frame is received into RX FIFO 0, RX FIFO 1.</p>
+</section>
+<section id="variable-rxdedicatedbufcb">
+<h3>variable RxDedicatedBufCb<a class="headerlink" href="#variable-rxdedicatedbufcb" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Mcan_Hal_RxDedicatedBufCallbackType</span><span class="w"> </span><span class="n">RxDedicatedBufCb</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Dedicated RX buffer indication callback — called from <a class="reference internal" href="#"><span class="xref myst">Mcan_Hal_InterruptHandler_Line0()</span></a> when MCAN_IR.DRX fires. Passes the full MCAN_NDAT1 (ndatLow) and MCAN_NDAT2 (ndatHigh) bitmasks. Set to NULL_PTR to ignore dedicated RX buffer events.</p>
 </section>
 <section id="variable-rxintrmask">
 <h3>variable RxIntrMask<a class="headerlink" href="#variable-rxintrmask" title="Link to this heading"></a></h3>

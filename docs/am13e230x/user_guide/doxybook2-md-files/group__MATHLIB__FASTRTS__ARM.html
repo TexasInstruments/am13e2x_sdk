@@ -1,0 +1,485 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAST RTS ARM TMU API &mdash; AM13E230X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../_static/ti-logo.png"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="FAST RTS C29x TMU API" href="group__MATHLIB__FASTRTS__C29X.html" />
+    <link rel="prev" title="FAST RTS TMU API" href="group__MATHLIB__FASTRTS.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            AM13E230X SDK User Guide v26.02.00
+              <img src="../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../chapters/getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/security/security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../chapters/solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index_groups.html">API Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="group__AI.html">AI libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__ARCH.html">CPU Architecture API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__BOARD__COMPONENTS.html">Board Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__COMPILER.html">Compiler specific types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__DCL__API__MODULE.html">Digital Control Library (DCL)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__DL__AM13E230X.html">Driverlib (AM13E230X) APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__HAL__AM13E230X.html">HAL (AM13E230X) API</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="group__MATHLIB.html">MATHLIB API</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="group__MATHLIB__FASTRTS.html">FAST RTS TMU API</a><ul class="current">
+<li class="toctree-l4 current"><a class="current reference internal" href="#">FAST RTS ARM TMU API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group__MATHLIB__FASTRTS__C29X.html">FAST RTS C29x TMU API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group__MATHLIB__FASTRTS__C29X.html#id1"></a></li>
+<li class="toctree-l4"><a class="reference internal" href="group__MATHLIB__FASTRTS__C29X.html#id3"></a></li>
+<li class="toctree-l4"><a class="reference internal" href="group__MATHLIB__FASTRTS.html#defines">Defines</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group__MATHLIB__FASTRTS.html#detailed-description">Detailed Description</a></li>
+<li class="toctree-l4"><a class="reference internal" href="group__MATHLIB__FASTRTS.html#macros-documentation">Macros Documentation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="group__SDL__AM13E230X.html">SDL (AM13E230X) APIs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="group__UTILS.html">Utils API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index_classes.html">Structures</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">AM13E230X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index_groups.html">API Guide</a></li>
+          <li class="breadcrumb-item"><a href="group__MATHLIB.html">MATHLIB API</a></li>
+          <li class="breadcrumb-item"><a href="group__MATHLIB__FASTRTS.html">FAST RTS TMU API</a></li>
+      <li class="breadcrumb-item active">FAST RTS ARM TMU API</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="fast-rts-arm-tmu-api">
+<h1>FAST RTS ARM TMU API<a class="headerlink" href="#fast-rts-arm-tmu-api" title="Link to this heading"></a></h1>
+<p><strong>Module:</strong> <strong><a class="reference internal" href="group__MATHLIB.html"><span class="std std-doc">MATHLIB API</span></a></strong> <strong>/</strong> <strong><a class="reference internal" href="group__MATHLIB__FASTRTS.html"><span class="std std-doc">FAST RTS TMU API</span></a></strong></p>
+<p><a class="reference internal" href="#detailed-description"><span class="xref myst">More…</span></a></p>
+<section id="structures">
+<h2>Structures<a class="headerlink" href="#structures" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>union</p></td>
+<td><p><strong><a class="reference internal" href="unionFASTRTS__TMU__FloatUInt32.html"><span class="std std-doc">FASTRTS_TMU_FloatUInt32</span></a></strong> <br>Union type to use with TMU intrinsics. Not be used directly by end application.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>__STATIC_FORCEINLINE float</p></td>
+<td><p><strong><a class="reference internal" href="#function-sinf-tmu"><span class="std std-ref">sinf_tmu</span></a></strong>(float x)<br>sinf operation</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_FORCEINLINE float</p></td>
+<td><p><strong><a class="reference internal" href="#function-cosf-tmu"><span class="std std-ref">cosf_tmu</span></a></strong>(float x)<br>cosf operation</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_FORCEINLINE float</p></td>
+<td><p><strong><a class="reference internal" href="#function-atanf-tmu"><span class="std std-ref">atanf_tmu</span></a></strong>(float x)<br>atanf operation</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_FORCEINLINE float</p></td>
+<td><p><strong><a class="reference internal" href="#function-atan2f-tmu"><span class="std std-ref">atan2f_tmu</span></a></strong>(float y, float x)<br>atan2f operation using ATANPUF32 with manual quadrant handling</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_FORCEINLINE float</p></td>
+<td><p><strong><a class="reference internal" href="#function-acosf-tmu"><span class="std std-ref">acosf_tmu</span></a></strong>(float x)<br>acosf operation</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_FORCEINLINE float</p></td>
+<td><p><strong><a class="reference internal" href="#function-asinf-tmu"><span class="std std-ref">asinf_tmu</span></a></strong>(float x)<br>asinf operation</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_FORCEINLINE float</p></td>
+<td><p><strong><a class="reference internal" href="#function-expf-tmu"><span class="std std-ref">expf_tmu</span></a></strong>(float x)<br>expf operation</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_FORCEINLINE float</p></td>
+<td><p><strong><a class="reference internal" href="#function-logf-tmu"><span class="std std-ref">logf_tmu</span></a></strong>(float x)<br>logf operation</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_FORCEINLINE float</p></td>
+<td><p><strong><a class="reference internal" href="#function-sqrtf-tmu"><span class="std std-ref">sqrtf_tmu</span></a></strong>(float x)<br>sqrtf operation</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_FORCEINLINE float</p></td>
+<td><p><strong><a class="reference internal" href="#function-divf-tmu"><span class="std std-ref">divf_tmu</span></a></strong>(float y, float x)<br>divf operation (not a standard math.h function; TMU hardware divide)</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_FORCEINLINE uint32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-fastrts-tmu-clearflags"><span class="std std-ref">FASTRTS_TMU_clearFlags</span></a></strong>(uint32_t flags)<br>Clear LUF and LVF flags.</p></td>
+</tr>
+<tr class="row-odd"><td><p>__STATIC_FORCEINLINE uint32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-fastrts-tmu-setflags"><span class="std std-ref">FASTRTS_TMU_setFlags</span></a></strong>(uint32_t flags)<br>Sets LUF and LVF flags.</p></td>
+</tr>
+<tr class="row-even"><td><p>__STATIC_FORCEINLINE uint32_t</p></td>
+<td><p><strong><a class="reference internal" href="#function-fastrts-tmu-getflags"><span class="std std-ref">FASTRTS_TMU_getFlags</span></a></strong>(void )<br>Return current LUF and LVF flag value.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="defines">
+<h2>Defines<a class="headerlink" href="#defines" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-fastrts-tmu-flags-luf"><span class="std std-ref">FASTRTS_TMU_FLAGS_LUF</span></a></strong> <br>TMU LUF (Look-Up Underflow) flag bit.</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-fastrts-tmu-flags-lvf"><span class="std std-ref">FASTRTS_TMU_FLAGS_LVF</span></a></strong> <br>TMU LVF (Look-up oVerflow Flag) flag bit.</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-sinf"><span class="std std-ref">sinf</span></a></strong> <br>sinf - remapped RTS functions to TMU CDE intrinsics</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-cosf"><span class="std std-ref">cosf</span></a></strong> <br>cosf - remapped RTS functions to TMU CDE intrinsics</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-asinf"><span class="std std-ref">asinf</span></a></strong> <br>asinf - remapped RTS functions to TMU CDE intrinsics</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-acosf"><span class="std std-ref">acosf</span></a></strong> <br>acosf - remapped RTS functions to TMU CDE intrinsics</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-atanf"><span class="std std-ref">atanf</span></a></strong> <br>atanf - remapped RTS functions to TMU CDE intrinsics</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-atan2f"><span class="std std-ref">atan2f</span></a></strong> <br>atan2f - remapped RTS functions to TMU CDE intrinsics</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-expf"><span class="std std-ref">expf</span></a></strong> <br>expf - remapped RTS functions to TMU CDE intrinsics</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-logf"><span class="std std-ref">logf</span></a></strong> <br>logf - remapped RTS functions to TMU CDE intrinsics</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p><strong><a class="reference internal" href="#define-sqrtf"><span class="std std-ref">sqrtf</span></a></strong> <br>sqrtf - remapped RTS functions to TMU CDE intrinsics</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="detailed-description">
+<h2>Detailed Description<a class="headerlink" href="#detailed-description" title="Link to this heading"></a></h2>
+<p><strong>Note</strong>: TMU is only supported on some TI devices having ARM M33 which have TMU enabled via CDE extention</p>
+<p>ARM TMU CDE intrinsic redefinitions of standard math library (math.h) functions, include fastrts_tmu.h (top-level) rather than including this file directly.</p>
+</section>
+<section id="functions-documentation">
+<h2>Functions Documentation<a class="headerlink" href="#functions-documentation" title="Link to this heading"></a></h2>
+<section id="function-sinf-tmu">
+<h3>function sinf_tmu<a class="headerlink" href="#function-sinf-tmu" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_FORCEINLINE</span> <span class="nb">float</span> <span class="n">sinf_tmu</span><span class="p">(</span>
+    <span class="nb">float</span> <span class="n">x</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>sinf operation</p>
+</section>
+<section id="function-cosf-tmu">
+<h3>function cosf_tmu<a class="headerlink" href="#function-cosf-tmu" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_FORCEINLINE</span> <span class="nb">float</span> <span class="n">cosf_tmu</span><span class="p">(</span>
+    <span class="nb">float</span> <span class="n">x</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>cosf operation</p>
+</section>
+<section id="function-atanf-tmu">
+<h3>function atanf_tmu<a class="headerlink" href="#function-atanf-tmu" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_FORCEINLINE</span> <span class="nb">float</span> <span class="n">atanf_tmu</span><span class="p">(</span>
+    <span class="nb">float</span> <span class="n">x</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>atanf operation</p>
+</section>
+<section id="function-atan2f-tmu">
+<h3>function atan2f_tmu<a class="headerlink" href="#function-atan2f-tmu" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_FORCEINLINE</span> <span class="nb">float</span> <span class="n">atan2f_tmu</span><span class="p">(</span>
+    <span class="nb">float</span> <span class="n">y</span><span class="p">,</span>
+    <span class="nb">float</span> <span class="n">x</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>atan2f operation using ATANPUF32 with manual quadrant handling</p>
+<p>Uses TMU ATANPUF32 with manual quadrant correction.</p>
+</section>
+<section id="function-acosf-tmu">
+<h3>function acosf_tmu<a class="headerlink" href="#function-acosf-tmu" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_FORCEINLINE</span> <span class="nb">float</span> <span class="n">acosf_tmu</span><span class="p">(</span>
+    <span class="nb">float</span> <span class="n">x</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>acosf operation</p>
+</section>
+<section id="function-asinf-tmu">
+<h3>function asinf_tmu<a class="headerlink" href="#function-asinf-tmu" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_FORCEINLINE</span> <span class="nb">float</span> <span class="n">asinf_tmu</span><span class="p">(</span>
+    <span class="nb">float</span> <span class="n">x</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>asinf operation</p>
+</section>
+<section id="function-expf-tmu">
+<h3>function expf_tmu<a class="headerlink" href="#function-expf-tmu" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_FORCEINLINE</span> <span class="nb">float</span> <span class="n">expf_tmu</span><span class="p">(</span>
+    <span class="nb">float</span> <span class="n">x</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>expf operation</p>
+</section>
+<section id="function-logf-tmu">
+<h3>function logf_tmu<a class="headerlink" href="#function-logf-tmu" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_FORCEINLINE</span> <span class="nb">float</span> <span class="n">logf_tmu</span><span class="p">(</span>
+    <span class="nb">float</span> <span class="n">x</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>logf operation</p>
+</section>
+<section id="function-sqrtf-tmu">
+<h3>function sqrtf_tmu<a class="headerlink" href="#function-sqrtf-tmu" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_FORCEINLINE</span> <span class="nb">float</span> <span class="n">sqrtf_tmu</span><span class="p">(</span>
+    <span class="nb">float</span> <span class="n">x</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>sqrtf operation</p>
+</section>
+<section id="function-divf-tmu">
+<h3>function divf_tmu<a class="headerlink" href="#function-divf-tmu" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_FORCEINLINE</span> <span class="nb">float</span> <span class="n">divf_tmu</span><span class="p">(</span>
+    <span class="nb">float</span> <span class="n">y</span><span class="p">,</span>
+    <span class="nb">float</span> <span class="n">x</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>divf operation (not a standard math.h function; TMU hardware divide)</p>
+</section>
+<section id="function-fastrts-tmu-clearflags">
+<h3>function FASTRTS_TMU_clearFlags<a class="headerlink" href="#function-fastrts-tmu-clearflags" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_FORCEINLINE</span> <span class="n">uint32_t</span> <span class="n">FASTRTS_TMU_clearFlags</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">flags</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Clear LUF and LVF flags.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>flags</strong> Bit mask of <a class="reference internal" href="#define-fastrts-tmu-flags-luf"><span class="std std-ref">FASTRTS_TMU_FLAGS_LUF</span></a>, <a class="reference internal" href="#define-fastrts-tmu-flags-lvf"><span class="std std-ref">FASTRTS_TMU_FLAGS_LVF</span></a></p></li>
+</ul>
+<p><strong>Return</strong>: new flags value</p>
+</section>
+<section id="function-fastrts-tmu-setflags">
+<h3>function FASTRTS_TMU_setFlags<a class="headerlink" href="#function-fastrts-tmu-setflags" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_FORCEINLINE</span> <span class="n">uint32_t</span> <span class="n">FASTRTS_TMU_setFlags</span><span class="p">(</span>
+    <span class="n">uint32_t</span> <span class="n">flags</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Sets LUF and LVF flags.</p>
+<p><strong>Parameters</strong>:</p>
+<ul class="simple">
+<li><p><strong>flags</strong> Bit mask of <a class="reference internal" href="#define-fastrts-tmu-flags-luf"><span class="std std-ref">FASTRTS_TMU_FLAGS_LUF</span></a>, <a class="reference internal" href="#define-fastrts-tmu-flags-lvf"><span class="std std-ref">FASTRTS_TMU_FLAGS_LVF</span></a></p></li>
+</ul>
+<p><strong>Return</strong>: new flags value</p>
+</section>
+<section id="function-fastrts-tmu-getflags">
+<h3>function FASTRTS_TMU_getFlags<a class="headerlink" href="#function-fastrts-tmu-getflags" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">__STATIC_FORCEINLINE</span> <span class="n">uint32_t</span> <span class="n">FASTRTS_TMU_getFlags</span><span class="p">(</span>
+    <span class="n">void</span> 
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Return current LUF and LVF flag value.</p>
+</section>
+</section>
+<section id="macros-documentation">
+<h2>Macros Documentation<a class="headerlink" href="#macros-documentation" title="Link to this heading"></a></h2>
+<section id="define-fastrts-tmu-flags-luf">
+<h3>define FASTRTS_TMU_FLAGS_LUF<a class="headerlink" href="#define-fastrts-tmu-flags-luf" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define FASTRTS_TMU_FLAGS_LUF ((uint32_t)0x00000001U)</span>
+</pre></div>
+</div>
+<p>TMU LUF (Look-Up Underflow) flag bit.</p>
+</section>
+<section id="define-fastrts-tmu-flags-lvf">
+<h3>define FASTRTS_TMU_FLAGS_LVF<a class="headerlink" href="#define-fastrts-tmu-flags-lvf" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define FASTRTS_TMU_FLAGS_LVF ((uint32_t)0x00000002U)</span>
+</pre></div>
+</div>
+<p>TMU LVF (Look-up oVerflow Flag) flag bit.</p>
+</section>
+<section id="define-sinf">
+<h3>define sinf<a class="headerlink" href="#define-sinf" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define sinf sinf_tmu</span>
+</pre></div>
+</div>
+<p>sinf - remapped RTS functions to TMU CDE intrinsics</p>
+</section>
+<section id="define-cosf">
+<h3>define cosf<a class="headerlink" href="#define-cosf" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define cosf cosf_tmu</span>
+</pre></div>
+</div>
+<p>cosf - remapped RTS functions to TMU CDE intrinsics</p>
+</section>
+<section id="define-asinf">
+<h3>define asinf<a class="headerlink" href="#define-asinf" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define asinf asinf_tmu</span>
+</pre></div>
+</div>
+<p>asinf - remapped RTS functions to TMU CDE intrinsics</p>
+</section>
+<section id="define-acosf">
+<h3>define acosf<a class="headerlink" href="#define-acosf" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define acosf acosf_tmu</span>
+</pre></div>
+</div>
+<p>acosf - remapped RTS functions to TMU CDE intrinsics</p>
+</section>
+<section id="define-atanf">
+<h3>define atanf<a class="headerlink" href="#define-atanf" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define atanf atanf_tmu</span>
+</pre></div>
+</div>
+<p>atanf - remapped RTS functions to TMU CDE intrinsics</p>
+</section>
+<section id="define-atan2f">
+<h3>define atan2f<a class="headerlink" href="#define-atan2f" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define atan2f atan2f_tmu</span>
+</pre></div>
+</div>
+<p>atan2f - remapped RTS functions to TMU CDE intrinsics</p>
+</section>
+<section id="define-expf">
+<h3>define expf<a class="headerlink" href="#define-expf" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define expf expf_tmu</span>
+</pre></div>
+</div>
+<p>expf - remapped RTS functions to TMU CDE intrinsics</p>
+</section>
+<section id="define-logf">
+<h3>define logf<a class="headerlink" href="#define-logf" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define logf logf_tmu</span>
+</pre></div>
+</div>
+<p>logf - remapped RTS functions to TMU CDE intrinsics</p>
+</section>
+<section id="define-sqrtf">
+<h3>define sqrtf<a class="headerlink" href="#define-sqrtf" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define sqrtf sqrtf_tmu</span>
+</pre></div>
+</div>
+<p>sqrtf - remapped RTS functions to TMU CDE intrinsics</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="group__MATHLIB__FASTRTS.html" class="btn btn-neutral float-left" title="FAST RTS TMU API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="group__MATHLIB__FASTRTS__C29X.html" class="btn btn-neutral float-right" title="FAST RTS C29x TMU API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

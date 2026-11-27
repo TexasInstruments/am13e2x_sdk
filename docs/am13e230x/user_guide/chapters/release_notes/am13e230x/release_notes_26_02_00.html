@@ -444,8 +444,8 @@ monitor<span class="w"> </span>reset
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 15.0%" />
-<col style="width: 50.0%" />
 <col style="width: 35.0%" />
+<col style="width: 50.0%" />
 </colgroup>
 <thead>
 <tr class="row-odd"><th class="head"><p>Module</p></th>
@@ -469,21 +469,26 @@ aligns with 40ns as specified in Device Datasheet.</p></td>
 </tr>
 <tr class="row-even"><td><p>Flash</p></td>
 <td><p>Flash API reorganized to dedicated <code class="docutils literal notranslate"><span class="pre">flashapi</span></code> library</p></td>
-<td><p><strong>Major Change</strong> — High-level flash APIs moved to dedicated
-<code class="docutils literal notranslate"><span class="pre">flashapi</span></code> library. All API names, types, and macros renamed from
-<code class="docutils literal notranslate"><span class="pre">DL_FLASH_*</span></code> to <code class="docutils literal notranslate"><span class="pre">FLASHAPI_*</span></code>. Location: <code class="docutils literal notranslate"><span class="pre">source/driverlib/</span></code> →
-<code class="docutils literal notranslate"><span class="pre">source/libraries/flashapi/</span></code>. See [Flash Documentation]
-(…/…/driverlib/am13e2x/driverlib_flash.md). Key API changes:
-Include <code class="docutils literal notranslate"><span class="pre">dl_flash.h</span></code> → <code class="docutils literal notranslate"><span class="pre">flashapi.h</span></code>, Functions <code class="docutils literal notranslate"><span class="pre">DL_Flash_eraseBank()</span></code>
-→ <code class="docutils literal notranslate"><span class="pre">FLASHAPI_eraseBank()</span></code>, Types <code class="docutils literal notranslate"><span class="pre">DL_Flash_EraseProgramParams</span></code> →
-<code class="docutils literal notranslate"><span class="pre">FLASHAPI_EraseProgramParams</span></code>, Macros <code class="docutils literal notranslate"><span class="pre">DL_FLASH_SUCCESS</span></code> →
-<code class="docutils literal notranslate"><span class="pre">FLASHAPI_SUCCESS</span></code>. <strong>Breaking Change:</strong> All APIs require <code class="docutils literal notranslate"><span class="pre">paramsPtr</span></code>
-parameter of type <code class="docutils literal notranslate"><span class="pre">const</span> <span class="pre">FLASHAPI_EraseProgramParams</span> <span class="pre">*</span></code>.
-<strong>Migration:</strong> (1) Update include to <code class="docutils literal notranslate"><span class="pre">flashapi.h</span></code> (2) Declare
-<code class="docutils literal notranslate"><span class="pre">FLASHAPI_EraseProgramParams</span> <span class="pre">flashParams</span></code> (3) Initialize via
-<code class="docutils literal notranslate"><span class="pre">FLASHAPI_eraseProgramParamsSetDefault(&amp;flashParams)</span></code> (4) Call API
-with params pointer (5) Update error codes to <code class="docutils literal notranslate"><span class="pre">FLASHAPI_SUCCESS</span></code>.
-Low-level APIs (<code class="docutils literal notranslate"><span class="pre">dl_flashctl.h</span></code>, <code class="docutils literal notranslate"><span class="pre">dl_fri.h</span></code>) remain unchanged.</p></td>
+<td><p>All API names, types, and macros renamed from <code class="docutils literal notranslate"><span class="pre">DL_FLASH_*</span></code> to <code class="docutils literal notranslate"><span class="pre">FLASHAPI_*</span></code>.<br>
+Location: <code class="docutils literal notranslate"><span class="pre">source/driverlib/</span></code> → <code class="docutils literal notranslate"><span class="pre">source/libraries/flashapi/</span></code>.<br>
+See <a class="reference internal" href="../../driverlib/am13e2x/driverlib_flash.html"><span class="std std-doc">Flash Documentation</span></a> for details on migration.</p></td>
+</tr>
+<tr class="row-odd"><td><p>MCPWM</p></td>
+<td><p>MCPWM related enums and macros in ADC, DMA, ECAP, MCPWM, SYSCTL, XBAR drivers and sysconfig</p></td>
+<td><p>Enums and macros renamed from _PWMx to _MCPWMx.<br>
+Impacted enums/macros : <br></p>
+<ul class="simple">
+<li><p>DL_ADC_PPB_SYNC_INPUT <br></p></li>
+<li><p>DL_ADC_TRIGGER <br></p></li>
+<li><p>DL_DMA_TRIGGER_SOURCE <br></p></li>
+<li><p>DL_ECAP_SYNC_IN_PULSE_SRC <br></p></li>
+<li><p>DL_MCPWM_SYNC_IN_PULSE_SOURCE <br></p></li>
+<li><p>DL_SYSCTL_PERIPH_POWER <br></p></li>
+<li><p>DL_SYSCTL_PERIPH_RESET <br></p></li>
+<li><p>DL_XBAR_SyncOutSource <br></p></li>
+<li><p>DL_XBAR_ADCSOCOUT</p></li>
+</ul>
+</td>
 </tr>
 </tbody>
 </table>

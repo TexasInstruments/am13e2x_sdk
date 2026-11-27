@@ -212,6 +212,7 @@
 <li class="toctree-l3"><a class="reference internal" href="structDap__Link__TxInstanceType.html">Dap_Link_TxInstanceType</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDap__PipelineConfigType.html">Dap_PipelineConfigType</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDap__StreamingContextType.html">Dap_StreamingContextType</a></li>
+<li class="toctree-l3"><a class="reference internal" href="structDma__Sdl__ConfigType.html">Dma_Sdl_ConfigType</a></li>
 <li class="toctree-l3"><a class="reference internal" href="unionFASTRTS__TMU__FloatUInt32.html">FASTRTS_TMU_FloatUInt32</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structGpio__Sdl__LoopbackCfgType.html">Gpio_Sdl_LoopbackCfgType</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structHdc3020__Hal__DataType.html">Hdc3020_Hal_DataType</a></li>
@@ -312,28 +313,31 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#variable-txfifosize"><span class="std std-ref">TxFifoSize</span></a></strong> <br>TX FIFO/Queue size Total dedicated + FIFO/Queue must not exceed MCAN_HAL_TX_BUFFER_MAX (32).</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
-<td><p><strong><a class="reference internal" href="#variable-txbufelemsize"><span class="std std-ref">TxBufElemSize</span></a></strong> <br>TX Buffer element data field size in bytes For Classic CAN (MaxMsgFormat=CLASSIC): fixed at 8 bytes. For CAN FD (MaxMsgFormat=FD): choose 8, 12, 16, 20, 24, 32, 48, or 64.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-boolean"><span class="std std-ref">boolean</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-txqueuemode"><span class="std std-ref">TxQueueMode</span></a></strong> <br>TX FIFO/Queue operating mode FALSE (default): TX FIFO — messages transmitted in FIFO order. TRUE : TX Queue — hardware transmits highest-priority message first.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
-<td><p><strong><a class="reference internal" href="#variable-txeventfifosize"><span class="std std-ref">TxEventFifoSize</span></a></strong> <br>TX Event FIFO size. Set to 0 to disable TX Event FIFO.</p></td>
+<td><p><strong><a class="reference internal" href="#variable-txbufelemsize"><span class="std std-ref">TxBufElemSize</span></a></strong> <br>TX Buffer element data field size in bytes For Classic CAN (MaxMsgFormat=CLASSIC): fixed at 8 bytes. For CAN FD (MaxMsgFormat=FD): choose 8, 12, 16, 20, 24, 32, 48, or 64.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-txeventfifosize"><span class="std std-ref">TxEventFifoSize</span></a></strong> <br>TX Event FIFO size. Set to 0 to disable TX Event FIFO.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#variable-txeventfifowatermark"><span class="std std-ref">TxEventFifoWatermark</span></a></strong> <br>TX Event FIFO watermark level (0=disabled, MCAN_TXEFC.EFWM); MCAN_IR.TEFW fires when fill level reaches this value.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="group__MCAN__HAL__AM13E230X.html#enum-mcan-hal-processingmodetype"><span class="std std-ref">Mcan_Hal_ProcessingModeType</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="group__MCAN__HAL__AM13E230X.html#enum-mcan-hal-processingmodetype"><span class="std std-ref">Mcan_Hal_ProcessingModeType</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#variable-txprocessingmode"><span class="std std-ref">TxProcessingMode</span></a></strong> <br>TX processing mode: polling or interrupt. POLLING — use <a class="reference internal" href="#"><span class="xref myst">Mcan_Hal_CheckTxConfirmationPoll()</span></a> to detect TX completion. INTERRUPT — TX Event FIFO new entry fires the TxConfirmationCb callback.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="group__MCAN__HAL__AM13E230X.html#typedef-mcan-hal-txconfirmationcallbacktype"><span class="std std-ref">Mcan_Hal_TxConfirmationCallbackType</span></a></p></td>
-<td><p><strong><a class="reference internal" href="#variable-txconfirmationcb"><span class="std std-ref">TxConfirmationCb</span></a></strong> <br>TX Confirmation callback — called from <a class="reference internal" href="#"><span class="xref myst">Mcan_Hal_InterruptHandler()</span></a> when a frame has been successfully transmitted.</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__MCAN__HAL__AM13E230X.html#typedef-mcan-hal-txconfirmationcallbacktype"><span class="std std-ref">Mcan_Hal_TxConfirmationCallbackType</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-txconfirmationcb"><span class="std std-ref">TxConfirmationCb</span></a></strong> <br>TX Confirmation callback — called from <a class="reference internal" href="#"><span class="xref myst">Mcan_Hal_InterruptHandler_Line0()</span></a> when a frame has been successfully transmitted.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#variable-txintrmask"><span class="std std-ref">TxIntrMask</span></a></strong> <br>TX interrupt enable mask. OR [MCAN_HAL_INTR_SRC_TX] macros to select which TX interrupt sources are enabled. Use <a class="reference internal" href="#"><span class="xref myst">MCAN_HAL_INTR_SRC_TX_DEFAULT</span></a> for the recommended set. Set to 0U to disable all TX interrupts.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-boolean"><span class="std std-ref">boolean</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-boolean"><span class="std std-ref">boolean</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#variable-disableautoretransmission"><span class="std std-ref">DisableAutoRetransmission</span></a></strong> <br>Disable Automatic Retransmission (MCAN_CCCR.DAR). FALSE (default): automatic retransmission enabled. TRUE : automatic retransmission disabled.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-boolean"><span class="std std-ref">boolean</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-boolean"><span class="std std-ref">boolean</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#variable-enabletransmitpause"><span class="std std-ref">EnableTransmitPause</span></a></strong> <br>Enable Transmit Pause When TRUE, MCAN pauses 2 CAN bit times after each successful transmission.</p></td>
 </tr>
 </tbody>
@@ -362,6 +366,13 @@
 </pre></div>
 </div>
 <p>TX FIFO/Queue size Total dedicated + FIFO/Queue must not exceed MCAN_HAL_TX_BUFFER_MAX (32).</p>
+</section>
+<section id="variable-txqueuemode">
+<h3>variable TxQueueMode<a class="headerlink" href="#variable-txqueuemode" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">boolean</span><span class="w"> </span><span class="n">TxQueueMode</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>TX FIFO/Queue operating mode FALSE (default): TX FIFO — messages transmitted in FIFO order. TRUE : TX Queue — hardware transmits highest-priority message first.</p>
 </section>
 <section id="variable-txbufelemsize">
 <h3>variable TxBufElemSize<a class="headerlink" href="#variable-txbufelemsize" title="Link to this heading"></a></h3>
@@ -396,7 +407,7 @@
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Mcan_Hal_TxConfirmationCallbackType</span><span class="w"> </span><span class="n">TxConfirmationCb</span><span class="p">;</span>
 </pre></div>
 </div>
-<p>TX Confirmation callback — called from <a class="reference internal" href="#"><span class="xref myst">Mcan_Hal_InterruptHandler()</span></a> when a frame has been successfully transmitted.</p>
+<p>TX Confirmation callback — called from <a class="reference internal" href="#"><span class="xref myst">Mcan_Hal_InterruptHandler_Line0()</span></a> when a frame has been successfully transmitted.</p>
 </section>
 <section id="variable-txintrmask">
 <h3>variable TxIntrMask<a class="headerlink" href="#variable-txintrmask" title="Link to this heading"></a></h3>

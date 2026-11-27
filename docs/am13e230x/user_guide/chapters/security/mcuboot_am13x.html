@@ -1,0 +1,634 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MCUBoot Integration &mdash; AM13E230X SDK User Guide v26.02.00  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="shortcut icon" href="../../_static/ti-logo.png"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/dark_mode_js/default_dark.js?v=fd565c74"></script>
+      <script src="../../_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Performance Benchmarks" href="../benchmarks/benchmarks.html" />
+    <link rel="prev" title="CyberShield Toolkit (CST)" href="cybershield_toolkit_am13x.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            AM13E230X SDK User Guide v26.02.00
+              <img src="../../_static/ti-logo-small.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started/getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../release_notes/release_notes.html">Release Notes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../sbom/sbom.html">Software Bill of Materials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../kernel/kernel.html">Kernel</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="security.html">Security</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="security.html#overview">Overview</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="security_overview_am13x.html">Security Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="enabling_secure_boot_am13x.html">Enabling Secure Boot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cybershield_toolkit_am13x.html">CyberShield Toolkit (CST)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">MCUBoot Integration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#introduction">Introduction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what-mcuboot-does">What MCUBoot Does</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#components">Components</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#flash-layout">Flash Layout</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#how-the-examples-work-together">How the Examples Work Together</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#signing">Signing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#running-the-examples">Running the Examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#list-of-supported-devices">List of Supported Devices</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools_and_utilities/tools_and_utilities.html">Tools and Utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_guides/developer_guides.html">Developer Guides</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/examples.html">Examples</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../solutions/solutions.html">Solutions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../doxybook2-md-files/index_groups.html">API Guide</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">AM13E230X SDK User Guide v26.02.00</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="security.html">Security</a></li>
+      <li class="breadcrumb-item active">MCUBoot Integration</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="mcuboot-integration">
+<h1><a class="toc-backref" href="#id1" role="doc-backlink">MCUBoot Integration</a><a class="headerlink" href="#mcuboot-integration" title="Link to this heading"></a></h1>
+<nav class="contents" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#mcuboot-integration" id="id1">MCUBoot Integration</a></p>
+<ul>
+<li><p><a class="reference internal" href="#introduction" id="id2">Introduction</a></p></li>
+<li><p><a class="reference internal" href="#what-mcuboot-does" id="id3">What MCUBoot Does</a></p></li>
+<li><p><a class="reference internal" href="#components" id="id4">Components</a></p>
+<ul>
+<li><p><a class="reference internal" href="#device-port" id="id5">Device port</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#flash-layout" id="id6">Flash Layout</a></p></li>
+<li><p><a class="reference internal" href="#how-the-examples-work-together" id="id7">How the Examples Work Together</a></p>
+<ul>
+<li><p><a class="reference internal" href="#boot-manager" id="id8">Boot manager</a></p></li>
+<li><p><a class="reference internal" href="#firmware-update-application" id="id9">Firmware update application</a></p></li>
+<li><p><a class="reference internal" href="#end-to-end-sequence" id="id10">End-to-end sequence</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#signing" id="id11">Signing</a></p></li>
+<li><p><a class="reference internal" href="#running-the-examples" id="id12">Running the Examples</a></p>
+<ul>
+<li><p><a class="reference internal" href="#prerequisites" id="id13">Prerequisites</a></p></li>
+<li><p><a class="reference internal" href="#build" id="id14">Build</a></p></li>
+<li><p><a class="reference internal" href="#program-and-verify" id="id15">Program and verify</a></p></li>
+<li><p><a class="reference internal" href="#perform-an-update" id="id16">Perform an update</a></p></li>
+<li><p><a class="reference internal" href="#troubleshooting" id="id17">Troubleshooting</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#list-of-supported-devices" id="id18">List of Supported Devices</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="introduction">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Introduction</a><a class="headerlink" href="#introduction" title="Link to this heading"></a></h2>
+<p>This page describes how MCUBoot is integrated in the SDK for AM13E230X and AM13E232X: what it is, how the SDK
+port is structured, how the two MCUBoot examples cooperate, and how to bring them up on a board.</p>
+<p>For the signing flows, key provisioning and the update protocol, see:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="enabling_secure_boot_am13x.html"><span class="std std-doc">Enabling Secure Boot</span></a> — ROM vs. MCUBoot signing, CCS/CMake configuration, update protocol</p></li>
+<li><p><a class="reference internal" href="security_overview_am13x.html"><span class="std std-doc">Security Overview</span></a> — device lifecycle (HSFS/HSSE) and key provisioning</p></li>
+<li><p><a class="reference internal" href="cybershield_toolkit_am13x.html"><span class="std std-doc">CyberShield Toolkit (CST)</span></a> — the <code class="docutils literal notranslate"><span class="pre">ti_cst</span></code> signing tool</p></li>
+</ul>
+</section>
+<section id="what-mcuboot-does">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">What MCUBoot Does</a><a class="headerlink" href="#what-mcuboot-does" title="Link to this heading"></a></h2>
+<p>MCUBoot is a secure bootloader library. At reset it inspects the firmware image slots in flash. Each image
+carries a header (version, size) and a trailer of TLV (type-length-value) entries that holds the authentication
+tag. MCUBoot validates every candidate image, selects the newest valid one and hands control to it. An image that
+is corrupt, unsigned or signed with the wrong key is never executed, so a failed update cannot replace a working
+image.</p>
+<p>The SDK uses a customized MCUBoot with two differences from the upstream defaults:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>SDK configuration</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Image authentication</p></td>
+<td><p>AES-CMAC-128 (<code class="docutils literal notranslate"><span class="pre">MCUBOOT_CMAC_128</span></code>); the reference examples compile the key into the bootloader</p></td>
+</tr>
+<tr class="row-odd"><td><p>Update strategy</p></td>
+<td><p>Direct XIP (<code class="docutils literal notranslate"><span class="pre">MCUBOOT_DIRECT_XIP</span></code>); images run in place, no copy or swap of image data</p></td>
+</tr>
+</tbody>
+</table>
+<p>The key is compiled into the bootloader only to keep the examples self-contained. In a product, the key can be
+placed in data flash and protected with the GSC, so that it is not stored in the bootloader image itself.</p>
+<p>The image trailer holds a single CMAC TLV and no separate hash TLV. The AES-CMAC is computed over the image header
+and body, so it protects both integrity and authenticity and a plain hash would add nothing.</p>
+<p>The firmware is executed directly from flash, so an image can run only at the address it was linked for. The SDK
+therefore links every application for the primary slot address, and the entry point is always <code class="docutils literal notranslate"><span class="pre">0x00010100</span></code>
+(the vector table, placed after the image header at offset <code class="docutils literal notranslate"><span class="pre">0x100</span></code> in the slot). The image in the secondary
+slot is linked the same way, so on its own it is not executable at its physical location.</p>
+<p>To activate it, the bootloader does not copy the image into the primary slot. It asks the device to swap which
+physical flash bank is mapped at address <code class="docutils literal notranslate"><span class="pre">0x00000000</span></code>. The secondary slot then appears at the primary slot
+address, where the image was linked to run, and the boot manager jumps to the same entry point as before. This
+is a swap of the address mapping of the two banks and moves no image data.</p>
+</section>
+<section id="components">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Components</a><a class="headerlink" href="#components" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Location</p></th>
+<th class="head"><p>Role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MCUBoot core (<code class="docutils literal notranslate"><span class="pre">bootutil</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">source/security/mcuboot/bootutil/</span></code></p></td>
+<td><p>Image validation and slot selection</p></td>
+</tr>
+<tr class="row-odd"><td><p>Device port</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">source/security/mcuboot/&lt;device&gt;/</span></code></p></td>
+<td><p>Flash map, MCUBoot configuration, slot IDs</p></td>
+</tr>
+<tr class="row-even"><td><p>Boot manager example</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">examples/security/mcuboot_boot_manager/</span></code></p></td>
+<td><p>The bootloader application</p></td>
+</tr>
+<tr class="row-odd"><td><p>Firmware update example</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">examples/security/mcuboot_fw_update/</span></code></p></td>
+<td><p>Application that receives and stages updates</p></td>
+</tr>
+<tr class="row-even"><td><p>Host tool</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">examples/security/mcuboot_fw_update/mcuboot_fw_update_host.py</span></code></p></td>
+<td><p>Sends an image over UART</p></td>
+</tr>
+<tr class="row-odd"><td><p>Linker scripts</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ti_sdk_config/&lt;device&gt;/default/linker_m33_ti_arm_clang_signed_*.cmd</span></code></p></td>
+<td><p>Slot placement, <code class="docutils literal notranslate"><span class="pre">.header</span></code>, <code class="docutils literal notranslate"><span class="pre">.trailer</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Signing</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ti_sdk_sign_executable()</span></code> in <code class="docutils literal notranslate"><span class="pre">source/device/&lt;device&gt;/cmake/&lt;device&gt;_ti_sdk.cmake</span></code></p></td>
+<td><p>Post-build signing with <code class="docutils literal notranslate"><span class="pre">ti_cst</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<section id="device-port">
+<h3><a class="toc-backref" href="#id5" role="doc-backlink">Device port</a><a class="headerlink" href="#device-port" title="Link to this heading"></a></h3>
+<p>Each device port in <code class="docutils literal notranslate"><span class="pre">source/security/mcuboot/&lt;device&gt;/</span></code> contains:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Purpose</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcuboot_config/mcuboot_config.h</span></code></p></td>
+<td><p>Direct XIP, CMAC algorithm and key, image count, maximum sector count</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flash_map_backend/flash_map_backend.{h,c}</span></code></p></td>
+<td><p>Flash area table (bootloader, primary, secondary) and flash access functions</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sysflash/sysflash.h</span></code></p></td>
+<td><p>Flash area IDs and the image-to-slot mapping macros</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcuboot.cmake</span></code></p></td>
+<td><p>Adds the port include directories and sources to the <code class="docutils literal notranslate"><span class="pre">mcuboot</span></code> library</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">MCUBOOT_WATCHDOG_FEED()</span></code> in <code class="docutils literal notranslate"><span class="pre">mcuboot_config.h</span></code> is intentionally defined empty, so it does nothing. Upstream MCUBoot
+calls it inside long flash erase and copy loops so that a watchdog does not reset the device during an overwrite or
+swap. Direct XIP never runs those loops, and the boot manager does not enable a watchdog. If you use a watchdog in
+the boot manager, or move to a strategy that erases or copies flash, define the macro to service your watchdog.</p>
+<p>In Direct XIP mode MCUBoot only reads flash, so <code class="docutils literal notranslate"><span class="pre">flash_area_read()</span></code> is a direct memory copy and
+<code class="docutils literal notranslate"><span class="pre">flash_area_write()</span></code> and <code class="docutils literal notranslate"><span class="pre">flash_area_erase()</span></code> are intentionally empty. Writing the update image is done by the
+application, not by the bootloader.</p>
+<p>The library is enabled per device with <code class="docutils literal notranslate"><span class="pre">set(TI_SDK_INCLUDE_MCUBOOT</span> <span class="pre">ON)</span></code> in
+<code class="docutils literal notranslate"><span class="pre">source/device/&lt;device&gt;/cmake/&lt;device&gt;_ti_sdk.cmake</span></code>, and is selected by an example through the <code class="docutils literal notranslate"><span class="pre">mcuboot</span></code> entry
+in its <code class="docutils literal notranslate"><span class="pre">libraries</span></code> list.</p>
+</section>
+</section>
+<section id="flash-layout">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Flash Layout</a><a class="headerlink" href="#flash-layout" title="Link to this heading"></a></h2>
+<p>Both devices use the same slot layout (two 256 KB banks, 192 KB image slots):</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Region</p></th>
+<th class="head"><p>Address range</p></th>
+<th class="head"><p>Size</p></th>
+<th class="head"><p>Bank</p></th>
+<th class="head"><p>Defined in</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Bootloader</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x00000000</span></code> – <code class="docutils literal notranslate"><span class="pre">0x0000FFFF</span></code></p></td>
+<td><p>64 KB</p></td>
+<td><p>0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FLASH_AREA_BOOTLOADER_*</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Primary slot</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x00010000</span></code> – <code class="docutils literal notranslate"><span class="pre">0x0003FFFF</span></code></p></td>
+<td><p>192 KB</p></td>
+<td><p>0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FLASH_AREA_PRIMARY_SLOT_*</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Reserved</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x00040000</span></code> – <code class="docutils literal notranslate"><span class="pre">0x0004FFFF</span></code></p></td>
+<td><p>64 KB</p></td>
+<td><p>1</p></td>
+<td><p>linker script</p></td>
+</tr>
+<tr class="row-odd"><td><p>Secondary slot</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0x00050000</span></code> – <code class="docutils literal notranslate"><span class="pre">0x0007FFFF</span></code></p></td>
+<td><p>192 KB</p></td>
+<td><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FLASH_AREA_SECONDARY_SLOT_*</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>The address and size values in <code class="docutils literal notranslate"><span class="pre">flash_map_backend.h</span></code>, the memory regions in the signed linker scripts and the
+<code class="docutils literal notranslate"><span class="pre">--slot-size</span></code> passed to the signing tool must stay consistent. Changing the layout requires changing all
+three.</p>
+<p>The signed MCUBoot image starts with a 32-byte header at the beginning of the primary slot. The vector table
+sits at <code class="docutils literal notranslate"><span class="pre">0x00010100</span></code>, which is the address the boot manager programs into the vector table offset register.</p>
+</section>
+<section id="how-the-examples-work-together">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">How the Examples Work Together</a><a class="headerlink" href="#how-the-examples-work-together" title="Link to this heading"></a></h2>
+<section id="boot-manager">
+<h3><a class="toc-backref" href="#id8" role="doc-backlink">Boot manager</a><a class="headerlink" href="#boot-manager" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">mcuboot_boot_manager</span></code> is the bootloader. It runs from the bootloader region and is the only image the device
+ROM boots. On a device in HSSE state it must be signed with <strong>ROM signing</strong>; on HSFS it can be unsigned. See
+<a class="reference internal" href="security_overview_am13x.html"><span class="std std-doc">Security Overview</span></a>.</p>
+<p>On reset, <code class="docutils literal notranslate"><span class="pre">App_McubootBootManager_Execute()</span></code> selects an image and hands control to it:</p>
+<ol class="arabic simple">
+<li><p><strong>Check for re-entry.</strong> The boot manager must run only once per reset. If the system controller has already
+received INITDONE (<code class="docutils literal notranslate"><span class="pre">DL_SYSCTL_isINITDONEIssued()</span></code> returns true), the function asserts and does nothing else.</p></li>
+<li><p><strong>Select an image.</strong> <code class="docutils literal notranslate"><span class="pre">boot_go()</span></code> validates the primary and secondary slots and reports the winner in
+<code class="docutils literal notranslate"><span class="pre">boot_rsp</span></code>. If no valid image is found, <code class="docutils literal notranslate"><span class="pre">LOG_ASSERT</span></code> stops the boot.</p></li>
+<li><p><strong>Map the selected bank.</strong> If the winner is in the secondary slot, <code class="docutils literal notranslate"><span class="pre">DL_SYSCTL_swapFlashBank()</span></code> maps that bank
+at address <code class="docutils literal notranslate"><span class="pre">0x00000000</span></code>, so the image appears at the primary slot address. For a primary-slot winner nothing
+needs to be done.</p></li>
+<li><p><strong>Set the vector table.</strong> <code class="docutils literal notranslate"><span class="pre">DL_GSC_setVTOR_NS</span></code> points the vector table at the application entry address.</p></li>
+<li><p><strong>Complete boot.</strong> <code class="docutils literal notranslate"><span class="pre">DL_SYSCTL_issueINITDONE()</span></code> tells the system controller that boot is complete.</p></li>
+</ol>
+<p>Its SysConfig enables the NONMAIN options needed for this flow (<code class="docutils literal notranslate"><span class="pre">cscExists</span></code> and <code class="docutils literal notranslate"><span class="pre">flashBankSwap</span></code>), and on the
+LaunchPad it selects the external-crystal clock profile.</p>
+</section>
+<section id="firmware-update-application">
+<h3><a class="toc-backref" href="#id9" role="doc-backlink">Firmware update application</a><a class="headerlink" href="#firmware-update-application" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">mcuboot_fw_update</span></code> is an ordinary application signed with <strong>MCUBoot signing</strong>. It is linked for the primary
+slot and runs two activities concurrently so that the effect of an update on real-time behavior is visible:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Activity</p></th>
+<th class="head"><p>Priority</p></th>
+<th class="head"><p>Behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Timer ISR (every 50 µs)</p></td>
+<td><p>0 (highest)</p></td>
+<td><p>Toggles the heartbeat LED every 500 ms; drives the status LED from the update state</p></td>
+</tr>
+<tr class="row-odd"><td><p>UART ISR (UC4, 115200 8N1)</p></td>
+<td><p>1</p></td>
+<td><p>Receives 262-byte packets; the RX callback copies the packet and re-arms reception</p></td>
+</tr>
+</tbody>
+</table>
+<p>The main loop is non-blocking. When the RX callback flags a packet, the main loop passes it to
+<code class="docutils literal notranslate"><span class="pre">FwUpdate_ProcessPacket()</span></code> and sends a 5-byte ACK through an interrupt-driven transmit.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fw_update.c</span></code> implements the update state machine (Idle, Ready, Downloading, Complete, Error). Data is
+accumulated in RAM and written one flash sector at a time. The destination is fixed in <code class="docutils literal notranslate"><span class="pre">app_cfg.h</span></code> as
+<code class="docutils literal notranslate"><span class="pre">APP_FW_UPDATE_BANK_ADDRESS</span></code> (<code class="docutils literal notranslate"><span class="pre">0x00050000</span></code>, the secondary slot) and is not sent over the wire. The protocol and
+LED behavior are described in <a class="reference internal" href="enabling_secure_boot_am13x.html"><span class="std std-doc">Enabling Secure Boot</span></a>.</p>
+<p>The transfer checks only transport integrity (CRC16). Authentication is done later by the boot manager.</p>
+<section id="security-considerations">
+<h4>Security considerations<a class="headerlink" href="#security-considerations" title="Link to this heading"></a></h4>
+<p>The update application is deliberately not a trust boundary. It accepts data from an unauthenticated UART link and
+writes it to the secondary slot. All security decisions are made by the boot manager when it validates the image
+at the next reset:</p>
+<ul>
+<li><p><strong>Authentication.</strong> An image is accepted only if its AES-CMAC-128 tag, computed with the key in
+<code class="docutils literal notranslate"><span class="pre">mcuboot_config.h</span></code>, is valid. Anything received over UART, whether corrupted, unsigned or signed with another
+key, is rejected at boot and the current image keeps running. The CRC16 check is not a security mechanism.</p></li>
+<li><p><strong>Version check.</strong> The boot manager activates the secondary image only if its version is higher than the
+running one, which prevents an older (for example vulnerable) signed image from replacing a newer one.</p></li>
+<li><p><strong>No confidentiality.</strong> The image is sent in clear text. Do not place secrets in the firmware image.</p></li>
+<li><p><strong>Fault injection hardening (FIH).</strong> The SDK builds MCUBoot with <code class="docutils literal notranslate"><span class="pre">MCUBOOT_FIH_PROFILE_MEDIUM</span></code>, set in
+<code class="docutils literal notranslate"><span class="pre">source/security/mcuboot/am13e230x/mcuboot_config/mcuboot_config.h</span></code>. It protects the validation path in the
+boot manager (<code class="docutils literal notranslate"><span class="pre">bootutil_img_validate()</span></code> and the functions it calls) against voltage or clock glitches that try
+to skip a check or flip its result. The medium profile enables:</p>
+<ul class="simple">
+<li><p><strong>Double variables</strong> (<code class="docutils literal notranslate"><span class="pre">FIH_ENABLE_DOUBLE_VARS</span></code>): critical values, such as the validation result, are stored
+as <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">x</span> <span class="pre">^</span> <span class="pre">mask)</span></code>. Both halves are checked, so a single bit flip is detected.</p></li>
+<li><p><strong>Global fail</strong> (<code class="docutils literal notranslate"><span class="pre">FIH_ENABLE_GLOBAL_FAIL</span></code>): every failure loop branches to one hardened, non-inlined
+<code class="docutils literal notranslate"><span class="pre">fih_panic_loop()</span></code>, so a glitch cannot escape an individual loop.</p></li>
+<li><p><strong>Control flow integrity</strong> (<code class="docutils literal notranslate"><span class="pre">FIH_ENABLE_CFI</span></code>): a global counter is incremented before and decremented after
+each protected call (<code class="docutils literal notranslate"><span class="pre">FIH_CALL</span></code>). Skipping a call, such as the CMAC comparison, leaves the counter wrong and
+is detected.</p></li>
+</ul>
+<p>Random delays (<code class="docutils literal notranslate"><span class="pre">FIH_ENABLE_DELAY</span></code>, the <code class="docutils literal notranslate"><span class="pre">HIGH</span></code> profile) are not enabled, because they need an entropy source.
+FIH does not protect the update application, nor the ROM verification of the boot manager itself.</p>
+</li>
+<li><p><strong>Key handling.</strong> CMAC is a symmetric scheme, so anyone who can read the key can create images that the boot
+manager accepts. The key in <code class="docutils literal notranslate"><span class="pre">mcuboot_config.h</span></code> is a development key and is compiled into the bootloader for
+reference only. For a product, use a unique key, keep it out of source control, and store it in data flash
+protected through the GSC instead of in the bootloader image.</p></li>
+<li><p><strong>Update channel.</strong> The UART link has no authentication, so anyone with access to it can overwrite the secondary
+slot (a denial of service for updates, not for the running image). Disable or restrict the update path in
+production, and keep the application’s debug port locked according to the device lifecycle described in
+<a class="reference internal" href="security_overview_am13x.html"><span class="std std-doc">Security Overview</span></a>.</p></li>
+</ul>
+</section>
+</section>
+<section id="end-to-end-sequence">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink">End-to-end sequence</a><a class="headerlink" href="#end-to-end-sequence" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span> Reset
+   |
+ Device ROM ---- verifies boot manager (ROM signature, HSSE only)
+   |
+ Boot manager -- boot_go(): validate primary + secondary (AES-CMAC-128, version)
+   |                 |
+   |                 +-- selected image in secondary slot? --&gt; swap flash bank
+   |
+ Application ---- runs from 0x00010100; receives a new signed image over UART
+   |              and writes it to the secondary slot (0x00050000)
+   |
+ Reset ---------- boot manager runs again, picks the new image if valid and
+                  its version is higher; otherwise the current image keeps booting
+</pre></div>
+</div>
+<p>A completed transfer does not activate the image. Activation happens at the next reset, and only if the new
+image is authentic and has a higher version than the one currently running.</p>
+</section>
+</section>
+<section id="signing">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">Signing</a><a class="headerlink" href="#signing" title="Link to this heading"></a></h2>
+<p>The two examples use different signing types, handled by <code class="docutils literal notranslate"><span class="pre">ti_sdk_sign_executable()</span></code> after linking:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Image</p></th>
+<th class="head"><p>Target type</p></th>
+<th class="head"><p>Header / trailer</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Boot manager</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SIGNED_ROM</span></code></p></td>
+<td><p>128 B / 44 B</p></td>
+<td><p>Verified by device ROM</p></td>
+</tr>
+<tr class="row-odd"><td><p>Application</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SIGNED_MCUBOOT</span></code></p></td>
+<td><p>32 B / 24 B</p></td>
+<td><p>Verified by the boot manager</p></td>
+</tr>
+</tbody>
+</table>
+<p>The post-build step extracts a clean binary from the ELF, signs it, and writes the resulting header and trailer
+back into the <code class="docutils literal notranslate"><span class="pre">.header</span></code> and <code class="docutils literal notranslate"><span class="pre">.trailer</span></code> sections of the ELF. For MCUBoot signing it also produces the
+standalone signed binary (<code class="docutils literal notranslate"><span class="pre">&lt;target&gt;.bin</span></code>) that is sent to the device during an update.</p>
+<p>Signing parameters can be overridden at configure time:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>CMake variable</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_SDK_SIGN_KEY_INDEX</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>Key index used for signing</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_SDK_SIGN_MCUBOOT_IMG_VERSION</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>Image version; must be higher than the running image for an update to be activated</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TI_SDK_SIGN_SESSION</span></code></p></td>
+<td><p>empty</p></td>
+<td><p>CST session name; empty uses <code class="docutils literal notranslate"><span class="pre">--dev-session</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TI_SDK_SIGN_SESSION_PASSWORD</span></code></p></td>
+<td><p>empty</p></td>
+<td><p>Password for the session; required when a session is given</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">TI_SDK_SIGN_KEY_INDEX</span></code> selects one of the four AES-CMAC keys (1-4) held in the CST session used for signing. It
+is passed to <code class="docutils literal notranslate"><span class="pre">ti_cst</span></code> as <code class="docutils literal notranslate"><span class="pre">--key-index</span></code> and is not mapped to the KEYSTORECTL peripheral. The key index has a
+different counterpart for each signing type:</p>
+<ul class="simple">
+<li><p><strong>ROM signing</strong> (boot manager): the index refers to the key of the same number that was provisioned into OTP
+(see <a class="reference internal" href="security_overview_am13x.html"><span class="std std-doc">Security Overview</span></a>). Key 1 is the initial root of trust, and keys 2 to 4 are for key revision.</p></li>
+<li><p><strong>MCUBoot signing</strong> (application): the index must refer to the same key value as <code class="docutils literal notranslate"><span class="pre">MCUBOOT_CMAC_KEY</span></code> in
+<code class="docutils literal notranslate"><span class="pre">mcuboot_config.h</span></code>, because the boot manager verifies the image with that compiled-in key. If they differ, the
+image is rejected at boot.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">ti_cst</span></code> is not installed, the build completes but skips signing, and the resulting image will not boot.
+Install the CyberShield Toolkit first, see <a class="reference internal" href="cybershield_toolkit_am13x.html"><span class="std std-doc">CyberShield Toolkit (CST)</span></a>.</p>
+</div>
+<p>The CMAC key in <code class="docutils literal notranslate"><span class="pre">mcuboot_config.h</span></code> is a development key. Replace it, and sign with a matching key, before
+using these examples as the basis of a product, and consider moving it to GSC-protected data flash as described
+in the Security considerations section above.</p>
+</section>
+<section id="running-the-examples">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">Running the Examples</a><a class="headerlink" href="#running-the-examples" title="Link to this heading"></a></h2>
+<section id="prerequisites">
+<h3><a class="toc-backref" href="#id13" role="doc-backlink">Prerequisites</a><a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Board connected through the on-board debug probe, with a UART connection to the host for UC4</p></li>
+<li><p>CyberShield Toolkit (<code class="docutils literal notranslate"><span class="pre">ti_cst</span></code>) installed</p></li>
+<li><p>Python 3 with <code class="docutils literal notranslate"><span class="pre">pyserial</span></code> for the host tool</p></li>
+<li><p>On an HSSE device, keys provisioned as described in <a class="reference internal" href="security_overview_am13x.html"><span class="std std-doc">Security Overview</span></a></p></li>
+</ul>
+</section>
+<section id="build">
+<h3><a class="toc-backref" href="#id14" role="doc-backlink">Build</a><a class="headerlink" href="#build" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>all<span class="w"> </span><span class="nv">TI_SDK_DEVICE</span><span class="o">=</span>&lt;device&gt;
+</pre></div>
+</div>
+<p>The two images needed are:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Image</p></th>
+<th class="head"><p>CMake target (LaunchPad)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Boot manager</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ex_mcuboot_boot_manager_lp_signed_rom</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Application</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ex_mcuboot_fw_update_lp_signed_mcuboot</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="program-and-verify">
+<h3><a class="toc-backref" href="#id15" role="doc-backlink">Program and verify</a><a class="headerlink" href="#program-and-verify" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Program the boot manager at <code class="docutils literal notranslate"><span class="pre">0x00000000</span></code>.</p></li>
+<li><p>Program the signed application at <code class="docutils literal notranslate"><span class="pre">0x00010000</span></code>.</p></li>
+<li><p>Reset the board. A blinking heartbeat LED shows that the boot manager validated the application and handed
+over control.</p></li>
+</ol>
+</section>
+<section id="perform-an-update">
+<h3><a class="toc-backref" href="#id16" role="doc-backlink">Perform an update</a><a class="headerlink" href="#perform-an-update" title="Link to this heading"></a></h3>
+<ol class="arabic">
+<li><p>Rebuild the application with a higher version, for example
+<code class="docutils literal notranslate"><span class="pre">-DTI_SDK_SIGN_MCUBOOT_IMG_VERSION=2.0</span></code>, and keep the signed <code class="docutils literal notranslate"><span class="pre">.bin</span></code>.</p></li>
+<li><p>Send it to the running application:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>mcuboot_fw_update_host.py<span class="w"> </span>--file<span class="w"> </span>&lt;signed_app&gt;.bin<span class="w"> </span>--port<span class="w"> </span>&lt;serial<span class="w"> </span>port&gt;<span class="w"> </span>--baudrate<span class="w"> </span><span class="m">115200</span>
+</pre></div>
+</div>
+</li>
+<li><p>Wait for the status LED to turn solid, which means the transfer completed and the CRC check passed.</p></li>
+<li><p>Reset the board. The boot manager authenticates the secondary image, swaps the banks and boots it.</p></li>
+</ol>
+</section>
+<section id="troubleshooting">
+<h3><a class="toc-backref" href="#id17" role="doc-backlink">Troubleshooting</a><a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Likely cause</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>No LED activity after reset</p></td>
+<td><p>Application not signed (<code class="docutils literal notranslate"><span class="pre">ti_cst</span></code> missing at build time), signed with a key that does not match the one in <code class="docutils literal notranslate"><span class="pre">mcuboot_config.h</span></code>, or boot manager not signed for ROM on an HSSE device</p></td>
+</tr>
+<tr class="row-odd"><td><p>Status LED fast blink during transfer</p></td>
+<td><p>A packet failed its CRC or sequence check, or a flash write failed; send a new START packet to retry</p></td>
+</tr>
+<tr class="row-even"><td><p>Transfer completes but the old image keeps booting</p></td>
+<td><p>New image version is not higher than the running image, or the image is not authentic</p></td>
+</tr>
+<tr class="row-odd"><td><p>Boot manager assertion at reset</p></td>
+<td><p>Neither slot holds a valid image; reprogram a validly signed image</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="list-of-supported-devices">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">List of Supported Devices</a><a class="headerlink" href="#list-of-supported-devices" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Device</p></th>
+<th class="head"><p>Boards</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AM13E230X</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">am13e230x_lp</span></code> (LaunchPad), <code class="docutils literal notranslate"><span class="pre">am13e230x_som</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>AM13E232X</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">am13e232x_lp</span></code> (LaunchPad)</p></td>
+</tr>
+</tbody>
+</table>
+<p>Other devices are not supported yet. Adding one requires a device port in <code class="docutils literal notranslate"><span class="pre">source/security/mcuboot/&lt;device&gt;/</span></code> and
+<code class="docutils literal notranslate"><span class="pre">set(TI_SDK_INCLUDE_MCUBOOT</span> <span class="pre">ON)</span></code> in the device CMake file.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="cybershield_toolkit_am13x.html" class="btn btn-neutral float-left" title="CyberShield Toolkit (CST)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../benchmarks/benchmarks.html" class="btn btn-neutral float-right" title="Performance Benchmarks" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, TI.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

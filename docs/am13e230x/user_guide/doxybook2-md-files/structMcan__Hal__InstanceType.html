@@ -212,6 +212,7 @@
 <li class="toctree-l3"><a class="reference internal" href="structDap__Link__TxInstanceType.html">Dap_Link_TxInstanceType</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDap__PipelineConfigType.html">Dap_PipelineConfigType</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structDap__StreamingContextType.html">Dap_StreamingContextType</a></li>
+<li class="toctree-l3"><a class="reference internal" href="structDma__Sdl__ConfigType.html">Dma_Sdl_ConfigType</a></li>
 <li class="toctree-l3"><a class="reference internal" href="unionFASTRTS__TMU__FloatUInt32.html">FASTRTS_TMU_FloatUInt32</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structGpio__Sdl__LoopbackCfgType.html">Gpio_Sdl_LoopbackCfgType</a></li>
 <li class="toctree-l3"><a class="reference internal" href="structHdc3020__Hal__DataType.html">Hdc3020_Hal_DataType</a></li>
@@ -323,14 +324,41 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="group__MCAN__HAL__AM13E230X.html#enum-mcan-hal-processingmodetype"><span class="std std-ref">Mcan_Hal_ProcessingModeType</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#variable-rxprocessingmode"><span class="std std-ref">RxProcessingMode</span></a></strong> <br>RX FIFO processing mode; mirrors Mcan_Hal_InitParamsType::RxProcessingMode set during Mcan_Hal_Init.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="group__MCAN__HAL__AM13E230X.html#typedef-mcan-hal-rxindicationcallbacktype"><span class="std std-ref">Mcan_Hal_RxIndicationCallbackType</span></a></p></td>
-<td><p><strong><a class="reference internal" href="#variable-rxindicationcb"><span class="std std-ref">RxIndicationCb</span></a></strong> <br>RX Indication callback - called on successful message reception.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="group__MCAN__HAL__AM13E230X.html#enum-mcan-hal-processingmodetype"><span class="std std-ref">Mcan_Hal_ProcessingModeType</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-errorprocessingmode"><span class="std std-ref">ErrorProcessingMode</span></a></strong> <br>Error processing mode; mirrors <a class="reference internal" href="#"><span class="xref myst">Mcan_Hal_InitParamsType::ErrorProcessingMode</span></a> set during Mcan_Hal_Init.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__MCAN__HAL__AM13E230X.html#typedef-mcan-hal-rxindicationcallbacktype"><span class="std std-ref">Mcan_Hal_RxIndicationCallbackType</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-rxindicationcb"><span class="std std-ref">RxIndicationCb</span></a></strong> <br>RX Indication callback - called on FIFO 0/1 new message.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__MCAN__HAL__AM13E230X.html#typedef-mcan-hal-rxdedicatedbufcallbacktype"><span class="std std-ref">Mcan_Hal_RxDedicatedBufCallbackType</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-rxdedicatedbufcb"><span class="std std-ref">RxDedicatedBufCb</span></a></strong> <br>Dedicated RX buffer callback - called on MCAN_IR.DRX with NDAT1/NDAT2 bitmasks.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="group__MCAN__HAL__AM13E230X.html#typedef-mcan-hal-txconfirmationcallbacktype"><span class="std std-ref">Mcan_Hal_TxConfirmationCallbackType</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#variable-txconfirmationcb"><span class="std std-ref">TxConfirmationCb</span></a></strong> <br>TX Confirmation callback - called on successful message transmission.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="group__MCAN__HAL__AM13E230X.html#typedef-mcan-hal-errorcallbacktype"><span class="std std-ref">Mcan_Hal_ErrorCallbackType</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#variable-errorcb"><span class="std std-ref">ErrorCb</span></a></strong> <br>Error/status callback - called when error/status interrupt sources fire.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-txintrmask"><span class="std std-ref">TxIntrMask</span></a></strong> <br>TX interrupt enable mask (MCAN_IR bits)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-rxintrmask"><span class="std std-ref">RxIntrMask</span></a></strong> <br>RX interrupt enable mask (MCAN_IR bits)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint32"><span class="std std-ref">uint32</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-errorintrmask"><span class="std std-ref">ErrorIntrMask</span></a></strong> <br>Error interrupt enable mask (MCAN_IR bits)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-txbufnum"><span class="std std-ref">TxBufNum</span></a></strong> <br>Number of dedicated TX buffers allocated in message RAM (mirrors TxConfig.TxBufNum)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-txfifosize"><span class="std std-ref">TxFifoSize</span></a></strong> <br>TX FIFO/Queue size allocated in message RAM (mirrors TxConfig.TxFifoSize).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-stdfiltercount"><span class="std std-ref">StdFilterCount</span></a></strong> <br>Number of Standard ID filter slots allocated in message RAM (mirrors RxConfig.StdFilterCount)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-uint8"><span class="std std-ref">uint8</span></a></p></td>
+<td><p><strong><a class="reference internal" href="#variable-extfiltercount"><span class="std std-ref">ExtFilterCount</span></a></strong> <br>Number of Extended ID filter slots allocated in message RAM (mirrors RxConfig.ExtFilterCount)</p></td>
 </tr>
 </tbody>
 </table>
@@ -379,12 +407,26 @@
 </div>
 <p>RX FIFO processing mode; mirrors Mcan_Hal_InitParamsType::RxProcessingMode set during Mcan_Hal_Init.</p>
 </section>
+<section id="variable-errorprocessingmode">
+<h3>variable ErrorProcessingMode<a class="headerlink" href="#variable-errorprocessingmode" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Mcan_Hal_ProcessingModeType</span><span class="w"> </span><span class="n">ErrorProcessingMode</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Error processing mode; mirrors <a class="reference internal" href="#"><span class="xref myst">Mcan_Hal_InitParamsType::ErrorProcessingMode</span></a> set during Mcan_Hal_Init.</p>
+</section>
 <section id="variable-rxindicationcb">
 <h3>variable RxIndicationCb<a class="headerlink" href="#variable-rxindicationcb" title="Link to this heading"></a></h3>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Mcan_Hal_RxIndicationCallbackType</span><span class="w"> </span><span class="n">RxIndicationCb</span><span class="p">;</span>
 </pre></div>
 </div>
-<p>RX Indication callback - called on successful message reception.</p>
+<p>RX Indication callback - called on FIFO 0/1 new message.</p>
+</section>
+<section id="variable-rxdedicatedbufcb">
+<h3>variable RxDedicatedBufCb<a class="headerlink" href="#variable-rxdedicatedbufcb" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">Mcan_Hal_RxDedicatedBufCallbackType</span><span class="w"> </span><span class="n">RxDedicatedBufCb</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Dedicated RX buffer callback - called on MCAN_IR.DRX with NDAT1/NDAT2 bitmasks.</p>
 </section>
 <section id="variable-txconfirmationcb">
 <h3>variable TxConfirmationCb<a class="headerlink" href="#variable-txconfirmationcb" title="Link to this heading"></a></h3>
@@ -399,6 +441,55 @@
 </pre></div>
 </div>
 <p>Error/status callback - called when error/status interrupt sources fire.</p>
+</section>
+<section id="variable-txintrmask">
+<h3>variable TxIntrMask<a class="headerlink" href="#variable-txintrmask" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">uint32</span><span class="w"> </span><span class="n">TxIntrMask</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>TX interrupt enable mask (MCAN_IR bits)</p>
+</section>
+<section id="variable-rxintrmask">
+<h3>variable RxIntrMask<a class="headerlink" href="#variable-rxintrmask" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">uint32</span><span class="w"> </span><span class="n">RxIntrMask</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>RX interrupt enable mask (MCAN_IR bits)</p>
+</section>
+<section id="variable-errorintrmask">
+<h3>variable ErrorIntrMask<a class="headerlink" href="#variable-errorintrmask" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">uint32</span><span class="w"> </span><span class="n">ErrorIntrMask</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Error interrupt enable mask (MCAN_IR bits)</p>
+</section>
+<section id="variable-txbufnum">
+<h3>variable TxBufNum<a class="headerlink" href="#variable-txbufnum" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">uint8</span><span class="w"> </span><span class="n">TxBufNum</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Number of dedicated TX buffers allocated in message RAM (mirrors TxConfig.TxBufNum)</p>
+</section>
+<section id="variable-txfifosize">
+<h3>variable TxFifoSize<a class="headerlink" href="#variable-txfifosize" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">uint8</span><span class="w"> </span><span class="n">TxFifoSize</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>TX FIFO/Queue size allocated in message RAM (mirrors TxConfig.TxFifoSize).</p>
+</section>
+<section id="variable-stdfiltercount">
+<h3>variable StdFilterCount<a class="headerlink" href="#variable-stdfiltercount" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">uint8</span><span class="w"> </span><span class="n">StdFilterCount</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Number of Standard ID filter slots allocated in message RAM (mirrors RxConfig.StdFilterCount)</p>
+</section>
+<section id="variable-extfiltercount">
+<h3>variable ExtFilterCount<a class="headerlink" href="#variable-extfiltercount" title="Link to this heading"></a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">uint8</span><span class="w"> </span><span class="n">ExtFilterCount</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Number of Extended ID filter slots allocated in message RAM (mirrors RxConfig.ExtFilterCount)</p>
 </section>
 </section>
 </section>
