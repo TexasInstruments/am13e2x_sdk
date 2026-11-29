@@ -85,7 +85,7 @@ Validation:
 
       INTERRUPTS
         Instance         : APP_MCPWM_INT
-          Source         : MCPWM4
+          Source         : APP_MCPWM
           Handler        : APP_MCPWM_INT_Handler
 
         Instance         : APP_ECAP_TRIP_INPUT_CAPTURE_INT
@@ -105,16 +105,16 @@ Required connection for trip zone functionality
 
 - Connect: BoosterPack header pin 36 (TRIP_GEN) to pin 17 (TRIP_IN)
 
-Monitor 2 channels of MCPWM4 on scope/logic analyzer
+Monitor 2 channels of APP_MCPWM on scope/logic analyzer
 
-- Connect: BoosterPack header J4 pin 40 (MCPWM4_1A) to Scope/Logic analyzer
-- Connect: BoosterPack header J4 pin 39 (MCPWM4_1B) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 40 (APP_MCPWM_1A) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 39 (APP_MCPWM_1B) to Scope/Logic analyzer
 
 :::
 :::{group-tab} AM13E230X SOM
 
 - Connect: HSEC PIN 53 (PB2) to HSEC PIN 67 (PA24)
-- Connect: HSEC PIN 58 (PB3) (MCPWM4_1A) to Scope/Logic analyzer
-- Connect: HSEC PIN 12 (PA7) (MCPWM4_1B) to Scope/Logic analyzer
+- Connect: HSEC PIN 58 (PB3) (APP_MCPWM_1A) to Scope/Logic analyzer
+- Connect: HSEC PIN 12 (PA7) (APP_MCPWM_1B) to Scope/Logic analyzer
 :::
 ::::

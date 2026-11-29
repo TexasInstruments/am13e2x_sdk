@@ -61,7 +61,7 @@ Common_Sdl_StatusType App_Uart_Sdl_LoopbackTest()
     Common_Sdl_StatusType retVal;
 
     Uart_Sdl_LoopbackCfgType uartLoopbackCfg = {
-        .base = (DL_UNICOMM_Inst_Regs *)&UC1_Inst,
+        .base = UC1_INST_PTR,
     };
 
     retVal = Uart_Sdl_ExecuteLoopback(&uartLoopbackCfg);

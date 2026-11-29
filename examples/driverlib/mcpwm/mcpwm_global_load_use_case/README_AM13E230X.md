@@ -36,7 +36,7 @@ Validation:
   - MODE           : UpCount
   - PRD            : 8000 cycles
   - FREQUENCY      : 31.25KHz
-  - SyncIn Source  : MCPWM4
+  - SyncIn Source  : MCPWM_1
   - Emulation      : Free Run emulation mode
   - CMPA/B on 1A/B : 4000 (50% duty cycle)
   - Actions on 1A   : High on Counter matches CMPA. Low on Period hit
@@ -57,13 +57,13 @@ Validation:
   - FED            : 40 (160ns)
 
 - After Global Load Feature Implementation:
-  - MCPWM0 Config Updates:
+  - MCPWM_0 Config Updates:
   - CMPA on 1A : 6000 (25% duty cycle)
   - Actions on 1A   : High on Counter matches Period. Low on CMPA hit
   - Deadband       : Deadband Active High
   - RED            : 60 (240ns)
   - FED            : 60 (240ns)
-  - MCPWM1 Config Updates:
+  - MCPWM_1 Config Updates:
   - CMPA on 1A : 1000 (12% duty cycle)
   - CMPA on 2A : 2000 (25% duty cycle)
   - CMPA on 3A : 4000 (50% duty cycle)
@@ -79,25 +79,25 @@ Validation:
 
 Probe the following pins on boosterpack,
 
-- MCPWM0_1A - pin 31 PA11
-- MCPWM0_1B - pin 32 PA12
-- MCPWM4_1A - pin 35 PB3
-- MCPWM4_1B - pin 12 PA7
-- MCPWM4_2A - pin 10 PB1
-- MCPWM4_2B - pin 9  PA2
-- MCPWM4_3A - pin 33 PB2
-- MCPWM4_3B - pin 34 PA25
+- MCPWM_0_1A - pin 31 PA11
+- MCPWM_0_1B - pin 32 PA12
+- MCPWM_1_1A - pin 35 PB3
+- MCPWM_1_1B - pin 12 PA7
+- MCPWM_1_2A - pin 10 PB1
+- MCPWM_1_2B - pin 9  PA2
+- MCPWM_1_3A - pin 33 PB2
+- MCPWM_1_3B - pin 34 PA25
 
 :::
 :::{group-tab} AM13E230X SOM
 
-- Connect: HSEC PIN 80 (PA11) (MCPWM0_1A) to Scope/Logic analyzer
-- Connect: HSEC PIN 82 (PA12) (MCPWM0_1B) to Scope/Logic analyzer
-- Connect: HSEC PIN 58 (PB3)  (MCPWM4_1A) to Scope/Logic analyzer
-- Connect: HSEC PIN 12 (PA7)  (MCPWM4_1B) to Scope/Logic analyzer
-- Connect: HSEC PIN 30 (PA8)  (MCPWM4_2A) to Scope/Logic analyzer
-- Connect: HSEC PIN 34 (PA9)  (MCPWM4_2B) to Scope/Logic analyzer
-- Connect: HSEC PIN 53 (PB2)  (MCPWM4_3A) to Scope/Logic analyzer
-- Connect: HSEC PIN 71 (PA25) (MCPWM4_3B) to Scope/Logic analyzer
+- Connect: HSEC PIN 80 (PA11) (MCPWM_0_1A) to Scope/Logic analyzer
+- Connect: HSEC PIN 82 (PA12) (MCPWM_0_1B) to Scope/Logic analyzer
+- Connect: HSEC PIN 58 (PB3)  (MCPWM_1_1A) to Scope/Logic analyzer
+- Connect: HSEC PIN 12 (PA7)  (MCPWM_1_1B) to Scope/Logic analyzer
+- Connect: HSEC PIN 30 (PA8)  (MCPWM_1_2A) to Scope/Logic analyzer
+- Connect: HSEC PIN 34 (PA9)  (MCPWM_1_2B) to Scope/Logic analyzer
+- Connect: HSEC PIN 53 (PB2)  (MCPWM_1_3A) to Scope/Logic analyzer
+- Connect: HSEC PIN 71 (PA25) (MCPWM_1_3B) to Scope/Logic analyzer
 :::
 ::::

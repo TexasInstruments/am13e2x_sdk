@@ -28,7 +28,8 @@
 `(nameStr + "_BASE").padEnd(40, " ") + (inst.selectedInstance + "_BASE").padStart(40," ")`
 `(nameStr + "_PERIOD").padEnd(40, " ") + inst.timeBase.periodValue.toString().padStart(40," ")`
 `(nameStr + "_TBPHS").padEnd(40, " ") + inst.timeBase.phaseShiftValue.toString().padStart(40," ")`
-%       for(let i of Object.keys(inst.counterCompare).filter(x => !x.startsWith("$"))) {
+%       let compareRegNames = ["PWM1_CMPA", "PWM1_CMPB", "PWM2_CMPA", "PWM2_CMPB", "PWM3_CMPA", "PWM3_CMPB", "CMPC", "CMPD"];
+%       for(let i of compareRegNames) {
 `(nameStr + "_" + i).padEnd(40, " ") + inst.counterCompare[i].toString().padStart(40," ")`
 %       }
 %       for (let pin of inst.pinList) {

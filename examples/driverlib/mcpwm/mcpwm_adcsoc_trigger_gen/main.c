@@ -90,7 +90,7 @@ void App_Log_ExampleInfo()
     LOG("\r\n[ABOUT]:   Demonstrates periodic generation of ADCSOCA and ADCSOCB triggers from MCPWM to ADC");
     LOG("\r\n           ");
     LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    Monitor 1 channel of MCPWM4 on scope/logic analyzer");
+    LOG("\r\n    Monitor 1 channel of APP_MCPWM on scope/logic analyzer");
     LOG("\r\n=============================================");
     LOG("\r\n");
     LOG("\r\n--------------------------------------------");

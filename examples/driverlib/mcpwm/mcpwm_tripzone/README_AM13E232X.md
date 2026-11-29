@@ -85,7 +85,7 @@ Validation:
 
       INTERRUPTS
         Instance         : APP_MCPWM_INT
-          Source         : MCPWM4
+          Source         : APP_MCPWM
           Handler        : APP_MCPWM_INT_Handler
 
         Instance         : APP_ECAP_TRIP_INPUT_CAPTURE_INT
@@ -98,4 +98,20 @@ Validation:
 
 ## External connections
 
-FILL ME
+::::{tabs}
+:::{group-tab} AM13E232X LAUNCHPAD
+
+Required connection for trip zone functionality
+
+- Connect: BoosterPack header J4 pin 36 (TRIP_GEN) to J2 pin 17 (TRIP_IN)
+
+Monitor 2 channels of APP_MCPWM on scope/logic analyzer
+
+- Connect: BoosterPack header J1 pin 6 (APP_MCPWM_1A) to Scope/Logic analyzer
+- Connect: BoosterPack header J2 pin 19 (APP_MCPWM_1B) to Scope/Logic analyzer
+
+LED Details:
+PASS LED (LED8), FAIL LED (LED7)
+
+:::
+::::

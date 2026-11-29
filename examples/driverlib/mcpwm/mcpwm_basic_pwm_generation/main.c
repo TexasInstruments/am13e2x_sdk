@@ -90,7 +90,7 @@ void App_Log_ExampleInfo()
     LOG("\r\n[ABOUT]:   6 channel PWM generation and modulation");
     LOG("\r\n           ");
     LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    Monitor 6 channels of MCPWM4 on scope/logic analyzer");
+    LOG("\r\n    Monitor 6 channels of APP_MCPWM on scope/logic analyzer");
     LOG("\r\n=============================================");
     LOG("\r\n");
     LOG("\r\n--------------------------------------------");

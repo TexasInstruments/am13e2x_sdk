@@ -4,6 +4,7 @@
 
 # List the TI SDK configurations target names
 list(APPEND TI_SDK_CONFIG_LIST ti_sdk_cfg_default)
+list(APPEND TI_SDK_CONFIG_LIST ti_sdk_cfg_freertos_mpu)
 
 if(TI_SDK_CGT STREQUAL "ti_arm_clang")
     set(TI_SDK_INCLUDE_AI ON)

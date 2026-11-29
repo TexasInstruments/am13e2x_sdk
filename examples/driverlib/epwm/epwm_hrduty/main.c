@@ -266,8 +266,8 @@ int main()
 
     /* Enable internal loopback for verification
        Monitor the EPWM4 1B pin using GPIO. Enable IOMUX INENA in order to loopback EPWM signal to GPIO.*/
-    DL_GPIO_initPeripheralOutputFunction(IOMUX_PINCM_PB13, IOMUX_PB13_ETPWM4_1B);
-    DL_GPIO_setInputEnableBit(IOMUX_PINCM_PB13, DL_GPIO_INPUT_ENABLE);
+    DL_GPIO_initPeripheralOutputFunction(IOMUX_PINCM_PB12, IOMUX_PB12_ETPWM4_1B);
+    DL_GPIO_setInputEnableBit(IOMUX_PINCM_PB12, DL_GPIO_INPUT_ENABLE);
 
     /* UP COUNT MODE */
     DL_EPWM_setClockPrescaler((EPWM_Regs *)ETPWM4_BASE, DL_EPWM_CLOCK_DIVIDER_1, DL_EPWM_HS_CLOCK_DIVIDER_1);

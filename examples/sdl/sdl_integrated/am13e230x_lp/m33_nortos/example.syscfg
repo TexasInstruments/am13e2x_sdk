@@ -13,35 +13,12 @@
  * Import the modules used in this configuration.
  */
 const config = scripting.addModule("/drivers/config");
-const gpio   = scripting.addModule("/drivers/gpio");
-const gpio1  = gpio.addInstance();
-const uart   = scripting.addModule("/drivers/uart", {}, false);
-const uart1  = uart.addInstance();
+const sysctl = scripting.addModule("/drivers/sysctl");
 
 /**
  * Write custom configuration values to the imported modules.
  */
 
-gpio1.$name                         = "GPIO_GRP_0";
-gpio1.port                          = "PORTA";
-gpio1.associatedPins.create(2);
-gpio1.associatedPins[0].$name       = "PIN_0";
-gpio1.associatedPins[0].pin.$assign = "PA0";
-gpio1.associatedPins[1].$name       = "PIN_1";
-
-uart1.$name                    = "APP_UART_0";
-uart1.targetBaudRate           = 115200;
-uart1.enableFIFO               = true;
-uart1.rxFifoThreshold          = "DL_UART_RX_FIFO_LEVEL_NOT_EMPTY";
-uart1.txFifoThreshold          = "DL_UART_TX_FIFO_LEVEL_EMPTY";
-uart1.enableInternalLoopback   = true;
-uart1.peripheral.$assign       = "UC1";
-uart1.peripheral.rxPin.$assign = "PA3";
-uart1.peripheral.txPin.$assign = "PA2";
-uart1.txPinConfig.$name        = "drivers_gpio_v0_gpioPinConfig0";
-uart1.rxPinConfig.$name        = "drivers_gpio_v0_gpioPinConfig1";
-
-const sysctl = scripting.addModule("/drivers/sysctl", {}, false);
 
 /**
  * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future

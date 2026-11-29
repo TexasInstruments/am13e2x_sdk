@@ -197,6 +197,10 @@ include examples/hal/lin/hal_lin_loopback_interrupt/am13e230x_lp/m33_nortos/ti_a
 include examples/hal/lin/hal_lin_loopback_interrupt/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/hal/lin/hal_lin_loopback_polling/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/hal/lin/hal_lin_loopback_polling/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
+include examples/hal/mcan/hal_mcan_loopback_interrupt/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
+include examples/hal/mcan/hal_mcan_loopback_interrupt/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
+include examples/hal/mcan/hal_mcan_loopback_polling/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
+include examples/hal/mcan/hal_mcan_loopback_polling/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/hal/spi/hal_spi_dma_loopback/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/hal/spi/hal_spi_dma_loopback/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/hal/spi/hal_spi_loopback/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
@@ -209,6 +213,8 @@ include examples/hal/uart/hal_uart_loopback/am13e230x_lp/m33_nortos/ti_arm_clang
 include examples/hal/uart/hal_uart_loopback/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/hal/uart/hal_uart_modbus_rtu/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/hal/uart/hal_uart_modbus_rtu/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
+include examples/kernel/freertos/mpu_demo/am13e230x_lp/m33_freertos_mpu/ti_arm_clang/makefile_ccs_project.mk
+include examples/kernel/freertos/mpu_demo/am13e230x_som/m33_freertos_mpu/ti_arm_clang/makefile_ccs_project.mk
 include examples/kernel/freertos/task_switch/am13e230x_lp/m33_freertos/ti_arm_clang/makefile_ccs_project.mk
 include examples/kernel/freertos/task_switch/am13e230x_som/m33_freertos/ti_arm_clang/makefile_ccs_project.mk
 include examples/mathlib/fastrts/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk

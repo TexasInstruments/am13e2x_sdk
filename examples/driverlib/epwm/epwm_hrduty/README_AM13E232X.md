@@ -95,9 +95,16 @@ Test Cases:
 
 ## External connections
 
-### LAUNCHPAD
+::::{tabs}
+:::{group-tab} AM13E232X LAUNCHPAD
 
 Monitor EPWM4 channel 1A and 1B on scope/logic analyzer
 
-- Connect: EPWM4_1A (PA18) to Scope/Logic analyzer
-- Connect: EPWM4_1B (PB13) to Scope/Logic analyzer
+- Connect: BoosterPack header J1 pin 6 (EPWM4_1A) to Scope/Logic analyzer
+- Connect: BoosterPack header J1 pin 7 (EPWM4_1B) to Scope/Logic analyzer
+
+LED Details:
+PASS LED (LED8), FAIL LED (LED7)
+
+:::
+::::

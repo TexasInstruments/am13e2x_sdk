@@ -80,7 +80,7 @@ let i2cConfig = [
         name: "selectedInstance",
         displayName: "Selected Peripheral",
         default: "",
-        longDescription: `Refer to the PinMux section for peripheral selection. Chosen instance name is not indicative of active peripheral.`,
+        longDescription: `Refer to the PinMux section for peripheral selection.`,
         getValue: (inst) => {
             let solution = "";
             try{

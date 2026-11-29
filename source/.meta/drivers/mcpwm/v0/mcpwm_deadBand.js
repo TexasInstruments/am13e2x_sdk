@@ -40,135 +40,7 @@
 let Common = system.getScript("/common");
 let pwm_options = system.getScript(`/driverlib/device_driverlib_peripherals/${Common.getSocName()}/dl_mcpwm.js`);
 
-function onChangeDeadbandMode(inst, ui, mode)
-{
-    if (mode == "AH")
-    {
-        inst.inputRED = "DL_MCPWM_DB_INPUT_PWMA";
-        inst.inputFED = "DL_MCPWM_DB_INPUT_PWMA";
-
-        inst.polarityRED = "DL_MCPWM_DB_POLARITY_ACTIVE_HIGH";
-        inst.polarityFED = "DL_MCPWM_DB_POLARITY_ACTIVE_HIGH";
-
-        inst.enableRED = true;
-        inst.enableFED = true;
-
-        inst.outputSwapOutA = false;
-        inst.outputSwapOutB = false;
-    }
-    else if (mode == "AL")
-    {
-        inst.inputRED = "DL_MCPWM_DB_INPUT_PWMA";
-        inst.inputFED = "DL_MCPWM_DB_INPUT_PWMA";
-
-        inst.polarityRED = "DL_MCPWM_DB_POLARITY_ACTIVE_LOW";
-        inst.polarityFED = "DL_MCPWM_DB_POLARITY_ACTIVE_LOW";
-
-        inst.enableRED = true;
-        inst.enableFED = true;
-
-        inst.outputSwapOutA = false;
-        inst.outputSwapOutB = false;
-
-    }
-    else if (mode == "AHC")
-    {
-        inst.inputRED = "DL_MCPWM_DB_INPUT_PWMA";
-        inst.inputFED = "DL_MCPWM_DB_INPUT_PWMA";
-
-        inst.polarityRED = "DL_MCPWM_DB_POLARITY_ACTIVE_HIGH";
-        inst.polarityFED = "DL_MCPWM_DB_POLARITY_ACTIVE_LOW";
-
-        inst.enableRED = true;
-        inst.enableFED = true;
-
-        inst.outputSwapOutA = false;
-        inst.outputSwapOutB = false;
-    }
-    else if (mode == "ALC")
-    {
-        inst.inputRED = "DL_MCPWM_DB_INPUT_PWMA";
-        inst.inputFED = "DL_MCPWM_DB_INPUT_PWMA";
-
-        inst.polarityRED = "DL_MCPWM_DB_POLARITY_ACTIVE_LOW";
-        inst.polarityFED = "DL_MCPWM_DB_POLARITY_ACTIVE_HIGH";
-
-        inst.enableRED = true;
-        inst.enableFED = true;
-
-        inst.outputSwapOutA = false;
-        inst.outputSwapOutB = false;
-    }
-    else if (mode == "DUAL")
-    {
-        inst.inputRED = "DL_MCPWM_DB_INPUT_PWMB";
-        inst.inputFED = "DL_MCPWM_DB_INPUT_DB_RED";
-
-        inst.polarityRED = "DL_MCPWM_DB_POLARITY_ACTIVE_HIGH";
-        inst.polarityFED = "DL_MCPWM_DB_POLARITY_ACTIVE_HIGH";
-
-        inst.enableRED = false;
-        inst.enableFED = true;
-
-        inst.outputSwapOutA = false;
-        inst.outputSwapOutB = false;
-    }
-}
-
-
 let config = [
-    {
-        name        : "GROUP_DEADBAND_MODE",
-        displayName : "Common Dead-Band Modes",
-        description : 'Mode for the Dead-Band Submodule',
-        config      : [
-            {
-                name        : "AH",
-                displayName : "Active High",
-                description : '',
-                buttonText  : "Setup the Dead-Band Module",
-                onComplete  : (inst, ui, result) => {
-                    onChangeDeadbandMode(inst, ui, "AH")
-                },
-            },
-            {
-                name        : "AL",
-                displayName : "Active Low",
-                description : '',
-                buttonText  : "Setup the Dead-Band Module",
-                onComplete  : (inst, ui, result) => {
-                    onChangeDeadbandMode(inst, ui, "AL")
-                },
-            },
-            {
-                name        : "AHC",
-                displayName : "Active High Complementary",
-                description : '',
-                buttonText  : "Setup the Dead-Band Module",
-                onComplete  : (inst, ui, result) => {
-                    onChangeDeadbandMode(inst, ui, "AHC")
-                },
-            },
-            {
-                name        : "ALC",
-                displayName : "Active Low Complementary",
-                description : '',
-                buttonText  : "Setup the Dead-Band Module",
-                onComplete  : (inst, ui, result) => {
-                    onChangeDeadbandMode(inst, ui, "ALC")
-                },
-            },
-            {
-                name        : "DUAL",
-                displayName : "Dual Edge Delay Mode",
-                description : '',
-                buttonText  : "Setup the Dead-Band Module",
-                onComplete  : (inst, ui, result) => {
-                    onChangeDeadbandMode(inst, ui, "DUAL")
-                },
-            },
-        ],
-    },
     {
         name        : "GROUP_RED",
         displayName : "Rising Edge Delay (RED) Path",
@@ -186,12 +58,14 @@ let config = [
             },
             {
                 name        : "delayRED",
-                displayName : "Rising Edge Delay Value",
-                description : 'DBRED (Rising Edge Delay) delay value',
+                displayName : "Rising Edge Delay (ticks)",
+                description : 'DBRED (Rising Edge Delay) delay value in clock ticks.',
                 default     : 0,
-                range       : [0, 0x3FFF]
+                range       : [0, 0x3FFF],
             },
             {
+                /* getValue is the only callback allowed to read $ownedBy — onChange and
+                 * moduleInstances() both block system.modules access needed for tbClkFreq. */
                 name        : "delayREDTime",
                 displayName : "Rising Edge Delay Time",
                 default     : "",
@@ -227,10 +101,10 @@ let config = [
             },
             {
                 name        : "delayFED",
-                displayName : "Falling Edge Delay Value",
-                description : 'DBFED (Falling Edge Delay) delay value',
+                displayName : "Falling Edge Delay (ticks)",
+                description : 'DBFED (Falling Edge Delay) delay value in clock ticks.',
                 default     : 0,
-                range       : [0, 0x3FFF]
+                range       : [0, 0x3FFF],
             },
             {
                 name        : "delayFEDTime",

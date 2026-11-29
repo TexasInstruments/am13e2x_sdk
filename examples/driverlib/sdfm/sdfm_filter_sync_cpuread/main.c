@@ -50,7 +50,7 @@
 /* ========================================================================== */
 
 #define APP_SDFM_INST        (SDFM0)
-#define APP_SDFM_NUM_FILTERS (4U)
+#define APP_SDFM_NUM_FILTERS (2U)
 #define APP_SDFM_DATA_OSR    (128U)
 #define APP_SDFM_DATA_SHIFT  (7U)
 #define APP_MAX_SAMPLES      (16U)
@@ -92,23 +92,21 @@ void App_Log_ExampleInfo()
     LOG("\r\n=============================================");
     LOG("\r\n[EXAMPLE]: sdfm_filter_sync_cpuread");
     LOG("\r\n[TYPE]:    Peripheral_functionality");
-    LOG("\r\n[ABOUT]:   Configure all 4 SDFM data filters, read filter output from CPU in SDFM ISR");
+    LOG("\r\n[ABOUT]:   Configure SDFM data filters 1 and 4, read filter output from CPU in SDFM ISR");
     LOG("\r\n           ");
     LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    External Sigma-Delta modulator data bitstreams, modulator clock loopback from EPWM)");
+    LOG("\r\n    External Sigma-Delta modulator data bitstreams, modulator clock loopback from EPWM");
     LOG("\r\n=============================================");
     LOG("\r\n");
     LOG("\r\n--------------------------------------------");
     LOG("\r\n[SDFM] configurations");
     LOG("\r\n--------------------------------------------");
     LOG("\r\n    Instance             : APP_SDFM");
-    LOG("\r\n    Filters enabled      : 1, 2, 3, 4");
+    LOG("\r\n    Filters enabled      : 1, 4");
     LOG("\r\n    Filter 1 clock       : SD1_C1");
-    LOG("\r\n    Filter 2 clock       : SD1_C1; share filter 1's clock");
-    LOG("\r\n    Filter 3 clock       : SD1_C1; share filter 1's clock");
     LOG("\r\n    Filter 4 clock       : SD1_C1; share filter 1's clock");
     LOG("\r\n    Data filter          : Sinc3, OSR = 128, 16-bit output, shift = 7");
-    LOG("\r\n    Interrupts           : For all 4 filters ");
+    LOG("\r\n    Interrupts           : For filters 1 and 4");
     LOG("\r\n                         : Data filter acknowledge - enabled");
     LOG("\r\n                         : Modulator failure - enabled");
     LOG("\r\n");
@@ -150,12 +148,10 @@ void App_Log_Status(volatile App_StatusType *status)
     {
         for (uint32_t sample = 0U; sample < APP_MAX_SAMPLES; sample++)
         {
-            int16_t res0, res1, res2, res3;
+            int16_t res0, res1;
             res0 = status->filterResult[0U][sample];
             res1 = status->filterResult[1U][sample];
-            res2 = status->filterResult[2U][sample];
-            res3 = status->filterResult[3U][sample];
-            LOG("\r\n   Sample %2lu : F1=%6d  F2=%6d  F3=%6d  F4=%6d", sample, res0, res1, res2, res3);
+            LOG("\r\n   Sample %2lu : F1=%6d  F4=%6d", sample, res0, res1);
         }
     }
     else
@@ -233,20 +229,13 @@ static void App_configGpioPinmux(void)
      * period event; this drives SDFM0 C1's modulator clock input in place of an external clock source. */
     DL_GPIO_initPeripheralOutputFunction(IOMUX_PINCM_PA18, IOMUX_PA18_ETPWM4_1A);
 
-    /* SDFM0 C1 - PA9: shared modulator clock input for all 4 filter channels */
+    /* SDFM0 C1 - PA9: modulator clock input shared by filters 1 and 4 */
     DL_GPIO_initPeripheralInputFunction(IOMUX_PINCM_PA9, IOMUX_PA9_SD0_C1);
     DL_GPIO_setInputEnableBit(IOMUX_PINCM_PA9, DL_GPIO_INPUT_ENABLE);
 
-    /* SDFM0 D1-D4: one modulator data bitstream input per filter channel */
-    /* SDFM0 D1 - PA10 (filter 1) */
-    DL_GPIO_initPeripheralInputFunction(IOMUX_PINCM_PA10, IOMUX_PA10_SD0_D1);
-    DL_GPIO_setInputEnableBit(IOMUX_PINCM_PA10, DL_GPIO_INPUT_ENABLE);
-    /* SDFM0 D2 - PA5 (filter 2) */
-    DL_GPIO_initPeripheralInputFunction(IOMUX_PINCM_PA5, IOMUX_PA5_SD0_D2);
-    DL_GPIO_setInputEnableBit(IOMUX_PINCM_PA5, DL_GPIO_INPUT_ENABLE);
-    /* SDFM0 D3 - PA25 (filter 3) */
-    DL_GPIO_initPeripheralInputFunction(IOMUX_PINCM_PA25, IOMUX_PA25_SD0_D3);
-    DL_GPIO_setInputEnableBit(IOMUX_PINCM_PA25, DL_GPIO_INPUT_ENABLE);
+    /* SDFM0 D1 - PB27 (filter 1) */
+    DL_GPIO_initPeripheralInputFunction(IOMUX_PINCM_PB27, IOMUX_PB27_SD0_D1);
+    DL_GPIO_setInputEnableBit(IOMUX_PINCM_PB27, DL_GPIO_INPUT_ENABLE);
     /* SDFM0 D4 - PA8 (filter 4) */
     DL_GPIO_initPeripheralInputFunction(IOMUX_PINCM_PA8, IOMUX_PA8_SD0_D4);
     DL_GPIO_setInputEnableBit(IOMUX_PINCM_PA8, DL_GPIO_INPUT_ENABLE);
@@ -265,12 +254,11 @@ static void App_configEpwm(void)
     DL_MCPWM_enableTBCLK();
 }
 
-/* Configure all 4 SDFM data filters (clock source, comparator, data filter, interrupts) and synchronize
+/* Configure SDFM data filters 1 and 4 (clock source, comparator, data filter, interrupts) and synchronize
  * them via the main filter enable bit */
 static void App_configSdfm(void)
 {
-    DL_SDFM_FILTER_NUMBER filter[APP_SDFM_NUM_FILTERS] = {DL_SDFM_FILTER_1, DL_SDFM_FILTER_2, DL_SDFM_FILTER_3,
-                                                          DL_SDFM_FILTER_4};
+    DL_SDFM_FILTER_NUMBER filter[APP_SDFM_NUM_FILTERS] = {DL_SDFM_FILTER_1, DL_SDFM_FILTER_4};
 
     for (uint32_t i = 0U; i < APP_SDFM_NUM_FILTERS; i++)
     {
@@ -281,7 +269,7 @@ static void App_configSdfm(void)
         }
         else
         {
-            /* Filters 2-4 share filter 1's SD1 clock instead of using their own clock pins */
+            /* Filter 4 shares filter 1's SD1 clock instead of using its own clock pin */
             DL_SDFM_selectClockSource(APP_SDFM_INST, filter[i], DL_SDFM_SD1_CLK);
         }
 
@@ -314,8 +302,7 @@ static void App_configSdfm(void)
 
 void SDFM0_IRQHandler(void)
 {
-    DL_SDFM_FILTER_NUMBER filter[APP_SDFM_NUM_FILTERS] = {DL_SDFM_FILTER_1, DL_SDFM_FILTER_2, DL_SDFM_FILTER_3,
-                                                          DL_SDFM_FILTER_4};
+    DL_SDFM_FILTER_NUMBER filter[APP_SDFM_NUM_FILTERS] = {DL_SDFM_FILTER_1, DL_SDFM_FILTER_4};
 
     if (!App_Status.sampleCaptureComplete)
     {

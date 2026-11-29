@@ -111,7 +111,7 @@ void App_Log_ExampleInfo()
     LOG("\r\n--------------------------------------------");
     LOG("\r\n[GPIO] configurations");
     LOG("\r\n--------------------------------------------");
-    LOG("\r\n    PASS LED (PB0), FAIL LED (PA5).");
+    LOG("\r\n    PASS LED (PASS_LED), FAIL LED (FAIL_LED).");
     LOG("\r\n");
     LOG("\r\n--------------------------------------------");
     LOG("\r\n[VREF] configurations");

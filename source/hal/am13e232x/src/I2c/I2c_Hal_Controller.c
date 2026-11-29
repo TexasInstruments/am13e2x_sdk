@@ -379,7 +379,8 @@ static sint32 I2c_Hal_ControllerProcessRemainingBytes(I2c_Hal_ControllerInstance
     boolean               isReceiveMode;
     volatile boolean      isTransferInProgress;
 
-    unicomm = controllerInstancePtr->HwRegsPtr;
+    unicomm       = controllerInstancePtr->HwRegsPtr;
+    isReceiveMode = FALSE;
 
     // Check hardware status
 

@@ -36,7 +36,7 @@ Validation:
   - MODE           : UpCount
   - PRD            : 8000 cycles
   - FREQUENCY      : 31.25KHz
-  - SyncIn Source  : MCPWM4
+  - SyncIn Source  : MCPWM_1
   - Emulation      : Free Run emulation mode
   - CMPA/B on 1A/B : 4000 (50% duty cycle)
   - Actions on 1A   : High on Counter matches CMPA. Low on Period hit
@@ -57,13 +57,13 @@ Validation:
   - FED            : 40 (160ns)
 
 - After Global Load Feature Implementation:
-  - MCPWM0 Config Updates:
+  - MCPWM_0 Config Updates:
   - CMPA on 1A : 6000 (25% duty cycle)
   - Actions on 1A   : High on Counter matches Period. Low on CMPA hit
   - Deadband       : Deadband Active High
   - RED            : 60 (240ns)
   - FED            : 60 (240ns)
-  - MCPWM1 Config Updates:
+  - MCPWM_1 Config Updates:
   - CMPA on 1A : 1000 (12% duty cycle)
   - CMPA on 2A : 2000 (25% duty cycle)
   - CMPA on 3A : 4000 (50% duty cycle)
@@ -74,4 +74,19 @@ Validation:
 
 ## External connections
 
-FILL ME
+::::{tabs}
+:::{group-tab} AM13E232X LAUNCHPAD
+
+Probe the following pins on boosterpack,
+
+- Connect: BoosterPack header J1 pin 6 (MCPWM_0_1A) to Scope/Logic analyzer
+- Connect: BoosterPack header J2 pin 19 (MCPWM_0_1B) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 40 (MCPWM_1_1A) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 39 (MCPWM_1_1B) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 38 (MCPWM_1_2A) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 37 (MCPWM_1_2B) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 36 (MCPWM_1_3A) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 35 (MCPWM_1_3B) to Scope/Logic analyzer
+
+:::
+::::

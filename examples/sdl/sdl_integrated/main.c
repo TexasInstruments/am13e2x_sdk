@@ -68,14 +68,17 @@ int main()
     Device_Init();
     SYSCFG_DL_init();
 
+    retVal = App_Dma_Sdl_SoftwareTriggerChannel();
+    LOG_ASSERT(retVal == SDL_STATUS_PASS, "DMA software trigger channel test failed");
+
     retVal = App_Gpio_Sdl_LoopbackTest();
     LOG_ASSERT(retVal == SDL_STATUS_PASS, "GPIO internal loopback test failed");
 
     retVal = App_Uart_Sdl_LoopbackTest();
     LOG_ASSERT(retVal == SDL_STATUS_PASS, "UART internal loopback test failed");
 
-    retVal = App_Dma_Sdl_SoftwareTriggerChannel();
-    LOG_ASSERT(retVal == SDL_STATUS_PASS, "DMA software trigger channel test failed");
+    retVal = App_Spi_Sdl_LoopbackTest();
+    LOG_ASSERT(retVal == SDL_STATUS_PASS, "SPI internal loopback test failed");
 
     LOG("Example PASS \n");
 

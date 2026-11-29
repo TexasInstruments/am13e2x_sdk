@@ -45,6 +45,7 @@
 #include "dl_dma.h"
 #include "dl_fri.h"
 #include "dl_flashctl.h"
+#include "dl_gsc.h"
 
 /* ========================================================================== */
 /*                 Private Definitions and Macros                             */
@@ -88,6 +89,57 @@ int32_t Device_InitPrepareHw(void)
 
     /* Enable FPU and TMU */
     SCB->CPACR = 0x00300003;
+
+    /*
+     * Configure the GSC (Global Security Controller) so that FreeRTOS MPU
+     * unprivileged tasks can execute from flash and access their SRAM regions
+     * without triggering a Security NMI.
+     *
+     * The GSC operates independently from the ARMv8-M MPU and has three
+     * controllers, each with the same two-directional checks:
+     *   SPC (SRAM Protection Controller)       — all SRAM defaults to privileged-only
+     *   FPC (Flash Protection Controller)      — all Flash defaults to privileged-only
+     *   PPC (Peripheral Protection Controller) — all peripherals default to privileged-only
+     *
+     * Violations:
+     *   1. Non-privileged master → privileged region  : always Security NMI
+     *      Fix: mark all regions as non-privileged (PRIVATTRIB = 0)
+     *   2. Privileged master → non-privileged region  : configurable PRIVVIOL bit
+     *      Fix: clear PRIVVIOL so privileged handlers (PendSV/SVC) can access
+     *           user-task memory
+     *
+     * CRITICAL ORDER: clear both PRIVVIOL bits BEFORE marking regions as
+     * non-privileged.  If an interrupt fires after PRIVATTRIB is cleared but
+     * before PRIVVIOL is cleared, the privileged exception handler writing to
+     * now-non-privileged SRAM would immediately trigger a Security NMI.
+     *
+     * The ARMv8-M MPU already enforces the kernel/user boundary, so the GSC
+     * privilege-attribute layer is redundant in this FreeRTOS MPU configuration.
+     */
+
+    /* Step 1: allow privileged code to access non-privileged regions (clears PRIVVIOL) */
+    DL_GSC_allowPrivilegeAccessToNonPrivilegedSRAM(GSC);
+    DL_GSC_allowPrivilegeAccessToNonPrivilegeFlash(GSC);
+    DL_GSC_allowPrivilegeAccessToNonPrivilegePeripheral(GSC);
+
+    /* Step 2: mark all SRAM as non-privileged */
+    DL_GSC_setSRAMPrivilegeAttrib0(GSC, DL_GSC_SPC_PRIVATTRIB_ALL_NONPRIVILEGED);
+    DL_GSC_setSRAMPrivilegeAttrib1(GSC, DL_GSC_SPC_PRIVATTRIB_ALL_NONPRIVILEGED);
+
+    /* Step 3: mark all main flash sectors as non-privileged (both banks).
+     * sector0 = 0 clears all 32 bits of FPC_PRIVATTRIBA (sectors 0-31).
+     * sector1 = 0 clears bits [4:15] of FPC_PRIVATTRIBB (sectors 32-127). */
+    DL_GSC_configureMainFlashPrivilege(GSC, DL_GSC_MAIN_FLASH_BANK_0, 0x00000000U, 0x00000000U);
+    DL_GSC_configureMainFlashPrivilege(GSC, DL_GSC_MAIN_FLASH_BANK_1, 0x00000000U, 0x00000000U);
+
+    /* Step 4: mark peripherals used by FreeRTOS MPU user tasks as non-privileged.
+     * The ARMv8-M MPU enforces the per-task peripheral boundary; the GSC PPC
+     * defaults all peripherals to privileged-only at reset, which would block
+     * unprivileged task accesses even when the MPU grants them.  Mark only the
+     * peripherals explicitly granted to user tasks via MPU xRegions. */
+    DL_GSC_blockPrivilegeAccess(GSC, DL_GSC_PRIV_ACCESS_S1U4);  /* UC4 UART (user1 task) */
+    DL_GSC_blockPrivilegeAccess(GSC, DL_GSC_PRIV_ACCESS_GPIO0); /* GPIO0 / LP board LED  */
+    DL_GSC_blockPrivilegeAccess(GSC, DL_GSC_PRIV_ACCESS_GPIO3); /* GPIO3 / SOM board LED */
 
     return 0;
 }

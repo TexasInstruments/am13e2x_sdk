@@ -52,6 +52,7 @@ extern "C" {
 
 #include "Std_Types.h"
 #include "hw_mcan.h"
+#include "Mcan_Hal_Cfg.h"
 
 /* ========================================================================== */
 /*                 Public Definitions and Macros                              */
@@ -924,7 +925,7 @@ typedef struct
     uint16 Prescaler;
     /** \brief Nominal Time Segment Before Sample Point (NTSEG1: 1-255; hardware adds 1,
      *         sum of Prop_Seg + Phase_Seg1) */
-    uint8  TimeSegment1;
+    uint16 TimeSegment1;
     /** \brief Nominal Time Segment After Sample Point (NTSEG2: 1-127; hardware adds 1,
      *         Phase_Seg2) */
     uint8  TimeSegment2;

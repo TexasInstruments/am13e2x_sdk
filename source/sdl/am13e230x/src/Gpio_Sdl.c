@@ -66,18 +66,18 @@ Common_Sdl_StatusType Gpio_Sdl_ExecuteLoopback(const Gpio_Sdl_LoopbackCfgType *c
 {
     Common_Sdl_StatusType retVal = SDL_STATUS_FAIL;
 
-    if (cfgPtr != NULL_PTR)
+    if ((cfgPtr != NULL_PTR) && (cfgPtr->base != NULL_PTR))
     {
         uint32 lowRead    = 0U;
         uint32 highRead   = 0U;
         bool   gpioStatus = false;
         uint32 timeoutCount;
 
+        /* Disable interrupt before driving the pins */
+        DL_GPIO_disableInterrupt(cfgPtr->base, cfgPtr->pin);
+
         /* Configure pinmux for loopback check. */
         DL_GPIO_setPincmRegister(cfgPtr->pinCMIdx, IOMUX_SDL_DIGITAL_LOOPBACK_CONFIGURATION);
-
-        /* Enable Input block on selected GPIO pin. */
-        DL_GPIO_setInputEnableBit(cfgPtr->pinCMIdx, DL_GPIO_INPUT_ENABLE);
 
         /* Enable output on selected GPIO pin. */
         DL_GPIO_enableOutput(cfgPtr->base, cfgPtr->pin);
@@ -115,9 +115,6 @@ Common_Sdl_StatusType Gpio_Sdl_ExecuteLoopback(const Gpio_Sdl_LoopbackCfgType *c
          * for the selected GPIO pin.
          */
         DL_GPIO_clearInterruptStatus(cfgPtr->base, cfgPtr->pin);
-
-        /* Undo GPIO output enable state. */
-        DL_GPIO_disableOutput(cfgPtr->base, cfgPtr->pin);
 
         /* Evaluate loopback result. */
         gpioStatus = ((highRead == cfgPtr->pin) && (lowRead == 0U));

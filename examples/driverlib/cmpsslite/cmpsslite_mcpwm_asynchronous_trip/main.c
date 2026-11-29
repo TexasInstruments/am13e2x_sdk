@@ -102,7 +102,7 @@ void App_Log_ExampleInfo()
     LOG("\r\n[ABOUT]:   Demonstrates MCPWM trip zone triggered by CMPSSLITE comparator");
     LOG("\r\n           ");
     LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    Monitor 2 channels of MCPWM4 on scope/logic analyzer");
+    LOG("\r\n    Monitor 2 channels of APP_MCPWM on scope/logic analyzer");
     LOG("\r\n=============================================");
     LOG("\r\n");
     LOG("\r\n--------------------------------------------");
@@ -179,7 +179,7 @@ void App_Log_ExampleInfo()
     LOG("\r\n");
     LOG("\r\n INTERRUPTS");
     LOG("\r\n   Instance         : APP_MCPWM_INT");
-    LOG("\r\n     Source         : MCPWM4");
+    LOG("\r\n     Source         : APP_MCPWM");
     LOG("\r\n     Handler        : APP_MCPWM_INT_Handler");
     LOG("\r\n");
     LOG("\r\n   Instance         : APP_ECAP_TRIP_INPUT_CAPTURE_INT");

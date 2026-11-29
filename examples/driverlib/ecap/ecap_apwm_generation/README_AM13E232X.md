@@ -48,4 +48,13 @@ Validation: Measured values are compared against expected values with a ±5% tol
 
 ## External connections
 
-FILL ME
+::::{tabs}
+:::{group-tab} AM13E232X LAUNCHPAD
+
+No external connections required
+
+LED Details:
+PASS LED (LED8), FAIL LED (LED7)
+
+:::
+::::

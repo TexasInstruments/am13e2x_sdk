@@ -47,9 +47,10 @@ let config = [
     {
         name            : "oneShotSource",
         displayName     : "One Shot Source",
+        longDescription : "When a Quick PWM Trip preset is active on the parent MCPWM instance, this field is automatically driven by the GPIO/CMPSS Trip OST Signal selections and updates reactively when those fields change.",
         default         : [],
         minSelections   : 0,
-        options         : oneShotSources
+        options         : oneShotSources,
     },
     {
         name            : "CBCSource",

@@ -79,6 +79,8 @@ int main()
     retVal = App_Sysctl_StaticRegisterCheck();
     LOG_ASSERT(retVal == SDL_STATUS_PASS, "SYSCTL static register check failed");
 
+    LOG("Example PASS \n");
+
     return 0;
 }
 

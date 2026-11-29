@@ -2,7 +2,7 @@
 
 ## Brief
 
-Configure all 4 SDFM data filters, read filter output from CPU in SDFM ISR
+Configure SDFM data filters 1 and 4, read filter output from CPU in SDFM ISR
 
 ## Details
 
@@ -18,10 +18,10 @@ clock input pin
 
 Test Cases:
 
-- Configures and enables all SDFM data filters, then synchronizes
+- Configures and enables SDFM data filters 1 and 4, then synchronizes
 them via the main filter enable bit
 - Enables modulator failure and data filter acknowledge
-interrupts on all filters
+interrupts on filters 1 and 4
 - Waits for the SDFM ISR to capture a fixed number of filter
 samples, with a timeout to prevent indefinite blocking
 - Reads filter results from the CPU inside the SDFM interrupt
@@ -37,13 +37,11 @@ completed before the timeout
 
     SDFM
         Instance             : APP_SDFM
-         Filters enabled      : 1, 2, 3, 4
+         Filters enabled      : 1, 4
          Filter 1 clock       : SD1_C1
-         Filter 2 clock       : SD1_C1; share filter 1's clock
-         Filter 3 clock       : SD1_C1; share filter 1's clock
          Filter 4 clock       : SD1_C1; share filter 1's clock
          Data filter          : Sinc3, OSR = 128, 16-bit output, shift = 7
-         Interrupts           : For all 4 filters
+         Interrupts           : For filters 1 and 4
                               : Data filter acknowledge - enabled
                               : Modulator failure - enabled
     EPWM
@@ -59,12 +57,17 @@ completed before the timeout
 
 ## External connections
 
-### LAUNCHPAD
+::::{tabs}
+:::{group-tab} AM13E232X LAUNCHPAD
 
-External Sigma-Delta modulator data bitstreams, modulator clock loopback from EPWM)
+External Sigma-Delta modulator data bitstreams, modulator clock loopback from EPWM
 
-- Connect: PA18 (EPWM4_1A) to PA9 (SDFM0 C1)
-- Connect: PA10 (SDFM0 D1) to External Sigma-Delta modulator 1 data bitstream
-- Connect: PA5 (SDFM0 D2) to External Sigma-Delta modulator 2 data bitstream
-- Connect: PA25 (SDFM0 D3) to External Sigma-Delta modulator 3 data bitstream
-- Connect: PA8 (SDFM0 D4) to External Sigma-Delta modulator 4 data bitstream
+- Connect: BoosterPack header J1 pin 6 (EPWM4_1A) to BoosterPack header J1 pin 3 (SDFM0 C1)
+- Connect: BoosterPack header J3 pin 27 (SDFM0 D1) to External Sigma-Delta modulator 1 data bitstream
+- Connect: BoosterPack header J1 pin 4 (SDFM0 D4) to External Sigma-Delta modulator 4 data bitstream
+
+LED Details:
+PASS LED (LED8), FAIL LED (LED7)
+
+:::
+::::

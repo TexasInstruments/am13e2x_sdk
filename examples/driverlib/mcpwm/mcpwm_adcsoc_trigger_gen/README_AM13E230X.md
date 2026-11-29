@@ -90,13 +90,13 @@ Validation:
 ::::{tabs}
 :::{group-tab} AM13E230X LAUNCHPAD
 
-Monitor 1 channel of MCPWM4 on scope/logic analyzer
+Monitor 1 channel of APP_MCPWM on scope/logic analyzer
 
-- Connect: BoosterPack header J4 pin 40 (MCPWM4_1A) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 40 (APP_MCPWM_1A) to Scope/Logic analyzer
 
 :::
 :::{group-tab} AM13E230X SOM
 
-- Connect: HSEC PIN 58 (PB3) (MCPWM4_1A) to Scope/Logic analyzer
+- Connect: HSEC PIN 58 (PB3) (APP_MCPWM_1A) to Scope/Logic analyzer
 :::
 ::::

@@ -80,7 +80,7 @@ void App_Log_ExampleInfo()
     LOG("\r\n    MODE           : UpCount");
     LOG("\r\n    PRD            : 8000 cycles");
     LOG("\r\n    FREQUENCY      : 31.25KHz");
-    LOG("\r\n    SyncIn Source  : MCPWM4");
+    LOG("\r\n    SyncIn Source  : MCPWM_1");
     LOG("\r\n    Emulation      : Free Run emulation mode");
     LOG("\r\n    CMPA/B on 1A/B : 4000 (50% duty cycle)");
     LOG("\r\n    Actions on 1A  : High on Counter matches CMPA. Low on Period hit");
@@ -100,13 +100,13 @@ void App_Log_ExampleInfo()
     LOG("\r\n    FED            : 40 (160ns)");
     LOG("\r\n--------------------------------------------");
     LOG("\r\n    After Global Load Feature Implementation:");
-    LOG("\r\n    MCPWM0 Config Updates:");
+    LOG("\r\n    MCPWM_0 Config Updates:");
     LOG("\r\n    CMPA on 1A      : 6000 (25% duty cycle)");
     LOG("\r\n    Actions on 1A   : High on Counter matches Period. Low on CMPA hit");
     LOG("\r\n    Deadband        : Deadband Active High");
     LOG("\r\n    RED             : 60 (240ns)");
     LOG("\r\n    FED             : 60 (240ns)");
-    LOG("\r\n    MCPWM1 Config Updates:");
+    LOG("\r\n    MCPWM_1 Config Updates:");
     LOG("\r\n    CMPA on 1A      : 1000 (12% duty cycle)");
     LOG("\r\n    CMPA on 2A      : 2000 (25% duty cycle)");
     LOG("\r\n    CMPA on 3A      : 4000 (50% duty cycle)");
@@ -138,7 +138,7 @@ int main()
         if (App_perform_one_shot_load == 1)
         {
             //
-            // Update shadow compare values for MCPWM0 and MCPWM4
+            // Update shadow compare values for MCPWM_0 and MCPWM_1
             //
             DL_MCPWM_setCounterCompareShadowValue(MCPWM_1_INST, DL_MCPWM_COUNTER_COMPARE_1A, 1000);
             DL_MCPWM_setCounterCompareShadowValue(MCPWM_1_INST, DL_MCPWM_COUNTER_COMPARE_2A, 2000);
@@ -147,7 +147,7 @@ int main()
             DL_MCPWM_setCounterCompareShadowValue(MCPWM_0_INST, DL_MCPWM_COUNTER_COMPARE_1A, 6000);
 
             //
-            // Change Action Qualifier shadow settings for all pairs in MCPWM0 and MCPWM4
+            // Change Action Qualifier shadow settings for all pairs in MCPWM_0 and MCPWM_1
             //
             DL_MCPWM_setActionQualifierActionShadow(MCPWM_1_INST, DL_MCPWM_AQ_OUTPUT_1A, DL_MCPWM_AQ_OUTPUT_LOW,
                                                     DL_MCPWM_AQ_OUTPUT_ON_TIMEBASE_UP_CMPA);

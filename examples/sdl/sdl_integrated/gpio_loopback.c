@@ -63,14 +63,14 @@ Common_Sdl_StatusType App_Gpio_Sdl_LoopbackTest()
     if (retVal == SDL_STATUS_PASS)
     {
         Gpio_Sdl_LoopbackCfgType gpioLoopbackCfg = {
-            .base = (GPIO_Regs *)GPIO_GRP_0_PORT_BASE, .pin = GPIO_GRP_0_PIN_0_PIN, .pinCMIdx = GPIO_GRP_0_PIN_0_IOMUX};
+            .base = (GPIO_Regs *)GPIO0_BASE, .pin = DL_GPIO_PIN(3), .pinCMIdx = IOMUX_PINCM_PA3};
 
         retVal = Gpio_Sdl_ExecuteLoopback(&gpioLoopbackCfg);
     }
     if (retVal == SDL_STATUS_PASS)
     {
         Gpio_Sdl_LoopbackCfgType gpioLoopbackCfg = {
-            .base = (GPIO_Regs *)GPIO_GRP_0_PORT_BASE, .pin = GPIO_GRP_0_PIN_1_PIN, .pinCMIdx = GPIO_GRP_0_PIN_1_IOMUX};
+            .base = (GPIO_Regs *)GPIO0_BASE, .pin = DL_GPIO_PIN(24), .pinCMIdx = IOMUX_PINCM_PA24};
 
         retVal = Gpio_Sdl_ExecuteLoopback(&gpioLoopbackCfg);
     }

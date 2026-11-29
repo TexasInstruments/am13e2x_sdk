@@ -38,10 +38,12 @@
 /* ========================================================================== */
 
 /**
- * \brief Maximum UART FIFO size
+ *  Maximum UART FIFO size
  */
 #define UART_SDL_FIFO_MAX_SIZE (16U)
 
+#define UART_SDL_IBRD_125_MHZ_115200_BAUD (67)
+#define UART_SDL_FBRD_125_MHZ_115200_BAUD (52)
 /* ========================================================================== */
 /*                 Private Typedefs                                           */
 /* ========================================================================== */
@@ -49,7 +51,7 @@
 /* ========================================================================== */
 /*                 Private Function Prototype                                 */
 /* ========================================================================== */
-
+static void Uart_Sdl_LoopbackInit(DL_UNICOMM_Inst_Regs *base);
 /* ========================================================================== */
 /*                 Private Variable Declaration                               */
 /* ========================================================================== */
@@ -63,7 +65,7 @@ Common_Sdl_StatusType Uart_Sdl_ExecuteLoopback(const Uart_Sdl_LoopbackCfgType *c
     Common_Sdl_StatusType retVal = SDL_STATUS_FAIL;
 
     /* Validate input parameters */
-    if (cfgPtr != NULL_PTR)
+    if ((cfgPtr != NULL_PTR) && (cfgPtr->base != NULL_PTR))
     {
         uint32 txCount = 0U;
         uint32 rxCount = 0U;
@@ -81,11 +83,11 @@ Common_Sdl_StatusType Uart_Sdl_ExecuteLoopback(const Uart_Sdl_LoopbackCfgType *c
             rxData[index] = 0U;
         }
 
+        /* Configure SPI for transfer */
+        Uart_Sdl_LoopbackInit(cfgPtr->base);
+
         /* Interrupts are disabled since polling mode is used */
         DL_UART_disableInterrupt(cfgPtr->base, 0xFFFFFFFF);
-
-        /* Enable loopback mode */
-        DL_UART_enableLoopbackMode(cfgPtr->base);
 
         /* Transmit data through UART TX FIFO */
         while ((txCount < UART_SDL_FIFO_MAX_SIZE) && (DL_UART_isTXFIFOFull(cfgPtr->base) == false))
@@ -133,6 +135,11 @@ Common_Sdl_StatusType Uart_Sdl_ExecuteLoopback(const Uart_Sdl_LoopbackCfgType *c
         /* Drain any RX bytes, if any */
         DL_UART_drainRXFIFO(cfgPtr->base, rxData, UART_SDL_FIFO_MAX_SIZE);
 
+        /*
+         * Clear if any interrupts generated during the test
+         */
+        DL_UART_clearInterruptStatus(cfgPtr->base, 0xFFFFFFFF);
+
         if (testResult == true)
         {
             retVal = SDL_STATUS_PASS;
@@ -144,7 +151,38 @@ Common_Sdl_StatusType Uart_Sdl_ExecuteLoopback(const Uart_Sdl_LoopbackCfgType *c
 /* ========================================================================== */
 /*                 Private Functions                                          */
 /* ========================================================================== */
+static void Uart_Sdl_LoopbackInit(DL_UNICOMM_Inst_Regs *base)
+{
+    DL_UART_ClockConfig Uart_Sdl_ClockConfig = {.clockSel    = DL_UART_CLOCK_BUSCLK,
+                                                .divideRatio = DL_UART_CLOCK_DIVIDE_RATIO_1};
 
+    DL_UART_Config Uart_Sdl_Config = {.mode        = DL_UART_MODE_NORMAL,
+                                      .direction   = DL_UART_DIRECTION_TX_RX,
+                                      .flowControl = DL_UART_FLOW_CONTROL_NONE,
+                                      .parity      = DL_UART_PARITY_NONE,
+                                      .wordLength  = DL_UART_WORD_LENGTH_8_BITS,
+                                      .stopBits    = DL_UART_STOP_BITS_ONE};
+
+    DL_UART_reset(base);
+
+    DL_UART_enablePower(base);
+
+    DL_UART_setClockConfig(base, &Uart_Sdl_ClockConfig);
+
+    DL_UART_init(base, &Uart_Sdl_Config);
+    /*
+     * Configure baud rate */
+    DL_UART_setOversampling(base, DL_UART_OVERSAMPLING_RATE_16X);
+    DL_UART_setBaudRateDivisor(base, UART_SDL_IBRD_125_MHZ_115200_BAUD, UART_SDL_FBRD_125_MHZ_115200_BAUD);
+
+    /* Configure FIFOs */
+    DL_UART_setRXFIFOThreshold(base, DL_UART_RX_FIFO_LEVEL_NOT_EMPTY);
+    DL_UART_setTXFIFOThreshold(base, DL_UART_TX_FIFO_LEVEL_EMPTY);
+
+    DL_UART_enableLoopbackMode(base);
+
+    DL_UART_enable(base);
+}
 /* ========================================================================== */
 /*                 Private Callback Handlers                                  */
 /* ========================================================================== */

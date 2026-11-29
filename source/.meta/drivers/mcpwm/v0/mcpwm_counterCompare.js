@@ -51,7 +51,6 @@ let config = compareNames.map(x => (
     })
 )
 
-
 var mcpwmCCModule = {
     config,
 };

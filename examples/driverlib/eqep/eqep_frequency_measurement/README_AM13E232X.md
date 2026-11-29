@@ -85,4 +85,17 @@ Validation
 
 ## External connections
 
-FILL ME
+::::{tabs}
+:::{group-tab} AM13E232X LAUNCHPAD
+
+PWM pin to GPIO pin loopback
+
+- Connect: BoosterPack header J4 pin 40 to BoosterPack header J2 pin 11
+- Connect: BoosterPack header J4 pin 38 to BoosterPack header J2 pin 12
+- Connect: BoosterPack header J4 pin 37 to BoosterPack header J2 pin 13
+
+LED Details:
+PASS LED (LED8), FAIL LED (LED7)
+
+:::
+::::

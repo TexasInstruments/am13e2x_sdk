@@ -116,4 +116,20 @@ Validation:
 
 ## External connections
 
-FILL ME
+::::{tabs}
+:::{group-tab} AM13E232X LAUNCHPAD
+
+Monitor 6 channels of APP_MCPWM on scope/logic analyzer
+
+- Connect: BoosterPack header J1 pin 6 (APP_MCPWM_1A) to Scope/Logic analyzer
+- Connect: BoosterPack header J2 pin 19 (APP_MCPWM_1B) to Scope/Logic analyzer
+- Connect: BoosterPack header J3 pin 28 (APP_MCPWM_2A) to Scope/Logic analyzer
+- Connect: BoosterPack header J1 pin 9 (APP_MCPWM_2B) to Scope/Logic analyzer
+- Connect: BoosterPack header J2 pin 14 (APP_MCPWM_3A) to Scope/Logic analyzer
+- Connect: BoosterPack header J2 pin 15 (APP_MCPWM_3B) to Scope/Logic analyzer
+
+LED Details:
+PASS LED (LED8), FAIL LED (LED7)
+
+:::
+::::

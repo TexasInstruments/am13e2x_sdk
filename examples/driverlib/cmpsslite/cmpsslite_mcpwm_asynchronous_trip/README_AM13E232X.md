@@ -39,7 +39,7 @@ Validation:
       Instance 1         : APP_CMPSSLITE0
         Purpose          : Trip Zone trigger generator (TZ1)
         Comparator       : HIGH comparator
-        + Input (pos)    : External pin HP1 (DAC output from APP_CMPSSLITE1)
+        + Input (pos)    : External pin HP0 (DAC output from APP_CMPSSLITE1)
         - Input (ref)    : Internal DAC, threshold = 2048 (~1.65V)
         Output type      : Asynchronous
         Output           : CTRIPH to PWMXBAR TZ1
@@ -49,7 +49,7 @@ Validation:
         Purpose          : Analog input generator for APP_CMPSSLITE0
         Comparator       : Not used
         LOW DAC          : Initial = 0V, raised to 3072 (~2.48V) to trigger trip
-        DAC output       : Routed externally (DACOUT) to APP_CMPSSLITE0 HP1 pin
+        DAC output       : Routed externally (DACOUT) to APP_CMPSSLITE0 HP0 pin
         Hysteresis       : None
     MCPWM
       Instance           : APP_MCPWM
@@ -95,7 +95,7 @@ Validation:
 
       INTERRUPTS
         Instance         : APP_MCPWM_INT
-          Source         : MCPWM4
+          Source         : APP_MCPWM
           Handler        : APP_MCPWM_INT_Handler
 
         Instance         : APP_ECAP_TRIP_INPUT_CAPTURE_INT
@@ -108,4 +108,20 @@ Validation:
 
 ## External connections
 
-FILL ME
+::::{tabs}
+:::{group-tab} AM13E232X LAUNCHPAD
+
+Required analog loopback connection for CMPSS functionality:
+
+- Connect: BoosterPack header J3 pin 30 (CMPSS2 DAC OUT) to J1 pin 2 (CMPSS3 comparator input)
+
+Monitor 2 channels of APP_MCPWM on scope/logic analyzer
+
+- Connect: BoosterPack header J1 pin 6 (APP_MCPWM_1A) to Scope/Logic analyzer
+- Connect: BoosterPack header J2 pin 19 (APP_MCPWM_1B) to Scope/Logic analyzer
+
+LED Details:
+PASS LED (LED8), FAIL LED (LED7)
+
+:::
+::::

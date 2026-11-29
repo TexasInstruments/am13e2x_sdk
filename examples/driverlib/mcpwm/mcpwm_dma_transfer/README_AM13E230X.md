@@ -161,18 +161,18 @@ Validation:
 
 No external connections required. Optionally, monitor 12 MCPWM channels on scope/logic analyzer
 
-- Connect: BoosterPack header J4 pin 31 (MCPWM0_1A) to Scope/Logic analyzer
-- Connect: BoosterPack header J4 pin 32 (MCPWM0_1B) to Scope/Logic analyzer
-- Connect: BoosterPack header J4 pin 3  (MCPWM0_2A) to Scope/Logic analyzer
-- Connect: BoosterPack header J4 pin 23 (MCPWM0_2B) to Scope/Logic analyzer
-- Connect: BoosterPack header J4 pin 4  (MCPWM0_3A) to Scope/Logic analyzer
-- Connect: BoosterPack header J4 pin 26 (MCPWM0_3B) to Scope/Logic analyzer
-- Connect: BoosterPack header J4 pin 40 (MCPWM4_1A) to Scope/Logic analyzer
-- Connect: BoosterPack header J4 pin 39 (MCPWM4_1B) to Scope/Logic analyzer
-- Connect: BoosterPack header J4 pin 38 (MCPWM4_2A) to Scope/Logic analyzer
-- Connect: BoosterPack header J4 pin 37 (MCPWM4_2B) to Scope/Logic analyzer
-- Connect: BoosterPack header J4 pin 36 (MCPWM4_3A) to Scope/Logic analyzer
-- Connect: BoosterPack header J4 pin 35 (MCPWM4_3B) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 31 (APP_MCPWM0_1A) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 32 (APP_MCPWM0_1B) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 3  (APP_MCPWM0_2A) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 23 (APP_MCPWM0_2B) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 4  (APP_MCPWM0_3A) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 26 (APP_MCPWM0_3B) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 40 (APP_MCPWM1_1A) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 39 (APP_MCPWM1_1B) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 38 (APP_MCPWM1_2A) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 37 (APP_MCPWM1_2B) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 36 (APP_MCPWM1_3A) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 35 (APP_MCPWM1_3B) to Scope/Logic analyzer
 
 LED Details:
 PASS LED (LED5), FAIL LED (LED4)
@@ -180,18 +180,18 @@ PASS LED (LED5), FAIL LED (LED4)
 :::
 :::{group-tab} AM13E230X SOM
 
-- Connect: HSEC PIN 80 (PA11) (MCPWM0_1A) to Scope/Logic analyzer
-- Connect: HSEC PIN 82 (PA12) (MCPWM0_1B) to Scope/Logic analyzer
-- Connect: HSEC PIN 34 (PA9)  (MCPWM0_2A) to Scope/Logic analyzer
-- Connect: HSEC PIN 21 (PA16) (MCPWM0_2B) to Scope/Logic analyzer
-- Connect: HSEC PIN 94 (PC13) (MCPWM0_3A) to Scope/Logic analyzer
-- Connect: HSEC PIN 23 (PA17) (MCPWM0_3B) to Scope/Logic analyzer
-- Connect: HSEC PIN 58 (PB3)  (MCPWM4_1A) to Scope/Logic analyzer
-- Connect: HSEC PIN 12 (PA7)  (MCPWM4_1B) to Scope/Logic analyzer
-- Connect: HSEC PIN 30 (PA8)  (MCPWM4_2A) to Scope/Logic analyzer
-- Connect: HSEC PIN 85 (PA22) (MCPWM4_2B) to Scope/Logic analyzer
-- Connect: HSEC PIN 53 (PB2)  (MCPWM4_3A) to Scope/Logic analyzer
-- Connect: HSEC PIN 71 (PA25) (MCPWM4_3B) to Scope/Logic analyzer
+- Connect: HSEC PIN 80 (PA11) (APP_MCPWM0_1A) to Scope/Logic analyzer
+- Connect: HSEC PIN 82 (PA12) (APP_MCPWM0_1B) to Scope/Logic analyzer
+- Connect: HSEC PIN 34 (PA9)  (APP_MCPWM0_2A) to Scope/Logic analyzer
+- Connect: HSEC PIN 21 (PA16) (APP_MCPWM0_2B) to Scope/Logic analyzer
+- Connect: HSEC PIN 94 (PC13) (APP_MCPWM0_3A) to Scope/Logic analyzer
+- Connect: HSEC PIN 23 (PA17) (APP_MCPWM0_3B) to Scope/Logic analyzer
+- Connect: HSEC PIN 58 (PB3)  (APP_MCPWM1_1A) to Scope/Logic analyzer
+- Connect: HSEC PIN 12 (PA7)  (APP_MCPWM1_1B) to Scope/Logic analyzer
+- Connect: HSEC PIN 30 (PA8)  (APP_MCPWM1_2A) to Scope/Logic analyzer
+- Connect: HSEC PIN 85 (PA22) (APP_MCPWM1_2B) to Scope/Logic analyzer
+- Connect: HSEC PIN 53 (PB2)  (APP_MCPWM1_3A) to Scope/Logic analyzer
+- Connect: HSEC PIN 71 (PA25) (APP_MCPWM1_3B) to Scope/Logic analyzer
 
 LED Details:
 PASS LED (D4), FAIL LED (D3)

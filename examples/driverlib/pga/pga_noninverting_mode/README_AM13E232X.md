@@ -54,4 +54,15 @@ Validation:
 
 ## External connections
 
-FILL ME
+::::{tabs}
+:::{group-tab} AM13E232X LAUNCHPAD
+
+DAC Out pin to PGA input pin loopback
+
+- Connect: BoosterPack header J3 pin 30 to BoosterPack header J3 pin 23
+
+LED Details:
+PASS LED (LED8), FAIL LED (LED7)
+
+:::
+::::
