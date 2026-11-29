@@ -59,7 +59,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../getting_started/getting_started.html">Getting Started</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../release_notes/release_notes.html">Release Notes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../sbom/sbom.html">Software Bill of Materials</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../../driverlib/driverlib.html">Driverlib</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../flash/flash.html">Flash</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../kernel/kernel.html">Kernel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../security/security.html">Security</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../benchmarks/benchmarks.html">Performance Benchmarks</a></li>
@@ -223,7 +223,7 @@ and another for the MCPWM trip event, allowing validation of trip propagation ti
   Instance 1         : APP_CMPSSLITE0
     Purpose          : Trip Zone trigger generator (TZ1)
     Comparator       : HIGH comparator
-    + Input (pos)    : External pin HP1 (DAC output from APP_CMPSSLITE1)
+    + Input (pos)    : External pin HP0 (DAC output from APP_CMPSSLITE1)
     - Input (ref)    : Internal DAC, threshold = 2048 (~1.65V)
     Output type      : Asynchronous
     Output           : CTRIPH to PWMXBAR TZ1
@@ -233,7 +233,7 @@ and another for the MCPWM trip event, allowing validation of trip propagation ti
     Purpose          : Analog input generator for APP_CMPSSLITE0
     Comparator       : Not used
     LOW DAC          : Initial = 0V, raised to 3072 (~2.48V) to trigger trip
-    DAC output       : Routed externally (DACOUT) to APP_CMPSSLITE0 HP1 pin
+    DAC output       : Routed externally (DACOUT) to APP_CMPSSLITE0 HP0 pin
     Hysteresis       : None
 MCPWM
   Instance           : APP_MCPWM
@@ -279,7 +279,7 @@ SoC
 
   INTERRUPTS
     Instance         : APP_MCPWM_INT
-      Source         : MCPWM4
+      Source         : APP_MCPWM
       Handler        : APP_MCPWM_INT_Handler
 
     Instance         : APP_ECAP_TRIP_INPUT_CAPTURE_INT
@@ -299,15 +299,15 @@ SoC
 <ul class="simple">
 <li><p>Connect: BoosterPack header pin 30 (CMPSS1 DAC OUT) to pin 23 (CMPSS3 comparator input)</p></li>
 </ul>
-<p>Monitor 2 channels of MCPWM4 on scope/logic analyzer</p>
+<p>Monitor 2 channels of APP_MCPWM on scope/logic analyzer</p>
 <ul class="simple">
-<li><p>Connect: BoosterPack header J4 pin 40 (MCPWM4_1A) to Scope/Logic analyzer</p></li>
-<li><p>Connect: BoosterPack header J4 pin 39 (MCPWM4_1B) to Scope/Logic analyzer</p></li>
+<li><p>Connect: BoosterPack header J4 pin 40 (APP_MCPWM_1A) to Scope/Logic analyzer</p></li>
+<li><p>Connect: BoosterPack header J4 pin 39 (APP_MCPWM_1B) to Scope/Logic analyzer</p></li>
 </ul>
 </div><div aria-labelledby="tab-0-QU0xM0UyMzBYIFNPTQ==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-QU0xM0UyMzBYIFNPTQ==" name="QU0xM0UyMzBYIFNPTQ==" role="tabpanel" tabindex="0"><ul class="simple">
 <li><p>Connect: HSEC PIN 9 (PA4) to HSEC PIN 21 (PA16)</p></li>
-<li><p>Connect: HSEC PIN 58 (PB3) (MCPWM4_1A) to Scope/Logic analyzer</p></li>
-<li><p>Connect: HSEC PIN 12 (PA7) (MCPWM4_1B) to Scope/Logic analyzer</p></li>
+<li><p>Connect: HSEC PIN 58 (PB3) (APP_MCPWM_1A) to Scope/Logic analyzer</p></li>
+<li><p>Connect: HSEC PIN 12 (PA7) (APP_MCPWM_1B) to Scope/Logic analyzer</p></li>
 </ul>
 </div></div>
 </section>
