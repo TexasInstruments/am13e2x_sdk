@@ -72,18 +72,16 @@ Validation:
 ::::{tabs}
 :::{group-tab} AM13E230X LAUNCHPAD
 
-Probe the following pins on boosterpack,
-
-- MCPWM0_1A - pin 31 PA11
-- MCPWM0_1B - pin 32 PA12
-- MCPWM1_3A - pin 35 PA25
-- MCPWM1_3B - pin 12 PB12
-- MCPWM2_2A - pin 10 PA22
-- MCPWM2_2B - pin 9  PA23
-- MCPWM3_3A - pin 33 PB6
-- MCPWM3_3B - pin 34 PB7
-- MCPWM4_1A - pin 40 PB3
-- MCPWM4_1B - pin 39 PA7
+- Connect: BoosterPack header J4 pin 31 (PA11) (MCPWM0_1A) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 32 (PA12) (MCPWM0_1B) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 35 (PA25) (MCPWM1_3A) to Scope/Logic analyzer
+- Connect: BoosterPack header J2 pin 12 (PB12) (MCPWM1_3B) to Scope/Logic analyzer
+- Connect: BoosterPack header J1 pin 10 (PA22) (MCPWM2_2A) to Scope/Logic analyzer
+- Connect: BoosterPack header J1 pin 9  (PA23) (MCPWM2_2B) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 33 (PB6)  (MCPWM3_3A) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 34 (PB7)  (MCPWM3_3B) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 40 (PB3)  (MCPWM4_1A) to Scope/Logic analyzer
+- Connect: BoosterPack header J4 pin 39 (PA7)  (MCPWM4_1B) to Scope/Logic analyzer
 
 :::
 :::{group-tab} AM13E230X SOM

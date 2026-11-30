@@ -166,7 +166,7 @@ int main(void)
         }
     }
 
-    LOG("\r\nExample PASS !");
+    LOG("Example PASS !\r\n");
 
     return 0;
 }

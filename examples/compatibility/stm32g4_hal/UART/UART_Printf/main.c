@@ -130,13 +130,13 @@ static void MX_UART5_UART_Init(void)
 
     if (HAL_UART_Init(&huart4) != HAL_OK)
     {
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
         Error_Handler();
     }
 
     DEVICE_DELAY_MS(100);
 
-    LOG("\r\n [SUMMARY] Example PASS !");
+    LOG("[SUMMARY] Example PASS !\r\n");
 
     LOG_REGISTER_OUTPUT(App_Log_Uart_StringOutput, App_Log_Uart_CharOutput);
 }

@@ -96,115 +96,115 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: epwm_hrduty");
-    LOG("\r\n[TYPE]:    Multi_peripheral");
-    LOG("\r\n[ABOUT]:   EPWM generation and HR modulation");
-    LOG("\r\n           ");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    Monitor EPWM4 channel 1A and 1B on scope/logic analyzer");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: epwm_hrduty\r\n");
+    LOG("[TYPE]:    Multi_peripheral\r\n");
+    LOG("[ABOUT]:   EPWM generation and HR modulation\r\n");
+    LOG("           \r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    Monitor EPWM4 channel 1A and 1B on scope/logic analyzer\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[EPWM] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance          : EPWM4");
-    LOG("\r\n    Channel Enabled : 1A, 1B");
+    LOG("--------------------------------------------\r\n");
+    LOG("[EPWM] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance          : EPWM4\r\n");
+    LOG("    Channel Enabled : 1A, 1B\r\n");
     LOG("\r\n");
-    LOG("\r\n    Time Base");
-    LOG("\r\n      TB Clk        : 250MHz");
-    LOG("\r\n      Counter Mode  : UpCount");
-    LOG("\r\n      PRD (initial) : 2499. Freq: 100KHz");
+    LOG("    Time Base\r\n");
+    LOG("      TB Clk        : 250MHz\r\n");
+    LOG("      Counter Mode  : UpCount\r\n");
+    LOG("      PRD (initial) : 2499. Freq: 100KHz\r\n");
     LOG("\r\n");
-    LOG("\r\n    CMPA (initial)  : 624 cycles / 25%%");
-    LOG("\r\n    Actions 1A      : High on Zero. Low on CMPA hit");
+    LOG("    CMPA (initial)  : 624 cycles / 25%%\r\n");
+    LOG("    Actions 1A      : High on Zero. Low on CMPA hit\r\n");
     LOG("\r\n");
-    LOG("\r\n    HRPWM (1A)");
-    LOG("\r\n      SFO Calibration : Run once at startup, MEP scale factor written to HRMSTEP");
+    LOG("    HRPWM (1A)\r\n");
+    LOG("      SFO Calibration : Run once at startup, MEP scale factor written to HRMSTEP\r\n");
     LOG("\r\n");
-    LOG("\r\n    Deadband        : Unused");
-    LOG("\r\n    TripZone        : Unused");
-    LOG("\r\n    Interrupt");
-    LOG("\r\n      Source        : Ctr=Zero event");
-    LOG("\r\n      Period        : Every 1 event");
+    LOG("    Deadband        : Unused\r\n");
+    LOG("    TripZone        : Unused\r\n");
+    LOG("    Interrupt\r\n");
+    LOG("      Source        : Ctr=Zero event\r\n");
+    LOG("      Period        : Every 1 event\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[ECAP] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance  : APP_ECAP_PWMA_CAPTURE");
-    LOG("\r\n    Input       : APP_INPUTXBAR");
-    LOG("\r\n    Mode        : Capture");
-    LOG("\r\n    Clk         : 250MHz");
-    LOG("\r\n    Edges       : R F R");
-    LOG("\r\n    Interrupt   : On event3");
+    LOG("--------------------------------------------\r\n");
+    LOG("[ECAP] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance  : APP_ECAP_PWMA_CAPTURE\r\n");
+    LOG("    Input       : APP_INPUTXBAR\r\n");
+    LOG("    Mode        : Capture\r\n");
+    LOG("    Clk         : 250MHz\r\n");
+    LOG("    Edges       : R F R\r\n");
+    LOG("    Interrupt   : On event3\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[INPUTXBAR] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance  : APP_INPUTXBAR");
-    LOG("\r\n    Src         : GPIO - of EPWM4 1A");
-    LOG("\r\n    Dest        : ECAP - APP_ECAP_PWMA_CAPTURE");
+    LOG("--------------------------------------------\r\n");
+    LOG("[INPUTXBAR] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance  : APP_INPUTXBAR\r\n");
+    LOG("    Src         : GPIO - of EPWM4 1A\r\n");
+    LOG("    Dest        : ECAP - APP_ECAP_PWMA_CAPTURE\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[SoC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    SYSCTL");
-    LOG("\r\n      TBCLK     : Disabled. To be enabled in app");
+    LOG("--------------------------------------------\r\n");
+    LOG("[SoC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    SYSCTL\r\n");
+    LOG("      TBCLK     : Disabled. To be enabled in app\r\n");
     LOG("\r\n");
-    LOG("\r\n    INTERRUPTS");
-    LOG("\r\n      Instance  : APP_ECAP_PWMA_CAPTURE_INT");
-    LOG("\r\n        Source  : ECAP");
-    LOG("\r\n        Handler : APP_ECAP_PWMA_CAPTURE_INT_Handler");
-    LOG("\r\n        Priority: Default");
-    LOG("\r\n      Instance  : EPWM4_INT");
-    LOG("\r\n        Source  : EPWM4");
-    LOG("\r\n        Handler : EPWM4_IRQHandler");
-    LOG("\r\n        Priority: Default");
-    LOG("\r\n      Instance  : HRCAP2_INT");
-    LOG("\r\n        Source  : HRCAP2 calibration done/overflow");
-    LOG("\r\n        Handler : HRCAP2_IRQHandler");
-    LOG("\r\n        Priority: Default");
+    LOG("    INTERRUPTS\r\n");
+    LOG("      Instance  : APP_ECAP_PWMA_CAPTURE_INT\r\n");
+    LOG("        Source  : ECAP\r\n");
+    LOG("        Handler : APP_ECAP_PWMA_CAPTURE_INT_Handler\r\n");
+    LOG("        Priority: Default\r\n");
+    LOG("      Instance  : EPWM4_INT\r\n");
+    LOG("        Source  : EPWM4\r\n");
+    LOG("        Handler : EPWM4_IRQHandler\r\n");
+    LOG("        Priority: Default\r\n");
+    LOG("      Instance  : HRCAP2_INT\r\n");
+    LOG("        Source  : HRCAP2 calibration done/overflow\r\n");
+    LOG("        Handler : HRCAP2_IRQHandler\r\n");
+    LOG("        Priority: Default\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count   : %d", status->errorCount);
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count   : %d\r\n", status->errorCount);
     {
         bool  hrpwmCalibrated  = status->hrpwmCalibrated;
         float hrpwmScaleFactor = status->hrpwmScaleFactor;
         bool  hrcapCalibrated  = status->hrcapCalibrated;
         float hrcapScaleFactor = status->hrcapScaleFactor;
 
-        LOG("\r\n HRPWM SFO calibration   : %s (scale factor=%.4f)", hrpwmCalibrated ? "COMPLETE" : "FAILED",
+        LOG(" HRPWM SFO calibration   : %s (scale factor=%.4f)\r\n", hrpwmCalibrated ? "COMPLETE" : "FAILED",
             (double)hrpwmScaleFactor);
-        LOG("\r\n HRCAP calibration       : %s (scale factor=%.4f)", hrcapCalibrated ? "COMPLETE" : "FAILED",
+        LOG(" HRCAP calibration       : %s (scale factor=%.4f)\r\n", hrcapCalibrated ? "COMPLETE" : "FAILED",
             (double)hrcapScaleFactor);
     }
-    LOG("\r\n Sweep steps             : %d", APP_HRPWM_SWEEP_STEPS);
-    LOG("\r\n Tolerance               : +/- %.1f %%", (double)APP_TOLERANCE_PERCENT);
+    LOG(" Sweep steps             : %d\r\n", APP_HRPWM_SWEEP_STEPS);
+    LOG(" Tolerance               : +/- %.1f %%\r\n", (double)APP_TOLERANCE_PERCENT);
     LOG("\r\n");
     for (uint32_t i = 0; i < APP_HRPWM_SWEEP_STEPS; i++)
     {
-        LOG("\r\n   CMPAHR                       : %d", status->hrCompValue[i]);
-        LOG("\r\n   Expected On Time (ns)        : %.3f ", (double)status->expectedOnTimeNs[i]);
-        LOG("\r\n   Measured On Time (ns)        : %.3f ", (double)status->measuredOnTimeNs[i]);
-        LOG("\r\n   Status                       : %s", (status->isTestFail[i]) ? "FAIL" : "PASS");
+        LOG("   CMPAHR                       : %d\r\n", status->hrCompValue[i]);
+        LOG("   Expected On Time (ns)        : %.3f \r\n", (double)status->expectedOnTimeNs[i]);
+        LOG("   Measured On Time (ns)        : %.3f \r\n", (double)status->measuredOnTimeNs[i]);
+        LOG("   Status                       : %s\r\n", (status->isTestFail[i]) ? "FAIL" : "PASS");
         LOG("\r\n");
     }
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
 }
 
 int main()
@@ -213,7 +213,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: epwm_hrduty example started...");
+    LOG(" [START]: epwm_hrduty example started...\r\n");
 
     App_Status.errorCount = 0;
 
@@ -381,7 +381,7 @@ int main()
     NVIC_DisableIRQ(HRCAP2_INT_IRQn);
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] epwm_hrduty example completed!");
+    LOG(" [END] epwm_hrduty example completed!\r\n");
 
     return 0;
 }

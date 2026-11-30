@@ -60,10 +60,16 @@ PWM pin to GPIO pin loopback
 
 - Connect: BoosterPack header J4 pin 40 to BoosterPack header J2 pin 11
 
+LED Details:
+PASS LED (LED5), FAIL LED (LED4)
+
 :::
 :::{group-tab} AM13E230X SOM
 
 - Connect: HSEC PIN 58 (PB3) to HSEC PIN 27 (PA3)
+
+LED Details:
+PASS LED (D4), FAIL LED (D3)
 
 :::
 ::::

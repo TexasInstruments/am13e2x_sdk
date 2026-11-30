@@ -55,12 +55,18 @@ Analog signal input and external reference voltage
 - Connect: BoosterPack header J3  pin 23 to Analog signal from an external source
 - Connect: BoosterPack header J16 pin 1  to external reference voltage (2.5V or 3.3V)
 
+LED Details:
+PASS LED (LED5), FAIL LED (LED4)
+
 :::
 :::{group-tab} AM13E230X SOM
 
 - Connect: HSEC PIN 21 (PA16) to Analog signal from an external source
 - Connect: HSEC PIN 45 to external reference voltage (2.5V or 3.3V)
 - Connect: HSEC PIN 43 to GND
+
+LED Details:
+PASS LED (D4), FAIL LED (D3)
 
 :::
 ::::

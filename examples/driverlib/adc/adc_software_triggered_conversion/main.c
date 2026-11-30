@@ -80,72 +80,72 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: adc_software_triggered_conversion");
-    LOG("\r\n[TYPE]:    Peripheral_functionality");
-    LOG("\r\n[ABOUT]:   Conversion triggered by Software");
-    LOG("\r\n           ");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    Analog signal input to ADC pin");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: adc_software_triggered_conversion\r\n");
+    LOG("[TYPE]:    Peripheral_functionality\r\n");
+    LOG("[ABOUT]:   Conversion triggered by Software\r\n");
+    LOG("           \r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    Analog signal input to ADC pin\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[ADC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance  : APP_ADC0");
-    LOG("\r\n    Sequencers  : 4");
-    LOG("\r\n    SEQ1        :");
-    LOG("\r\n      SOCs      : SOC0 to SOC3 - same channel for all");
-    LOG("\r\n    SEQ2        :");
-    LOG("\r\n      SOCs      : SOC4 to SOC7 - same channel for all");
-    LOG("\r\n    SEQ3        :");
-    LOG("\r\n      SOCs      : SOC8 to SOC11 - same channel for all");
-    LOG("\r\n    SEQ4        :");
-    LOG("\r\n      SOCs      : SOC12 to SOC15 - same channel for all");
-    LOG("\r\n    Interrupts  : ");
-    LOG("\r\n      INT1      : Disabled");
-    LOG("\r\n      INT2      : Disabled");
-    LOG("\r\n      INT3      : Disabled");
-    LOG("\r\n      INT4      : Disabled");
+    LOG("--------------------------------------------\r\n");
+    LOG("[ADC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance  : APP_ADC0\r\n");
+    LOG("    Sequencers  : 4\r\n");
+    LOG("    SEQ1        :\r\n");
+    LOG("      SOCs      : SOC0 to SOC3 - same channel for all\r\n");
+    LOG("    SEQ2        :\r\n");
+    LOG("      SOCs      : SOC4 to SOC7 - same channel for all\r\n");
+    LOG("    SEQ3        :\r\n");
+    LOG("      SOCs      : SOC8 to SOC11 - same channel for all\r\n");
+    LOG("    SEQ4        :\r\n");
+    LOG("      SOCs      : SOC12 to SOC15 - same channel for all\r\n");
+    LOG("    Interrupts  : \r\n");
+    LOG("      INT1      : Disabled\r\n");
+    LOG("      INT2      : Disabled\r\n");
+    LOG("      INT3      : Disabled\r\n");
+    LOG("      INT4      : Disabled\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[VREF] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Reference   : Internal");
-    LOG("\r\n      Mode      : 3.3V range");
+    LOG("--------------------------------------------\r\n");
+    LOG("[VREF] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Reference   : Internal\r\n");
+    LOG("      Mode      : 3.3V range\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count   : %d", status->errorCount);
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count   : %d\r\n", status->errorCount);
     if (App_Status.conversionDone)
     {
         LOG("\r\n");
-        LOG("\r\n Few ADC conversion results:");
+        LOG(" Few ADC conversion results:\r\n");
         uint32_t i;
         for (i = 0U; i < APP_ADC_RESULTS_SOC; ++i)
         {
-            LOG("\r\n ADC0 : SOC%-2u = %u", i, (unsigned)App_Status.measuredResults[i]);
+            LOG(" ADC0 : SOC%-2u = %u\r\n", i, (unsigned)App_Status.measuredResults[i]);
         }
     }
     else
     {
-        LOG("\r\n [ERROR] ADC conversion timeout");
+        LOG(" [ERROR] ADC conversion timeout\r\n");
     }
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
 }
 
 int main()
@@ -154,7 +154,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: adc_software_triggered_conversion example started...");
+    LOG(" [START]: adc_software_triggered_conversion example started...\r\n");
 
     App_Status.errorCount = 0;
 
@@ -222,7 +222,7 @@ int main()
     DL_ADC_disablePower(APP_ADC_INST);
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] adc_software_triggered_conversion example completed!");
+    LOG(" [END] adc_software_triggered_conversion example completed!\r\n");
 
     return 0;
 }

@@ -120,7 +120,7 @@ int main(void)
     Spi_Hal_DeInit(&SYSCFG_HAL_APP_SPI_CONTROLLER_Instance);
     Spi_Hal_DeInit(&SYSCFG_HAL_APP_SPI_TARGET_Instance);
 
-    LOG("\r\n [SUMMARY] Example PASS !");
+    LOG("[SUMMARY] Example PASS !\r\n");
 
     return 0;
 }

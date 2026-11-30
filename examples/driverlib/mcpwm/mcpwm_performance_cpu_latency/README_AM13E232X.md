@@ -44,4 +44,13 @@ Validation:
 
 ## External connections
 
+::::{tabs}
+:::{group-tab} AM13E232X LAUNCHPAD
+
 No external connections required.
+
+LED Details:
+PASS LED (LED8), FAIL LED (LED7)
+
+:::
+::::

@@ -82,57 +82,57 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: adc_performance_cpu_latency");
-    LOG("\r\n[TYPE]:    Performance");
-    LOG("\r\n[ABOUT]:   Measure ADC result read latency from CPU");
-    LOG("\r\n           ");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    Analog signal input to ADC pin");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: adc_performance_cpu_latency\r\n");
+    LOG("[TYPE]:    Performance\r\n");
+    LOG("[ABOUT]:   Measure ADC result read latency from CPU\r\n");
+    LOG("           \r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    Analog signal input to ADC pin\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[ADC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance  : APP_ADC");
-    LOG("\r\n    Sequencers  : 1");
-    LOG("\r\n    SEQ1        :");
-    LOG("\r\n      SOCs      : SOC0 to 15. All on the same channel");
-    LOG("\r\n    Interrupts  : ");
-    LOG("\r\n      INT1      : Enabled. Src-SOC15");
+    LOG("--------------------------------------------\r\n");
+    LOG("[ADC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance  : APP_ADC\r\n");
+    LOG("    Sequencers  : 1\r\n");
+    LOG("    SEQ1        :\r\n");
+    LOG("      SOCs      : SOC0 to 15. All on the same channel\r\n");
+    LOG("    Interrupts  : \r\n");
+    LOG("      INT1      : Enabled. Src-SOC15\r\n");
     LOG("\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[VREF] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Reference   : Internal");
-    LOG("\r\n      Mode      : 3.3V range");
+    LOG("--------------------------------------------\r\n");
+    LOG("[VREF] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Reference   : Internal\r\n");
+    LOG("      Mode      : 3.3V range\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[SoC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    INTERRUPTS");
-    LOG("\r\n      Instance  : APP_ADC_INT1_INT");
-    LOG("\r\n        Source  : ADC INT1");
-    LOG("\r\n        Handler : APP_ADC_INT1_INT_Handler");
+    LOG("--------------------------------------------\r\n");
+    LOG("[SoC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    INTERRUPTS\r\n");
+    LOG("      Instance  : APP_ADC_INT1_INT\r\n");
+    LOG("        Source  : ADC INT1\r\n");
+    LOG("        Handler : APP_ADC_INT1_INT_Handler\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count   : %d", status->errorCount);
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count   : %d\r\n", status->errorCount);
 
     /* Log timeout errors */
     uint32_t i;
@@ -140,17 +140,17 @@ void App_Log_Status(volatile App_StatusType *status)
     {
         if (status->timeoutIterations[i] != 0U)
         {
-            LOG("\r\n [ERROR] Iteration %u – Conversion timeout", (unsigned)status->timeoutIterations[i]);
+            LOG(" [ERROR] Iteration %u – Conversion timeout\r\n", (unsigned)status->timeoutIterations[i]);
         }
     }
 
     /* Log latency measurements from final iteration */
     for (i = 0U; i < APP_ADC_SOC_COUNT; ++i)
     {
-        LOG("\r\n [LATENCY] Iteration %u – SOC %u : %u cycles", (unsigned)APP_ADC_NUM_ITERATIONS, (unsigned)i,
+        LOG(" [LATENCY] Iteration %u – SOC %u : %u cycles\r\n", (unsigned)APP_ADC_NUM_ITERATIONS, (unsigned)i,
             (unsigned)status->latencyCycles[i]);
     }
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
 }
 
 int main()
@@ -159,7 +159,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: adc_performance_cpu_latency example started...");
+    LOG(" [START]: adc_performance_cpu_latency example started...\r\n");
 
     App_Status.errorCount = 0;
 
@@ -245,7 +245,7 @@ int main()
     DL_ADC_disablePower(APP_ADC_INST);
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] adc_performance_cpu_latency example completed!");
+    LOG(" [END] adc_performance_cpu_latency example completed!\r\n");
 
     return 0;
 }

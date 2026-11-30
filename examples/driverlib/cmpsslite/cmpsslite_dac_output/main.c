@@ -77,65 +77,65 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: cmpsslite_dac_output");
-    LOG("\r\n[TYPE]:    Peripheral_functionality");
-    LOG("\r\n[ABOUT]:   DACL output from CMPSSLITE");
-    LOG("\r\n           DAC -> ADC");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    DAC Out pin to ADC input pin loopback");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: cmpsslite_dac_output\r\n");
+    LOG("[TYPE]:    Peripheral_functionality\r\n");
+    LOG("[ABOUT]:   DACL output from CMPSSLITE\r\n");
+    LOG("           DAC -> ADC\r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    DAC Out pin to ADC input pin loopback\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[CMPSSLITE] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    High Comparator subysystem:");
-    LOG("\r\n        COMPH: Unused");
-    LOG("\r\n        DAC  : Unused");
-    LOG("\r\n    Low Comparator subysystem:");
-    LOG("\r\n        COMPH: Unused");
-    LOG("\r\n        DAC  : Used");
+    LOG("--------------------------------------------\r\n");
+    LOG("[CMPSSLITE] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    High Comparator subysystem:\r\n");
+    LOG("        COMPH: Unused\r\n");
+    LOG("        DAC  : Unused\r\n");
+    LOG("    Low Comparator subysystem:\r\n");
+    LOG("        COMPH: Unused\r\n");
+    LOG("        DAC  : Used\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[ADC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Sequencers: 1");
-    LOG("\r\n    SOCs: 1");
-    LOG("\r\n    Trigger: Software");
+    LOG("--------------------------------------------\r\n");
+    LOG("[ADC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Sequencers: 1\r\n");
+    LOG("    SOCs: 1\r\n");
+    LOG("    Trigger: Software\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[SoC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    SYSCTL");
-    LOG("\r\n      CMPxL DAC Output      : Enable");
-    LOG("\r\n      Analog Reference VREF : Internal 3.3V");
+    LOG("--------------------------------------------\r\n");
+    LOG("[SoC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    SYSCTL\r\n");
+    LOG("      CMPxL DAC Output      : Enable\r\n");
+    LOG("      Analog Reference VREF : Internal 3.3V\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count   : %d", status->errorCount);
-    LOG("\r\n Total Samples Tested   : %d", APP_DAC_TEST_SAMPLES);
-    LOG("\r\n Tolerance              : ±%.1f %%", (double)APP_TOLERANCE_PERCENT);
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count   : %d\r\n", status->errorCount);
+    LOG(" Total Samples Tested   : %d\r\n", APP_DAC_TEST_SAMPLES);
+    LOG(" Tolerance              : ±%.1f %%\r\n", (double)APP_TOLERANCE_PERCENT);
     for (uint32_t i = 0; i < APP_DAC_TEST_SAMPLES; i++)
     {
-        LOG("\r\n   Input (V)          : %.3f V", (double)status->vIn[i]);
-        LOG("\r\n   Measured Output (V): %.3f V", (double)status->vOut[i]);
+        LOG("   Input (V)          : %.3f V\r\n", (double)status->vIn[i]);
+        LOG("   Measured Output (V): %.3f V\r\n", (double)status->vOut[i]);
         LOG("\r\n");
     }
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
 }
 
 static uint16_t App_Adc_VoltageToCode(float voltage)
@@ -153,7 +153,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: cmpsslite_dac_output example started...");
+    LOG(" [START]: cmpsslite_dac_output example started...\r\n");
 
     App_Status.errorCount = 0;
 
@@ -211,7 +211,7 @@ int main()
     }
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] cmpsslite_dac_output example completed!");
+    LOG(" [END] cmpsslite_dac_output example completed!\r\n");
 
     return 0;
 }

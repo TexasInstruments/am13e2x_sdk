@@ -68,7 +68,7 @@ extern "C" {
 /* ========================================================================== */
 
 /*
- * Reset all Message RAM configuration registers to 0.
+ * Full peripheral reset to clear message ram
  * Called at the start of Mcan_Hal_Init() before writing new configuration.
  */
 void Mcan_Hal_MH_Reset(Mcan_Hal_InstanceType *instancePtr);
@@ -79,8 +79,8 @@ void Mcan_Hal_MH_Reset(Mcan_Hal_InstanceType *instancePtr);
  * offsets and element sizes in instancePtr for use during TX/RX operations.
  *
  * Layout order (word offsets):
- *   Standard Filter List → Extended Filter List → RX FIFO 0 → RX FIFO 1 →
- *   RX Buffers → TX Buffers → TX Event FIFO
+ *   Standard Filter List -> Extended Filter List -> RX FIFO 0 -> RX FIFO 1 ->
+ *   RX Buffers -> TX Event FIFO -> TX Buffers
  */
 void Mcan_Hal_MH_Init(Mcan_Hal_InstanceType *instancePtr, const Mcan_Hal_InitParamsType *paramsPtr);
 

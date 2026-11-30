@@ -111,105 +111,105 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: eqep_position_speed");
-    LOG("\r\n[TYPE]:    Peripheral_functionality");
-    LOG("\r\n[ABOUT]:   Speed measurement using EQEP (FR and PR methods)");
-    LOG("\r\n           MCPWM -> GPIO -> Ext loopback -> GPIO -> INPUTXBAR -> EQEP");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    PWM pin to GPIO pin loopback");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: eqep_position_speed\r\n");
+    LOG("[TYPE]:    Peripheral_functionality\r\n");
+    LOG("[ABOUT]:   Speed measurement using EQEP (FR and PR methods)\r\n");
+    LOG("           MCPWM -> GPIO -> Ext loopback -> GPIO -> INPUTXBAR -> EQEP\r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    PWM pin to GPIO pin loopback\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[EQEP] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance          : APP_EQEP");
+    LOG("--------------------------------------------\r\n");
+    LOG("[EQEP] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance          : APP_EQEP\r\n");
     LOG("\r\n");
-    LOG("\r\n    Frequency Register (FR) Method");
-    LOG("\r\n      Unit Timer Period : 250000000 cycles (250 MHz counter)");
-    LOG("\r\n      Timer Interrupt   : Unit Timeout Event");
+    LOG("    Frequency Register (FR) Method\r\n");
+    LOG("      Unit Timer Period : 250000000 cycles (250 MHz counter)\r\n");
+    LOG("      Timer Interrupt   : Unit Timeout Event\r\n");
     LOG("\r\n");
-    LOG("\r\n    Period Register (PR) Method");
-    LOG("\r\n      Capture Prescale  : 128");
-    LOG("\r\n      Unit Position Event Prescale : 2");
+    LOG("    Period Register (PR) Method\r\n");
+    LOG("      Capture Prescale  : 128\r\n");
+    LOG("      Unit Position Event Prescale : 2\r\n");
     LOG("\r\n");
-    LOG("\r\n    Inputs");
-    LOG("\r\n      QEPA (Phase A)  : APP_INPUTXBAR_0 -> APP_MCPWM 1A");
-    LOG("\r\n      QEPB (Phase B)  : APP_INPUTXBAR_1 -> APP_MCPWM 2A");
-    LOG("\r\n      INDEX           : APP_INPUTXBAR_2 -> APP_MCPWM 2B");
+    LOG("    Inputs\r\n");
+    LOG("      QEPA (Phase A)  : APP_INPUTXBAR_0 -> APP_MCPWM 1A\r\n");
+    LOG("      QEPB (Phase B)  : APP_INPUTXBAR_1 -> APP_MCPWM 2A\r\n");
+    LOG("      INDEX           : APP_INPUTXBAR_2 -> APP_MCPWM 2B\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[MCPWM] configurations (Test Signal Generation)");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance          : APP_MCPWM");
-    LOG("\r\n    Channels Enabled: 1A,1B,2A,2B");
-    LOG("\r\n    TB Clk           : 250MHz / 4 = 62.5MHz");
-    LOG("\r\n    Counter Mode     : Up-Down");
-    LOG("\r\n    Period           : 15623 cycles");
+    LOG("--------------------------------------------\r\n");
+    LOG("[MCPWM] configurations (Test Signal Generation)\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance          : APP_MCPWM\r\n");
+    LOG("    Channels Enabled: 1A,1B,2A,2B\r\n");
+    LOG("    TB Clk           : 250MHz / 4 = 62.5MHz\r\n");
+    LOG("    Counter Mode     : Up-Down\r\n");
+    LOG("    Period           : 15623 cycles\r\n");
     LOG("\r\n");
-    LOG("\r\n    PWM 1A");
-    LOG("\r\n      CMPA           : 7812 cycles");
-    LOG("\r\n      Action         : High on Zero, Low on Period");
-    LOG("\r\n    PWM 1B");
-    LOG("\r\n      CMPB           : 3906 cycles");
-    LOG("\r\n      Action         : Low on Zero");
-    LOG("\r\n    PWM 2A");
-    LOG("\r\n      CMPA           : 7812 cycles");
-    LOG("\r\n      Action         : Low on Zero, High on CMPA UP, Low on CMPA Down");
-    LOG("\r\n    PWM 2B");
-    LOG("\r\n      CMPB           : 3906 cycles");
-    LOG("\r\n      Action         : Low on Zero");
+    LOG("    PWM 1A\r\n");
+    LOG("      CMPA           : 7812 cycles\r\n");
+    LOG("      Action         : High on Zero, Low on Period\r\n");
+    LOG("    PWM 1B\r\n");
+    LOG("      CMPB           : 3906 cycles\r\n");
+    LOG("      Action         : Low on Zero\r\n");
+    LOG("    PWM 2A\r\n");
+    LOG("      CMPA           : 7812 cycles\r\n");
+    LOG("      Action         : Low on Zero, High on CMPA UP, Low on CMPA Down\r\n");
+    LOG("    PWM 2B\r\n");
+    LOG("      CMPB           : 3906 cycles\r\n");
+    LOG("      Action         : Low on Zero\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[INTERRUPTS]");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Instance  : APP_EQEP_INT");
-    LOG("\r\n      Source  : EQEP (Unit Timeout)");
-    LOG("\r\n      Handler : APP_EQEP_INT_Handler");
-    LOG("\r\n      Priority: Default");
+    LOG("--------------------------------------------\r\n");
+    LOG("[INTERRUPTS]\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Instance  : APP_EQEP_INT\r\n");
+    LOG("      Source  : EQEP (Unit Timeout)\r\n");
+    LOG("      Handler : APP_EQEP_INT_Handler\r\n");
+    LOG("      Priority: Default\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0U)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
+    LOG("---------------------------------------------\r\n");
 
     if (!status->frValidationComplete)
     {
-        LOG("\r\n [FR] unit timeout event did not fire");
+        LOG(" [FR] unit timeout event did not fire\r\n");
     }
     else
     {
-        LOG("\r\n [FR] Measured Speed: %d RPM, Expected Speed: %d RPM", status->speedRPMFR, APP_EXPECTED_SPEED_RPM);
+        LOG(" [FR] Measured Speed: %d RPM, Expected Speed: %d RPM\r\n", status->speedRPMFR, APP_EXPECTED_SPEED_RPM);
     }
 
     if (!status->prValidationComplete)
     {
-        LOG("\r\n [PR] unit position event did not fire");
+        LOG(" [PR] unit position event did not fire\r\n");
     }
     else
     {
-        LOG("\r\n [PR] Measured Speed: %d RPM, Expected Speed: %d RPM", status->speedRPMPR, APP_EXPECTED_SPEED_RPM);
+        LOG(" [PR] Measured Speed: %d RPM, Expected Speed: %d RPM\r\n", status->speedRPMPR, APP_EXPECTED_SPEED_RPM);
     }
 
-    LOG("\r\n [FR] Error count: %lu", status->frErrorCount);
+    LOG(" [FR] Error count: %lu\r\n", status->frErrorCount);
 
-    LOG("\r\n [PR] Error count: %lu", status->prErrorCount);
+    LOG(" [PR] Error count: %lu\r\n", status->prErrorCount);
 
-    LOG("\r\n Error count: %d", status->errorCount);
+    LOG(" Error count: %d\r\n", status->errorCount);
 
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
 }
 
 int main()
@@ -221,7 +221,7 @@ int main()
     __disable_irq();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: eqep_position_speed example started...");
+    LOG(" [START]: eqep_position_speed example started...\r\n");
 
     /* Re-enable interrupts after logging */
     __enable_irq();
@@ -345,7 +345,7 @@ int main()
     __disable_irq();
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] eqep_position_speed example completed!");
+    LOG(" [END] eqep_position_speed example completed!\r\n");
 
     /* Re-enable interrupts after logging */
     __enable_irq();

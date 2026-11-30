@@ -75,45 +75,45 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: mcpwm_performance_cpu_latency");
-    LOG("\r\n[TYPE]:    Performance");
-    LOG("\r\n[ABOUT]:   Measure MCPWM CMP write latency from CPU");
-    LOG("\r\n           ");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    No external connections required");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: mcpwm_performance_cpu_latency\r\n");
+    LOG("[TYPE]:    Performance\r\n");
+    LOG("[ABOUT]:   Measure MCPWM CMP write latency from CPU\r\n");
+    LOG("           \r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    No external connections required\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[MCPWM] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance          : APP_MCPWM");
-    LOG("\r\n    Channels Enabled: 1A,1B,2A,2B,3A,3B");
+    LOG("--------------------------------------------\r\n");
+    LOG("[MCPWM] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance          : APP_MCPWM\r\n");
+    LOG("    Channels Enabled: 1A,1B,2A,2B,3A,3B\r\n");
     LOG("\r\n");
-    LOG("\r\n    Time Base");
-    LOG("\r\n      TB Clk        : 250MHz");
-    LOG("\r\n      Counter Mode  : UpCount");
-    LOG("\r\n      PRD           : 19999. Freq: 12.5KHz");
+    LOG("    Time Base\r\n");
+    LOG("      TB Clk        : 250MHz\r\n");
+    LOG("      Counter Mode  : UpCount\r\n");
+    LOG("      PRD           : 19999. Freq: 12.5KHz\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count : %d", status->errorCount);
-    LOG("\r\n [LATENCY] MCPWM per CMP write : %u cycles", (unsigned)status->latencyCycles);
-    LOG("\r\n=============================================");
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count : %d\r\n", status->errorCount);
+    LOG(" [LATENCY] MCPWM per CMP write : %u cycles\r\n", (unsigned)status->latencyCycles);
+    LOG("=============================================\r\n");
 }
 
 int main()
@@ -122,7 +122,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: mcpwm_performance_cpu_latency example started...");
+    LOG(" [START]: mcpwm_performance_cpu_latency example started...\r\n");
 
     App_Status.errorCount    = 0;
     App_Status.latencyCycles = 0U;
@@ -172,7 +172,7 @@ int main()
     DL_MCPWM_disableTBCLK();
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] mcpwm_performance_cpu_latency example completed!");
+    LOG(" [END] mcpwm_performance_cpu_latency example completed!\r\n");
 
     return 0;
 }

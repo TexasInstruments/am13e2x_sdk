@@ -127,163 +127,165 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: mcpwm_dma_transfer");
-    LOG("\r\n[TYPE]:    Multi_peripheral");
-    LOG("\r\n[ABOUT]:   DMA table-mode transfer to MCPWM compare shadow registers with internal verification");
-    LOG("\r\n           ");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    No external connections required. Optionally, monitor 12 MCPWM channels on scope/logic analyzer");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: mcpwm_dma_transfer\r\n");
+    LOG("[TYPE]:    Multi_peripheral\r\n");
+    LOG("[ABOUT]:   DMA table-mode transfer to MCPWM compare shadow registers with internal verification\r\n");
+    LOG("           \r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    No external connections required. Optionally, monitor 12 MCPWM channels on scope/logic analyzer\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[MCPWM] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance          : APP_MCPWM0");
-    LOG("\r\n    Channels Enabled: 1A,1B,2A,2B,3A,3B");
+    LOG("--------------------------------------------\r\n");
+    LOG("[MCPWM] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance          : APP_MCPWM0\r\n");
+    LOG("    Channels Enabled: 1A,1B,2A,2B,3A,3B\r\n");
     LOG("\r\n");
-    LOG("\r\n    Time Base");
-    LOG("\r\n      TB Clk        : 250MHz");
-    LOG("\r\n      Counter Mode  : UpCount");
-    LOG("\r\n      PRD           : 8000. Freq: 31.25KHz");
+    LOG("    Time Base\r\n");
+    LOG("      TB Clk        : 250MHz\r\n");
+    LOG("      Counter Mode  : UpCount\r\n");
+    LOG("      PRD           : 8000. Freq: 31.25KHz\r\n");
     LOG("\r\n");
-    LOG("\r\n    PWM 1");
-    LOG("\r\n      CMPA (initial): 7200 cycles / 90%%");
-    LOG("\r\n      CMPB (initial): 7200 cycles / 90%%");
-    LOG("\r\n      Actions 1A    : High on Zero. Low on CMPA hit");
-    LOG("\r\n      Actions 1B    : High on Zero. Low on CMPB hit");
-    LOG("\r\n    PWM 2");
-    LOG("\r\n      CMPA (initial): 6400 cycles / 80%%");
-    LOG("\r\n      CMPB (initial): 6400 cycles / 80%%");
-    LOG("\r\n      Actions 2A    : High on Zero. Low on CMPA hit");
-    LOG("\r\n      Actions 2B    : High on Zero. Low on CMPB hit");
-    LOG("\r\n    PWM 3");
-    LOG("\r\n      CMPA (initial): 6000 cycles / 75%%");
-    LOG("\r\n      CMPB (initial): 6000 cycles / 75%%");
-    LOG("\r\n      Actions 3A    : High on Zero. Low on CMPA hit");
-    LOG("\r\n      Actions 3B    : High on Zero. Low on CMPB hit");
+    LOG("    PWM 1\r\n");
+    LOG("      CMPA (initial): 7200 cycles / 90%%\r\n");
+    LOG("      CMPB (initial): 7200 cycles / 90%%\r\n");
+    LOG("      Actions 1A    : High on Zero. Low on CMPA hit\r\n");
+    LOG("      Actions 1B    : High on Zero. Low on CMPB hit\r\n");
+    LOG("    PWM 2\r\n");
+    LOG("      CMPA (initial): 6400 cycles / 80%%\r\n");
+    LOG("      CMPB (initial): 6400 cycles / 80%%\r\n");
+    LOG("      Actions 2A    : High on Zero. Low on CMPA hit\r\n");
+    LOG("      Actions 2B    : High on Zero. Low on CMPB hit\r\n");
+    LOG("    PWM 3\r\n");
+    LOG("      CMPA (initial): 6000 cycles / 75%%\r\n");
+    LOG("      CMPB (initial): 6000 cycles / 75%%\r\n");
+    LOG("      Actions 3A    : High on Zero. Low on CMPA hit\r\n");
+    LOG("      Actions 3B    : High on Zero. Low on CMPB hit\r\n");
     LOG("\r\n");
-    LOG("\r\n    Deadband        : Unused");
-    LOG("\r\n    TripZone        : Unused");
-    LOG("\r\n    Event Trigger");
-    LOG("\r\n      SOCA Source   : Ctr=Zero event");
-    LOG("\r\n      SOCA Period   : Every 3 events (set in app)");
+    LOG("    Deadband        : Unused\r\n");
+    LOG("    TripZone        : Unused\r\n");
+    LOG("    Event Trigger\r\n");
+    LOG("      SOCA Source   : Ctr=Zero event\r\n");
+    LOG("      SOCA Period   : Every 3 events (set in app)\r\n");
     LOG("\r\n");
-    LOG("\r\n Instance          : APP_MCPWM1");
-    LOG("\r\n    Channels Enabled: 1A,1B,2A,2B,3A,3B");
+    LOG(" Instance          : APP_MCPWM1\r\n");
+    LOG("    Channels Enabled: 1A,1B,2A,2B,3A,3B\r\n");
     LOG("\r\n");
-    LOG("\r\n    Time Base");
-    LOG("\r\n      TB Clk        : 250MHz");
-    LOG("\r\n      Counter Mode  : UpCount");
-    LOG("\r\n      PRD           : 8000. Freq: 31.25KHz");
+    LOG("    Time Base\r\n");
+    LOG("      TB Clk        : 250MHz\r\n");
+    LOG("      Counter Mode  : UpCount\r\n");
+    LOG("      PRD           : 8000. Freq: 31.25KHz\r\n");
     LOG("\r\n");
-    LOG("\r\n    PWM 1");
-    LOG("\r\n      CMPA (initial): 7200 cycles / 90%%");
-    LOG("\r\n      CMPB (initial): 7200 cycles / 90%%");
-    LOG("\r\n      Actions 1A    : High on Zero. Low on CMPA hit");
-    LOG("\r\n      Actions 1B    : High on Zero. Low on CMPB hit");
-    LOG("\r\n    PWM 2");
-    LOG("\r\n      CMPA (initial): 6400 cycles / 80%%");
-    LOG("\r\n      CMPB (initial): 6400 cycles / 80%%");
-    LOG("\r\n      Actions 2A    : High on Zero. Low on CMPA hit");
-    LOG("\r\n      Actions 2B    : High on Zero. Low on CMPB hit");
-    LOG("\r\n    PWM 3");
-    LOG("\r\n      CMPA (initial): 6000 cycles / 75%%");
-    LOG("\r\n      CMPB (initial): 6000 cycles / 75%%");
-    LOG("\r\n      Actions 3A    : High on Zero. Low on CMPA hit");
-    LOG("\r\n      Actions 3B    : High on Zero. Low on CMPB hit");
+    LOG("    PWM 1\r\n");
+    LOG("      CMPA (initial): 7200 cycles / 90%%\r\n");
+    LOG("      CMPB (initial): 7200 cycles / 90%%\r\n");
+    LOG("      Actions 1A    : High on Zero. Low on CMPA hit\r\n");
+    LOG("      Actions 1B    : High on Zero. Low on CMPB hit\r\n");
+    LOG("    PWM 2\r\n");
+    LOG("      CMPA (initial): 6400 cycles / 80%%\r\n");
+    LOG("      CMPB (initial): 6400 cycles / 80%%\r\n");
+    LOG("      Actions 2A    : High on Zero. Low on CMPA hit\r\n");
+    LOG("      Actions 2B    : High on Zero. Low on CMPB hit\r\n");
+    LOG("    PWM 3\r\n");
+    LOG("      CMPA (initial): 6000 cycles / 75%%\r\n");
+    LOG("      CMPB (initial): 6000 cycles / 75%%\r\n");
+    LOG("      Actions 3A    : High on Zero. Low on CMPA hit\r\n");
+    LOG("      Actions 3B    : High on Zero. Low on CMPB hit\r\n");
     LOG("\r\n");
-    LOG("\r\n    Deadband        : Unused");
-    LOG("\r\n    TripZone        : Unused");
-    LOG("\r\n    Event Trigger");
-    LOG("\r\n      SOCA Source   : Ctr=Zero event");
-    LOG("\r\n      SOCA Period   : Every 3 events (set in app)");
+    LOG("    Deadband        : Unused\r\n");
+    LOG("    TripZone        : Unused\r\n");
+    LOG("    Event Trigger\r\n");
+    LOG("      SOCA Source   : Ctr=Zero event\r\n");
+    LOG("      SOCA Period   : Every 3 events (set in app)\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[DMA] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance  : APP_DMA_CH0");
-    LOG("\r\n    Mode        : Table");
-    LOG("\r\n    Table size  : 6");
-    LOG("\r\n    Src Addr Inc: Increment");
-    LOG("\r\n    Trigger     : PWM0_SOCA");
-    LOG("\r\n    Interrupt   : Enabled");
-    LOG("\r\n Instance  : APP_DMA_CH1");
-    LOG("\r\n    Mode        : Table");
-    LOG("\r\n    Table size  : 6");
-    LOG("\r\n    Src Addr Inc: Increment");
-    LOG("\r\n    Trigger     : PWM4_SOCA");
-    LOG("\r\n    Interrupt   : Enabled");
+    LOG("--------------------------------------------\r\n");
+    LOG("[DMA] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance  : APP_DMA_CH0\r\n");
+    LOG("    Mode        : Table\r\n");
+    LOG("    Table size  : 6\r\n");
+    LOG("    Src Addr Inc: Increment\r\n");
+    LOG("    Trigger     : PWM0_SOCA\r\n");
+    LOG("    Interrupt   : Enabled\r\n");
+    LOG(" Instance  : APP_DMA_CH1\r\n");
+    LOG("    Mode        : Table\r\n");
+    LOG("    Table size  : 6\r\n");
+    LOG("    Src Addr Inc: Increment\r\n");
+    LOG("    Trigger     : PWM4_SOCA\r\n");
+    LOG("    Interrupt   : Enabled\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[GPIO] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    PASS LED (PASS_LED), FAIL LED (FAIL_LED).");
+    LOG("--------------------------------------------\r\n");
+    LOG("[GPIO] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    PASS LED (PASS_LED), FAIL LED (FAIL_LED).\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[SoC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    SYSCTL");
-    LOG("\r\n      TBCLK     : Disabled. To be enabled in app");
+    LOG("--------------------------------------------\r\n");
+    LOG("[SoC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    SYSCTL\r\n");
+    LOG("      TBCLK     : Disabled. To be enabled in app\r\n");
     LOG("\r\n");
-    LOG("\r\n    INTERRUPTS");
-    LOG("\r\n      Instance  : DMA0_INT");
-    LOG("\r\n        Source  : DMA");
-    LOG("\r\n        Handler : DMA0_INT_Handler");
-    LOG("\r\n        Priority: Default");
+    LOG("    INTERRUPTS\r\n");
+    LOG("      Instance  : DMA0_INT\r\n");
+    LOG("        Source  : DMA\r\n");
+    LOG("        Handler : DMA0_INT_Handler\r\n");
+    LOG("        Priority: Default\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count   : %d", status->errorCount);
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count   : %d\r\n", status->errorCount);
     static const char *chNames[APP_NUM_MCPWM_INSTANCES] = {"APP_MCPWM0", "APP_MCPWM1"};
     for (uint32_t chIdx = 0U; chIdx < APP_NUM_MCPWM_INSTANCES; chIdx++)
     {
-        LOG("\r\n---------------------------------------------");
+        LOG("---------------------------------------------\r\n");
         if (!status->ch[chIdx].validationComplete)
         {
-            LOG("\r\n [%s] INCOMPLETE - DMA ISR did not fire. Validation incomplete", chNames[chIdx]);
+            LOG(" [%s] INCOMPLETE - DMA ISR did not fire. Validation incomplete\r\n", chNames[chIdx]);
             continue;
         }
         uint32_t cmpErrCount = status->ch[chIdx].compareErrorCount;
         uint32_t timErrCount = status->ch[chIdx].timingErrorCount;
-        LOG("\r\n [%s] %s", chNames[chIdx], ((cmpErrCount + timErrCount) == 0U) ? "PASS" : "FAIL");
-        LOG("\r\n   Compare errors : %lu", status->ch[chIdx].compareErrorCount);
-        LOG("\r\n   Timing errors  : %lu", status->ch[chIdx].timingErrorCount);
+        LOG(" [%s] %s\r\n", chNames[chIdx], ((cmpErrCount + timErrCount) == 0U) ? "PASS" : "FAIL");
+        LOG("   Compare errors : %lu\r\n", status->ch[chIdx].compareErrorCount);
+        LOG("   Timing errors  : %lu\r\n", status->ch[chIdx].timingErrorCount);
         for (uint32_t step = 0U; step < APP_VALIDATION_STEPS; step++)
         {
             uint32_t cfgIdx = step % APP_TRANSFER;
-            LOG("\r\n  Step %2lu  [cfg %lu]  %s", step, cfgIdx, (status->ch[chIdx].isTestFail[step]) ? "FAIL" : "PASS");
-            LOG("\r\n    Expected: ");
+            LOG("  Step %2lu  [cfg %lu]  %s\r\n", step, cfgIdx, (status->ch[chIdx].isTestFail[step]) ? "FAIL" : "PASS");
+            LOG("    Expected: \r\n");
             for (uint32_t r = 0U; r < APP_BURST_REGS_PER_MCPWM; r++)
             {
                 LOG("%5u ", status->ch[chIdx].setCompare[step][r]);
             }
-            LOG("\r\n    Actual  : ");
+            LOG("\r\n");
+            LOG("    Actual  : \r\n");
             for (uint32_t r = 0U; r < APP_BURST_REGS_PER_MCPWM; r++)
             {
                 LOG("%5u ", status->ch[chIdx].actualCompare[step][r]);
             }
+            LOG("\r\n");
             uint32_t stepInterval = status->ch[chIdx].dmaInterval[step];
             uint32_t stepExpected = status->ch[chIdx].expecteddmaInterval;
-            LOG("\r\n    Interval: %lu ticks (expected: %lu)", stepInterval, stepExpected);
+            LOG("    Interval: %lu ticks (expected: %lu)\r\n", stepInterval, stepExpected);
             LOG("\r\n");
         }
     }
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
 }
 
 int main()
@@ -292,7 +294,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: mcpwm_dma_transfer example started...");
+    LOG(" [START]: mcpwm_dma_transfer example started...\r\n");
 
     App_Status.errorCount = 0;
 
@@ -357,7 +359,7 @@ int main()
     }
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] mcpwm_dma_transfer example completed!");
+    LOG(" [END] mcpwm_dma_transfer example completed!\r\n");
 
     return 0;
 }

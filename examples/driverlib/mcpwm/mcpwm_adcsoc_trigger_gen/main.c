@@ -84,133 +84,133 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: mcpwm_adcsoc_trigger_gen");
-    LOG("\r\n[TYPE]:    Multi_peripheral");
-    LOG("\r\n[ABOUT]:   Demonstrates periodic generation of ADCSOCA and ADCSOCB triggers from MCPWM to ADC");
-    LOG("\r\n           ");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    Monitor 1 channel of APP_MCPWM on scope/logic analyzer");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: mcpwm_adcsoc_trigger_gen\r\n");
+    LOG("[TYPE]:    Multi_peripheral\r\n");
+    LOG("[ABOUT]:   Demonstrates periodic generation of ADCSOCA and ADCSOCB triggers from MCPWM to ADC\r\n");
+    LOG("           \r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    Monitor 1 channel of APP_MCPWM on scope/logic analyzer\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[MCPWM] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance           : APP_MCPWM");
-    LOG("\r\n   Channels Enabled : 1A");
+    LOG("--------------------------------------------\r\n");
+    LOG("[MCPWM] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance           : APP_MCPWM\r\n");
+    LOG("   Channels Enabled : 1A\r\n");
     LOG("\r\n");
-    LOG("\r\n   Time Base");
-    LOG("\r\n     TB Clk         : 250MHz");
-    LOG("\r\n     Counter Mode   : UpCount");
-    LOG("\r\n     PRD            : 4000 cycles");
-    LOG("\r\n     Frequency      : 62.5 kHz");
+    LOG("   Time Base\r\n");
+    LOG("     TB Clk         : 250MHz\r\n");
+    LOG("     Counter Mode   : UpCount\r\n");
+    LOG("     PRD            : 4000 cycles\r\n");
+    LOG("     Frequency      : 62.5 kHz\r\n");
     LOG("\r\n");
-    LOG("\r\n   PWM");
-    LOG("\r\n     CMPA           : 1000 cycles (25% duty)");
-    LOG("\r\n     Actions 1A     : High on Zero, Low on CMPA hit");
+    LOG("   PWM\r\n");
+    LOG("     CMPA           : 1000 cycles (25% duty)\r\n");
+    LOG("     Actions 1A     : High on Zero, Low on CMPA hit\r\n");
     LOG("\r\n");
-    LOG("\r\n   Event Trigger SOCA");
-    LOG("\r\n     Source         : CMPA event");
-    LOG("\r\n     SOC Period     : 1 (every event)");
-    LOG("\r\n     Target         : ADC0");
+    LOG("   Event Trigger SOCA\r\n");
+    LOG("     Source         : CMPA event\r\n");
+    LOG("     SOC Period     : 1 (every event)\r\n");
+    LOG("     Target         : ADC0\r\n");
     LOG("\r\n");
-    LOG("\r\n   Event Trigger SOCB");
-    LOG("\r\n     Source         : Counter Zero event");
-    LOG("\r\n     SOC Period     : 4 (every 4th event)");
-    LOG("\r\n     Target         : ADC1");
+    LOG("   Event Trigger SOCB\r\n");
+    LOG("     Source         : Counter Zero event\r\n");
+    LOG("     SOC Period     : 4 (every 4th event)\r\n");
+    LOG("     Target         : ADC1\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[ADC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance 1        : APP_ADC0");
-    LOG("\r\n   Trigger Source   : MCPWM SOCA");
-    LOG("\r\n   Sequencers       : 1");
-    LOG("\r\n   SEQ1             :");
-    LOG("\r\n    SOCs            : SOC0 - CH15");
-    LOG("\r\n   Interrupts       :");
-    LOG("\r\n    INT1            : Enabled");
+    LOG("--------------------------------------------\r\n");
+    LOG("[ADC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance 1        : APP_ADC0\r\n");
+    LOG("   Trigger Source   : MCPWM SOCA\r\n");
+    LOG("   Sequencers       : 1\r\n");
+    LOG("   SEQ1             :\r\n");
+    LOG("    SOCs            : SOC0 - CH15\r\n");
+    LOG("   Interrupts       :\r\n");
+    LOG("    INT1            : Enabled\r\n");
     LOG("\r\n");
-    LOG("\r\n Instance 2         : APP_ADC1");
-    LOG("\r\n   Trigger Source   : MCPWM SOCB");
-    LOG("\r\n   Sequencers       : 1");
-    LOG("\r\n   SEQ1             :");
-    LOG("\r\n    SOCs            : SOC0 - CH15");
-    LOG("\r\n   Interrupts       :");
-    LOG("\r\n    INT1            : Enabled");
+    LOG(" Instance 2         : APP_ADC1\r\n");
+    LOG("   Trigger Source   : MCPWM SOCB\r\n");
+    LOG("   Sequencers       : 1\r\n");
+    LOG("   SEQ1             :\r\n");
+    LOG("    SOCs            : SOC0 - CH15\r\n");
+    LOG("   Interrupts       :\r\n");
+    LOG("    INT1            : Enabled\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[VREF] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Reference          : Internal");
-    LOG("\r\n   Mode             : 3.3V range");
+    LOG("--------------------------------------------\r\n");
+    LOG("[VREF] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Reference          : Internal\r\n");
+    LOG("   Mode             : 3.3V range\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[SoC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  SYSCTL");
-    LOG("\r\n   TBCLK            : Disabled. To be enabled in app");
+    LOG("--------------------------------------------\r\n");
+    LOG("[SoC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  SYSCTL\r\n");
+    LOG("   TBCLK            : Disabled. To be enabled in app\r\n");
     LOG("\r\n");
-    LOG("\r\n INTERRUPTS");
-    LOG("\r\n   Instance         : APP_ADC0_INT1_INT");
-    LOG("\r\n     Source         : ADC0 INT1");
-    LOG("\r\n     Handler        : APP_ADC0_INT1_INT_Handler");
+    LOG(" INTERRUPTS\r\n");
+    LOG("   Instance         : APP_ADC0_INT1_INT\r\n");
+    LOG("     Source         : ADC0 INT1\r\n");
+    LOG("     Handler        : APP_ADC0_INT1_INT_Handler\r\n");
     LOG("\r\n");
-    LOG("\r\n   Instance         : APP_ADC1_INT1_INT");
-    LOG("\r\n     Source         : ADC1 INT1");
-    LOG("\r\n     Handler        : APP_ADC1_INT1_INT_Handler");
+    LOG("   Instance         : APP_ADC1_INT1_INT\r\n");
+    LOG("     Source         : ADC1 INT1\r\n");
+    LOG("     Handler        : APP_ADC1_INT1_INT_Handler\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count   : %d", status->errorCount);
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count   : %d\r\n", status->errorCount);
     LOG("\r\n");
-    LOG("\r\n [SECTION 1] SOCA - CMPA Event (No event skipped)");
-    LOG("\r\n   ADC0 Trigger count        : %lu", status->adc0TriggerCount);
-    LOG("\r\n   Expected counter value    : %u", APP_MCPWM_PWM1_CMPA);
-    LOG("\r\n   Counter tolerance         : ±%u", APP_COUNTER_TOLERANCE);
-    LOG("\r\n   Counter readback errors   : %lu", status->adc0CounterErrorCount);
+    LOG(" [SECTION 1] SOCA - CMPA Event (No event skipped)\r\n");
+    LOG("   ADC0 Trigger count        : %lu\r\n", status->adc0TriggerCount);
+    LOG("   Expected counter value    : %u\r\n", APP_MCPWM_PWM1_CMPA);
+    LOG("   Counter tolerance         : ±%u\r\n", APP_COUNTER_TOLERANCE);
+    LOG("   Counter readback errors   : %lu\r\n", status->adc0CounterErrorCount);
 
     /* Show first few samples for ADC0 */
     LOG("\r\n");
-    LOG("\r\n   First %u counter readbacks:", APP_NUM_COUNTER_READBACKS);
+    LOG("   First %u counter readbacks:\r\n", APP_NUM_COUNTER_READBACKS);
     for (uint32_t i = 0; i < APP_NUM_COUNTER_READBACKS && i < status->adc0TriggerCount; i++)
     {
         uint32_t counterValue = status->adc0CounterReadback[i];
-        LOG("\r\n     [%lu] Counter: %lu %s", i, counterValue,
+        LOG("     [%lu] Counter: %lu %s\r\n", i, counterValue,
             ((unsigned)abs((int32_t)counterValue - (int32_t)APP_MCPWM_PWM1_CMPA) > APP_COUNTER_TOLERANCE) ? "(ERROR)"
                                                                                                           : "(OK)");
     }
     LOG("\r\n");
-    LOG("\r\n [SECTION 2] SOCB - Counter Zero Event (Every 4th event)");
-    LOG("\r\n   ADC1 Trigger count        : %lu", status->adc1TriggerCount);
-    LOG("\r\n   Expected counter value    : 0");
-    LOG("\r\n   Counter tolerance         : ±%u", APP_COUNTER_TOLERANCE);
-    LOG("\r\n   Counter readback errors   : %lu", status->adc1CounterErrorCount);
+    LOG(" [SECTION 2] SOCB - Counter Zero Event (Every 4th event)\r\n");
+    LOG("   ADC1 Trigger count        : %lu\r\n", status->adc1TriggerCount);
+    LOG("   Expected counter value    : 0\r\n");
+    LOG("   Counter tolerance         : ±%u\r\n", APP_COUNTER_TOLERANCE);
+    LOG("   Counter readback errors   : %lu\r\n", status->adc1CounterErrorCount);
 
     /* Show first few samples for ADC1 */
     LOG("\r\n");
-    LOG("\r\n   First %u counter readbacks:", APP_NUM_COUNTER_READBACKS);
+    LOG("   First %u counter readbacks:\r\n", APP_NUM_COUNTER_READBACKS);
     for (uint32_t i = 0; i < APP_NUM_COUNTER_READBACKS && i < status->adc1TriggerCount; i++)
     {
         uint32_t counterValue = status->adc1CounterReadback[i];
-        LOG("\r\n     [%lu] Counter: %lu %s", i, counterValue,
+        LOG("     [%lu] Counter: %lu %s\r\n", i, counterValue,
             (counterValue > APP_COUNTER_TOLERANCE) ? "(ERROR)" : "(OK)");
     }
     LOG("\r\n");
-    LOG("\r\n [RATIO VERIFICATION]");
+    LOG(" [RATIO VERIFICATION]\r\n");
     if (status->adc1TriggerCount > 0)
     {
         uint32_t adc0Raw   = status->adc0TriggerCount;
@@ -218,18 +218,18 @@ void App_Log_Status(volatile App_StatusType *status)
         uint32_t adc0Count = adc0Raw - adc0Extra;
         uint32_t adc1Count = status->adc1TriggerCount;
         bool     ratioPass = (adc0Count == (APP_EXPECTED_RATIO * adc1Count));
-        LOG("\r\n   Expected (ADC0:ADC1)      : %u:1 (exact)", APP_EXPECTED_RATIO);
-        LOG("\r\n   ADC0 count (raw)          : %lu", status->adc0TriggerCount);
-        LOG("\r\n   ADC0 extra triggers       : %u", status->extraADC0Triggers);
-        LOG("\r\n   ADC0 count (corrected)    : %lu", adc0Count);
-        LOG("\r\n   ADC1 count                : %lu", adc1Count);
-        LOG("\r\n   Ratio status              : %s", ratioPass ? "PASS" : "FAIL");
+        LOG("   Expected (ADC0:ADC1)      : %u:1 (exact)\r\n", APP_EXPECTED_RATIO);
+        LOG("   ADC0 count (raw)          : %lu\r\n", status->adc0TriggerCount);
+        LOG("   ADC0 extra triggers       : %u\r\n", status->extraADC0Triggers);
+        LOG("   ADC0 count (corrected)    : %lu\r\n", adc0Count);
+        LOG("   ADC1 count                : %lu\r\n", adc1Count);
+        LOG("   Ratio status              : %s\r\n", ratioPass ? "PASS" : "FAIL");
     }
     else
     {
-        LOG("\r\n   Ratio check               : FAIL (No ADC1 triggers)");
+        LOG("   Ratio check               : FAIL (No ADC1 triggers)\r\n");
     }
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
 }
 
 int main()
@@ -238,7 +238,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: mcpwm_adcsoc_trigger_gen example started...");
+    LOG(" [START]: mcpwm_adcsoc_trigger_gen example started...\r\n");
 
     App_Status.errorCount = 0;
 
@@ -306,7 +306,7 @@ int main()
     }
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] mcpwm_adcsoc_trigger_gen example completed!");
+    LOG(" [END] mcpwm_adcsoc_trigger_gen example completed!\r\n");
 
     return 0;
 }

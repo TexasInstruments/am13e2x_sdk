@@ -82,82 +82,82 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: ecap_capture_pwm");
-    LOG("\r\n[TYPE]:    Peripheral_functionality");
-    LOG("\r\n[ABOUT]:   Capture period and duty cycle of PWM");
-    LOG("\r\n           PWM -> GPIO -> Ext loopback -> GPIO -> INPUTXBAR -> ECAP");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    PWM pin to GPIO pin loopback");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: ecap_capture_pwm\r\n");
+    LOG("[TYPE]:    Peripheral_functionality\r\n");
+    LOG("[ABOUT]:   Capture period and duty cycle of PWM\r\n");
+    LOG("           PWM -> GPIO -> Ext loopback -> GPIO -> INPUTXBAR -> ECAP\r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    PWM pin to GPIO pin loopback\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[ECAP] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance  : APP_ECAP");
-    LOG("\r\n    Input       : APP_INPUTXBAR");
-    LOG("\r\n    Mode        : Capture");
-    LOG("\r\n    Clk         : 250MHz");
-    LOG("\r\n    Edges       : R F R");
-    LOG("\r\n    Interrupt   : On event3");
+    LOG("--------------------------------------------\r\n");
+    LOG("[ECAP] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance  : APP_ECAP\r\n");
+    LOG("    Input       : APP_INPUTXBAR\r\n");
+    LOG("    Mode        : Capture\r\n");
+    LOG("    Clk         : 250MHz\r\n");
+    LOG("    Edges       : R F R\r\n");
+    LOG("    Interrupt   : On event3\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[INPUTXBAR] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance  : APP_INPUTXBAR");
-    LOG("\r\n    Src         : GPIO - GPIO_CAPTURE_SIGNAL");
-    LOG("\r\n    Dest        : ECAP - APP_ECAP");
+    LOG("--------------------------------------------\r\n");
+    LOG("[INPUTXBAR] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance  : APP_INPUTXBAR\r\n");
+    LOG("    Src         : GPIO - GPIO_CAPTURE_SIGNAL\r\n");
+    LOG("    Dest        : ECAP - APP_ECAP\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[MCPWM] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance          : APP_MCPWM");
-    LOG("\r\n    Channels Enabled: 1A");
-    LOG("\r\n    Time Base");
-    LOG("\r\n      TB Clk        : 250MHz");
-    LOG("\r\n      Counter Mode  : UpCount");
-    LOG("\r\n      PRD (initial) : 19999. Freq: 12.5KHz");
-    LOG("\r\n    PWM 1");
-    LOG("\r\n      CMPA (initial): 5000 cycles / 25%%");
-    LOG("\r\n      Actions 1A    : High on Zero. Low on CMPA hit");
+    LOG("--------------------------------------------\r\n");
+    LOG("[MCPWM] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance          : APP_MCPWM\r\n");
+    LOG("    Channels Enabled: 1A\r\n");
+    LOG("    Time Base\r\n");
+    LOG("      TB Clk        : 250MHz\r\n");
+    LOG("      Counter Mode  : UpCount\r\n");
+    LOG("      PRD (initial) : 19999. Freq: 12.5KHz\r\n");
+    LOG("    PWM 1\r\n");
+    LOG("      CMPA (initial): 5000 cycles / 25%%\r\n");
+    LOG("      Actions 1A    : High on Zero. Low on CMPA hit\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[GPIO] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Pin: GPIO_CAPTURE_SIGNAL_PIN");
-    LOG("\r\n      Direction: Input");
+    LOG("--------------------------------------------\r\n");
+    LOG("[GPIO] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Pin: GPIO_CAPTURE_SIGNAL_PIN\r\n");
+    LOG("      Direction: Input\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count   : %d", status->errorCount);
-    LOG("\r\n Total test cases       : %d", APP_NUM_TEST_CASES);
-    LOG("\r\n Tolerance              : ±%.1f %%", (double)APP_TOLERANCE_PERCENT);
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count   : %d\r\n", status->errorCount);
+    LOG(" Total test cases       : %d\r\n", APP_NUM_TEST_CASES);
+    LOG(" Tolerance              : ±%.1f %%\r\n", (double)APP_TOLERANCE_PERCENT);
     for (uint32_t i = 0; i < APP_NUM_TEST_CASES; i++)
     {
-        LOG("\r\n   Set PWM Period (ns)          : %.3f ", (double)status->setPeriodNanoSeconds[i]);
-        LOG("\r\n   Set PWM Duty (percent)       : %.1f %", (double)status->setDutyPercent[i]);
-        LOG("\r\n   Measured Period (ns)         : %.3f ", (double)status->measuredPeriodNanoSeconds[i]);
-        LOG("\r\n   Measured Duty (percent)      : %.1f %", (double)status->measuredDutyPercent[i]);
-        LOG("\r\n   Status                       : %s", (status->isTestFail[i]) ? "FAIL" : "PASS");
+        LOG("   Set PWM Period (ns)          : %.3f \r\n", (double)status->setPeriodNanoSeconds[i]);
+        LOG("   Set PWM Duty (percent)       : %.1f %\r\n", (double)status->setDutyPercent[i]);
+        LOG("   Measured Period (ns)         : %.3f \r\n", (double)status->measuredPeriodNanoSeconds[i]);
+        LOG("   Measured Duty (percent)      : %.1f %\r\n", (double)status->measuredDutyPercent[i]);
+        LOG("   Status                       : %s\r\n", (status->isTestFail[i]) ? "FAIL" : "PASS");
         LOG("\r\n");
     }
-    LOG("\r\n Cases with period Error  : %lu", status->periodErrorCount);
-    LOG("\r\n Cases with duty Error    : %lu", status->dutyErrorCount);
-    LOG("\r\n=============================================");
+    LOG(" Cases with period Error  : %lu\r\n", status->periodErrorCount);
+    LOG(" Cases with duty Error    : %lu\r\n", status->dutyErrorCount);
+    LOG("=============================================\r\n");
 }
 
 void APP_ECAP_INT_Handler()
@@ -226,7 +226,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: ecap_capture_pwm example started...");
+    LOG(" [START]: ecap_capture_pwm example started...\r\n");
 
     App_Status.errorCount = 0;
 
@@ -348,7 +348,7 @@ int main()
     DL_MCPWM_disableTBCLK();
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] ecap_capture_pwm example completed!");
+    LOG(" [END] ecap_capture_pwm example completed!\r\n");
 
     return 0;
 }

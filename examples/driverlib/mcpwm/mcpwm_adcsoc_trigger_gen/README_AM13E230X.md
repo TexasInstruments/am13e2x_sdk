@@ -94,9 +94,16 @@ Monitor 1 channel of APP_MCPWM on scope/logic analyzer
 
 - Connect: BoosterPack header J4 pin 40 (APP_MCPWM_1A) to Scope/Logic analyzer
 
+LED Details:
+PASS LED (LED5), FAIL LED (LED4)
+
 :::
 :::{group-tab} AM13E230X SOM
 
 - Connect: HSEC PIN 58 (PB3) (APP_MCPWM_1A) to Scope/Logic analyzer
+
+LED Details:
+PASS LED (D4), FAIL LED (D3)
+
 :::
 ::::

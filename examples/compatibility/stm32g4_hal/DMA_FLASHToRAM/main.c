@@ -177,7 +177,7 @@ int main(void)
         if (transferErrorDetected == 1)
         {
             BSP_LED_Off(LED2);
-            LOG("\r\n [SUMMARY] Example FAIL !");
+            LOG("[SUMMARY] Example FAIL !\r\n");
             break;
         }
         if (transferCompleteDetected == 1)
@@ -185,12 +185,12 @@ int main(void)
             if (0 == memcmp(aSRC_Const_Buffer, aDST_Buffer, sizeof(aSRC_Const_Buffer)))
             {
                 BSP_LED_On(LED2);
-                LOG("\r\n [SUMMARY] Example PASS !");
+                LOG("[SUMMARY] Example PASS !\r\n");
             }
             else
             {
                 BSP_LED_Off(LED2);
-                LOG("\r\n [SUMMARY] Example FAIL !");
+                LOG("[SUMMARY] Example FAIL !\r\n");
             }
             break;
         }

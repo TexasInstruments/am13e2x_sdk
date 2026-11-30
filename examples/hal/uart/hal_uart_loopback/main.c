@@ -130,7 +130,7 @@ int main(void)
 
     LOG_ASSERT(0 == strcmp(rxString, txString), "Mismatch in RX and TX data \r\n");
 
-    LOG("\r\n [SUMMARY] Example PASS !");
+    LOG("[SUMMARY] Example PASS !\r\n");
 
     return 0;
 }

@@ -53,10 +53,16 @@ Validation: Measured values are compared against expected values with a ±5% tol
 
 No external connections required
 
+LED Details:
+PASS LED (LED5), FAIL LED (LED4)
+
 :::
 :::{group-tab} AM13E230X SOM
 
 No external connections required
+
+LED Details:
+PASS LED (D4), FAIL LED (D3)
 
 :::
 ::::

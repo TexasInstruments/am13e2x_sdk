@@ -63,23 +63,26 @@ extern "C" {
 #define FASTRTS_TMU_FLAGS_LVF ((uint32_t)0x00000002U)
 
 /** \brief sinf - remapped RTS functions to TMU CDE intrinsics */
-#define sinf   sinf_tmu
+#define sinf     sinf_tmu
 /** \brief cosf - remapped RTS functions to TMU CDE intrinsics */
-#define cosf   cosf_tmu
+#define cosf     cosf_tmu
 /** \brief asinf - remapped RTS functions to TMU CDE intrinsics */
-#define asinf  asinf_tmu
+#define asinf    asinf_tmu
 /** \brief acosf - remapped RTS functions to TMU CDE intrinsics */
-#define acosf  acosf_tmu
-/** \brief atanf - remapped RTS functions to TMU CDE intrinsics */
-#define atanf  atanf_tmu
+#define acosf    acosf_tmu
+/** \brief atanf - remapped RTS functions to TMU CDE intrinsics, implemented via atan2f_tmu(x, 1.0f)
+ * \note For better performance, prefer calling atanf_tmu() directly instead of this macro
+ * when the input is known to be in the range [-1, 1]; outside that range its result is not valid.
+ */
+#define atanf(x) atan2f_tmu((x), 1.0f)
 /** \brief atan2f - remapped RTS functions to TMU CDE intrinsics */
-#define atan2f atan2f_tmu
+#define atan2f   atan2f_tmu
 /** \brief expf - remapped RTS functions to TMU CDE intrinsics */
-#define expf   expf_tmu
+#define expf     expf_tmu
 /** \brief logf - remapped RTS functions to TMU CDE intrinsics */
-#define logf   logf_tmu
+#define logf     logf_tmu
 /** \brief sqrtf - remapped RTS functions to TMU CDE intrinsics */
-#define sqrtf  sqrtf_tmu
+#define sqrtf    sqrtf_tmu
 
 /* ========================================================================== */
 /*                 Public Typedefs                                            */
@@ -122,7 +125,10 @@ __STATIC_FORCEINLINE float cosf_tmu(float x)
     return out.f32;
 }
 
-/** \brief atanf operation */
+/** \brief atanf operation
+ *
+ * \note x must be in the range [-1, 1]
+ */
 __STATIC_FORCEINLINE float atanf_tmu(float x)
 {
     FASTRTS_TMU_FloatUInt32 in, out;

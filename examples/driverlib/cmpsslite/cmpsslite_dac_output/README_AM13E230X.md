@@ -52,10 +52,16 @@ DAC Out pin to ADC input pin loopback
 
 - Connect: BoosterPack header J3 pin 30 to BoosterPack header J3 pin 23
 
+LED Details:
+PASS LED (LED5), FAIL LED (LED4)
+
 :::
 :::{group-tab} AM13E230X SOM
 
 - Connect: HSEC PIN 9 (PA4) to HSEC PIN 21 (PA16)
+
+LED Details:
+PASS LED (D4), FAIL LED (D3)
 
 :::
 ::::

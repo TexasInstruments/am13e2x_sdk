@@ -94,152 +94,152 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: mcpwm_tripzone");
-    LOG("\r\n[TYPE]:    Peripheral_functionality");
-    LOG("\r\n[ABOUT]:   Demonstrates MCPWM trip zone functionality with GPIO fault input");
-    LOG("\r\n           ");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    Monitor 2 channels of APP_MCPWM on scope/logic analyzer");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: mcpwm_tripzone\r\n");
+    LOG("[TYPE]:    Peripheral_functionality\r\n");
+    LOG("[ABOUT]:   Demonstrates MCPWM trip zone functionality with GPIO fault input\r\n");
+    LOG("           \r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    Monitor 2 channels of APP_MCPWM on scope/logic analyzer\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[MCPWM] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance           : APP_MCPWM");
-    LOG("\r\n   Channels Enabled : 1A, 1B");
+    LOG("--------------------------------------------\r\n");
+    LOG("[MCPWM] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance           : APP_MCPWM\r\n");
+    LOG("   Channels Enabled : 1A, 1B\r\n");
     LOG("\r\n");
-    LOG("\r\n   Time Base");
-    LOG("\r\n     TB Clk         : 250MHz");
-    LOG("\r\n     Counter Mode   : UpCount");
-    LOG("\r\n     PRD            : 20000 cycles");
-    LOG("\r\n     Frequency      : 12.5 kHz");
+    LOG("   Time Base\r\n");
+    LOG("     TB Clk         : 250MHz\r\n");
+    LOG("     Counter Mode   : UpCount\r\n");
+    LOG("     PRD            : 20000 cycles\r\n");
+    LOG("     Frequency      : 12.5 kHz\r\n");
     LOG("\r\n");
-    LOG("\r\n   PWM");
-    LOG("\r\n     CMPA           : 19500 cycles (97.5% duty)");
-    LOG("\r\n     CMPB           : 19500 cycles (97.5% duty)");
-    LOG("\r\n     Actions 1A     : High on Zero, Low on CMPA hit");
-    LOG("\r\n     Actions 1B     : High on Zero, Low on CMPB hit");
+    LOG("   PWM\r\n");
+    LOG("     CMPA           : 19500 cycles (97.5% duty)\r\n");
+    LOG("     CMPB           : 19500 cycles (97.5% duty)\r\n");
+    LOG("     Actions 1A     : High on Zero, Low on CMPA hit\r\n");
+    LOG("     Actions 1B     : High on Zero, Low on CMPB hit\r\n");
     LOG("\r\n");
-    LOG("\r\n   Trip Zone");
-    LOG("\r\n     Source         : GPIO (TZ1)");
-    LOG("\r\n     Trip Type      : One-Shot (latched)");
-    LOG("\r\n     Trip Action    : Force PWM outputs LOW");
+    LOG("   Trip Zone\r\n");
+    LOG("     Source         : GPIO (TZ1)\r\n");
+    LOG("     Trip Type      : One-Shot (latched)\r\n");
+    LOG("     Trip Action    : Force PWM outputs LOW\r\n");
     LOG("\r\n");
-    LOG("\r\n   Event Trigger");
-    LOG("\r\n     Interrupt src  : Trip Zone OST Signal");
+    LOG("   Event Trigger\r\n");
+    LOG("     Interrupt src  : Trip Zone OST Signal\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[ECAP] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance 1        : APP_ECAP_TRIP_INPUT_CAPTURE");
-    LOG("\r\n   Mode             : One-shot Capture");
-    LOG("\r\n   Input Source     : GPIO trip input (event1)");
-    LOG("\r\n   Sync Source      : APP_MCPWM SYNCOUT (Ctr == Zero)");
-    LOG("\r\n   Interrupt        : On event1 capture");
+    LOG("--------------------------------------------\r\n");
+    LOG("[ECAP] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance 1        : APP_ECAP_TRIP_INPUT_CAPTURE\r\n");
+    LOG("   Mode             : One-shot Capture\r\n");
+    LOG("   Input Source     : GPIO trip input (event1)\r\n");
+    LOG("   Sync Source      : APP_MCPWM SYNCOUT (Ctr == Zero)\r\n");
+    LOG("   Interrupt        : On event1 capture\r\n");
     LOG("\r\n");
-    LOG("\r\n Instance 2         : APP_ECAP_MCPWM_CAPTURE");
-    LOG("\r\n   Mode             : Continuous Capture");
-    LOG("\r\n   Input Source     : MCPWM trip event (event2)");
-    LOG("\r\n   Sync Source      : APP_MCPWM SYNCOUT (Ctr == Zero)");
-    LOG("\r\n   Interrupt        : On event2 capture");
+    LOG(" Instance 2         : APP_ECAP_MCPWM_CAPTURE\r\n");
+    LOG("   Mode             : Continuous Capture\r\n");
+    LOG("   Input Source     : MCPWM trip event (event2)\r\n");
+    LOG("   Sync Source      : APP_MCPWM SYNCOUT (Ctr == Zero)\r\n");
+    LOG("   Interrupt        : On event2 capture\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[GPIO] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance 1         : APP_TZ_GPIO_TRIP_GEN_PIN");
-    LOG("\r\n   Purpose          : Trip generator - toggles to trigger trip");
+    LOG("--------------------------------------------\r\n");
+    LOG("[GPIO] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance 1         : APP_TZ_GPIO_TRIP_GEN_PIN\r\n");
+    LOG("   Purpose          : Trip generator - toggles to trigger trip\r\n");
     LOG("\r\n");
-    LOG("\r\n Instance 2         : APP_TZ_GPIO_TRIP_IN_PIN");
-    LOG("\r\n   Purpose          : Trip input - connected to TZ1");
+    LOG(" Instance 2         : APP_TZ_GPIO_TRIP_IN_PIN\r\n");
+    LOG("   Purpose          : Trip input - connected to TZ1\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[VREF] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Reference          : Internal");
-    LOG("\r\n   Mode             : 3.3V range");
+    LOG("--------------------------------------------\r\n");
+    LOG("[VREF] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Reference          : Internal\r\n");
+    LOG("   Mode             : 3.3V range\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[SoC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  SYSCTL");
-    LOG("\r\n   TBCLK            : Disabled. To be enabled in app");
+    LOG("--------------------------------------------\r\n");
+    LOG("[SoC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  SYSCTL\r\n");
+    LOG("   TBCLK            : Disabled. To be enabled in app\r\n");
     LOG("\r\n");
-    LOG("\r\n INTERRUPTS");
-    LOG("\r\n   Instance         : APP_MCPWM_INT");
-    LOG("\r\n     Source         : APP_MCPWM");
-    LOG("\r\n     Handler        : APP_MCPWM_INT_Handler");
+    LOG(" INTERRUPTS\r\n");
+    LOG("   Instance         : APP_MCPWM_INT\r\n");
+    LOG("     Source         : APP_MCPWM\r\n");
+    LOG("     Handler        : APP_MCPWM_INT_Handler\r\n");
     LOG("\r\n");
-    LOG("\r\n   Instance         : APP_ECAP_TRIP_INPUT_CAPTURE_INT");
-    LOG("\r\n     Source         : ECAP0");
-    LOG("\r\n     Handler        : APP_ECAP_TRIP_INPUT_CAPTURE_INT_Handler");
+    LOG("   Instance         : APP_ECAP_TRIP_INPUT_CAPTURE_INT\r\n");
+    LOG("     Source         : ECAP0\r\n");
+    LOG("     Handler        : APP_ECAP_TRIP_INPUT_CAPTURE_INT_Handler\r\n");
     LOG("\r\n");
-    LOG("\r\n   Instance         : APP_ECAP_MCPWM_CAPTURE_INT");
-    LOG("\r\n     Source         : ECAP1");
-    LOG("\r\n     Handler        : APP_ECAP_MCPWM_CAPTURE_INT_Handler");
+    LOG("   Instance         : APP_ECAP_MCPWM_CAPTURE_INT\r\n");
+    LOG("     Source         : ECAP1\r\n");
+    LOG("     Handler        : APP_ECAP_MCPWM_CAPTURE_INT_Handler\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count   : %d", status->errorCount);
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count   : %d\r\n", status->errorCount);
     LOG("\r\n");
-    LOG("\r\n [TRIP ZONE STATUS]");
-    LOG("\r\n   Interrupt occurred        : %s", status->tripZoneInterruptOccurred ? "YES" : "NO");
-    LOG("\r\n   Trip flag set             : %s", status->tripZoneFlagSet ? "YES" : "NO");
+    LOG(" [TRIP ZONE STATUS]\r\n");
+    LOG("   Interrupt occurred        : %s\r\n", status->tripZoneInterruptOccurred ? "YES" : "NO");
+    LOG("   Trip flag set             : %s\r\n", status->tripZoneFlagSet ? "YES" : "NO");
     LOG("\r\n");
-    LOG("\r\n [ECAP TIMESTAMP CAPTURE]");
-    LOG("\r\n   GPIO fault edge captured            : %s", status->ecapGpioCaptureOccurred ? "YES" : "NO");
-    LOG("\r\n   MCPWM output falling edge captured  : %s", status->ecapMcpwmCaptureOccurred ? "YES" : "NO");
-    LOG("\r\n   GPIO fault edge timestamp           : %lu cycles", status->ecapGpioFaultTimestamp);
-    LOG("\r\n   MCPWM output falling edge timestamp : %lu cycles", status->ecapMcpwmFallingEdgeTimestamp);
+    LOG(" [ECAP TIMESTAMP CAPTURE]\r\n");
+    LOG("   GPIO fault edge captured            : %s\r\n", status->ecapGpioCaptureOccurred ? "YES" : "NO");
+    LOG("   MCPWM output falling edge captured  : %s\r\n", status->ecapMcpwmCaptureOccurred ? "YES" : "NO");
+    LOG("   GPIO fault edge timestamp           : %lu cycles\r\n", status->ecapGpioFaultTimestamp);
+    LOG("   MCPWM output falling edge timestamp : %lu cycles\r\n", status->ecapMcpwmFallingEdgeTimestamp);
     LOG("\r\n");
-    LOG("\r\n [TIMING VALIDATION]");
-    LOG("\r\n   Both timestamps valid     : %s", status->timestampValid ? "YES" : "NO");
-    LOG("\r\n   Timestamp diff valid      : %s", status->timestampDiffValid ? "YES" : "NO");
-    LOG("\r\n   Time difference           : %lu cycles", status->timestampDifference);
+    LOG(" [TIMING VALIDATION]\r\n");
+    LOG("   Both timestamps valid     : %s\r\n", status->timestampValid ? "YES" : "NO");
+    LOG("   Timestamp diff valid      : %s\r\n", status->timestampDiffValid ? "YES" : "NO");
+    LOG("   Time difference           : %lu cycles\r\n", status->timestampDifference);
     if (status->errorCount != 0)
     {
         LOG("\r\n");
-        LOG("\r\n [ERROR BREAKDOWN]");
+        LOG(" [ERROR BREAKDOWN]\r\n");
     }
     if (!status->tripZoneInterruptOccurred)
     {
-        LOG("\r\n   - Trip zone interrupt did not occur");
+        LOG("   - Trip zone interrupt did not occur\r\n");
     }
     if (!status->tripZoneFlagSet)
     {
-        LOG("\r\n   - Trip zone flag not set");
+        LOG("   - Trip zone flag not set\r\n");
     }
     if (!status->ecapGpioCaptureOccurred)
     {
-        LOG("\r\n   - GPIO ECAP capture did not occur");
+        LOG("   - GPIO ECAP capture did not occur\r\n");
     }
     if (!status->ecapMcpwmCaptureOccurred)
     {
-        LOG("\r\n   - MCPWM ECAP capture did not occur");
+        LOG("   - MCPWM ECAP capture did not occur\r\n");
     }
     if (!status->timestampValid)
     {
-        LOG("\r\n   - One or both timestamps are zero/invalid");
+        LOG("   - One or both timestamps are zero/invalid\r\n");
     }
     if (!status->timestampDiffValid)
     {
-        LOG("\r\n   - Timestamp difference invalid (should be positive and <= %u cycles)", APP_TIMESTAMP_DIFF_MAX);
+        LOG("   - Timestamp difference invalid (should be positive and <= %u cycles)\r\n", APP_TIMESTAMP_DIFF_MAX);
     }
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
 }
 
 int main()
@@ -248,7 +248,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: mcpwm_tripzone example started...");
+    LOG(" [START]: mcpwm_tripzone example started...\r\n");
 
     App_Status.errorCount = 0;
 
@@ -322,7 +322,7 @@ int main()
     App_ValidateTimestamp(&App_Status);
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] mcpwm_tripzone example completed!");
+    LOG(" [END] mcpwm_tripzone example completed!\r\n");
 
     return 0;
 }

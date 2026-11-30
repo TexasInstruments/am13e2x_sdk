@@ -110,11 +110,11 @@ int main()
 
     if ((timeout > 0) && (memcmp(App_SrcBuffer, App_DestBuffer, sizeof(App_SrcBuffer)) == 0))
     {
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
 
     return 0;

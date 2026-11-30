@@ -61,9 +61,16 @@ Analog signal input to ADC pin
 
 - Connect: BoosterPack header J3 pin 23 to Analog signal from an external source
 
+LED Details:
+PASS LED (LED5), FAIL LED (LED4)
+
 :::
 :::{group-tab} AM13E230X SOM
 
 - Connect: HSEC PIN 21 (PA16) to Analog signal from an external source
+
+LED Details:
+PASS LED (D4), FAIL LED (D3)
+
 :::
 ::::

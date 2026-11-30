@@ -192,8 +192,44 @@ NMI_Handler     PROC
 HardFault_Handler\
                 PROC
                 EXPORT  HardFault_Handler         [WEAK]
-                B       .
+
+                ; Keil compiler assumes semihosting-based printf by default
+                ;
+                ; From reset, we see following call chain:
+                ; Reset_Handler -> __main -> __scatterload -> __rt_entry_sh -> __rt_lib_init ->
+                ; _initio -> freopen -> ... -> _sys_open -> BKPT #0xAB
+                ;
+                ; If program runs above sequence without Debugger connection, we enter HardFault
+                ; To avoid above, Segger has documented workaround:
+                ; HardFault_Handler skips Breakpoint if BKPT #0xAB
+
+                ; Copy previously selected stack pointer to R0
+                TST     LR, #4                  ; Check EXC_RETURN in Link register bit 2
+                ITE     EQ
+                MRSEQ   R0, MSP                 ; Stacking was using MSP
+                MRSNE   R0, PSP                 ; Stacking was using PSP
+
+                ; Check if HardFault has been caused by software break (HFSR.DEBUGEVT)
+                ; Otherwise stay in HardFault handler
+                LDR     R1, =0xE000ED2C         ; NVIC_HFSR
+                LDR     R2, [R1]
+                LSLS    R2, R2, #1              ; Shift bit 31 into carry
+Fault_Loop
+                BCC     Fault_Loop              ; Carry == 0: HardFault caused by other reason, stay here
+
+                ; Reset HardFault status
+                STR     R2, [R1]                ; Write back to NVIC_HFSR
+
+                ; Modify return address to return to next instruction after BKPT
+                LDR     R1, [R0, #24]           ; R0 == Current SP, stacked PC is at offset 24
+                ADDS    R1, #2                  ; BKPT is a 16-bit instruction
+                STR     R1, [R0, #24]           ; *(pStack + 6u) += 2u
+
+                ; Return
+                BX      LR
+
                 ENDP
+
 SVC_Handler     PROC
                 EXPORT  SVC_Handler               [WEAK]
                 B       .

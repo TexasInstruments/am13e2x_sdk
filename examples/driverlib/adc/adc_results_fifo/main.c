@@ -94,59 +94,59 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: adc_results_fifo");
-    LOG("\r\n[TYPE]:    Peripheral_functionality");
-    LOG("\r\n[ABOUT]:   Demonstrates efficient ADC data collection using per‑sequencer hardware FIFO buffers.");
-    LOG("\r\n           ");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    Analog signal input to ADC pin");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: adc_results_fifo\r\n");
+    LOG("[TYPE]:    Peripheral_functionality\r\n");
+    LOG("[ABOUT]:   Demonstrates efficient ADC data collection using per‑sequencer hardware FIFO buffers.\r\n");
+    LOG("           \r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    Analog signal input to ADC pin\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[ADC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    1 instance, 2 sequencers (SEQ1 and SEQ2). SEQ1 handles SOC0-SOC3, SEQ2 handles SOC4-SOC15.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[ADC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    1 instance, 2 sequencers (SEQ1 and SEQ2). SEQ1 handles SOC0-SOC3, SEQ2 handles SOC4-SOC15.\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[GPIO] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    PASS LED (PASS_LED), FAIL LED (FAIL_LED).");
+    LOG("--------------------------------------------\r\n");
+    LOG("[GPIO] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    PASS LED (PASS_LED), FAIL LED (FAIL_LED).\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[VREF] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Internal reference voltage. 3.3V reference range.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[VREF] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Internal reference voltage. 3.3V reference range.\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[SoC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Interrupts - ADC INT1 and INT2.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[SoC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Interrupts - ADC INT1 and INT2.\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count   : %d", status->errorCount);
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count   : %d\r\n", status->errorCount);
     uint32_t i;
     for (i = 0; i < APP_ADC_NUM_ITERATIONS; ++i)
     {
-        LOG("\r\n\r\n Iteration %u", (unsigned)(i + 1));
+        LOG("\r\n Iteration %u\r\n", (unsigned)(i + 1));
         if (status->fifoTimeout[i])
         {
-            LOG("\r\n   [ERROR] FIFO timeout");
+            LOG("   [ERROR] FIFO timeout\r\n");
         }
         else
         {
@@ -154,27 +154,27 @@ void App_Log_Status(volatile App_StatusType *status)
             uint16_t seq1soc1Result = status->iterationSeq1Results[i][1];
             uint16_t seq2soc4Result = status->iterationSeq2Results[i][0];
             uint16_t seq2soc5Result = status->iterationSeq2Results[i][1];
-            LOG("\r\n   SEQ1: SOC0 = %u SOC1 = %u | SEQ2: SOC4 = %u SOC5 = %u", (unsigned)seq1soc0Result,
+            LOG("   SEQ1: SOC0 = %u SOC1 = %u | SEQ2: SOC4 = %u SOC5 = %u\r\n", (unsigned)seq1soc0Result,
                 (unsigned)seq1soc1Result, (unsigned)seq2soc4Result, (unsigned)seq2soc5Result);
             if (status->seq1PendingReadsError[i])
             {
-                LOG("\r\n   [ERROR] SEQ1 - Unexpected pending reads count");
+                LOG("   [ERROR] SEQ1 - Unexpected pending reads count\r\n");
             }
             if (status->seq2PendingReadsError[i])
             {
-                LOG("\r\n   [ERROR] SEQ2 - Unexpected pending reads count");
+                LOG("   [ERROR] SEQ2 - Unexpected pending reads count\r\n");
             }
             if (status->iterationPassed[i])
             {
-                LOG("\r\n   [PASS] All results valid");
+                LOG("   [PASS] All results valid\r\n");
             }
             else
             {
-                LOG("\r\n   [FAIL] Out‑of‑range result");
+                LOG("   [FAIL] Out‑of‑range result\r\n");
             }
         }
     }
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
 }
 
 int main()
@@ -183,7 +183,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: adc_results_fifo example started...");
+    LOG(" [START]: adc_results_fifo example started...\r\n");
 
     App_Status.errorCount = 0;
 
@@ -314,7 +314,7 @@ int main()
     DL_ADC_disablePower(APP_ADC_INST);
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] adc_results_fifo example completed!");
+    LOG(" [END] adc_results_fifo example completed!\r\n");
 
     return 0;
 }

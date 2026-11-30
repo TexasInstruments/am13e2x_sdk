@@ -82,69 +82,69 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: adc_timg_trigger");
-    LOG("\r\n[TYPE]:    Multi_peripheral");
-    LOG("\r\n[ABOUT]:   Demonstrates ADC conversions triggered by the TimerG's zero-event.");
-    LOG("\r\n           ");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    Analog signal input to ADC pin");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: adc_timg_trigger\r\n");
+    LOG("[TYPE]:    Multi_peripheral\r\n");
+    LOG("[ABOUT]:   Demonstrates ADC conversions triggered by the TimerG's zero-event.\r\n");
+    LOG("           \r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    Analog signal input to ADC pin\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[ADC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    1 instance, SEQ1 configured to respond to TimerG trigger.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[ADC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    1 instance, SEQ1 configured to respond to TimerG trigger.\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[TIMG] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    1 instance.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[TIMG] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    1 instance.\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[GPIO] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    PASS LED (PASS_LED), FAIL LED (FAIL_LED).");
+    LOG("--------------------------------------------\r\n");
+    LOG("[GPIO] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    PASS LED (PASS_LED), FAIL LED (FAIL_LED).\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[VREF] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Internal reference voltage. 3.3V reference range.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[VREF] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Internal reference voltage. 3.3V reference range.\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[SoC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    ADC INT1, TIMG INT.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[SoC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    ADC INT1, TIMG INT.\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count   : %d", status->errorCount);
-    LOG("\r\n Timer trigger count    : %d", status->timerTriggerCount);
-    LOG("\r\n ADC conversion count   : %d", status->sampleIdx);
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count   : %d\r\n", status->errorCount);
+    LOG(" Timer trigger count    : %d\r\n", status->timerTriggerCount);
+    LOG(" ADC conversion count   : %d\r\n", status->sampleIdx);
 
     /* Log mismatch between timer interrupts fired and ADC samples converted */
     if (status->timerAdcCountMismatch)
     {
         uint32_t timerCount  = status->timerTriggerCount;
         uint32_t sampleCount = status->sampleIdx;
-        LOG("\r\n [ERROR] TimerG interrupt count mismatch: expected %u, got %u", (unsigned)timerCount,
+        LOG(" [ERROR] TimerG interrupt count mismatch: expected %u, got %u\r\n", (unsigned)timerCount,
             (unsigned)sampleCount);
     }
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
 }
 
 int main()
@@ -153,7 +153,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: adc_timg_trigger example started...");
+    LOG(" [START]: adc_timg_trigger example started...\r\n");
 
     App_Status.errorCount = 0;
 
@@ -217,7 +217,7 @@ int main()
     DL_ADC_disablePower(APP_ADC_INST);
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] adc_timg_trigger example completed!");
+    LOG(" [END] adc_timg_trigger example completed!\r\n");
 
     return 0;
 }

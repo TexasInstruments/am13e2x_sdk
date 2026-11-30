@@ -84,116 +84,116 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: mcpwm_basic_pwm_generation");
-    LOG("\r\n[TYPE]:    Peripheral_functionality");
-    LOG("\r\n[ABOUT]:   6 channel PWM generation and modulation");
-    LOG("\r\n           ");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    Monitor 6 channels of APP_MCPWM on scope/logic analyzer");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: mcpwm_basic_pwm_generation\r\n");
+    LOG("[TYPE]:    Peripheral_functionality\r\n");
+    LOG("[ABOUT]:   6 channel PWM generation and modulation\r\n");
+    LOG("           \r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    Monitor 6 channels of APP_MCPWM on scope/logic analyzer\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[MCPWM] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance          : APP_MCPWM");
-    LOG("\r\n    Channels Enabled: 1A,1B,2A,2B,3A,3B");
+    LOG("--------------------------------------------\r\n");
+    LOG("[MCPWM] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance          : APP_MCPWM\r\n");
+    LOG("    Channels Enabled: 1A,1B,2A,2B,3A,3B\r\n");
     LOG("\r\n");
-    LOG("\r\n    Time Base");
-    LOG("\r\n      TB Clk        : 250MHz");
-    LOG("\r\n      Counter Mode  : UpCount");
-    LOG("\r\n      PRD (initial) : 19999. Freq: 12.5KHz");
+    LOG("    Time Base\r\n");
+    LOG("      TB Clk        : 250MHz\r\n");
+    LOG("      Counter Mode  : UpCount\r\n");
+    LOG("      PRD (initial) : 19999. Freq: 12.5KHz\r\n");
     LOG("\r\n");
-    LOG("\r\n    PWM 1");
-    LOG("\r\n      CMPA (initial): 5000 cycles / 25%%");
-    LOG("\r\n      CMPB (initial): 5000 cycles / 25%%");
-    LOG("\r\n      Actions 1A    : High on Zero. Low on CMPA hit");
-    LOG("\r\n      Actions 1B    : High on Zero. Low on CMPB hit");
-    LOG("\r\n    PWM 2");
-    LOG("\r\n      CMPA (initial): 5000 cycles / 25%%");
-    LOG("\r\n      CMPB (initial): 5000 cycles / 25%%");
-    LOG("\r\n      Actions 2A    : High on Zero. Low on CMPA hit");
-    LOG("\r\n      Actions 2B    : High on Zero. Low on CMPB hit");
-    LOG("\r\n    PWM 3");
-    LOG("\r\n      CMPA (initial): 5000 cycles / 25%%");
-    LOG("\r\n      CMPB (initial): 5000 cycles / 25%%");
-    LOG("\r\n      Actions 3A    : High on Zero. Low on CMPA hit");
-    LOG("\r\n      Actions 3B    : High on Zero. Low on CMPB hit");
+    LOG("    PWM 1\r\n");
+    LOG("      CMPA (initial): 5000 cycles / 25%%\r\n");
+    LOG("      CMPB (initial): 5000 cycles / 25%%\r\n");
+    LOG("      Actions 1A    : High on Zero. Low on CMPA hit\r\n");
+    LOG("      Actions 1B    : High on Zero. Low on CMPB hit\r\n");
+    LOG("    PWM 2\r\n");
+    LOG("      CMPA (initial): 5000 cycles / 25%%\r\n");
+    LOG("      CMPB (initial): 5000 cycles / 25%%\r\n");
+    LOG("      Actions 2A    : High on Zero. Low on CMPA hit\r\n");
+    LOG("      Actions 2B    : High on Zero. Low on CMPB hit\r\n");
+    LOG("    PWM 3\r\n");
+    LOG("      CMPA (initial): 5000 cycles / 25%%\r\n");
+    LOG("      CMPB (initial): 5000 cycles / 25%%\r\n");
+    LOG("      Actions 3A    : High on Zero. Low on CMPA hit\r\n");
+    LOG("      Actions 3B    : High on Zero. Low on CMPB hit\r\n");
     LOG("\r\n");
-    LOG("\r\n    Deadband        : Unused");
-    LOG("\r\n    TripZone        : Unused");
-    LOG("\r\n    Event Trigger");
-    LOG("\r\n      ET1 Source    : Ctr=Zero event");
-    LOG("\r\n      ET1 Period    : Every 1 event");
-    LOG("\r\n      Interrupt src : ET1");
+    LOG("    Deadband        : Unused\r\n");
+    LOG("    TripZone        : Unused\r\n");
+    LOG("    Event Trigger\r\n");
+    LOG("      ET1 Source    : Ctr=Zero event\r\n");
+    LOG("      ET1 Period    : Every 1 event\r\n");
+    LOG("      Interrupt src : ET1\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[ECAP] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance  : APP_ECAP_PWMA_CAPTURE");
-    LOG("\r\n    Input       : APP_INPUTXBAR");
-    LOG("\r\n    Mode        : Capture");
-    LOG("\r\n    Clk         : 250MHz");
-    LOG("\r\n    Edges       : R F R");
-    LOG("\r\n    Interrupt   : On event3");
+    LOG("--------------------------------------------\r\n");
+    LOG("[ECAP] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance  : APP_ECAP_PWMA_CAPTURE\r\n");
+    LOG("    Input       : APP_INPUTXBAR\r\n");
+    LOG("    Mode        : Capture\r\n");
+    LOG("    Clk         : 250MHz\r\n");
+    LOG("    Edges       : R F R\r\n");
+    LOG("    Interrupt   : On event3\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[INPUTXBAR] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance  : APP_INPUTXBAR");
-    LOG("\r\n    Src         : GPIO - of APP_MCPWM 1A");
-    LOG("\r\n    Dest        : ECAP - APP_ECAP_PWMA_CAPTURE");
+    LOG("--------------------------------------------\r\n");
+    LOG("[INPUTXBAR] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance  : APP_INPUTXBAR\r\n");
+    LOG("    Src         : GPIO - of APP_MCPWM 1A\r\n");
+    LOG("    Dest        : ECAP - APP_ECAP_PWMA_CAPTURE\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[SoC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    SYSCTL");
-    LOG("\r\n      TBCLK     : Disabled. To be enabled in app");
+    LOG("--------------------------------------------\r\n");
+    LOG("[SoC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    SYSCTL\r\n");
+    LOG("      TBCLK     : Disabled. To be enabled in app\r\n");
     LOG("\r\n");
-    LOG("\r\n    INTERRUPTS");
-    LOG("\r\n      Instance  : APP_ECAP_PWMA_CAPTURE_INT");
-    LOG("\r\n        Source  : ECAP");
-    LOG("\r\n        Handler : APP_ECAP_PWMA_CAPTURE_INT_Handler");
-    LOG("\r\n        Priority: Default");
-    LOG("\r\n      Instance  : APP_MCPWM_INT");
-    LOG("\r\n        Source  : MCPWM");
-    LOG("\r\n        Handler : APP_MCPWM_INT_Handler");
-    LOG("\r\n        Priority: Default");
+    LOG("    INTERRUPTS\r\n");
+    LOG("      Instance  : APP_ECAP_PWMA_CAPTURE_INT\r\n");
+    LOG("        Source  : ECAP\r\n");
+    LOG("        Handler : APP_ECAP_PWMA_CAPTURE_INT_Handler\r\n");
+    LOG("        Priority: Default\r\n");
+    LOG("      Instance  : APP_MCPWM_INT\r\n");
+    LOG("        Source  : MCPWM\r\n");
+    LOG("        Handler : APP_MCPWM_INT_Handler\r\n");
+    LOG("        Priority: Default\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count   : %d", status->errorCount);
-    LOG("\r\n Minimum Duty           : %f", (double)APP_DUTY_MIN);
-    LOG("\r\n Maximum Duty           : %f", (double)APP_DUTY_MAX);
-    LOG("\r\n Modulation steps       : %d", APP_MODULATION_STEPS);
-    LOG("\r\n Tolerance              : ±%.1f %%", (double)APP_TOLERANCE_PERCENT);
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count   : %d\r\n", status->errorCount);
+    LOG(" Minimum Duty           : %f\r\n", (double)APP_DUTY_MIN);
+    LOG(" Maximum Duty           : %f\r\n", (double)APP_DUTY_MAX);
+    LOG(" Modulation steps       : %d\r\n", APP_MODULATION_STEPS);
+    LOG(" Tolerance              : ±%.1f %%\r\n", (double)APP_TOLERANCE_PERCENT);
     LOG("\r\n");
     for (uint32_t i = 0; i < APP_MODULATION_STEPS; i++)
     {
-        LOG("\r\n   Set PWM Period (ns)          : %.3f ", (double)status->setPeriodNanoSeconds[i]);
-        LOG("\r\n   Set PWM Duty (percent)       : %.1f %%", (double)status->setDutyPercent[i]);
-        LOG("\r\n   Measured Period (ns)         : %.3f ", (double)status->measuredPeriodNanoSeconds[i]);
-        LOG("\r\n   Measured Duty (percent)      : %.1f %%", (double)status->measuredDutyPercent[i]);
-        LOG("\r\n   Status                       : %s", (status->isTestFail[i]) ? "FAIL" : "PASS");
+        LOG("   Set PWM Period (ns)          : %.3f \r\n", (double)status->setPeriodNanoSeconds[i]);
+        LOG("   Set PWM Duty (percent)       : %.1f %%\r\n", (double)status->setDutyPercent[i]);
+        LOG("   Measured Period (ns)         : %.3f \r\n", (double)status->measuredPeriodNanoSeconds[i]);
+        LOG("   Measured Duty (percent)      : %.1f %%\r\n", (double)status->measuredDutyPercent[i]);
+        LOG("   Status                       : %s\r\n", (status->isTestFail[i]) ? "FAIL" : "PASS");
         LOG("\r\n");
     }
-    LOG("\r\n Cases with period Error  : %lu", status->periodErrorCount);
-    LOG("\r\n Cases with duty Error    : %lu", status->dutyErrorCount);
-    LOG("\r\n=============================================");
+    LOG(" Cases with period Error  : %lu\r\n", status->periodErrorCount);
+    LOG(" Cases with duty Error    : %lu\r\n", status->dutyErrorCount);
+    LOG("=============================================\r\n");
 }
 
 void APP_MCPWM_INT_Handler()
@@ -295,7 +295,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: mcpwm_basic_pwm_generation example started...");
+    LOG(" [START]: mcpwm_basic_pwm_generation example started...\r\n");
 
     App_Status.errorCount = 0;
 
@@ -370,7 +370,7 @@ int main()
     DL_MCPWM_disableTBCLK();
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] mcpwm_basic_pwm_generation example completed!");
+    LOG(" [END] mcpwm_basic_pwm_generation example completed!\r\n");
 
     return 0;
 }

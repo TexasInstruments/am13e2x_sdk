@@ -79,62 +79,62 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: adc_mcpwm_trigger");
-    LOG("\r\n[TYPE]:    Multi_peripheral");
-    LOG("\r\n[ABOUT]:   Demonstrates ADC conversions triggered by the MCPWM Event Trigger submodule's SOCA event.");
-    LOG("\r\n           ");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    Analog signal input to ADC pin");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: adc_mcpwm_trigger\r\n");
+    LOG("[TYPE]:    Multi_peripheral\r\n");
+    LOG("[ABOUT]:   Demonstrates ADC conversions triggered by the MCPWM Event Trigger submodule's SOCA event.\r\n");
+    LOG("           \r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    Analog signal input to ADC pin\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[ADC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    1 instance, SEQ1 configured to respond to MCPWM trigger.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[ADC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    1 instance, SEQ1 configured to respond to MCPWM trigger.\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[MCPWM] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    1 instance.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[MCPWM] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    1 instance.\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[GPIO] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    PASS LED (PASS_LED), FAIL LED (FAIL_LED).");
+    LOG("--------------------------------------------\r\n");
+    LOG("[GPIO] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    PASS LED (PASS_LED), FAIL LED (FAIL_LED).\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[VREF] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Internal reference voltage. 3.3V reference range.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[VREF] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Internal reference voltage. 3.3V reference range.\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[SoC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Interrupts - ADC INT1.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[SoC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Interrupts - ADC INT1.\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count   : %d", status->errorCount);
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count   : %d\r\n", status->errorCount);
     if (!App_Status.conversionDone)
     {
-        LOG("\r\n [ERROR] ADC trigger timeout – conversion did not complete");
+        LOG(" [ERROR] ADC trigger timeout – conversion did not complete\r\n");
     }
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
 }
 
 int main()
@@ -143,7 +143,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: adc_mcpwm_trigger example started...");
+    LOG(" [START]: adc_mcpwm_trigger example started...\r\n");
 
     App_Status.errorCount = 0;
 
@@ -197,7 +197,7 @@ int main()
     DL_ADC_disablePower(APP_ADC_INST);
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] adc_mcpwm_trigger example completed!");
+    LOG(" [END] adc_mcpwm_trigger example completed!\r\n");
 
     return 0;
 }

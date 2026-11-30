@@ -105,141 +105,141 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: adc_interrupt");
-    LOG("\r\n[TYPE]:    Peripheral_functionality");
-    LOG("\r\n[ABOUT]:   Demonstrate ADC interrupts");
-    LOG("\r\n           ");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    Analog signal input to ADC pin");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: adc_interrupt\r\n");
+    LOG("[TYPE]:    Peripheral_functionality\r\n");
+    LOG("[ABOUT]:   Demonstrate ADC interrupts\r\n");
+    LOG("           \r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    Analog signal input to ADC pin\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[ADC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance  : APP_ADC0");
-    LOG("\r\n    Sequencers  : 2");
-    LOG("\r\n    SEQ1        :");
-    LOG("\r\n      SOCs      : SOC0 - same channel as SOC1");
-    LOG("\r\n    SEQ2        :");
-    LOG("\r\n      SOCs      : SOC1 - same channel as SOC0");
-    LOG("\r\n    Interrupts  : ");
-    LOG("\r\n      INT1      : Enabled");
-    LOG("\r\n      INT2      : Enabled");
-    LOG("\r\n      INT3      : Enabled. With Continuous mode");
+    LOG("--------------------------------------------\r\n");
+    LOG("[ADC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance  : APP_ADC0\r\n");
+    LOG("    Sequencers  : 2\r\n");
+    LOG("    SEQ1        :\r\n");
+    LOG("      SOCs      : SOC0 - same channel as SOC1\r\n");
+    LOG("    SEQ2        :\r\n");
+    LOG("      SOCs      : SOC1 - same channel as SOC0\r\n");
+    LOG("    Interrupts  : \r\n");
+    LOG("      INT1      : Enabled\r\n");
+    LOG("      INT2      : Enabled\r\n");
+    LOG("      INT3      : Enabled. With Continuous mode\r\n");
     LOG("\r\n");
-    LOG("\r\n  Instance  : APP_ADC1");
-    LOG("\r\n    Sequencers  : 1");
-    LOG("\r\n    SEQ1        :");
-    LOG("\r\n      SOCs      : SOC0 - different channel from APP_ADC0");
-    LOG("\r\n    Interrupts  : ");
-    LOG("\r\n      Offset    : 2 (early interrupt)");
-    LOG("\r\n      INT1      : Enabled");
+    LOG("  Instance  : APP_ADC1\r\n");
+    LOG("    Sequencers  : 1\r\n");
+    LOG("    SEQ1        :\r\n");
+    LOG("      SOCs      : SOC0 - different channel from APP_ADC0\r\n");
+    LOG("    Interrupts  : \r\n");
+    LOG("      Offset    : 2 (early interrupt)\r\n");
+    LOG("      INT1      : Enabled\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[VREF] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Reference   : Internal");
-    LOG("\r\n      Mode      : 3.3V range");
+    LOG("--------------------------------------------\r\n");
+    LOG("[VREF] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Reference   : Internal\r\n");
+    LOG("      Mode      : 3.3V range\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[SoC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    SYSCTL");
-    LOG("\r\n      TBCLK     : Disabled. To be enabled in app");
+    LOG("--------------------------------------------\r\n");
+    LOG("[SoC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    SYSCTL\r\n");
+    LOG("      TBCLK     : Disabled. To be enabled in app\r\n");
     LOG("\r\n");
-    LOG("\r\n    INTERRUPTS");
-    LOG("\r\n      Instance  : APP_ADC0_INT1_INT");
-    LOG("\r\n        Source  : ADC0 INT1");
-    LOG("\r\n        Handler : APP_ADC0_INT1_INT_Handler");
+    LOG("    INTERRUPTS\r\n");
+    LOG("      Instance  : APP_ADC0_INT1_INT\r\n");
+    LOG("        Source  : ADC0 INT1\r\n");
+    LOG("        Handler : APP_ADC0_INT1_INT_Handler\r\n");
     LOG("\r\n");
-    LOG("\r\n      Instance  : APP_ADC0_INT2_INT");
-    LOG("\r\n        Source  : ADC0 INT2");
-    LOG("\r\n        Handler : APP_ADC0_INT2_INT_Handler");
+    LOG("      Instance  : APP_ADC0_INT2_INT\r\n");
+    LOG("        Source  : ADC0 INT2\r\n");
+    LOG("        Handler : APP_ADC0_INT2_INT_Handler\r\n");
     LOG("\r\n");
-    LOG("\r\n      Instance  : APP_ADC0_INT3_INT");
-    LOG("\r\n        Source  : ADC0 INT3");
-    LOG("\r\n        Handler : APP_ADC0_INT3_INT_Handler");
+    LOG("      Instance  : APP_ADC0_INT3_INT\r\n");
+    LOG("        Source  : ADC0 INT3\r\n");
+    LOG("        Handler : APP_ADC0_INT3_INT_Handler\r\n");
     LOG("\r\n");
-    LOG("\r\n      Instance  : APP_ADC1_INT1_INT");
-    LOG("\r\n        Source  : ADC1 INT1");
-    LOG("\r\n        Handler : APP_ADC1_INT1_INT_Handler");
+    LOG("      Instance  : APP_ADC1_INT1_INT\r\n");
+    LOG("        Source  : ADC1 INT1\r\n");
+    LOG("        Handler : APP_ADC1_INT1_INT_Handler\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count   : %d", status->errorCount);
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count   : %d\r\n", status->errorCount);
 
     /* Log Section 1 results and timeouts */
     uint32_t i;
     for (i = 0U; i < APP_ADC_NUM_ITERATIONS; ++i)
     {
-        LOG("\r\n\r\n SECTION-1 Iteration %u", (unsigned)(i + 1U));
+        LOG("\r\n SECTION-1 Iteration %u\r\n", (unsigned)(i + 1U));
         if (status->sec1Timeout[i])
         {
-            LOG("\r\n   ADC timed‑out or no final result");
+            LOG("   ADC timed‑out or no final result\r\n");
         }
         else
         {
-            LOG("\r\n   ADC0 Final Result – SOC0 = %u", (unsigned)status->sec1Results[i]);
+            LOG("   ADC0 Final Result – SOC0 = %u\r\n", (unsigned)status->sec1Results[i]);
         }
     }
 
     /* Log Section 2 results, timeouts, and timing comparisons */
     for (i = 0U; i < APP_ADC_NUM_ITERATIONS; ++i)
     {
-        LOG("\r\n\r\n SECTION-2 Iteration %u", (unsigned)(i + 1U));
+        LOG("\r\n SECTION-2 Iteration %u\r\n", (unsigned)(i + 1U));
         if (status->sec2EarlyTimeout[i])
         {
-            LOG("\r\n   [ERROR] Early interrupt (ADC1) never arrived");
+            LOG("   [ERROR] Early interrupt (ADC1) never arrived\r\n");
         }
         if (status->sec2NormalTimeout[i])
         {
-            LOG("\r\n   [ERROR] Normal interrupt (ADC0) never arrived");
+            LOG("   [ERROR] Normal interrupt (ADC0) never arrived\r\n");
         }
         if (!status->sec2EarlyTimeout[i] && !status->sec2NormalTimeout[i])
         {
             uint32_t sec2EarlyCycles  = status->sec2EarlyCycles[i];
             uint32_t sec2NormalCycles = status->sec2NormalCycles[i];
-            LOG("\r\n   ADC1 Early Cycles  = %u", (unsigned)sec2EarlyCycles);
-            LOG("\r\n   ADC0 Normal Cycles = %u", (unsigned)sec2NormalCycles);
+            LOG("   ADC1 Early Cycles  = %u\r\n", (unsigned)sec2EarlyCycles);
+            LOG("   ADC0 Normal Cycles = %u\r\n", (unsigned)sec2NormalCycles);
             if (sec2EarlyCycles < sec2NormalCycles)
             {
-                LOG("\r\n   PASS – early interrupt arrived before normal interrupt");
+                LOG("   PASS – early interrupt arrived before normal interrupt\r\n");
             }
             else
             {
-                LOG("\r\n   FAIL – early interrupt NOT earlier than normal");
+                LOG("   FAIL – early interrupt NOT earlier than normal\r\n");
             }
-            LOG("\r\n   ADC0 Normal Result = %u", (unsigned)status->sec2NormalResults[i]);
+            LOG("   ADC0 Normal Result = %u\r\n", (unsigned)status->sec2NormalResults[i]);
         }
     }
 
     /* Log Section 3 results */
-    LOG("\r\n\r\n SECTION-3");
+    LOG("\r\n SECTION-3\r\n");
     if (status->sec3Pass)
     {
-        LOG("\r\n   PASS – %u continue‑interrupts received", (unsigned)status->adc0ContinueCount);
+        LOG("   PASS – %u continue‑interrupts received\r\n", (unsigned)status->adc0ContinueCount);
     }
     else
     {
-        LOG("\r\n   [ERROR] FAIL – expected %u interrupts, got %u", (unsigned)APP_ADC_NUM_ITERATIONS,
+        LOG("   [ERROR] FAIL – expected %u interrupts, got %u\r\n", (unsigned)APP_ADC_NUM_ITERATIONS,
             (unsigned)status->adc0ContinueCount);
     }
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
 }
 
 int main()
@@ -248,7 +248,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: adc_interrupt example started...");
+    LOG(" [START]: adc_interrupt example started...\r\n");
 
     App_Status.errorCount = 0;
 
@@ -386,7 +386,7 @@ int main()
     DL_ADC_disablePower(APP_ADC1_INST);
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] adc_interrupt example completed!");
+    LOG(" [END] adc_interrupt example completed!\r\n");
 
     return 0;
 }

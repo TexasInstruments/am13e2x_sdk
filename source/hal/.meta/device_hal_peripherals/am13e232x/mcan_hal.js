@@ -34,14 +34,14 @@ let Mcan_Hal_TxBufferType = [
     {name: "MCAN_HAL_TX_BUFFER_DEDICATED", displayName: "TX Dedicated Buffer — message placed in a specific numbered buffer"},
 ]
 let Mcan_Hal_RxFilterActionType = [
-    {name: "MCAN_HAL_RX_FILTER_ACTION_DISABLE", displayName: "Disable filter element — no action (SFEC/EFEC = 000)"},
-    {name: "MCAN_HAL_RX_FILTER_ACTION_ACCEPT_FIFO0", displayName: "Accept the message into RX FIFO 0 on filter match (SFEC/EFEC = 001)"},
-    {name: "MCAN_HAL_RX_FILTER_ACTION_ACCEPT_FIFO1", displayName: "Accept the message into RX FIFO 1 on filter match (SFEC/EFEC = 002)"},
-    {name: "MCAN_HAL_RX_FILTER_ACTION_REJECT", displayName: "Reject the message on filter match (SFEC/EFEC = 003)"},
-    {name: "MCAN_HAL_RX_FILTER_ACTION_HIGH_PRIORITY", displayName: "Set High Priority Message interrupt (MCAN_IR.HPM) on filter match (SFEC/EFEC = 004)"},
-    {name: "MCAN_HAL_RX_FILTER_ACTION_HIGH_PRIORITY_FIFO0", displayName: "Set HPM interrupt and store in RX FIFO 0 on filter match (SFEC/EFEC = 005)"},
-    {name: "MCAN_HAL_RX_FILTER_ACTION_HIGH_PRIORITY_FIFO1", displayName: "Set HPM interrupt and store in RX FIFO 1 on filter match (SFEC/EFEC = 006)"},
-    {name: "MCAN_HAL_RX_FILTER_ACTION_STORE_RX_BUFFER", displayName: "Store into dedicated Rx Buffer (SFEC/EFEC = 007, SFT/EFT ignored)"},
+    {name: "MCAN_HAL_RX_FILTER_ACTION_DISABLE", displayName: "Disable filter element — no action (SFEC/EFEC = 0x0)"},
+    {name: "MCAN_HAL_RX_FILTER_ACTION_ACCEPT_FIFO0", displayName: "Accept the message into RX FIFO 0 on filter match (SFEC/EFEC = 0x1)"},
+    {name: "MCAN_HAL_RX_FILTER_ACTION_ACCEPT_FIFO1", displayName: "Accept the message into RX FIFO 1 on filter match (SFEC/EFEC = 0x2)"},
+    {name: "MCAN_HAL_RX_FILTER_ACTION_REJECT", displayName: "Reject the message on filter match (SFEC/EFEC = 0x3)"},
+    {name: "MCAN_HAL_RX_FILTER_ACTION_HIGH_PRIORITY", displayName: "Set High Priority Message interrupt (MCAN_IR.HPM) on filter match (SFEC/EFEC = 0x4)"},
+    {name: "MCAN_HAL_RX_FILTER_ACTION_HIGH_PRIORITY_FIFO0", displayName: "Set HPM interrupt and store in RX FIFO 0 on filter match (SFEC/EFEC = 0x5)"},
+    {name: "MCAN_HAL_RX_FILTER_ACTION_HIGH_PRIORITY_FIFO1", displayName: "Set HPM interrupt and store in RX FIFO 1 on filter match (SFEC/EFEC = 0x6)"},
+    {name: "MCAN_HAL_RX_FILTER_ACTION_STORE_RX_BUFFER", displayName: "Store into dedicated Rx Buffer (SFEC/EFEC = 0x7, SFT/EFT ignored)"},
 ]
 let Mcan_Hal_ProtocolErrorType = [
     {name: "MCAN_HAL_PROTOCOL_ERROR_NO_ERROR", displayName: "No error - LEC has been reset by successful reception/transmission"},
@@ -83,7 +83,7 @@ let Mcan_Hal_ErrorType = [
     {name: "MCAN_HAL_ERROR_UNSUPPORTED_FEATURE", displayName: "Unsupported operation"},
     {name: "MCAN_HAL_ERROR_HW_BUSY", displayName: "CAN transfer fail since underlying HW was busy"},
     {name: "MCAN_HAL_ERROR_INVALID_STATE", displayName: "Invalid state for the requested operation"},
-    {name: "MCAN_HAL_FIFO_EMPTY", displayName: "RX FIFO is empty — no message available to read"},
+    {name: "MCAN_HAL_FIFO_EMPTY", displayName: "FIFO/Event FIFO is empty — no message available to read"},
 ]
 let Mcan_Hal_MsgLenLimits = [
     {name: "MCAN_HAL_MSG_LEN_MAX_CLASSIC_BYTES", displayName: "Maximum data length for Classic CAN (8 bytes)"},

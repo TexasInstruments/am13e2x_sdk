@@ -89,61 +89,61 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: sdfm_filter_sync_cpuread");
-    LOG("\r\n[TYPE]:    Peripheral_functionality");
-    LOG("\r\n[ABOUT]:   Configure SDFM data filters 1 and 4, read filter output from CPU in SDFM ISR");
-    LOG("\r\n           ");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    External Sigma-Delta modulator data bitstreams, modulator clock loopback from EPWM");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: sdfm_filter_sync_cpuread\r\n");
+    LOG("[TYPE]:    Peripheral_functionality\r\n");
+    LOG("[ABOUT]:   Configure SDFM data filters 1 and 4, read filter output from CPU in SDFM ISR\r\n");
+    LOG("           \r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    External Sigma-Delta modulator data bitstreams, modulator clock loopback from EPWM\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[SDFM] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Instance             : APP_SDFM");
-    LOG("\r\n    Filters enabled      : 1, 4");
-    LOG("\r\n    Filter 1 clock       : SD1_C1");
-    LOG("\r\n    Filter 4 clock       : SD1_C1; share filter 1's clock");
-    LOG("\r\n    Data filter          : Sinc3, OSR = 128, 16-bit output, shift = 7");
-    LOG("\r\n    Interrupts           : For filters 1 and 4");
-    LOG("\r\n                         : Data filter acknowledge - enabled");
-    LOG("\r\n                         : Modulator failure - enabled");
+    LOG("--------------------------------------------\r\n");
+    LOG("\r\n[SDFM] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Instance             : APP_SDFM\r\n");
+    LOG("    Filters enabled      : 1, 4\r\n");
+    LOG("    Filter 1 clock       : SD1_C1\r\n");
+    LOG("    Filter 4 clock       : SD1_C1; share filter 1's clock\r\n");
+    LOG("    Data filter          : Sinc3, OSR = 128, 16-bit output, shift = 7\r\n");
+    LOG("    Interrupts           : For filters 1 and 4\r\n");
+    LOG("                         : Data filter acknowledge - enabled\r\n");
+    LOG("                         : Modulator failure - enabled\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[EPWM] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n     MODE      : UpCount");
-    LOG("\r\n    PRD       : 20 cycles");
-    LOG("\r\n    Actions   : Toggle output A on Period hit.");
-    LOG("\r\n    Output    : PWM_A");
+    LOG("--------------------------------------------\r\n");
+    LOG("[EPWM] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("     MODE      : UpCount\r\n");
+    LOG("    PRD       : 20 cycles\r\n");
+    LOG("    Actions   : Toggle output A on Period hit.\r\n");
+    LOG("    Output    : PWM_A\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[SoC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    INTERRUPTS");
-    LOG("\r\n      Instance  : SDFM0_INT");
-    LOG("\r\n      Handler   : SDFM0_IRQHandler");
-    LOG("\r\n      Priority  : Default");
+    LOG("--------------------------------------------\r\n");
+    LOG("[SoC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    INTERRUPTS\r\n");
+    LOG("      Instance  : SDFM0_INT\r\n");
+    LOG("      Handler   : SDFM0_IRQHandler\r\n");
+    LOG("      Priority  : Default\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count   : %d", status->errorCount);
-    LOG("\r\n Samples captured     : %lu / %u", status->sampleCount, APP_MAX_SAMPLES);
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count   : %d\r\n", status->errorCount);
+    LOG(" Samples captured     : %lu / %u\r\n", status->sampleCount, APP_MAX_SAMPLES);
     if (status->sampleCaptureComplete)
     {
         for (uint32_t sample = 0U; sample < APP_MAX_SAMPLES; sample++)
@@ -151,15 +151,15 @@ void App_Log_Status(volatile App_StatusType *status)
             int16_t res0, res1;
             res0 = status->filterResult[0U][sample];
             res1 = status->filterResult[1U][sample];
-            LOG("\r\n   Sample %2lu : F1=%6d  F4=%6d", sample, res0, res1);
+            LOG("   Sample %2lu : F1=%6d  F4=%6d\r\n", sample, res0, res1);
         }
     }
     else
     {
-        LOG("\r\n   No data filter acknowledge interrupts were seen before the timeout.");
-        LOG("\r\n   Connect Sigma-Delta modulator clock;");
+        LOG("   No data filter acknowledge interrupts were seen before the timeout.\r\n");
+        LOG("   Connect Sigma-Delta modulator clock;\r\n");
     }
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
 }
 
 int main()
@@ -168,7 +168,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: sdfm_filter_sync_cpuread example started...");
+    LOG(" [START]: sdfm_filter_sync_cpuread example started...\r\n");
 
     App_Status.errorCount = 0;
 
@@ -202,7 +202,7 @@ int main()
     }
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] sdfm_filter_sync_cpuread example completed!");
+    LOG(" [END] sdfm_filter_sync_cpuread example completed!\r\n");
 
     return 0;
 }

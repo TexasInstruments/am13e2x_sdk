@@ -64,40 +64,40 @@
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: mcpwm_synchronization");
-    LOG("\r\n[TYPE]:    Peripheral_functionality");
-    LOG("\r\n[ABOUT]:   MCPWM Synchronization feature with phase shift");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: mcpwm_synchronization\r\n");
+    LOG("[TYPE]:    Peripheral_functionality\r\n");
+    LOG("[ABOUT]:   MCPWM Synchronization feature with phase shift\r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[MCPWM] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    TBCLK          : 250MHz");
-    LOG("\r\n    MODE           : UpCount");
-    LOG("\r\n    PRD            : 20000 cycles");
-    LOG("\r\n    FREQUENCY      : 12.5KHz");
-    LOG("\r\n    Actions on xA   : High on Counter equals Zero. Low on CMPA hit");
-    LOG("\r\n    Actions on xB   : High on Counter equals Zero. Low on CMPB hit");
-    LOG("\r\n    DUTY of xA     : 50%");
-    LOG("\r\n    DUTY of xB     : 25%");
+    LOG("--------------------------------------------\r\n");
+    LOG("[MCPWM] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    TBCLK          : 250MHz\r\n");
+    LOG("    MODE           : UpCount\r\n");
+    LOG("    PRD            : 20000 cycles\r\n");
+    LOG("    FREQUENCY      : 12.5KHz\r\n");
+    LOG("    Actions on xA   : High on Counter equals Zero. Low on CMPA hit\r\n");
+    LOG("    Actions on xB   : High on Counter equals Zero. Low on CMPB hit\r\n");
+    LOG("    DUTY of xA     : 50%\r\n");
+    LOG("    DUTY of xB     : 25%\r\n");
     LOG("\r\n");
-    LOG("\r\n    Sync Config for MCPWM_0:");
-    LOG("\r\n    Phase shift    : Without phase shift as sync source");
-    LOG("\r\n    SyncOut        : Every Counter equals Period event");
+    LOG("    Sync Config for MCPWM_0:\r\n");
+    LOG("    Phase shift    : Without phase shift as sync source\r\n");
+    LOG("    SyncOut        : Every Counter equals Period event\r\n");
     LOG("\r\n");
-    LOG("\r\n    Sync Config for MCPWM_1:");
-    LOG("\r\n    SyncIn Source  : MCPWM0, with phase shift load enabled");
-    LOG("\r\n    Phase shift    : 5000 cycles (90-degree)");
+    LOG("    Sync Config for MCPWM_1:\r\n");
+    LOG("    SyncIn Source  : MCPWM0, with phase shift load enabled\r\n");
+    LOG("    Phase shift    : 5000 cycles (90-degree)\r\n");
     LOG("\r\n");
-    LOG("\r\n    Sync Config for MCPWM_2:");
-    LOG("\r\n    Phase shift    : Without phase shift as sync source");
-    LOG("\r\n    SyncOut        : Every Counter equals Period event");
+    LOG("    Sync Config for MCPWM_2:\r\n");
+    LOG("    Phase shift    : Without phase shift as sync source\r\n");
+    LOG("    SyncOut        : Every Counter equals Period event\r\n");
     LOG("\r\n");
-    LOG("\r\n    Sync Config for MCPWM_3:");
-    LOG("\r\n    SyncIn Source  : MCPWM2, with phase shift load enabled");
-    LOG("\r\n    Phase shift    : 6667 cycles (120-degree)");
+    LOG("    Sync Config for MCPWM_3:\r\n");
+    LOG("    SyncIn Source  : MCPWM2, with phase shift load enabled\r\n");
+    LOG("    Phase shift    : 6667 cycles (120-degree)\r\n");
     LOG("\r\n");
 }
 
@@ -107,7 +107,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: mcpwm_synchronization example started...");
+    LOG(" [START]: mcpwm_synchronization example started...\r\n");
 
     /* Enable the TBCLK (Time Base Clock) for all MCPWMs.
       This lets the configured MCPWM modules' Time Base Counter to run with

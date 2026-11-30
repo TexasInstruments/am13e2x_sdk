@@ -531,10 +531,10 @@ __STATIC_INLINE void DL_SDFM_disableFilter(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FIL
  */
 __STATIC_INLINE void DL_SDFM_enableExternalReset(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber)
 {
+    volatile uint16_t *regPtr = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDDFPARM1 +
+                                                      ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Set the SDSYNCEN bit */
-    DL_Common_reg16SetBitsWithOffset(&(sdfmHwRegsPtr->SDDFPARM1),
-                                     (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t)),
-                                     SDFM_SDDFPARM1_SDSYNCEN_MASK);
+    DL_Common_reg16SetBits(regPtr, SDFM_SDDFPARM1_SDSYNCEN_MASK);
 }
 
 /**
@@ -686,9 +686,10 @@ __STATIC_INLINE void DL_SDFM_selectClockSource(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM
 __STATIC_INLINE void DL_SDFM_enableSynchronizer(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber,
                                                 uint16_t syncConfig)
 {
+    volatile uint16_t *regPtr = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDCTLPARM1 +
+                                                      ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Enable synchronizer(s). */
-    DL_Common_reg16SetBitsWithOffset(&(sdfmHwRegsPtr->SDCTLPARM1),
-                                     (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t)), syncConfig);
+    DL_Common_reg16SetBits(regPtr, syncConfig);
 }
 
 /**
@@ -703,9 +704,10 @@ __STATIC_INLINE void DL_SDFM_enableSynchronizer(SDFM_Regs *sdfmHwRegsPtr, DL_SDF
 __STATIC_INLINE void DL_SDFM_disableSynchronizer(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber,
                                                  uint16_t syncConfig)
 {
+    volatile uint16_t *regPtr = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDCTLPARM1 +
+                                                      ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Disable synchronizer(s). */
-    DL_Common_reg16ClearBitsWithOffset(
-        &(sdfmHwRegsPtr->SDCTLPARM1), (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t)), syncConfig);
+    DL_Common_reg16ClearBits(regPtr, syncConfig);
 }
 
 /**
@@ -734,10 +736,10 @@ __STATIC_INLINE void DL_SDFM_enableFIFOBuffer(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_
  */
 __STATIC_INLINE void DL_SDFM_disableFIFOBuffer(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber)
 {
+    volatile uint16_t *regPtr = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDFIFOCTL1 +
+                                                      ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Clear the FFEN bit */
-    DL_Common_reg16ClearBitsWithOffset(&(sdfmHwRegsPtr->SDFIFOCTL1),
-                                       (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t)),
-                                       SDFM_SDFIFOCTL1_FFEN_MASK);
+    DL_Common_reg16ClearBits(regPtr, SDFM_SDFIFOCTL1_FFEN_MASK);
 }
 
 /**
@@ -774,10 +776,10 @@ __STATIC_INLINE void DL_SDFM_setFIFOInterruptLevel(SDFM_Regs *sdfmHwRegsPtr, DL_
  */
 __STATIC_INLINE uint16_t DL_SDFM_getFIFODataCount(const SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber)
 {
+    volatile uint16_t *regPtr = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDFIFOCTL1 +
+                                                      ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Read SDFFST */
-    return (DL_Common_reg16FldExtractWithOffset(&(sdfmHwRegsPtr->SDFIFOCTL1),
-                                                (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t)),
-                                                SDFM_SDFIFOCTL1_SDFFST_OFS, SDFM_SDFIFOCTL1_SDFFST_MASK));
+    return (DL_Common_reg16FldExtract(regPtr, SDFM_SDFIFOCTL1_SDFFST_OFS, SDFM_SDFIFOCTL1_SDFFST_MASK));
 }
 
 /**
@@ -792,9 +794,10 @@ __STATIC_INLINE uint16_t DL_SDFM_getFIFODataCount(const SDFM_Regs *sdfmHwRegsPtr
  */
 __STATIC_INLINE uint32_t DL_SDFM_getFIFOData(const SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber)
 {
+    const volatile uint32_t *regPtr = (const volatile uint32_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDDATFIFO1 +
+                                                                  ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Read SDDATFIFO */
-    return (DL_Common_regRd32WithOffset(&(sdfmHwRegsPtr->SDDATFIFO1),
-                                        (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / 4U)));
+    return (DL_Common_regRd32(regPtr));
 }
 
 /**
@@ -842,10 +845,11 @@ __STATIC_INLINE bool DL_SDFM_getFIFOISRStatus(const SDFM_Regs *sdfmHwRegsPtr, DL
 __STATIC_INLINE void DL_SDFM_setFIFOClearOnSyncMode(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber,
                                                     DL_SDFM_FIFO_CLEAR_SYNC_MODE fifoClearSyncMode)
 {
+    volatile uint16_t *regPtr =
+        (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDSYNC1 + ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Write to FFSYNCCLREN bit */
-    DL_Common_reg16FldInsertWithOffset(
-        &(sdfmHwRegsPtr->SDSYNC1), (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t)),
-        (uint16_t)fifoClearSyncMode, SDFM_SDSYNC1_FFSYNCCLREN_OFS, SDFM_SDSYNC1_FFSYNCCLREN_MASK);
+    DL_Common_reg16FldInsert(regPtr, (uint16_t)fifoClearSyncMode, SDFM_SDSYNC1_FFSYNCCLREN_OFS,
+                             SDFM_SDSYNC1_FFSYNCCLREN_MASK);
 }
 
 /**
@@ -858,10 +862,10 @@ __STATIC_INLINE void DL_SDFM_setFIFOClearOnSyncMode(SDFM_Regs *sdfmHwRegsPtr, DL
  */
 __STATIC_INLINE void DL_SDFM_enableComparator(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber)
 {
+    volatile uint16_t *regPtr = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDCPARM1 +
+                                                      ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Set CEN bit */
-    DL_Common_reg16SetBitsWithOffset(&(sdfmHwRegsPtr->SDCPARM1),
-                                     (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t)),
-                                     SDFM_SDCPARM1_CEN_MASK);
+    DL_Common_reg16SetBits(regPtr, SDFM_SDCPARM1_CEN_MASK);
 }
 
 /**
@@ -874,10 +878,10 @@ __STATIC_INLINE void DL_SDFM_enableComparator(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_
  */
 __STATIC_INLINE void DL_SDFM_disableComparator(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber)
 {
+    volatile uint16_t *regPtr = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDCPARM1 +
+                                                      ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Clear CEN bit */
-    DL_Common_reg16ClearBitsWithOffset(&(sdfmHwRegsPtr->SDCPARM1),
-                                       (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t)),
-                                       SDFM_SDCPARM1_CEN_MASK);
+    DL_Common_reg16ClearBits(regPtr, SDFM_SDCPARM1_CEN_MASK);
 }
 
 /**
@@ -1012,13 +1016,13 @@ __STATIC_INLINE void DL_SDFM_selectCompEventSource(SDFM_Regs *sdfmHwRegsPtr, DL_
                                                    DL_SDFM_COMP_EVENT_NUMBER compEventNum,
                                                    DL_SDFM_COMP_EVENT_SOURCE compEventSource)
 {
+    volatile uint16_t *regPtr = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDCPARM1 +
+                                                      ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     uint16_t shift = (compEventNum == DL_SDFM_COMP_EVENT_1) ? SDFM_SDCPARM1_CEVT1SEL_OFS : SDFM_SDCPARM1_CEVT2SEL_OFS;
     uint16_t mask  = (compEventNum == DL_SDFM_COMP_EVENT_1) ? SDFM_SDCPARM1_CEVT1SEL_MASK : SDFM_SDCPARM1_CEVT2SEL_MASK;
 
     /* Select source for selected comparator event */
-    DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCPARM1),
-                                       (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t)),
-                                       (uint16_t)compEventSource, shift, mask);
+    DL_Common_reg16FldInsert(regPtr, (uint16_t)compEventSource, shift, mask);
 }
 
 /**
@@ -1033,12 +1037,12 @@ __STATIC_INLINE void DL_SDFM_selectCompEventSource(SDFM_Regs *sdfmHwRegsPtr, DL_
 __STATIC_INLINE void DL_SDFM_selectCompEventHighSource(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber,
                                                        DL_SDFM_COMP_EVENT_HIGH_SOURCE source)
 {
+    volatile uint16_t *regPtr = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDCOMP1CTL +
+                                                      ((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET));
     /* Set COMPHOUT source. source enum values (0x0/0x8) are already pre-shifted to their final
      * bit position within CEVT1DIGFILTSEL, so the insert shift is 0 here, not CEVT1DIGFILTSEL_OFS
      * (which would double-shift the value out of the field). */
-    DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1CTL),
-                                       (((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET) / sizeof(uint16_t)),
-                                       (uint16_t)source, 0U, SDFM_SDCOMP1CTL_CEVT1DIGFILTSEL_MASK);
+    DL_Common_reg16FldInsert(regPtr, (uint16_t)source, 0U, SDFM_SDCOMP1CTL_CEVT1DIGFILTSEL_MASK);
 }
 
 /**
@@ -1053,12 +1057,12 @@ __STATIC_INLINE void DL_SDFM_selectCompEventHighSource(SDFM_Regs *sdfmHwRegsPtr,
 __STATIC_INLINE void DL_SDFM_selectCompEventLowSource(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber,
                                                       DL_SDFM_COMP_EVENT_LOW_SOURCE source)
 {
+    volatile uint16_t *regPtr = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDCOMP1CTL +
+                                                      ((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET));
     /* Set COMPLOUT source. source enum values (0x000/0x800) are already pre-shifted to their
      * final bit position within CEVT2DIGFILTSEL, so the insert shift is 0 here — see
      * selectCompEventHighSource() for the same rationale. */
-    DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDCOMP1CTL),
-                                       (((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET) / sizeof(uint16_t)),
-                                       (uint16_t)source, 0U, SDFM_SDCOMP1CTL_CEVT2DIGFILTSEL_MASK);
+    DL_Common_reg16FldInsert(regPtr, (uint16_t)source, 0U, SDFM_SDCOMP1CTL_CEVT2DIGFILTSEL_MASK);
 }
 
 /**
@@ -1071,10 +1075,10 @@ __STATIC_INLINE void DL_SDFM_selectCompEventLowSource(SDFM_Regs *sdfmHwRegsPtr, 
  */
 __STATIC_INLINE void DL_SDFM_initCompEventLowFilter(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber)
 {
+    volatile uint16_t *regPtr = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDCOMP1EVT2FLTCTL +
+                                                      ((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET));
     /* Initialize comparator event low filter. */
-    DL_Common_reg16SetBitsWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT2FLTCTL),
-                                     (((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET) / sizeof(uint16_t)),
-                                     (uint16_t)SDFM_SDCOMP1EVT2FLTCTL_FILINIT_MASK);
+    DL_Common_reg16SetBits(regPtr, (uint16_t)SDFM_SDCOMP1EVT2FLTCTL_FILINIT_MASK);
 }
 
 /**
@@ -1087,10 +1091,10 @@ __STATIC_INLINE void DL_SDFM_initCompEventLowFilter(SDFM_Regs *sdfmHwRegsPtr, DL
  */
 __STATIC_INLINE void DL_SDFM_initCompEventHighFilter(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber)
 {
+    volatile uint16_t *regPtr = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDCOMP1EVT1FLTCTL +
+                                                      ((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET));
     /* Initialize comparator event high filter. */
-    DL_Common_reg16SetBitsWithOffset(&(sdfmHwRegsPtr->SDCOMP1EVT1FLTCTL),
-                                     (((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET) / sizeof(uint16_t)),
-                                     (uint16_t)SDFM_SDCOMP1EVT1FLTCTL_FILINIT_MASK);
+    DL_Common_reg16SetBits(regPtr, (uint16_t)SDFM_SDCOMP1EVT1FLTCTL_FILINIT_MASK);
 }
 
 /**
@@ -1105,9 +1109,10 @@ __STATIC_INLINE void DL_SDFM_initCompEventHighFilter(SDFM_Regs *sdfmHwRegsPtr, D
 __STATIC_INLINE void DL_SDFM_lockCompEventFilterConfig(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber,
                                                        uint16_t lockConfig)
 {
+    volatile uint16_t *regPtr = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDCOMP1LOCK +
+                                                      ((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET));
     /* Lock comparator event filter related configurations. */
-    DL_Common_reg16SetBitsWithOffset(&(sdfmHwRegsPtr->SDCOMP1LOCK),
-                                     (((uint32_t)filterNumber * DL_SDFM_DIGFIL_OFFSET) / sizeof(uint16_t)), lockConfig);
+    DL_Common_reg16SetBits(regPtr, lockConfig);
 }
 
 /**
@@ -1136,10 +1141,10 @@ __STATIC_INLINE void DL_SDFM_enableZeroCrossEdgeDetect(SDFM_Regs *sdfmHwRegsPtr,
  */
 __STATIC_INLINE void DL_SDFM_disableZeroCrossEdgeDetect(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber)
 {
+    volatile uint16_t *regPtr = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDCPARM1 +
+                                                      ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Clear HZEN bit */
-    DL_Common_reg16ClearBitsWithOffset(&(sdfmHwRegsPtr->SDCPARM1),
-                                       (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t)),
-                                       SDFM_SDCPARM1_HZEN_MASK);
+    DL_Common_reg16ClearBits(regPtr, SDFM_SDCPARM1_HZEN_MASK);
 }
 
 /**
@@ -1230,26 +1235,29 @@ __STATIC_INLINE void DL_SDFM_enableInterrupt(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_F
 __STATIC_INLINE void DL_SDFM_disableInterrupt(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber,
                                               uint16_t intFlags)
 {
-    uint32_t offset = ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t);
+    volatile uint16_t *regPtr1 = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDCPARM1 +
+                                                       ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
+    volatile uint16_t *regPtr2 = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDDFPARM1 +
+                                                       ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
+    volatile uint16_t *regPtr3 = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDFIFOCTL1 +
+                                                       ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Low, high threshold, modulator failure interrupts */
     if ((intFlags & (DL_SDFM_MODULATOR_FAILURE_INTERRUPT | DL_SDFM_LOW_LEVEL_THRESHOLD_INTERRUPT |
                      DL_SDFM_HIGH_LEVEL_THRESHOLD_INTERRUPT)) != 0U)
     {
-        DL_Common_reg16ClearBitsWithOffset(
-            &(sdfmHwRegsPtr->SDCPARM1), offset,
-            (intFlags & (DL_SDFM_MODULATOR_FAILURE_INTERRUPT | DL_SDFM_LOW_LEVEL_THRESHOLD_INTERRUPT |
-                         DL_SDFM_HIGH_LEVEL_THRESHOLD_INTERRUPT)));
+        DL_Common_reg16ClearBits(
+            regPtr1, (intFlags & (DL_SDFM_MODULATOR_FAILURE_INTERRUPT | DL_SDFM_LOW_LEVEL_THRESHOLD_INTERRUPT |
+                                  DL_SDFM_HIGH_LEVEL_THRESHOLD_INTERRUPT)));
     }
     /* Data filter acknowledge interrupt */
     if ((intFlags & DL_SDFM_DATA_FILTER_ACKNOWLEDGE_INTERRUPT) != 0U)
     {
-        DL_Common_reg16ClearBitsWithOffset(&(sdfmHwRegsPtr->SDDFPARM1), offset, SDFM_SDDFPARM1_AE_MASK);
+        DL_Common_reg16ClearBits(regPtr2, SDFM_SDDFPARM1_AE_MASK);
     }
     /* FIFO, FIFO overflow interrupt */
     if ((intFlags & (DL_SDFM_FIFO_INTERRUPT | DL_SDFM_FIFO_OVERFLOW_INTERRUPT)) != 0U)
     {
-        DL_Common_reg16ClearBitsWithOffset(&(sdfmHwRegsPtr->SDFIFOCTL1), offset,
-                                           (intFlags & (DL_SDFM_FIFO_INTERRUPT | DL_SDFM_FIFO_OVERFLOW_INTERRUPT)));
+        DL_Common_reg16ClearBits(regPtr3, (intFlags & (DL_SDFM_FIFO_INTERRUPT | DL_SDFM_FIFO_OVERFLOW_INTERRUPT)));
     }
 }
 
@@ -1342,9 +1350,10 @@ __STATIC_INLINE uint32_t DL_SDFM_getFilterData(const SDFM_Regs *sdfmHwRegsPtr, D
 __STATIC_INLINE uint16_t DL_SDFM_getComparatorSincData(const SDFM_Regs      *sdfmHwRegsPtr,
                                                        DL_SDFM_FILTER_NUMBER filterNumber)
 {
+    const volatile uint16_t *regPtr = (const volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDCDATA1 +
+                                                                  ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Read SDCDATA */
-    return (DL_Common_regRd16WithOffset(&(sdfmHwRegsPtr->SDCDATA1),
-                                        (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t))));
+    return (DL_Common_regRd16(regPtr));
 }
 
 /**
@@ -1407,10 +1416,10 @@ __STATIC_INLINE bool DL_SDFM_getNewFilterDataStatus(const SDFM_Regs *sdfmHwRegsP
  */
 __STATIC_INLINE void DL_SDFM_enableWaitForSync(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber)
 {
+    volatile uint16_t *regPtr =
+        (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDSYNC1 + ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Set WTSYNCEN bit */
-    DL_Common_reg16SetBitsWithOffset(&(sdfmHwRegsPtr->SDSYNC1),
-                                     (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t)),
-                                     SDFM_SDSYNC1_WTSYNCEN_MASK);
+    DL_Common_reg16SetBits(regPtr, SDFM_SDSYNC1_WTSYNCEN_MASK);
 }
 
 /**
@@ -1423,10 +1432,10 @@ __STATIC_INLINE void DL_SDFM_enableWaitForSync(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM
  */
 __STATIC_INLINE void DL_SDFM_disableWaitForSync(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber)
 {
+    volatile uint16_t *regPtr =
+        (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDSYNC1 + ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Clear WTSYNCEN bit */
-    DL_Common_reg16ClearBitsWithOffset(&(sdfmHwRegsPtr->SDSYNC1),
-                                       (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t)),
-                                       SDFM_SDSYNC1_WTSYNCEN_MASK);
+    DL_Common_reg16ClearBits(regPtr, SDFM_SDSYNC1_WTSYNCEN_MASK);
 }
 
 /**
@@ -1441,10 +1450,10 @@ __STATIC_INLINE void DL_SDFM_disableWaitForSync(SDFM_Regs *sdfmHwRegsPtr, DL_SDF
  */
 __STATIC_INLINE bool DL_SDFM_getWaitForSyncStatus(const SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber)
 {
+    volatile uint16_t *regPtr =
+        (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDSYNC1 + ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Read WTSYNFLG bit */
-    return (DL_Common_reg16CheckBitWithOffset(&(sdfmHwRegsPtr->SDSYNC1),
-                                              (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t)),
-                                              SDFM_SDSYNC1_WTSYNFLG_OFS));
+    return (DL_Common_reg16CheckBit(regPtr, SDFM_SDSYNC1_WTSYNFLG_OFS));
 }
 
 /**
@@ -1457,10 +1466,10 @@ __STATIC_INLINE bool DL_SDFM_getWaitForSyncStatus(const SDFM_Regs *sdfmHwRegsPtr
  */
 __STATIC_INLINE void DL_SDFM_clearWaitForSyncFlag(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber)
 {
+    volatile uint16_t *regPtr =
+        (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDSYNC1 + ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Clear WTSYNCLR bit */
-    DL_Common_reg16SetBitsWithOffset(&(sdfmHwRegsPtr->SDSYNC1),
-                                     (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t)),
-                                     SDFM_SDSYNC1_WTSYNCLR_MASK);
+    DL_Common_reg16SetBits(regPtr, SDFM_SDSYNC1_WTSYNCLR_MASK);
 }
 
 /**
@@ -1475,10 +1484,10 @@ __STATIC_INLINE void DL_SDFM_clearWaitForSyncFlag(SDFM_Regs *sdfmHwRegsPtr, DL_S
 __STATIC_INLINE void DL_SDFM_setWaitForSyncClearMode(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber,
                                                      DL_SDFM_WAIT_FOR_SYNC_CLEAR_MODE syncClearMode)
 {
+    volatile uint16_t *regPtr =
+        (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDSYNC1 + ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Write to WTSCLREN  bit */
-    DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDSYNC1),
-                                       (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t)),
-                                       (uint16_t)syncClearMode, SDFM_SDSYNC1_WTSCLREN_OFS, SDFM_SDSYNC1_WTSCLREN_MASK);
+    DL_Common_reg16FldInsert(regPtr, (uint16_t)syncClearMode, SDFM_SDSYNC1_WTSCLREN_OFS, SDFM_SDSYNC1_WTSCLREN_MASK);
 }
 
 /**
@@ -1494,10 +1503,10 @@ __STATIC_INLINE void DL_SDFM_setWaitForSyncClearMode(SDFM_Regs *sdfmHwRegsPtr, D
 __STATIC_INLINE void DL_SDFM_setPWMSyncSource(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber,
                                               DL_SDFM_PWM_SYNC_SOURCE syncSource)
 {
+    volatile uint16_t *regPtr =
+        (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDSYNC1 + ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Write to SYNCSEL bits */
-    DL_Common_reg16FldInsertWithOffset(&(sdfmHwRegsPtr->SDSYNC1),
-                                       (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t)),
-                                       (uint16_t)syncSource, SDFM_SDSYNC1_SYNCSEL_OFS, SDFM_SDSYNC1_SYNCSEL_MASK);
+    DL_Common_reg16FldInsert(regPtr, (uint16_t)syncSource, SDFM_SDSYNC1_SYNCSEL_OFS, SDFM_SDSYNC1_SYNCSEL_MASK);
     /* Enable SDSYNC reset to data filter */
     DL_SDFM_enableExternalReset(sdfmHwRegsPtr, filterNumber);
 }
@@ -1540,10 +1549,11 @@ __STATIC_INLINE void DL_SDFM_disableMainFilter(SDFM_Regs *sdfmHwRegsPtr)
 __STATIC_INLINE void DL_SDFM_setDataReadyInterruptSource(SDFM_Regs *sdfmHwRegsPtr, DL_SDFM_FILTER_NUMBER filterNumber,
                                                          DL_SDFM_DATA_READY_INTERRUPT_SOURCE dataReadySource)
 {
+    volatile uint16_t *regPtr = (volatile uint16_t *)((uint32_t)sdfmHwRegsPtr + SDFM_SDFIFOCTL1 +
+                                                      ((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET));
     /* Write to DRINTSEL */
-    DL_Common_reg16FldInsertWithOffset(
-        &(sdfmHwRegsPtr->SDFIFOCTL1), (((uint32_t)filterNumber * DL_SDFM_SDFIL_OFFSET) / sizeof(uint16_t)),
-        (uint16_t)dataReadySource, SDFM_SDFIFOCTL1_DRINTSEL_OFS, SDFM_SDFIFOCTL1_DRINTSEL_MASK);
+    DL_Common_reg16FldInsert(regPtr, (uint16_t)dataReadySource, SDFM_SDFIFOCTL1_DRINTSEL_OFS,
+                             SDFM_SDFIFOCTL1_DRINTSEL_MASK);
 }
 
 /**

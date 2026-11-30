@@ -80,74 +80,74 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: pga_noninverting_mode");
-    LOG("\r\n[TYPE]:    Peripheral_functionality");
-    LOG("\r\n[ABOUT]:   Non-inverting mode with known gain");
-    LOG("\r\n           DAC -> PGA -> ADC");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    DAC Out pin to PGA input pin loopback");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: pga_noninverting_mode\r\n");
+    LOG("[TYPE]:    Peripheral_functionality\r\n");
+    LOG("[ABOUT]:   Non-inverting mode with known gain\r\n");
+    LOG("           DAC -> PGA -> ADC\r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    DAC Out pin to PGA input pin loopback\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[PGA] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Mode: Non-inverting");
-    LOG("\r\n    Gain: 4x");
+    LOG("--------------------------------------------\r\n");
+    LOG("[PGA] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Mode: Non-inverting\r\n");
+    LOG("    Gain: 4x\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[ADC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Sequencers: 1");
-    LOG("\r\n    SOCs: 1");
-    LOG("\r\n    Trigger: Software");
+    LOG("--------------------------------------------\r\n");
+    LOG("[ADC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Sequencers: 1\r\n");
+    LOG("    SOCs: 1\r\n");
+    LOG("    Trigger: Software\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[CMPSSLITE] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    High Comparator subysystem:");
-    LOG("\r\n        COMPH: Unused");
-    LOG("\r\n        DAC  : Unused");
-    LOG("\r\n    Low Comparator subysystem:");
-    LOG("\r\n        COMPH: Unused");
-    LOG("\r\n        DAC  : Used");
+    LOG("--------------------------------------------\r\n");
+    LOG("[CMPSSLITE] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    High Comparator subysystem:\r\n");
+    LOG("        COMPH: Unused\r\n");
+    LOG("        DAC  : Unused\r\n");
+    LOG("    Low Comparator subysystem:\r\n");
+    LOG("        COMPH: Unused\r\n");
+    LOG("        DAC  : Used\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[SoC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    SYSCTL");
-    LOG("\r\n      CMPxL DAC Output      : Enable");
-    LOG("\r\n      Analog Reference VREF : Internal 3.3V");
+    LOG("--------------------------------------------\r\n");
+    LOG("[SoC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    SYSCTL\r\n");
+    LOG("      CMPxL DAC Output      : Enable\r\n");
+    LOG("      Analog Reference VREF : Internal 3.3V\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count   : %d", status->errorCount);
-    LOG("\r\n Total Samples Tested   : %d", APP_PGA_TEST_SAMPLES);
-    LOG("\r\n Expected PGA Gain      : %.2fx", (double)APP_PGA_GAIN_EXPECTED);
-    LOG("\r\n Gain Tolerance         : ±%.1f %%", (double)APP_PGA_GAIN_TOLERANCE_PCT);
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count   : %d\r\n", status->errorCount);
+    LOG(" Total Samples Tested   : %d\r\n", APP_PGA_TEST_SAMPLES);
+    LOG(" Expected PGA Gain      : %.2fx\r\n", (double)APP_PGA_GAIN_EXPECTED);
+    LOG(" Gain Tolerance         : ±%.1f %%\r\n", (double)APP_PGA_GAIN_TOLERANCE_PCT);
     for (uint32_t i = 0; i < APP_PGA_TEST_SAMPLES; i++)
     {
-        LOG("\r\n   Input (V)          : %.3f V", (double)status->vIn[i]);
-        LOG("\r\n   Measured Output (V): %.3f V", (double)status->vOut[i]);
-        LOG("\r\n   Measured Gain      : %.2fx", (double)status->measuredGains[i]);
+        LOG("   Input (V)          : %.3f V\r\n", (double)status->vIn[i]);
+        LOG("   Measured Output (V): %.3f V\r\n", (double)status->vOut[i]);
+        LOG("   Measured Gain      : %.2fx\r\n", (double)status->measuredGains[i]);
         LOG("\r\n");
     }
-    LOG("\r\n Samples with Gain Error  : %lu", status->gainErrorCount);
-    LOG("\r\n=============================================");
+    LOG(" Samples with Gain Error  : %lu\r\n", status->gainErrorCount);
+    LOG("=============================================\r\n");
 }
 
 static uint16_t App_Adc_VoltageToCode(float voltage)
@@ -165,7 +165,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: pga_noninverting_mode example started...");
+    LOG(" [START]: pga_noninverting_mode example started...\r\n");
 
     App_Status.errorCount = 0;
 
@@ -229,7 +229,7 @@ int main()
     }
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] pga_noninverting_mode example completed!");
+    LOG(" [END] pga_noninverting_mode example completed!\r\n");
 
     return 0;
 }

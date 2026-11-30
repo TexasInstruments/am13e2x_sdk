@@ -86,72 +86,72 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: ecap_apwm_generation");
-    LOG("\r\n[TYPE]:    Peripheral_functionality");
-    LOG("\r\n[ABOUT]:   Generate and verify APWM from eCAP");
-    LOG("\r\n           APP_ECAP_APWM -> OutputXBar -> APP_ECAP_CAPTURE");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    No external connections required");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: ecap_apwm_generation\r\n");
+    LOG("[TYPE]:    Peripheral_functionality\r\n");
+    LOG("[ABOUT]:   Generate and verify APWM from eCAP\r\n");
+    LOG("           APP_ECAP_APWM -> OutputXBar -> APP_ECAP_CAPTURE\r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    No external connections required\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[ECAP] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance  : APP_ECAP_APWM");
-    LOG("\r\n    Mode        : APWM");
-    LOG("\r\n    Clk         : 250MHz");
-    LOG("\r\n    Period      : 19999 (10KHz initial)");
-    LOG("\r\n    Compare     : 5000 (25%% duty initial)");
+    LOG("--------------------------------------------\r\n");
+    LOG("[ECAP] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance  : APP_ECAP_APWM\r\n");
+    LOG("    Mode        : APWM\r\n");
+    LOG("    Clk         : 250MHz\r\n");
+    LOG("    Period      : 19999 (10KHz initial)\r\n");
+    LOG("    Compare     : 5000 (25%% duty initial)\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[ECAP] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance  : APP_ECAP_CAPTURE");
-    LOG("\r\n    Input       : APP_INPUTXBAR");
-    LOG("\r\n    Mode        : Capture");
-    LOG("\r\n    Clk         : 250MHz");
-    LOG("\r\n    Edges       : R F R");
-    LOG("\r\n    Interrupt   : On event3");
+    LOG("--------------------------------------------\r\n");
+    LOG("[ECAP] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance  : APP_ECAP_CAPTURE\r\n");
+    LOG("    Input       : APP_INPUTXBAR\r\n");
+    LOG("    Mode        : Capture\r\n");
+    LOG("    Clk         : 250MHz\r\n");
+    LOG("    Edges       : R F R\r\n");
+    LOG("    Interrupt   : On event3\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[OUTPUTXBAR] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n  Instance  : APP_OUTPUTXBAR");
-    LOG("\r\n    Src         : ECAP - APP_ECAP_APWM");
-    LOG("\r\n    Dest        : ECAP - APP_ECAP_CAPTURE");
+    LOG("--------------------------------------------\r\n");
+    LOG("[OUTPUTXBAR] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("  Instance  : APP_OUTPUTXBAR\r\n");
+    LOG("    Src         : ECAP - APP_ECAP_APWM\r\n");
+    LOG("    Dest        : ECAP - APP_ECAP_CAPTURE\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count   : %d", status->errorCount);
-    LOG("\r\n Total test cases       : %d", APP_NUM_TEST_CASES);
-    LOG("\r\n Tolerance              : ±%.1f %%", (double)APP_TOLERANCE_PERCENT);
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count   : %d\r\n", status->errorCount);
+    LOG(" Total test cases       : %d\r\n", APP_NUM_TEST_CASES);
+    LOG(" Tolerance              : ±%.1f %%\r\n", (double)APP_TOLERANCE_PERCENT);
     for (uint32_t i = 0; i < APP_NUM_TEST_CASES; i++)
     {
-        LOG("\r\n   Set Frequency (Hz)           : %d", (int)status->setFrequencyHz[i]);
-        LOG("\r\n   Set Duty (percent)           : %.1f %%", (double)status->setDutyPercent[i]);
-        LOG("\r\n   Measured Period (ns)         : %lu", status->measuredPeriodNanoSeconds[i]);
-        LOG("\r\n   Measured Duty (percent)      : %.1f %%", (double)status->measuredDutyPercent[i]);
-        LOG("\r\n   Status                       : %s", (status->iterationPassed[i]) ? "PASS" : "FAIL");
+        LOG("   Set Frequency (Hz)           : %d\r\n", (int)status->setFrequencyHz[i]);
+        LOG("   Set Duty (percent)           : %.1f %%\r\n", (double)status->setDutyPercent[i]);
+        LOG("   Measured Period (ns)         : %lu\r\n", status->measuredPeriodNanoSeconds[i]);
+        LOG("   Measured Duty (percent)      : %.1f %%\r\n", (double)status->measuredDutyPercent[i]);
+        LOG("   Status                       : %s\r\n", (status->iterationPassed[i]) ? "PASS" : "FAIL");
         LOG("\r\n");
     }
-    LOG("\r\n Cases with period Error  : %lu", status->periodErrorCount);
-    LOG("\r\n Cases with duty Error    : %lu", status->dutyErrorCount);
-    LOG("\r\n=============================================");
+    LOG(" Cases with period Error  : %lu\r\n", status->periodErrorCount);
+    LOG(" Cases with duty Error    : %lu\r\n", status->dutyErrorCount);
+    LOG("=============================================\r\n");
 }
 
 int main()
@@ -160,7 +160,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: ecap_apwm_generation example started...");
+    LOG(" [START]: ecap_apwm_generation example started...\r\n");
 
     App_Status.errorCount       = 0;
     App_Status.periodErrorCount = 0;
@@ -297,7 +297,7 @@ int main()
     DL_ECAP_stopCounter(APP_ECAP_CAPTURE_INST);
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] ecap_apwm_generation example completed!");
+    LOG(" [END] ecap_apwm_generation example completed!\r\n");
 
     return 0;
 }

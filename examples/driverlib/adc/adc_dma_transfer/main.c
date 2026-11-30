@@ -82,57 +82,57 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: adc_dma_transfer");
-    LOG("\r\n[TYPE]:    Multi_peripheral");
-    LOG("\r\n[ABOUT]:   Conversion triggered by software and results moved to RAM with DMA.");
-    LOG("\r\n           ");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    Analog signal input to ADC pin");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: adc_dma_transfer\r\n");
+    LOG("[TYPE]:    Multi_peripheral\r\n");
+    LOG("[ABOUT]:   Conversion triggered by software and results moved to RAM with DMA.\r\n");
+    LOG("           \r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    Analog signal input to ADC pin\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[ADC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    1 instance, 2 SOCs (SOC0, SOC1) on SEQ1.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[ADC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    1 instance, 2 SOCs (SOC0, SOC1) on SEQ1.\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[DMA] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    1 instance in repeated single transfer mode.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[DMA] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    1 instance in repeated single transfer mode.\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[GPIO] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    PASS LED (PASS_LED), FAIL LED (FAIL_LED).");
+    LOG("--------------------------------------------\r\n");
+    LOG("[GPIO] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    PASS LED (PASS_LED), FAIL LED (FAIL_LED).\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[VREF] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Internal reference voltage. 3.3V reference range.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[VREF] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Internal reference voltage. 3.3V reference range.\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[SoC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Interrupts - DMAINT1 of ADC and DMA interrupt.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[SoC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Interrupts - DMAINT1 of ADC and DMA interrupt.\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count   : %d", status->errorCount);
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count   : %d\r\n", status->errorCount);
 
     /* Log timeout errors */
     uint32_t i;
@@ -140,7 +140,7 @@ void App_Log_Status(volatile App_StatusType *status)
     {
         if (status->iterationTimeout[i])
         {
-            LOG("\r\n [ERROR] Iteration %u – DMA timeout", (unsigned)(i + 1U));
+            LOG(" [ERROR] Iteration %u – DMA timeout\r\n", (unsigned)(i + 1U));
         }
     }
 
@@ -151,15 +151,15 @@ void App_Log_Status(volatile App_StatusType *status)
         {
             if (status->iterationPass[i] == 1U)
             {
-                LOG("\r\n [PASS] Iteration %u – All samples within 12‑bit range", (unsigned)(i + 1U));
+                LOG(" [PASS] Iteration %u – All samples within 12‑bit range\r\n", (unsigned)(i + 1U));
             }
             else
             {
-                LOG("\r\n [FAIL] Iteration %u – Sample out of range", (unsigned)(i + 1U));
+                LOG(" [FAIL] Iteration %u – Sample out of range\r\n", (unsigned)(i + 1U));
             }
         }
     }
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
 }
 
 int main()
@@ -168,7 +168,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: adc_dma_transfer example started...");
+    LOG(" [START]: adc_dma_transfer example started...\r\n");
 
     App_Status.errorCount = 0;
 
@@ -255,7 +255,7 @@ int main()
     DL_ADC_disablePower(APP_ADC_INST);
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] adc_dma_transfer example completed!");
+    LOG(" [END] adc_dma_transfer example completed!\r\n");
 
     return 0;
 }

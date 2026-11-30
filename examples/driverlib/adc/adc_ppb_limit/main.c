@@ -89,77 +89,77 @@ volatile App_StatusType App_Status;
 
 void App_Log_ExampleInfo()
 {
-    LOG("\r\n=============================================");
-    LOG("\r\n[EXAMPLE]: adc_ppb_limits");
-    LOG("\r\n[TYPE]:    Peripheral_functionality");
-    LOG("\r\n[ABOUT]:   Demonstrates PPB limit detection for monitoring analog signals against set thresholds.");
-    LOG("\r\n           ");
-    LOG("\r\n[REQUIREMENTS]: ");
-    LOG("\r\n    DAC Out pin to ADC input pin loopback");
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
+    LOG("[EXAMPLE]: adc_ppb_limits\r\n");
+    LOG("[TYPE]:    Peripheral_functionality\r\n");
+    LOG("[ABOUT]:   Demonstrates PPB limit detection for monitoring analog signals against set thresholds.\r\n");
+    LOG("           \r\n");
+    LOG("[REQUIREMENTS]: \r\n");
+    LOG("    DAC Out pin to ADC input pin loopback\r\n");
+    LOG("=============================================\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[ADC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    1 instance with Post-Processing Block (PPB1) configured with threshold limits.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[ADC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    1 instance with Post-Processing Block (PPB1) configured with threshold limits.\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[CMPSSLITE] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Used to generate test voltages for the ADC input.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[CMPSSLITE] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Used to generate test voltages for the ADC input.\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[GPIO] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    PASS LED (PASS_LED), FAIL LED (FAIL_LED).");
+    LOG("--------------------------------------------\r\n");
+    LOG("[GPIO] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    PASS LED (PASS_LED), FAIL LED (FAIL_LED).\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[VREF] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Internal reference voltage. 3.3V reference range.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[VREF] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Internal reference voltage. 3.3V reference range.\r\n");
     LOG("\r\n");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n[SoC] configurations");
-    LOG("\r\n--------------------------------------------");
-    LOG("\r\n    Interrupts - ADC EVT.");
+    LOG("--------------------------------------------\r\n");
+    LOG("[SoC] configurations\r\n");
+    LOG("--------------------------------------------\r\n");
+    LOG("    Interrupts - ADC EVT.\r\n");
     LOG("\r\n");
 }
 
 void App_Log_Status(volatile App_StatusType *status)
 {
-    LOG("\r\n=============================================");
+    LOG("=============================================\r\n");
     if (status->errorCount == 0)
     {
         DL_GPIO_clearPins(GPIO_GRP_0_PORT, GPIO_GRP_0_PASS_LED_PIN);
-        LOG("\r\n [SUMMARY] Example PASS !");
+        LOG("[SUMMARY] Example PASS !\r\n");
     }
     else
     {
         DL_GPIO_clearPins(GPIO_GRP_1_PORT, GPIO_GRP_1_FAIL_LED_PIN);
-        LOG("\r\n [SUMMARY] Example FAIL !");
+        LOG("[SUMMARY] Example FAIL !\r\n");
     }
-    LOG("\r\n---------------------------------------------");
-    LOG("\r\n [STATUS] Error count   : %d", status->errorCount);
+    LOG("---------------------------------------------\r\n");
+    LOG(" [STATUS] Error count   : %d\r\n", status->errorCount);
 
     /* Test configuration and PPB Limits */
     LOG("\r\n");
-    LOG("\r\n This example demonstrates PPB1 events with the following configuration:");
-    LOG("\r\n   - Trip High Limit: %.1fV", APP_PPB_TRIP_HIGH_LIMIT_V);
-    LOG("\r\n   - Trip Low Limit: %.1fV", APP_PPB_TRIP_LOW_LIMIT_V);
-    LOG("\r\n   - In-limit: Voltage between Trip Low and Trip High (%.1fV - %.1fV)", APP_PPB_TRIP_LOW_LIMIT_V,
+    LOG(" This example demonstrates PPB1 events with the following configuration:\r\n");
+    LOG("   - Trip High Limit: %.1fV\r\n", APP_PPB_TRIP_HIGH_LIMIT_V);
+    LOG("   - Trip Low Limit: %.1fV\r\n", APP_PPB_TRIP_LOW_LIMIT_V);
+    LOG("   - In-limit: Voltage between Trip Low and Trip High (%.1fV - %.1fV)\r\n", APP_PPB_TRIP_LOW_LIMIT_V,
         APP_PPB_TRIP_HIGH_LIMIT_V);
 
     /* Section‑wise PASS/FAIL results */
     LOG("\r\n");
-    LOG("\r\n [SECTION‑1] In‑limit test");
-    LOG("\r\n   %s", status->isPPBInLimit ? "PASS – event triggered" : "FAIL – event NOT triggered (timeout)");
+    LOG(" [SECTION‑1] In‑limit test\r\n");
+    LOG("   %s\r\n", status->isPPBInLimit ? "PASS – event triggered" : "FAIL – event NOT triggered (timeout)");
     LOG("\r\n");
-    LOG("\r\n [SECTION‑2] Trip‑high test");
-    LOG("\r\n   %s", status->isPPBTripHigh ? "PASS – event triggered" : "FAIL – event NOT triggered (timeout)");
+    LOG(" [SECTION‑2] Trip‑high test\r\n");
+    LOG("   %s\r\n", status->isPPBTripHigh ? "PASS – event triggered" : "FAIL – event NOT triggered (timeout)");
     LOG("\r\n");
-    LOG("\r\n [SECTION‑3] Trip‑low test");
-    LOG("\r\n   %s", status->isPPBTripLow ? "PASS – event triggered" : "FAIL – event NOT triggered (timeout)");
-    LOG("\r\n=============================================");
+    LOG(" [SECTION‑3] Trip‑low test\r\n");
+    LOG("   %s\r\n", status->isPPBTripLow ? "PASS – event triggered" : "FAIL – event NOT triggered (timeout)");
+    LOG("=============================================\r\n");
 }
 
 int main()
@@ -168,7 +168,7 @@ int main()
     SYSCFG_DL_init();
 
     App_Log_ExampleInfo();
-    LOG("\r\n [START]: adc_ppb_limits example started...");
+    LOG(" [START]: adc_ppb_limits example started...\r\n");
 
     App_Status.errorCount = 0;
 
@@ -248,7 +248,7 @@ int main()
     DL_ADC_disablePower(APP_ADC_INST);
 
     App_Log_Status(&App_Status);
-    LOG("\r\n [END] adc_ppb_limits example completed!");
+    LOG(" [END] adc_ppb_limits example completed!\r\n");
 
     return 0;
 }
