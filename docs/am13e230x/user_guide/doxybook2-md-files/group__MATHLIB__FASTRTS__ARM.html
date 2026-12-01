@@ -218,7 +218,7 @@
 <td><p><strong><a class="reference internal" href="#define-acosf"><span class="std std-ref">acosf</span></a></strong> <br>acosf - remapped RTS functions to TMU CDE intrinsics</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-atanf"><span class="std std-ref">atanf</span></a></strong> <br>atanf - remapped RTS functions to TMU CDE intrinsics</p></td>
+<td><p><strong><a class="reference internal" href="#define-atanf"><span class="std std-ref">atanf</span></a></strong>(x) <br>atanf - remapped RTS functions to TMU CDE intrinsics, implemented via atan2f_tmu(x, 1.0f)</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-atan2f"><span class="std std-ref">atan2f</span></a></strong> <br>atan2f - remapped RTS functions to TMU CDE intrinsics</p></td>
@@ -268,6 +268,7 @@
 </pre></div>
 </div>
 <p>atanf operation</p>
+<p><strong>Note</strong>: x must be in the range [-1, 1]</p>
 </section>
 <section id="function-atan2f-tmu">
 <h3>function atan2f_tmu<a class="headerlink" href="#function-atan2f-tmu" title="Link to this heading"></a></h3>
@@ -419,10 +420,14 @@
 </section>
 <section id="define-atanf">
 <h3>define atanf<a class="headerlink" href="#define-atanf" title="Link to this heading"></a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define atanf atanf_tmu</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define atanf(</span>
+    <span class="n">x</span>
+<span class="p">)</span>
+<span class="n">atan2f_tmu</span><span class="p">((</span><span class="n">x</span><span class="p">),</span> <span class="mf">1.0</span><span class="n">f</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>atanf - remapped RTS functions to TMU CDE intrinsics</p>
+<p>atanf - remapped RTS functions to TMU CDE intrinsics, implemented via atan2f_tmu(x, 1.0f)</p>
+<p><strong>Note</strong>: For better performance, prefer calling <a class="reference internal" href="#function-atanf-tmu"><span class="std std-ref">atanf_tmu()</span></a> directly instead of this macro when the input is known to be in the range [-1, 1]; outside that range its result is not valid.</p>
 </section>
 <section id="define-atan2f">
 <h3>define atan2f<a class="headerlink" href="#define-atan2f" title="Link to this heading"></a></h3>

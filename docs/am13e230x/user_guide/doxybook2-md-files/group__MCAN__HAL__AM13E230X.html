@@ -327,7 +327,7 @@
 <td><p><strong><a class="reference internal" href="#function-mcan-hal-checktxconfirmationpoll"><span class="std std-ref">Mcan_Hal_CheckTxConfirmationPoll</span></a></strong>(const <a class="reference internal" href="structMcan__Hal__InstanceType.html"><span class="std std-doc">Mcan_Hal_InstanceType</span></a> * instancePtr, <a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-boolean"><span class="std std-ref">boolean</span></a> * isTransferCompletePtr)<br>Check TX Confirmation status (polling mode)</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
-<td><p><strong><a class="reference internal" href="#function-mcan-hal-txeventfifodequeue"><span class="std std-ref">Mcan_Hal_TxEventFifoDequeue</span></a></strong>(<a class="reference internal" href="structMcan__Hal__InstanceType.html"><span class="std std-doc">Mcan_Hal_InstanceType</span></a> * instancePtr, <a class="reference internal" href="structMcan__Hal__TxEventFifoElementType.html"><span class="std std-doc">Mcan_Hal_TxEventFifoElementType</span></a> * txEventElemPtr)<br>Dequeue one TX event element and invoke the TX confirmation callback.</p></td>
+<td><p><strong><a class="reference internal" href="#function-mcan-hal-txeventfifodequeue"><span class="std std-ref">Mcan_Hal_TxEventFifoDequeue</span></a></strong>(<a class="reference internal" href="structMcan__Hal__InstanceType.html"><span class="std std-doc">Mcan_Hal_InstanceType</span></a> * instancePtr, <a class="reference internal" href="structMcan__Hal__TxEventFifoElementType.html"><span class="std std-doc">Mcan_Hal_TxEventFifoElementType</span></a> * txEventElemPtr)<br>Dequeue one TX event element.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="group__M33__TI__ARM__CLANG__PLATFORM__TYPES.html#typedef-sint32"><span class="std std-ref">sint32</span></a></p></td>
 <td><p><strong><a class="reference internal" href="#function-mcan-hal-rxfifopoll"><span class="std std-ref">Mcan_Hal_RxFifoPoll</span></a></strong>(<a class="reference internal" href="structMcan__Hal__InstanceType.html"><span class="std std-doc">Mcan_Hal_InstanceType</span></a> * instancePtr)<br>Check RX FIFOs for pending received frames and invoke the RX indication callback.</p></td>
@@ -390,7 +390,7 @@
 <td><p><strong><a class="reference internal" href="#define-mcan-hal-error-invalid-state"><span class="std std-ref">MCAN_HAL_ERROR_INVALID_STATE</span></a></strong> <br>Invalid state for the requested operation.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-mcan-hal-fifo-empty"><span class="std std-ref">MCAN_HAL_FIFO_EMPTY</span></a></strong> <br>RX FIFO is empty — no message available to read.</p></td>
+<td><p><strong><a class="reference internal" href="#define-mcan-hal-fifo-empty"><span class="std std-ref">MCAN_HAL_FIFO_EMPTY</span></a></strong> <br>FIFO/Event FIFO is empty — no message available to read.</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
 <td><p><strong><a class="reference internal" href="#define-mcan-hal-msg-len-max-classic-bytes"><span class="std std-ref">MCAN_HAL_MSG_LEN_MAX_CLASSIC_BYTES</span></a></strong> <br>Maximum data length for Classic CAN (8 bytes)</p></td>
@@ -528,10 +528,10 @@
 <td><p><strong><a class="reference internal" href="#define-mcan-hal-protocol-controller-status-bus-off"><span class="std std-ref">MCAN_HAL_PROTOCOL_CONTROLLER_STATUS_BUS_OFF</span></a></strong> <br>Bus Off flag (MCAN_PSR.BO == 1). The transmit error counter exceeded 255; CAN protocol operation is stopped.</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-mcan-hal-rx-buffer-max"><span class="std std-ref">MCAN_HAL_RX_BUFFER_MAX</span></a></strong> <br>Maximum number of dedicated RX buffers (MCAN_RXBC, up to 64.</p></td>
+<td><p><strong><a class="reference internal" href="#define-mcan-hal-rx-buffer-max"><span class="std std-ref">MCAN_HAL_RX_BUFFER_MAX</span></a></strong> <br>Maximum number of dedicated RX buffers (MCAN_RXBC, up to 64)</p></td>
 </tr>
 <tr class="row-even"><td><p></p></td>
-<td><p><strong><a class="reference internal" href="#define-mcan-hal-tx-buffer-max"><span class="std std-ref">MCAN_HAL_TX_BUFFER_MAX</span></a></strong> <br>Maximum number of TX buffers (dedicated + FIFO/Queue combined, MCAN_TXBC, up to 32 )</p></td>
+<td><p><strong><a class="reference internal" href="#define-mcan-hal-tx-buffer-max"><span class="std std-ref">MCAN_HAL_TX_BUFFER_MAX</span></a></strong> <br>Maximum number of TX buffers (dedicated + FIFO/Queue combined, MCAN_TXBC, up to 32)</p></td>
 </tr>
 </tbody>
 </table>
@@ -594,7 +594,7 @@
 </tbody>
 </table>
 <p>CAN processing mode.</p>
-<p>Selects whether a CAN event (TX confirmation, RX indication) is handled by polling or by interrupt-driven callback. This is a controller-level, init-time setting — all hardware objects on the same controller share the same processing mode and it must not be changed after <a class="reference internal" href="#function-mcan-hal-init"><span class="std std-ref">Mcan_Hal_Init()</span></a> returns.</p>
+<p>Selects whether a CAN event (TX confirmation, RX indication) is handled by polling or by interrupt-driven callback. This is a controller-level, init-time setting and it must not be changed after <a class="reference internal" href="#function-mcan-hal-init"><span class="std std-ref">Mcan_Hal_Init()</span></a> returns.</p>
 </section>
 <section id="enum-mcan-hal-msgformattype">
 <h3>enum Mcan_Hal_MsgFormatType<a class="headerlink" href="#enum-mcan-hal-msgformattype" title="Link to this heading"></a></h3>
@@ -739,35 +739,35 @@
 <tbody>
 <tr class="row-even"><td><p>MCAN_HAL_RX_FILTER_ACTION_DISABLE</p></td>
 <td><p>0U</p></td>
-<td><p>Disable filter element — no action (SFEC/EFEC = 000)</p></td>
+<td><p>Disable filter element — no action (SFEC/EFEC = 0x0)</p></td>
 </tr>
 <tr class="row-odd"><td><p>MCAN_HAL_RX_FILTER_ACTION_ACCEPT_FIFO0</p></td>
 <td><p>1U</p></td>
-<td><p>Accept the message into RX FIFO 0 on filter match (SFEC/EFEC = 001)</p></td>
+<td><p>Accept the message into RX FIFO 0 on filter match (SFEC/EFEC = 0x1)</p></td>
 </tr>
 <tr class="row-even"><td><p>MCAN_HAL_RX_FILTER_ACTION_ACCEPT_FIFO1</p></td>
 <td><p>2U</p></td>
-<td><p>Accept the message into RX FIFO 1 on filter match (SFEC/EFEC = 002)</p></td>
+<td><p>Accept the message into RX FIFO 1 on filter match (SFEC/EFEC = 0x2)</p></td>
 </tr>
 <tr class="row-odd"><td><p>MCAN_HAL_RX_FILTER_ACTION_REJECT</p></td>
 <td><p>3U</p></td>
-<td><p>Reject the message on filter match (SFEC/EFEC = 003)</p></td>
+<td><p>Reject the message on filter match (SFEC/EFEC = 0x3)</p></td>
 </tr>
 <tr class="row-even"><td><p>MCAN_HAL_RX_FILTER_ACTION_HIGH_PRIORITY</p></td>
 <td><p>4U</p></td>
-<td><p>Set High Priority Message interrupt (MCAN_IR.HPM) on filter match (SFEC/EFEC = 004)</p></td>
+<td><p>Set High Priority Message interrupt (MCAN_IR.HPM) on filter match (SFEC/EFEC = 0x4)</p></td>
 </tr>
 <tr class="row-odd"><td><p>MCAN_HAL_RX_FILTER_ACTION_HIGH_PRIORITY_FIFO0</p></td>
 <td><p>5U</p></td>
-<td><p>Set HPM interrupt and store in RX FIFO 0 on filter match (SFEC/EFEC = 005)</p></td>
+<td><p>Set HPM interrupt and store in RX FIFO 0 on filter match (SFEC/EFEC = 0x5)</p></td>
 </tr>
 <tr class="row-even"><td><p>MCAN_HAL_RX_FILTER_ACTION_HIGH_PRIORITY_FIFO1</p></td>
 <td><p>6U</p></td>
-<td><p>Set HPM interrupt and store in RX FIFO 1 on filter match (SFEC/EFEC = 006)</p></td>
+<td><p>Set HPM interrupt and store in RX FIFO 1 on filter match (SFEC/EFEC = 0x6)</p></td>
 </tr>
 <tr class="row-odd"><td><p>MCAN_HAL_RX_FILTER_ACTION_STORE_RX_BUFFER</p></td>
 <td><p>7U</p></td>
-<td><p>Store into dedicated Rx Buffer (SFEC/EFEC = 007, SFT/EFT ignored)</p></td>
+<td><p>Store into dedicated Rx Buffer (SFEC/EFEC = 0x7, SFT/EFT ignored)</p></td>
 </tr>
 </tbody>
 </table>
@@ -952,7 +952,7 @@
 <p>Called from <a class="reference internal" href="#function-mcan-hal-interrupthandler-line0"><span class="std std-ref">Mcan_Hal_InterruptHandler_Line0()</span></a> (interrupt mode) or <a class="reference internal" href="#function-mcan-hal-rxfifopoll"><span class="std std-ref">Mcan_Hal_RxFifoPoll()</span></a> (non-interrupt mode) when a CAN message is received. The <code class="docutils literal notranslate"><span class="pre">rxSource</span></code> parameter identifies where the frame was stored:</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#enumvalue-mcan-hal-rx-fifo-0"><span class="std std-ref">MCAN_HAL_RX_FIFO_0</span></a> / <a class="reference internal" href="#enumvalue-mcan-hal-rx-fifo-1"><span class="std std-ref">MCAN_HAL_RX_FIFO_1</span></a> : Call <a class="reference internal" href="#function-mcan-hal-rxfifodequeue"><span class="std std-ref">Mcan_Hal_RxFifoDequeue()</span></a> with the same source to read the frame.</p></li>
-<li><p><a class="reference internal" href="#enumvalue-mcan-hal-rx-dedicated-buf"><span class="std std-ref">MCAN_HAL_RX_DEDICATED_BUF</span></a> : Call <a class="reference internal" href="#function-mcan-hal-rxbufpoll"><span class="std std-ref">Mcan_Hal_RxBufPoll()</span></a> to find which buffer index has new data, then call <a class="reference internal" href="#function-mcan-hal-rxdedicatedbufdequeue"><span class="std std-ref">Mcan_Hal_RxDedicatedBufDequeue()</span></a> for each returned index.</p></li>
+<li><p><a class="reference internal" href="#enumvalue-mcan-hal-rx-dedicated-buf"><span class="std std-ref">MCAN_HAL_RX_DEDICATED_BUF</span></a> : Registered via <a class="reference internal" href="#typedef-mcan-hal-rxdedicatedbufcallbacktype"><span class="std std-ref">Mcan_Hal_RxDedicatedBufCallbackType</span></a></p></li>
 <li><p><a class="reference internal" href="#enumvalue-mcan-hal-rx-high-priority"><span class="std std-ref">MCAN_HAL_RX_HIGH_PRIORITY</span></a> : A high-priority frame has been received (MCAN_IR.HPM). Call <a class="reference internal" href="#function-mcan-hal-gethighprioritymsgstatus"><span class="std std-ref">Mcan_Hal_GetHighPriorityMsgStatus()</span></a> to find the storage location, then call the appropriate read function. The normal FIFO or buffer callback will also fire for the same frame — ensure the frame is read exactly once.</p></li>
 </ul>
 </section>
@@ -1138,7 +1138,7 @@
 <p><strong>Return</strong>: <a class="reference internal" href="#define-mcan-hal-error-none"><span class="std std-ref">MCAN_HAL_ERROR_NONE</span></a> on success, otherwise error code [Mcan_Hal_ErrorType]<a class="reference internal" href="#define-mcan-hal-error-invalid-instance"><span class="std std-ref">MCAN_HAL_ERROR_INVALID_INSTANCE</span></a> if instancePtr is NULL <a class="reference internal" href="#define-mcan-hal-error-invalid-state"><span class="std std-ref">MCAN_HAL_ERROR_INVALID_STATE</span></a> if controller is in UNCONFIGURED state</p>
 <p><strong>Note</strong>: This is an <strong>immediate stop</strong> For a graceful stop (finish current frame before stopping), use the clock-stop request mechanism:</p>
 <ol class="arabic simple">
-<li><p>Set MCAN_CCCR.CSR=1 (via DL_MCAN directly</p></li>
+<li><p>Set MCAN_CCCR.CSR=1 (via DL_MCAN directly using <a class="reference internal" href="group__DL__MCAN__AM13E230X.html#function-dl-mcan-addclockstoprequest"><span class="std std-ref">DL_MCAN_addClockStopRequest()</span></a>)</p></li>
 <li><p>Poll <a class="reference internal" href="#function-mcan-hal-getstopstatus"><span class="std std-ref">Mcan_Hal_GetStopStatus()</span></a> until it returns TRUE (hardware sets MCAN_CCCR.INIT=1 and MCAN_CCCR.CSA=1 when done)</p></li>
 <li><p>Call <a class="reference internal" href="#function-mcan-hal-stop"><span class="std std-ref">Mcan_Hal_Stop()</span></a> to update the HAL state to STOP</p></li>
 </ol>
@@ -1282,15 +1282,16 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="#define-mcan-hal-error-none"><span class="std std-ref">MCAN_HAL_ERROR_NONE</span></a> : Message queued successfully</p></li>
 <li><p><a class="reference internal" href="#define-mcan-hal-error-invalid-instance"><span class="std std-ref">MCAN_HAL_ERROR_INVALID_INSTANCE</span></a> : instancePtr is NULL</p></li>
-<li><p><a class="reference internal" href="#define-mcan-hal-error-invalid-params"><span class="std std-ref">MCAN_HAL_ERROR_INVALID_PARAMS</span></a> : Invalid message length, ID range, or buffer index</p></li>
+<li><p><a class="reference internal" href="#define-mcan-hal-error-invalid-params"><span class="std std-ref">MCAN_HAL_ERROR_INVALID_PARAMS</span></a> : Invalid message length</p></li>
 <li><p><a class="reference internal" href="#define-mcan-hal-error-invalid-state"><span class="std std-ref">MCAN_HAL_ERROR_INVALID_STATE</span></a> : Controller not in START state</p></li>
 <li><p><a class="reference internal" href="#define-mcan-hal-error-hw-busy"><span class="std std-ref">MCAN_HAL_ERROR_HW_BUSY</span></a> : TX FIFO/Queue full</p></li>
+<li><p><a class="reference internal" href="#define-mcan-hal-error-invalid-param-pointer"><span class="std std-ref">MCAN_HAL_ERROR_INVALID_PARAM_POINTER</span></a> : any parameter ptr in NULL</p></li>
 </ul>
 <p><strong>Precondition</strong>:</p>
 <ul class="simple">
 <li><p>Controller must be in START state (after <a class="reference internal" href="#function-mcan-hal-start"><span class="std std-ref">Mcan_Hal_Start()</span></a>)</p></li>
 <li><p>For Classic CAN: DataLenBytes must be 0-8; for CAN FD: 0-64</p></li>
-<li><p>For standard ID: MessageID must be 0-0x7FF; for extended: 0-0x1FFFFFFF</p></li>
+<li><p>For standard ID: StandardMessageID must be 0-0x7FF; for extended: 0-0x1FFFFFFF</p></li>
 <li><p>DataBufferPtr must point to a buffer of at least DataLenBytes bytes</p></li>
 </ul>
 <p>Queues a CAN message for transmission via the specified TX buffer type (FIFO, Queue, or Dedicated buffer).</p>
@@ -1307,7 +1308,7 @@
 <p><strong>Parameters</strong>:</p>
 <ul class="simple">
 <li><p><strong>instancePtr</strong> Pointer to CAN HW instance</p></li>
-<li><p><strong>bufferIndex</strong> TX buffer index to cancel (0 to TxBufNum+TxFifoSize-1, must not be a TX FIFO slot</p></li>
+<li><p><strong>bufferIndex</strong> TX buffer index to cancel (0 to TxBufNum, must not be a TX FIFO slot</p></li>
 </ul>
 <p><strong>Return</strong>: <a class="reference internal" href="#define-mcan-hal-error-none"><span class="std std-ref">MCAN_HAL_ERROR_NONE</span></a> on success, otherwise error code [Mcan_Hal_ErrorType]<a class="reference internal" href="#define-mcan-hal-error-invalid-instance"><span class="std std-ref">MCAN_HAL_ERROR_INVALID_INSTANCE</span></a> if instancePtr is NULL <a class="reference internal" href="#define-mcan-hal-error-invalid-params"><span class="std std-ref">MCAN_HAL_ERROR_INVALID_PARAMS</span></a> if bufferIndex &gt;= MCAN_HAL_TX_BUFFER_MAX or bufferIndex refers to a TX FIFO slot (not a dedicated buffer or queue buffer)</p>
 <p>Requests cancellation of a pending transmission from a dedicated TX buffer or TX Queue buffer by setting the corresponding bit in MCAN_TXBCR. Cancellation is not intended for TX FIFO. Successful cancellation is signaled by MCAN_TXBCF and interrupt MCAN_IR.TCF.</p>
@@ -1344,7 +1345,7 @@
 <li><p><strong>txBtoMaskPtr</strong> Pointer to receive the MCAN_TXBTO bitmask (bits 0-31, one bit per TX buffer). Must not be NULL.</p></li>
 </ul>
 <p><strong>Return</strong>: <a class="reference internal" href="#define-mcan-hal-error-none"><span class="std std-ref">MCAN_HAL_ERROR_NONE</span></a> on success, otherwise error code [Mcan_Hal_ErrorType]<a class="reference internal" href="#define-mcan-hal-error-invalid-instance"><span class="std std-ref">MCAN_HAL_ERROR_INVALID_INSTANCE</span></a> if instancePtr is NULL <a class="reference internal" href="#define-mcan-hal-error-invalid-param-pointer"><span class="std std-ref">MCAN_HAL_ERROR_INVALID_PARAM_POINTER</span></a> if txBtoMaskPtr is NULL</p>
-<p><strong>Note</strong>: MCAN_TXBTO bits are cleared when MCAN_CCCR.CCE is set (configuration mode). For TX FIFO operation, use <a class="reference internal" href="#function-mcan-hal-txeventfifodequeue"><span class="std std-ref">Mcan_Hal_TxEventFifoDequeue()</span></a> with MessageMarker instead, since FIFO buffers are reused and the buffer index is not meaningful.</p>
+<p><strong>Note</strong>: For TX FIFO operation, use <a class="reference internal" href="#function-mcan-hal-txeventfifodequeue"><span class="std std-ref">Mcan_Hal_TxEventFifoDequeue()</span></a> with MessageMarker instead, since FIFO buffers are reused and the buffer index is not meaningful.</p>
 <p>Reads the MCAN_TXBTO (Tx Buffer Transmission Occurred) register and returns the bitmask in <code class="docutils literal notranslate"><span class="pre">txBtoMaskPtr</span></code>. Each bit N corresponds to TX buffer N (0-31):</p>
 <ul class="simple">
 <li><p>Bit N = 1: buffer N has successfully transmitted a frame</p></li>
@@ -1383,14 +1384,14 @@
 <span class="p">)</span>
 </pre></div>
 </div>
-<p>Dequeue one TX event element and invoke the TX confirmation callback.</p>
+<p>Dequeue one TX event element.</p>
 <p><strong>Parameters</strong>:</p>
 <ul class="simple">
 <li><p><strong>instancePtr</strong> Pointer to CAN HW instance</p></li>
 <li><p><strong>txEventElemPtr</strong> Pointer to structure to receive the TX event element fields</p></li>
 </ul>
 <p><strong>Return</strong>: <a class="reference internal" href="#define-mcan-hal-error-none"><span class="std std-ref">MCAN_HAL_ERROR_NONE</span></a> on success, otherwise error code [Mcan_Hal_ErrorType]<a class="reference internal" href="#define-mcan-hal-error-invalid-instance"><span class="std std-ref">MCAN_HAL_ERROR_INVALID_INSTANCE</span></a> if instancePtr is NULL <a class="reference internal" href="#define-mcan-hal-error-invalid-param-pointer"><span class="std std-ref">MCAN_HAL_ERROR_INVALID_PARAM_POINTER</span></a> if txEventElemPtr is NULL <a class="reference internal" href="#define-mcan-hal-fifo-empty"><span class="std std-ref">MCAN_HAL_FIFO_EMPTY</span></a> if TX Event FIFO is empty</p>
-<p>Reads the next element from the TX Event FIFO, advances the get index (MCAN_TXEFA), and invokes the TX confirmation callback registered during <a class="reference internal" href="#function-mcan-hal-init"><span class="std std-ref">Mcan_Hal_Init()</span></a> when the TEFN flag is set.</p>
+<p>Reads the next element from the TX Event FIFO, advances the get index (MCAN_TXEFA)</p>
 </section>
 <section id="function-mcan-hal-rxfifopoll">
 <h3>function Mcan_Hal_RxFifoPoll<a class="headerlink" href="#function-mcan-hal-rxfifopoll" title="Link to this heading"></a></h3>
@@ -1509,7 +1510,7 @@
 <li><p><a class="reference internal" href="#define-mcan-hal-error-invalid-param-pointer"><span class="std std-ref">MCAN_HAL_ERROR_INVALID_PARAM_POINTER</span></a> if filterElementPtr is NULL</p></li>
 <li><p><a class="reference internal" href="#define-mcan-hal-error-invalid-params"><span class="std std-ref">MCAN_HAL_ERROR_INVALID_PARAMS</span></a> if FilterIndex is out of range for the ID type</p></li>
 </ul>
-<p>Writes an RX filter element at the index specified by filterElementPtr-&gt;FilterIndex. This function both adds new filter elements and overwrites existing ones. For standard ID filters: FilterIndex must be 0 to (MCAN_HAL_RX_STD_FILTER_ELEMENT_MAX - 1). For extended ID filters (UseExtendedID=TRUE): FilterIndex must be 0 to (MCAN_HAL_RX_EXT_FILTER_ELEMENT_MAX - 1).</p>
+<p>Writes an RX filter element at the index specified by filterElementPtr-&gt;FilterIndex. This function both adds new filter elements and overwrites existing ones. For standard ID filters: FilterIndex must be 0 to (StdFilterCount - 1). For extended ID filters (UseExtendedID=TRUE): FilterIndex must be 0 to (ExtFilterCount - 1).</p>
 <p>Filter Type Configuration:</p>
 <ul class="simple">
 <li><p>RANGE (0): For standard ID: sfid2 &gt;= ID &gt;= sfid1; For extended: efid2 &gt;= ID &gt;= efid1</p></li>
@@ -1549,7 +1550,7 @@
 <li><p><strong>instancePtr</strong> Pointer to CAN HW instance</p></li>
 </ul>
 <p><strong>Return</strong>: <a class="reference internal" href="#define-mcan-hal-error-none"><span class="std std-ref">MCAN_HAL_ERROR_NONE</span></a> on success, otherwise error code [Mcan_Hal_ErrorType]<a class="reference internal" href="#define-mcan-hal-error-invalid-instance"><span class="std std-ref">MCAN_HAL_ERROR_INVALID_INSTANCE</span></a> if instancePtr is NULL <a class="reference internal" href="#define-mcan-hal-error-invalid-state"><span class="std std-ref">MCAN_HAL_ERROR_INVALID_STATE</span></a> if controller is in UNCONFIGURED state</p>
-<p><strong>Note</strong>: MCAN0_INT_IRQn is connected to MCAN interrupt Line 0 only. Line 1 has no CPU IRQ connection on this device. All interrupt sources must therefore be routed to Line 0</p>
+<p><strong>Note</strong>: The HAL uses a single MCAN interrupt line at a time; Line 0 and Line 1 cannot be used simultaneously. By default, the HAL is configured to use Line 0, so all interrupt sources (TX, RX, error) are routed to Line 0.</p>
 <p>Enables MCAN interrupt sources and interrupt lines based on the processing modes configured during <a class="reference internal" href="#function-mcan-hal-init"><span class="std std-ref">Mcan_Hal_Init()</span></a>. Called automatically by <a class="reference internal" href="#function-mcan-hal-init"><span class="std std-ref">Mcan_Hal_Init()</span></a>.</p>
 <p>All interrupt sources are routed to interrupt Line 0</p>
 </section>
@@ -1588,7 +1589,7 @@
 <li><p>Callbacks must be provided in <a class="reference internal" href="structMcan__Hal__TxConfigType.html"><span class="std std-doc">Mcan_Hal_TxConfigType</span></a>, <a class="reference internal" href="structMcan__Hal__RxConfigType.html"><span class="std std-doc">Mcan_Hal_RxConfigType</span></a>, and <a class="reference internal" href="structMcan__Hal__InitParamsType.html"><span class="std std-doc">Mcan_Hal_InitParamsType</span></a> before calling <a class="reference internal" href="#function-mcan-hal-init"><span class="std std-ref">Mcan_Hal_Init()</span></a>.</p></li>
 </ul>
 <p>Processes all pending MCAN interrupt sources routed to Line 0 and invokes the registered callbacks: TX confirmation, RX indication, and error/status events.</p>
-<p>MCAN0_INT_IRQn is connected to Line 0 only. All interrupt sources (TX, RX, error) are routed to Line 0 by <a class="reference internal" href="#function-mcan-hal-enableinterrupts"><span class="std std-ref">Mcan_Hal_EnableInterrupts()</span></a></p>
+<p>The HAL uses Line 0 by default, and Line 0 and Line 1 cannot be used at the same time. All interrupt sources (TX, RX, error) are therefore routed to Line 0 by <a class="reference internal" href="#function-mcan-hal-enableinterrupts"><span class="std std-ref">Mcan_Hal_EnableInterrupts()</span></a></p>
 </section>
 </section>
 <section id="macros-documentation">
@@ -1647,7 +1648,7 @@
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define MCAN_HAL_FIFO_EMPTY (7)</span>
 </pre></div>
 </div>
-<p>RX FIFO is empty — no message available to read.</p>
+<p>FIFO/Event FIFO is empty — no message available to read.</p>
 </section>
 <section id="define-mcan-hal-msg-len-max-classic-bytes">
 <h3>define MCAN_HAL_MSG_LEN_MAX_CLASSIC_BYTES<a class="headerlink" href="#define-mcan-hal-msg-len-max-classic-bytes" title="Link to this heading"></a></h3>
@@ -1972,14 +1973,14 @@
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define MCAN_HAL_RX_BUFFER_MAX (64U)</span>
 </pre></div>
 </div>
-<p>Maximum number of dedicated RX buffers (MCAN_RXBC, up to 64.</p>
+<p>Maximum number of dedicated RX buffers (MCAN_RXBC, up to 64)</p>
 </section>
 <section id="define-mcan-hal-tx-buffer-max">
 <h3>define MCAN_HAL_TX_BUFFER_MAX<a class="headerlink" href="#define-mcan-hal-tx-buffer-max" title="Link to this heading"></a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#define MCAN_HAL_TX_BUFFER_MAX (32U)</span>
 </pre></div>
 </div>
-<p>Maximum number of TX buffers (dedicated + FIFO/Queue combined, MCAN_TXBC, up to 32 )</p>
+<p>Maximum number of TX buffers (dedicated + FIFO/Queue combined, MCAN_TXBC, up to 32)</p>
 </section>
 </section>
 </section>

@@ -538,6 +538,10 @@ The same has been validated using Keil IDE.</p></td>
 <tr class="row-even"><td><p>UART</p></td>
 <td><p>Flow Control is not Validated</p></td>
 </tr>
+<tr class="row-odd"><td><p>SDFM, HRCAP, EPWM (AM13E232x)</p></td>
+<td><p>SysConfig support for SDFM, HRCAP and EPWM is not added. These peripherals must be
+configured directly using the Driverlib APIs.</p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -584,7 +588,13 @@ because of an issue with internal VREF generation on AM13E230x SOM.</p></td>
 </ul>
 </td>
 </tr>
-<tr class="row-even"><td><p>OpenOCD</p></td>
+<tr class="row-even"><td><p>EPWM (AM13E232x)</p></td>
+<td><p>Jitter issue. Jitter (in the 2.3 ns range) is observed on
+the EPWM output. This is close to or higher than the EPWM’s clock resolution, so high
+resolution control cannot be observed and tested.</p></td>
+<td><p>No workaround currently.</p></td>
+</tr>
+<tr class="row-odd"><td><p>OpenOCD</p></td>
 <td><p>After loading any binary and using commands such as monitor reset or continue, OpenOCD enters JTAG-DP STICKY ERR.</p></td>
 <td><p>Trigger nRST by pressing button on LP/SOM. Then use following commands from gdb:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>monitor<span class="w"> </span>AM13E230X.cpu<span class="w"> </span>arp_examine
@@ -647,6 +657,18 @@ PGA output is routed to an external pin without filtering and the mode is not St
 <tr class="row-odd"><td><p>IAR</p></td>
 <td><p>Ramfuncs and Data sections allocated to combined RAM region, which may add waitstates.</p></td>
 <td><p>IAR .icf update to allocate ramfuncs to RAM_C and data sections in RAM_S for better optimization</p></td>
+</tr>
+<tr class="row-even"><td><p>EPWM (AM13E232x)</p></td>
+<td><p>Back-to-back read-modify-write issue. Consecutive
+read-modify-writes to the same EPWM register results in earlier writes being lost.</p></td>
+<td><p>The workaround (inserting a DSB instruction in between the write and the subsequent read) is
+implemented in the EPWM Driverlib APIs. For direct hardware register access (without using
+the Driverlib APIs), users need to take care of inserting the DSB in their application code.</p></td>
+</tr>
+<tr class="row-odd"><td><p>FastRTS</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">atanf</span></code> returns incorrect values for inputs outside [-1, 1]</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">atanf</span></code> is now remapped to <code class="docutils literal notranslate"><span class="pre">atan2f_tmu(x,</span> <span class="pre">1.0f)</span></code>, which returns correct results for all inputs.
+For better performance, call <code class="docutils literal notranslate"><span class="pre">atanf_tmu()</span></code> directly when the input is within [-1, 1].</p></td>
 </tr>
 </tbody>
 </table>
