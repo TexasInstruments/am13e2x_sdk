@@ -88,49 +88,21 @@ function getDbPresetArgs(mode) {
     return {};
 }
 
-function applyTargetFrequencyAndDuty(inst) {
-    if (inst.targetFrequencyKHz <= 0) {
-        return;
-    }
-
-    let targetFrequencyHz = inst.targetFrequencyKHz * 1e3;
-    let period;
-    if (inst.timeBase.counterMode == "DL_MCPWM_COUNTER_MODE_UP") {
-        period = Math.round(inst.timeBase.tbClkFreq / targetFrequencyHz) - 1;
-    }
-    else if (inst.timeBase.counterMode == "DL_MCPWM_COUNTER_MODE_UP_DOWN") {
-        period = Math.round(inst.timeBase.tbClkFreq / targetFrequencyHz / 2);
-    }
-    else {
-        return;
-    }
-    if (period > 0xFFFF) {
-        return;
-    }
-    period = Math.max(period, 0);
-    inst.timeBase.periodValue = period;
-
-    let counterCompare = inst.counterCompare;
-    let dutyTargets = {
-        PWM1_CMPA: "PWM1_dutyCycleA", PWM1_CMPB: "PWM1_dutyCycleB",
-        PWM2_CMPA: "PWM2_dutyCycleA", PWM2_CMPB: "PWM2_dutyCycleB",
-        PWM3_CMPA: "PWM3_dutyCycleA", PWM3_CMPB: "PWM3_dutyCycleB",
-    };
-    let isCenterAligned = (inst.timeBase.counterMode == "DL_MCPWM_COUNTER_MODE_UP_DOWN");
-    for (let cmpName of Object.keys(dutyTargets)) {
-        let duty = inst[dutyTargets[cmpName]];
-        if (duty <= 0) {
-            continue;
-        }
-        /* Center-aligned: HIGH from CMPA↑ to CMPA↓, so duty = (PERIOD-CMPA)/PERIOD
-         * Edge-aligned:   HIGH from Zero to CMPA↑,  so duty = CMPA/PERIOD           */
-        counterCompare[cmpName] = isCenterAligned
-            ? Math.round(period * (1 - duty / 100))
-            : Math.round(period * duty / 100);
-    }
-}
 
 let config = [
+    /* Hidden field — forces SysConfig to re-evaluate gpioTripSource options whenever
+     * GPIO INPUT pins are added, removed, or renamed. */
+    {
+        name     : "gpioInputPinCount",
+        hidden   : true,
+        default  : 0,
+        getValue : (inst) => {
+            let gpioMod = system.modules["/drivers/gpio"];
+            if (!gpioMod) return 0;
+            return gpioMod.$instances.reduce(
+                (n, g) => n + g.associatedPins.filter(p => p.direction === "INPUT").length, 0);
+        },
+    },
     {
         name        : "mcpwmBase",
         displayName : "MCPWM Instance",
@@ -172,13 +144,12 @@ let config = [
         name        : "GROUP_GLOBAL_PWM_PRESET",
         displayName : "Quick Global PWM Setup",
         collapsed   : false,
-        description : "One-click setup for settings that apply to every channel on this MCPWM instance",
+        description : "Quick setup for settings that apply to every channel on this MCPWM instance",
         longDescription : `Alignment and switching frequency/duty-cycle are properties of the Time
 Base, which is shared by all 3 channels on this MCPWM instance - these presets configure them for
-all channels at once, rather than per-channel. Pick an alignment first (it determines how the
-Target Frequency button computes the Time Base Period, and how the per-channel presets in the
-Action Qualifier submodule compute their actions), then enter a target frequency/duty-cycle and
-click Apply.
+all channels at once, rather than per-channel. Pick a preset first (it determines counter mode and
+the per-channel Action Qualifier actions), then enter a target frequency and duty cycle; the Time
+Base Period and compare registers are updated automatically.
 
 ![Generic PWM output](.meta/drivers/mcpwm/v0/images/mcpwm_basic.png "Generic PWM output")
 
@@ -198,13 +169,13 @@ click Apply.
 
 Applying a preset writes the Time Base counter mode, all enabled Action Qualifier channels, and (when
 "Deadband" is selected) enables the Dead-Band sub-module and sets its input routing, polarity, and
-delay-path enables. Target frequency, compare values, and delay tick counts are left unchanged.
+delay-path enables. The Time Base Period and compare registers are derived automatically from the
+Target Frequency and Duty Cycle fields below. Delay tick counts are left unchanged.
 
-Re-applying the same or a different preset will overwrite any manual AQ or dead-band changes made
-after the previous application.`,
+Selecting CUSTOM unlocks all sub-module fields for full manual control.
+Changing the preset, frequency, or duty cycle fields updates the generated output immediately.`,
                 default     : "NONE",
                 options     : [
-                    { name: "CUSTOM",         displayName: "Custom (configure submodules manually)" },
                     { name: "NONE",           displayName: "— Select a preset —" },
                     { name: "EDGE_NODB_AH",   displayName: "Edge Aligned, No Deadband, Active High" },
                     { name: "EDGE_NODB_AL",   displayName: "Edge Aligned, No Deadband, Active Low" },
@@ -220,17 +191,33 @@ after the previous application.`,
                     { name: "CENTER_DB_AHC",  displayName: "Center Aligned, Deadband, Active High Complementary" },
                     { name: "CENTER_DB_ALC",  displayName: "Center Aligned, Deadband, Active Low Complementary" },
                     { name: "CENTER_DB_DUAL", displayName: "Center Aligned, Deadband, Dual Edge Delay" },
+                    { name: "CUSTOM",         displayName: "Custom (configure submodules manually)" },
                 ],
                 onChange    : (inst, ui) => {
                     let preset = inst.quickPreset;
+                    let isDb   = isPresetActive(preset) && preset.includes("_DB_");
                     if (isPresetActive(preset)) {
                         inst.enableDeadBand = preset.includes("_DB_");
+                    } else {
+                        inst.targetFrequencyKHz  = 10.0;
+                        inst.presetDeadBandRED   = 0;
+                        inst.presetDeadBandFED   = 0;
+                        for (let ch of [1, 2, 3]) {
+                            for (let pin of ["A", "B"]) {
+                                inst["PWM" + ch + "_dutyCycle" + pin] = 50.0;
+                            }
+                        }
                     }
-                    /* Refresh all duty-cycle visibility: respect both the channel enable flags
-                     * and the deadband-preset B-channel suppression rule. */
+                    /* Freq/duty fields are only meaningful when a named preset drives the codegen. */
+                    ui.targetFrequencyKHz.hidden  = !isPresetActive(preset);
+                    /* Dead-band delay fields: only shown for DB presets. */
+                    ui.presetDeadBandRED.hidden   = !isDb;
+                    ui.presetDeadBandFED.hidden   = !isDb;
+                    /* Duty cycle fields: hide when no preset active, or for dead-band B channels. */
                     for (let ch of [1, 2, 3]) {
                         for (let pin of ["A", "B"]) {
-                            ui["PWM" + ch + "_dutyCycle" + pin].hidden = isDutyCycleHidden(inst, ch, pin);
+                            ui["PWM" + ch + "_dutyCycle" + pin].hidden =
+                                !isPresetActive(preset) || isDutyCycleHidden(inst, ch, pin);
                         }
                     }
                 },
@@ -238,31 +225,35 @@ after the previous application.`,
             {
                 name        : "targetFrequencyKHz",
                 displayName : "Target PWM Frequency (kHz)",
-                description : 'Enter desired switching frequency in kHz (decimals allowed, e.g. 0.5 for 500 Hz), then click Apply below',
+                description : 'Desired switching frequency in kHz (decimals allowed, e.g. 0.5 for 500 Hz). Automatically sets the Time Base Period when a named preset is active.',
+                hidden      : true,
                 default     : 10.0,
             },
             ...[1, 2, 3].flatMap(ch => ["A", "B"].map(pin => (
                 {
                     name        : "PWM" + ch + "_dutyCycle" + pin,
                     displayName : "PWM" + ch + " Duty Cycle " + pin + " (%)",
-                    description : 'Enter desired duty cycle 0–100% (decimals allowed, e.g. 50.5), then click Apply below.',
+                    description : 'Desired duty cycle 0–100% (decimals allowed, e.g. 50.5). Automatically sets the compare register when a named preset is active.',
+                    hidden      : true,
                     default     : 50.0,
                     range       : [0, 100],
                 }
             ))),
             {
-                name        : "applyTargetFrequencyKHz",
-                displayName : "",
-                description : '',
-                buttonText  : "Apply Target Frequency And Duty Cycle",
-                longDescription : `Computes the Time Base Period from the desired switching
-frequency above (using the currently selected alignment), then recomputes PWM1/2/3 CMPA/CMPB in the
-Counter Compare submodule from the duty cycle (%) fields above, using the newly computed period.
-Click this button again any time either the target frequency, the alignment, or any duty cycle (%)
-field is changed, to keep the compare registers in sync.`,
-                scriptingOnComplete : (inst, ui) => {
-                    applyTargetFrequencyAndDuty(inst);
-                },
+                name        : "presetDeadBandRED",
+                displayName : "Dead-Band Rising Edge Delay (ns)",
+                description : 'Rising-edge dead-band delay in nanoseconds. Converted to ticks using the Time Base clock frequency.',
+                hidden      : true,
+                default     : 0,
+                range       : [0, 100000000],
+            },
+            {
+                name        : "presetDeadBandFED",
+                displayName : "Dead-Band Falling Edge Delay (ns)",
+                description : 'Falling-edge dead-band delay in nanoseconds. Converted to ticks using the Time Base clock frequency.',
+                hidden      : true,
+                default     : 0,
+                range       : [0, 100000000],
             },
         ],
     },
@@ -297,8 +288,10 @@ Signal fields.`,
                 name        : "gpioTripSource",
                 displayName : "GPIO Trip Input Pin",
                 description : "Select a GPIO INPUT pin from an already-added GPIO module to use as the hardware fault trip source",
+                hidden      : true, /* Temporarily hidden from the UI; keep all config/logic intact. */
                 default     : "NONE",
                 options     : (inst) => {
+                    void inst.gpioInputPinCount; /* dependency — re-evaluates when GPIO INPUT pins change */
                     let opts = [{name: "NONE", displayName: "- Add a GPIO module with an INPUT pin, then select here -"}];
                     let gpioMod = system.modules["/drivers/gpio"];
                     if (gpioMod) {
@@ -320,6 +313,7 @@ Signal fields.`,
                 name        : "gpioTripPolarity",
                 displayName : "GPIO Fault Signal Polarity",
                 description : "The TZ input is natively active low. Active High: fault signal is HIGH when fault occurs — PWMXBAR output is inverted to drive TZ low. Active Low: fault signal is LOW when fault occurs — no inversion needed.",
+                hidden      : true, /* Temporarily hidden from the UI; keep all config/logic intact. */
                 default     : "ACTIVE_HIGH",
                 options     : [
                     { name: "ACTIVE_HIGH", displayName: "Active High (PWMXBAR output inverted)" },
@@ -330,6 +324,7 @@ Signal fields.`,
                 name        : "gpioTripOstSource",
                 displayName : "GPIO Trip OST Signal",
                 description : "Determines the PWMXBAR Trip channel (OST1 → TRIP1, OST2 → TRIP2, …). Updates the Trip Zone One-Shot Source reactively.",
+                hidden      : true, /* Temporarily hidden from the UI; keep all config/logic intact. */
                 default     : oneShotSources[0].name,
                 options     : oneShotSources,
             },
@@ -337,6 +332,7 @@ Signal fields.`,
                 name        : "enableTripZonePreset",
                 displayName : "Enable GPIO Fault Trip (adds InputXBAR + PWMXBAR submodules)",
                 description : "When enabled, adds an InputXBAR and a PWMXBAR submodule wired for GPIO fault tripping. Configure the Trip Zone submodule (One-Shot action, etc.) separately under MCPWM Submodules.",
+                hidden      : true, /* Temporarily hidden from the UI; keep all config/logic intact. */
                 default     : false,
                 onChange    : (inst, ui) => {
                     if (inst.enableTripZonePreset) {
@@ -356,6 +352,7 @@ Signal fields.`,
                 name        : "cmpssTripSource",
                 displayName : "CMPSS Trip Source",
                 description : "Select a CMPSSLITE comparator output from an already-added CMPSSLITE module to use as the overcurrent trip source",
+                hidden      : true, /* Temporarily hidden from the UI; keep all config/logic intact. */
                 default     : "NONE",
                 options     : (inst) => {
                     let opts = [{name: "NONE", displayName: "- Add a CMPSSLITE module, then select here -"}];
@@ -374,6 +371,7 @@ Signal fields.`,
                 name        : "cmpssTripPolarity",
                 displayName : "CMPSS Fault Signal Polarity",
                 description : "The TZ input is natively active low. Active High: comparator asserts HIGH on overcurrent — PWMXBAR output is inverted to drive TZ low. Active Low: comparator asserts LOW on overcurrent — no inversion needed.",
+                hidden      : true, /* Temporarily hidden from the UI; keep all config/logic intact. */
                 default     : "ACTIVE_HIGH",
                 options     : [
                     { name: "ACTIVE_HIGH", displayName: "Active High (PWMXBAR output inverted)" },
@@ -384,6 +382,7 @@ Signal fields.`,
                 name        : "cmpssTripOstSource",
                 displayName : "CMPSS Trip OST Signal",
                 description : "Determines the PWMXBAR Trip channel (OST1 → TRIP1, OST2 → TRIP2, …). Updates the Trip Zone One-Shot Source reactively.",
+                hidden      : true, /* Temporarily hidden from the UI; keep all config/logic intact. */
                 default     : oneShotSources.length > 1 ? oneShotSources[1].name : oneShotSources[0].name,
                 options     : oneShotSources,
             },
@@ -391,6 +390,7 @@ Signal fields.`,
                 name        : "enableCmpssTripPreset",
                 displayName : "Enable CMPSS Overcurrent Trip (adds PWMXBAR submodule)",
                 description : "When enabled, adds a PWMXBAR submodule wired for CMPSS overcurrent tripping. Configure the Trip Zone submodule (One-Shot action, etc.) separately under MCPWM Submodules.",
+                hidden      : true, /* Temporarily hidden from the UI; keep all config/logic intact. */
                 default     : false,
                 onChange    : (inst, ui) => {
                     if (inst.enableCmpssTripPreset) {
@@ -422,7 +422,8 @@ Signal fields.`,
                             displayName : "Add Action Qualifiers for " + x,
                             default     : true,
                             onChange    : (inst, ui) => {
-                                ui["PWM" + ch + "_dutyCycle" + pin].hidden = isDutyCycleHidden(inst, ch, pin);
+                                ui["PWM" + ch + "_dutyCycle" + pin].hidden =
+                                    !isPresetActive(inst.quickPreset) || isDutyCycleHidden(inst, ch, pin);
                                 if (!inst["enable" + x]) {
                                     inst["PWM" + ch + "_dutyCycle" + pin] = 0;
                                 }
@@ -497,6 +498,17 @@ function onValidate(inst, validation)
             inst, "cmpssTripOstSource");
     }
 
+    if (inst.enableTripZonePreset && inst.tripZoneInputXBAR) {
+        let ch  = inst.tripZoneInputXBAR.inputxbarInput;
+        let num = parseInt(ch.replace("DL_XBAR_INPUT", ""));
+        if (isNaN(num) || num < 1 || num > 16) {
+            validation.logError(
+                "MCPWM PWMXBAR only accepts InputXBAR channels INPUT1–INPUT16. " +
+                "Select a channel in that range in the Trip Zone InputXBAR sub-module.",
+                inst, "gpioTripOstSource");
+        }
+    }
+
     if (inst.enableTripZonePreset && inst.tripZoneInputXBAR && inst.gpioTripSource !== "NONE") {
         let expectedGpio = "";
         try {
@@ -506,11 +518,17 @@ function onValidate(inst, validation)
                 let gInst = gpioMod.$instances.find(x => x.$name === modName);
                 if (gInst) {
                     let pin = gInst.associatedPins.find(x => x.$name === pinName);
-                    if (pin && pin.assignedPort !== "Any" && pin.assignedPin.toLowerCase() !== "any") {
-                        let portLetter = pin.assignedPort.slice(-1);
-                        let devicePin  = "P" + portLetter + pin.assignedPin;
-                        let match = Common.getGPIOs().find(x => x.name.endsWith("_" + devicePin));
-                        if (match) { expectedGpio = match.name; }
+                    if (pin) {
+                        let devicePin = "";
+                        if (pin.assignedPort !== "Any" && pin.assignedPin.toLowerCase() !== "any") {
+                            devicePin = "P" + pin.assignedPort.slice(-1) + pin.assignedPin;
+                        } else if (pin.pin && pin.pin.$solution && pin.pin.$solution.devicePinName) {
+                            devicePin = pin.pin.$solution.devicePinName;
+                        }
+                        if (devicePin) {
+                            let match = Common.getGPIOs().find(x => x.name.endsWith("_" + devicePin));
+                            if (match) { expectedGpio = match.name; }
+                        }
                     }
                 }
             }
@@ -520,6 +538,13 @@ function onValidate(inst, validation)
                 "GPIO trip source is " + inst.gpioTripSource + " but Trip Zone InputXBAR \"Input Source\" is " +
                 inst.tripZoneInputXBAR.inputxbarGpio + ". Set \"Input Source\" to " + expectedGpio +
                 " in the Trip Zone InputXBAR sub-module.",
+                inst, "gpioTripSource");
+        } else if (!expectedGpio && !inst.tripZoneInputXBAR.inputxbarGpio.startsWith("GPIO")) {
+            validation.logWarning(
+                "GPIO trip source \"" + inst.gpioTripSource + "\" is selected but Trip Zone InputXBAR " +
+                "\"Input Source\" is still set to " + inst.tripZoneInputXBAR.inputxbarGpio +
+                ". Open the Trip Zone InputXBAR sub-module and set \"Input Source\" to the GPIO signal " +
+                "matching the selected pin.",
                 inst, "gpioTripSource");
         }
     }
@@ -540,6 +565,18 @@ function onValidate(inst, validation)
                 inst.tripZonePwmXBAR.invertMode + ". Set it to " + expectedInvert + " in the Trip Zone PWMXBAR sub-module.",
                 inst, "gpioTripPolarity");
         }
+        if (inst.tripZoneInputXBAR) {
+            let xbarInput      = inst.tripZoneInputXBAR.inputxbarInput;
+            let expectedSrc    = xbarInput.replace("DL_XBAR_INPUT", "DL_XBAR_PWM_INPUTXBAR");
+            let actualSources  = inst.tripZonePwmXBAR.sourceSignals || [];
+            if (!actualSources.includes(expectedSrc)) {
+                validation.logWarning(
+                    "Trip Zone InputXBAR uses " + xbarInput + " but Trip Zone PWMXBAR \"Input Source Signals\" does not " +
+                    "include " + expectedSrc + ". Set \"Input Source Signals\" to " + expectedSrc +
+                    " in the Trip Zone PWMXBAR sub-module.",
+                    inst, "gpioTripOstSource");
+            }
+        }
     }
 
     if (inst.enableCmpssTripPreset && inst.cmpssTripPwmXBAR) {
@@ -557,6 +594,46 @@ function onValidate(inst, validation)
                 "CMPSS fault polarity is " + inst.cmpssTripPolarity + " but CMPSS Trip PWMXBAR \"Invert XBAR Output\" is " +
                 inst.cmpssTripPwmXBAR.invertMode + ". Set it to " + expectedInvert + " in the CMPSS Trip PWMXBAR sub-module.",
                 inst, "cmpssTripPolarity");
+        }
+    }
+
+    if (isPresetActive(inst.quickPreset) && inst.quickPreset.includes("_DB_")) {
+        let tbClkFreq  = inst.timeBase.tbClkFreq;
+        let maxTicks   = 0x3FFF; /* delayRED/delayFED register width — see mcpwm_deadBand.js */
+        let maxDelayNs = tbClkFreq > 0 ? Math.floor(maxTicks * 1e9 / tbClkFreq) : 0;
+        for (let [fieldName, delayNs] of [
+            ["presetDeadBandRED", inst.presetDeadBandRED],
+            ["presetDeadBandFED", inst.presetDeadBandFED],
+        ]) {
+            if (delayNs < 0) {
+                validation.logError(
+                    `Dead-Band delay cannot be negative (got ${delayNs} ns). Enter a value from 0 to ${maxDelayNs} ns.`,
+                    inst, fieldName
+                );
+            }
+            else if (tbClkFreq > 0) {
+                let ticks = Math.round(delayNs * tbClkFreq / 1e9);
+                if (ticks > maxTicks) {
+                    validation.logError(
+                        `Dead-Band delay of ${delayNs} ns requires ${ticks} clock ticks, which exceeds the ` +
+                        `14-bit delay register maximum (${maxTicks}). Reduce the delay to ${maxDelayNs} ns or below.`,
+                        inst, fieldName
+                    );
+                }
+                else if (delayNs > 0) {
+                    let actualNs  = ticks * 1e9 / tbClkFreq;
+                    let errorPct  = Math.abs(actualNs - delayNs) / delayNs * 100;
+                    if (errorPct > 0) {
+                        validation.logWarning(
+                            `Dead-Band delay of ${delayNs} ns cannot be exactly achieved with an integer clock ` +
+                            `tick count. ${ticks} ticks produces ${actualNs.toFixed(1)} ns ` +
+                            `(${errorPct.toFixed(1)}% error). Adjust the delay to a multiple of the tick period ` +
+                            `(${(1e9 / tbClkFreq).toFixed(2)} ns) for an exact match.`,
+                            inst, fieldName
+                        );
+                    }
+                }
+            }
         }
     }
 
@@ -603,7 +680,7 @@ function onValidate(inst, validation)
                 ? inst.timeBase.tbClkFreq / (period * 2)
                 : inst.timeBase.tbClkFreq / (period + 1);
             let errorPct = Math.abs(actualFreqHz - targetFrequencyHz) / targetFrequencyHz * 100;
-            if (errorPct > 1.0) {
+            if (errorPct > 0) {
                 let actualKHz = (actualFreqHz / 1e3).toFixed(3);
                 validation.logWarning(
                     `Target frequency ${inst.targetFrequencyKHz} kHz cannot be exactly achieved with an integer ` +
@@ -625,10 +702,11 @@ function moduleInstances(inst){
             group       : "GROUP_MODULES",
             collapsed   : true,
             requiredArgs: isPresetActive(inst.quickPreset) ? {
-                counterMode: inst.quickPreset.startsWith("CENTER")
+                counterMode  : inst.quickPreset.startsWith("CENTER")
                     ? "DL_MCPWM_COUNTER_MODE_UP_DOWN"
                     : "DL_MCPWM_COUNTER_MODE_UP",
-            } : {},
+                presetActive : true,
+            } : { presetActive: false },
         },
         {
             moduleName  : "drivers/mcpwm/v0/mcpwm_counterCompare.js",
@@ -636,11 +714,14 @@ function moduleInstances(inst){
             displayName : "MCPWM Counter Compare",
             group       : "GROUP_MODULES",
             collapsed   : true,
-            requiredArgs: Object.fromEntries(
-                aqNames
-                    .filter(x => !inst["enable" + x])
-                    .map(x => ["PWM" + x[3] + "_CMP" + x[4], 0])
-            ),
+            requiredArgs: {
+                presetActive: isPresetActive(inst.quickPreset),
+                ...Object.fromEntries(
+                    aqNames
+                        .filter(x => !inst["enable" + x])
+                        .map(x => ["PWM" + x[3] + "_CMP" + x[4], 0])
+                ),
+            },
         },
         {
             moduleName  : "drivers/mcpwm/v0/mcpwm_actionQualifier.js",
@@ -663,7 +744,10 @@ function moduleInstances(inst){
                 displayName : "MCPWM Dead-Band",
                 group       : "GROUP_MODULES",
                 collapsed   : true,
-                requiredArgs: getDbPresetArgs(getPresetDbMode(inst.quickPreset)),
+                requiredArgs: {
+                    ...getDbPresetArgs(getPresetDbMode(inst.quickPreset)),
+                    presetActive: (isPresetActive(inst.quickPreset) && inst.quickPreset.includes("_DB_")),
+                },
             }
         )
     }
@@ -717,25 +801,9 @@ function moduleInstances(inst){
     )
 
     if (inst.enableTripZonePreset) {
-        let inputxbarInitArgs = {};
-        if (inst.gpioTripSource !== "NONE") {
-            try {
-                let [modName, pinName] = inst.gpioTripSource.split(".");
-                let gpioMod = system.modules["/drivers/gpio"];
-                if (gpioMod) {
-                    let gInst = gpioMod.$instances.find(x => x.$name === modName);
-                    if (gInst) {
-                        let pin = gInst.associatedPins.find(x => x.$name === pinName);
-                        if (pin && pin.assignedPort !== "Any" && pin.assignedPin.toLowerCase() !== "any") {
-                            let portLetter = pin.assignedPort.slice(-1);
-                            let devicePin  = "P" + portLetter + pin.assignedPin;
-                            let match = Common.getGPIOs().find(x => x.name.endsWith("_" + devicePin));
-                            if (match) { inputxbarInitArgs.inputxbarGpio = match.name; }
-                        }
-                    }
-                }
-            } catch(e) {}
-        }
+        let xbarChannel   = xbar_options.DL_XBAR_InputNum[0].name;
+        let xbarSrcSignal = xbarChannel.replace("DL_XBAR_INPUT", "DL_XBAR_PWM_INPUTXBAR");
+        let gpioTrip      = ostToXbarTrip[inst.gpioTripOstSource];
         components.push(
             {
                 moduleName  : "/drivers/inputxbar",
@@ -743,20 +811,21 @@ function moduleInstances(inst){
                 displayName : "Trip Zone Input XBAR",
                 collapsed   : false,
                 requiredArgs: { $name: inst.$name + "_TRIP_INPUTXBAR" },
-                args        : inputxbarInitArgs,
+                args        : { inputxbarInput: xbarChannel },
             }
         )
-        let gpioTrip = ostToXbarTrip[inst.gpioTripOstSource];
         components.push(
             {
                 moduleName  : "/drivers/pwmxbar",
                 name        : "tripZonePwmXBAR",
                 displayName : "Trip Zone PWM XBAR",
                 collapsed   : true,
-                requiredArgs: { $name: inst.$name + "_TRIP_PWMXBAR" },
+                requiredArgs: {
+                    $name    : inst.$name + "_TRIP_PWMXBAR",
+                    tripInput: gpioTrip,
+                },
                 args        : {
-                    tripInput    : gpioTrip,
-                    sourceSignals: ["DL_XBAR_PWM_INPUTXBAR1"],
+                    sourceSignals: [xbarSrcSignal],
                     invertMode   : (inst.gpioTripPolarity === "ACTIVE_HIGH"),
                 },
             }
@@ -774,10 +843,12 @@ function moduleInstances(inst){
                 name        : "cmpssTripPwmXBAR",
                 displayName : "CMPSS Trip PWM XBAR",
                 collapsed   : true,
-                requiredArgs: { $name: inst.$name + "_CMPSS_TRIP_PWMXBAR" },
-                args        : {
-                    tripInput    : cmpssTrip,
+                requiredArgs: {
+                    $name        : inst.$name + "_CMPSS_TRIP_PWMXBAR",
                     sourceSignals: cmpssSrc,
+                    tripInput    : cmpssTrip,
+                },
+                args        : {
                     invertMode   : (inst.cmpssTripPolarity === "ACTIVE_HIGH"),
                 },
             }

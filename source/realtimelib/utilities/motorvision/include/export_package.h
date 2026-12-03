@@ -1,6 +1,36 @@
 /*
- * Copyright (C) 2025 Texas Instruments Incorporated
+ * Copyright (c) 2025 Texas Instruments Incorporated - http://www.ti.com
+ * All rights reserved.
  *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ *
+ * *  Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ * *  Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * *  Neither the name of Texas Instruments Incorporated nor the names of
+ *    its contributors may be used to endorse or promote products derived
+ *    from this software without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+ * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+ * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+ * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+/*
  * MotorVision Export Package Layer for AM13E2309 (Cortex-M33)
  *
  * This file provides packet encoding/decoding and type conversion
@@ -200,17 +230,5 @@ void EXPORTPACKAGE_sendFloatArrayAsByteArray(char* cmd, uint16_t cmdLength, floa
  * @param error True if packet validation failed
  */
 void EXPORTPACKAGE_takeActionOnMessage(uint16_t cmdByte, uint16_t* msgData, bool error) __attribute__((weak));
-
-/**
- * @brief Process received packet and invoke command handler
- *
- * This function validates the packet structure (start/end bytes)
- * and calls EXPORTPACKAGE_takeActionOnMessage() with the command
- * and payload data.
- *
- * @param receivedData Pointer to 16-byte packet
- * @param receivedDataLength Length of packet (should be 16)
- */
-extern void EXPORT_receivedData(uint16_t* receivedData, uint16_t receivedDataLength);
 
 #endif /* EXPORT_PACKAGE_H */

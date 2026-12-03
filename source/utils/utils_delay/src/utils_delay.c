@@ -34,6 +34,12 @@
 #include "arch_counter.h"
 
 /* ========================================================================== */
+/*                 Private Function Prototype                                 */
+/* ========================================================================== */
+
+static void Utils_Delay_PerformCyclesDelay(uint32_t startCycles, uint32_t delayCycles);
+
+/* ========================================================================== */
 /*                 Public Functions                                           */
 /* ========================================================================== */
 
@@ -47,14 +53,33 @@ void Utils_Delay_Ms(uint32_t ms)
 
 void Utils_Delay_Us(uint32_t us)
 {
+    uint32_t startCycles = Arch_Counter_Read32();
+
     if (us != 0U)
     {
-        uint32_t targetCycles = Arch_Counter_UsecToCycles(us);
-        uint32_t startCycles  = Arch_Counter_Read32();
+        uint32_t delayCycles = Arch_Counter_UsecToCycles(us);
+        Utils_Delay_PerformCyclesDelay(startCycles, delayCycles);
+    }
+}
 
-        while (Arch_Counter_CalcDiff32(startCycles, Arch_Counter_Read32()) < targetCycles)
-        {
-            /* Spin loop */
-        }
+void Utils_Delay_Cycles(uint32_t cycles)
+{
+    uint32_t startCycles = Arch_Counter_Read32();
+
+    if (cycles != 0U)
+    {
+        Utils_Delay_PerformCyclesDelay(startCycles, cycles);
+    }
+}
+
+/* ========================================================================== */
+/*                 Private Functions                                           */
+/* ========================================================================== */
+
+static void Utils_Delay_PerformCyclesDelay(uint32_t startCycles, uint32_t delayCycles)
+{
+    while (Arch_Counter_CalcDiff32(startCycles, Arch_Counter_Read32()) < delayCycles)
+    {
+        /* Spin loop */
     }
 }

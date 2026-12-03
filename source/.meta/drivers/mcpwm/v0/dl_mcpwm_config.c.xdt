@@ -60,12 +60,23 @@
 %   for (let inst of instances) {
 %       let instName = inst.$name;
 %       let basePtr = `${instName}_BASE_PTR`;
+%       let isPreset = inst.quickPreset !== "NONE" && inst.quickPreset !== "CUSTOM";
+%       let tbPeriod = isPreset ? inst.timeBase.periodValueFromPreset : inst.timeBase.periodValue;
+%       let cmpVal = isPreset ? {
+%           PWM1_CMPA: inst.counterCompare.PWM1_CMPA_display, PWM1_CMPB: inst.counterCompare.PWM1_CMPB_display,
+%           PWM2_CMPA: inst.counterCompare.PWM2_CMPA_display, PWM2_CMPB: inst.counterCompare.PWM2_CMPB_display,
+%           PWM3_CMPA: inst.counterCompare.PWM3_CMPA_display, PWM3_CMPB: inst.counterCompare.PWM3_CMPB_display,
+%       } : {
+%           PWM1_CMPA: inst.counterCompare.PWM1_CMPA, PWM1_CMPB: inst.counterCompare.PWM1_CMPB,
+%           PWM2_CMPA: inst.counterCompare.PWM2_CMPA, PWM2_CMPB: inst.counterCompare.PWM2_CMPB,
+%           PWM3_CMPA: inst.counterCompare.PWM3_CMPA, PWM3_CMPB: inst.counterCompare.PWM3_CMPB,
+%       };
 static const DL_MCPWM_TimeBaseConfig g`instName`_TimeBaseConfig =
 {
     .clockDivider              = `inst.timeBase.clockDivider`,
     .counterMode               = `inst.timeBase.counterMode`,
     .counterDirectionAfterSync = `inst.timeBase.counterDirectionAfterSync`,
-    .periodValue               = `inst.timeBase.periodValue`,
+    .periodValue               = `tbPeriod`,
     .initialCounterValue       = `inst.timeBase.initialCounterValue`,
     .enablePhaseShift          = `inst.timeBase.enablePhaseShift`,
     .phaseShiftValue           = `inst.timeBase.phaseShiftValue`,
@@ -77,12 +88,12 @@ static const DL_MCPWM_TimeBaseConfig g`instName`_TimeBaseConfig =
 
 static const DL_MCPWM_CounterCompareConfig g`instName`_CounterCompareConfig =
 {
-    .pwm1CompareAValue = `inst.counterCompare.PWM1_CMPA`,
-    .pwm1CompareBValue = `inst.counterCompare.PWM1_CMPB`,
-    .pwm2CompareAValue = `inst.counterCompare.PWM2_CMPA`,
-    .pwm2CompareBValue = `inst.counterCompare.PWM2_CMPB`,
-    .pwm3CompareAValue = `inst.counterCompare.PWM3_CMPA`,
-    .pwm3CompareBValue = `inst.counterCompare.PWM3_CMPB`,
+    .pwm1CompareAValue = `cmpVal.PWM1_CMPA`,
+    .pwm1CompareBValue = `cmpVal.PWM1_CMPB`,
+    .pwm2CompareAValue = `cmpVal.PWM2_CMPA`,
+    .pwm2CompareBValue = `cmpVal.PWM2_CMPB`,
+    .pwm3CompareAValue = `cmpVal.PWM3_CMPA`,
+    .pwm3CompareBValue = `cmpVal.PWM3_CMPB`,
     .compareCValue     = `inst.counterCompare.CMPC`,
     .compareDValue     = `inst.counterCompare.CMPD`,
 };
@@ -109,8 +120,8 @@ static const DL_MCPWM_DeadBandConfig g`instName`_DeadBandConfig =
     .enableOutputSwapB              = `inst.deadBand.outputSwapOutB`,
     .risingEdgeDelayInputSource     = `inst.deadBand.inputRED`,
     .fallingEdgeDelayInputSource    = `inst.deadBand.inputFED`,
-    .risingEdgeDelayCount           = `inst.deadBand.delayRED`,
-    .fallingEdgeDelayCount          = `inst.deadBand.delayFED`,
+    .risingEdgeDelayCount           = `inst.deadBand.delayRED_preset`,
+    .fallingEdgeDelayCount          = `inst.deadBand.delayFED_preset`,
     .risingEdgeDelayPolarity        = `inst.deadBand.polarityRED`,
     .fallingEdgeDelayPolarity       = `inst.deadBand.polarityFED`,
 };

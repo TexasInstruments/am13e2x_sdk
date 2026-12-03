@@ -66,15 +66,6 @@ extern "C" {
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "stm32g4xx_nucleo.h"
-
-/* required by stm32g4xx_hal_spi */
-/* TI_SPI_MCLKDIV2_FREQUENCY_HZ  = BUSCLK (SEMIMCLK) = 100 MHz
- * STM_SPI_PERIPHERAL_CLOCK_FREQUENCY_HZ = BUSCLK / ClockDivideRatio
- * ClockDivideRatio = 100 MHz / 25 MHz = 4 → DL_SPI_CLOCK_DIVIDE_RATIO_4
- */
-#define TI_SPI_MCLKDIV2_FREQUENCY_HZ          SEMIMCLK_FREQ_HZ
-#define STM_SPI_PERIPHERAL_CLOCK_FREQUENCY_HZ (25U * 1000U * 1000U)
-
 #include "stm32g4xx_hal_spi.h"
 
 /* USER CODE END Includes */

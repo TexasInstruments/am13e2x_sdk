@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020 Texas Instruments Incorporated - http://www.ti.com
+ * Copyright (c) 2025 Texas Instruments Incorporated - http://www.ti.com
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -28,23 +28,27 @@
  * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
  * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
  * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- *
  */
 
 #include "motorvision.h"
 #include "export.h"
+#include "motorvision_config.h"
 #include <string.h>
-#include "motor_common.h"
+
+/* Prevent compiler from reordering buffer element stores past the bufferIsFull flag.
+ * On C28x the in-order pipeline makes this a no-op; on Cortex-M GCC it inserts a
+ * compiler-level memory barrier with zero runtime cost. */
+#define MV_COMPILER_BARRIER() __asm volatile("" ::: "memory")
+
+#define MV_PROTOCOL_VERSION 1U
+
 //
 // Defines
 //
 #define MV_NUMBER_OF_SIMULTANEOUS_STREAM_VARIABLES 4
 #define MV_DEFAULT_STREAM_VAR_A                    0
-#define MV_DEFAULT_STREAM_VAR_B                    1
-#define MV_DEFAULT_STREAM_VAR_C                    2
-#define MV_DEFAULT_STREAM_VAR_D                    3
 #define MV_BUFFER_SIZE                             50
-#define MV_POLLING_VARIABLE_MAX                    20
+#define MV_POLLING_VARIABLE_MAX                    64
 #define MV_PING_PONG_BUFFERING                     true
 
 // Handle different number of variables in hash table
@@ -76,16 +80,6 @@ enum MV_STREAMING_STATES
     STREAM2     = 2,
     STREAM3     = 3,
     STREAM4     = 4,
-};
-
-enum MV_VAR_TYPES
-{
-    UINT16 = 0,
-    UINT32 = 1,
-    INT16  = 2,
-    INT32  = 3,
-    BOOL   = 4,
-    FLOAT  = 5,
 };
 
 enum MV_CMDS
@@ -127,18 +121,19 @@ enum MV_CMDS
     STOP_POLLING               = 76,
     POLLING_DATA               = 77,
     CLEAR_STREAMING_PLOT       = 78,
+    PING                       = 79,
+    PONG                       = 80,
 };
 
 //
 // Stream State Global Variables
 //
-enum MV_STREAMING_STATES MV_currentStreamState                                                 = STREAM4;  // sm
-int16_t                  MV_currentPlotHashIndices[MV_NUMBER_OF_SIMULTANEOUS_STREAM_VARIABLES] = {
+volatile enum MV_STREAMING_STATES MV_currentStreamState                                                 = STREAM_IDLE;
+volatile int16_t                  MV_currentPlotHashIndices[MV_NUMBER_OF_SIMULTANEOUS_STREAM_VARIABLES] = {
     MV_DEFAULT_STREAM_VAR_A, MV_DEFAULT_STREAM_VAR_B, MV_DEFAULT_STREAM_VAR_C, MV_DEFAULT_STREAM_VAR_D};
-bool MV_streamToggleStates[MV_NUMBER_OF_SIMULTANEOUS_STREAM_VARIABLES] = {true, true, true, true};  // sm
-// bool MV_streamToggleStates[MV_NUMBER_OF_SIMULTANEOUS_STREAM_VARIABLES] = {false, false, false, false}; //sm
+volatile bool MV_streamToggleStates[MV_NUMBER_OF_SIMULTANEOUS_STREAM_VARIABLES] = {false, false, false, false};
 
-enum MV_CMDS MV_nextTxCMD = NO_UPDATE;
+volatile enum MV_CMDS MV_nextTxCMD = NO_UPDATE;
 
 //
 // Stream Buffering Global Variables - Buffer 1 (Ping)
@@ -148,9 +143,9 @@ float             MV_streamB_buffer[MV_BUFFER_SIZE] = {0};
 float             MV_streamC_buffer[MV_BUFFER_SIZE] = {0};
 float             MV_streamD_buffer[MV_BUFFER_SIZE] = {0};
 volatile uint16_t MV_bufferElementIndex             = 0;
-bool              MV_bufferIsFull                   = false;
-uint16_t          MV_streamDataSkips                = 0;
-bool              MV_initiallyClearBuffer           = true;
+volatile bool     MV_bufferIsFull                   = false;
+uint32_t          MV_streamDataSkips                = 0;
+volatile bool     MV_initiallyClearBuffer           = true;
 
 //
 // Stream Buffering Global Variables - Buffer 2 (Pong)
@@ -160,43 +155,53 @@ float             MV_streamB_buffer2[MV_BUFFER_SIZE] = {0};
 float             MV_streamC_buffer2[MV_BUFFER_SIZE] = {0};
 float             MV_streamD_buffer2[MV_BUFFER_SIZE] = {0};
 volatile uint16_t MV_bufferElementIndex2             = 0;
-bool              MV_bufferIsFull2                   = false;
-bool              MV_writeBuffer1readBuffer2         = true;
-uint16_t          MV_streamDataSkips2                = 0;
+volatile bool     MV_bufferIsFull2                   = false;
+volatile bool     MV_writeBuffer1readBuffer2         = true;
+uint32_t          MV_streamDataSkips2                = 0;
 
 //
 // Polling State Global Variables
 //
-uint16_t MV_pollingEnabledHashIndicesArray[MV_POLLING_VARIABLE_MAX] = {0};
-uint32_t MV_pollingEnabledHashIndices0                              = 0;  // Up to 64 polling variables are available
-uint32_t MV_pollingEnabledHashIndices1                              = 0;
-int16_t  MV_pollingArraySize                                        = 0;  // total number of polling variables enabled
-uint16_t MV_currentPollingIndex = 0;  // index indicating which variable is next to be sent
-bool     MV_writeWhileStreaming = false;
+volatile uint16_t MV_pollingEnabledHashIndicesArray[MV_POLLING_VARIABLE_MAX] = {0};
+int16_t           MV_pollingArraySize    = 0;  // total number of polling variables enabled
+uint16_t          MV_currentPollingIndex = 0;  // index indicating which variable is next to be sent
+bool              MV_writeWhileStreaming = false;
+volatile bool     MV_pingReceived        = false;
 
 //
 // Private Function Prototypes
 //
-static void              MOTORVISION_resetStates(void);
-static void              MOTORVISION_sendAcknowledge(enum MV_CMDS command);
-static enum MV_VAR_TYPES MOTORVISION_getVariableType(int16_t hashIndex);
-static void*             MOTORVISION_getVariableAddressAtHashIndex(int16_t hashIndex, enum MV_VAR_TYPES variableType);
-static void              MOTORVISION_queueUpStreamData(uint16_t numChannelsON, bool buffer1);
-static void              MOTORVISION_enableNewPollingVariable(uint16_t* indiceArray, uint16_t numberOfVariables);
-static void              MOTORVISION_clearPollingVariables(void);
-static void              MOTORVISION_writePollingVariable(uint16_t hashIndex, uint16_t* dataArray);
+static void         MOTORVISION_resetStates(void);
+static void         MOTORVISION_sendAcknowledge(enum MV_CMDS command);
+static MV_VAR_TYPES MOTORVISION_getVariableType(int16_t hashIndex);
+static void*        MOTORVISION_getVariableAddressAtHashIndex(int16_t hashIndex, MV_VAR_TYPES variableType);
+static void         MOTORVISION_queueUpStreamData(bool buffer1);
+static void         MOTORVISION_enableNewPollingVariable(uint16_t* indiceArray, uint16_t numberOfVariables);
+static void         MOTORVISION_clearPollingVariables(void);
+static void         MOTORVISION_writePollingVariable(uint16_t hashIndex, uint16_t* dataArray);
+
+static inline bool MVHASH_isValidIndex(int16_t idx)
+{
+    return (idx >= 0) && ((uint16_t)idx < (uint16_t)MVHASH_NUMBER_OF_VARIABLES);
+}
 
 //
 // Reset all MotorVision states
 //
 static void MOTORVISION_resetStates(void)
 {
-    // Initialize/clear buffer values
     MV_bufferElementIndex      = 0;
     MV_bufferIsFull            = false;
     MV_bufferElementIndex2     = 0;
     MV_bufferIsFull2           = false;
     MV_writeBuffer1readBuffer2 = true;
+    MV_currentStreamState      = STREAM_IDLE;
+    MV_initiallyClearBuffer    = true;
+    int toggleIdx;
+    for (toggleIdx = 0; toggleIdx < MV_NUMBER_OF_SIMULTANEOUS_STREAM_VARIABLES; toggleIdx++)
+    {
+        MV_streamToggleStates[toggleIdx] = false;
+    }
 
     int pollingIndex;
     for (pollingIndex = 0; pollingIndex < MV_POLLING_VARIABLE_MAX; pollingIndex++)
@@ -210,9 +215,9 @@ static void MOTORVISION_resetStates(void)
 // Motor Vision Initialization function
 //
 //*****************************************************************************
-void MOTORVISION_init(void* uartInst)
+void MOTORVISION_init(void)
 {
-    EXPORT_init(uartInst);
+    EXPORT_init();
     MOTORVISION_resetStates();
 }
 
@@ -230,61 +235,23 @@ static void MOTORVISION_sendAcknowledge(enum MV_CMDS command)
 // Get variable type from hash index
 //
 
-static enum MV_VAR_TYPES MOTORVISION_getVariableType(int16_t hashIndex)
+static MV_VAR_TYPES MOTORVISION_getVariableType(int16_t hashIndex)
 {
-    enum MV_VAR_TYPES varType                             = UINT16;  // default
-    int16_t startIndices[MVHASH_AMOUNT_OF_VARIABLE_TYPES] = {MVHASH_uint16_t_startIndex, MVHASH_uint32_t_startIndex,
-                                                             MVHASH_int16_t_startIndex,  MVHASH_int32_t_startIndex,
-                                                             MVHASH_bool_startIndex,     MVHASH_float_startIndex};
-    int     typeIndex;
-    for (typeIndex = 0; typeIndex < MVHASH_AMOUNT_OF_VARIABLE_TYPES; typeIndex++)
-    {
-        if ((startIndices[typeIndex] != -1) && (hashIndex >= startIndices[typeIndex]))
-        {
-            varType = (enum MV_VAR_TYPES)typeIndex;
-        }
-    }
-    return varType;
+    return MVHASH_get_variable_type((uint16_t)hashIndex);
 }
 
 //
 // Get variable address from hash table
 //
-static void* MOTORVISION_getVariableAddressAtHashIndex(int16_t hashIndex, enum MV_VAR_TYPES variableType)
+static void* MOTORVISION_getVariableAddressAtHashIndex(int16_t hashIndex, MV_VAR_TYPES variableType)
 {
-    volatile void* variableAddress = MVHASH_hash_table[hashIndex];
-
-    if (variableType == BOOL)
-    {
-        return (bool*)variableAddress;
-    }
-    else if (variableType == UINT16)
-    {
-        return (uint16_t*)variableAddress;
-    }
-    else if (variableType == UINT32)
-    {
-        return (uint32_t*)variableAddress;
-    }
-    else if (variableType == INT16)
-    {
-        return (int16_t*)variableAddress;
-    }
-    else if (variableType == INT32)
-    {
-        return (int32_t*)variableAddress;
-    }
-    else if (variableType == FLOAT)
-    {
-        return (float*)variableAddress;
-    }
-    return 0;
+    return MVHASH_get_variable_address(hashIndex, variableType);
 }
 
 //
 // Queue up stream data to buffer
 //
-static void MOTORVISION_queueUpStreamData(uint16_t numChannelsON, bool buffer1)
+static void MOTORVISION_queueUpStreamData(bool buffer1)
 {
     // Read current stream toggle states into temp array
     bool MV_streamToggleStatesTemp[4] = {false, false, false, false};
@@ -300,27 +267,32 @@ static void MOTORVISION_queueUpStreamData(uint16_t numChannelsON, bool buffer1)
         // Capture data and write to buffer 1
         if (MV_streamToggleStatesTemp[0])
         {
-            float* dataPtr = MOTORVISION_getVariableAddressAtHashIndex(MV_currentPlotHashIndices[0], FLOAT);
+            float* dataPtr =
+                (float*)MOTORVISION_getVariableAddressAtHashIndex(MV_currentPlotHashIndices[0], MV_VAR_TYPE_FLOAT);
             MV_streamA_buffer[MV_bufferElementIndex] = *dataPtr;
         }
         if (MV_streamToggleStatesTemp[1])
         {
-            float* dataPtr = MOTORVISION_getVariableAddressAtHashIndex(MV_currentPlotHashIndices[1], FLOAT);
+            float* dataPtr =
+                (float*)MOTORVISION_getVariableAddressAtHashIndex(MV_currentPlotHashIndices[1], MV_VAR_TYPE_FLOAT);
             MV_streamB_buffer[MV_bufferElementIndex] = *dataPtr;
         }
         if (MV_streamToggleStatesTemp[2])
         {
-            float* dataPtr = MOTORVISION_getVariableAddressAtHashIndex(MV_currentPlotHashIndices[2], FLOAT);
+            float* dataPtr =
+                (float*)MOTORVISION_getVariableAddressAtHashIndex(MV_currentPlotHashIndices[2], MV_VAR_TYPE_FLOAT);
             MV_streamC_buffer[MV_bufferElementIndex] = *dataPtr;
         }
         if (MV_streamToggleStatesTemp[3])
         {
-            float* dataPtr = MOTORVISION_getVariableAddressAtHashIndex(MV_currentPlotHashIndices[3], FLOAT);
+            float* dataPtr =
+                (float*)MOTORVISION_getVariableAddressAtHashIndex(MV_currentPlotHashIndices[3], MV_VAR_TYPE_FLOAT);
             MV_streamD_buffer[MV_bufferElementIndex] = *dataPtr;
         }
         MV_bufferElementIndex++;
         if (MV_bufferElementIndex == MV_BUFFER_SIZE)
         {
+            MV_COMPILER_BARRIER(); /* all element stores must be visible before flag is set */
             MV_bufferIsFull       = true;
             MV_bufferElementIndex = 0;
         }
@@ -330,27 +302,32 @@ static void MOTORVISION_queueUpStreamData(uint16_t numChannelsON, bool buffer1)
         // Capture data and write to buffer 2
         if (MV_streamToggleStatesTemp[0])
         {
-            float* dataPtr = MOTORVISION_getVariableAddressAtHashIndex(MV_currentPlotHashIndices[0], FLOAT);
+            float* dataPtr =
+                (float*)MOTORVISION_getVariableAddressAtHashIndex(MV_currentPlotHashIndices[0], MV_VAR_TYPE_FLOAT);
             MV_streamA_buffer2[MV_bufferElementIndex2] = *dataPtr;
         }
         if (MV_streamToggleStatesTemp[1])
         {
-            float* dataPtr = MOTORVISION_getVariableAddressAtHashIndex(MV_currentPlotHashIndices[1], FLOAT);
+            float* dataPtr =
+                (float*)MOTORVISION_getVariableAddressAtHashIndex(MV_currentPlotHashIndices[1], MV_VAR_TYPE_FLOAT);
             MV_streamB_buffer2[MV_bufferElementIndex2] = *dataPtr;
         }
         if (MV_streamToggleStatesTemp[2])
         {
-            float* dataPtr = MOTORVISION_getVariableAddressAtHashIndex(MV_currentPlotHashIndices[2], FLOAT);
+            float* dataPtr =
+                (float*)MOTORVISION_getVariableAddressAtHashIndex(MV_currentPlotHashIndices[2], MV_VAR_TYPE_FLOAT);
             MV_streamC_buffer2[MV_bufferElementIndex2] = *dataPtr;
         }
         if (MV_streamToggleStatesTemp[3])
         {
-            float* dataPtr = MOTORVISION_getVariableAddressAtHashIndex(MV_currentPlotHashIndices[3], FLOAT);
+            float* dataPtr =
+                (float*)MOTORVISION_getVariableAddressAtHashIndex(MV_currentPlotHashIndices[3], MV_VAR_TYPE_FLOAT);
             MV_streamD_buffer2[MV_bufferElementIndex2] = *dataPtr;
         }
         MV_bufferElementIndex2++;
         if (MV_bufferElementIndex2 == MV_BUFFER_SIZE)
         {
+            MV_COMPILER_BARRIER(); /* all element stores must be visible before flag is set */
             MV_bufferIsFull2       = true;
             MV_bufferElementIndex2 = 0;
         }
@@ -380,19 +357,19 @@ void MOTORVISION_capturePlotData(void)
             {
                 if (MV_currentStreamState == STREAM1)
                 {
-                    MOTORVISION_queueUpStreamData(1, true);
+                    MOTORVISION_queueUpStreamData(true);
                 }
                 else if (MV_currentStreamState == STREAM2)
                 {
-                    MOTORVISION_queueUpStreamData(2, true);
+                    MOTORVISION_queueUpStreamData(true);
                 }
                 else if (MV_currentStreamState == STREAM3)
                 {
-                    MOTORVISION_queueUpStreamData(3, true);
+                    MOTORVISION_queueUpStreamData(true);
                 }
                 else if (MV_currentStreamState == STREAM4)
                 {
-                    MOTORVISION_queueUpStreamData(4, true);
+                    MOTORVISION_queueUpStreamData(true);
                 }
             }
             else
@@ -415,19 +392,19 @@ void MOTORVISION_capturePlotData(void)
             {
                 if (MV_currentStreamState == STREAM1)
                 {
-                    MOTORVISION_queueUpStreamData(1, false);
+                    MOTORVISION_queueUpStreamData(false);
                 }
                 else if (MV_currentStreamState == STREAM2)
                 {
-                    MOTORVISION_queueUpStreamData(2, false);
+                    MOTORVISION_queueUpStreamData(false);
                 }
                 else if (MV_currentStreamState == STREAM3)
                 {
-                    MOTORVISION_queueUpStreamData(3, false);
+                    MOTORVISION_queueUpStreamData(false);
                 }
                 else if (MV_currentStreamState == STREAM4)
                 {
-                    MOTORVISION_queueUpStreamData(4, false);
+                    MOTORVISION_queueUpStreamData(false);
                 }
             }
         }
@@ -445,6 +422,13 @@ void MOTORVISION_sendPlotData(void)
     if (MV_nextTxCMD != NO_UPDATE)
     {
         MOTORVISION_sendAcknowledge(MV_nextTxCMD);
+    }
+    else if (MV_pingReceived)
+    {
+        /* Respond to GUI heartbeat with combined skip count so GUI can surface drops. */
+        MV_pingReceived = false;
+        char pongCmd[1] = {(char)PONG};
+        EXPORTPACKAGE_sendUInt32AsByteArray(pongCmd, 1, (uint32_t)MV_streamDataSkips + (uint32_t)MV_streamDataSkips2);
     }
     else if (MV_currentStreamState != STREAM_IDLE)
     {
@@ -679,7 +663,8 @@ static void MOTORVISION_enableNewPollingVariable(uint16_t* indiceArray, uint16_t
 //
 static void MOTORVISION_clearPollingVariables(void)
 {
-    MV_pollingArraySize = 0;
+    MV_pollingArraySize    = 0;
+    MV_currentPollingIndex = 0;
     int pollingIndex;
     for (pollingIndex = 0; pollingIndex < MV_POLLING_VARIABLE_MAX; pollingIndex++)
     {
@@ -704,49 +689,62 @@ void MOTORVISION_captureAndSendPollingData(void)
     }
     else
     {
-        uint16_t hashIndex = 0;
+        uint16_t     hashIndex;
+        MV_VAR_TYPES variableType;
 
-        // Find next polling index
-        if (MV_pollingEnabledHashIndicesArray[MV_currentPollingIndex] == 0xFF)
+        // Find next polling index from the GUI-selected array
+        if (MV_currentPollingIndex >= MV_POLLING_VARIABLE_MAX ||
+            MV_pollingEnabledHashIndicesArray[MV_currentPollingIndex] == 0xFF)
         {
             MV_currentPollingIndex = 0;
         }
         hashIndex = MV_pollingEnabledHashIndicesArray[MV_currentPollingIndex];
         MV_currentPollingIndex++;
+        if (MV_currentPollingIndex >= MV_POLLING_VARIABLE_MAX)
+        {
+            MV_currentPollingIndex = 0;
+        }
+
+        // Validate the found index and ensure it's not the "disabled" marker
+        if (!MVHASH_isValidIndex((int16_t)hashIndex) || hashIndex == 0xFF)
+        {
+            return;
+        }
+
+        // Now that we have a valid hashIndex, get its type for the switch/if logic
+        variableType = MOTORVISION_getVariableType(hashIndex);
 
         // Get polling variable data and send to packaging layer
-        enum MV_VAR_TYPES variableType = MOTORVISION_getVariableType(hashIndex);
+        char cmdArray[2] = {(char)POLLING_DATA, (char)(hashIndex & 0xFF)};
 
-        char cmdArray[2] = {(char)POLLING_DATA, (char)hashIndex};
-
-        if (variableType == BOOL)
+        if (variableType == MV_VAR_TYPE_BOOL)
         {
-            bool* dataPtr = MOTORVISION_getVariableAddressAtHashIndex(hashIndex, variableType);
+            bool* dataPtr = (bool*)MOTORVISION_getVariableAddressAtHashIndex(hashIndex, variableType);
             EXPORTPACKAGE_sendBoolAsByteArray(&(cmdArray[0]), 2, *dataPtr);
         }
-        else if (variableType == UINT16)
+        else if (variableType == MV_VAR_TYPE_UINT16)
         {
-            uint16_t* dataPtr = MOTORVISION_getVariableAddressAtHashIndex(hashIndex, variableType);
+            uint16_t* dataPtr = (uint16_t*)MOTORVISION_getVariableAddressAtHashIndex(hashIndex, variableType);
             EXPORTPACKAGE_sendUInt16AsByteArray(&(cmdArray[0]), 2, *dataPtr);
         }
-        else if (variableType == UINT32)
+        else if (variableType == MV_VAR_TYPE_UINT32)
         {
-            uint32_t* dataPtr = MOTORVISION_getVariableAddressAtHashIndex(hashIndex, variableType);
+            uint32_t* dataPtr = (uint32_t*)MOTORVISION_getVariableAddressAtHashIndex(hashIndex, variableType);
             EXPORTPACKAGE_sendUInt32AsByteArray(&(cmdArray[0]), 2, *dataPtr);
         }
-        else if (variableType == INT16)
+        else if (variableType == MV_VAR_TYPE_INT16)
         {
-            int16_t* dataPtr = MOTORVISION_getVariableAddressAtHashIndex(hashIndex, variableType);
+            int16_t* dataPtr = (int16_t*)MOTORVISION_getVariableAddressAtHashIndex(hashIndex, variableType);
             EXPORTPACKAGE_sendInt16AsByteArray(&(cmdArray[0]), 2, *dataPtr);
         }
-        else if (variableType == INT32)
+        else if (variableType == MV_VAR_TYPE_INT32)
         {
-            int32_t* dataPtr = MOTORVISION_getVariableAddressAtHashIndex(hashIndex, variableType);
+            int32_t* dataPtr = (int32_t*)MOTORVISION_getVariableAddressAtHashIndex(hashIndex, variableType);
             EXPORTPACKAGE_sendInt32AsByteArray(&(cmdArray[0]), 2, *dataPtr);
         }
-        else if (variableType == FLOAT)
+        else if (variableType == MV_VAR_TYPE_FLOAT)
         {
-            float* dataPtr = MOTORVISION_getVariableAddressAtHashIndex(hashIndex, variableType);
+            float* dataPtr = (float*)MOTORVISION_getVariableAddressAtHashIndex(hashIndex, variableType);
             EXPORTPACKAGE_sendFloatAsByteArray(&(cmdArray[0]), 2, *dataPtr);
         }
     }
@@ -755,85 +753,14 @@ void MOTORVISION_captureAndSendPollingData(void)
 //
 // Write polling variable from GUI
 //
-int         vart = 0;
 static void MOTORVISION_writePollingVariable(uint16_t hashIndex, uint16_t* dataArray)
 {
-    uint16_t data3 = 0;
-    uint16_t data2 = 0;
-    uint16_t data1 = 0;
-    uint16_t data0 = 0;
+    MV_VAR_TYPES variableType = MOTORVISION_getVariableType(hashIndex);
 
-    enum MV_VAR_TYPES variableType = MOTORVISION_getVariableType(hashIndex);
-
-    if (variableType == BOOL)
-    {
-        data0             = *(dataArray + 1);
-        bool* ptr         = (bool*)MVHASH_hash_table[hashIndex];
-        bool  dataToWrite = (bool)data0;
-        *ptr              = dataToWrite;
-
-        vart = 1;
-    }
-    else if (variableType == UINT16)
-    {
-        data1                 = *(dataArray);
-        data0                 = *(dataArray + 1);
-        uint16_t* ptr         = (uint16_t*)MVHASH_hash_table[hashIndex];
-        uint16_t  dataToWrite = (((uint16_t)data1 << 8) & 0xFF00) | (((uint16_t)data0) & 0xFF);
-        *ptr                  = dataToWrite;
-
-        vart = 2;
-    }
-    else if (variableType == UINT32)
-    {
-        data3                 = *(dataArray);
-        data2                 = *(dataArray + 1);
-        data1                 = *(dataArray + 2);
-        data0                 = *(dataArray + 3);
-        uint32_t* ptr         = (uint32_t*)MVHASH_hash_table[hashIndex];
-        uint32_t  dataToWrite = (((uint32_t)data3 << 24) & 0xFF000000) | (((uint32_t)data2 << 16) & 0xFF0000) |
-                               (((uint32_t)data1 << 8) & 0xFF00) | (((uint32_t)data0) & 0xFF);
-        *ptr = dataToWrite;
-
-        vart = 3;
-    }
-    else if (variableType == INT16)
-    {
-        data1                = *(dataArray);
-        data0                = *(dataArray + 1);
-        int16_t* ptr         = (int16_t*)MVHASH_hash_table[hashIndex];
-        int16_t  dataToWrite = (((int16_t)data1 << 8) & 0xFF00) | (((int16_t)data0) & 0xFF);
-        *ptr                 = dataToWrite;
-
-        vart = 4;
-    }
-    else if (variableType == INT32)
-    {
-        data3                = *(dataArray);
-        data2                = *(dataArray + 1);
-        data1                = *(dataArray + 2);
-        data0                = *(dataArray + 3);
-        int32_t* ptr         = (int32_t*)MVHASH_hash_table[hashIndex];
-        int32_t  dataToWrite = (((int32_t)data3 << 24) & 0xFF000000) | (((int32_t)data2 << 16) & 0xFF0000) |
-                              (((int32_t)data1 << 8) & 0xFF00) | (((int32_t)data0) & 0xFF);
-        *ptr = dataToWrite;
-
-        vart = 5;
-    }
-    else if (variableType == FLOAT)
-    {
-        data3                = *(dataArray);
-        data2                = *(dataArray + 1);
-        data1                = *(dataArray + 2);
-        data0                = *(dataArray + 3);
-        float*   ptr         = (float*)MVHASH_hash_table[hashIndex];
-        // float floatValue;
-        uint32_t dataToWrite = (((uint32_t)data3 << 24) & 0xFF000000) | (((uint32_t)data2 << 16) & 0xFF0000) |
-                               (((uint32_t)data1 << 8) & 0xFF00) | (((uint32_t)data0) & 0xFF);
-        memcpy(ptr, &dataToWrite, sizeof(float));
-
-        vart = 6;
-    }
+    /* The dataArray contains the bytes sent from the GUI.
+     * We delegate the responsibility of decoding these bytes and writing
+     * them to the actual memory location to the DataInterface. */
+    MVHASH_write_variable(hashIndex, variableType, dataArray);
 
     if (MV_currentStreamState != STREAM_IDLE)
     {
@@ -876,14 +803,48 @@ void EXPORTPACKAGE_takeActionOnMessage(uint16_t cmdByte, uint16_t* msgData, bool
         }
         else if (cmdByte == WRITE_VAR)
         {
-            MOTORVISION_writePollingVariable(msgData[0], &msgData[1]);
+            if (MVHASH_isValidIndex((int16_t)msgData[0]))
+            {
+                MOTORVISION_writePollingVariable(msgData[0], &msgData[1]);
+            }
+            else
+            {
+                MV_nextTxCMD = PACKET_ERROR;
+            }
         }
         else if (cmdByte == INIT_STREAMING_VARS)
         {
-            MV_currentPlotHashIndices[0] = (int16_t)msgData[0];
-            MV_currentPlotHashIndices[1] = (int16_t)msgData[1];
-            MV_currentPlotHashIndices[2] = (int16_t)msgData[2];
-            MV_currentPlotHashIndices[3] = (int16_t)msgData[3];
+            int16_t idx[MV_NUMBER_OF_SIMULTANEOUS_STREAM_VARIABLES] = {(int16_t)msgData[0], (int16_t)msgData[1],
+                                                                       (int16_t)msgData[2], (int16_t)msgData[3]};
+            bool    validIndices                                    = true;
+            int     initIdx;
+            for (initIdx = 0; initIdx < MV_NUMBER_OF_SIMULTANEOUS_STREAM_VARIABLES; initIdx++)
+            {
+                if (!MVHASH_isValidIndex(idx[initIdx]))
+                {
+                    validIndices = false;
+                    break;
+                }
+            }
+            if (validIndices)
+            {
+                /* Reset buffer indices when changing variables mid-stream to avoid stale data. */
+                if (MV_currentStreamState != STREAM_IDLE)
+                {
+                    MV_bufferElementIndex  = 0;
+                    MV_bufferIsFull        = false;
+                    MV_bufferElementIndex2 = 0;
+                    MV_bufferIsFull2       = false;
+                }
+                MV_currentPlotHashIndices[0] = idx[0];
+                MV_currentPlotHashIndices[1] = idx[1];
+                MV_currentPlotHashIndices[2] = idx[2];
+                MV_currentPlotHashIndices[3] = idx[3];
+            }
+            else
+            {
+                MV_nextTxCMD = PACKET_ERROR;
+            }
         }
         else if (cmdByte == START_STREAMING_A)
         {
@@ -980,6 +941,13 @@ void EXPORTPACKAGE_takeActionOnMessage(uint16_t cmdByte, uint16_t* msgData, bool
         else if (cmdByte == STOP_POLLING)
         {
             MOTORVISION_clearPollingVariables();
+        }
+        else if (cmdByte == PING)
+        {
+            /* Suppress the default echo ACK — PONG is sent in MOTORVISION_sendPlotData
+             * with the combined stream-skip count payload. */
+            MV_pingReceived = true;
+            MV_nextTxCMD    = NO_UPDATE;
         }
         else
         {

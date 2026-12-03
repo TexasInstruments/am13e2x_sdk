@@ -206,6 +206,8 @@ void ECAT_SYNC1_IRQHandler(void)
 
 uint16 ESC_InitHW(void)
 {
+    Device_Init();
+    SYSCFG_DL_init();
     uint16 retVal = 0;
 
     /*

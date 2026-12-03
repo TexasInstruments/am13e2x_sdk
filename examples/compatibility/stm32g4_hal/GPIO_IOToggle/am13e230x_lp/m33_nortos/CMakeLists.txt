@@ -12,6 +12,8 @@ target_include_directories(${TARGET} PRIVATE .)
 target_include_directories(${TARGET} PRIVATE ..)
 target_include_directories(${TARGET} PRIVATE ../..)
 
+target_compile_definitions(${TARGET} PRIVATE USE_NUCLEO_64)
+
 ti_sdk_add_syscfg_file(${TARGET} ${CMAKE_CURRENT_SOURCE_DIR}/example.syscfg)
 
 target_link_libraries(${TARGET} PRIVATE arch_${TI_SDK_CONFIG})

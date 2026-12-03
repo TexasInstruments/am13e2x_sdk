@@ -45,6 +45,10 @@ MEMORY
     FLASH_BANK0 : ORIGIN = 0x00000000 , LENGTH = 0x40000
     FLASH_BANK1 : ORIGIN = 0x00040000 , LENGTH = 0x40000
 
+    /* NONMAIN Flash */
+    BCR_CONFIG  : ORIGIN = 0x60100800 , LENGTH = 0x150
+    BSL_CONFIG  : ORIGIN = 0x60100C00 , LENGTH = 0x50
+
     /* AM13E23218x */
     /* FLASH_BANK0 : ORIGIN = 0x00000000 , LENGTH = 0x20000 */
     /* FLASH_BANK1 : ORIGIN = 0x00040000 , LENGTH = 0x20000 */
@@ -193,6 +197,15 @@ SECTIONS
         KEEP(*(.stack))
     } > REGION_STACK AT> REGION_STACK
 
+
+    /* Boot Configuration structures in NONMAIN Flash */
+    .BCRConfig : {
+        KEEP (*(.BCRConfig))
+    } > BCR_CONFIG AT> BCR_CONFIG
+
+    .BSLConfig : {
+        KEEP (*(.BSLConfig))
+    } > BSL_CONFIG AT> BSL_CONFIG
 
     __StackTop = ORIGIN(REGION_STACK) + LENGTH(REGION_STACK);
     PROVIDE(__stack = __StackTop);

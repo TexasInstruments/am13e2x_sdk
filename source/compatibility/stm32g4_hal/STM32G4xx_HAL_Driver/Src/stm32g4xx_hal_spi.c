@@ -34,6 +34,7 @@
 #include "stm32g4xx_hal_spi.h"
 #include "Spi_Hal.h"
 #include <stdint.h>
+#include "arch_cpu_cfg.h"
 
 /* ========================================================================== */
 /*                 Private Definitions and Macros                             */
@@ -69,6 +70,7 @@ HAL_StatusTypeDef HAL_SPI_Init(SPI_HandleTypeDef *hspi)
     else
     {
         uint32_t clockDivRatio;
+        uint32_t mclkHz;
 
         ASSERT(IS_SPI_ALL_INSTANCE(hspi->Instance));
         ASSERT(IS_SPI_MODE(hspi->Init.Mode));
@@ -175,11 +177,14 @@ HAL_StatusTypeDef HAL_SPI_Init(SPI_HandleTypeDef *hspi)
             tiInitParams.BitOrder = SPI_HAL_BITORDER_MSB_FIRST;
         }
 
+        /* Update default with user config (UNICOMM_CLK = MCLK / 2) */
+        mclkHz = Arch_CpuCfg_GetFreqHz();
+
         tiInitParams.InputClockFreqHz = STM_SPI_PERIPHERAL_CLOCK_FREQUENCY_HZ;
 
-        clockDivRatio = TI_SPI_MCLKDIV2_FREQUENCY_HZ / STM_SPI_PERIPHERAL_CLOCK_FREQUENCY_HZ;
+        clockDivRatio = (mclkHz / 2U) / STM_SPI_PERIPHERAL_CLOCK_FREQUENCY_HZ;
 
-        if ((clockDivRatio * STM_SPI_PERIPHERAL_CLOCK_FREQUENCY_HZ) != TI_SPI_MCLKDIV2_FREQUENCY_HZ)
+        if (((mclkHz % 2U) != 0U) || ((clockDivRatio * STM_SPI_PERIPHERAL_CLOCK_FREQUENCY_HZ) != (mclkHz / 2U)))
         {
             status = HAL_ERROR;
         }

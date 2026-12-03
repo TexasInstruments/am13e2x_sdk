@@ -56,6 +56,28 @@ extern "C" {
 #include <stdint.h>
 #include "ti_sdk_dl_config.h"
 
+#ifndef MV_UART_RX_BUFFER_SIZE
+#define MV_UART_RX_BUFFER_SIZE    16
+#define MV_UART_PACKET_START_BYTE 115 /* 0x73 */
+#define MV_UART_PACKET_END_BYTE   101 /* 0x65 */
+#define MV_UART_RX_RING_MASK      (MV_UART_RX_BUFFER_SIZE - 1U)
+#endif /* MV_UART_RX_BUFFER_SIZE */
+
+#if (MV_UART_RX_BUFFER_SIZE <= 0) || (MV_UART_RX_BUFFER_SIZE > 256) || \
+    ((MV_UART_RX_BUFFER_SIZE & (MV_UART_RX_BUFFER_SIZE - 1)) != 0)
+#error "MV_UART_RX_BUFFER_SIZE must be a power of 2 and no greater than 256"
+#endif
+
+typedef struct
+{
+    void*    UartInst;
+    uint16_t RxBuffer[MV_UART_RX_BUFFER_SIZE];
+    uint16_t RxRingBuffer[MV_UART_RX_BUFFER_SIZE];
+    uint8_t  RxRingBufferHead;
+} MV_Uart_ContextType;
+
+extern MV_Uart_ContextType MV_Uart_Ctx;  // Expose the context
+
 /**
  * \brief Initialize the MotorVision UART HAL with the given UART instance.
  *
@@ -67,7 +89,7 @@ extern "C" {
  *                     Cast to UART_Regs* internally in motorvision_uart_hal.c.
  *                     (e.g. APP_UART_0_INST from ti_sdk_dl_config.h)
  */
-void MV_Uart_Init(void *uartInst);
+void MV_Uart_Init(void* uartInst);
 
 /**
  * \brief Transmit a byte array via UART (non-blocking).
@@ -84,7 +106,7 @@ void MV_Uart_Init(void *uartInst);
  * \return -1  UART instance not initialised (MV_Uart_Init() not called).
  * \return -2  TX FIFO full; transmission aborted before all bytes were sent.
  */
-int32_t MV_Uart_Transmit(const char *data, uint16_t length);
+int32_t MV_Uart_Transmit(const char* data, uint16_t length);
 
 /**
  * \brief Handle a UART RX interrupt for the MotorVision communication channel.
@@ -93,10 +115,11 @@ int32_t MV_Uart_Transmit(const char *data, uint16_t length);
  * FIFO using DL_UART_isRXFIFOEmpty() / DL_UART_receiveData() without ever
  * blocking. Bytes are accumulated in a module-level buffer across multiple
  * ISR invocations (the RX FIFO threshold is NOT_EMPTY, so the interrupt may
- * fire with fewer than EXPORT_RX_BUFFER_SIZE bytes present).
- * EXPORT_rxCallback() is dispatched only once a complete
- * EXPORT_RX_BUFFER_SIZE-byte packet has been assembled, preserving GUI
- * packet framing integrity.
+ * fire with fewer than MV_UART_RX_BUFFER_SIZE bytes present).
+ * The registered RX callback is dispatched only once a complete
+ * MV_UART_RX_BUFFER_SIZE-byte packet has been assembled, preserving GUI
+ * packet framing integrity. Register the callback with
+ * MV_Uart_RegisterRxCallback() before enabling the UART interrupt.
  *
  * Intended to be called directly from the solution UART ISR so that all
  * communication stack logic is contained in the HAL/library layer and the
@@ -105,7 +128,18 @@ int32_t MV_Uart_Transmit(const char *data, uint16_t length);
  * \param[in] uartInst Opaque pointer to the UART peripheral registers
  *                     (e.g. SERIAL_DATA_PLOT_INST from ti_sdk_dl_config.h)
  */
-void MV_Uart_HandleRxInterrupt(void *uartInst);
+void MV_Uart_HandleRxInterrupt(void* uartInst);
+
+/**
+ * \brief Register the callback invoked when a complete RX packet is assembled.
+ *
+ * Must be called before the UART RX interrupt is enabled. The registered
+ * function receives a pointer to the raw RX buffer and its length.
+ *
+ * \param[in] callback Function to call on full-packet reception.
+ *                     Signature: void cb(uint16_t* packet, uint16_t length)
+ */
+void MV_Uart_RegisterRxCallback(void (*callback)(uint16_t*, uint16_t));
 
 #ifdef __cplusplus
 }

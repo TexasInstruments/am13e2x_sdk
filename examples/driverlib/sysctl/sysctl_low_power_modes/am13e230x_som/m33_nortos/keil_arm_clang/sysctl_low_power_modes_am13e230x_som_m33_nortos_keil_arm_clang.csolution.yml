@@ -1,0 +1,34 @@
+solution:
+  compiler: AC6
+  build-types:
+    - type: Debug
+      debug: "on"
+      optimize: debug
+    - type: Release
+      debug: "off"
+      optimize: speed
+  target-types:
+    - type: Target_1
+      device: AM13E23019
+      target-set:
+        - set: Debug
+          images:
+            - project-context: sysctl_low_power_modes_am13e230x_som_m33_nortos_keil_arm_clang.Debug
+          debugger:
+            name: CMSIS-DAP@pyOCD
+            clock: 10000000
+            protocol: swd
+            stdio:
+              - mode: console
+        - set: Release
+          images:
+            - project-context: sysctl_low_power_modes_am13e230x_som_m33_nortos_keil_arm_clang.Release
+          debugger:
+            name: CMSIS-DAP@pyOCD
+            clock: 10000000
+            protocol: swd
+            stdio:
+              - mode: console
+  projects:
+    - project: sysctl_low_power_modes_am13e230x_som_m33_nortos_keil_arm_clang.cproject.yml
+  created-for: CMSIS-Toolbox@2.12.0

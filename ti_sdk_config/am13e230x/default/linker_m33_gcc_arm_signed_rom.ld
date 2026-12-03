@@ -47,6 +47,10 @@ MEMORY
     FLASH_BANK0      : ORIGIN = 0x00000080 , LENGTH = 0x3FF80    /* Flash Bank 0, after signature header */
     FLASH_BANK1      : ORIGIN = 0x00040000 , LENGTH = 0x40000
 
+    /* NONMAIN Flash */
+    BCR_CONFIG       : ORIGIN = 0x60100800 , LENGTH = 0x150
+    BSL_CONFIG       : ORIGIN = 0x60100C00 , LENGTH = 0x50
+
 }
 
 
@@ -75,8 +79,7 @@ SECTIONS
     } > SIGNATURE_HEADER
 
     /* section for the interrupt vector area                                 */
-    PROVIDE (_intvecs_base_address =
-        DEFINED(_intvecs_base_address) ? _intvecs_base_address : 0x00000080);
+    _intvecs_base_address = 0x00000080;
 
     .intvecs (_intvecs_base_address) : AT (_intvecs_base_address) {
         KEEP (*(.intvecs))
@@ -207,4 +210,13 @@ SECTIONS
     .trailer : ALIGN(8) {
         KEEP (*(.trailer))
     } > FLASH_BANK0
+
+    /* Boot Configuration structures in NONMAIN Flash */
+    .BCRConfig : {
+        KEEP (*(.BCRConfig))
+    } > BCR_CONFIG AT> BCR_CONFIG
+
+    .BSLConfig : {
+        KEEP (*(.BSLConfig))
+    } > BSL_CONFIG AT> BSL_CONFIG
 }

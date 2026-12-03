@@ -86,7 +86,7 @@ sign-rom:
 	@echo "[SIGN-ROM] Session Args: $(SESSION_ARGS)"
 	@echo "[SIGN-ROM] ELF file: $(ELF_FILE)"
 	@echo "[SIGN-ROM] Extracting binary..."
-	$(OBJCOPY) --remove-section=.header --remove-section=.trailer --gap-fill=0xFF -O binary $(ELF_FILE) $(BIN_FILE)
+	$(OBJCOPY) --remove-section=.header --remove-section=.trailer --remove-section=.BCRConfig --remove-section=.BSLConfig --gap-fill=0xFF -O binary $(ELF_FILE) $(BIN_FILE)
 	@echo "[SIGN-ROM] Signing binary..."
 	$(CST_TOOL) --device $(DEVICE) sign-binary --binary $(BIN_FILE) $(SESSION_ARGS) --key-index $(KEY_INDEX) --img-version $(ROM_IMG_VERSION)
 	@echo "[SIGN-ROM] Updating .header section..."

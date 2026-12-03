@@ -16,6 +16,11 @@ define symbol __ICFEDIT_region_EPI_SDRAM_CODE_start__ = 0x80000000;
 define symbol __ICFEDIT_region_EPI_SDRAM_CODE_end__   = 0x8000FFFF;  // 64 KB
 define symbol __ICFEDIT_region_EPI_SDRAM_DATA_start__ = 0x80020000;
 define symbol __ICFEDIT_region_EPI_SDRAM_DATA_end__   = 0x80020FFF;  // 4 KB
+// NONMAIN Flash
+define symbol __ICFEDIT_region_BCR_CONFIG_start__  = 0x60100800;
+define symbol __ICFEDIT_region_BCR_CONFIG_end__    = 0x6010094F;
+define symbol __ICFEDIT_region_BSL_CONFIG_start__  = 0x60100C00;
+define symbol __ICFEDIT_region_BSL_CONFIG_end__    = 0x60100C4F;
 
 
 // AM13E23018
@@ -51,6 +56,9 @@ define region FLASH_BANK1_region = mem:[from __ICFEDIT_region_FLASH_BANK1_start_
 define region FLASH_region = mem:[from __ICFEDIT_region_FLASH_BANK0_start__ to __ICFEDIT_region_FLASH_BANK0_end__] |
                              mem:[from __ICFEDIT_region_FLASH_BANK1_start__ to __ICFEDIT_region_FLASH_BANK1_end__];
 
+define region BCR_CONFIG_region = mem:[from __ICFEDIT_region_BCR_CONFIG_start__ to __ICFEDIT_region_BCR_CONFIG_end__];
+define region BSL_CONFIG_region = mem:[from __ICFEDIT_region_BSL_CONFIG_start__ to __ICFEDIT_region_BSL_CONFIG_end__];
+
 /* EPI-mapped SDRAM regions used by this example's .sdram_code / .sdram_data sections */
 define region EPI_SDRAM_CODE_region = mem:[from __ICFEDIT_region_EPI_SDRAM_CODE_start__ to __ICFEDIT_region_EPI_SDRAM_CODE_end__];
 define region EPI_SDRAM_DATA_region = mem:[from __ICFEDIT_region_EPI_SDRAM_DATA_start__ to __ICFEDIT_region_EPI_SDRAM_DATA_end__];
@@ -76,6 +84,10 @@ place in EPI_SDRAM_DATA_region { section .sdram_data };
 initialize by copy { readwrite };
 do not initialize  { section .noinit };
 do not initialize  { section CSTACK };
+
+/* Place Boot Configuration structures in NONMAIN Flash */
+place at start of BCR_CONFIG_region { readonly section .BCRConfig };
+place at start of BSL_CONFIG_region { readonly section .BSLConfig };
 
 /* Place interrupt vector table at start of FLASH */
 place at address mem:__ICFEDIT_intvec_start__ { readonly section .intvec };

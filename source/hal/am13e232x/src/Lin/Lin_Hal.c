@@ -41,7 +41,7 @@
 /* ========================================================================== */
 /*                 Private Definitions and Macros                             */
 /* ========================================================================== */
-
+// Kept hardcoded intentionally to serve as the default fallback value when no override is provided.
 #define LIN_HAL_DEFAULT_BAUD_RATE_BPS   (19200U)
 #define LIN_HAL_DEFAULT_INPUT_CLOCK_HZ  (125000000U)
 #define LIN_HAL_DEFAULT_LENGTH_BYTES    (8U)

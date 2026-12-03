@@ -42,30 +42,15 @@
  */
 
 #include "motorvision_uart_hal.h"
-#include "export.h"
 
-/* ========================================================================== */
-/*                           Module-Level State                               */
-/* ========================================================================== */
+MV_Uart_ContextType MV_Uart_Ctx = {NULL, {0U}, {0U}, 0U};
 
-/* Context struct -- all module-level state in one place (compliance rule 10). */
-typedef struct
+static void (*rxCallback)(uint16_t *, uint16_t) = NULL;
+
+void MV_Uart_RegisterRxCallback(void (*callback)(uint16_t *, uint16_t))
 {
-    /* UART instance set by MV_Uart_Init() -- stored as void* to match the
-     * device-agnostic header; cast to UART_Regs* at point of use. */
-    void *UartInst;
-
-    /* Accumulation buffer for incoming MotorVision RX packets.
-     * Bytes are collected across multiple ISR invocations (one byte per
-     * interrupt when RX FIFO threshold = NOT_EMPTY) until a complete
-     * EXPORT_RX_BUFFER_SIZE-byte packet has been received. */
-    uint16_t RxBuffer[EXPORT_RX_BUFFER_SIZE];
-
-    /* Number of bytes accumulated so far in RxBuffer. */
-    uint16_t RxIndex;
-} MV_Uart_ContextType;
-
-static MV_Uart_ContextType MV_Uart_Ctx = {NULL, {0U}, 0U};
+    rxCallback = callback;
+}
 
 /* ========================================================================== */
 /*                          Function Definitions                              */
@@ -111,32 +96,31 @@ int32_t MV_Uart_Transmit(const char *data, uint16_t length)
 void MV_Uart_HandleRxInterrupt(void *uartInst)
 {
     DL_UNICOMM_Inst_Regs *uartPtr = (DL_UNICOMM_Inst_Regs *)uartInst;
-    uint32_t              uartStatus;
+    uint16_t              i;
+    uint8_t               newestIndex;
 
-    uartStatus = DL_UART_getPendingInterrupt(uartPtr);
-
-    if ((uartStatus & DL_UART_IIDX_RX) != 0U)
+    if (DL_UART_getPendingInterrupt(uartPtr) & DL_UART_IIDX_RX)
     {
-        /* Drain all bytes currently available in the RX FIFO without blocking.
-         * The RX interrupt threshold is NOT_EMPTY, so this ISR may fire with
-         * fewer than EXPORT_RX_BUFFER_SIZE bytes present. Bytes are accumulated
-         * in MV_Uart_Ctx.RxBuffer across multiple ISR invocations.
-         * EXPORT_rxCallback() is only dispatched once a complete packet has
-         * been assembled. */
+        DL_UART_clearInterruptStatus(uartPtr, DL_UART_INTERRUPT_RX);
+
         while (!DL_UART_isRXFIFOEmpty(uartPtr))
         {
-            MV_Uart_Ctx.RxBuffer[MV_Uart_Ctx.RxIndex] = (uint16_t)DL_UART_receiveData(uartPtr);
-            MV_Uart_Ctx.RxIndex++;
-
-            if (MV_Uart_Ctx.RxIndex >= EXPORT_RX_BUFFER_SIZE)
+            MV_Uart_Ctx.RxRingBuffer[MV_Uart_Ctx.RxRingBufferHead] = DL_UART_receiveData(uartPtr);
+            MV_Uart_Ctx.RxRingBufferHead = (MV_Uart_Ctx.RxRingBufferHead + 1U) & (MV_UART_RX_RING_MASK);
+            newestIndex = (uint8_t)((MV_Uart_Ctx.RxRingBufferHead + MV_UART_RX_RING_MASK) & MV_UART_RX_RING_MASK);
+            if ((MV_Uart_Ctx.RxRingBuffer[MV_Uart_Ctx.RxRingBufferHead] == MV_UART_PACKET_START_BYTE) &&
+                (MV_Uart_Ctx.RxRingBuffer[newestIndex] == MV_UART_PACKET_END_BYTE))
             {
-                /* Complete packet received -- dispatch and reset accumulator */
-                EXPORT_rxCallback(MV_Uart_Ctx.RxBuffer, EXPORT_RX_BUFFER_SIZE);
-                MV_Uart_Ctx.RxIndex = 0U;
+                for (i = 0U; i < MV_UART_RX_BUFFER_SIZE; i++)
+                {
+                    MV_Uart_Ctx.RxBuffer[i] =
+                        MV_Uart_Ctx.RxRingBuffer[(MV_Uart_Ctx.RxRingBufferHead + i) & MV_UART_RX_RING_MASK];
+                }
+                if (rxCallback != NULL)
+                {
+                    rxCallback(MV_Uart_Ctx.RxBuffer, MV_UART_RX_BUFFER_SIZE);
+                }
             }
         }
-
-        /* Clear RX interrupt status */
-        DL_UART_clearInterruptStatus(uartPtr, DL_UART_INTERRUPT_RX);
     }
 }

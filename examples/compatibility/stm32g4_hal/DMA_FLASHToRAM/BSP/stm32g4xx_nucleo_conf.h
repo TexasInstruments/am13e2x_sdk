@@ -74,7 +74,7 @@ extern "C" {
  * @{
  */
 
-/* Uncomment one of the board define below */
+/* Board define (set via template args or project_*.js defines for shared BSP) */
 /*#define USE_NUCLEO_32*/
 #define USE_NUCLEO_64
 

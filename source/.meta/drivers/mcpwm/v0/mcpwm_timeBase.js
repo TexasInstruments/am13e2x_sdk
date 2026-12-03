@@ -86,6 +86,16 @@ let config = [
         options     : pwm_options.DL_MCPWM_SYNC_COUNT_MODE,
     },
     {
+        name        : "presetActive",
+        hidden      : true,
+        default     : false,
+        onChange    : (inst, ui) => {
+            ui.periodValue.hidden           = inst.presetActive;
+            ui.periodValueFromPreset.hidden = !inst.presetActive;
+            ui.clockDivider.readOnly        = inst.presetActive;
+        }
+    },
+    {
         name        : "periodValue",
         displayName : "Time Base Period",
         description : 'Period for the Time Base Counter Submodule',
@@ -93,17 +103,37 @@ let config = [
         range       : [0, 0xFFFF]
     },
     {
+        name        : "periodValueFromPreset",
+        displayName : "Time Base Period",
+        description : "Computed automatically from Target PWM Frequency. Select CUSTOM preset to edit manually.",
+        hidden      : true,
+        default     : 0,
+        getValue    : (inst) => {
+            let parent = inst.$ownedBy;
+            if (!parent || !(parent.targetFrequencyKHz > 0)) return 0;
+            let freqHz   = parent.targetFrequencyKHz * 1e3;
+            let isCenter = inst.counterMode === "DL_MCPWM_COUNTER_MODE_UP_DOWN";
+            let period   = isCenter
+                ? Math.round(inst.tbClkFreq / freqHz / 2)
+                : Math.round(inst.tbClkFreq / freqHz) - 1;
+            return (period >= 0 && period <= 0xFFFF) ? period : 0;
+        }
+    },
+    {
         name        : "pwmFreq",
         displayName : "PWM Frequency",
         default     : "",
         getValue    : (inst) => {
-            let div   = Number(inst.clockDivider.replace("DL_MCPWM_CLOCK_DIVIDER_",""));
-            let tbClk = Common.getBUSCLKFreq("MCPWM") / div
+            let div    = Number(inst.clockDivider.replace("DL_MCPWM_CLOCK_DIVIDER_",""));
+            let tbClk  = Common.getBUSCLKFreq("MCPWM") / div;
+            let parent = inst.$ownedBy;
+            let isPreset = parent && parent.quickPreset !== "NONE" && parent.quickPreset !== "CUSTOM";
+            let pv = isPreset ? inst.periodValueFromPreset : inst.periodValue;
             if(inst.counterMode == "DL_MCPWM_COUNTER_MODE_UP") {
-                return Common.getUnitPrefix(tbClk / (inst.periodValue + 1)).str+"Hz"
+                return Common.getUnitPrefix(tbClk / (pv + 1)).str+"Hz"
             }
-            else if(inst.counterMode == "DL_MCPWM_COUNTER_MODE_UP_DOWN" && inst.periodValue != 0) {
-                return Common.getUnitPrefix(tbClk / (inst.periodValue * 2)).str+"Hz"
+            else if(inst.counterMode == "DL_MCPWM_COUNTER_MODE_UP_DOWN" && pv != 0) {
+                return Common.getUnitPrefix(tbClk / (pv * 2)).str+"Hz"
             }
             else {
                 return "NA"

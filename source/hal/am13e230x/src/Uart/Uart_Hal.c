@@ -42,8 +42,9 @@
 #define UART_HAL_RX_ERROR_INTR_MASK                                                                     \
     (DL_UART_INTERRUPT_OVERRUN_ERROR | DL_UART_INTERRUPT_BREAK_ERROR | DL_UART_INTERRUPT_PARITY_ERROR | \
      DL_UART_INTERRUPT_FRAMING_ERROR | DL_UART_INTERRUPT_NOISE_ERROR)
-#define UART_HAL_IP_CLOCK_FREQ       (100000000U)
-#define UART_HAL_INVALID_CHANNEL_NUM (0xFFFFFFFFU)
+// Kept hardcoded intentionally to serve as the default fallback value when no override is provided.
+#define UART_HAL_DEFAULT_INPUT_CLOCK_HZ (125000000U) /* 125 MHz */
+#define UART_HAL_INVALID_CHANNEL_NUM    (0xFFFFFFFFU)
 
 /* ========================================================================== */
 /*                 Private Typedefs                                           */
@@ -116,7 +117,7 @@ sint32 Uart_Hal_InitParamsSetDefault(Uart_Hal_InitParamsType* paramsPtr)
         paramsPtr->TxDmaChannel            = UART_HAL_INVALID_CHANNEL_NUM;
         paramsPtr->RxInterruptTimeoutTicks = 8U;
         paramsPtr->LoopbackEnable          = FALSE;
-        paramsPtr->InputClockHz            = UART_HAL_IP_CLOCK_FREQ;
+        paramsPtr->InputClockHz            = UART_HAL_DEFAULT_INPUT_CLOCK_HZ;
     }
 
     return status;

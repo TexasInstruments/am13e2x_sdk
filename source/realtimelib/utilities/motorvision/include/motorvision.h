@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020 Texas Instruments Incorporated - http://www.ti.com
+ * Copyright (c) 2025 Texas Instruments Incorporated - http://www.ti.com
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -28,16 +28,27 @@
  * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
  * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
  * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- *
  */
 
 #ifndef MOTORVISION_H_
 #define MOTORVISION_H_
 
 #include "export_package.h"
-#include "motorvision_hash.h"
 #include <stdbool.h>
 #include <stdint.h>
+
+//
+// MotorVision Types
+//
+typedef enum
+{
+    MV_VAR_TYPE_UINT16,
+    MV_VAR_TYPE_UINT32,
+    MV_VAR_TYPE_INT16,
+    MV_VAR_TYPE_INT32,
+    MV_VAR_TYPE_BOOL,
+    MV_VAR_TYPE_FLOAT
+} MV_VAR_TYPES;
 
 //
 // Stream Skip Variable Externs
@@ -47,14 +58,12 @@
 // 2. Increasing the buffer size
 // 3. Increasing the baud rate
 //
-extern uint16_t MV_streamDataSkips;
-extern uint16_t MV_streamDataSkips2;
+extern uint32_t MV_streamDataSkips;
+extern uint32_t MV_streamDataSkips2;
 
 //
 // Polling State Variable Externs
 //
-extern uint32_t MV_pollingEnabledHashIndices0;  // Up to 64 polling variables are available
-extern uint32_t MV_pollingEnabledHashIndices1;
 extern int16_t  MV_pollingArraySize;     // total number of polling variables enabled
 extern uint16_t MV_currentPollingIndex;  // index indicating which variable is next to be sent
 extern bool     MV_writeWhileStreaming;
@@ -65,21 +74,19 @@ extern bool     MV_writeWhileStreaming;
 
 //*****************************************************************************
 //
-// Signal Sight Initialization function
+// MotorVision Initialization function
 //
 // Call this function once in your initialization code. Call after
 // device initialization functions, interrupt initialization functions and
 // Board_init() but before enabling interrupts globally.
 //
-// @param uartInst  Pointer to the UART peripheral registers used for
-//                  MotorVision communication (e.g. APP_UART_0_INST).
-//
 //*****************************************************************************
-void MOTORVISION_init(void *uartInst);
+
+void MOTORVISION_init(void);
 
 //*****************************************************************************
 //
-// Signal Sight Capture Plot Data function
+// MotorVision Capture Plot Data function
 //
 // Call this function where data should be sampled in your application code.
 // A snapshot of the value of your plot variable will be captured and saved
@@ -87,11 +94,14 @@ void MOTORVISION_init(void *uartInst);
 // (example: in a CPU timer or ePWM ISR).
 //
 //*****************************************************************************
+
+/*
+On Application Side - Keep inside ISR - Max Frequency = 33kHz for max channels*/
 void MOTORVISION_capturePlotData(void);
 
 //*****************************************************************************
 //
-// Signal Sight Send Data function
+// MotorVision Send Data function
 //
 // Call this function in your application where you want to send data to the
 // GUI via a communication peripheral. It is recommended to place this function
@@ -99,11 +109,13 @@ void MOTORVISION_capturePlotData(void);
 // example) since it could be blocked waiting.
 //
 //*****************************************************************************
+/*
+On Application Side - Keep inside while(1) - At Lower Frequency*/
 void MOTORVISION_sendPlotData(void);
 
 //*****************************************************************************
 //
-// Signal Sight Capture and Send Polling Data function
+// MotorVision Capture and Send Polling Data function
 //
 // Call this function in your application where you want to capture and send
 // data from a low-priority/not time-critical variable to the  GUI via
@@ -114,6 +126,8 @@ void MOTORVISION_sendPlotData(void);
 // main loop for example) since it could be blocked waiting.
 //
 //*****************************************************************************
+/*
+On Application Side - Keep inside while(1) - At Lower Frequency than SendPlotData(), capturePlotData()*/
 void MOTORVISION_captureAndSendPollingData(void);
 
 #endif /* MOTORVISION_H_ */

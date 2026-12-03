@@ -161,8 +161,7 @@ function(ti_sdk_sign_executable TARGET SIGNING_TYPE)
                            COMMAND ${CMAKE_COMMAND} -E remove ${BIN}
                            VERBATIM)
     elseif(TI_SDK_CGT STREQUAL "keil_arm_clang")
-        # Keil: fromelf cannot remove/update sections, so use llvm-objcopy (independent of the Arm toolchain) with the same flow as ti_arm_clang/gcc. armlink names the sections after the scatter file
-        # execution regions (ER_HEADER/ER_TRAILER).
+        # Keil: fromelf cannot edit sections, so use llvm-objcopy. Drop the armlink ER_* regions (header, trailer, BCR/BSL) and fill gaps with 0x00 to match the flashed ELF.
         unset(TI_SDK_LLVM_OBJCOPY CACHE)
         find_program(TI_SDK_LLVM_OBJCOPY
                      NAMES llvm-objcopy
@@ -175,17 +174,19 @@ function(ti_sdk_sign_executable TARGET SIGNING_TYPE)
         endif()
         add_custom_command(TARGET ${TARGET}
                            POST_BUILD
-                           COMMAND ${TI_SDK_LLVM_OBJCOPY} --remove-section=ER_HEADER --remove-section=ER_TRAILER --gap-fill=0xFF -O binary ${ELF_FILE} ${BIN}
+                           COMMAND ${TI_SDK_LLVM_OBJCOPY} --remove-section=ER_HEADER --remove-section=ER_TRAILER --remove-section=ER_BCR_CONFIG --remove-section=ER_BSL_CONFIG --gap-fill=0x00 -O binary
+                                   ${ELF_FILE} ${BIN}
                            COMMAND ${SIGN_COMMAND}
                            COMMAND ${TI_SDK_LLVM_OBJCOPY} --update-section=ER_HEADER=${HEADER_BIN} ${ELF_FILE}
                            COMMAND ${TI_SDK_LLVM_OBJCOPY} --update-section=ER_TRAILER=${TRAILER_BIN} ${ELF_FILE}
                            COMMAND ${CMAKE_COMMAND} -E remove ${BIN}
                            VERBATIM)
     else()
-        # ti_arm_clang, gcc_arm
+        # ti_arm_clang, gcc_arm Also drop the NONMAIN config sections (0x6010xxxx), otherwise these data loadable sections are involved in the secure boot signing flow
         add_custom_command(TARGET ${TARGET}
                            POST_BUILD
-                           COMMAND ${CMAKE_OBJCOPY} --remove-section=.header --remove-section=.trailer --gap-fill=0xFF -O binary ${ELF_FILE} ${BIN}
+                           COMMAND ${CMAKE_OBJCOPY} --remove-section=.header --remove-section=.trailer --remove-section=.BCRConfig --remove-section=.BSLConfig --gap-fill=0xFF -O binary ${ELF_FILE}
+                                   ${BIN}
                            COMMAND ${SIGN_COMMAND}
                            COMMAND ${CMAKE_OBJCOPY} --update-section=.header=${HEADER_BIN} ${ELF_FILE}
                            COMMAND ${CMAKE_OBJCOPY} --update-section=.trailer=${TRAILER_BIN} ${ELF_FILE}

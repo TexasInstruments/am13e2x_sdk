@@ -36,6 +36,14 @@ SECTIONS
      * cryptographic boundary. */
 
     .header       : > SIGNATURE_HEADER
+
+    /* Anchor for the start of the signed image. The signed image is cut from the ELF with objcopy -O binary,
+     * which starts at the lowest address that has content, so the first byte of the cut has to be at 0x10020.
+     * An empty output section is discarded by the linker, so this one is a single 0xFF byte at 0x10020.
+     * The rest of the gap up to the vector table (0x10100) is left free for other sections (e.g. the
+     * .TI.ramfunc load image in debug builds) and is filled by objcopy --gap-fill when it is not used. */
+    .img_start    : { . += 1; } fill = 0xFF, > 0x00010020
+
     .intvecs      : > 0x00010100
 
 

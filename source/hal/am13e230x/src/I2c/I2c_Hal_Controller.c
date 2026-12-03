@@ -39,8 +39,8 @@
 
 #define I2C_HAL_CONTROLLER_INTR_MASK \
     (DL_I2CC_INTERRUPT_RXFIFO_TRIGGER | DL_I2CC_INTERRUPT_TXFIFO_TRIGGER | DL_I2CC_INTERRUPT_STOP)
-
-#define I2C_HAL_CONTROLLER_INPUT_CLOCK_FREQ_HZ (100000000U) /* 100 MHz */
+// Kept hardcoded intentionally to serve as the default fallback value when no override is provided.
+#define I2C_HAL_CONTROLLER_DEFAULT_IP_CLOCK_FREQ_HZ (125000000U) /* 125 MHz */
 
 #define I2C_HAL_CONTROLLER_INTR_ERROR_MASK (DL_I2CC_INTERRUPT_NACK | DL_I2CC_INTERRUPT_TIMEOUT_A)
 
@@ -83,8 +83,8 @@ sint32 I2c_Hal_ControllerInitParamsSetDefault(I2c_Hal_ControllerInitParamsType* 
         paramsPtr->HwRegsPtr               = NULL_PTR;
         paramsPtr->ClockConfig.clockSel    = DL_I2CC_CLOCK_BUSCLK;
         paramsPtr->ClockConfig.divideRatio = DL_I2CC_CLOCK_DIVIDE_1;
-        paramsPtr->Speed                   = I2C_HAL_SPEED_STANDARD;                 /* Default 100KHz */
-        paramsPtr->InputClockFreqHz        = I2C_HAL_CONTROLLER_INPUT_CLOCK_FREQ_HZ; /* Default 32MHz */
+        paramsPtr->Speed                   = I2C_HAL_SPEED_STANDARD; /* Default 100KHz */
+        paramsPtr->InputClockFreqHz        = I2C_HAL_CONTROLLER_DEFAULT_IP_CLOCK_FREQ_HZ;
     }
 
     return status;

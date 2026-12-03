@@ -46,6 +46,7 @@ include examples/cmsis/cmsis_dsp_svm/am13e230x_som/m33_nortos/ti_arm_clang/makef
 include examples/compatibility/stm32g4_hal/DMA_FLASHToRAM/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/compatibility/stm32g4_hal/DMA_FLASHToRAM/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/compatibility/stm32g4_hal/GPIO_IOToggle/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
+include examples/compatibility/stm32g4_hal/GPIO_IOToggle/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/compatibility/stm32g4_hal/SPI/SPI_Poll_Master/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/compatibility/stm32g4_hal/SPI/SPI_Poll_Master/am13e230x_som/m33_nortos/ti_arm_clang/makefile_ccs_project.mk
 include examples/compatibility/stm32g4_hal/SPI/SPI_Poll_Slave/am13e230x_lp/m33_nortos/ti_arm_clang/makefile_ccs_project.mk

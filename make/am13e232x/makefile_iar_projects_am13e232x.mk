@@ -12,11 +12,6 @@ include examples/benchmarks/aci/am13e232x_lp/m33_nortos/iar_arm/makefile_iar_pro
 include examples/benchmarks/coremark/am13e232x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/cmsis/cmsis_dsp_fft/am13e232x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/cmsis/cmsis_dsp_svm/am13e232x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
-include examples/compatibility/stm32g4_hal/DMA_FLASHToRAM/am13e232x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
-include examples/compatibility/stm32g4_hal/GPIO_IOToggle/am13e232x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
-include examples/compatibility/stm32g4_hal/SPI/SPI_Poll_Master/am13e232x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
-include examples/compatibility/stm32g4_hal/SPI/SPI_Poll_Slave/am13e232x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
-include examples/compatibility/stm32g4_hal/UART/UART_Printf/am13e232x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/dcl/DF22/am13e232x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/dcl/PI/am13e232x_lp/m33_nortos/iar_arm/makefile_iar_project.mk
 include examples/dcl/PID/am13e232x_lp/m33_nortos/iar_arm/makefile_iar_project.mk

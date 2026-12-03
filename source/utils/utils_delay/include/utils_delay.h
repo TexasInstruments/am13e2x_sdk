@@ -34,8 +34,8 @@
  * \defgroup UTILS_DELAY Delay API
  * \ingroup UTILS
  *
- * This module provides microsecond and millisecond delay functions that work
- * in both FreeRTOS and bare-metal environments.
+ * This module provides millisecond, microsecond, and CPU-cycle delay functions
+ * that work in both FreeRTOS and bare-metal environments.
  *
  * Notes,
  * - Zero delay returns immediately without blocking.
@@ -85,6 +85,15 @@ void Utils_Delay_Ms(uint32_t ms);
  * \param[in] us Number of microseconds to delay
  */
 void Utils_Delay_Us(uint32_t us);
+
+/**
+ * \brief Delay for the specified number of CPU cycles
+ *
+ * Uses a busy-wait loop with the CPU cycle counter.
+ *
+ * \param[in] cycles Number of CPU cycles to delay
+ */
+void Utils_Delay_Cycles(uint32_t cycles);
 
 #ifdef __cplusplus
 }

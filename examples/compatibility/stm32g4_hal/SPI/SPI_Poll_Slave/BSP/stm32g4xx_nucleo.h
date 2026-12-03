@@ -77,7 +77,7 @@ extern "C" {
 #endif
 #endif
 
-#if !defined(USE_NUCLEO_32) && !defined(USE_NUCLEO_64)
+#if !defined(USE_NUCLEO_32) && !defined(USE_NUCLEO_64) && !defined(USE_NUCLEO_128)
 #error "Board Pin number not defined"
 #endif
 
@@ -207,6 +207,10 @@ typedef struct
 #elif defined(USE_NUCLEO_64)
 #define LED2_PIN       GPIO_PIN_5
 #define LED2_GPIO_PORT GPIOA
+
+#elif defined(USE_NUCLEO_128)
+#define LED2_PIN       GPIO_PIN_5
+#define LED2_GPIO_PORT GPIOG
 #endif /* USE_NUCLEO_32 */
 
 /**
@@ -223,9 +227,15 @@ typedef struct
 /**
  * @brief User push-button
  */
+#if defined(USE_NUCLEO_128)
+#define USER_BUTTON_PIN       GPIO_PIN_1
+#define USER_BUTTON_GPIO_PORT GPIOC
+#define USER_BUTTON_EXTI_IRQn GPIO1_INT_IRQn
+#else
 #define USER_BUTTON_PIN       GPIO_PIN_13
 #define USER_BUTTON_GPIO_PORT GPIOC
 #define USER_BUTTON_EXTI_IRQn GPIO1_INT_IRQn
+#endif
 
 /**
  * @}

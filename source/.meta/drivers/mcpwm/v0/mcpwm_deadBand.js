@@ -42,6 +42,17 @@ let pwm_options = system.getScript(`/driverlib/device_driverlib_peripherals/${Co
 
 let config = [
     {
+        name     : "presetActive",
+        hidden   : true,
+        default  : false,
+        onChange : (inst, ui) => {
+            ui.delayRED.hidden          = inst.presetActive;
+            ui.delayRED_preset.hidden   = !inst.presetActive;
+            ui.delayFED.hidden          = inst.presetActive;
+            ui.delayFED_preset.hidden   = !inst.presetActive;
+        },
+    },
+    {
         name        : "GROUP_RED",
         displayName : "Rising Edge Delay (RED) Path",
         collapsed   : false,
@@ -64,14 +75,29 @@ let config = [
                 range       : [0, 0x3FFF],
             },
             {
-                /* getValue is the only callback allowed to read $ownedBy — onChange and
-                 * moduleInstances() both block system.modules access needed for tbClkFreq. */
+                name        : "delayRED_preset",
+                displayName : "Rising Edge Delay (ticks)",
+                description : "Read-only. Computed from the preset Dead-Band Rising Edge Delay (ns) and the Time Base clock frequency.",
+                hidden      : true,
+                default     : 0,
+                getValue    : (inst) => {
+                    let parent = inst.$ownedBy;
+                    if (parent && parent.quickPreset &&
+                        parent.quickPreset !== "NONE" && parent.quickPreset !== "CUSTOM" &&
+                        parent.quickPreset.includes("_DB_")) {
+                        let freq = parent.timeBase ? parent.timeBase.tbClkFreq : 0;
+                        return freq > 0 ? Math.round(parent.presetDeadBandRED * freq / 1e9) : 0;
+                    }
+                    return inst.delayRED;
+                },
+            },
+            {
                 name        : "delayREDTime",
                 displayName : "Rising Edge Delay Time",
                 default     : "",
                 getValue    : (inst) => {
                     let tbclk = inst.$ownedBy.timeBase.tbClkFreq;
-                    return Common.getUnitPrefix(inst.delayRED/tbclk).str+"s"
+                    return Common.getUnitPrefix(inst.delayRED_preset/tbclk).str+"s"
                 }
             },
             {
@@ -107,12 +133,29 @@ let config = [
                 range       : [0, 0x3FFF],
             },
             {
+                name        : "delayFED_preset",
+                displayName : "Falling Edge Delay (ticks)",
+                description : "Read-only. Computed from the preset Dead-Band Falling Edge Delay (ns) and the Time Base clock frequency.",
+                hidden      : true,
+                default     : 0,
+                getValue    : (inst) => {
+                    let parent = inst.$ownedBy;
+                    if (parent && parent.quickPreset &&
+                        parent.quickPreset !== "NONE" && parent.quickPreset !== "CUSTOM" &&
+                        parent.quickPreset.includes("_DB_")) {
+                        let freq = parent.timeBase ? parent.timeBase.tbClkFreq : 0;
+                        return freq > 0 ? Math.round(parent.presetDeadBandFED * freq / 1e9) : 0;
+                    }
+                    return inst.delayFED;
+                },
+            },
+            {
                 name        : "delayFEDTime",
                 displayName : "Falling Edge Delay Time",
                 default     : "",
                 getValue    : (inst) => {
                     let tbclk = inst.$ownedBy.timeBase.tbClkFreq;
-                    return Common.getUnitPrefix(inst.delayFED/tbclk).str+"s"
+                    return Common.getUnitPrefix(inst.delayFED_preset/tbclk).str+"s"
                 }
             },
             {

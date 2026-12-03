@@ -49,14 +49,14 @@
  */
 
 /* NOTES on compatibility
-   1.   SPI output clock is not one-to-one compatible hence TI_SPI_MCLKDIV2_FREQUENCY_HZ
+   1.   SPI output clock is not one-to-one compatible hence
         STM_SPI_PERIPHERAL_CLOCK_FREQUENCY_HZ needs to be defined
         in the application. The value of this macro should be same
         as that defined in the STM clock tree.
         In TI controller, SPI_SCK = MCLK_DIV2_FREQ / (2 * (1 + CLKDIV) * (1 + SCR))
         CLKDIV = [1, 4] and SCR = [0, 1023].
-        Here, MCLK_DIV2_FREQ is specified using TI_SPI_MCLKDIV2_FREQUENCY_HZ
-        CLKDIV = (TI_SPI_MCLKDIV2_FREQUENCY_HZ / STM_SPI_PERIPHERAL_CLOCK_FREQUENCY_HZ - 1)
+        Here, MCLK_DIV2_FREQ is derived via Arch_CpuCfg_GetFreqHz() / 2
+        CLKDIV = (MCLK_DIV2_FREQ / STM_SPI_PERIPHERAL_CLOCK_FREQUENCY_HZ - 1)
         SCR    = STM_SPI_PERIPHERAL_CLOCK_FREQUENCY_HZ / stm_prescalar - 1
         stm_prescalar is provided at init time.
     2.  SPI_DIRECTION_2LINES_RXONLY value for SPI_InitTypeDef.Direction
@@ -77,10 +77,6 @@ extern "C" {
 /* Includes ------------------------------------------------------------------*/
 #include "stm32g4xx_hal_def.h"
 #include "Spi_Hal.h"
-
-#ifndef TI_SPI_MCLKDIV2_FREQUENCY_HZ
-#define TI_SPI_MCLKDIV2_FREQUENCY_HZ (100U * 1000U * 1000U)
-#endif
 
 #ifndef STM_SPI_PERIPHERAL_CLOCK_FREQUENCY_HZ
 #define STM_SPI_PERIPHERAL_CLOCK_FREQUENCY_HZ (25U * 1000U * 1000U)

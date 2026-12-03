@@ -1,11 +1,42 @@
 /*
- * Copyright (C) 2025 Texas Instruments Incorporated
+ * Copyright (c) 2025 Texas Instruments Incorporated - http://www.ti.com
+ * All rights reserved.
  *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ *
+ * *  Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ * *  Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * *  Neither the name of Texas Instruments Incorporated nor the names of
+ *    its contributors may be used to endorse or promote products derived
+ *    from this software without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+ * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+ * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+ * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+/*
  * MotorVision Export Package Layer for AM13E2309 (Cortex-M33)
  */
 
 #include "export_package.h"
 #include "export.h"
+#include "comm_int.h"
 #include <string.h>
 
 /* ========================================================================== */
@@ -125,23 +156,23 @@ void EXPORTPACKAGE_sendUInt32AsByteArray(char* cmd, uint16_t cmdLength, uint32_t
     uint16_t cmdIndex;
 
     /* Send start byte */
-    EXPORT_transmitCharBlocking(PACKET_START_BYTE);
+    MV_CommInterface_transmitChar(PACKET_START_BYTE);
 
     /* Key IDs */
     for (cmdIndex = 0; cmdIndex < cmdLength; cmdIndex++)
     {
-        EXPORT_transmitCharBlocking(cmd[cmdIndex]);
+        MV_CommInterface_transmitChar(cmd[cmdIndex]);
     }
 
     /* Send data payload */
     u32toBytes(value, bytes);
     for (byteIndex = 0; byteIndex < 4; byteIndex++)
     {
-        EXPORT_transmitCharBlocking(bytes[byteIndex]);
+        MV_CommInterface_transmitChar(bytes[byteIndex]);
     }
 
     /* Send end byte */
-    EXPORT_transmitCharBlocking(PACKET_END_BYTE);
+    MV_CommInterface_transmitChar(PACKET_END_BYTE);
 }
 
 void EXPORTPACKAGE_sendInt32AsByteArray(char* cmd, uint16_t cmdLength, int32_t value)
@@ -151,23 +182,23 @@ void EXPORTPACKAGE_sendInt32AsByteArray(char* cmd, uint16_t cmdLength, int32_t v
     uint16_t cmdIndex;
 
     /* Send start byte */
-    EXPORT_transmitCharBlocking(PACKET_START_BYTE);
+    MV_CommInterface_transmitChar(PACKET_START_BYTE);
 
     /* Key IDs */
     for (cmdIndex = 0; cmdIndex < cmdLength; cmdIndex++)
     {
-        EXPORT_transmitCharBlocking(cmd[cmdIndex]);
+        MV_CommInterface_transmitChar(cmd[cmdIndex]);
     }
 
     /* Send data payload */
     i32toBytes(value, bytes);
     for (byteIndex = 0; byteIndex < 4; byteIndex++)
     {
-        EXPORT_transmitCharBlocking(bytes[byteIndex]);
+        MV_CommInterface_transmitChar(bytes[byteIndex]);
     }
 
     /* Send end byte */
-    EXPORT_transmitCharBlocking(PACKET_END_BYTE);
+    MV_CommInterface_transmitChar(PACKET_END_BYTE);
 }
 
 void EXPORTPACKAGE_sendUInt16AsByteArray(char* cmd, uint16_t cmdLength, uint16_t value)
@@ -177,23 +208,23 @@ void EXPORTPACKAGE_sendUInt16AsByteArray(char* cmd, uint16_t cmdLength, uint16_t
     uint16_t cmdIndex;
 
     /* Send start byte */
-    EXPORT_transmitCharBlocking(PACKET_START_BYTE);
+    MV_CommInterface_transmitChar(PACKET_START_BYTE);
 
     /* Key IDs */
     for (cmdIndex = 0; cmdIndex < cmdLength; cmdIndex++)
     {
-        EXPORT_transmitCharBlocking(cmd[cmdIndex]);
+        MV_CommInterface_transmitChar(cmd[cmdIndex]);
     }
 
     /* Send data payload */
     u16toBytes(value, bytes);
     for (byteIndex = 0; byteIndex < 2; byteIndex++)
     {
-        EXPORT_transmitCharBlocking(bytes[byteIndex]);
+        MV_CommInterface_transmitChar(bytes[byteIndex]);
     }
 
     /* Send end byte */
-    EXPORT_transmitCharBlocking(PACKET_END_BYTE);
+    MV_CommInterface_transmitChar(PACKET_END_BYTE);
 }
 
 void EXPORTPACKAGE_sendInt16AsByteArray(char* cmd, uint16_t cmdLength, int16_t value)
@@ -203,23 +234,23 @@ void EXPORTPACKAGE_sendInt16AsByteArray(char* cmd, uint16_t cmdLength, int16_t v
     uint16_t cmdIndex;
 
     /* Send start byte */
-    EXPORT_transmitCharBlocking(PACKET_START_BYTE);
+    MV_CommInterface_transmitChar(PACKET_START_BYTE);
 
     /* Key IDs */
     for (cmdIndex = 0; cmdIndex < cmdLength; cmdIndex++)
     {
-        EXPORT_transmitCharBlocking(cmd[cmdIndex]);
+        MV_CommInterface_transmitChar(cmd[cmdIndex]);
     }
 
     /* Send data payload */
     i16toBytes(value, bytes);
     for (byteIndex = 0; byteIndex < 2; byteIndex++)
     {
-        EXPORT_transmitCharBlocking(bytes[byteIndex]);
+        MV_CommInterface_transmitChar(bytes[byteIndex]);
     }
 
     /* Send end byte */
-    EXPORT_transmitCharBlocking(PACKET_END_BYTE);
+    MV_CommInterface_transmitChar(PACKET_END_BYTE);
 }
 
 void EXPORTPACKAGE_sendFloatAsByteArray(char* cmd, uint16_t cmdLength, float value)
@@ -229,23 +260,23 @@ void EXPORTPACKAGE_sendFloatAsByteArray(char* cmd, uint16_t cmdLength, float val
     uint16_t cmdIndex;
 
     /* Send start byte */
-    EXPORT_transmitCharBlocking(PACKET_START_BYTE);
+    MV_CommInterface_transmitChar(PACKET_START_BYTE);
 
     /* Key IDs */
     for (cmdIndex = 0; cmdIndex < cmdLength; cmdIndex++)
     {
-        EXPORT_transmitCharBlocking(cmd[cmdIndex]);
+        MV_CommInterface_transmitChar(cmd[cmdIndex]);
     }
 
     /* Send data payload */
     f32toBytes(value, bytes);
     for (byteIndex = 0; byteIndex < 4; byteIndex++)
     {
-        EXPORT_transmitCharBlocking(bytes[byteIndex]);
+        MV_CommInterface_transmitChar(bytes[byteIndex]);
     }
 
     /* Send end byte */
-    EXPORT_transmitCharBlocking(PACKET_END_BYTE);
+    MV_CommInterface_transmitChar(PACKET_END_BYTE);
 }
 
 void EXPORTPACKAGE_sendBoolAsByteArray(char* cmd, uint16_t cmdLength, bool value)
@@ -255,23 +286,23 @@ void EXPORTPACKAGE_sendBoolAsByteArray(char* cmd, uint16_t cmdLength, bool value
     uint16_t cmdIndex;
 
     /* Send start byte */
-    EXPORT_transmitCharBlocking(PACKET_START_BYTE);
+    MV_CommInterface_transmitChar(PACKET_START_BYTE);
 
     /* Key IDs */
     for (cmdIndex = 0; cmdIndex < cmdLength; cmdIndex++)
     {
-        EXPORT_transmitCharBlocking(cmd[cmdIndex]);
+        MV_CommInterface_transmitChar(cmd[cmdIndex]);
     }
 
     /* Send data payload */
     u16toBytes(value, bytes);
     for (byteIndex = 0; byteIndex < 2; byteIndex++)
     {
-        EXPORT_transmitCharBlocking(bytes[byteIndex]);
+        MV_CommInterface_transmitChar(bytes[byteIndex]);
     }
 
     /* Send end byte */
-    EXPORT_transmitCharBlocking(PACKET_END_BYTE);
+    MV_CommInterface_transmitChar(PACKET_END_BYTE);
 }
 
 void EXPORTPACKAGE_sendFloatArrayAsByteArray(char* cmd, uint16_t cmdLength, float* values, uint16_t numValues)
@@ -281,8 +312,8 @@ void EXPORTPACKAGE_sendFloatArrayAsByteArray(char* cmd, uint16_t cmdLength, floa
     uint16_t byteIndex = 0;
 
     /* Send start byte */
-    EXPORT_transmitCharBlocking(PACKET_START_BYTE);
-    EXPORT_transmitCharBlocking(cmd[0]);
+    MV_CommInterface_transmitChar(PACKET_START_BYTE);
+    MV_CommInterface_transmitChar(cmd[0]);
 
     /* Send data payload */
     for (datai = 0; datai < numValues; datai++)
@@ -290,10 +321,10 @@ void EXPORTPACKAGE_sendFloatArrayAsByteArray(char* cmd, uint16_t cmdLength, floa
         f32toBytes(values[datai], bytes);
         for (byteIndex = 0; byteIndex < 4; byteIndex++)
         {
-            EXPORT_transmitCharBlocking(bytes[byteIndex]);
+            MV_CommInterface_transmitChar(bytes[byteIndex]);
         }
     }
 
     /* Send end byte */
-    EXPORT_transmitCharBlocking(PACKET_END_BYTE);
+    MV_CommInterface_transmitChar(PACKET_END_BYTE);
 }

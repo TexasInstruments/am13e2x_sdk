@@ -72,8 +72,16 @@ REGION_ALIAS("REGION_ARM_EXTAB", FLASH_AREA_PRIMARY_SLOT);
 SECTIONS
 {
     /* section for the interrupt vector area                                 */
-    PROVIDE (_intvecs_base_address =
-        DEFINED(_intvecs_base_address) ? _intvecs_base_address : 0x00010100);
+    _intvecs_base_address = 0x00010100;
+
+    /* Anchor for the start of the signed image. The signed image is cut from the ELF with objcopy -O binary
+     * and signed with a 32-byte header, so the first byte of the cut has to be at 0x10020. objcopy drops a
+     * leading gap, which would move the vector table down to 0x10020 in the signed .bin. This section is a
+     * single 0xFF byte at 0x10020. The rest of the gap up to the vector table (0x10100) is left free and is
+     * filled by objcopy --gap-fill when it is not used. */
+    .hdr_pad ORIGIN(FLASH_AREA_PRIMARY_SLOT) : AT (ORIGIN(FLASH_AREA_PRIMARY_SLOT)) {
+        BYTE(0xFF)
+    } > REGION_TEXT
 
     .intvecs (_intvecs_base_address) : AT (_intvecs_base_address) {
         KEEP (*(.intvecs))

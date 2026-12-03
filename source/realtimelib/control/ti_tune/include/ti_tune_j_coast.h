@@ -10,7 +10,7 @@
 //
 // #############################################################################
 /*
- * Copyright (C) Texas Instruments Incorporated
+ * Copyright (C) 2026 Texas Instruments Incorporated
  *
  * All rights reserved not granted herein.
  * Limited License.

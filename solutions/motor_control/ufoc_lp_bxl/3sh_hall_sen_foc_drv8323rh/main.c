@@ -42,6 +42,7 @@
 #include "device.h"
 #include "log.h"
 #include "hal.h"
+#include "comm_int.h"
 
 //! Motor handle array for multi-motor support (defined in sys_main.h)
 //! For dual motor configuration, both motors are initialized here
@@ -74,8 +75,8 @@ int main(void)
     // Serial Communication
     DL_UART_enable(SERIAL_DATA_PLOT_INST);
     systemVars.commUartInstPtr = (uint32_t)SERIAL_DATA_PLOT_INST;
-    MOTORVISION_init((void *)systemVars.commUartInstPtr);
-
+    MV_CommInterface_init(SERIAL_DATA_PLOT_INST);
+    MOTORVISION_init();
     HAL_disableGlobalInts();
 
     // initialize the Peripherals

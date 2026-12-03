@@ -1,6 +1,6 @@
 project:
   packs:
-    - pack: TexasInstruments::AM13E230X_DFP@1.0.0
+    - pack: TexasInstruments::AM13X_DFP@1.0.0
     - pack: Keil::ARM_Compiler@^1.7.2
     - pack: ARM::CMSIS@^5.9.0
     - pack: ARM::CMSIS-DSP@^1.14.2
@@ -15,8 +15,14 @@ project:
       input:
         - ../example.syscfg
       output:
+        - syscfg_generated_files/ti_sdk_bootconfig.c
+        - syscfg_generated_files/ti_sdk_bootconfig.h
         - syscfg_generated_files/ti_sdk_dl_config.c
         - syscfg_generated_files/ti_sdk_dl_config.h
+        - syscfg_generated_files/ti_sdk_hal_config.c
+        - syscfg_generated_files/ti_sdk_hal_config.h
+        - syscfg_generated_files/ti_sdk_sysconfig.c
+        - syscfg_generated_files/ti_sdk_sysconfig.h
   setups:
     - setup: Options for Target_1
       processor:
@@ -33,8 +39,8 @@ project:
         - ../../../../../../../source/driverlib/am13e230x
         - ../../../../../../../source/utils/log/include
         - ../../../../../../../ti_sdk_config/am13e230x/default/utils_cfg
+        - ../../../../../../../source/compiler/m33_keil_arm_clang
         - syscfg_generated_files
-      debug: "on"
       misc:
         - C-CPP:
             - -g
@@ -43,7 +49,7 @@ project:
             - -fshort-enums
             - -fshort-wchar
           C:
-            - -std=c99
+            - -std=gnu11
           CPP:
             - -xc++
             - -std=c++11
@@ -57,13 +63,20 @@ project:
             - --xref
             - --callgraph
             - --symbols
-            - --info sizes
-            - --info totals
             - --info unused
-            - --info veneers
             - --strict
-            - --summary_stderr
-            - --info summarysizes
+            - --list=link_info.txt
+    - setup: Options for Debug
+      for-context: .Debug
+      misc:
+        - C-CPP:
+            - -O0
+            - -D_DEBUG
+    - setup: Options for Release
+      for-context: .Release
+      misc:
+        - C-CPP:
+            - -O0
   linker:
     - script: ../../../../../../../ti_sdk_config/am13e230x/default/linker_m33_keil_arm_clang.sct
   groups:
@@ -74,12 +87,18 @@ project:
         - file: ../../../../../../../source/device/am13e230x/src/startup_keil_arm_clang.S
     - group: syscfg_generated_files
       files:
+        - file: syscfg_generated_files/ti_sdk_bootconfig.c
+        - file: syscfg_generated_files/ti_sdk_bootconfig.h
         - file: syscfg_generated_files/ti_sdk_dl_config.c
         - file: syscfg_generated_files/ti_sdk_dl_config.h
+        - file: syscfg_generated_files/ti_sdk_hal_config.c
+        - file: syscfg_generated_files/ti_sdk_hal_config.h
+        - file: syscfg_generated_files/ti_sdk_sysconfig.c
+        - file: syscfg_generated_files/ti_sdk_sysconfig.h
     - group: libraries
       files:
-        - file: ../../../../../../../build/am13e230x/lib/Debug/libti_sdk_cfg_default_m33_keil_arm_clang.a
-        - file: ../../../../../../../build/am13e230x/lib/Debug/libarch_ti_sdk_cfg_default_m33_keil_arm_clang.a
-        - file: ../../../../../../../build/am13e230x/lib/Debug/libdriverlib_ti_sdk_cfg_default_m33_keil_arm_clang.a
-        - file: ../../../../../../../build/am13e230x/lib/Debug/libutils_nortos_ti_sdk_cfg_default_m33_keil_arm_clang.a
-        - file: ../../../../../../../build/am13e230x/lib/Debug/libam13e230x_m33_keil_arm_clang.a
+        - file: ../../../../../../../build/am13e230x/lib/$BuildType$/libti_sdk_cfg_default_m33_keil_arm_clang.a
+        - file: ../../../../../../../build/am13e230x/lib/$BuildType$/libarch_ti_sdk_cfg_default_m33_keil_arm_clang.a
+        - file: ../../../../../../../build/am13e230x/lib/$BuildType$/libdriverlib_ti_sdk_cfg_default_m33_keil_arm_clang.a
+        - file: ../../../../../../../build/am13e230x/lib/$BuildType$/libutils_nortos_ti_sdk_cfg_default_m33_keil_arm_clang.a
+        - file: ../../../../../../../build/am13e230x/lib/$BuildType$/libam13e230x_m33_keil_arm_clang.a

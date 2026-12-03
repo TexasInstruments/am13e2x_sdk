@@ -1031,64 +1031,6 @@ typedef struct
 } Mcan_Hal_ErrorCounterStatusType;
 
 /**
- * @brief CAN RX FIFO Status Type
- *
- * Provides status information about an RX FIFO, including fill level,
- * get/put indices, and error flags.
- */
-typedef struct
-{
-    /** \brief RX FIFO Fill Level - number of elements in FIFO (FnFL) */
-    uint8   FillLevel;
-    /** \brief RX FIFO Get Index - read pointer (FnGI) */
-    uint8   GetIndex;
-    /** \brief RX FIFO Put Index - write pointer (FnPI) */
-    uint8   PutIndex;
-    /** \brief RX FIFO Full flag - TRUE if FIFO is full (FnF) */
-    boolean FifoFull;
-    /** \brief RX FIFO Message Lost flag - TRUE if message was lost (RFnL) */
-    boolean MessageLost;
-} Mcan_Hal_RxFifoStatusType;
-
-/**
- * @brief CAN TX FIFO Status Type
- *
- * Provides status information about the TX FIFO, including free level,
- * get/put indices, and full flag.
- */
-typedef struct
-{
-    /** \brief TX FIFO Free Level - number of free slots in FIFO (TFFL) */
-    uint8   FreeLvl;
-    /** \brief TX FIFO Get Index - read pointer (TFGI) */
-    uint8   GetIndex;
-    /** \brief TX FIFO Put Index - write pointer (TFQP) */
-    uint8   PutIndex;
-    /** \brief TX FIFO Full flag - TRUE if FIFO is full (TFQF) */
-    boolean FifoFull;
-} Mcan_Hal_TxFifoStatusType;
-
-/**
- * @brief CAN Transmit Event FIFO Status Type
- *
- * Provides status information about the Tx Event FIFO, including fill level,
- * get/put indices, and error flags.
- */
-typedef struct
-{
-    /** \brief Event FIFO Fill Level - number of elements in FIFO (EFFL) */
-    uint8   FillLevel;
-    /** \brief Event FIFO Get Index - read pointer (EFGI) */
-    uint8   GetIndex;
-    /** \brief Event FIFO Put Index - write pointer (EFPI) */
-    uint8   PutIndex;
-    /** \brief Event FIFO Full flag - TRUE if FIFO is full (EFF) */
-    boolean FifoFull;
-    /** \brief Event FIFO Element Lost flag - TRUE if element was lost (TEFL) */
-    boolean ElementLost;
-} Mcan_Hal_TxEventFifoStatusType;
-
-/**
  * @brief CAN Transmit Event FIFO Element Type
  *
  * Represents a single element read from the Tx Event FIFO, containing information
@@ -1444,21 +1386,6 @@ sint32 Mcan_Hal_Tx(Mcan_Hal_InstanceType *instancePtr, const Mcan_Hal_MessagePar
  *              bufferIndex refers to a TX FIFO slot (not a dedicated buffer or queue buffer)
  */
 sint32 Mcan_Hal_CancelTxBuffer(Mcan_Hal_InstanceType *instancePtr, uint8 bufferIndex);
-
-/**
- * \brief Get TX FIFO Status
- *
- * Retrieves status information about the TX FIFO including free level,
- * read/write indices, and full flag from MCAN_TXFQS register.
- *
- * \param[in]  instancePtr Pointer to CAN HW instance
- * \param[out] statusPtr   Pointer to store TX FIFO status
- *
- * \return \ref MCAN_HAL_ERROR_NONE on success, otherwise error code \ref Mcan_Hal_ErrorType
- *         \ref MCAN_HAL_ERROR_INVALID_INSTANCE if instancePtr is NULL
- *         \ref MCAN_HAL_ERROR_INVALID_PARAM_POINTER if statusPtr is NULL
- */
-sint32 Mcan_Hal_GetTxFifoStatus(Mcan_Hal_InstanceType *instancePtr, Mcan_Hal_TxFifoStatusType *statusPtr);
 
 /**
  * \brief Get TX buffer transmission status bitmask (MCAN_TXBTO)

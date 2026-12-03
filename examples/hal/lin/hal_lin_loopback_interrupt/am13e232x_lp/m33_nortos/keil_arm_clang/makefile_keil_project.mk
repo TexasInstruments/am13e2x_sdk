@@ -1,0 +1,26 @@
+
+include $(TI_SDK_PATH)/make/host_os.mk
+
+KEIL_CLI?=cbuild
+CSOLUTION_CLI?=csolution
+
+ifeq ($(OS_NAME),WINDOWS)
+    KEIL_BUILD_ENV=PATH="$$(cygpath -u $(CURDIR))/tools:$$PATH"
+endif
+
+export: hal_lin_loopback_interrupt_am13e232x_lp_m33_nortos_keil_arm_clang-export
+build: hal_lin_loopback_interrupt_am13e232x_lp_m33_nortos_keil_arm_clang-build
+clean: hal_lin_loopback_interrupt_am13e232x_lp_m33_nortos_keil_arm_clang-clean
+
+hal_lin_loopback_interrupt_am13e232x_lp_m33_nortos_keil_arm_clang-export: ## export
+	@echo exporting hal_lin_loopback_interrupt_am13e232x_lp_m33_nortos_keil_arm_clang
+	@$(CSOLUTION_CLI) convert --solution examples/hal/lin/hal_lin_loopback_interrupt/am13e232x_lp/m33_nortos/keil_arm_clang/hal_lin_loopback_interrupt_am13e232x_lp_m33_nortos_keil_arm_clang.csolution.yml --active Target_1@Debug
+	@$(CSOLUTION_CLI) convert --solution examples/hal/lin/hal_lin_loopback_interrupt/am13e232x_lp/m33_nortos/keil_arm_clang/hal_lin_loopback_interrupt_am13e232x_lp_m33_nortos_keil_arm_clang.csolution.yml --active Target_1@Release
+
+hal_lin_loopback_interrupt_am13e232x_lp_m33_nortos_keil_arm_clang-build: ## build debug and release
+	@$(KEIL_BUILD_ENV) $(KEIL_CLI) examples/hal/lin/hal_lin_loopback_interrupt/am13e232x_lp/m33_nortos/keil_arm_clang/hal_lin_loopback_interrupt_am13e232x_lp_m33_nortos_keil_arm_clang.csolution.yml --active Target_1@Debug
+	@$(KEIL_BUILD_ENV) $(KEIL_CLI) examples/hal/lin/hal_lin_loopback_interrupt/am13e232x_lp/m33_nortos/keil_arm_clang/hal_lin_loopback_interrupt_am13e232x_lp_m33_nortos_keil_arm_clang.csolution.yml --active Target_1@Release
+
+hal_lin_loopback_interrupt_am13e232x_lp_m33_nortos_keil_arm_clang-clean: ## clean debug and release
+	@$(KEIL_CLI) examples/hal/lin/hal_lin_loopback_interrupt/am13e232x_lp/m33_nortos/keil_arm_clang/hal_lin_loopback_interrupt_am13e232x_lp_m33_nortos_keil_arm_clang.csolution.yml --active Target_1@Debug -C
+	@$(KEIL_CLI) examples/hal/lin/hal_lin_loopback_interrupt/am13e232x_lp/m33_nortos/keil_arm_clang/hal_lin_loopback_interrupt_am13e232x_lp_m33_nortos_keil_arm_clang.csolution.yml --active Target_1@Release -C

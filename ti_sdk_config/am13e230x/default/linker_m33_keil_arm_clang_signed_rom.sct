@@ -73,3 +73,17 @@ LR_TRAILER +0  {
    *(.trailer)
   }
 }
+
+; Boot Configuration structures in NONMAIN Flash. These are separate load regions at fixed addresses,
+; placed after LR_TRAILER so that the trailer still directly follows the signed image.
+LR_BCR_CONFIG 0x60100800 0x00000150  {
+  ER_BCR_CONFIG 0x60100800 0x00000150  {
+   *(.BCRConfig)
+  }
+}
+
+LR_BSL_CONFIG 0x60100C00 0x00000050  {
+  ER_BSL_CONFIG 0x60100C00 0x00000050  {
+   *(.BSLConfig)
+  }
+}

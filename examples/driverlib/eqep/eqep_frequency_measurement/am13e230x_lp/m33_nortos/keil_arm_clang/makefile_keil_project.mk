@@ -1,0 +1,26 @@
+
+include $(TI_SDK_PATH)/make/host_os.mk
+
+KEIL_CLI?=cbuild
+CSOLUTION_CLI?=csolution
+
+ifeq ($(OS_NAME),WINDOWS)
+    KEIL_BUILD_ENV=PATH="$$(cygpath -u $(CURDIR))/tools:$$PATH"
+endif
+
+export: eqep_frequency_measurement_am13e230x_lp_m33_nortos_keil_arm_clang-export
+build: eqep_frequency_measurement_am13e230x_lp_m33_nortos_keil_arm_clang-build
+clean: eqep_frequency_measurement_am13e230x_lp_m33_nortos_keil_arm_clang-clean
+
+eqep_frequency_measurement_am13e230x_lp_m33_nortos_keil_arm_clang-export: ## export
+	@echo exporting eqep_frequency_measurement_am13e230x_lp_m33_nortos_keil_arm_clang
+	@$(CSOLUTION_CLI) convert --solution examples/driverlib/eqep/eqep_frequency_measurement/am13e230x_lp/m33_nortos/keil_arm_clang/eqep_frequency_measurement_am13e230x_lp_m33_nortos_keil_arm_clang.csolution.yml --active Target_1@Debug
+	@$(CSOLUTION_CLI) convert --solution examples/driverlib/eqep/eqep_frequency_measurement/am13e230x_lp/m33_nortos/keil_arm_clang/eqep_frequency_measurement_am13e230x_lp_m33_nortos_keil_arm_clang.csolution.yml --active Target_1@Release
+
+eqep_frequency_measurement_am13e230x_lp_m33_nortos_keil_arm_clang-build: ## build debug and release
+	@$(KEIL_BUILD_ENV) $(KEIL_CLI) examples/driverlib/eqep/eqep_frequency_measurement/am13e230x_lp/m33_nortos/keil_arm_clang/eqep_frequency_measurement_am13e230x_lp_m33_nortos_keil_arm_clang.csolution.yml --active Target_1@Debug
+	@$(KEIL_BUILD_ENV) $(KEIL_CLI) examples/driverlib/eqep/eqep_frequency_measurement/am13e230x_lp/m33_nortos/keil_arm_clang/eqep_frequency_measurement_am13e230x_lp_m33_nortos_keil_arm_clang.csolution.yml --active Target_1@Release
+
+eqep_frequency_measurement_am13e230x_lp_m33_nortos_keil_arm_clang-clean: ## clean debug and release
+	@$(KEIL_CLI) examples/driverlib/eqep/eqep_frequency_measurement/am13e230x_lp/m33_nortos/keil_arm_clang/eqep_frequency_measurement_am13e230x_lp_m33_nortos_keil_arm_clang.csolution.yml --active Target_1@Debug -C
+	@$(KEIL_CLI) examples/driverlib/eqep/eqep_frequency_measurement/am13e230x_lp/m33_nortos/keil_arm_clang/eqep_frequency_measurement_am13e230x_lp_m33_nortos_keil_arm_clang.csolution.yml --active Target_1@Release -C

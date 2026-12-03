@@ -48,6 +48,10 @@ MEMORY
     EPI_SDRAM_CODE  : ORIGIN = 0x80000000 , LENGTH = 0x10000  /* EPI-mapped SDRAM code execution region (64 KB) */
     EPI_SDRAM_DATA  : ORIGIN = 0x80020000 , LENGTH = 0x1000   /* EPI-mapped SDRAM uninitialized data region (4 KB) */
 
+    /* NONMAIN Flash */
+    BCR_CONFIG      : ORIGIN = 0x60100800 , LENGTH = 0x150
+    BSL_CONFIG      : ORIGIN = 0x60100C00 , LENGTH = 0x50
+
     /* AM13E23018 */
     /* RAM_S       : ORIGIN = 0x20000000 , LENGTH = 0x18000 */   /* RAM Optimized for data access */
     /* RAM_C       : ORIGIN = 0x00C18000 , LENGTH = 0x8000 */    /* RAM Optimized for code execution. SRAM3 is mapped to C-BUS by default. */
@@ -240,4 +244,13 @@ SECTIONS
 
     __StackTop = ORIGIN(REGION_STACK) + LENGTH(REGION_STACK);
     PROVIDE(__stack = __StackTop);
+
+    /* Boot Configuration structures in NONMAIN Flash */
+    .BCRConfig : {
+        KEEP (*(.BCRConfig))
+    } > BCR_CONFIG AT> BCR_CONFIG
+
+    .BSLConfig : {
+        KEEP (*(.BSLConfig))
+    } > BSL_CONFIG AT> BSL_CONFIG
 }

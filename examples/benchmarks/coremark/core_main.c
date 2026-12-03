@@ -115,7 +115,7 @@ main(int argc, char *argv[])
     CORE_TICKS   total_time;
     core_results results[MULTITHREAD];
 
-#if __ti_major__ < 5
+#if defined(__ti_major__) && (__ti_major__ < 5)
     ee_printf(
         "Compile with TI ARM CLANG > 5.0.0 to see improved results. Refer CCS Getting started guide in SDK "
         "documentation for compiler update.\n");

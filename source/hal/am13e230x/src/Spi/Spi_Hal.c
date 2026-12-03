@@ -37,8 +37,10 @@
 /*                 Private Definitions and Macros                             */
 /* ========================================================================== */
 
-#define SPI_HAL_FIFO_SIZE     (16U)
-#define SPI_HAL_TX_DUMMY_DATA (0x00U)
+#define SPI_HAL_FIFO_SIZE              (16U)
+#define SPI_HAL_TX_DUMMY_DATA          (0x00U)
+// Kept hardcoded intentionally to serve as the default fallback value when no override is provided.
+#define SPI_HAL_DEFAULT_INPUT_CLOCK_HZ (125000000U) /* 125 MHz */
 
 /* ========================================================================== */
 /*                 Private Typedefs                                           */
@@ -84,7 +86,7 @@ sint32 Spi_Hal_InitParamsSetDefault(Spi_Hal_InitParamsType *paramsPtr)
         paramsPtr->BitOrder         = SPI_HAL_BITORDER_MSB_FIRST;
         paramsPtr->Parity           = SPI_HAL_PARITY_NONE;
         paramsPtr->BitRateHz        = 100000U;
-        paramsPtr->InputClockFreqHz = 20000000U;
+        paramsPtr->InputClockFreqHz = SPI_HAL_DEFAULT_INPUT_CLOCK_HZ;
         paramsPtr->ClockDivideRatio = DL_SPI_CLOCK_DIVIDE_RATIO_1;
         paramsPtr->TxDmaInstance    = NULL_PTR;
         paramsPtr->TxDmaChannel     = 0U;

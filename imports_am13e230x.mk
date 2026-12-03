@@ -21,7 +21,6 @@ SYSCFG_VERSION=sysconfig_1.29.1
 
 TI_ARM_CLANG_TOOLCHAIN_VERSION=ti-cgt-armllvm_5.1.1.LTS
 IAR_ARM_TOOLCHAIN_VERSION=9.70.1
-KEIL_ARM_CLANG_TOOLCHAIN_VERSION=v5
 ifeq ($(OS_NAME),LINUX)
    export GCC_ARM_TOOLCHAIN_DEFAULT_VERSION=arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi
 endif
@@ -44,9 +43,6 @@ ifeq ($(OS_NAME),WINDOWS)
     # IAR IDE Path's
     export IAR_PATH=C:/iar/ewarm-$(IAR_ARM_TOOLCHAIN_VERSION)/arm
     export IAR_CLI=$(IAR_PATH)/../common/bin/iarbuild
-
-    # Keil toolchain path's
-    export KEIL_PATH=C:/Keil_$(KEIL_ARM_CLANG_TOOLCHAIN_VERSION)
 
     # GCC toolchain path's
     export GCC_PATH=C:/
@@ -73,5 +69,11 @@ endif
 # ~~~
 TI_ARM_CLANG_TOOLCHAIN_PATH=$(CCS_PATH)/tools/compiler/$(TI_ARM_CLANG_TOOLCHAIN_VERSION)
 IAR_ARM_TOOLCHAIN_PATH=$(IAR_PATH)
-KEIL_ARM_CLANG_TOOLCHAIN_PATH=$(KEIL_PATH)/ARM/ARMCLANG
+ifeq ($(OS_NAME),WINDOWS)
+    KEIL_VCPKG_HOME=$(subst \,/,$(USERPROFILE))
+else
+    KEIL_VCPKG_HOME=$(HOME)
+endif
+KEIL_VCPKG_ARMCLANG_PATH=$(lastword $(sort $(wildcard $(KEIL_VCPKG_HOME)/.vcpkg/artifacts/*/compilers.arm.armclang/*)))
+KEIL_ARM_CLANG_TOOLCHAIN_PATH?=$(KEIL_VCPKG_ARMCLANG_PATH)
 GCC_ARM_TOOLCHAIN_PATH=$(GCC_PATH)/$(GCC_ARM_TOOLCHAIN_VERSION)

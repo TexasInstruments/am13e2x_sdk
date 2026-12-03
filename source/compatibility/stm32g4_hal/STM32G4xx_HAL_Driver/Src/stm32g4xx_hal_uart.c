@@ -34,6 +34,7 @@
 #include "stm32g4xx_hal_uart.h"
 #include "Uart_Hal.h"
 #include "stm32g4xx_hal.h"
+#include "arch_cpu_cfg.h"
 
 /* ========================================================================== */
 /*                 Private Definitions and Macros                             */
@@ -115,12 +116,14 @@ HAL_StatusTypeDef HAL_UART_Init(UART_HandleTypeDef *huart)
 
         /* configure UART */
         Uart_Hal_InitParamsSetDefault(&initParam);
-        initParam.HwRegsPtr   = (void *)tiInstance;
-        initParam.UserArgsPtr = (void *)huart;
-        initParam.BaudRateBps = huart->Init.BaudRate;
-        initParam.WordLength  = TI_HAL_MapWordLength(huart->Init.WordLength);
-        initParam.StopBits    = TI_HAL_MapStopBits(huart->Init.StopBits);
-        initParam.Parity      = TI_HAL_MapParity(huart->Init.Parity);
+        initParam.HwRegsPtr    = (void *)tiInstance;
+        initParam.UserArgsPtr  = (void *)huart;
+        initParam.BaudRateBps  = huart->Init.BaudRate;
+        initParam.WordLength   = TI_HAL_MapWordLength(huart->Init.WordLength);
+        initParam.StopBits     = TI_HAL_MapStopBits(huart->Init.StopBits);
+        initParam.Parity       = TI_HAL_MapParity(huart->Init.Parity);
+        // Update default with user config (UNICOMM_CLK = MCLK / 2)
+        initParam.InputClockHz = Arch_CpuCfg_GetFreqHz() / 2U;
 
         /*TODO: configure oversampling and ONE_BIT_SAMPLE*/
 

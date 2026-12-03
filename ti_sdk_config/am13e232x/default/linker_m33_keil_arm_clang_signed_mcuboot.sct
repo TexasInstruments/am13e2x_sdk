@@ -1,0 +1,84 @@
+/*
+ * Copyright (c) 2025, Texas Instruments Incorporated
+ * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ *
+ * *  Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ *
+ * *  Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * *  Neither the name of Texas Instruments Incorporated nor the names of
+ *    its contributors may be used to endorse or promote products derived
+ *    from this software without specific prior written permission.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR
+ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS;
+ * OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ * WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+ * OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+ * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+; *************************************************************
+; ***                       AM13E232x9x                      ***
+; ***  MCUBoot signing: header 0x10000-0x1001F, vectors at 0x10100, slot ends 0x3FFDF
+; *************************************************************
+; Layout: [signature header][0xFF fill][vector table + code + const][trailer]
+; ER_HEADER and ER_TRAILER hold the zero placeholders (.header/.trailer) that are replaced after
+; signing. ER_FILL pads 0x10020-0x100FF with 0xFF so that the image is contiguous and the vector
+; table sits at 0x10100. The trailer directly follows the image. All code is kept in the slot.
+
+LR_IROM1 0x00010000 0x0002FFE0  {
+
+  ; MCUboot signature header (0x20 bytes)
+  ER_HEADER 0x00010000 0x00000020  {
+   *(.header)
+  }
+
+  ; Padding between the end of the header (0x10020) and the vector table (0x10100).
+  ; The vector table must sit at 0x10100 (same as the ti_arm_clang/gcc/iar linker scripts), but the
+  ; signed image starts right after the header, at 0x10020. The signed binary is cut from the linked
+  ; ELF after linking, so these 0xE0 bytes of 0xFF have to be part of the ELF image: this empty FILL
+  ; region emits them. Without it armlink also rejects the layout, because the load address
+  ; (0x10020) and the run address (0x10100) of ER_IROM1 would differ (L6788E/L6202E).
+  ER_FILL 0x00010020 FILL 0xFFFFFFFF 0x000000E0  {
+  }
+
+  ; Vector table + code + const
+  ER_IROM1 0x00010100 0x0002FEE0  {
+   *.o (RESET, +First)
+   *(InRoot$$Sections)
+   .ANY (+RO)
+   .ANY (+XO)
+  }
+
+
+  ; RW data
+  RW_IRAM1 0x20000000 NOCOMPRESS 0x00020000  {
+   .ANY (+RW +ZI)
+  }
+
+  RW_IRAM2 0x00C20000 NOCOMPRESS 0x00010000  {
+   .ANY (+RW +ZI)
+   *.o (.TI.ramfunc)
+  }
+}
+
+; The trailer is in its own load region so that it follows the RW init data that armlink appends to
+; LR_IROM1, and is therefore the last thing in the signed image.
+LR_TRAILER +0  {
+  ER_TRAILER +0  {
+   *(.trailer)
+  }
+}

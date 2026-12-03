@@ -42,8 +42,14 @@
 
 #define MS_TO_CPUCYC(ms) ((CPUCLK_FREQ_HZ / 1000) * ms)
 
+#if defined(USE_NUCLEO_64)
 #define LED1_PIN       LL_GPIO_PIN_0
 #define LED1_GPIO_PORT GPIOC
+
+#elif defined(USE_NUCLEO_128)
+#define LED1_PIN       GPIO_PIN_5
+#define LED1_GPIO_PORT GPIOG
+#endif /* USE_NUCLEO_64 */
 
 static GPIO_InitTypeDef GPIO_InitStruct;
 

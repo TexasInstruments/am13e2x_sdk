@@ -41,15 +41,58 @@ let Common = system.getScript("/common");
 let pwm_options = system.getScript(`/driverlib/device_driverlib_peripherals/${Common.getSocName()}/dl_mcpwm.js`);
 
 let compareNames = ["PWM1_CMPA", "PWM1_CMPB", "PWM2_CMPA", "PWM2_CMPB", "PWM3_CMPA", "PWM3_CMPB", "CMPC", "CMPD"]
+let presetCmpNames = ["PWM1_CMPA", "PWM1_CMPB", "PWM2_CMPA", "PWM2_CMPB", "PWM3_CMPA", "PWM3_CMPB"]
 
-let config = compareNames.map(x => (
+/* Map CMP field names to the parent's duty-cycle config names */
+let cmpToDutyField = {
+    PWM1_CMPA: "PWM1_dutyCycleA", PWM1_CMPB: "PWM1_dutyCycleB",
+    PWM2_CMPA: "PWM2_dutyCycleA", PWM2_CMPB: "PWM2_dutyCycleB",
+    PWM3_CMPA: "PWM3_dutyCycleA", PWM3_CMPB: "PWM3_dutyCycleB",
+};
+
+function computeCmpFromDuty(inst, cmpName) {
+    let parent = inst.$ownedBy;
+    if (!parent || !(parent.targetFrequencyKHz > 0)) return 0;
+    let freqHz    = parent.targetFrequencyKHz * 1e3;
+    let tbClkFreq = parent.timeBase.tbClkFreq;
+    let isCenter  = parent.quickPreset.startsWith("CENTER");
+    let period    = isCenter
+        ? Math.round(tbClkFreq / freqHz / 2)
+        : Math.round(tbClkFreq / freqHz) - 1;
+    if (period < 0 || period > 0xFFFF) return 0;
+    let duty = parent[cmpToDutyField[cmpName]];
+    return isCenter
+        ? Math.round(period * (1 - duty / 100))
+        : Math.round(period * duty / 100);
+}
+
+let config = [
     {
+        name     : "presetActive",
+        hidden   : true,
+        default  : false,
+        onChange : (inst, ui) => {
+            for (let name of presetCmpNames) {
+                ui[name].hidden              = inst.presetActive;
+                ui[name + "_display"].hidden = !inst.presetActive;
+            }
+        }
+    },
+    ...compareNames.map(x => ({
         name        : x,
         displayName : x + " Value",
         default     : 0,
         range       : [0, 0xFFFF]
-    })
-)
+    })),
+    ...presetCmpNames.map(x => ({
+        name        : x + "_display",
+        displayName : x + " Value",
+        description : "Computed from duty cycle. Select CUSTOM preset to edit manually.",
+        hidden      : true,
+        default     : 0,
+        getValue    : (inst) => computeCmpFromDuty(inst, x),
+    })),
+]
 
 var mcpwmCCModule = {
     config,
