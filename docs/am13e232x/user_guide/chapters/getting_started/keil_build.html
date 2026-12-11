@@ -72,7 +72,8 @@
 <li class="toctree-l4"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#import-and-build-example-projects-windows-only">Import and build example projects (WINDOWS ONLY)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#executing-the-examples-windows-only">Executing the examples (WINDOWS ONLY)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#building-examples-from-command-line-windows-only">Building examples from Command-Line (WINDOWS ONLY)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#building-examples-from-command-line">Building examples from Command-Line</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#building-examples-using-keil-cli-cbuild">Building examples using Keil CLI (cbuild)</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="tirex_build.html">Using SDK with TI Resource Explorer</a></li>
@@ -187,9 +188,33 @@ vector table offset, stack pointer and program counter explicitly. In the <code 
 enter a fault handler. If this happens, terminate the debugger connection, trigger <code class="docutils literal notranslate"><span class="pre">nRST</span></code> or power cycle the board,
 and then relaunch the debug session.</p>
 </div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For the program to run correctly on the first load, the reset sequence in <code class="docutils literal notranslate"><span class="pre">.vscode/launch.json</span></code> must set the
+vector table offset, stack pointer and program counter explicitly. In the <code class="docutils literal notranslate"><span class="pre">gdbtarget</span></code> configuration, replace the
+<code class="docutils literal notranslate"><span class="pre">&quot;monitor</span> <span class="pre">reset</span> <span class="pre">halt&quot;</span></code> entry with the following entries:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;monitor reset halt&quot;</span><span class="p">,</span>
+<span class="s2">&quot;set *(unsigned int *)0xE000ED08 = 0x0&quot;</span><span class="p">,</span>
+<span class="s2">&quot;set $sp = *(unsigned int *)0x0&quot;</span><span class="p">,</span>
+<span class="s2">&quot;set $pc = *(unsigned int *)0x4&quot;</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>These commands do the following:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">0xE000ED08</span></code> is the <code class="docutils literal notranslate"><span class="pre">VTOR</span></code> register; it is set to <code class="docutils literal notranslate"><span class="pre">0x0</span></code> so that the vector table is taken from the start of flash.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$sp</span></code> is loaded with the initial stack pointer stored at address <code class="docutils literal notranslate"><span class="pre">0x0</span></code> (first vector table entry).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$pc</span></code> is loaded with the reset handler address stored at address <code class="docutils literal notranslate"><span class="pre">0x4</span></code> (second vector table entry).</p></li>
+</ul>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Known Keil debugger instability:</strong> restarting the debug session (using the restart button) may cause the program to
+enter a fault handler. If this happens, terminate the debugger connection, trigger <code class="docutils literal notranslate"><span class="pre">nRST</span></code> or power cycle the board,
+and then relaunch the debug session.</p>
+</div>
 </section>
-<section id="building-examples-from-command-line-windows-only">
-<h2>Building examples from Command-Line (WINDOWS ONLY)<a class="headerlink" href="#building-examples-from-command-line-windows-only" title="Link to this heading"></a></h2>
+<section id="building-examples-from-command-line">
+<h2>Building examples from Command-Line<a class="headerlink" href="#building-examples-from-command-line" title="Link to this heading"></a></h2>
 <ul>
 <li><p>Using Powershell, enter following command from <strong>root of SDK</strong>:</p>
 <div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">cmake</span> <span class="p">-</span><span class="n">-build</span> <span class="p">.\</span><span class="n">build</span><span class="p">\</span><span class="n">am13e230x</span><span class="p">\</span><span class="n">m33_keil_arm_clang_release</span><span class="p">\</span> <span class="p">-</span><span class="n">-target</span> <span class="n">ex_gpio_output_toggle_lp</span><span class="p">.</span><span class="n">elf</span>
@@ -210,6 +235,57 @@ and then relaunch the debug session.</p>
 <li><p>m33_keil_arm_clang_release: Binaries are compiled at higher optimization for performance, but can be harder to debug.</p></li>
 </ul>
 <p>It is recommended to build <code class="docutils literal notranslate"><span class="pre">debug</span></code> binaries from command-line to improve ease of debug.</p>
+</div>
+</section>
+<section id="building-examples-using-keil-cli-cbuild">
+<h2>Building examples using Keil CLI (cbuild)<a class="headerlink" href="#building-examples-using-keil-cli-cbuild" title="Link to this heading"></a></h2>
+<p>In addition to the CMake/Ninja flow above, Keil Studio examples can also be built using the same
+<code class="docutils literal notranslate"><span class="pre">cbuild</span></code>/<code class="docutils literal notranslate"><span class="pre">csolution</span></code> command-line tools used by Keil Studio IDE itself (CMSIS-Toolbox), mirroring the
+CCS/IAR CLI build flow.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p><code class="docutils literal notranslate"><span class="pre">cbuild</span></code> and <code class="docutils literal notranslate"><span class="pre">csolution</span></code> must be resolvable on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>. Open a terminal from VS Code with the Arm
+CMSIS-Toolbox / Keil Studio Pack extension installed to activate this automatically, or add the
+toolbox’s <code class="docutils literal notranslate"><span class="pre">bin</span></code> directory to <code class="docutils literal notranslate"><span class="pre">PATH</span></code> directly.</p>
+<p><code class="docutils literal notranslate"><span class="pre">make</span></code> also needs a POSIX shell (<code class="docutils literal notranslate"><span class="pre">sh</span></code>) resolvable on <code class="docutils literal notranslate"><span class="pre">PATH</span></code> to run recipe lines (same requirement
+as the rest of the SDK’s <code class="docutils literal notranslate"><span class="pre">make</span></code> targets, see the Developer’s Guide’s “Build the SDK” chapter).
+A CMSIS-Toolbox-activated terminal does not add one by itself, so run these commands from a <code class="docutils literal notranslate"><span class="pre">bash</span></code>
+shell (e.g. Git Bash on Windows) with the CMSIS-Toolbox <code class="docutils literal notranslate"><span class="pre">PATH</span></code> also present – or merge Git’s
+<code class="docutils literal notranslate"><span class="pre">bin</span></code>/<code class="docutils literal notranslate"><span class="pre">usr/bin</span></code> directories into the CMSIS-Toolbox terminal’s <code class="docutils literal notranslate"><span class="pre">PATH</span></code>. Without a POSIX shell on
+<code class="docutils literal notranslate"><span class="pre">PATH</span></code>, <code class="docutils literal notranslate"><span class="pre">make</span></code> silently falls back to invoking recipe words directly (e.g. <code class="docutils literal notranslate"><span class="pre">echo</span></code>) and fails with
+<code class="docutils literal notranslate"><span class="pre">CreateProcess</span> <span class="pre">...</span> <span class="pre">The</span> <span class="pre">system</span> <span class="pre">cannot</span> <span class="pre">find</span> <span class="pre">the</span> <span class="pre">file</span> <span class="pre">specified.</span></code></p>
+</div>
+<ul>
+<li><p>Build all Keil Studio examples for a device:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>-f<span class="w"> </span>make/<span class="o">{{</span>TI_SDK_DEVICE<span class="o">}}</span>/makefile_keil_projects_<span class="o">{{</span>TI_SDK_DEVICE<span class="o">}}</span>.mk<span class="w"> </span>build
+</pre></div>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">export</span></code> (csolution pack/dependency resolution) and <code class="docutils literal notranslate"><span class="pre">clean</span></code> targets are also available:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>-f<span class="w"> </span>make/<span class="o">{{</span>TI_SDK_DEVICE<span class="o">}}</span>/makefile_keil_projects_<span class="o">{{</span>TI_SDK_DEVICE<span class="o">}}</span>.mk<span class="w"> </span><span class="nb">export</span>
+make<span class="w"> </span>-f<span class="w"> </span>make/<span class="o">{{</span>TI_SDK_DEVICE<span class="o">}}</span>/makefile_keil_projects_<span class="o">{{</span>TI_SDK_DEVICE<span class="o">}}</span>.mk<span class="w"> </span>clean
+</pre></div>
+</div>
+</li>
+<li><p>Do <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-f</span> <span class="pre">make/{{TI_SDK_DEVICE}}/makefile_keil_projects_{{TI_SDK_DEVICE}}.mk</span> <span class="pre">help</span></code> to see all
+available targets, including per-example targets</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Unlike IAR/CCS, Keil projects are built in place (no shared workspace directory), since the generated
+<code class="docutils literal notranslate"><span class="pre">.cproject.yml</span></code> uses paths relative to its own location in the repo tree. <code class="docutils literal notranslate"><span class="pre">export</span></code> therefore runs
+<code class="docutils literal notranslate"><span class="pre">csolution</span> <span class="pre">convert</span></code> in place (pack/dependency resolution) rather than copying files out to a shared
+workspace.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>On Windows, <code class="docutils literal notranslate"><span class="pre">cbuild</span></code> defaults to the Ninja generator but does not discover a <code class="docutils literal notranslate"><span class="pre">ninja</span></code> executable on
+its own, so the generated makefiles prepend the repo-vendored <code class="docutils literal notranslate"><span class="pre">tools/ninja.exe</span></code> to <code class="docutils literal notranslate"><span class="pre">PATH</span></code> for the
+<code class="docutils literal notranslate"><span class="pre">build</span></code> target. On Linux, <code class="docutils literal notranslate"><span class="pre">ninja</span></code> is expected to already be resolvable on <code class="docutils literal notranslate"><span class="pre">PATH</span></code> (no repo-vendored
+binary is provided for Linux).</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">KEIL_CLI</span></code> (<code class="docutils literal notranslate"><span class="pre">cbuild</span></code>) and <code class="docutils literal notranslate"><span class="pre">CSOLUTION_CLI</span></code> (<code class="docutils literal notranslate"><span class="pre">csolution</span></code>) command names used by the generated
+makefiles can be overridden, e.g. <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">...</span> <span class="pre">KEIL_CLI=/path/to/cbuild</span> <span class="pre">build</span></code>, if they should not be
+resolved from <code class="docutils literal notranslate"><span class="pre">PATH</span></code> directly.</p>
 </div>
 </section>
 </section>

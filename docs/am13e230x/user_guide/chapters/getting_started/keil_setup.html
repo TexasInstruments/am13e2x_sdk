@@ -72,8 +72,8 @@
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Download, Install and Setup Keil</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#download-and-install-keil">Download and Install Keil</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#install-llvm-llvm-objcopy">Install LLVM (llvm-objcopy)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#id1">Install LLVM (<code class="docutils literal notranslate"><span class="pre">llvm-objcopy</span></code>)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#activating-the-cmsis-environment">Activating the CMSIS environment</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#install-llvm-llvm-objcopy">Install LLVM (<code class="docutils literal notranslate"><span class="pre">llvm-objcopy</span></code>)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#install-am13e230x-cmsis-pack">Install AM13E230X CMSIS-Pack</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#build-sdk-libraries">Build SDK Libraries</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#enabling-sysconfig-in-keil">Enabling SysConfig in Keil</a></li>
@@ -138,15 +138,24 @@
 <section id="download-and-install-keil">
 <h2>Download and Install Keil<a class="headerlink" href="#download-and-install-keil" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Download and Install Keil MDK-ARM (Keil uVision) . Licensing would apply.</p></li>
-<li><p>Ensure the Keil path mentioned in the “{SDK PATH}\imports_am13e230x.mk” is valid and update if not.</p></li>
+<li><p>Download and install Arm Keil Studio Pack (MDK v6) and ARM CMSIS debugger as an extension from VScode.</p></li>
+<li><p>Activate the license from the taskbar at the bottom of the screen after the installation bar at the bottom gets
+completed.</p></li>
+<li><p>Ensure the Keil path mentioned in the “{SDK PATH}\imports_am13e230x.mk” is valid and update if not.Keil
+ARMCLANG path is auto detected at <code class="docutils literal notranslate"><span class="pre">%USERPROFILE%\.vcpkg\artifacts\*\compilers.arm.armclang\6.24.0\bin</span></code></p></li>
+</ul>
+</section>
+<section id="activating-the-cmsis-environment">
+<h2>Activating the CMSIS environment<a class="headerlink" href="#activating-the-cmsis-environment" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>In the lower taskbar there will be a option named <code class="docutils literal notranslate"><span class="pre">Arm</span> <span class="pre">Tools</span></code>. Click on it and then
+click on <code class="docutils literal notranslate"><span class="pre">Configure</span> <span class="pre">Arm</span> <span class="pre">Environment</span></code> choose the latest version of Arm CMSIS-Toolbox, Arm Debugger
+, Kitware cmake tool, Ninja Build.</p></li>
+<li><p>These will automatically install and then click on <code class="docutils literal notranslate"><span class="pre">Arm</span> <span class="pre">Tools</span></code> and activate environment.</p></li>
 </ul>
 </section>
 <section id="install-llvm-llvm-objcopy">
-<h2>Install LLVM (llvm-objcopy)<a class="headerlink" href="#install-llvm-llvm-objcopy" title="Link to this heading"></a></h2>
-</section>
-<section id="id1">
-<h2>Install LLVM (<code class="docutils literal notranslate"><span class="pre">llvm-objcopy</span></code>)<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<h2>Install LLVM (<code class="docutils literal notranslate"><span class="pre">llvm-objcopy</span></code>)<a class="headerlink" href="#install-llvm-llvm-objcopy" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">llvm-objcopy</span></code> is required to build the signed examples (signed ROM / MCUboot images) with Keil Studio.
 Arm Compiler’s <code class="docutils literal notranslate"><span class="pre">fromelf</span></code> utility cannot replace the signature header and trailer in the linked image,
 so the SDK uses <code class="docutils literal notranslate"><span class="pre">llvm-objcopy</span></code> during the post-build signing step. It is not needed for unsigned builds.</p>
@@ -169,10 +178,8 @@ the output remains unsigned.</p>
 <section id="install-am13e230x-cmsis-pack">
 <h2>Install AM13E230X CMSIS-Pack<a class="headerlink" href="#install-am13e230x-cmsis-pack" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Download or clone the files from here: <a class="reference external" href="https://bitbucket.itg.ti.com/projects/MCU-SDK/repos/mcu_device_support/browse">https://bitbucket.itg.ti.com/projects/MCU-SDK/repos/mcu_device_support/browse</a></p></li>
-<li><p>Inside Vscode open CMSIS view and press manage software components to manually add that pack
-or use cpackget add “C:\path\to\Vendor.Device_DFP.1.0.0.pack”
-or cpackget add TexasInstruments.AM13E230X_DFP.1.0.0.pack to load pack from public CMSIS pack index</p></li>
+<li><p>Use this command in the cli to load the pack from the public CMSIS pack index:
+<code class="docutils literal notranslate"><span class="pre">cpackget</span> <span class="pre">add</span> <span class="pre">TexasInstruments::AM13X_DFP&#64;1.0.0.pack</span></code></p></li>
 </ul>
 </section>
 <section id="build-sdk-libraries">
@@ -203,14 +210,14 @@ To solve this, set the following environment variable <strong>before running mak
 <section id="enabling-sysconfig-in-keil">
 <h2>Enabling SysConfig in Keil<a class="headerlink" href="#enabling-sysconfig-in-keil" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Edit the following files and adjust the SDK and Sysconfig installed directory</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">{SDK</span> <span class="pre">PATH}/tools/keil/sysconfig_{{TI_SDK_PACKAGE}}_menu_import.cfg</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">{SDK</span> <span class="pre">PATH}/tools/keil/sysconfig_{{TI_SDK_PACKAGE}}.bat</span></code></p></li>
-</ul>
-</li>
-<li><p>To open the Sysconfig GUI : Click on the .syscfg file in the project and it opens the sysconfig GUI in a pop up
-window.</p></li>
+<li><p>Edit the following files and adjust the SDK and Sysconfig installed directory
+<code class="docutils literal notranslate"><span class="pre">{SDK</span> <span class="pre">PATH}/tools/keil/sysconfig_{DEVICE}.bat</span></code></p></li>
+<li><p>The cproject file automatically executes the command to generate sysconfig files.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">code</span> <span class="pre">--install-extension</span> <span class="pre">{SDK_PATH}/tools/keil/local.ti-sysconfig-launcher-0.0.1/ti-sysconfig-launcher-0.0.1.vsix</span></code>
+Use the above cli command to install Sysconfig launcher extension in vscode.</p></li>
+<li><p>To change the sysconfig path or version go to <code class="docutils literal notranslate"><span class="pre">%USERPROFILE%\.vscode\extensions\local.ti-sysconfig-launcher-0.0.1</span></code>
+change the path inside package.json file to reflect the new path or version number.The path will be under
+<code class="docutils literal notranslate"><span class="pre">tiSysconfig.sysconfigGuiPath</span></code> then do a reload window in VScode.</p></li>
 </ul>
 </section>
 </section>

@@ -37,6 +37,7 @@
 #include "motor_params.h"
 #include "system_config.h"
 #include "motorvision.h"
+#include "comm_int.h"
 
 /* SDK includes */
 #include "device.h"
@@ -81,7 +82,8 @@ int main(void)
     // Serial Communication
     DL_UART_enable(SERIAL_DATA_PLOT_INST);
     systemVars.commUartInstPtr = (uint32_t)SERIAL_DATA_PLOT_INST;
-    MOTORVISION_init((void *)systemVars.commUartInstPtr);
+    MV_CommInterface_init(SERIAL_DATA_PLOT_INST);
+    MOTORVISION_init();
 
     // initialize the Peripherals
     halHandle = HAL_init(&hal, sizeof(hal));
